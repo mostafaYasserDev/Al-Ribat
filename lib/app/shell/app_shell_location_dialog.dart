@@ -1,7 +1,18 @@
-part of 'app_shell.dart';
+import 'dart:io';
 
-Future<void> _showLocationModeDialog(
-    BuildContext context, WidgetRef ref) async {
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+
+import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/core/errors/error_reporter.dart';
+import 'package:al_ribat/core/ui_feedback.dart';
+import 'package:al_ribat/features/prayer/presentation/widgets/manual_location_dialog.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
+
+Future<void> showLocationModeDialog(BuildContext context, WidgetRef ref) async {
   final box = Hive.box<String>('meta_box');
   if (box.get('location_pref_v1') == '1') return;
 

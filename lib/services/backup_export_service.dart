@@ -8,16 +8,6 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
-part 'backup/backup_json.dart';
-part 'backup/backup_export.dart';
-part 'backup/backup_import.dart';
-part 'backup/backup_restore.dart';
-part 'backup/backup_restore_v1.dart';
-part 'backup/backup_restore_v1_tasks.dart';
-part 'backup/backup_restore_v1_habits.dart';
-part 'backup/backup_restore_v2.dart';
-part 'backup/backup_restore_helpers.dart';
-
 enum BackupRestoreMode { replace, merge }
 
 class BackupExportService {
@@ -35,4 +25,357 @@ class BackupExportService {
     BackupRestoreMode mode = BackupRestoreMode.replace,
   }) =>
       _restoreBackupFromJson(raw, mode: mode);
+}
+
+Future<String> _buildBackupJson() async {
+  final meta = Hive.box<String>('meta_box');
+  final activitiesBox = Hive.box<String>('activities_box');
+  final reflBox = Hive.box<String>('reflections_box');
+  final workBox = Hive.box<String>('work_sessions_box');
+
+  final projectMeta = <String, String>{};
+  for (final key in meta.keys) {
+    final k = key.toString();
+    if (k.startsWith('proj_groups_meta_') || k.startsWith('proj_info_')) {
+      final val = meta.get(key);
+      if (val != null) projectMeta[k] = val;
+    }
+  }
+
+  final payload = <String, dynamic>{
+    'version': 2,
+    'exportedAt': DateTime.now().toUtc().toIso8601String(),
+    'settingsJson': meta.get('settings'),
+    'streakCount': meta.get('streak_count'),
+    'streakLastDate': meta.get('streak_last_date'),
+    'projectMeta': projectMeta,
+    'activities': activitiesBox.values.toList(),
+    'reflections': reflBox.values.toList(),
+    'workSessions': workBox.values.toList(),
+  };
+  return const JsonEncoder.withIndent('  ').convert(payload);
+}
+
+Future<bool> _exportBackupInteractive() async {
+  final json = await BackupExportService.buildJsonString();
+  final name = 'al_ribat_backup_${DateTime.now().millisecondsSinceEpoch}.json';
+
+  if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
+    try {
+      final dir = await getTemporaryDirectory();
+      final path = '${dir.path}/$name';
+      final file = File(path);
+      await file.writeAsString(json, flush: true);
+      await Share.shareXFiles([XFile(path)], subject: name);
+      return true;
+    } catch (e, st) {
+      reportError('BackupExportService', e, st);
+    }
+  }
+
+  try {
+    final path = await FilePicker.platform.saveFile(
+      dialogTitle: 'حفظ النسخة الاحتياطية',
+      fileName: name,
+      type: FileType.custom,
+      allowedExtensions: const ['json'],
+    );
+    if (path == null) return false;
+    final p = path.toLowerCase().endsWith('.json') ? path : '$path.json';
+    await File(p).writeAsString(json, flush: true);
+    return true;
+  } catch (e, st) {
+    reportError('BackupExportService', e, st);
+    if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
+      await Share.share(json, subject: name);
+      return true;
+    }
+    rethrow;
+  }
+}
+
+Future<bool> _importBackupInteractive({
+  BackupRestoreMode mode = BackupRestoreMode.replace,
+}) async {
+  final picked = await FilePicker.platform.pickFiles(
+    dialogTitle: 'اختر ملف النسخة الاحتياطية',
+    type: FileType.custom,
+    allowedExtensions: const ['json'],
+    withData: true,
+  );
+  if (picked == null || picked.files.isEmpty) {
+    return false;
+  }
+  final file = picked.files.single;
+  String? raw = file.bytes == null ? null : utf8.decode(file.bytes!);
+  final path = file.path;
+  if ((raw == null || raw.trim().isEmpty) && path != null) {
+    raw = await File(path).readAsString();
+  }
+  if (raw == null || raw.trim().isEmpty) {
+    throw const FormatException('الملف فارغ أو غير قابل للقراءة.');
+  }
+  await BackupExportService.restoreFromJsonString(raw, mode: mode);
+  return true;
+}
+
+Future<void> _restoreBackupFromJson(
+  String raw, {
+  BackupRestoreMode mode = BackupRestoreMode.replace,
+}) async {
+  final decoded = jsonDecode(raw);
+  if (decoded is! Map<String, dynamic>) {
+    throw const FormatException('هيكلة الملف غير صحيحة.');
+  }
+  await _restoreBackupFromMap(decoded, mode: mode);
+}
+
+Future<void> _restoreBackupFromMap(
+  Map<String, dynamic> decoded, {
+  BackupRestoreMode mode = BackupRestoreMode.replace,
+}) async {
+  final v = decoded['version'];
+  if (v != 1 && v != 2) {
+    throw const FormatException('إصدار النسخة غير مدعوم.');
+  }
+
+  final settingsRaw = decoded['settingsJson'];
+  if (settingsRaw != null && settingsRaw is! String) {
+    throw const FormatException('settingsJson يجب أن يكون نصًا أو null.');
+  }
+
+  final projectMetaRaw = decoded['projectMeta'];
+  final projectMeta = <String, String>{};
+  if (projectMetaRaw != null) {
+    if (projectMetaRaw is! Map) {
+      throw const FormatException('projectMeta يجب أن يكون كائنًا.');
+    }
+    for (final entry in projectMetaRaw.entries) {
+      if (entry.value is String) {
+        projectMeta[entry.key.toString()] = entry.value as String;
+      }
+    }
+  }
+
+  final parsed = v == 1 ? _parseBackupV1(decoded) : _parseBackupV2(decoded);
+
+  final meta = Hive.box<String>('meta_box');
+  final activitiesBox = Hive.box<String>('activities_box');
+  final reflBox = Hive.box<String>('reflections_box');
+  final workBox = Hive.box<String>('work_sessions_box');
+
+  if (mode == BackupRestoreMode.replace) {
+    await activitiesBox.clear();
+    await reflBox.clear();
+    await workBox.clear();
+    final metaKeysToDelete = meta.keys.where((k) {
+      final s = k.toString();
+      return s.startsWith('proj_groups_meta_') || s.startsWith('proj_info_');
+    }).toList();
+    for (final k in metaKeysToDelete) {
+      await meta.delete(k);
+    }
+  }
+
+  if (parsed.activities.isNotEmpty) {
+    await activitiesBox.putAll(parsed.activities);
+  }
+  if (parsed.reflections.isNotEmpty) {
+    await reflBox.putAll(parsed.reflections);
+  }
+  if (parsed.workSessions.isNotEmpty) {
+    await workBox.putAll(parsed.workSessions);
+  }
+
+  if (projectMeta.isNotEmpty) {
+    await meta.putAll(projectMeta);
+  }
+
+  if (mode == BackupRestoreMode.replace) {
+    if (settingsRaw == null) {
+      await meta.delete('settings');
+    } else {
+      await meta.put('settings', settingsRaw);
+    }
+
+    final streakCount = decoded['streakCount'];
+    if (streakCount is String && streakCount.isNotEmpty) {
+      await meta.put('streak_count', streakCount);
+    } else {
+      await meta.delete('streak_count');
+    }
+
+    final streakLastDate = decoded['streakLastDate'];
+    if (streakLastDate is String && streakLastDate.isNotEmpty) {
+      await meta.put('streak_last_date', streakLastDate);
+    } else {
+      await meta.delete('streak_last_date');
+    }
+  } else {
+    // Merge mode: preserve existing settings if present; keep highest streak.
+    if (meta.get('settings') == null && settingsRaw != null) {
+      await meta.put('settings', settingsRaw);
+    }
+    final importedCount =
+        int.tryParse(decoded['streakCount']?.toString() ?? '') ?? 0;
+    final currentCount = int.tryParse(meta.get('streak_count') ?? '') ?? 0;
+    if (importedCount > currentCount) {
+      await meta.put('streak_count', importedCount.toString());
+      final streakLastDate = decoded['streakLastDate'];
+      if (streakLastDate is String && streakLastDate.isNotEmpty) {
+        await meta.put('streak_last_date', streakLastDate);
+      }
+    }
+  }
+}
+
+({
+  Map<String, String> activities,
+  Map<String, String> reflections,
+  Map<String, String> workSessions,
+}) _parseBackupV1(Map<String, dynamic> decoded) {
+  final activities = <String, String>{
+    ..._parseBackupV1Tasks(decoded),
+    ..._parseBackupV1Habits(decoded),
+  };
+
+  final reflections = _asBackupStringList(
+    decoded['reflections'] ?? [],
+    key: 'reflections',
+  );
+  final workSessions = _asBackupStringList(
+    decoded['workSessions'] ?? [],
+    key: 'workSessions',
+  );
+
+  return (
+    activities: activities,
+    reflections: _indexByEntityId(reflections),
+    workSessions: _indexByEntityId(workSessions),
+  );
+}
+
+Map<String, String> _parseBackupV1Tasks(Map<String, dynamic> decoded) {
+  final out = <String, String>{};
+  final tasks = _asBackupStringList(decoded['tasks'] ?? [], key: 'tasks');
+  for (final tStr in tasks) {
+    final t = jsonDecode(tStr) as Map<String, dynamic>;
+    final id = t['id']?.toString();
+    if (id == null || id.isEmpty) {
+      throw const FormatException('عنصر النسخة الاحتياطية يفتقد حقل id.');
+    }
+    final act = {
+      'id': id,
+      'title': t['title'],
+      'description': t['description'],
+      'repetition': 'once',
+      'targetDate': t['date'],
+      'type': t['type'] ?? 'independent',
+      'linkedPrayer': t['linkedPrayer'],
+      'notificationsEnabled': t['notificationsEnabled'] ?? false,
+      'reminderHour': t['reminderHour'],
+      'reminderMinute': t['reminderMinute'],
+      'isMeasurable': false,
+      'createdAt': t['createdAt'],
+      'history': t['isCompleted'] == true
+          ? [
+              {'date': t['date'], 'isSkipped': false, 'progress': 1.0},
+            ]
+          : [],
+      'historyDates': t['isCompleted'] == true ? [t['date']] : [],
+      'orderIndex': t['orderIndex'] ?? 0,
+      'skippedDates': <String>[],
+    };
+    out[id] = jsonEncode(act);
+  }
+  return out;
+}
+
+Map<String, String> _parseBackupV1Habits(Map<String, dynamic> decoded) {
+  final out = <String, String>{};
+  final habits = _asBackupStringList(decoded['habits'] ?? [], key: 'habits');
+  for (final hStr in habits) {
+    final h = jsonDecode(hStr) as Map<String, dynamic>;
+    final id = h['id']?.toString();
+    if (id == null || id.isEmpty) {
+      throw const FormatException('عنصر النسخة الاحتياطية يفتقد حقل id.');
+    }
+    final history = h['history'] as List<dynamic>?;
+    final act = {
+      'id': id,
+      'title': h['title'],
+      'description': h['description'],
+      'repetition': 'daily',
+      'type': 'independent',
+      'linkedPrayer': h['anchorPrayer'],
+      'notificationsEnabled': h['notificationsEnabled'] ?? false,
+      'reminderHour': h['reminderHour'],
+      'reminderMinute': h['reminderMinute'],
+      'isMeasurable': h['isMeasurable'] ?? false,
+      'targetGoal': h['targetGoal'],
+      'goalUnit': h['goalUnit'],
+      'createdAt': h['createdAt'],
+      'history': h['history'] ?? [],
+      'historyDates': history?.map((e) => (e as Map)['date']).toList() ?? [],
+      'orderIndex': h['orderIndex'] ?? 0,
+      'skippedDates': h['skippedDates'] ?? <String>[],
+    };
+    out[id] = jsonEncode(act);
+  }
+  return out;
+}
+
+({
+  Map<String, String> activities,
+  Map<String, String> reflections,
+  Map<String, String> workSessions,
+}) _parseBackupV2(Map<String, dynamic> decoded) {
+  final activities = _asBackupStringList(
+    decoded['activities'] ?? [],
+    key: 'activities',
+  );
+  final reflections = _asBackupStringList(
+    decoded['reflections'] ?? [],
+    key: 'reflections',
+  );
+  final workSessions = _asBackupStringList(
+    decoded['workSessions'] ?? [],
+    key: 'workSessions',
+  );
+
+  return (
+    activities: _indexByEntityId(activities),
+    reflections: _indexByEntityId(reflections),
+    workSessions: _indexByEntityId(workSessions),
+  );
+}
+
+Map<String, String> _indexByEntityId(List<String> items) {
+  final out = <String, String>{};
+  for (final jsonStr in items) {
+    final map = jsonDecode(jsonStr) as Map<String, dynamic>;
+    final id = map['id']?.toString();
+    if (id == null || id.isEmpty) {
+      throw const FormatException('عنصر النسخة الاحتياطية يفتقد حقل id.');
+    }
+    out[id] = jsonStr;
+  }
+  return out;
+}
+
+List<String> _asBackupStringList(Object? source, {required String key}) {
+  if (source is! List) {
+    throw FormatException('$key يجب أن يكون قائمة.');
+  }
+  final out = <String>[];
+  for (final item in source) {
+    if (item is String) {
+      out.add(item);
+    } else if (item is Map || item is List) {
+      out.add(jsonEncode(item));
+    } else {
+      throw FormatException('$key يحتوي عنصرًا غير مدعوم.');
+    }
+  }
+  return out;
 }

@@ -1,4 +1,4 @@
-package com.example.al_ribat
+package com.mostafayasser.alribat
 
 import android.appwidget.AppWidgetManager
 import android.content.Context

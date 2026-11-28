@@ -1,4 +1,4 @@
-package com.example.al_ribat
+package com.mostafayasser.alribat
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 

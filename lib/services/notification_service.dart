@@ -12,16 +12,6 @@ import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
 import 'motivation_quotes.dart';
 
-part 'notification/notification_initialization.dart';
-part 'notification/notification_permissions.dart';
-part 'notification/notification_scheduling.dart';
-part 'notification/notification_prayers.dart';
-part 'notification/notification_prayer_details.dart';
-part 'notification/notification_activities.dart';
-part 'notification/notification_activity_weekly_daily.dart';
-part 'notification/notification_activity_once_monthly.dart';
-part 'notification/notification_focus.dart';
-
 class NotificationService {
   static const _activityChannelId = 'activity_reminders_v2';
   static const _prayerChannelId = 'prayer_reminders_v2';
@@ -113,4 +103,565 @@ class NotificationService {
     await _ready;
     await _plugin.cancel(_proactiveAiNotificationId);
   }
+}
+
+Future<void> _initializeNotifications(NotificationService service) async {
+  if (!NotificationService._notificationsSupported) return;
+  const android = AndroidInitializationSettings('@mipmap/ic_launcher');
+  const darwin = DarwinInitializationSettings(
+    requestAlertPermission: false,
+    requestBadgePermission: false,
+    requestSoundPermission: false,
+  );
+  const settings = InitializationSettings(
+    android: android,
+    iOS: darwin,
+    macOS: darwin,
+  );
+  await service._plugin.initialize(settings);
+
+  if (Platform.isAndroid) {
+    final androidPlugin = service._plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    if (androidPlugin != null) {
+      await androidPlugin.createNotificationChannel(
+        const AndroidNotificationChannel(
+          NotificationService._activityChannelId,
+          'تذكيرات الأنشطة والعادات',
+          description: 'تنبيهات لمواعيد أداء المهام والعادات والأنشطة.',
+          importance: Importance.max,
+          playSound: true,
+          enableVibration: true,
+        ),
+      );
+      await androidPlugin.createNotificationChannel(
+        const AndroidNotificationChannel(
+          NotificationService._prayerChannelId,
+          'تنبيهات اقتراب الصلاة',
+          description: 'تذكيرات بهدوء قبل دخول وقت الصلاة للاستعداد.',
+          importance: Importance.high,
+          playSound: true,
+          enableVibration: true,
+        ),
+      );
+      await androidPlugin.createNotificationChannel(
+        const AndroidNotificationChannel(
+          NotificationService._phaseChannelId,
+          'مراحل اليوم وأوقات الصلاة',
+          description: 'رسائل تحفيزية بعد الصلاة لتحديد أهداف المرحلة.',
+          importance: Importance.defaultImportance,
+        ),
+      );
+    }
+  }
+}
+
+Future<AndroidScheduleMode> _resolveAndroidScheduleMode(
+  NotificationService service,
+) async {
+  if (!Platform.isAndroid) {
+    return AndroidScheduleMode.exactAllowWhileIdle;
+  }
+  final android = service._plugin.resolvePlatformSpecificImplementation<
+      AndroidFlutterLocalNotificationsPlugin>();
+  try {
+    final status = await Permission.scheduleExactAlarm.status;
+    if (status.isGranted) {
+      return AndroidScheduleMode.exactAllowWhileIdle;
+    }
+    try {
+      final granted = await android?.requestExactAlarmsPermission();
+      if (granted == true) {
+        return AndroidScheduleMode.exactAllowWhileIdle;
+      }
+    } catch (_) {}
+    final req = await Permission.scheduleExactAlarm.request();
+    if (req.isGranted) {
+      return AndroidScheduleMode.exactAllowWhileIdle;
+    }
+  } catch (_) {}
+  return AndroidScheduleMode.inexactAllowWhileIdle;
+}
+
+Future<void> _ensureNotificationPermission(NotificationService service) async {
+  if (!NotificationService._notificationsSupported) return;
+  if (Platform.isAndroid) {
+    try {
+      final android = service._plugin.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
+      await android?.requestNotificationsPermission();
+    } catch (_) {}
+    try {
+      final status = await Permission.notification.status;
+      if (!status.isGranted) {
+        await Permission.notification.request();
+      }
+    } catch (_) {}
+  } else if (Platform.isIOS) {
+    try {
+      final ios = service._plugin.resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin>();
+      await ios?.requestPermissions(alert: true, badge: true, sound: true);
+    } catch (_) {}
+  }
+}
+
+Future<void> _cancelPendingWhere(
+  NotificationService service,
+  bool Function(int id) test,
+) async {
+  await service._ready;
+  final pending = await service._plugin.pendingNotificationRequests();
+  for (final request in pending) {
+    if (test(request.id)) {
+      await service._plugin.cancel(request.id);
+    }
+  }
+}
+
+tz.TZDateTime _nextDartWeekdayOccurrence(
+  int hour,
+  int minute,
+  int dartWeekday,
+) {
+  final now = tz.TZDateTime.now(tz.local);
+  for (var add = 0; add < 14; add++) {
+    final base = now.add(Duration(days: add));
+    final t = tz.TZDateTime(
+      tz.local,
+      base.year,
+      base.month,
+      base.day,
+      hour,
+      minute,
+    );
+    if (t.weekday == dartWeekday && t.isAfter(now)) {
+      return t;
+    }
+  }
+  return now.add(const Duration(days: 1));
+}
+
+Future<void> _zonedScheduleWithFallback({
+  required NotificationService service,
+  required int id,
+  required String title,
+  required String body,
+  required tz.TZDateTime when,
+  required NotificationDetails details,
+  DateTimeComponents? matchDateTimeComponents,
+}) async {
+  final primary = await _resolveAndroidScheduleMode(service);
+  final modes = <AndroidScheduleMode>[
+    primary,
+    if (primary != AndroidScheduleMode.inexactAllowWhileIdle)
+      AndroidScheduleMode.inexactAllowWhileIdle,
+  ];
+  Object? lastError;
+  for (final mode in modes) {
+    try {
+      await service._plugin.zonedSchedule(
+        id,
+        title,
+        body,
+        when,
+        details,
+        androidScheduleMode: mode,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
+        matchDateTimeComponents: matchDateTimeComponents,
+      );
+      return;
+    } catch (e, st) {
+      reportError('NotificationService', e, st);
+      lastError = e;
+    }
+  }
+  throw lastError ?? StateError('zonedSchedule failed for id=$id');
+}
+
+Future<void> _schedulePrayerNotifications(
+  NotificationService service,
+  List<PrayerTime> prayers,
+  AppSettings settings, {
+  PrayerTime? tomorrowFajr,
+  List<PrayerTime>? additionalPrayers,
+}) async {
+  if (!NotificationService._notificationsSupported) return;
+  await service._ready;
+  if (!settings.notificationsEnabled) {
+    await service._plugin.cancelAll();
+    return;
+  }
+  await _ensureNotificationPermission(service);
+
+  await _cancelPendingWhere(
+    service,
+    (id) => (id >= 1 && id <= 40) || (id >= 100 && id < 200),
+  );
+
+  final combinedPrayers = <PrayerTime>[
+    ...prayers,
+    if (tomorrowFajr != null) tomorrowFajr,
+    ...?additionalPrayers,
+  ];
+
+  // Deduplicate by identical phase and day
+  final seen = <String>{};
+  final uniquePrayers = <PrayerTime>[];
+  for (final p in combinedPrayers) {
+    final key = '${p.phase.name}_${p.time.year}_${p.time.month}_${p.time.day}';
+    if (seen.add(key)) {
+      uniquePrayers.add(p);
+    }
+  }
+
+  for (var i = 0; i < uniquePrayers.length; i++) {
+    final p = uniquePrayers[i];
+    final scheduled = p.time.subtract(
+      Duration(minutes: settings.focusLeadMinutes),
+    );
+    final afterPrayerPrompt = p.time.add(
+      Duration(minutes: settings.prayerSlotDurationMinutes),
+    );
+    if (scheduled.isBefore(DateTime.now()) &&
+        afterPrayerPrompt.isBefore(DateTime.now())) {
+      continue;
+    }
+
+    if (settings.focusModeEnabled) {
+      await _schedulePrayerLead(service, p, i, settings, scheduled);
+    }
+    if (settings.phasePromptsEnabled) {
+      await _schedulePhasePrompt(service, p, i, afterPrayerPrompt);
+    }
+  }
+}
+
+Future<void> _schedulePrayerLead(
+  NotificationService service,
+  PrayerTime p,
+  int i,
+  AppSettings settings,
+  DateTime scheduled,
+) async {
+  if (!scheduled.isAfter(DateTime.now())) return;
+  try {
+    await _zonedScheduleWithFallback(
+      service: service,
+      id: i + 1,
+      title: 'اقترب وقت ${p.phase.arabicName}',
+      body: settings.focusModeEnabled
+          ? 'وضع الهدوء مفعل. أنهِ ما لديك واستعد للصلاة.'
+          : 'استعد بهدوء للصلاة القادمة',
+      when: tz.TZDateTime.from(scheduled, tz.local),
+      details: const NotificationDetails(
+        android: AndroidNotificationDetails(
+          NotificationService._prayerChannelId,
+          'تنبيهات اقتراب الصلاة',
+          importance: Importance.high,
+          priority: Priority.high,
+          playSound: true,
+          enableVibration: true,
+        ),
+        iOS: DarwinNotificationDetails(
+          presentAlert: true,
+          presentBadge: true,
+          presentSound: true,
+        ),
+      ),
+    );
+  } catch (e, st) {
+    reportError('NotificationService', e, st);
+  }
+}
+
+Future<void> _schedulePhasePrompt(
+  NotificationService service,
+  PrayerTime p,
+  int i,
+  DateTime afterPrayerPrompt,
+) async {
+  if (!afterPrayerPrompt.isAfter(DateTime.now())) return;
+  try {
+    await _zonedScheduleWithFallback(
+      service: service,
+      id: 100 + i,
+      title: 'بدأت مرحلة ${p.phase.arabicName}',
+      body: 'ما المهمة أو النشاط الذي تريد إنجازه الآن؟',
+      when: tz.TZDateTime.from(afterPrayerPrompt, tz.local),
+      details: const NotificationDetails(
+        android: AndroidNotificationDetails(
+          NotificationService._phaseChannelId,
+          'مراحل اليوم وأوقات الصلاة',
+          importance: Importance.defaultImportance,
+          priority: Priority.defaultPriority,
+        ),
+        iOS: DarwinNotificationDetails(
+          presentAlert: true,
+          presentBadge: true,
+          presentSound: false,
+        ),
+      ),
+    );
+  } catch (e, st) {
+    reportError('NotificationService', e, st);
+  }
+}
+
+Future<void> _scheduleActivityNotifications(
+  NotificationService service,
+  List<ActivityItem> activities,
+  AppSettings settings,
+) async {
+  if (!NotificationService._notificationsSupported) return;
+  await service._ready;
+  await _cancelPendingWhere(service, (id) => id >= 2000 && id < 9900);
+
+  if (!settings.notificationsEnabled) {
+    return;
+  }
+  await _ensureNotificationPermission(service);
+
+  var nid = 2000;
+  final todayStr = DateFormat('yyyy-MM-dd').format(DateTime.now());
+
+  for (final act in activities) {
+    if (!act.notificationsEnabled ||
+        act.reminderHour == null ||
+        act.reminderMinute == null) {
+      continue;
+    }
+
+    final quote = MotivationQuotes.pickFor(act.id);
+    final bodyText =
+        '${act.description?.trim().isNotEmpty == true ? '${act.description} — ' : ''}$quote';
+
+    const activityDetails = NotificationDetails(
+      android: AndroidNotificationDetails(
+        NotificationService._activityChannelId,
+        'تذكيرات الأنشطة والعادات',
+        importance: Importance.max,
+        priority: Priority.high,
+        playSound: true,
+        enableVibration: true,
+      ),
+      iOS: DarwinNotificationDetails(
+        presentAlert: true,
+        presentBadge: true,
+        presentSound: true,
+      ),
+    );
+
+    if (act.repetition == ActivityRepetition.weekly) {
+      nid = await _scheduleWeeklyActivity(
+        service,
+        act,
+        nid,
+        bodyText,
+        activityDetails,
+      );
+    } else if (act.repetition == ActivityRepetition.daily) {
+      nid = await _scheduleDailyActivity(
+        service,
+        act,
+        nid,
+        bodyText,
+        activityDetails,
+        todayStr,
+      );
+    } else if (act.repetition == ActivityRepetition.once) {
+      nid = await _scheduleOnceActivity(
+        service,
+        act,
+        nid,
+        bodyText,
+        activityDetails,
+        todayStr,
+      );
+    } else {
+      nid = await _scheduleMonthlyActivity(
+        service,
+        act,
+        nid,
+        bodyText,
+        activityDetails,
+      );
+    }
+  }
+}
+
+Future<int> _scheduleWeeklyActivity(
+  NotificationService service,
+  ActivityItem act,
+  int nid,
+  String bodyText,
+  NotificationDetails activityDetails,
+) async {
+  for (final wd in act.repeatDays) {
+    if (nid >= 9899) break;
+    final when = _nextDartWeekdayOccurrence(
+      act.reminderHour!,
+      act.reminderMinute!,
+      wd,
+    );
+    try {
+      await _zonedScheduleWithFallback(
+        service: service,
+        id: nid,
+        title: 'موعد نشاطك: ${act.title}',
+        body: bodyText,
+        when: when,
+        details: activityDetails,
+        matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime,
+      );
+    } catch (e, st) {
+      reportError('NotificationService', e, st);
+    }
+    nid++;
+  }
+  return nid;
+}
+
+Future<int> _scheduleDailyActivity(
+  NotificationService service,
+  ActivityItem act,
+  int nid,
+  String bodyText,
+  NotificationDetails activityDetails,
+  String todayStr,
+) async {
+  final now = tz.TZDateTime.now(tz.local);
+  var when = tz.TZDateTime(
+    tz.local,
+    now.year,
+    now.month,
+    now.day,
+    act.reminderHour!,
+    act.reminderMinute!,
+  );
+  if (!when.isAfter(now) ||
+      act.isDoneOn(todayStr) ||
+      act.isSkippedOn(todayStr)) {
+    when = when.add(const Duration(days: 1));
+  }
+  try {
+    await _zonedScheduleWithFallback(
+      service: service,
+      id: nid,
+      title: 'موعد نشاطك: ${act.title}',
+      body: bodyText,
+      when: when,
+      details: activityDetails,
+      matchDateTimeComponents: DateTimeComponents.time,
+    );
+  } catch (e, st) {
+    reportError('NotificationService', e, st);
+  }
+  return nid + 1;
+}
+
+Future<int> _scheduleOnceActivity(
+  NotificationService service,
+  ActivityItem act,
+  int nid,
+  String bodyText,
+  NotificationDetails activityDetails,
+  String todayStr,
+) async {
+  if (act.isDoneOn(todayStr) || act.isSkippedOn(todayStr)) {
+    return nid;
+  }
+  final target = act.targetDate;
+  if (target == null || target != todayStr) return nid;
+  final now = tz.TZDateTime.now(tz.local);
+  final when = tz.TZDateTime(
+    tz.local,
+    now.year,
+    now.month,
+    now.day,
+    act.reminderHour!,
+    act.reminderMinute!,
+  );
+  if (when.isAfter(now)) {
+    try {
+      await _zonedScheduleWithFallback(
+        service: service,
+        id: nid,
+        title: 'موعد نشاطك: ${act.title}',
+        body: bodyText,
+        when: when,
+        details: activityDetails,
+      );
+    } catch (e, st) {
+      reportError('NotificationService', e, st);
+    }
+    nid++;
+  }
+  return nid;
+}
+
+Future<int> _scheduleMonthlyActivity(
+  NotificationService service,
+  ActivityItem act,
+  int nid,
+  String bodyText,
+  NotificationDetails activityDetails,
+) async {
+  final tzNow = tz.TZDateTime.now(tz.local);
+  if (!act.repeatDays.contains(tzNow.day)) return nid;
+  var when = tz.TZDateTime(
+    tz.local,
+    tzNow.year,
+    tzNow.month,
+    tzNow.day,
+    act.reminderHour!,
+    act.reminderMinute!,
+  );
+  if (when.isAfter(tzNow)) {
+    try {
+      await _zonedScheduleWithFallback(
+        service: service,
+        id: nid,
+        title: 'موعد نشاطك: ${act.title}',
+        body: bodyText,
+        when: when,
+        details: activityDetails,
+        matchDateTimeComponents: DateTimeComponents.dayOfMonthAndTime,
+      );
+    } catch (e, st) {
+      reportError('NotificationService', e, st);
+    }
+    nid++;
+  }
+  return nid;
+}
+
+Future<void> _showFocusSessionComplete(
+  NotificationService service, {
+  required String sessionTitle,
+  required String body,
+}) async {
+  if (!NotificationService._notificationsSupported) return;
+  await service._ready;
+  await service._plugin.show(
+    NotificationService._focusCompleteNotificationId,
+    'انتهت جلسة التركيز',
+    '$sessionTitle\n$body',
+    const NotificationDetails(
+      android: AndroidNotificationDetails(
+        NotificationService._focusChannelId,
+        'انتهاء جلسة التركيز',
+        importance: Importance.max,
+        priority: Priority.high,
+        playSound: true,
+        enableVibration: true,
+      ),
+      iOS: DarwinNotificationDetails(
+        presentAlert: true,
+        presentBadge: true,
+        presentSound: true,
+      ),
+    ),
+  );
 }

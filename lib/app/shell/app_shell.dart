@@ -1,16 +1,7 @@
-import 'dart:io';
-
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:geolocator/geolocator.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 
-import 'package:al_ribat/application/providers.dart';
-import 'package:al_ribat/core/errors/error_reporter.dart';
-import 'package:al_ribat/core/ui_feedback.dart';
-import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/features/focus/application/active_focus_notifier.dart';
 import 'package:al_ribat/features/focus/domain/work_session_item.dart';
 import 'package:al_ribat/features/focus/presentation/widgets/focus_completion_sheet.dart';
@@ -20,9 +11,8 @@ import 'package:al_ribat/features/reflections/presentation/reflection_history_sc
 import 'package:al_ribat/features/home/presentation/home_screen.dart';
 import 'package:al_ribat/features/projects/projects.dart';
 import 'package:al_ribat/features/settings/presentation/settings_screen.dart';
-import 'package:al_ribat/features/prayer/presentation/widgets/manual_location_dialog.dart';
 
-part 'app_shell_location_dialog.dart';
+import 'app_shell_location_dialog.dart';
 
 class AppShell extends ConsumerStatefulWidget {
   const AppShell({super.key});
@@ -61,7 +51,7 @@ class _AppShellState extends ConsumerState<AppShell>
 
   Future<void> _maybeAskLocationMode() async {
     if (!mounted) return;
-    await _showLocationModeDialog(context, ref);
+    await showLocationModeDialog(context, ref);
   }
 
   @override

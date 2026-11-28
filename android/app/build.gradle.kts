@@ -16,7 +16,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.example.al_ribat"
+    namespace = "com.mostafayasser.alribat"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
