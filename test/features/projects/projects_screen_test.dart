@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/theme/app_theme.dart';
-import 'package:al_ribat/domain/entities/activity_item.dart';
-import 'package:al_ribat/domain/repositories/activity_repository.dart';
+import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/features/activities/domain/activity_repository.dart';
 import 'package:al_ribat/features/projects/presentation/project_details_screen.dart';
 import 'package:al_ribat/features/projects/presentation/projects_screen.dart';
 import 'package:flutter/material.dart';

@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../application/providers.dart';
 import '../../../../core/security/app_security.dart';
 import '../../../../core/ui_feedback.dart';
-import '../../../../domain/entities/app_settings.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'settings_ui_components.dart';
 
 /// Shows a frosted Apple/Telegram-style dialog to set, change, or remove

@@ -1,8 +1,8 @@
 import 'dart:io';
 
-import 'package:al_ribat/data/models/app_settings_model.dart';
-import 'package:al_ribat/data/repositories/settings_repository_impl.dart';
-import 'package:al_ribat/domain/entities/app_settings.dart';
+import 'package:al_ribat/features/settings/data/app_settings_model.dart';
+import 'package:al_ribat/features/settings/data/settings_repository_impl.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 

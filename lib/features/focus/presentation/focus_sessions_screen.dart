@@ -5,8 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/application/providers.dart';
-import 'package:al_ribat/domain/entities/prayer_schedule.dart';
-import 'package:al_ribat/domain/entities/prayer_time.dart';
+import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
+import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
 import 'package:al_ribat/services/motivation_quotes.dart';

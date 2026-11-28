@@ -7,9 +7,9 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../core/constants/prayer_phase.dart';
-import '../domain/entities/activity_item.dart';
-import '../domain/entities/app_settings.dart';
-import '../domain/entities/prayer_time.dart';
+import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
 import 'motivation_quotes.dart';
 
 part 'notification/notification_initialization.dart';

@@ -8,8 +8,8 @@ import 'package:al_ribat/core/widgets/arabic_time_picker.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
 import 'package:al_ribat/features/projects/presentation/widgets/anchored_popover.dart';
-import 'package:al_ribat/presentation/widgets/activity_add_progress_sheet.dart';
-import 'package:al_ribat/presentation/widgets/add_activity_sheet.dart';
+import 'package:al_ribat/features/activities/presentation/widgets/activity_add_progress_sheet.dart';
+import 'package:al_ribat/features/activities/presentation/widgets/add_activity_sheet.dart';
 
 class ActivityActionTile extends StatelessWidget {
   const ActivityActionTile({

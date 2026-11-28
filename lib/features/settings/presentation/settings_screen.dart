@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../application/providers.dart';
 import '../../../core/app_startup.dart';
 import '../../../core/security/app_security.dart';
-import '../../../domain/entities/app_settings.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import '../../../services/cloud_sync_service.dart';
 import '../../ai_assistant/presentation/ai_settings_page.dart';
 import 'pages/about_app_screen.dart';

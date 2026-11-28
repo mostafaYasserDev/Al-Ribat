@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:al_ribat/domain/entities/app_settings.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/services/backup/local_auto_backup_service.dart';
 import 'package:al_ribat/services/backup_export_service.dart';
 import 'package:flutter_test/flutter_test.dart';

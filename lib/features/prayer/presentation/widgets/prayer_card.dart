@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import 'package:al_ribat/core/arabic_duration.dart';
-import 'package:al_ribat/domain/entities/activity_item.dart';
+import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
-import 'package:al_ribat/presentation/widgets/activity_action_tile.dart';
+import 'package:al_ribat/features/activities/presentation/widgets/activity_action_tile.dart';
 
 class PrayerCard extends StatelessWidget {
   const PrayerCard({

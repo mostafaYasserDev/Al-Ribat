@@ -1,11 +1,11 @@
 import 'dart:io';
 
 import 'package:al_ribat/core/constants/prayer_phase.dart';
-import 'package:al_ribat/domain/entities/activity_item.dart';
-import 'package:al_ribat/domain/entities/prayer_schedule.dart';
-import 'package:al_ribat/domain/entities/prayer_time.dart';
-import 'package:al_ribat/domain/entities/reflection_entry.dart';
-import 'package:al_ribat/domain/entities/work_session_item.dart';
+import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
+import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
+import 'package:al_ribat/features/reflections/domain/reflection_entry.dart';
+import 'package:al_ribat/features/focus/domain/work_session_item.dart';
 import 'package:al_ribat/features/ai_assistant/application/ai_proactive_engine.dart';
 import 'package:al_ribat/features/ai_assistant/application/ai_providers.dart';
 import 'package:al_ribat/features/ai_assistant/data/ai_conversation_hive_repo.dart';

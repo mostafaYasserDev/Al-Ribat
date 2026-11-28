@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_icons.dart';
-import '../../../domain/entities/activity_item.dart';
+import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import '../data/project_metadata_service.dart';
 
 class ProjectAggregate {

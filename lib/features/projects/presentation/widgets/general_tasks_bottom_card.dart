@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'package:al_ribat/domain/entities/activity_item.dart';
+import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'project_task_tile.dart';
 
 class GeneralTasksBottomCard extends StatefulWidget {

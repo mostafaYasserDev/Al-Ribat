@@ -1,4 +1,4 @@
-import 'package:al_ribat/domain/entities/app_settings.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/features/prayer/domain/location_prayer_defaults.dart';
 import 'package:flutter_test/flutter_test.dart';
 

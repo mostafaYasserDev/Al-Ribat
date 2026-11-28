@@ -14,7 +14,7 @@ import 'package:al_ribat/features/projects/domain/project_aggregate.dart';
 import 'package:al_ribat/features/projects/presentation/widgets/anchored_popover.dart';
 import 'package:al_ribat/features/projects/presentation/widgets/new_project_dialog.dart';
 import 'package:al_ribat/features/reflections/presentation/widgets/apple_morph_route.dart';
-import 'package:al_ribat/presentation/widgets/templates_sheet.dart';
+import 'package:al_ribat/features/activities/presentation/widgets/templates_sheet.dart';
 
 class AddActivitySheet extends ConsumerStatefulWidget {
   const AddActivitySheet({

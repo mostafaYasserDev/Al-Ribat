@@ -9,7 +9,7 @@ import 'package:geolocator/geolocator.dart';
 import '../../../../application/providers.dart';
 import '../../../../core/errors/error_reporter.dart';
 import '../../../../core/ui_feedback.dart';
-import '../../../../domain/entities/app_settings.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import '../../../prayer/data/location_search_service.dart';
 import '../../../prayer/data/prayer_repository_impl.dart';
 import '../../../prayer/domain/location_prayer_defaults.dart';

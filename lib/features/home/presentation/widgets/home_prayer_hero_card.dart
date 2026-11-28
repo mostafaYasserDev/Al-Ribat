@@ -4,9 +4,9 @@ import 'package:intl/intl.dart' show DateFormat;
 
 import '../../../../core/arabic_duration.dart';
 import '../../../../core/constants/prayer_phase.dart';
-import '../../../../domain/entities/activity_item.dart';
-import '../../../../domain/entities/prayer_schedule.dart';
-import '../../../../domain/entities/prayer_time.dart';
+import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
+import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
 
 /// Distinct icon & signature color for each prayer phase.
 ({IconData icon, Color color}) prayerPhaseVisual(PrayerPhase phase) {

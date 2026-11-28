@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
 
-import '../domain/entities/activity_item.dart';
+import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'constants/prayer_phase.dart';
 
 /// Returns whether [activity] should appear on [date] (past, today, or future).

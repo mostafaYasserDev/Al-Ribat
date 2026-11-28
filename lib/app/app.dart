@@ -3,11 +3,11 @@ import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../application/providers.dart';
-import '../domain/entities/app_settings.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import '../core/theme/app_theme.dart';
 import '../features/ai_assistant/presentation/widgets/ai_download_floating_pill.dart';
-import '../presentation/shell/app_shell.dart';
-import '../presentation/widgets/app_lock_wrapper.dart';
+import 'package:al_ribat/app/shell/app_shell.dart';
+import 'package:al_ribat/features/settings/presentation/widgets/app_lock_wrapper.dart';
 
 class AlRibatApp extends ConsumerWidget {
   const AlRibatApp({super.key});

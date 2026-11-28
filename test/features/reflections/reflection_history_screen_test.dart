@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/theme/app_theme.dart';
-import 'package:al_ribat/domain/entities/reflection_entry.dart';
-import 'package:al_ribat/domain/repositories/reflection_repository.dart';
+import 'package:al_ribat/features/reflections/domain/reflection_entry.dart';
+import 'package:al_ribat/features/reflections/domain/reflection_repository.dart';
 import 'package:al_ribat/features/reflections/presentation/reflection_editor_screen.dart';
 import 'package:al_ribat/features/reflections/presentation/reflection_history_screen.dart';
 import 'package:al_ribat/features/reflections/presentation/widgets/reflection_quick_compose_card.dart';

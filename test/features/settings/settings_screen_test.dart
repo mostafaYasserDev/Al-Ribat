@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/theme/app_theme.dart';
-import 'package:al_ribat/domain/entities/app_settings.dart';
-import 'package:al_ribat/domain/repositories/settings_repository.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/features/settings/domain/settings_repository.dart';
 import 'package:al_ribat/features/settings/presentation/pages/notifications_timing_settings_page.dart';
 import 'package:al_ribat/features/settings/presentation/pages/prayer_location_settings_page.dart';
 import 'package:al_ribat/features/settings/presentation/settings_screen.dart';

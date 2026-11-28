@@ -8,7 +8,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../../../../application/providers.dart';
 import '../../../../core/ui_feedback.dart';
-import '../../../../domain/entities/app_settings.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import '../../../../services/app_permissions.dart';
 import '../widgets/settings_ui_components.dart';
 

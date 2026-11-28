@@ -1,4 +1,4 @@
-import 'package:al_ribat/domain/entities/app_settings.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'prayer_schedule.dart';
 import 'prayer_time.dart';
 

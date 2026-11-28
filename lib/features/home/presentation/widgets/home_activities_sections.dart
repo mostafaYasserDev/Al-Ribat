@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../application/providers.dart';
 import '../../../../core/activity_schedule.dart';
 import '../../../../core/constants/prayer_phase.dart';
-import '../../../../domain/entities/activity_item.dart';
-import '../../../../presentation/widgets/activity_action_tile.dart';
+import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/features/activities/presentation/widgets/activity_action_tile.dart';
 import 'home_prayer_hero_card.dart';
 
 class HomePhaseActivitiesSection extends StatelessWidget {

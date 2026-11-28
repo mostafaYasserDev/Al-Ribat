@@ -7,7 +7,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:hive/hive.dart';
 
 import 'package:al_ribat/core/errors/error_reporter.dart';
-import 'package:al_ribat/domain/entities/app_settings.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'location_search_service.dart';
 import '../domain/prayer_phase.dart';
 import '../domain/prayer_repository.dart';

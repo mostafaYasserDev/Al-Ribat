@@ -1,6 +1,6 @@
 import 'constants/prayer_phase.dart';
-import '../domain/entities/prayer_schedule.dart';
-import '../domain/entities/prayer_time.dart';
+import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
+import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
 
 class ArabicTimeFormatter {
   const ArabicTimeFormatter._();

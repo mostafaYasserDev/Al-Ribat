@@ -1,8 +1,8 @@
 import 'package:al_ribat/core/constants/prayer_phase.dart';
-import 'package:al_ribat/domain/entities/activity_item.dart';
-import 'package:al_ribat/domain/entities/app_settings.dart';
-import 'package:al_ribat/domain/entities/prayer_schedule.dart';
-import 'package:al_ribat/domain/entities/prayer_time.dart';
+import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
+import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
 import 'package:al_ribat/services/calendar/ics_export_service.dart';
 import 'package:al_ribat/services/google/google_drive_backup_service.dart';
 import 'package:flutter_test/flutter_test.dart';

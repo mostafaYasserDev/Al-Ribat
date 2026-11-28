@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:al_ribat/domain/entities/activity_item.dart';
+import 'package:al_ribat/features/activities/domain/activity_item.dart';
 
 void main() {
   group('ActivityItem Unit Tests', () {

@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:timezone/timezone.dart' as tz;
 
-import '../../domain/entities/activity_item.dart';
-import '../../domain/entities/app_settings.dart';
-import '../../domain/entities/prayer_schedule.dart';
+import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import '../google/google_account_service.dart';
 import 'ics_export_service.dart';
 

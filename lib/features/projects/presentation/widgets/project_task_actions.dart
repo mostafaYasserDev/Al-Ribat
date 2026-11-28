@@ -4,9 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
-import 'package:al_ribat/domain/entities/activity_item.dart';
-import 'package:al_ribat/presentation/widgets/activity_add_progress_sheet.dart';
-import 'package:al_ribat/presentation/widgets/add_activity_sheet.dart';
+import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/features/activities/presentation/widgets/activity_add_progress_sheet.dart';
+import 'package:al_ribat/features/activities/presentation/widgets/add_activity_sheet.dart';
 import 'project_task_details_dialog.dart';
 
 class ProjectTaskActions {
