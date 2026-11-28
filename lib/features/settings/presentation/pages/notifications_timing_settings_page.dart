@@ -407,7 +407,30 @@ class _NotificationsTimingSettingsPageState
                         subtitle:
                             'مهم لأجهزة Xiaomi وHuawei وOppo لضمان وصول تنبيهات الصلاة في وقتها',
                         onTap: () async {
-                          await openAppSettings();
+                          if (kIsWeb ||
+                              (!Platform.isAndroid && !Platform.isIOS)) {
+                            appSnack(
+                              context,
+                              'إعدادات توفير البطارية متاحة على أجهزة الهاتف (Android / iOS).',
+                            );
+                            return;
+                          }
+                          try {
+                            final opened = await openAppSettings();
+                            if (!opened && context.mounted) {
+                              appSnack(
+                                context,
+                                'تعذر فتح إعدادات التطبيق. افتحها يدوياً من إعدادات الجهاز.',
+                              );
+                            }
+                          } catch (_) {
+                            if (context.mounted) {
+                              appSnack(
+                                context,
+                                'تعذر فتح إعدادات التطبيق على هذا الجهاز.',
+                              );
+                            }
+                          }
                         },
                       ),
                     ],
