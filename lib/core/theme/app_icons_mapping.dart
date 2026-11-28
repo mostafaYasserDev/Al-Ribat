@@ -1,7 +1,9 @@
-part of 'app_icons.dart';
+import 'package:flutter/material.dart';
+
+import 'app_icons.dart';
 
 /// Deduplicated, Arabic-searchable icon catalog (64 distinct icons).
-const List<AppIconEntry> _iconCatalog = [
+const List<AppIconEntry> iconCatalog = [
   // العبادات والروحانيات
   AppIconEntry(
     key: 'mosque',
@@ -460,7 +462,7 @@ const List<AppIconEntry> _iconCatalog = [
 ];
 
 final Map<String, IconData> _iconMap = {
-  for (final e in _iconCatalog) e.key: e.icon,
+  for (final e in iconCatalog) e.key: e.icon,
   // Legacy aliases kept for backward compatibility with stored records
   'light_mode': Icons.light_mode_rounded,
   'nightlight_round': Icons.nightlight_round,
@@ -468,7 +470,7 @@ final Map<String, IconData> _iconMap = {
   'accessibility': Icons.accessibility_new_rounded,
 };
 
-IconData _iconForName(String? name) {
+IconData iconForName(String? name) {
   if (name == null || name.isEmpty) return Icons.task_alt_rounded;
   return _iconMap[name] ?? Icons.task_alt_rounded;
 }

@@ -1,6 +1,7 @@
-part of 'app_theme.dart';
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
-ThemeData _buildDarkTheme() {
+ThemeData buildDarkTheme() {
   const base = Color(0xFF0D1321);
   const accent = Color(0xFF76C893);
   const card = Color(0xFF111B2E);

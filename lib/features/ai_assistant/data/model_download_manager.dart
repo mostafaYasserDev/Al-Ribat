@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../../core/errors/app_failure.dart';
@@ -50,7 +51,8 @@ class ModelDownloadManager {
     return dir;
   }
 
-  Future<bool> _isValidGgufFile(File file, LocalModelSpec spec) async {
+  @visibleForTesting
+  Future<bool> isValidGgufFile(File file, LocalModelSpec spec) async {
     if (!await file.exists()) return false;
     final len = await file.length();
     final minBytes = (spec.sizeMb * 0.80 * 1024 * 1024).round();
@@ -174,7 +176,7 @@ class ModelDownloadManager {
         return;
       }
 
-      if (!await _isValidGgufFile(partFile, spec)) {
+      if (!await isValidGgufFile(partFile, spec)) {
         if (await partFile.exists()) await partFile.delete();
         yield const ModelDownloadProgress(
           status: ModelDownloadStatus.error,

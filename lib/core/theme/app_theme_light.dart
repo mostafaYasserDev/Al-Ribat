@@ -1,6 +1,7 @@
-part of 'app_theme.dart';
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
-ThemeData _buildLightTheme() {
+ThemeData buildLightTheme() {
   const surface = Color(0xFFF2F4F3);
   const card = Color(0xFFFFFFFF);
   const primary = Color(0xFF1F6F4A);

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-part 'app_icons_mapping.dart';
+import 'app_icons_mapping.dart';
 
 /// Metadata for a single selectable icon in the app catalog.
 class AppIconEntry {
@@ -31,10 +31,10 @@ class AppIconEntry {
 class AppIcons {
   const AppIcons._();
 
-  static List<AppIconEntry> get catalog => _iconCatalog;
+  static List<AppIconEntry> get catalog => iconCatalog;
 
   static List<AppIconEntry> search(String query, {String? category}) {
-    return _iconCatalog.where((entry) {
+    return iconCatalog.where((entry) {
       if (category != null &&
           category.isNotEmpty &&
           entry.category != category) {
@@ -46,13 +46,13 @@ class AppIcons {
 
   static AppIconEntry? entryFor(String? name) {
     if (name == null || name.isEmpty) return null;
-    for (final entry in _iconCatalog) {
+    for (final entry in iconCatalog) {
       if (entry.key == name) return entry;
     }
     return null;
   }
 
-  static IconData getIconData(String? name) => _iconForName(name);
+  static IconData getIconData(String? name) => iconForName(name);
 
   static Color? parseColor(String? hex) {
     if (hex == null || hex.isEmpty) return null;

@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+
 import '../../../core/errors/app_failure.dart';
 import '../domain/ai_message.dart';
 import '../domain/ai_provider_config.dart';
@@ -13,6 +15,27 @@ class GroqClient {
       Uri.parse('https://api.groq.com/openai/v1/chat/completions');
 
   final HttpClient? _httpClient;
+
+  @visibleForTesting
+  static List<Map<String, String>> buildRequestMessages({
+    required String systemPrompt,
+    required List<AiMessage> history,
+  }) {
+    final validHistory =
+        history.where((m) => !m.isError && m.role != AiRole.system).toList();
+    final recentHistory = validHistory.length > 16
+        ? validHistory.sublist(validHistory.length - 16)
+        : validHistory;
+    return [
+      {'role': 'system', 'content': systemPrompt},
+      ...recentHistory.map(
+        (m) => {
+          'role': m.role == AiRole.user ? 'user' : 'assistant',
+          'content': m.content,
+        },
+      ),
+    ];
+  }
 
   Stream<String> streamChat({
     required String apiKey,
@@ -34,26 +57,15 @@ class GroqClient {
       req.headers.set(HttpHeaders.contentTypeHeader, 'application/json');
       req.headers.set(HttpHeaders.authorizationHeader, 'Bearer $trimmedKey');
 
-      final validHistory =
-          history.where((m) => !m.isError && m.role != AiRole.system).toList();
-      final recentHistory = validHistory.length > 16
-          ? validHistory.sublist(validHistory.length - 16)
-          : validHistory;
-
       final payload = <String, dynamic>{
         'model': model,
         'stream': true,
         'temperature': 0.7,
         'max_tokens': 1024,
-        'messages': [
-          {'role': 'system', 'content': systemPrompt},
-          ...recentHistory.map(
-            (m) => {
-              'role': m.role == AiRole.user ? 'user' : 'assistant',
-              'content': m.content,
-            },
-          ),
-        ],
+        'messages': buildRequestMessages(
+          systemPrompt: systemPrompt,
+          history: history,
+        ),
       };
 
       req.add(utf8.encode(jsonEncode(payload)));

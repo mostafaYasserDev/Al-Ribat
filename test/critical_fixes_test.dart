@@ -1,11 +1,20 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:al_ribat/core/errors/app_failure.dart';
+import 'package:al_ribat/features/activities/application/activities_notifier.dart';
 import 'package:al_ribat/features/activities/data/activity_item_model.dart';
 import 'package:al_ribat/features/activities/data/activity_repository_impl.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/features/ai_assistant/application/ai_tool_executor.dart';
 import 'package:al_ribat/features/ai_assistant/data/ai_settings_hive_repo.dart';
+import 'package:al_ribat/features/ai_assistant/data/groq_client.dart';
+import 'package:al_ribat/features/ai_assistant/data/model_download_manager.dart';
+import 'package:al_ribat/features/ai_assistant/domain/ai_local_model_spec.dart';
+import 'package:al_ribat/features/ai_assistant/domain/ai_message.dart';
 import 'package:al_ribat/features/ai_assistant/domain/ai_provider_config.dart';
+import 'package:al_ribat/features/ai_assistant/domain/ai_tool_call.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:al_ribat/features/focus/data/work_session_item_model.dart';
 import 'package:al_ribat/features/focus/data/work_session_repository_impl.dart';
 import 'package:al_ribat/features/focus/domain/work_session_item.dart';
@@ -144,5 +153,92 @@ void main() {
 
     final loaded = repo.loadConfig();
     expect(loaded.groqApiKey, 'gsk_secret_12345');
+  });
+
+  test('GroqClient.buildRequestMessages sends most recent 16 messages', () {
+    final now = DateTime(2026, 11, 28, 12, 0);
+    final history = List.generate(
+      25,
+      (i) => AiMessage(
+        id: 'm_$i',
+        role: i.isEven ? AiRole.user : AiRole.assistant,
+        content: 'msg_$i',
+        createdAt: now.add(Duration(minutes: i)),
+      ),
+    );
+
+    final msgs = GroqClient.buildRequestMessages(
+      systemPrompt: 'sys',
+      history: history,
+    );
+    // 1 system + 16 most recent messages (msg_9..msg_24)
+    expect(msgs.length, 17);
+    expect(msgs.first['role'], 'system');
+    expect(msgs[1]['content'], 'msg_9');
+    expect(msgs.last['content'], 'msg_24');
+  });
+
+  test(
+      'ModelDownloadManager.isValidGgufFile rejects invalid or truncated files',
+      () async {
+    final manager = ModelDownloadManager(baseDirProvider: () async => tempDir);
+    final spec = LocalModelSpec.catalog.first;
+
+    final htmlErrorFile = File('${tempDir.path}/bad.gguf')
+      ..writeAsStringSync('<html>404 Not Found</html>');
+    expect(await manager.isValidGgufFile(htmlErrorFile, spec), false);
+
+    final tinyGgufFile = File('${tempDir.path}/tiny.gguf')
+      ..writeAsBytesSync([0x47, 0x47, 0x55, 0x46, 0x01, 0x02]);
+    expect(await manager.isValidGgufFile(tinyGgufFile, spec), false);
+  });
+
+  test(
+      'AiToolExecutor requires exact title for delete and rejects ambiguous edit',
+      () async {
+    final now = DateTime(2026, 11, 28, 12, 0);
+    await activitiesBox.put(
+      'a1',
+      ActivityItemModel.fromEntity(
+        ActivityItem(id: 'a1', title: 'قراءة القرآن', createdAt: now),
+      ).toJson(),
+    );
+    await activitiesBox.put(
+      'a2',
+      ActivityItemModel.fromEntity(
+        ActivityItem(id: 'a2', title: 'قراءة كتاب', createdAt: now),
+      ).toJson(),
+    );
+
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    await container.read(activitiesProvider.future);
+
+    late Ref capturedRef;
+    final probe = Provider((ref) {
+      capturedRef = ref;
+      return null;
+    });
+    container.read(probe);
+
+    const executor = AiToolExecutor();
+
+    // Partial title delete must fail
+    await expectLater(
+      executor.execute(
+        capturedRef,
+        const DeleteActivityToolCall(targetTitle: 'قراءة'),
+      ),
+      throwsA(isA<ValidationFailure>()),
+    );
+
+    // Ambiguous partial title edit must fail
+    await expectLater(
+      executor.execute(
+        capturedRef,
+        const EditActivityToolCall(targetTitle: 'قراءة', newTitle: 'مراجعة'),
+      ),
+      throwsA(isA<ValidationFailure>()),
+    );
   });
 }
