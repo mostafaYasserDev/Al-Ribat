@@ -1,14 +1,16 @@
 part of '../backup_export_service.dart';
 
-Future<void> _restoreBackupV1Tasks(
-  Map<String, dynamic> decoded,
-  Box<String> activitiesBox,
-) async {
+Map<String, String> _parseBackupV1Tasks(Map<String, dynamic> decoded) {
+  final out = <String, String>{};
   final tasks = _asBackupStringList(decoded['tasks'] ?? [], key: 'tasks');
   for (final tStr in tasks) {
     final t = jsonDecode(tStr) as Map<String, dynamic>;
+    final id = t['id']?.toString();
+    if (id == null || id.isEmpty) {
+      throw const FormatException('عنصر النسخة الاحتياطية يفتقد حقل id.');
+    }
     final act = {
-      'id': t['id'],
+      'id': id,
       'title': t['title'],
       'description': t['description'],
       'repetition': 'once',
@@ -29,6 +31,7 @@ Future<void> _restoreBackupV1Tasks(
       'orderIndex': t['orderIndex'] ?? 0,
       'skippedDates': <String>[],
     };
-    await _putBackupByEntityId(activitiesBox, jsonEncode(act));
+    out[id] = jsonEncode(act);
   }
+  return out;
 }

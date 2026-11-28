@@ -6,14 +6,24 @@ import '../domain/ai_permissions.dart';
 import '../domain/ai_provider_config.dart';
 
 class AiSettingsHiveRepo {
-  AiSettingsHiveRepo(this._box);
+  AiSettingsHiveRepo(this._box, {Box<String>? secretsBox})
+      : _secretsBox = secretsBox;
 
   final Box<String> _box;
+  final Box<String>? _secretsBox;
 
   static const _configKey = 'ai_provider_config_v1';
+  static const _apiKeySecretKey = 'ai_groq_api_key_v1';
   static const _legacyPermissionsKey = 'ai_permissions_v1';
   static const _cloudPermissionsKey = 'ai_permissions_cloud_v1';
   static const _localPermissionsKey = 'ai_permissions_local_v1';
+
+  Box<String>? get _resolvedSecretsBox {
+    if (_secretsBox != null) return _secretsBox;
+    return Hive.isBoxOpen('ai_secrets_box')
+        ? Hive.box<String>('ai_secrets_box')
+        : null;
+  }
 
   AiProviderConfig loadConfig() {
     final raw = _box.get(_configKey);
@@ -21,14 +31,39 @@ class AiSettingsHiveRepo {
     try {
       final decoded = jsonDecode(raw);
       if (decoded is Map<String, dynamic>) {
-        return AiProviderConfig.fromJson(decoded);
+        var config = AiProviderConfig.fromJson(decoded);
+        final secrets = _resolvedSecretsBox;
+        if (secrets != null) {
+          final secretKey = secrets.get(_apiKeySecretKey);
+          if (secretKey != null && secretKey.isNotEmpty) {
+            config = config.copyWith(groqApiKey: secretKey);
+          } else if (config.groqApiKey != null &&
+              config.groqApiKey!.isNotEmpty) {
+            // Migrate plaintext key from meta_box into encrypted ai_secrets_box.
+            secrets.put(_apiKeySecretKey, config.groqApiKey!);
+            final scrubbed = config.toJson()..remove('groqApiKey');
+            _box.put(_configKey, jsonEncode(scrubbed));
+          }
+        }
+        return config;
       }
     } catch (_) {}
     return const AiProviderConfig();
   }
 
   Future<void> saveConfig(AiProviderConfig config) async {
-    await _box.put(_configKey, jsonEncode(config.toJson()));
+    final secrets = _resolvedSecretsBox;
+    final json = config.toJson();
+    if (secrets != null) {
+      final key = config.groqApiKey?.trim();
+      if (key == null || key.isEmpty) {
+        await secrets.delete(_apiKeySecretKey);
+      } else {
+        await secrets.put(_apiKeySecretKey, key);
+      }
+      json.remove('groqApiKey');
+    }
+    await _box.put(_configKey, jsonEncode(json));
   }
 
   AiPermissions loadPermissions(

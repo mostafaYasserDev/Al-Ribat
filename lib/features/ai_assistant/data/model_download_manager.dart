@@ -50,6 +50,31 @@ class ModelDownloadManager {
     return dir;
   }
 
+  Future<bool> _isValidGgufFile(File file, LocalModelSpec spec) async {
+    if (!await file.exists()) return false;
+    final len = await file.length();
+    final minBytes = (spec.sizeMb * 0.80 * 1024 * 1024).round();
+    if (len < minBytes && len < 1024) return false;
+    // Verify GGUF magic header ('GGUF' = 0x47 0x47 0x55 0x46) when file is non-trivial.
+    if (len >= 4) {
+      final raf = await file.open();
+      try {
+        final header = await raf.read(4);
+        if (header.length == 4 &&
+            header[0] == 0x47 &&
+            header[1] == 0x47 &&
+            header[2] == 0x55 &&
+            header[3] == 0x46) {
+          return len >= minBytes;
+        }
+        return false;
+      } finally {
+        await raf.close();
+      }
+    }
+    return false;
+  }
+
   Future<String?> getDownloadedModelPath(LocalModelSpec spec) async {
     final dir = await _modelsDir();
     final file = File('${dir.path}/${spec.fileName}');
@@ -139,6 +164,25 @@ class ModelDownloadManager {
       await activeSink.flush();
       await activeSink.close();
       sink = null;
+
+      if (res.contentLength > 0 && received != res.contentLength) {
+        if (await partFile.exists()) await partFile.delete();
+        yield const ModelDownloadProgress(
+          status: ModelDownloadStatus.error,
+          errorMessage: 'انقطع التنزيل قبل اكتمال الملف. حاول مجدداً.',
+        );
+        return;
+      }
+
+      if (!await _isValidGgufFile(partFile, spec)) {
+        if (await partFile.exists()) await partFile.delete();
+        yield const ModelDownloadProgress(
+          status: ModelDownloadStatus.error,
+          errorMessage:
+              'الملف المنزّل تالف أو غير مكتمل (صيغة GGUF غير صالحة).',
+        );
+        return;
+      }
 
       if (await targetFile.exists()) {
         await targetFile.delete();

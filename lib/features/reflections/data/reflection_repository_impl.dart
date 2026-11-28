@@ -1,5 +1,6 @@
 import 'package:hive_flutter/hive_flutter.dart';
 
+import '../../../core/errors/error_reporter.dart';
 import '../domain/reflection_entry.dart';
 import '../domain/reflection_repository.dart';
 import 'reflection_entry_model.dart';
@@ -11,8 +12,15 @@ class ReflectionRepositoryImpl implements ReflectionRepository {
 
   @override
   Future<List<ReflectionEntry>> loadAll() async {
-    final all = _box.values.map(ReflectionEntryModel.fromJson).toList()
-      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    final all = <ReflectionEntry>[];
+    for (final raw in _box.values) {
+      try {
+        all.add(ReflectionEntryModel.fromJson(raw));
+      } catch (e, st) {
+        reportError('ReflectionRepositoryImpl.loadAll', e, st);
+      }
+    }
+    all.sort((a, b) => b.createdAt.compareTo(a.createdAt));
     return all;
   }
 

@@ -1,15 +1,17 @@
 part of '../backup_export_service.dart';
 
-Future<void> _restoreBackupV1Habits(
-  Map<String, dynamic> decoded,
-  Box<String> activitiesBox,
-) async {
+Map<String, String> _parseBackupV1Habits(Map<String, dynamic> decoded) {
+  final out = <String, String>{};
   final habits = _asBackupStringList(decoded['habits'] ?? [], key: 'habits');
   for (final hStr in habits) {
     final h = jsonDecode(hStr) as Map<String, dynamic>;
+    final id = h['id']?.toString();
+    if (id == null || id.isEmpty) {
+      throw const FormatException('عنصر النسخة الاحتياطية يفتقد حقل id.');
+    }
     final history = h['history'] as List<dynamic>?;
     final act = {
-      'id': h['id'],
+      'id': id,
       'title': h['title'],
       'description': h['description'],
       'repetition': 'daily',
@@ -27,6 +29,7 @@ Future<void> _restoreBackupV1Habits(
       'orderIndex': h['orderIndex'] ?? 0,
       'skippedDates': h['skippedDates'] ?? <String>[],
     };
-    await _putBackupByEntityId(activitiesBox, jsonEncode(act));
+    out[id] = jsonEncode(act);
   }
+  return out;
 }

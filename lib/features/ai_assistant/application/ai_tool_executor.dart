@@ -27,11 +27,7 @@ class AiToolExecutor {
         await ref.read(activitiesProvider.notifier).addActivity(activity);
 
       case EditActivityToolCall():
-        final target = _findByTitle(ref, call.targetTitle);
-        if (target == null) {
-          throw ValidationFailure(
-              'لم يُعثر على نشاط باسم "${call.targetTitle}".');
-        }
+        final target = _findByTitle(ref, call.targetTitle, allowFuzzy: true);
         final updated = target.copyWith(
           title: call.newTitle?.isNotEmpty == true ? call.newTitle : null,
           repetition: call.newRepetition != null
@@ -45,11 +41,7 @@ class AiToolExecutor {
         await ref.read(activitiesProvider.notifier).updateActivity(updated);
 
       case DeleteActivityToolCall():
-        final target = _findByTitle(ref, call.targetTitle);
-        if (target == null) {
-          throw ValidationFailure(
-              'لم يُعثر على نشاط باسم "${call.targetTitle}".');
-        }
+        final target = _findByTitle(ref, call.targetTitle, allowFuzzy: false);
         await ref.read(activitiesProvider.notifier).deleteActivity(target.id);
 
       case CreateProjectToolCall():
@@ -75,11 +67,28 @@ class AiToolExecutor {
     }
   }
 
-  ActivityItem? _findByTitle(Ref ref, String title) {
+  ActivityItem _findByTitle(
+    Ref ref,
+    String title, {
+    required bool allowFuzzy,
+  }) {
     final list = ref.read(activitiesProvider).valueOrNull ?? const [];
     final q = title.trim().toLowerCase();
-    return list.where((a) => a.title.trim().toLowerCase() == q).firstOrNull ??
-        list.where((a) => a.title.trim().toLowerCase().contains(q)).firstOrNull;
+    final exact = list.where((a) => a.title.trim().toLowerCase() == q).toList();
+    if (exact.isNotEmpty) return exact.first;
+
+    if (allowFuzzy) {
+      final fuzzy =
+          list.where((a) => a.title.trim().toLowerCase().contains(q)).toList();
+      if (fuzzy.length == 1) return fuzzy.first;
+      if (fuzzy.length > 1) {
+        throw ValidationFailure(
+          'يوجد أكثر من نشاط يطابق "${title.trim()}". حدد الاسم الكامل بدقة.',
+        );
+      }
+    }
+
+    throw ValidationFailure('لم يُعثر على نشاط باسم "${title.trim()}".');
   }
 
   ActivityRepetition _parseRepetition(String value) => switch (value) {

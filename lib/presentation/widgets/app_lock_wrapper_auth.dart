@@ -13,10 +13,13 @@ mixin _AppLockWrapperAuth on _AppLockWrapperAuthBase {
     if (hasPin) {
       final settings =
           ref.read(settingsProvider).valueOrNull ?? AppSettings.defaults;
+      final remaining = AppSecurity.getRemainingLockoutSeconds();
       setState(() {
         _isLocked = true;
       });
-      if (_canCheckBiometrics && settings.biometricLockEnabled) {
+      if (remaining > 0) {
+        _startCooldown(remaining);
+      } else if (_canCheckBiometrics && settings.biometricLockEnabled) {
         _authenticateBiometric();
       }
     }
@@ -37,7 +40,6 @@ mixin _AppLockWrapperAuth on _AppLockWrapperAuthBase {
           _isLocked = false;
           _pinInput = '';
           _errorText = null;
-          _failedAttempts = 0;
         });
       }
     } catch (e) {
@@ -72,23 +74,25 @@ mixin _AppLockWrapperAuth on _AppLockWrapperAuthBase {
     });
   }
 
-  void _verifyPin() {
+  Future<void> _verifyPin() async {
     if (_cooldownSeconds > 0) return;
     if (AppSecurity.verifyPin(_pinInput)) {
+      await AppSecurity.resetFailedAttempts();
       HapticFeedback.mediumImpact();
+      if (!mounted) return;
       setState(() {
         _isLocked = false;
         _pinInput = '';
         _errorText = null;
-        _failedAttempts = 0;
       });
       _lastPausedTime = null;
     } else {
       HapticFeedback.heavyImpact();
       _shakeController.forward(from: 0);
-      _failedAttempts++;
-      if (_failedAttempts >= 5) {
-        _startCooldown(30);
+      final lockoutSec = await AppSecurity.recordFailedAttempt();
+      if (!mounted) return;
+      if (lockoutSec > 0) {
+        _startCooldown(lockoutSec);
       } else {
         setState(() {
           _pinInput = '';
@@ -114,7 +118,6 @@ mixin _AppLockWrapperAuth on _AppLockWrapperAuthBase {
         _cooldownSeconds--;
         if (_cooldownSeconds <= 0) {
           timer.cancel();
-          _failedAttempts = 0;
           _errorText = null;
         } else {
           _errorText = 'محاولات كثيرة، انتظر $_cooldownSeconds ثانية';

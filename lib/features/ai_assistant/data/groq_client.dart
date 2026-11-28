@@ -34,6 +34,12 @@ class GroqClient {
       req.headers.set(HttpHeaders.contentTypeHeader, 'application/json');
       req.headers.set(HttpHeaders.authorizationHeader, 'Bearer $trimmedKey');
 
+      final validHistory =
+          history.where((m) => !m.isError && m.role != AiRole.system).toList();
+      final recentHistory = validHistory.length > 16
+          ? validHistory.sublist(validHistory.length - 16)
+          : validHistory;
+
       final payload = <String, dynamic>{
         'model': model,
         'stream': true,
@@ -41,15 +47,12 @@ class GroqClient {
         'max_tokens': 1024,
         'messages': [
           {'role': 'system', 'content': systemPrompt},
-          ...history
-              .where((m) => !m.isError && m.role != AiRole.system)
-              .take(16)
-              .map(
-                (m) => {
-                  'role': m.role == AiRole.user ? 'user' : 'assistant',
-                  'content': m.content,
-                },
-              ),
+          ...recentHistory.map(
+            (m) => {
+              'role': m.role == AiRole.user ? 'user' : 'assistant',
+              'content': m.content,
+            },
+          ),
         ],
       };
 

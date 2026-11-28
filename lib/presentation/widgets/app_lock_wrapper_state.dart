@@ -5,7 +5,6 @@ abstract class _AppLockWrapperAuthBase extends ConsumerState<AppLockWrapper>
   bool _isLocked = false;
   String _pinInput = '';
   String? _errorText;
-  int _failedAttempts = 0;
   int _cooldownSeconds = 0;
   Timer? _cooldownTimer;
 

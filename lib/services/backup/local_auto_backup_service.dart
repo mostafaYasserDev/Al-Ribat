@@ -235,10 +235,16 @@ abstract final class LocalAutoBackupService {
     await target.parent.create(recursive: true);
     final tmp = File('$path.tmp');
     await tmp.writeAsString(contents, flush: true);
-    if (await target.exists()) {
-      await target.delete();
+    try {
+      await tmp.rename(path);
+    } on FileSystemException {
+      if (Platform.isWindows && await target.exists()) {
+        await target.delete();
+        await tmp.rename(path);
+      } else {
+        rethrow;
+      }
     }
-    await tmp.rename(path);
   }
 
   static Future<bool> shareAutoBackupFile() async {

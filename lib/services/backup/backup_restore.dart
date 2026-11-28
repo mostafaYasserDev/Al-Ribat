@@ -38,7 +38,7 @@ Future<void> _restoreBackupFromMap(
     }
   }
 
-  final parsedV2 = v == 2 ? _parseBackupV2(decoded) : null;
+  final parsed = v == 1 ? _parseBackupV1(decoded) : _parseBackupV2(decoded);
 
   final meta = Hive.box<String>('meta_box');
   final activitiesBox = Hive.box<String>('activities_box');
@@ -58,18 +58,14 @@ Future<void> _restoreBackupFromMap(
     }
   }
 
-  if (v == 1) {
-    await _restoreBackupV1(decoded, activitiesBox, reflBox, workBox);
-  } else if (parsedV2 != null) {
-    if (parsedV2.activities.isNotEmpty) {
-      await activitiesBox.putAll(parsedV2.activities);
-    }
-    if (parsedV2.reflections.isNotEmpty) {
-      await reflBox.putAll(parsedV2.reflections);
-    }
-    if (parsedV2.workSessions.isNotEmpty) {
-      await workBox.putAll(parsedV2.workSessions);
-    }
+  if (parsed.activities.isNotEmpty) {
+    await activitiesBox.putAll(parsed.activities);
+  }
+  if (parsed.reflections.isNotEmpty) {
+    await reflBox.putAll(parsed.reflections);
+  }
+  if (parsed.workSessions.isNotEmpty) {
+    await workBox.putAll(parsed.workSessions);
   }
 
   if (projectMeta.isNotEmpty) {

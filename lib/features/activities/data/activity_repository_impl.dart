@@ -1,5 +1,6 @@
 import 'package:hive_flutter/hive_flutter.dart';
 
+import '../../../core/errors/error_reporter.dart';
 import '../domain/activity_item.dart';
 import '../domain/activity_repository.dart';
 import 'activity_item_model.dart';
@@ -11,7 +12,14 @@ class ActivityRepositoryImpl implements ActivityRepository {
 
   @override
   Future<List<ActivityItem>> loadAll() async {
-    final list = _box.values.map(ActivityItemModel.fromJson).toList();
+    final list = <ActivityItem>[];
+    for (final raw in _box.values) {
+      try {
+        list.add(ActivityItemModel.fromJson(raw));
+      } catch (e, st) {
+        reportError('ActivityRepositoryImpl.loadAll', e, st);
+      }
+    }
     list.sort((a, b) {
       if (a.orderIndex != b.orderIndex) {
         return a.orderIndex.compareTo(b.orderIndex);

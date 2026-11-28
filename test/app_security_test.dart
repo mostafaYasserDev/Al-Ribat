@@ -48,6 +48,27 @@ void main() {
     // Should now be migrated
     expect(box.get('app_pin'), isNull);
     expect(box.get('app_pin_hash'), isNotNull);
+    expect(box.get('app_pin_hash')!.startsWith('v2:'), true);
     expect(AppSecurity.verifyPin('5678'), true);
+  });
+
+  test('persists failed attempts and triggers 30s lockout after 5 failures',
+      () async {
+    await AppSecurity.setPin('1234');
+    expect(AppSecurity.getRemainingLockoutSeconds(), 0);
+
+    for (var i = 0; i < 4; i++) {
+      final lockout = await AppSecurity.recordFailedAttempt();
+      expect(lockout, 0);
+    }
+    expect(AppSecurity.getFailedAttempts(), 4);
+
+    final lockout = await AppSecurity.recordFailedAttempt();
+    expect(lockout, AppSecurity.lockoutDurationSeconds);
+    expect(AppSecurity.getRemainingLockoutSeconds(), greaterThan(0));
+
+    await AppSecurity.resetFailedAttempts();
+    expect(AppSecurity.getFailedAttempts(), 0);
+    expect(AppSecurity.getRemainingLockoutSeconds(), 0);
   });
 }

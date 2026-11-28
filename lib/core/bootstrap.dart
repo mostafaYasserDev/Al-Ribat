@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -8,14 +10,31 @@ import '../services/backup/local_auto_backup_service.dart';
 
 Future<void> bootstrap() async {
   await Hive.initFlutter();
-  await Hive.openBox<String>('meta_box');
+  final metaBox = await Hive.openBox<String>('meta_box');
   await Hive.openBox<String>('reflections_box');
   await Hive.openBox<String>('activities_box');
   await Hive.openBox<String>('work_sessions_box');
+  await _openAiSecretsBox(metaBox);
   await LocalAutoBackupService.initFromSettings();
   await initializeDateFormatting('ar');
   tzDataInit();
   await _configureTimezone();
+}
+
+Future<void> _openAiSecretsBox(Box<String> metaBox) async {
+  const keyName = 'ai_secrets_cipher_key_v1';
+  var encodedKey = metaBox.get(keyName);
+  List<int> keyBytes;
+  if (encodedKey == null || encodedKey.isEmpty) {
+    keyBytes = Hive.generateSecureKey();
+    await metaBox.put(keyName, base64UrlEncode(keyBytes));
+  } else {
+    keyBytes = base64Url.decode(encodedKey);
+  }
+  await Hive.openBox<String>(
+    'ai_secrets_box',
+    encryptionCipher: HiveAesCipher(keyBytes),
+  );
 }
 
 void tzDataInit() {

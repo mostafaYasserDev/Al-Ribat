@@ -98,29 +98,38 @@ class AiModelDownloadNotifier extends Notifier<AiModelDownloadState> {
     );
 
     final manager = ref.read(modelDownloadManagerProvider);
-    _sub = manager
-        .downloadModel(spec, isCancelled: () => _cancelled)
-        .listen((p) async {
-      state = AiModelDownloadState(activeSpec: spec, progress: p);
-      if (p.status == ModelDownloadStatus.completed && p.filePath != null) {
-        final current = ref.read(aiConfigProvider);
-        await ref.read(aiConfigProvider.notifier).updateConfig(
-              current.copyWith(
-                type: AiProviderType.localLlm,
-                localModelId: spec.id,
-                localModelPath: p.filePath,
-                hasCompletedOnboarding: true,
-              ),
-            );
-        ref.invalidate(downloadedModelsProvider);
-        Future.delayed(const Duration(seconds: 4), () {
-          if (state.progress.status == ModelDownloadStatus.completed &&
-              state.activeSpec?.id == spec.id) {
-            state = const AiModelDownloadState();
-          }
-        });
-      }
-    });
+    _sub = manager.downloadModel(spec, isCancelled: () => _cancelled).listen(
+      (p) async {
+        state = AiModelDownloadState(activeSpec: spec, progress: p);
+        if (p.status == ModelDownloadStatus.completed && p.filePath != null) {
+          final current = ref.read(aiConfigProvider);
+          await ref.read(aiConfigProvider.notifier).updateConfig(
+                current.copyWith(
+                  type: AiProviderType.localLlm,
+                  localModelId: spec.id,
+                  localModelPath: p.filePath,
+                  hasCompletedOnboarding: true,
+                ),
+              );
+          ref.invalidate(downloadedModelsProvider);
+          Future.delayed(const Duration(seconds: 4), () {
+            if (state.progress.status == ModelDownloadStatus.completed &&
+                state.activeSpec?.id == spec.id) {
+              state = const AiModelDownloadState();
+            }
+          });
+        }
+      },
+      onError: (Object error, StackTrace stack) {
+        state = AiModelDownloadState(
+          activeSpec: spec,
+          progress: ModelDownloadProgress(
+            status: ModelDownloadStatus.error,
+            errorMessage: AppFailure.from(error).userMessage,
+          ),
+        );
+      },
+    );
   }
 
   void cancelDownload() {

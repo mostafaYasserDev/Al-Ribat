@@ -52,8 +52,13 @@ android {
 
     buildTypes {
         release {
-            // Signing with release key if present, otherwise debug keys for testing release APK
-            signingConfig = if (keystorePropertiesFile.exists()) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
+            val allowDebugFallback =
+                project.findProperty("allowDebugReleaseSigning")?.toString()?.toBoolean() == true
+            signingConfig = when {
+                keystorePropertiesFile.exists() -> signingConfigs.getByName("release")
+                allowDebugFallback -> signingConfigs.getByName("debug")
+                else -> signingConfigs.getByName("release")
+            }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
