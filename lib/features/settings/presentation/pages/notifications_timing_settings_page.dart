@@ -396,6 +396,22 @@ class _NotificationsTimingSettingsPageState
                     text:
                         'تُستخدم هذه المدة لحساب تنبيهات «بعد الصلاة» للأنشطة المجدولة (الافتراضي ٢٠ دقيقة).',
                   ),
+                  const SettingsSectionHeader(
+                      title: 'موثوقية التنبيهات في الخلفية'),
+                  SettingsGroupCard(
+                    children: [
+                      SettingsNavTile(
+                        icon: Icons.battery_saver_rounded,
+                        iconColor: const Color(0xFFFF9500),
+                        title: 'استثناء التطبيق من توفير البطارية',
+                        subtitle:
+                            'مهم لأجهزة Xiaomi وHuawei وOppo لضمان وصول تنبيهات الصلاة في وقتها',
+                        onTap: () async {
+                          await openAppSettings();
+                        },
+                      ),
+                    ],
+                  ),
                   const SizedBox(height: 36),
                 ],
               ),

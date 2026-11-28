@@ -30,13 +30,14 @@ tool/dev_preview.sh
 - أي حفظ في `lib/` بيتحوّل تلقائيًا لـ hot reload في أقل من ثانية، من غير أي ضغطة.
 - `r` لإعادة التحميل و`R` لإعادة التشغيل و`q` للخروج من الطرفية، زي `flutter run` العادي.
 - الميزات المرتبطة بالموبايل (التنبيهات، GPS، خدمة التركيز في الخلفية) بتتجاهل بهدوء على سطح المكتب.
-- بيانات المعاينة منفصلة عن بيانات الموبايل في `~/.local/share/com.example.al_ribat`.
+- بيانات المعاينة منفصلة عن بيانات الموبايل في `~/.local/share/com.mostafayasser.alribat` (أو معرف حزمة البناء المحلي).
 
 ---
 
 ## 🔗 الروابط الهامة
 
 - **🌐 الموقع الرسمي:** [al-ribat.netlify.app](https://al-ribat.netlify.app/)
+- **🔒 سياسة الخصوصية:** [al-ribat.netlify.app/privacy.html](https://al-ribat.netlify.app/privacy.html)
 - **💬 الدعم والمساعدة:** متاح من خلال قسم الدعم في [الموقع الرسمي](https://al-ribat.netlify.app/).
 
 ### 📥 روابط التحميل المباشرة (Android)
