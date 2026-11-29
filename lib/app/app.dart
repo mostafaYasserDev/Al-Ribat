@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../application/providers.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import '../core/theme/app_theme.dart';
-import '../features/ai_assistant/presentation/widgets/ai_download_floating_pill.dart';
 import 'package:al_ribat/app/shell/app_shell.dart';
 import 'package:al_ribat/features/settings/presentation/widgets/app_lock_wrapper.dart';
 
@@ -33,19 +32,11 @@ class AlRibatApp extends ConsumerWidget {
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: mode,
+      themeAnimationDuration: const Duration(milliseconds: 160),
+      themeAnimationCurve: Curves.easeOutCubic,
       builder: (context, child) => Directionality(
         textDirection: TextDirection.rtl,
-        child: Stack(
-          children: [
-            if (child != null) child,
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: AiDownloadFloatingPill(navigatorKey: navigatorKey),
-            ),
-          ],
-        ),
+        child: child ?? const SizedBox.shrink(),
       ),
       home: const AppLockWrapper(
         child: WithForegroundTask(

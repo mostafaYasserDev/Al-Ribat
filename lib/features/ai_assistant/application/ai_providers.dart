@@ -67,6 +67,8 @@ class AiModelDownloadState {
   bool get isDownloading => progress.status == ModelDownloadStatus.downloading;
 }
 
+final aiDownloadSheetOpenProvider = StateProvider<bool>((ref) => false);
+
 final aiModelDownloadProvider =
     NotifierProvider<AiModelDownloadNotifier, AiModelDownloadState>(
   AiModelDownloadNotifier.new,
@@ -75,6 +77,8 @@ final aiModelDownloadProvider =
 class AiModelDownloadNotifier extends Notifier<AiModelDownloadState> {
   StreamSubscription<ModelDownloadProgress>? _sub;
   bool _cancelled = false;
+  bool _paused = false;
+  DateTime _lastNotifyAt = DateTime.fromMillisecondsSinceEpoch(0);
 
   @override
   AiModelDownloadState build() {
@@ -88,6 +92,7 @@ class AiModelDownloadNotifier extends Notifier<AiModelDownloadState> {
   void startDownload(LocalModelSpec spec) {
     if (state.isDownloading) return;
     _cancelled = false;
+    _paused = false;
     _sub?.cancel();
 
     state = AiModelDownloadState(
@@ -98,10 +103,38 @@ class AiModelDownloadNotifier extends Notifier<AiModelDownloadState> {
     );
 
     final manager = ref.read(modelDownloadManagerProvider);
-    _sub = manager.downloadModel(spec, isCancelled: () => _cancelled).listen(
+    final notifications = ref.read(notificationServiceProvider);
+    _sub = manager
+        .downloadModel(
+      spec,
+      isCancelled: () => _cancelled,
+      isPaused: () => _paused,
+    )
+        .listen(
       (p) async {
         state = AiModelDownloadState(activeSpec: spec, progress: p);
-        if (p.status == ModelDownloadStatus.completed && p.filePath != null) {
+        if (p.status == ModelDownloadStatus.downloading) {
+          final now = DateTime.now();
+          if (now.difference(_lastNotifyAt).inMilliseconds >= 1000) {
+            _lastNotifyAt = now;
+            await notifications.showModelDownloadProgress(
+              modelName: spec.displayName,
+              receivedBytes: p.receivedBytes,
+              totalBytes: p.totalBytes,
+              bytesPerSecond: p.bytesPerSecond,
+            );
+          }
+        } else if (p.status == ModelDownloadStatus.paused) {
+          await notifications.showModelDownloadPaused(
+            modelName: spec.displayName,
+            receivedBytes: p.receivedBytes,
+            totalBytes: p.totalBytes,
+          );
+        } else if (p.status == ModelDownloadStatus.completed &&
+            p.filePath != null) {
+          await notifications.showModelDownloadComplete(
+            modelName: spec.displayName,
+          );
           final current = ref.read(aiConfigProvider);
           await ref.read(aiConfigProvider.notifier).updateConfig(
                 current.copyWith(
@@ -118,13 +151,21 @@ class AiModelDownloadNotifier extends Notifier<AiModelDownloadState> {
               state = const AiModelDownloadState();
             }
           });
+        } else if (p.status == ModelDownloadStatus.error) {
+          await notifications.showModelDownloadPaused(
+            modelName: spec.displayName,
+            receivedBytes: p.receivedBytes,
+            totalBytes: p.totalBytes,
+          );
         }
       },
       onError: (Object error, StackTrace stack) {
         state = AiModelDownloadState(
           activeSpec: spec,
           progress: ModelDownloadProgress(
-            status: ModelDownloadStatus.error,
+            status: ModelDownloadStatus.paused,
+            receivedBytes: state.progress.receivedBytes,
+            totalBytes: state.progress.totalBytes,
             errorMessage: AppFailure.from(error).userMessage,
           ),
         );
@@ -132,9 +173,38 @@ class AiModelDownloadNotifier extends Notifier<AiModelDownloadState> {
     );
   }
 
-  void cancelDownload() {
+  Future<void> pauseDownload() async {
+    if (!state.isDownloading) return;
+    _paused = true;
+    final spec = state.activeSpec;
+    final p = state.progress;
+    if (spec != null) {
+      state = AiModelDownloadState(
+        activeSpec: spec,
+        progress: ModelDownloadProgress(
+          status: ModelDownloadStatus.paused,
+          receivedBytes: p.receivedBytes,
+          totalBytes: p.totalBytes,
+        ),
+      );
+      await ref.read(notificationServiceProvider).showModelDownloadPaused(
+            modelName: spec.displayName,
+            receivedBytes: p.receivedBytes,
+            totalBytes: p.totalBytes,
+          );
+    }
+  }
+
+  Future<void> cancelDownload() async {
     _cancelled = true;
-    _sub?.cancel();
+    final spec = state.activeSpec;
+    await _sub?.cancel();
+    if (spec != null) {
+      await ref.read(modelDownloadManagerProvider).deleteModel(spec);
+    }
+    await ref
+        .read(notificationServiceProvider)
+        .cancelModelDownloadNotification();
     state = const AiModelDownloadState();
   }
 

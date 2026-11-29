@@ -10,6 +10,7 @@ import '../domain/ai_local_model_spec.dart';
 enum ModelDownloadStatus {
   idle,
   downloading,
+  paused,
   completed,
   cancelled,
   error,
@@ -98,41 +99,69 @@ class ModelDownloadManager {
     }
   }
 
+  Future<int> getPartialBytes(LocalModelSpec spec) async {
+    final dir = await _modelsDir();
+    final partFile = File('${dir.path}/${spec.fileName}.part');
+    if (await partFile.exists()) {
+      return partFile.length();
+    }
+    return 0;
+  }
+
   Stream<ModelDownloadProgress> downloadModel(
     LocalModelSpec spec, {
     bool Function()? isCancelled,
+    bool Function()? isPaused,
   }) async* {
     final dir = await _modelsDir();
     final targetFile = File('${dir.path}/${spec.fileName}');
     final partFile = File('${dir.path}/${spec.fileName}.part');
+
+    final existingBytes = await partFile.exists() ? await partFile.length() : 0;
+    final defaultTotal = spec.sizeMb * 1024 * 1024;
 
     final client = HttpClient()
       ..connectionTimeout = const Duration(seconds: 20);
     IOSink? sink;
 
     try {
-      yield const ModelDownloadProgress(
-          status: ModelDownloadStatus.downloading);
+      yield ModelDownloadProgress(
+        status: ModelDownloadStatus.downloading,
+        receivedBytes: existingBytes,
+        totalBytes: defaultTotal,
+      );
 
       final req = await client.getUrl(Uri.parse(spec.downloadUrl));
+      if (existingBytes > 0) {
+        req.headers.set(HttpHeaders.rangeHeader, 'bytes=$existingBytes-');
+      }
       final res = await req.close();
 
-      if (res.statusCode < 200 || res.statusCode >= 300) {
+      if (res.statusCode == 416 && existingBytes > 0) {
+        // Range not satisfiable; restart cleanly if partial file is corrupt.
+        await partFile.delete();
+      } else if (res.statusCode < 200 || res.statusCode >= 300) {
         yield ModelDownloadProgress(
           status: ModelDownloadStatus.error,
+          receivedBytes: existingBytes,
+          totalBytes: defaultTotal,
           errorMessage: 'تعذر تنزيل النموذج (رمز ${res.statusCode}).',
         );
         return;
       }
 
-      final total =
-          res.contentLength > 0 ? res.contentLength : spec.sizeMb * 1024 * 1024;
-      final activeSink = partFile.openWrite();
+      final isResumed = res.statusCode == 206 && existingBytes > 0;
+      var received = isResumed ? existingBytes : 0;
+      final total = res.contentLength > 0
+          ? (isResumed ? existingBytes + res.contentLength : res.contentLength)
+          : defaultTotal;
+      final activeSink = partFile.openWrite(
+        mode: isResumed ? FileMode.append : FileMode.write,
+      );
       sink = activeSink;
 
-      var received = 0;
       var lastEmit = DateTime.now();
-      var lastBytes = 0;
+      var lastBytes = received;
 
       await for (final chunk in res) {
         if (isCancelled?.call() == true) {
@@ -141,6 +170,17 @@ class ModelDownloadManager {
           if (await partFile.exists()) await partFile.delete();
           yield const ModelDownloadProgress(
             status: ModelDownloadStatus.cancelled,
+          );
+          return;
+        }
+        if (isPaused?.call() == true) {
+          await activeSink.flush();
+          await activeSink.close();
+          sink = null;
+          yield ModelDownloadProgress(
+            status: ModelDownloadStatus.paused,
+            receivedBytes: received,
+            totalBytes: total,
           );
           return;
         }
@@ -167,11 +207,16 @@ class ModelDownloadManager {
       await activeSink.close();
       sink = null;
 
-      if (res.contentLength > 0 && received != res.contentLength) {
-        if (await partFile.exists()) await partFile.delete();
-        yield const ModelDownloadProgress(
-          status: ModelDownloadStatus.error,
-          errorMessage: 'انقطع التنزيل قبل اكتمال الملف. حاول مجدداً.',
+      if (res.contentLength > 0 &&
+          received !=
+              (isResumed
+                  ? existingBytes + res.contentLength
+                  : res.contentLength)) {
+        yield ModelDownloadProgress(
+          status: ModelDownloadStatus.paused,
+          receivedBytes: received,
+          totalBytes: total,
+          errorMessage: 'توقف التنزيل قبل اكتمال الملف. يمكنك الإكمال لاحقاً.',
         );
         return;
       }

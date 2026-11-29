@@ -11,6 +11,8 @@ Future<bool?> showModelDownloadSheet(
   BuildContext context,
   LocalModelSpec spec,
 ) {
+  final container = ProviderScope.containerOf(context, listen: false);
+  container.read(aiDownloadSheetOpenProvider.notifier).state = true;
   return showModalBottomSheet<bool>(
     context: context,
     backgroundColor: Colors.transparent,
@@ -18,7 +20,9 @@ Future<bool?> showModelDownloadSheet(
     isDismissible: true,
     enableDrag: true,
     builder: (_) => _ModelDownloadSheet(spec: spec),
-  );
+  ).whenComplete(() {
+    container.read(aiDownloadSheetOpenProvider.notifier).state = false;
+  });
 }
 
 class _ModelDownloadSheet extends ConsumerWidget {
@@ -145,22 +149,22 @@ class _ModelDownloadSheet extends ConsumerWidget {
                           HapticFeedback.selectionClick();
                           ref
                               .read(aiModelDownloadProvider.notifier)
-                              .cancelDownload();
+                              .pauseDownload();
                           Navigator.of(context).pop(false);
                         },
                         child: Container(
                           padding: const EdgeInsets.symmetric(vertical: 12),
                           decoration: BoxDecoration(
                             color:
-                                const Color(0xFFFF3B30).withValues(alpha: 0.12),
+                                const Color(0xFFFF9500).withValues(alpha: 0.14),
                             borderRadius: BorderRadius.circular(13),
                           ),
                           child: const Center(
                             child: Text(
-                              'إلغاء التنزيل',
+                              'إكمال لاحقاً',
                               style: TextStyle(
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFFFF3B30),
+                                color: Color(0xFFFF9500),
                               ),
                             ),
                           ),

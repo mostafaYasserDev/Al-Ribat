@@ -15,10 +15,16 @@ Future<void> bootstrap() async {
   await Hive.openBox<String>('activities_box');
   await Hive.openBox<String>('work_sessions_box');
   await _openAiSecretsBox(metaBox);
-  await LocalAutoBackupService.initFromSettings();
   await initializeDateFormatting('ar');
   tzDataInit();
-  await _configureTimezone();
+}
+
+/// Non-critical startup tasks deferred until after the first frame renders.
+Future<void> bootstrapDeferred() async {
+  await Future.wait([
+    LocalAutoBackupService.initFromSettings(),
+    _configureTimezone(),
+  ]);
 }
 
 Future<void> _openAiSecretsBox(Box<String> metaBox) async {

@@ -4,7 +4,7 @@ import 'app_theme_dark.dart';
 import 'app_theme_light.dart';
 
 class AppTheme {
-  static ThemeData get darkTheme => buildDarkTheme();
+  static final ThemeData darkTheme = buildDarkTheme();
 
-  static ThemeData get lightTheme => buildLightTheme();
+  static final ThemeData lightTheme = buildLightTheme();
 }

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:al_ribat/core/errors/app_failure.dart';
+import 'package:al_ribat/core/theme/app_theme.dart';
 import 'package:al_ribat/features/activities/application/activities_notifier.dart';
 import 'package:al_ribat/features/activities/data/activity_item_model.dart';
 import 'package:al_ribat/features/activities/data/activity_repository_impl.dart';
@@ -14,7 +15,9 @@ import 'package:al_ribat/features/ai_assistant/domain/ai_local_model_spec.dart';
 import 'package:al_ribat/features/ai_assistant/domain/ai_message.dart';
 import 'package:al_ribat/features/ai_assistant/domain/ai_provider_config.dart';
 import 'package:al_ribat/features/ai_assistant/domain/ai_tool_call.dart';
+import 'package:al_ribat/features/focus/application/active_focus_notifier.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:al_ribat/features/focus/data/work_session_item_model.dart';
 import 'package:al_ribat/features/focus/data/work_session_repository_impl.dart';
 import 'package:al_ribat/features/focus/domain/work_session_item.dart';
@@ -240,5 +243,57 @@ void main() {
       ),
       throwsA(isA<ValidationFailure>()),
     );
+  });
+
+  test('AppTheme caches lightTheme and darkTheme instances', () {
+    expect(identical(AppTheme.lightTheme, AppTheme.lightTheme), true);
+    expect(identical(AppTheme.darkTheme, AppTheme.darkTheme), true);
+  });
+
+  test('ActiveFocusNotifier ignores late focus_tick right after pauseSession',
+      () async {
+    SharedPreferences.setMockInitialValues({});
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+
+    final notifier = container.read(activeFocusProvider.notifier);
+    await notifier.startSession(title: 'اختبار التركيز', plannedMinutes: 10);
+    expect(container.read(activeFocusProvider)?.isPaused, false);
+
+    await notifier.pauseSession();
+    expect(container.read(activeFocusProvider)?.isPaused, true);
+
+    // Simulate late in-flight focus_tick from background isolate
+    notifier.handleForegroundTaskDataForTest(
+      <String, dynamic>{'type': 'focus_tick', 'remainSec': 595},
+    );
+    expect(container.read(activeFocusProvider)?.isPaused, true);
+
+    await notifier.resumeSession();
+    expect(container.read(activeFocusProvider)?.isPaused, false);
+
+    // Simulate late in-flight focus_paused_tick from background isolate
+    notifier.handleForegroundTaskDataForTest(
+      <String, dynamic>{'type': 'focus_paused_tick', 'remainSec': 595},
+    );
+    expect(container.read(activeFocusProvider)?.isPaused, false);
+
+    await notifier.cancelSession();
+  });
+
+  test('ModelDownloadManager.getPartialBytes reports saved .part file size',
+      () async {
+    final dlDir = await Directory.systemTemp.createTemp('al_ribat_dl_part_');
+    addTearDown(() async {
+      if (await dlDir.exists()) await dlDir.delete(recursive: true);
+    });
+    final manager = ModelDownloadManager(baseDirProvider: () async => dlDir);
+    final spec = LocalModelSpec.catalog.first;
+
+    expect(await manager.getPartialBytes(spec), 0);
+    final modelsDir = Directory('${dlDir.path}/ai_models')..createSync();
+    File('${modelsDir.path}/${spec.fileName}.part')
+        .writeAsBytesSync([1, 2, 3, 4, 5]);
+    expect(await manager.getPartialBytes(spec), 5);
   });
 }

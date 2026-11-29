@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -7,34 +9,39 @@ ThemeData buildLightTheme() {
   const primary = Color(0xFF1F6F4A);
   final baseText =
       ThemeData(brightness: Brightness.light, useMaterial3: true).textTheme;
-  final textTheme = GoogleFonts.tajawalTextTheme(baseText)
-      .apply(
-        bodyColor: const Color(0xFF1A1F24),
-        displayColor: const Color(0xFF1A1F24),
-      )
-      .copyWith(
-        titleLarge: GoogleFonts.tajawal(
-          fontSize: 22,
-          fontWeight: FontWeight.w700,
-          color: const Color(0xFF142018),
-        ),
-        titleMedium: GoogleFonts.tajawal(
-          fontSize: 17,
-          fontWeight: FontWeight.w600,
-          color: const Color(0xFF142018),
-        ),
-        titleSmall: GoogleFonts.tajawal(
-          fontSize: 15,
-          fontWeight: FontWeight.w600,
-          color: const Color(0xFF2C3530),
-        ),
-        bodyLarge: GoogleFonts.tajawal(
-            fontSize: 16, height: 1.45, color: const Color(0xFF2C3530)),
-        bodyMedium: GoogleFonts.tajawal(
-            fontSize: 15, height: 1.45, color: const Color(0xFF3D4540)),
-        bodySmall: GoogleFonts.tajawal(
-            fontSize: 13, height: 1.35, color: const Color(0xFF5C6560)),
-      );
+  final textTheme = Platform.environment.containsKey('FLUTTER_TEST')
+      ? baseText.apply(
+          bodyColor: const Color(0xFF1A1F24),
+          displayColor: const Color(0xFF1A1F24),
+        )
+      : GoogleFonts.tajawalTextTheme(baseText)
+          .apply(
+            bodyColor: const Color(0xFF1A1F24),
+            displayColor: const Color(0xFF1A1F24),
+          )
+          .copyWith(
+            titleLarge: GoogleFonts.tajawal(
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+              color: const Color(0xFF142018),
+            ),
+            titleMedium: GoogleFonts.tajawal(
+              fontSize: 17,
+              fontWeight: FontWeight.w600,
+              color: const Color(0xFF142018),
+            ),
+            titleSmall: GoogleFonts.tajawal(
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+              color: const Color(0xFF2C3530),
+            ),
+            bodyLarge: GoogleFonts.tajawal(
+                fontSize: 16, height: 1.45, color: const Color(0xFF2C3530)),
+            bodyMedium: GoogleFonts.tajawal(
+                fontSize: 15, height: 1.45, color: const Color(0xFF3D4540)),
+            bodySmall: GoogleFonts.tajawal(
+                fontSize: 13, height: 1.35, color: const Color(0xFF5C6560)),
+          );
   return ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,

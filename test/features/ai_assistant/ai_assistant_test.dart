@@ -509,7 +509,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('جاري تنزيل ${spec.displayName}'), findsOneWidget);
+    expect(find.text(spec.displayName), findsOneWidget);
     expect(find.textContaining('45%'), findsOneWidget);
   });
 }

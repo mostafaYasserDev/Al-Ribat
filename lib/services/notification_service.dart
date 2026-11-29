@@ -66,6 +66,104 @@ class NotificationService {
       );
 
   static const int _proactiveAiNotificationId = 99001;
+  static const int _modelDownloadNotificationId = 99002;
+  static const String _modelDownloadChannelId = 'ai_model_download_v1';
+
+  Future<void> showModelDownloadProgress({
+    required String modelName,
+    required int receivedBytes,
+    required int totalBytes,
+    required double bytesPerSecond,
+  }) async {
+    if (!_notificationsSupported) return;
+    await _ready;
+    final pct = totalBytes > 0
+        ? ((receivedBytes / totalBytes) * 100).round().clamp(0, 100)
+        : 0;
+    final recMb = (receivedBytes / (1024 * 1024)).toStringAsFixed(1);
+    final totMb = (totalBytes / (1024 * 1024)).toStringAsFixed(0);
+    final speedMb = (bytesPerSecond / (1024 * 1024)).toStringAsFixed(1);
+
+    await _plugin.show(
+      _modelDownloadNotificationId,
+      'جارٍ تنزيل $modelName ($pct%)',
+      '$recMb / $totMb ميجابايت · $speedMb ميجابايت/ث',
+      NotificationDetails(
+        android: AndroidNotificationDetails(
+          _modelDownloadChannelId,
+          'تنزيل نماذج RibatAI',
+          channelDescription:
+              'متابعة تقدم تنزيل نماذج الذكاء الاصطناعي المحلية.',
+          importance: Importance.low,
+          priority: Priority.low,
+          onlyAlertOnce: true,
+          ongoing: true,
+          showProgress: true,
+          maxProgress: 100,
+          progress: pct,
+          indeterminate: totalBytes <= 0,
+        ),
+        iOS: const DarwinNotificationDetails(
+          presentAlert: false,
+          presentBadge: false,
+          presentSound: false,
+        ),
+      ),
+    );
+  }
+
+  Future<void> showModelDownloadPaused({
+    required String modelName,
+    required int receivedBytes,
+    required int totalBytes,
+  }) async {
+    if (!_notificationsSupported) return;
+    await _ready;
+    final pct = totalBytes > 0
+        ? ((receivedBytes / totalBytes) * 100).round().clamp(0, 100)
+        : 0;
+    final recMb = (receivedBytes / (1024 * 1024)).toStringAsFixed(1);
+    await _plugin.show(
+      _modelDownloadNotificationId,
+      'توقف تنزيل $modelName ($pct%)',
+      'تم حفظ $recMb ميجابايت · افتح التطبيق للإكمال من حيث توقفت',
+      const NotificationDetails(
+        android: AndroidNotificationDetails(
+          _modelDownloadChannelId,
+          'تنزيل نماذج RibatAI',
+          importance: Importance.defaultImportance,
+          priority: Priority.defaultPriority,
+          onlyAlertOnce: true,
+        ),
+        iOS: DarwinNotificationDetails(presentAlert: true),
+      ),
+    );
+  }
+
+  Future<void> showModelDownloadComplete({required String modelName}) async {
+    if (!_notificationsSupported) return;
+    await _ready;
+    await _plugin.show(
+      _modelDownloadNotificationId,
+      'اكتمل تنزيل $modelName',
+      'النموذج جاهز الآن للعمل بدون إنترنت.',
+      const NotificationDetails(
+        android: AndroidNotificationDetails(
+          _modelDownloadChannelId,
+          'تنزيل نماذج RibatAI',
+          importance: Importance.defaultImportance,
+          priority: Priority.defaultPriority,
+        ),
+        iOS: DarwinNotificationDetails(presentAlert: true, presentSound: true),
+      ),
+    );
+  }
+
+  Future<void> cancelModelDownloadNotification() async {
+    if (!_notificationsSupported) return;
+    await _ready;
+    await _plugin.cancel(_modelDownloadNotificationId);
+  }
 
   Future<void> scheduleProactiveAiReminder({
     required String title,

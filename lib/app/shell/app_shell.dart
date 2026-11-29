@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:al_ribat/features/ai_assistant/presentation/widgets/ai_download_floating_pill.dart';
 import 'package:al_ribat/features/focus/application/active_focus_notifier.dart';
 import 'package:al_ribat/features/focus/domain/work_session_item.dart';
 import 'package:al_ribat/features/focus/presentation/widgets/focus_completion_sheet.dart';
@@ -71,7 +72,31 @@ class _AppShellState extends ConsumerState<AppShell>
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (_index != 1) const FocusMiniPlayer(),
+          const AiDownloadFloatingPill(),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 340),
+            switchInCurve: Curves.easeOutBack,
+            switchOutCurve: Curves.easeInCubic,
+            transitionBuilder: (child, anim) {
+              return SizeTransition(
+                sizeFactor: anim,
+                alignment: AlignmentDirectional.topCenter,
+                child: FadeTransition(
+                  opacity: anim,
+                  child: SlideTransition(
+                    position: Tween<Offset>(
+                      begin: const Offset(0, 0.35),
+                      end: Offset.zero,
+                    ).animate(anim),
+                    child: child,
+                  ),
+                ),
+              );
+            },
+            child: _index != 1
+                ? const FocusMiniPlayer(key: ValueKey('mini_player'))
+                : const SizedBox.shrink(key: ValueKey('mini_player_hidden')),
+          ),
           _FloatingNotchedNavBar(
             selectedIndex: _index,
             onSelect: (value) {

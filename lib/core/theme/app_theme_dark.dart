@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -7,14 +9,19 @@ ThemeData buildDarkTheme() {
   const card = Color(0xFF111B2E);
   final baseText =
       ThemeData(brightness: Brightness.dark, useMaterial3: true).textTheme;
-  final textTheme = GoogleFonts.tajawalTextTheme(baseText).copyWith(
-    titleLarge: GoogleFonts.tajawal(fontSize: 22, fontWeight: FontWeight.w700),
-    titleMedium: GoogleFonts.tajawal(fontSize: 17, fontWeight: FontWeight.w600),
-    titleSmall: GoogleFonts.tajawal(fontSize: 15, fontWeight: FontWeight.w600),
-    bodyLarge: GoogleFonts.tajawal(fontSize: 16, height: 1.45),
-    bodyMedium: GoogleFonts.tajawal(fontSize: 15, height: 1.45),
-    bodySmall: GoogleFonts.tajawal(fontSize: 13, height: 1.35),
-  );
+  final textTheme = Platform.environment.containsKey('FLUTTER_TEST')
+      ? baseText
+      : GoogleFonts.tajawalTextTheme(baseText).copyWith(
+          titleLarge:
+              GoogleFonts.tajawal(fontSize: 22, fontWeight: FontWeight.w700),
+          titleMedium:
+              GoogleFonts.tajawal(fontSize: 17, fontWeight: FontWeight.w600),
+          titleSmall:
+              GoogleFonts.tajawal(fontSize: 15, fontWeight: FontWeight.w600),
+          bodyLarge: GoogleFonts.tajawal(fontSize: 16, height: 1.45),
+          bodyMedium: GoogleFonts.tajawal(fontSize: 15, height: 1.45),
+          bodySmall: GoogleFonts.tajawal(fontSize: 13, height: 1.35),
+        );
   return ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,

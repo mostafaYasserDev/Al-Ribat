@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -21,6 +22,11 @@ final lastCompletedSessionProvider =
 
 class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
   Timer? _ticker;
+  DateTime? _ignoreBackgroundSyncUntil;
+
+  bool get _isIgnoringBackgroundTicks =>
+      _ignoreBackgroundSyncUntil != null &&
+      DateTime.now().isBefore(_ignoreBackgroundSyncUntil!);
 
   @override
   ActiveFocusState? build() {
@@ -63,21 +69,27 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
     }
   }
 
+  @visibleForTesting
+  void handleForegroundTaskDataForTest(Object data) =>
+      _onForegroundTaskData(data);
+
   void _onForegroundTaskData(Object data) {
     if (data is! Map) return;
     final type = data['type'] as String?;
     if (type == 'focus_tick') {
+      if (_isIgnoringBackgroundTicks) return;
       final s = data['remainSec'] as int?;
-      if (s != null && state != null) {
+      if (s != null && state != null && !state!.isPaused) {
         state = state!.copyWith(
           remainingSeconds: s,
-          elapsedSeconds: (state!.plannedMinutes * 60) - s,
+          elapsedSeconds: (state!.plannedSeconds - s).clamp(0, 86400),
           isPaused: false,
         );
       }
     } else if (type == 'focus_paused_tick') {
+      if (_isIgnoringBackgroundTicks) return;
       final s = data['remainSec'] as int?;
-      if (s != null && state != null) {
+      if (s != null && state != null && state!.isPaused) {
         state = state!.copyWith(remainingSeconds: s, isPaused: true);
       }
     } else if (type == 'focus_paused') {
@@ -269,21 +281,29 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
 
   Future<void> pauseSession() async {
     _ticker?.cancel();
+    _ignoreBackgroundSyncUntil =
+        DateTime.now().add(const Duration(milliseconds: 1600));
+    final remain = state?.remainingSeconds;
     if (state != null) {
       state = state!.copyWith(isPaused: true);
     }
-    if (FocusForegroundService.isAndroidForegroundSupported) {
-      await FocusForegroundService.pauseFromApp();
+    if (FocusForegroundService.isAndroidForegroundSupported &&
+        state?.mode != FocusSessionMode.openStopwatch) {
+      await FocusForegroundService.pauseFromApp(remainSec: remain);
     }
   }
 
   Future<void> resumeSession() async {
+    _ignoreBackgroundSyncUntil =
+        DateTime.now().add(const Duration(milliseconds: 1600));
+    final remain = state?.remainingSeconds;
     if (state != null) {
       state = state!.copyWith(isPaused: false);
       _startInternalTicker();
     }
-    if (FocusForegroundService.isAndroidForegroundSupported) {
-      await FocusForegroundService.resumePaused();
+    if (FocusForegroundService.isAndroidForegroundSupported &&
+        state?.mode != FocusSessionMode.openStopwatch) {
+      await FocusForegroundService.resumePaused(remainSec: remain);
     }
   }
 

@@ -149,7 +149,7 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
           selected: _selectedType == AiProviderType.localLlm,
           icon: Icons.smartphone_rounded,
           color: const Color(0xFF5856D6),
-          title: 'محلي على الجهاز (قريباً في المرحلة 4)',
+          title: 'محلي على الجهاز (يعمل بدون إنترنت)',
           bullets: const [
             'خصوصية مطلقة 100% — لا شيء يغادر هاتفك',
             'يعمل بدون إنترنت بعد تنزيل النموذج',

@@ -556,9 +556,18 @@ class _SyncBackupSettingsPageState
                             subtitle: signedIn
                                 ? 'يُنشئ تقويم «الرباط — أوقات الصلاة» دون إزعاج تقويمك'
                                 : 'يتطلب تسجيل الدخول بحساب Google أولاً',
-                            onTap: _busy || !signedIn
+                            onTap: _busy
                                 ? null
-                                : () => _syncGoogleCalendar(settings),
+                                : () {
+                                    if (!signedIn) {
+                                      appSnack(
+                                        context,
+                                        'يرجى تسجيل الدخول بحساب Google أولاً لتفعيل مزامنة التقويم.',
+                                      );
+                                      return;
+                                    }
+                                    _syncGoogleCalendar(settings);
+                                  },
                           ),
                           SettingsNavTile(
                             icon: Icons.calendar_month_rounded,

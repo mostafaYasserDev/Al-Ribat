@@ -29,6 +29,20 @@ sealed class AppFailure implements Exception {
     if (text.contains('notification') || text.contains('إشعار')) {
       return NotificationFailure(debugMessage: error.toString());
     }
+    if (text.contains('apiexception: 10') ||
+        text.contains('developer_error') ||
+        text.contains('sign_in_failed')) {
+      return ValidationFailure(
+        'تعذر تسجيل الدخول بحساب Google (تحقق من بصمة SHA-1 وإعدادات Google Play/Firebase).',
+        debugMessage: error.toString(),
+      );
+    }
+    if (text.contains('network_error') || text.contains('socketexception')) {
+      return ValidationFailure(
+        'لا يوجد اتصال بالإنترنت. تحقق من الشبكة ثم حاول مجدداً.',
+        debugMessage: error.toString(),
+      );
+    }
     if (text.contains('firebase') ||
         text.contains('firestore') ||
         text.contains('sync') ||

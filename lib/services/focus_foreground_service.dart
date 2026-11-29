@@ -33,7 +33,8 @@ class FocusForegroundService {
       _startForegroundServiceImpl();
 
   /// إيقاف مؤقت من التطبيق (نفس منطق الإشعار) — تبقى الخدمة تعمل ويُحدَّث الإشعار.
-  static Future<void> pauseFromApp() => _pauseFromApp();
+  static Future<void> pauseFromApp({int? remainSec}) =>
+      _pauseFromApp(remainSec: remainSec);
 
   static Future<void> _updateNotificationForPausedFromMain() =>
       _updatePausedNotificationFromMain();
@@ -41,7 +42,8 @@ class FocusForegroundService {
   static Future<void> _updateNotificationForRunningFromMain(int remainSec) =>
       _updateRunningNotificationFromMain(remainSec);
 
-  static Future<bool> resumePaused() => _resumePaused();
+  static Future<bool> resumePaused({int? remainSec}) =>
+      _resumePaused(remainSec: remainSec);
 
   static Future<void> cancelCompletely() => _cancelCompletely();
 
@@ -136,6 +138,7 @@ class FocusCountdownTaskHandler extends TaskHandler {
 
 void _handleFocusButtonPress(String id) {
   SharedPreferences.getInstance().then((sp) async {
+    await sp.reload();
     final title = sp.getString(FocusForegroundPrefs.title) ?? 'جلسة تركيز';
     final planned = sp.getInt(FocusForegroundPrefs.plannedMin) ?? 25;
     final started = sp.getInt(FocusForegroundPrefs.startedMs) ??
@@ -204,6 +207,7 @@ void _handleFocusButtonPress(String id) {
 
 void _handleFocusRepeatEvent(DateTime timestamp) {
   SharedPreferences.getInstance().then((sp) async {
+    await sp.reload();
     final title = sp.getString(FocusForegroundPrefs.title) ?? 'جلسة تركيز';
     final isPaused = sp.getBool(FocusForegroundPrefs.paused) ?? false;
 
@@ -219,9 +223,9 @@ void _handleFocusRepeatEvent(DateTime timestamp) {
       final timeStr =
           '${mm.toString().padLeft(2, '0')}:${ss.toString().padLeft(2, '0')}';
       await FlutterForegroundTask.updateService(
-        notificationTitle: '⏸ موقوف — $title',
+        notificationTitle: '⏸ $timeStr · $title',
         notificationText:
-            'متبقٍّ $timeStr · اضغط «استئناف» للمتابعة أو «إلغاء» أو «حفظ» (بعد ١٠د)',
+            'موقوفة مؤقتاً · اضغط «استئناف» للمتابعة أو «حفظ» (بعد ١٠د)',
         notificationButtons: _kFocusPausedNotificationButtons,
       );
       FlutterForegroundTask.sendDataToMain(<String, dynamic>{
@@ -251,10 +255,9 @@ void _handleFocusRepeatEvent(DateTime timestamp) {
     final ss = remainSec % 60;
     final timeStr =
         '${mm.toString().padLeft(2, '0')}:${ss.toString().padLeft(2, '0')}';
-    final line = 'متبقٍّ $timeStr · إيقاف مؤقت · إلغاء · حفظ (متاح بعد ١٠د)';
     await FlutterForegroundTask.updateService(
-      notificationTitle: title,
-      notificationText: line,
+      notificationTitle: '⏱ $timeStr · $title',
+      notificationText: 'جلسة تركيز نشطة · يمكنك الإيقاف أو الحفظ مباشرة',
       notificationButtons: _kFocusNotificationButtons,
     );
     FlutterForegroundTask.sendDataToMain(<String, dynamic>{
@@ -405,12 +408,15 @@ Future<bool> _startForegroundServiceImpl() async {
 }
 
 /// إيقاف مؤقت من التطبيق (نفس منطق الإشعار) — تبقى الخدمة تعمل ويُحدَّث الإشعار.
-Future<void> _pauseFromApp() async {
+Future<void> _pauseFromApp({int? remainSec}) async {
   if (!FocusForegroundService.isAndroidForegroundSupported) return;
   final sp = await SharedPreferences.getInstance();
+  await sp.reload();
   final end = sp.getInt(FocusForegroundPrefs.endMs);
-  if (end == null) return;
-  final remain = ((end - DateTime.now().millisecondsSinceEpoch) / 1000).ceil();
+  final computed = end != null
+      ? ((end - DateTime.now().millisecondsSinceEpoch) / 1000).ceil()
+      : (remainSec ?? 0);
+  final remain = (remainSec != null && remainSec > 0) ? remainSec : computed;
   if (remain > 0) {
     await sp.setBool(FocusForegroundPrefs.paused, true);
     await sp.setInt(FocusForegroundPrefs.pausedRemainSec, remain);
@@ -420,10 +426,12 @@ Future<void> _pauseFromApp() async {
   await FocusForegroundService._updateNotificationForPausedFromMain();
 }
 
-Future<bool> _resumePaused() async {
+Future<bool> _resumePaused({int? remainSec}) async {
   if (!FocusForegroundService.isAndroidForegroundSupported) return false;
   final sp = await SharedPreferences.getInstance();
-  final sec = sp.getInt(FocusForegroundPrefs.pausedRemainSec);
+  await sp.reload();
+  final stored = sp.getInt(FocusForegroundPrefs.pausedRemainSec);
+  final sec = (remainSec != null && remainSec > 0) ? remainSec : stored;
   if (sec == null || sec <= 0) return false;
   await sp.setBool(FocusForegroundPrefs.paused, false);
   await sp.remove(FocusForegroundPrefs.pausedRemainSec);
@@ -450,9 +458,9 @@ Future<void> _updatePausedNotificationFromMain() async {
   final timeStr =
       '${mm.toString().padLeft(2, '0')}:${ss.toString().padLeft(2, '0')}';
   await FlutterForegroundTask.updateService(
-    notificationTitle: '⏸ موقوف — $title',
+    notificationTitle: '⏸ $timeStr · $title',
     notificationText:
-        'متبقٍّ $timeStr · اضغط «استئناف» للمتابعة أو «إلغاء» أو «حفظ» (بعد ١٠د)',
+        'موقوفة مؤقتاً · اضغط «استئناف» للمتابعة أو «حفظ» (بعد ١٠د)',
     notificationButtons: _kFocusPausedNotificationButtons,
   );
 }
@@ -466,9 +474,8 @@ Future<void> _updateRunningNotificationFromMain(int remainSec) async {
   final timeStr =
       '${mm.toString().padLeft(2, '0')}:${ss.toString().padLeft(2, '0')}';
   await FlutterForegroundTask.updateService(
-    notificationTitle: title,
-    notificationText:
-        'متبقٍّ $timeStr · إيقاف مؤقت · إلغاء · حفظ (متاح بعد ١٠د)',
+    notificationTitle: '⏱ $timeStr · $title',
+    notificationText: 'جلسة تركيز نشطة · يمكنك الإيقاف أو الحفظ مباشرة',
     notificationButtons: _kFocusNotificationButtons,
   );
 }
