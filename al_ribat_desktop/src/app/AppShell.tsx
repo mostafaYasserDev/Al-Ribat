@@ -4,6 +4,7 @@ import {
   Bot,
   Command,
   Compass,
+  FolderKanban,
   Moon,
   Settings,
   Sun,
@@ -12,8 +13,10 @@ import {
 } from "lucide-react";
 
 import { tauriBridge } from "../bridge/tauriBridge";
+import { AddActivityModal } from "../features/activities/AddActivityModal";
 import { AiCoordinatorView } from "../features/ai/AiCoordinatorView";
 import { HomeView } from "../features/home/HomeView";
+import { ProjectsView } from "../features/projects/ProjectsView";
 import { ReflectionsView } from "../features/reflections/ReflectionsView";
 import { SettingsView } from "../features/settings/SettingsView";
 import { TeamBoardView } from "../features/team/TeamBoardView";
@@ -23,6 +26,7 @@ import {
 } from "../shared/prayerVisuals";
 import type {
   ActivityItem,
+  CreateActivityInput,
   NavTab,
   PrayerOverview,
   PrayerPhase,
@@ -36,7 +40,8 @@ import { CommandPalette } from "./CommandPalette";
 
 const NAV_ITEMS: { id: NavTab; label: string; icon: typeof Compass }[] = [
   { id: "home", label: "الرباط اليومي", icon: Compass },
-  { id: "team", label: "مشاريع الفريق", icon: Users },
+  { id: "projects", label: "المشاريع", icon: FolderKanban },
+  { id: "team", label: "لوحة الفريق", icon: Users },
   { id: "ai", label: "منسق AI", icon: Bot },
   { id: "reflections", label: "التأملات", icon: BookOpen },
   { id: "settings", label: "الإعدادات", icon: Settings },
@@ -46,6 +51,7 @@ export function AppShell() {
   const [tab, setTab] = useState<NavTab>("home");
   const [isLight, setIsLight] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [addActivityOpen, setAddActivityOpen] = useState(false);
 
   const [overview, setOverview] = useState<PrayerOverview | null>(null);
   const [selectedPhase, setSelectedPhase] = useState<PrayerPhase>("dhuhr");
@@ -57,6 +63,8 @@ export function AppShell() {
     cityName: "القاهرة",
     latitude: 30.0444,
     longitude: 31.2357,
+    calculationMethod: "egyptian",
+    madhab: "shafi",
   });
 
   const [focusSecondsLeft, setFocusSecondsLeft] = useState(25 * 60);
@@ -90,7 +98,6 @@ export function AppShell() {
     void refreshAll();
   }, [refreshAll]);
 
-  // Live 1-second prayer countdown & focus timer tick
   useEffect(() => {
     const id = window.setInterval(() => {
       setOverview((prev) =>
@@ -114,7 +121,6 @@ export function AppShell() {
     return () => window.clearInterval(id);
   }, [focusRunning]);
 
-  // Keyboard shortcuts: Ctrl+K / Cmd+K
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -122,23 +128,19 @@ export function AppShell() {
         setPaletteOpen((v) => !v);
       } else if (e.key === "Escape") {
         setPaletteOpen(false);
+        setAddActivityOpen(false);
       }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  // Theme class sync
   useEffect(() => {
     document.documentElement.classList.toggle("light", isLight);
   }, [isLight]);
 
-  async function handleAddActivity(
-    title: string,
-    phase: PrayerPhase,
-    kind: "task" | "habit"
-  ) {
-    const item = await tauriBridge.addActivity(title, phase, kind);
+  async function handleAddActivityFull(input: CreateActivityInput) {
+    const item = await tauriBridge.addActivityFull(input);
     setActivities((prev) => [item, ...prev]);
   }
 
@@ -149,9 +151,31 @@ export function AppShell() {
     );
   }
 
+  async function handleUpdateProgress(id: string, delta: number) {
+    const updated = await tauriBridge.updateActivityProgress(id, delta);
+    setActivities((prev) => prev.map((a) => (a.id === id ? updated : a)));
+  }
+
   async function handleDeleteActivity(id: string) {
     await tauriBridge.deleteActivity(id);
     setActivities((prev) => prev.filter((a) => a.id !== id));
+  }
+
+  async function handleCreateProject(
+    name: string,
+    description: string,
+    colorHex: string,
+    isTeam: boolean,
+    groupNames: string[]
+  ) {
+    const created = await tauriBridge.createProject(
+      name,
+      description,
+      colorHex,
+      isTeam,
+      groupNames
+    );
+    setProjects((prev) => [created, ...prev]);
   }
 
   async function handleAddTeamTask(
@@ -185,15 +209,30 @@ export function AppShell() {
     setReflections((prev) => [created, ...prev]);
   }
 
-  async function handleSelectCity(city: string, lat: number, lon: number) {
-    await tauriBridge.setUserLocation(city, lat, lon);
+  async function handleDetectAuto() {
+    const loc = await tauriBridge.detectLocationAuto();
     const ov = await tauriBridge.getPrayerOverview();
-    setLocation({ cityName: city, latitude: lat, longitude: lon });
+    setLocation(loc);
     setOverview(ov);
     setSelectedPhase(ov.currentPhase);
   }
 
-  const currentPhaseVisual = overview
+  async function handleSelectLocation(city: string, lat: number, lon: number) {
+    const loc = await tauriBridge.setUserLocation(city, lat, lon, true);
+    const ov = await tauriBridge.getPrayerOverview();
+    setLocation(loc);
+    setOverview(ov);
+    setSelectedPhase(ov.currentPhase);
+  }
+
+  async function handleUpdatePrayerConfig(method: string, madhab: string) {
+    const loc = await tauriBridge.setPrayerConfig(method, madhab);
+    const ov = await tauriBridge.getPrayerOverview();
+    setLocation(loc);
+    setOverview(ov);
+  }
+
+  const currentVisual = overview
     ? PRAYER_PHASE_VISUALS[overview.currentPhase]
     : PRAYER_PHASE_VISUALS.dhuhr;
 
@@ -202,7 +241,6 @@ export function AppShell() {
       {/* Persistent RTL Sidebar */}
       <aside className="flex w-72 shrink-0 flex-col justify-between border-l border-[var(--border-hairline)] bg-[var(--bg-card)]/70 p-4 backdrop-blur-xl">
         <div className="space-y-5">
-          {/* Brand Header */}
           <div className="flex items-center justify-between px-1">
             <div>
               <h1 className="text-xl font-extrabold tracking-tight">الرباط</h1>
@@ -224,25 +262,29 @@ export function AppShell() {
             </button>
           </div>
 
-          {/* Live Next Prayer Pill in Sidebar */}
           {overview && (
             <div
-              className="rounded-2xl p-3.5 text-white shadow-md"
+              className="rounded-2xl p-3.5 shadow-md"
               style={{
-                background: `linear-gradient(135deg, ${currentPhaseVisual.gradientFrom}, ${currentPhaseVisual.gradientTo})`,
+                background: isLight
+                  ? `linear-gradient(135deg, ${currentVisual.lightFrom}, ${currentVisual.lightTo})`
+                  : `linear-gradient(135deg, ${currentVisual.darkFrom}, ${currentVisual.darkTo})`,
+                color: isLight ? "#142018" : "#FFFFFF",
               }}
             >
-              <div className="flex items-center justify-between text-[11px] text-white/80">
+              <div className="flex items-center justify-between text-[11px] opacity-80">
                 <span>الصلاة القادمة: {overview.nextPhaseArabic}</span>
                 <span>{overview.cityName}</span>
               </div>
-              <div className="mt-1 font-mono text-xl font-bold text-[#76C893]">
+              <div
+                className="mt-1 font-mono text-xl font-bold"
+                style={{ color: isLight ? "#1F6F4A" : "#76C893" }}
+              >
                 {formatCountdown(overview.remainingSeconds)}
               </div>
             </div>
           )}
 
-          {/* Command Palette Trigger */}
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
@@ -257,7 +299,6 @@ export function AppShell() {
             </kbd>
           </button>
 
-          {/* Navigation Links */}
           <nav className="space-y-1">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
@@ -281,7 +322,6 @@ export function AppShell() {
           </nav>
         </div>
 
-        {/* Bottom Active Focus Strip */}
         <div className="ribat-card flex items-center justify-between p-3">
           <div className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#76C893]/15 text-[#76C893]">
@@ -306,7 +346,6 @@ export function AppShell() {
         </div>
       </aside>
 
-      {/* Main Content Area */}
       <main className="flex-1 overflow-y-auto px-8 py-6">
         {errorMsg && (
           <div className="mb-4 rounded-xl bg-red-500/12 px-4 py-3 text-xs text-red-300">
@@ -318,11 +357,13 @@ export function AppShell() {
           <HomeView
             overview={overview}
             selectedPhase={selectedPhase}
+            isLight={isLight}
             onSelectPhase={setSelectedPhase}
             activities={activities}
             teamTasks={teamTasks}
-            onAddActivity={handleAddActivity}
+            onOpenAddModal={() => setAddActivityOpen(true)}
             onToggleActivity={handleToggleActivity}
+            onUpdateProgress={handleUpdateProgress}
             onDeleteActivity={handleDeleteActivity}
             focusSecondsLeft={focusSecondsLeft}
             focusRunning={focusRunning}
@@ -332,6 +373,17 @@ export function AppShell() {
               setFocusSecondsLeft(m * 60);
             }}
             onOpenTeam={() => setTab("team")}
+          />
+        )}
+
+        {tab === "projects" && (
+          <ProjectsView
+            projects={projects}
+            activities={activities}
+            onCreateProject={handleCreateProject}
+            onToggleActivity={handleToggleActivity}
+            onOpenAddTask={() => setAddActivityOpen(true)}
+            onOpenTeamKanban={() => setTab("team")}
           />
         )}
 
@@ -360,10 +412,21 @@ export function AppShell() {
             location={location}
             isLight={isLight}
             onToggleTheme={() => setIsLight((v) => !v)}
-            onSelectCity={handleSelectCity}
+            onDetectAuto={handleDetectAuto}
+            onSearchCities={tauriBridge.searchCities}
+            onSelectLocation={handleSelectLocation}
+            onUpdatePrayerConfig={handleUpdatePrayerConfig}
           />
         )}
       </main>
+
+      <AddActivityModal
+        open={addActivityOpen}
+        defaultPhase={selectedPhase}
+        projects={projects}
+        onClose={() => setAddActivityOpen(false)}
+        onSubmit={handleAddActivityFull}
+      />
 
       <CommandPalette
         open={paletteOpen}

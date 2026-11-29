@@ -5,11 +5,14 @@ export interface PrayerEntry {
   arabicName: string;
   timestampMs: number;
   formattedTime: string;
+  shortTime: string;
   spanLabel: string;
 }
 
 export interface PrayerOverview {
   cityName: string;
+  calculationMethod: string;
+  madhab: string;
   currentPhase: PrayerPhase;
   currentPhaseArabic: string;
   nextPhase: PrayerPhase;
@@ -21,14 +24,46 @@ export interface PrayerOverview {
   prayers: PrayerEntry[];
 }
 
+export type ActivityType = "beforePrayer" | "afterPrayer" | "independent";
+export type ActivityRepetition = "once" | "daily" | "weekly" | "monthly" | "open";
+
 export interface ActivityItem {
   id: string;
   title: string;
-  phase: PrayerPhase;
-  kind: "task" | "habit";
+  description: string | null;
+  activityType: ActivityType;
+  linkedPrayer: PrayerPhase | null;
+  repetition: ActivityRepetition;
+  repeatDays: number[];
+  targetDate: string | null;
+  isMeasurable: boolean;
+  targetGoal: number | null;
+  goalUnit: string | null;
+  progress: number;
   isDone: boolean;
   projectId: string | null;
+  groupName: string | null;
   updatedAtMs: number;
+}
+
+export interface CreateActivityInput {
+  title: string;
+  description: string | null;
+  activityType: ActivityType;
+  linkedPrayer: PrayerPhase | null;
+  repetition: ActivityRepetition;
+  repeatDays: number[];
+  targetDate: string | null;
+  isMeasurable: boolean;
+  targetGoal: number | null;
+  goalUnit: string | null;
+  projectId: string | null;
+  groupName: string | null;
+}
+
+export interface ProjectGroupInfo {
+  name: string;
+  description: string | null;
 }
 
 export interface ProjectItem {
@@ -38,6 +73,7 @@ export interface ProjectItem {
   colorHex: string;
   isTeam: boolean;
   workspacePath: string | null;
+  groups: ProjectGroupInfo[];
   updatedAtMs: number;
 }
 
@@ -65,12 +101,21 @@ export interface UserLocation {
   cityName: string;
   latitude: number;
   longitude: number;
+  calculationMethod: string;
+  madhab: string;
+}
+
+export interface CitySearchResult {
+  name: string;
+  country: string;
+  latitude: number;
+  longitude: number;
 }
 
 export type NavTab =
   | "home"
+  | "projects"
   | "team"
-  | "focus"
-  | "reflections"
   | "ai"
+  | "reflections"
   | "settings";

@@ -2,6 +2,8 @@ import { invoke } from "@tauri-apps/api/core";
 
 import type {
   ActivityItem,
+  CitySearchResult,
+  CreateActivityInput,
   PrayerOverview,
   PrayerPhase,
   ProjectItem,
@@ -11,15 +13,8 @@ import type {
   UserLocation,
 } from "../types/models";
 
-function isTauriRuntime(): boolean {
-  return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
-}
-
 export const tauriBridge = {
   async getPrayerOverview(): Promise<PrayerOverview> {
-    if (!isTauriRuntime()) {
-      throw new Error("Tauri runtime unavailable");
-    }
     return invoke<PrayerOverview>("get_prayer_overview");
   },
 
@@ -30,25 +25,52 @@ export const tauriBridge = {
   async setUserLocation(
     cityName: string,
     latitude: number,
-    longitude: number
-  ): Promise<void> {
-    return invoke("set_user_location", { cityName, latitude, longitude });
+    longitude: number,
+    autoInferMethod = true
+  ): Promise<UserLocation> {
+    return invoke<UserLocation>("set_user_location", {
+      cityName,
+      latitude,
+      longitude,
+      autoInferMethod,
+    });
+  },
+
+  async setPrayerConfig(
+    calculationMethod: string,
+    madhab: string
+  ): Promise<UserLocation> {
+    return invoke<UserLocation>("set_prayer_config", {
+      calculationMethod,
+      madhab,
+    });
+  },
+
+  async detectLocationAuto(): Promise<UserLocation> {
+    return invoke<UserLocation>("detect_location_auto");
+  },
+
+  async searchCities(query: string): Promise<CitySearchResult[]> {
+    return invoke<CitySearchResult[]>("search_cities", { query });
   },
 
   async listActivities(): Promise<ActivityItem[]> {
     return invoke<ActivityItem[]>("list_activities");
   },
 
-  async addActivity(
-    title: string,
-    phase: PrayerPhase,
-    kind: "task" | "habit"
-  ): Promise<ActivityItem> {
-    return invoke<ActivityItem>("add_activity", { title, phase, kind });
+  async addActivityFull(input: CreateActivityInput): Promise<ActivityItem> {
+    return invoke<ActivityItem>("add_activity_full", { input });
   },
 
   async toggleActivity(id: string): Promise<void> {
     return invoke("toggle_activity", { id });
+  },
+
+  async updateActivityProgress(
+    id: string,
+    delta: number
+  ): Promise<ActivityItem> {
+    return invoke<ActivityItem>("update_activity_progress", { id, delta });
   },
 
   async deleteActivity(id: string): Promise<void> {
@@ -57,6 +79,22 @@ export const tauriBridge = {
 
   async listProjects(): Promise<ProjectItem[]> {
     return invoke<ProjectItem[]>("list_projects");
+  },
+
+  async createProject(
+    name: string,
+    description: string,
+    colorHex: string,
+    isTeam: boolean,
+    groupNames: string[]
+  ): Promise<ProjectItem> {
+    return invoke<ProjectItem>("create_project", {
+      name,
+      description,
+      colorHex,
+      isTeam,
+      groupNames,
+    });
   },
 
   async listTeamTasks(): Promise<TeamTaskItem[]> {
