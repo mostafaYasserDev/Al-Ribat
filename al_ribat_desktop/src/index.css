@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #0d1321;
+  --bg-card: #111b2e;
+  --bg-input: #17243a;
+  --bg-elevated: #1e2a3d;
+  --text-primary: #e8ecf0;
+  --text-muted: rgba(230, 237, 243, 0.56);
+  --accent-primary: #76c893;
+  --accent-secondary: #d8b26e;
+  --border-hairline: rgba(232, 236, 240, 0.08);
+  --glass-bg: rgba(17, 27, 46, 0.78);
+}
+
+html.light {
+  --bg-base: #f2f4f3;
+  --bg-card: #ffffff;
+  --bg-input: #e8eeea;
+  --bg-elevated: #e3e8e5;
+  --text-primary: #1a1f24;
+  --text-muted: #5c6560;
+  --accent-primary: #1f6f4a;
+  --accent-secondary: #b8893a;
+  --border-hairline: rgba(26, 31, 36, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.84);
+}
+
+body {
+  font-family: "Tajawal", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  direction: rtl;
+  overflow: hidden;
+  transition: background-color 280ms ease, color 280ms ease;
+}
+
+.ribat-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+}
+
+.ribat-glass {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--border-hairline);
+}
+
+.pressable {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease;
+}
+
+.pressable:active {
+  transform: scale(0.975);
+}
+
+@keyframes springIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-spring-in {
+  animation: springIn 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(118, 200, 147, 0.22);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(118, 200, 147, 0.42);
+}

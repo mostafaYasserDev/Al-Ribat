@@ -1,0 +1,51 @@
+{
+  "brand": {
+    "nameAr": "الرباط",
+    "nameEn": "Al-Ribat",
+    "direction": "rtl"
+  },
+  "typography": {
+    "fontFamily": "Tajawal",
+    "scale": {
+      "titleLarge": { "size": 22, "weight": 700 },
+      "titleMedium": { "size": 17, "weight": 600 },
+      "titleSmall": { "size": 15, "weight": 600 },
+      "bodyLarge": { "size": 16, "weight": 400, "lineHeight": 1.45 },
+      "bodyMedium": { "size": 15, "weight": 400, "lineHeight": 1.45 },
+      "bodySmall": { "size": 13, "weight": 400, "lineHeight": 1.35 }
+    }
+  },
+  "radii": {
+    "card": 16,
+    "input": 14,
+    "pill": 999
+  },
+  "colors": {
+    "dark": {
+      "background": "#0D1321",
+      "card": "#111B2E",
+      "input": "#17243A",
+      "surfaceVariant": "#1E2A3D",
+      "primary": "#76C893",
+      "onPrimary": "#0D1321",
+      "secondary": "#D8B26E",
+      "onSecondary": "#1A1208",
+      "text": "#E8ECF0",
+      "textMuted": "rgba(230, 237, 243, 0.36)"
+    },
+    "light": {
+      "background": "#F2F4F3",
+      "card": "#FFFFFF",
+      "input": "#E8EEEA",
+      "surfaceVariant": "#E3E8E5",
+      "primary": "#1F6F4A",
+      "onPrimary": "#FFFFFF",
+      "secondary": "#B8893A",
+      "onSecondary": "#1A1208",
+      "text": "#1A1F24",
+      "textTitle": "#142018",
+      "textBody": "#2C3530",
+      "textMuted": "#5C6560"
+    }
+  }
+}

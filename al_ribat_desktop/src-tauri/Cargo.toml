@@ -1,0 +1,29 @@
+[package]
+name = "al_ribat_desktop"
+version = "2.1.0"
+description = "منظومة الرباط — تطبيق سطح المكتب للإنتاجية المتمحورة حول الصلاة والعمل الجماعي"
+authors = ["Al-Ribat"]
+edition = "2021"
+
+[lib]
+name = "al_ribat_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+chrono = { version = "0.4", features = ["serde"] }
+salah = "0.7"
+aes-gcm = "0.10"
+pbkdf2 = "0.12"
+sha2 = "0.10"
+zstd = "0.13"
+base64 = "0.22"
+rand = "0.8"
+uuid = { version = "1", features = ["v4"] }
+thiserror = "2"
