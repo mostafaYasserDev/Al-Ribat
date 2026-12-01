@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الرباط — الصلاة محور يومك</title>
+  <meta name="description" content="نظّم عاداتك ومهامك وجلسات تركيزك حول الصلوات الخمس، مع خصوصية تامة ومساعد ذكي محلي." />
+  <link rel="icon" type="image/png" href="assets/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("alribat-theme");
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+    })();
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/icon-512.png" alt="شعار تطبيق الرباط" />
+        <span>الرباط</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#testers">الاختبار المغلق</a>
+        <a href="#download">تحميل النسخ</a>
+        <a href="#features">المميزات</a>
+        <a href="#screens">لقطات الشاشة</a>
+        <a href="privacy.html">سياسة الخصوصية</a>
+      </nav>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="تبديل المظهر">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-label">الوضع الداكن</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">الإصدار v2.1.1 • أندرويد 7.0 فأحدث</span>
+          <h1>الرباط — الصلاة محور يومك</h1>
+          <p>
+            بدل أن تتصارع مع يومك، يقسّمه الرباط إلى فترات طبيعية بين الصلوات الخمس، لتنظّم مهامك وعاداتك وجلسات تركيزك حول أوقات الصلاة بهدوء وخصوصية تامة.
+          </p>
+          <div class="cta-group">
+            <a class="btn btn-primary" href="https://groups.google.com/g/al-ribat-testers" target="_blank" rel="noopener noreferrer">
+              انضم لقائمة مختبري Google Play
+            </a>
+            <a class="btn btn-secondary" href="#download">
+              تحميل ملف APK مباشرة
+            </a>
+            <span id="closed-testing-btn" class="btn btn-gold btn-disabled" title="سيُفعَّل فور نشر رابط الاختبار المغلق">
+              رابط الاختبار المغلق (قريباً)
+            </span>
+          </div>
+          <div class="hero-note">
+            سجّل أولاً في مجموعة المختبرين ليصلك الوصول إلى الاختبار المغلق على Google Play فور تفعيله، أو حمّل النسخة المناسبة لجهازك مباشرة من الأسفل.
+          </div>
+        </div>
+
+        <div class="hero-phone-wrap">
+          <div class="phone-frame">
+            <img src="assets/phone-01.png" alt="الشاشة الرئيسية لتطبيق الرباط" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testers" class="section">
+      <div class="container">
+        <div class="card testers-banner">
+          <div>
+            <h2 style="margin-top:0;">شارك في الاختبار المغلق على Google Play</h2>
+            <p style="color:var(--text-muted); margin-bottom:10px;">
+              تساعدنا مشاركتك في الاختبار المغلق على اعتماد التطبيق وإتاحته للجميع عبر متجر Google Play رسمياً.
+            </p>
+            <div class="steps-list">
+              <div class="step-item">
+                <span class="step-num">1</span>
+                <span>انضم إلى مجموعة مختبري الرباط باستخدام حساب Google الخاص بمتجر Play على هاتفك.</span>
+              </div>
+              <div class="step-item">
+                <span class="step-num">2</span>
+                <span>افتح رابط الاختبار المغلق (سيتم تفعيله هنا فور انتهاء مراجعة Google) أو حمّل نسخة الـ APK مباشرة الآن.</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <a class="btn btn-primary" href="https://groups.google.com/g/al-ribat-testers" target="_blank" rel="noopener noreferrer">
+              التسجيل في قائمة المختبرين ↗
+            </a>
+            <a class="btn btn-secondary" href="privacy.html">
+              الاطلاع على سياسة الخصوصية
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>تحميل التطبيق مباشرة (v2.1.1)</h2>
+          <p>اختر النسخة الأنسب لمعالج هاتفك وإمكانياته — جميع النسخ مرفوعة وموثّقة على GitHub Releases.</p>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="download-table">
+              <thead>
+                <tr>
+                  <th>النسخة</th>
+                  <th>الأجهزة المناسبة</th>
+                  <th>الحجم</th>
+                  <th>التحميل المباشر</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong>arm64-v8a</strong>
+                    <span class="badge">الموصى بها</span>
+                  </td>
+                  <td>معظم الهواتف الحديثة (أندرويد 64-bit) — أخف وأسرع أداءً.</td>
+                  <td>38 MB</td>
+                  <td>
+                    <a class="btn btn-primary btn-sm" href="https://github.com/mostafaYasserDev/Al-Ribat/releases/download/v2.1.1/Al-Ribat-v2.1.1-release-arm64-v8a.apk">
+                      تحميل arm64
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Low-End arm32</strong>
+                    <span class="badge badge-gold">للأجهزة الضعيفة</span>
+                  </td>
+                  <td>الهواتف القديمة أو ذات الذاكرة المحدودة (أندرويد 7.0+ — 32-bit).</td>
+                  <td>23 MB</td>
+                  <td>
+                    <a class="btn btn-secondary btn-sm" href="https://github.com/mostafaYasserDev/Al-Ribat/releases/download/v2.1.1/Al-Ribat-v2.1.1-low-end-arm32.apk">
+                      تحميل arm32
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Universal</strong>
+                    <span class="badge">الشاملة</span>
+                  </td>
+                  <td>تعمل على جميع الهواتف (64-bit و 32-bit) إذا لم تكن متأكداً من المعالج.</td>
+                  <td>57 MB</td>
+                  <td>
+                    <a class="btn btn-secondary btn-sm" href="https://github.com/mostafaYasserDev/Al-Ribat/releases/download/v2.1.1/Al-Ribat-v2.1.1-release-universal.apk">
+                      تحميل الشاملة
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:16px 0 0; font-size:0.9rem; color:var(--text-muted);">
+            للاطلاع على ملاحظات الإصدار الكاملة وبصمات التحقق (SHA-256):
+            <a href="https://github.com/mostafaYasserDev/Al-Ribat/releases/tag/v2.1.1" target="_blank" rel="noopener noreferrer" style="color:var(--primary-accent); font-weight:600;">
+              صفحة الإصدار v2.1.1 على GitHub ↗
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>لماذا الرباط؟</h2>
+          <p>نظام حياة متكامل يجعل صلاتك مركز يومك لا استثناءً فيه.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">🕌</div>
+            <h3>فترات حول الصلوات الخمس</h3>
+            <p>مواقيت صلاة دقيقة حسب موقعك، مع تقسيم اليوم إلى فترات طبيعية من الفجر إلى العشاء وودجت للشاشة الرئيسية.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">✅</div>
+            <h3>العادات والمهام والمشاريع</h3>
+            <p>سلاسل التزام، أهداف قابلة للقياس، مشاريع بمهام فرعية، ومكتبة قوالب عادات دينية وصحية وعملية.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">⏱️</div>
+            <h3>جلسات تركيز في الخلفية</h3>
+            <p>مؤقت تركيز يعمل حتى مع إغلاق الشاشة، مع دعم الإيقاف المؤقت والاستكمال وحماية وقتك من التشتت.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>إحصاءات وتقارير واضحة</h3>
+            <p>متابعة أسبوعية وشهرية لنسبة التزامك بالعادات وأكثر فترات اليوم إنتاجية بالنسبة لك.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>تأملات وحالة مزاجية</h3>
+            <p>تدوين يومي ومراجعة أسبوعية تساعدك على تتبع نموك الشخصي والروحي بهدوء.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>خصوصية ومساعد ذكي محلي</h3>
+            <p>بياناتك محفوظة محلياً ومحمية برقم سري أو بصمة، مع خيار تشغيل مساعد ذكي يعمل على جهازك بالكامل.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="screens" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>من داخل التطبيق</h2>
+          <p>لقطات حقيقية من واجهة الرباط.</p>
+        </div>
+        <div class="shots-grid">
+          <div class="shot-card"><div class="phone-frame"><img src="assets/phone-01.png" alt="الشاشة الرئيسية" loading="lazy" /></div></div>
+          <div class="shot-card"><div class="phone-frame"><img src="assets/phone-02.png" alt="المشاريع" loading="lazy" /></div></div>
+          <div class="shot-card"><div class="phone-frame"><img src="assets/phone-03.png" alt="جلسات التركيز" loading="lazy" /></div></div>
+          <div class="shot-card"><div class="phone-frame"><img src="assets/phone-04.png" alt="التأملات" loading="lazy" /></div></div>
+          <div class="shot-card"><div class="phone-frame"><img src="assets/phone-05.png" alt="الإحصاءات" loading="lazy" /></div></div>
+          <div class="shot-card"><div class="phone-frame"><img src="assets/phone-06.png" alt="الإعدادات" loading="lazy" /></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 تطبيق الرباط — جميع الحقوق محفوظة.</div>
+      <div class="footer-links">
+        <a href="privacy.html">سياسة الخصوصية</a>
+        <a href="https://groups.google.com/g/al-ribat-testers" target="_blank" rel="noopener noreferrer">مجموعة المختبرين</a>
+        <a href="https://github.com/mostafaYasserDev/Al-Ribat/releases" target="_blank" rel="noopener noreferrer">الإصدارات على GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      var icon = document.getElementById("theme-icon");
+      var label = document.getElementById("theme-label");
+
+      function syncUI() {
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        icon.textContent = isDark ? "☀️" : "🌙";
+        label.textContent = isDark ? "الوضع الفاتح" : "الوضع الداكن";
+      }
+
+      btn.addEventListener("click", function () {
+        var current = document.documentElement.getAttribute("data-theme");
+        var next = current === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("alribat-theme", next);
+        syncUI();
+      });
+
+      syncUI();
+    })();
+  </script>
+</body>
+</html>

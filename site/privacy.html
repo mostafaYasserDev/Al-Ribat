@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سياسة الخصوصية — تطبيق الرباط</title>
+  <meta name="description" content="سياسة الخصوصية وحماية البيانات لتطبيق الرباط (Al-Ribat)." />
+  <link rel="icon" type="image/png" href="assets/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("alribat-theme");
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+    })();
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/icon-512.png" alt="شعار تطبيق الرباط" />
+        <span>الرباط</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="index.html#download">تحميل النسخ</a>
+        <a href="https://groups.google.com/g/al-ribat-testers" target="_blank" rel="noopener noreferrer">مجموعة المختبرين</a>
+      </nav>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="تبديل المظهر">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-label">الوضع الداكن</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="pill">آخر تحديث: ديسمبر 2026</span>
+        <h1>سياسة الخصوصية — تطبيق الرباط</h1>
+        <p>توضح هذه الصفحة كيف يتعامل تطبيق الرباط (<code>com.mostafayasser.alribat</code>) مع بياناتك وخصوصيتك.</p>
+      </div>
+
+      <div class="card prose-card">
+        <section class="prose-block">
+          <h2>1. حفظ البيانات محلياً أولاً (Local-First)</h2>
+          <p>
+            يعمل تطبيق الرباط وفق مبدأ الخصوصية أولاً؛ حيث تُحفظ جميع أنشطتك، عاداتك، مشاريعك، تأملاتك، وسجل جلسات التركيز ومحادثات المساعد الذكي محلياً على جهازك فقط عبر قاعدة بيانات Hive. لا يقوم التطبيق ببيع بياناتك أو مشاركتها مع شبكات إعلانية أو أطراف ثالثة.
+          </p>
+        </section>
+
+        <section class="prose-block">
+          <h2>2. الموقع الجغرافي (Location)</h2>
+          <p>
+            يُستخدم إذن الموقع الجغرافي <strong>بشكل اختياري فقط</strong> لحساب مواقيت الصلوات الخمس بدقة حسب موقعك الحالي. يمكنك بدلاً من ذلك تحديد المدينة أو الإحداثيات يدوياً من الإعدادات دون منح التطبيق إذن GPS. لا يتم إرسال موقعك لأي خادم تتبع أو إعلانات.
+          </p>
+        </section>
+
+        <section class="prose-block">
+          <h2>3. الأمان وتشفير البيانات</h2>
+          <ul>
+            <li>عند تفعيل قفل التطبيق برمز PIN، يتم تشفير الرمز بخوارزمية <code>PBKDF2-HMAC-SHA256</code> ولا يُحفظ كنص مكشوف.</li>
+            <li>تُحفظ مفاتيح التشفير والأسرار الحساسة داخل مخزن النظام الآمن (Android Keystore / Secure Storage).</li>
+            <li>يمكنك أيضاً استخدام القفل البيومتري (البصمة) المدعوم من نظام جهازك.</li>
+          </ul>
+        </section>
+
+        <section class="prose-block">
+          <h2>4. المساعد الذكي (AI Assistant)</h2>
+          <ul>
+            <li><strong>الوضع المحلي (On-Device AI):</strong> عند تنزيل وتشغيل النموذج المحلي، تتم معالجة طلباتك بالكامل على هاتفك دون إرسال أي بيانات عبر الإنترنت.</li>
+            <li><strong>الوضع السحابي الاختياري:</strong> إذا اخترت إدخال مفتاح API شخصي خاص بك (مثل Groq)، تُرسل استفساراتك مباشرة إلى المزوّد الذي اخترته وفق سياستهم، ولا يمر شيء عبر خوادم مطور التطبيق.</li>
+          </ul>
+        </section>
+
+        <section class="prose-block">
+          <h2>5. النسخ الاحتياطي والمزامنة</h2>
+          <p>
+            يمكنك تصدير نسخة احتياطية محلية من بياناتك واستيرادها في أي وقت (مع استبعاد مفاتيح API السرية تلقائياً). كما تتوفر مزامنة سحابية اختيارية عبر حسابك الشخصي في حال قمت بتفعيلها طوعاً من الإعدادات.
+          </p>
+        </section>
+
+        <section class="prose-block">
+          <h2>6. الإشعارات وخدمة الخلفية</h2>
+          <p>
+            يستخدم التطبيق أذونات الإشعارات وخدمة الخلفية (Foreground Service) لتشغيل تنبيهات الصلوات والمهام وإبقاء مؤقت التركيز دقيقاً حتى عند إغلاق الشاشة.
+          </p>
+        </section>
+
+        <section class="prose-block">
+          <h2>7. حذف البيانات والتواصل</h2>
+          <p>
+            تمتلك التحكم الكامل في بياناتك؛ يمكنك مسح بياناتك من داخل التطبيق أو عبر إلغاء تثبيته، كما يمكنك حذف بيانات المزامنة السحابية من حسابك. لأي استفسار متعلق بالخصوصية، يمكنك التواصل عبر صفحة المشروع على GitHub أو مجموعة المختبرين:
+            <a href="https://github.com/mostafaYasserDev/Al-Ribat" target="_blank" rel="noopener noreferrer" style="color:var(--primary-accent); font-weight:600;">github.com/mostafaYasserDev/Al-Ribat</a>.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 تطبيق الرباط — سياسة الخصوصية.</div>
+      <div class="footer-links">
+        <a href="index.html">العودة للصفحة الرئيسية</a>
+        <a href="https://groups.google.com/g/al-ribat-testers" target="_blank" rel="noopener noreferrer">مجموعة المختبرين</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      var icon = document.getElementById("theme-icon");
+      var label = document.getElementById("theme-label");
+
+      function syncUI() {
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        icon.textContent = isDark ? "☀️" : "🌙";
+        label.textContent = isDark ? "الوضع الفاتح" : "الوضع الداكن";
+      }
+
+      btn.addEventListener("click", function () {
+        var current = document.documentElement.getAttribute("data-theme");
+        var next = current === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("alribat-theme", next);
+        syncUI();
+      });
+
+      syncUI();
+    })();
+  </script>
+</body>
+</html>
