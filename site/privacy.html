@@ -10,15 +10,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <script>
-    (function () {
-      var saved = localStorage.getItem("alribat-theme");
-      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
-    })();
-  </script>
 </head>
 <body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
@@ -30,10 +28,7 @@
         <a href="index.html#download">تحميل النسخ</a>
         <a href="https://groups.google.com/g/al-ribat-testers" target="_blank" rel="noopener noreferrer">مجموعة المختبرين</a>
       </nav>
-      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="تبديل المظهر">
-        <span id="theme-icon">🌙</span>
-        <span id="theme-label">الوضع الداكن</span>
-      </button>
+      <a href="index.html#download" class="nav-cta">تحميل التطبيق ↓</a>
     </div>
   </header>
 
@@ -111,29 +106,5 @@
       </div>
     </div>
   </footer>
-
-  <script>
-    (function () {
-      var btn = document.getElementById("theme-toggle");
-      var icon = document.getElementById("theme-icon");
-      var label = document.getElementById("theme-label");
-
-      function syncUI() {
-        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
-        icon.textContent = isDark ? "☀️" : "🌙";
-        label.textContent = isDark ? "الوضع الفاتح" : "الوضع الداكن";
-      }
-
-      btn.addEventListener("click", function () {
-        var current = document.documentElement.getAttribute("data-theme");
-        var next = current === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", next);
-        localStorage.setItem("alribat-theme", next);
-        syncUI();
-      });
-
-      syncUI();
-    })();
-  </script>
 </body>
 </html>
