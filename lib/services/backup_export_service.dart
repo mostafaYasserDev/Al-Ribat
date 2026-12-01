@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:al_ribat/core/errors/error_reporter.dart';
+import 'package:al_ribat/features/ai_assistant/data/ai_conversation_hive_repo.dart';
+import 'package:al_ribat/features/ai_assistant/domain/ai_chat_session.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -42,6 +44,24 @@ Future<String> _buildBackupJson() async {
     }
   }
 
+  String? sanitizedAiConfig;
+  final rawAiConfig = meta.get('ai_provider_config_v1');
+  if (rawAiConfig != null && rawAiConfig.isNotEmpty) {
+    try {
+      final decoded = jsonDecode(rawAiConfig);
+      if (decoded is Map<String, dynamic>) {
+        decoded.remove('groqApiKey');
+        sanitizedAiConfig = jsonEncode(decoded);
+      }
+    } catch (e, st) {
+      reportError('BackupExportService.aiConfig', e, st);
+    }
+  }
+  final aiSessions = AiConversationHiveRepo(meta)
+      .loadSessions()
+      .map((s) => s.toJson())
+      .toList();
+
   final payload = <String, dynamic>{
     'version': 2,
     'exportedAt': DateTime.now().toUtc().toIso8601String(),
@@ -52,6 +72,12 @@ Future<String> _buildBackupJson() async {
     'activities': activitiesBox.values.toList(),
     'reflections': reflBox.values.toList(),
     'workSessions': workBox.values.toList(),
+    if (sanitizedAiConfig != null) 'aiProviderConfig': sanitizedAiConfig,
+    if (meta.get('ai_permissions_cloud_v1') != null)
+      'aiCloudPermissions': meta.get('ai_permissions_cloud_v1'),
+    if (meta.get('ai_permissions_local_v1') != null)
+      'aiLocalPermissions': meta.get('ai_permissions_local_v1'),
+    if (aiSessions.isNotEmpty) 'aiSessions': aiSessions,
   };
   return const JsonEncoder.withIndent('  ').convert(payload);
 }
@@ -211,10 +237,45 @@ Future<void> _restoreBackupFromMap(
     } else {
       await meta.delete('streak_last_date');
     }
+
+    final aiConfig = decoded['aiProviderConfig'];
+    if (aiConfig is String && aiConfig.isNotEmpty) {
+      await meta.put('ai_provider_config_v1', aiConfig);
+    }
+    final aiCloudPerms = decoded['aiCloudPermissions'];
+    if (aiCloudPerms is String && aiCloudPerms.isNotEmpty) {
+      await meta.put('ai_permissions_cloud_v1', aiCloudPerms);
+    }
+    final aiLocalPerms = decoded['aiLocalPermissions'];
+    if (aiLocalPerms is String && aiLocalPerms.isNotEmpty) {
+      await meta.put('ai_permissions_local_v1', aiLocalPerms);
+    }
+    final aiSessionsRaw = decoded['aiSessions'];
+    if (aiSessionsRaw is List) {
+      final parsedSessions = aiSessionsRaw
+          .whereType<Map<String, dynamic>>()
+          .map(AiChatSession.fromJson)
+          .toList();
+      await AiConversationHiveRepo(meta).saveSessions(parsedSessions);
+    }
   } else {
     // Merge mode: preserve existing settings if present; keep highest streak.
     if (meta.get('settings') == null && settingsRaw != null) {
       await meta.put('settings', settingsRaw);
+    }
+    final aiSessionsRaw = decoded['aiSessions'];
+    if (aiSessionsRaw is List) {
+      final repo = AiConversationHiveRepo(meta);
+      final existing = repo.loadSessions();
+      final byId = {for (final s in existing) s.id: s};
+      for (final s in aiSessionsRaw
+          .whereType<Map<String, dynamic>>()
+          .map(AiChatSession.fromJson)) {
+        byId.putIfAbsent(s.id, () => s);
+      }
+      final merged = byId.values.toList()
+        ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+      await repo.saveSessions(merged);
     }
     final importedCount =
         int.tryParse(decoded['streakCount']?.toString() ?? '') ?? 0;

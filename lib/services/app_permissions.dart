@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 /// Android 13+ notifications and exact-alarm capability where applicable.
@@ -17,7 +18,9 @@ class AppPermissions {
       final status = await Permission.scheduleExactAlarm.status;
       if (status.isGranted) return;
       await Permission.scheduleExactAlarm.request();
-    } catch (_) {}
+    } catch (e, st) {
+      reportError('AppPermissions.requestExactAlarmIfNeeded', e, st);
+    }
   }
 
   static Future<void> requestIgnoreBatteryOptimizationsIfNeeded() async {
@@ -26,6 +29,12 @@ class AppPermissions {
       final status = await Permission.ignoreBatteryOptimizations.status;
       if (status.isGranted) return;
       await Permission.ignoreBatteryOptimizations.request();
-    } catch (_) {}
+    } catch (e, st) {
+      reportError(
+        'AppPermissions.requestIgnoreBatteryOptimizationsIfNeeded',
+        e,
+        st,
+      );
+    }
   }
 }

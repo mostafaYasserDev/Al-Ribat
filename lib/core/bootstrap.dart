@@ -7,6 +7,8 @@ import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../services/backup/local_auto_backup_service.dart';
+import 'errors/error_reporter.dart';
+import 'security/secure_key_store.dart';
 
 Future<void> bootstrap() async {
   await Hive.initFlutter();
@@ -14,7 +16,7 @@ Future<void> bootstrap() async {
   await Hive.openBox<String>('reflections_box');
   await Hive.openBox<String>('activities_box');
   await Hive.openBox<String>('work_sessions_box');
-  await _openAiSecretsBox(metaBox);
+  await openAiSecretsBox(metaBox);
   await initializeDateFormatting('ar');
   tzDataInit();
 }
@@ -27,16 +29,50 @@ Future<void> bootstrapDeferred() async {
   ]);
 }
 
-Future<void> _openAiSecretsBox(Box<String> metaBox) async {
+Future<void> openAiSecretsBox(
+  Box<String> metaBox, {
+  SecureKeyStore? keyStore,
+}) async {
   const keyName = 'ai_secrets_cipher_key_v1';
-  var encodedKey = metaBox.get(keyName);
+  final store = keyStore ?? FlutterSecureKeyStore();
+
+  String? encodedKey;
+  try {
+    encodedKey = await store.read(keyName);
+  } catch (e, st) {
+    reportError('openAiSecretsBox.read', e, st);
+  }
+
+  final legacyKey = metaBox.get(keyName);
+  if ((encodedKey == null || encodedKey.isEmpty) &&
+      legacyKey != null &&
+      legacyKey.isNotEmpty) {
+    encodedKey = legacyKey;
+    try {
+      await store.write(keyName, encodedKey);
+      await metaBox.delete(keyName);
+    } catch (e, st) {
+      reportError('openAiSecretsBox.migrate', e, st);
+    }
+  } else if (encodedKey != null && encodedKey.isNotEmpty && legacyKey != null) {
+    // Clean up legacy plaintext key if secure store already has it.
+    await metaBox.delete(keyName);
+  }
+
   List<int> keyBytes;
   if (encodedKey == null || encodedKey.isEmpty) {
     keyBytes = Hive.generateSecureKey();
-    await metaBox.put(keyName, base64UrlEncode(keyBytes));
+    final encoded = base64UrlEncode(keyBytes);
+    try {
+      await store.write(keyName, encoded);
+    } catch (e, st) {
+      reportError('openAiSecretsBox.write', e, st);
+      await metaBox.put(keyName, encoded);
+    }
   } else {
     keyBytes = base64Url.decode(encodedKey);
   }
+
   await Hive.openBox<String>(
     'ai_secrets_box',
     encryptionCipher: HiveAesCipher(keyBytes),
@@ -75,7 +111,9 @@ Future<void> _configureTimezone() async {
       final normalized = name.replaceAll(' ', '_');
       if (normalized != name && tryLocation(normalized)) return;
     }
-  } catch (_) {}
+  } catch (e, st) {
+    reportError('bootstrap.configureTimezone', e, st);
+  }
 
   final etcId = _etcGmtIdForOffset(DateTime.now().timeZoneOffset);
   if (etcId != null && tryLocation(etcId)) return;

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:al_ribat/core/theme/prayer_phase_theme.dart';
 import 'package:al_ribat/features/prayer/prayer.dart';
 
 void main() {

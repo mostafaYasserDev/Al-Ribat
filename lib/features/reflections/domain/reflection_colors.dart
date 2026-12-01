@@ -1,20 +1,17 @@
-import 'package:flutter/material.dart';
-
 class ReflectionColorOption {
   const ReflectionColorOption({
     required this.key,
     required this.label,
-    required this.lightBg,
-    required this.darkBg,
+    required this.lightBgArgb,
+    required this.darkBgArgb,
   });
 
   final String key;
   final String label;
-  final Color lightBg;
-  final Color darkBg;
+  final int lightBgArgb;
+  final int darkBgArgb;
 
-  Color resolve(Brightness brightness) =>
-      brightness == Brightness.light ? lightBg : darkBg;
+  int resolveArgb({required bool isDark}) => isDark ? darkBgArgb : lightBgArgb;
 }
 
 /// Soft pastel note backgrounds inspired by Google Keep,
@@ -24,45 +21,45 @@ abstract final class ReflectionColors {
     ReflectionColorOption(
       key: 'sage',
       label: 'أخضر هادئ',
-      lightBg: Color(0xFFE6F4EA),
-      darkBg: Color(0xFF1B3126),
+      lightBgArgb: 0xFFE6F4EA,
+      darkBgArgb: 0xFF1B3126,
     ),
     ReflectionColorOption(
       key: 'sand',
       label: 'رملي دافئ',
-      lightBg: Color(0xFFFEF7E0),
-      darkBg: Color(0xFF332D1B),
+      lightBgArgb: 0xFFFEF7E0,
+      darkBgArgb: 0xFF332D1B,
     ),
     ReflectionColorOption(
       key: 'sky',
       label: 'سماوي',
-      lightBg: Color(0xFFE8F0FE),
-      darkBg: Color(0xFF1B2838),
+      lightBgArgb: 0xFFE8F0FE,
+      darkBgArgb: 0xFF1B2838,
     ),
     ReflectionColorOption(
       key: 'lavender',
       label: 'خزامى',
-      lightBg: Color(0xFFF3E8FD),
-      darkBg: Color(0xFF2B2038),
+      lightBgArgb: 0xFFF3E8FD,
+      darkBgArgb: 0xFF2B2038,
     ),
     ReflectionColorOption(
       key: 'rose',
       label: 'وردي ناعم',
-      lightBg: Color(0xFFFCE8E6),
-      darkBg: Color(0xFF362023),
+      lightBgArgb: 0xFFFCE8E6,
+      darkBgArgb: 0xFF362023,
     ),
     ReflectionColorOption(
       key: 'amber',
       label: 'عنبري',
-      lightBg: Color(0xFFFFF0DB),
-      darkBg: Color(0xFF35281A),
+      lightBgArgb: 0xFFFFF0DB,
+      darkBgArgb: 0xFF35281A,
     ),
   ];
 
-  static Color? resolveBackground(String? key, Brightness brightness) {
+  static int? resolveBackgroundArgb(String? key, {required bool isDark}) {
     if (key == null || key.isEmpty) return null;
     for (final opt in palette) {
-      if (opt.key == key) return opt.resolve(brightness);
+      if (opt.key == key) return opt.resolveArgb(isDark: isDark);
     }
     return null;
   }

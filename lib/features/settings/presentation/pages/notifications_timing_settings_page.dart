@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../../../../application/providers.dart';
+import '../../../../core/errors/error_reporter.dart';
 import '../../../../core/ui_feedback.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import '../../../../services/app_permissions.dart';
@@ -67,7 +68,9 @@ class _NotificationsTimingSettingsPageState
           _batteryIgnored = battery;
         });
       }
-    } catch (_) {}
+    } catch (e, st) {
+      reportError('NotificationsTimingSettingsPage.refreshPermissions', e, st);
+    }
   }
 
   Future<void> _onNotificationsToggled(

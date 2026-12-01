@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 
@@ -6,9 +8,33 @@ import '../../data/location_search_service.dart';
 
 Future<(Location, String)?> showManualLocationPickerDialog(
     BuildContext context) {
-  return showDialog<(Location, String)>(
+  return showGeneralDialog<(Location, String)>(
     context: context,
-    builder: (ctx) => const _ManualLocationDialog(),
+    barrierDismissible: true,
+    barrierLabel: 'تحديد الموقع يدوياً',
+    barrierColor: Colors.black.withValues(alpha: 0.35),
+    transitionDuration: const Duration(milliseconds: 240),
+    pageBuilder: (ctx, _, __) => const _ManualLocationDialog(),
+    transitionBuilder: (ctx, anim, _, child) {
+      final curved = CurvedAnimation(
+        parent: anim,
+        curve: Curves.easeOutBack,
+        reverseCurve: Curves.easeInCubic,
+      );
+      return BackdropFilter(
+        filter: ImageFilter.blur(
+          sigmaX: 10 * anim.value,
+          sigmaY: 10 * anim.value,
+        ),
+        child: FadeTransition(
+          opacity: anim,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.92, end: 1.0).animate(curved),
+            child: child,
+          ),
+        ),
+      );
+    },
   );
 }
 
@@ -168,15 +194,60 @@ class _ManualLocationDialogState extends State<_ManualLocationDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
-      title: const Text('تحديد الموقع يدوياً'),
-      content: _buildContent(context),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: const Text('إلغاء'),
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final cardColor =
+        isDark ? const Color(0xFF162032) : theme.colorScheme.surface;
+
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+          child: Material(
+            color: cardColor,
+            elevation: 16,
+            shadowColor: Colors.black.withValues(alpha: 0.25),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(24),
+              side: BorderSide(
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.08),
+              ),
+            ),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 14),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            'تحديد الموقع يدوياً',
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () => Navigator.pop(context),
+                          icon: const Icon(Icons.close_rounded, size: 20),
+                          tooltip: 'إلغاء',
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Flexible(child: _buildContent(context)),
+                  ],
+                ),
+              ),
+            ),
+          ),
         ),
-      ],
+      ),
     );
   }
 }

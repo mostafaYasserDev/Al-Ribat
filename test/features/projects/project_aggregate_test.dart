@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/projects/projects.dart';
@@ -35,8 +34,7 @@ void main() {
         ),
       ];
 
-      final projects =
-          ProjectAggregate.fromActivities(activities, ThemeData.light());
+      final projects = ProjectAggregate.buildAggregates(activities);
 
       expect(projects.length, 1);
       final project = projects.first;
@@ -71,8 +69,7 @@ void main() {
         ),
       ];
 
-      final projects =
-          ProjectAggregate.fromActivities(activities, ThemeData.light());
+      final projects = ProjectAggregate.buildAggregates(activities);
       expect(projects.first.isCompleted, isTrue);
       expect(projects.first.progress, 1.0);
     });
@@ -89,8 +86,7 @@ void main() {
         ),
       ];
 
-      final projects =
-          ProjectAggregate.fromActivities(activities, ThemeData.light());
+      final projects = ProjectAggregate.buildAggregates(activities);
       expect(projects.first.groups.isEmpty, isTrue);
       expect(projects.first.generalTasks.length, 1);
       expect(projects.first.generalTasks.first.title, 'مهمة بدون مرحلة');

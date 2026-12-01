@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../domain/project_aggregate.dart';
+import '../project_aggregate_ui.dart';
 
 class ProjectGridCard extends StatefulWidget {
   const ProjectGridCard({

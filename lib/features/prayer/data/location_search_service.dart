@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:flutter/foundation.dart';
 import 'package:geocoding/geocoding.dart';
 
@@ -407,7 +408,9 @@ abstract final class LocationSearchService {
               if (country.isNotEmpty) country,
             ].join('، ');
           }
-        } catch (_) {}
+        } catch (e, st) {
+          reportError('LocationSearchService.placemarkFromCoordinates', e, st);
+        }
         results.add(
           LocationSearchResult(
             name: name,

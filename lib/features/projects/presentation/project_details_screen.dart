@@ -3,11 +3,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/core/ui/error_view.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/activities/presentation/widgets/add_activity_sheet.dart';
 import '../data/project_metadata_service.dart';
 import '../domain/project_aggregate.dart';
+import 'project_aggregate_ui.dart';
 import 'widgets/anchored_popover.dart';
 import 'widgets/project_details_dialogs.dart';
 import 'widgets/project_details_header.dart';
@@ -26,9 +28,30 @@ class ProjectDetailsScreen extends ConsumerStatefulWidget {
 class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
   @override
   Widget build(BuildContext context) {
-    final acts =
-        ref.watch(activitiesProvider).valueOrNull ?? const <ActivityItem>[];
-    final all = ProjectAggregate.fromActivities(acts, Theme.of(context));
+    final projectsAsync = ref.watch(projectsProvider);
+    return projectsAsync.when(
+      loading: () => Directionality(
+        textDirection: TextDirection.rtl,
+        child: Scaffold(
+          appBar: AppBar(title: Text(widget.projectName)),
+          body: const Center(child: CircularProgressIndicator()),
+        ),
+      ),
+      error: (err, _) => Directionality(
+        textDirection: TextDirection.rtl,
+        child: Scaffold(
+          appBar: AppBar(title: Text(widget.projectName)),
+          body: AppErrorView(
+            error: err,
+            onRetry: () => ref.invalidate(activitiesProvider),
+          ),
+        ),
+      ),
+      data: (all) => _buildLoaded(context, all),
+    );
+  }
+
+  Widget _buildLoaded(BuildContext context, List<ProjectAggregate> all) {
     final proj = all.where((p) => p.name == widget.projectName).firstOrNull;
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;

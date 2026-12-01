@@ -10,3 +10,4 @@ export 'package:al_ribat/features/stats/application/stats_calculation.dart';
 export 'package:al_ribat/features/stats/application/stats_helpers.dart';
 export 'package:al_ribat/features/stats/application/scoped_stats.dart';
 export 'package:al_ribat/features/home/application/day_state_provider.dart';
+export 'package:al_ribat/features/projects/application/projects_provider.dart';

@@ -1,0 +1,13 @@
+export 'application/ai_proactive_engine.dart';
+export 'application/ai_providers.dart';
+export 'application/ai_tool_executor.dart';
+export 'domain/ai_chat_session.dart';
+export 'domain/ai_context_snapshot.dart';
+export 'domain/ai_local_model_spec.dart';
+export 'domain/ai_message.dart';
+export 'domain/ai_permissions.dart';
+export 'domain/ai_proactive_alert.dart';
+export 'domain/ai_provider_config.dart';
+export 'domain/ai_tool_call.dart';
+export 'presentation/ai_chat_screen.dart';
+export 'presentation/ai_settings_page.dart';

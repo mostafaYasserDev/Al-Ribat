@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import '../domain/ai_permissions.dart';
@@ -47,7 +48,9 @@ class AiSettingsHiveRepo {
         }
         return config;
       }
-    } catch (_) {}
+    } catch (e, st) {
+      reportError('AiSettingsHiveRepo.decode', e, st);
+    }
     return const AiProviderConfig();
   }
 
@@ -85,7 +88,9 @@ class AiSettingsHiveRepo {
       if (decoded is Map<String, dynamic>) {
         return AiPermissions.fromJson(decoded);
       }
-    } catch (_) {}
+    } catch (e, st) {
+      reportError('AiSettingsHiveRepo.decode', e, st);
+    }
     return const AiPermissions();
   }
 

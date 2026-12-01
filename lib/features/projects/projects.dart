@@ -1,6 +1,7 @@
 // Public contract for the projects feature.
 // Other features or app shells should import this file.
 
+export 'application/projects_provider.dart';
 export 'domain/project_aggregate.dart';
 export 'domain/project_models.dart';
 export 'data/project_metadata_service.dart';

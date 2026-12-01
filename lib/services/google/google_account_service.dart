@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -58,7 +59,9 @@ abstract final class GoogleAccountService {
   static Future<void> signOut() async {
     try {
       await _googleSignIn.signOut();
-    } catch (_) {}
+    } catch (e, st) {
+      reportError('GoogleAccountService.signOut', e, st);
+    }
     final auth = _auth;
     if (auth != null) {
       await auth.signOut();

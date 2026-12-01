@@ -272,12 +272,16 @@ Future<AndroidScheduleMode> _resolveAndroidScheduleMode(
       if (granted == true) {
         return AndroidScheduleMode.exactAllowWhileIdle;
       }
-    } catch (_) {}
+    } catch (e, st) {
+      reportError('NotificationService.requestExactAlarmsPermission', e, st);
+    }
     final req = await Permission.scheduleExactAlarm.request();
     if (req.isGranted) {
       return AndroidScheduleMode.exactAllowWhileIdle;
     }
-  } catch (_) {}
+  } catch (e, st) {
+    reportError('NotificationService.resolveExactAlarmMode', e, st);
+  }
   return AndroidScheduleMode.inexactAllowWhileIdle;
 }
 
@@ -288,19 +292,25 @@ Future<void> _ensureNotificationPermission(NotificationService service) async {
       final android = service._plugin.resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin>();
       await android?.requestNotificationsPermission();
-    } catch (_) {}
+    } catch (e, st) {
+      reportError('NotificationService.androidRequestNotifications', e, st);
+    }
     try {
       final status = await Permission.notification.status;
       if (!status.isGranted) {
         await Permission.notification.request();
       }
-    } catch (_) {}
+    } catch (e, st) {
+      reportError('NotificationService.permissionNotification', e, st);
+    }
   } else if (Platform.isIOS) {
     try {
       final ios = service._plugin.resolvePlatformSpecificImplementation<
           IOSFlutterLocalNotificationsPlugin>();
       await ios?.requestPermissions(alert: true, badge: true, sound: true);
-    } catch (_) {}
+    } catch (e, st) {
+      reportError('NotificationService.iosRequestPermissions', e, st);
+    }
   }
 }
 

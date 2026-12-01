@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../domain/project_aggregate.dart';
+import '../project_aggregate_ui.dart';
 
 class ProjectDetailsHeader extends StatelessWidget {
   const ProjectDetailsHeader({

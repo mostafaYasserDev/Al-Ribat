@@ -1,13 +1,10 @@
-import 'package:flutter/material.dart';
-
-import '../../../core/theme/app_icons.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
-import '../data/project_metadata_service.dart';
+import 'project_models.dart';
 
 class ProjectAggregate {
   final String name;
-  final Color color;
-  final IconData icon;
+  final int colorArgb;
+  final String? iconName;
   final Map<String, List<ActivityItem>> groups;
 
   /// Activities linked to this project without any specific group/aspect.
@@ -15,8 +12,8 @@ class ProjectAggregate {
 
   const ProjectAggregate({
     required this.name,
-    required this.color,
-    required this.icon,
+    required this.colorArgb,
+    this.iconName,
     required this.groups,
     this.generalTasks = const [],
   });
@@ -32,26 +29,55 @@ class ProjectAggregate {
     }).length;
   }
 
-  int get completedTasks {
-    final now = DateTime.now();
-    final todayStr =
-        '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+  int completedTasksFor(DateTime date) {
+    final dateStr =
+        '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
     final groupedDone = groups.values.fold<int>(
       0,
-      (sum, l) => sum + _countDone(l, todayStr),
+      (sum, l) => sum + _countDone(l, dateStr),
     );
-    return groupedDone + _countDone(generalTasks, todayStr);
+    return groupedDone + _countDone(generalTasks, dateStr);
   }
 
-  double get progress =>
-      totalTasks > 0 ? (completedTasks / totalTasks).clamp(0.0, 1.0) : 0.0;
+  int get completedTasks => completedTasksFor(DateTime.now());
 
-  bool get isCompleted => totalTasks > 0 && completedTasks == totalTasks;
+  double progressFor(DateTime date) => totalTasks > 0
+      ? (completedTasksFor(date) / totalTasks).clamp(0.0, 1.0)
+      : 0.0;
 
-  static List<ProjectAggregate> fromActivities(
-    List<ActivityItem> activities,
-    ThemeData theme,
-  ) {
+  double get progress => progressFor(DateTime.now());
+
+  bool isCompletedFor(DateTime date) =>
+      totalTasks > 0 && completedTasksFor(date) == totalTasks;
+
+  bool get isCompleted => isCompletedFor(DateTime.now());
+
+  static const List<int> _defaultPaletteArgb = [
+    0xFF009688, // teal
+    0xFF3F51B5, // indigo
+    0xFFFF5722, // deepOrange
+    0xFF9C27B0, // purple
+    0xFFFF8F00, // amber.shade800
+    0xFF607D8B, // blueGrey
+  ];
+
+  static int? parseHexColor(String? hex) {
+    if (hex == null || hex.isEmpty) return null;
+    final clean = hex.replaceFirst('#', '');
+    if (clean.length == 6) {
+      return int.tryParse('FF$clean', radix: 16);
+    }
+    if (clean.length == 8) {
+      return int.tryParse(clean, radix: 16);
+    }
+    return null;
+  }
+
+  static List<ProjectAggregate> buildAggregates(
+    List<ActivityItem> activities, {
+    List<String> savedProjectNames = const [],
+    Map<String, ProjectDetailsInfo?> projectInfos = const {},
+  }) {
     final map = <String, Map<String, List<ActivityItem>>>{};
     final generalMap = <String, List<ActivityItem>>{};
 
@@ -69,49 +95,39 @@ class ProjectAggregate {
       }
     }
 
-    // Also include saved projects that may have 0 activities
-    for (final savedName in ProjectGroupsService.getAllProjectNames()) {
+    for (final savedName in savedProjectNames) {
       map.putIfAbsent(savedName, () => {});
       generalMap.putIfAbsent(savedName, () => []);
     }
-
-    final colors = [
-      Colors.teal,
-      Colors.indigo,
-      Colors.deepOrange,
-      Colors.purple,
-      Colors.amber.shade800,
-      Colors.blueGrey,
-    ];
 
     return map.entries.map((e) {
       final pName = e.key;
       final groups = e.value;
       final generalTasks = generalMap[pName] ?? const <ActivityItem>[];
-      Color? c;
-      IconData? icon;
+      int? colorArgb;
+      String? iconName;
 
-      final info = ProjectGroupsService.getProjectInfo(pName);
+      final info = projectInfos[pName];
       if (info?.colorHex != null) {
-        c = AppIcons.parseColor(info!.colorHex);
+        colorArgb = parseHexColor(info!.colorHex);
       }
       if (info?.iconName != null) {
-        icon = AppIcons.getIconData(info!.iconName);
+        iconName = info!.iconName;
       }
 
       for (final acts in [...groups.values, generalTasks]) {
         for (final a in acts) {
-          c ??= AppIcons.parseColor(a.colorHex);
-          if (icon == null && a.iconName != null) {
-            icon = AppIcons.getIconData(a.iconName);
-          }
+          colorArgb ??= parseHexColor(a.colorHex);
+          iconName ??= a.iconName;
         }
       }
 
       return ProjectAggregate(
         name: pName,
-        color: c ?? colors[pName.hashCode.abs() % colors.length],
-        icon: icon ?? Icons.folder_special_rounded,
+        colorArgb: colorArgb ??
+            _defaultPaletteArgb[
+                pName.hashCode.abs() % _defaultPaletteArgb.length],
+        iconName: iconName,
         groups: groups,
         generalTasks: generalTasks,
       );

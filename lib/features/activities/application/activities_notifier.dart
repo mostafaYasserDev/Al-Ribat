@@ -26,7 +26,7 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
 
   Future<void> _syncActivityNotifications() async {
     final settings = await ref.read(settingsRepositoryProvider).load();
-    final activities = await _repository.loadAll();
+    final activities = state.valueOrNull ?? await _repository.loadAll();
     try {
       await ref
           .read(notificationServiceProvider)

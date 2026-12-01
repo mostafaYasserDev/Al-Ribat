@@ -24,7 +24,7 @@ class AppSecurity {
     return sha256.convert(bytes).toString();
   }
 
-  static String _deriveHash(String pin, String salt) {
+  static String _deriveV2Hash(String pin, String salt) {
     final hmac = Hmac(sha256, utf8.encode(salt));
     List<int> block = utf8.encode(pin);
     for (var i = 0; i < _iterations; i++) {
@@ -33,9 +33,35 @@ class AppSecurity {
     return block.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
   }
 
+  /// Standard PBKDF2-HMAC-SHA256 (RFC 2898) key derivation (32-byte output).
+  static String _derivePbkdf2Hash(String pin, String salt) {
+    final hmac = Hmac(sha256, utf8.encode(pin));
+    final saltBytes = utf8.encode(salt);
+    // Single 32-byte block (block index = 1, big-endian).
+    final blockInput = <int>[...saltBytes, 0, 0, 0, 1];
+    var u = hmac.convert(blockInput).bytes;
+    final result = List<int>.from(u);
+    for (var i = 1; i < _iterations; i++) {
+      u = hmac.convert(u).bytes;
+      for (var j = 0; j < result.length; j++) {
+        result[j] ^= u[j];
+      }
+    }
+    return result.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+  }
+
+  static bool _constantTimeEquals(String a, String b) {
+    if (a.length != b.length) return false;
+    var diff = 0;
+    for (var i = 0; i < a.length; i++) {
+      diff |= a.codeUnitAt(i) ^ b.codeUnitAt(i);
+    }
+    return diff == 0;
+  }
+
   static String hashPin(String pin, {String? salt}) {
     final effectiveSalt = salt ?? _generateSalt();
-    return 'v2:$effectiveSalt:${_deriveHash(pin, effectiveSalt)}';
+    return 'v3:$effectiveSalt:${_derivePbkdf2Hash(pin, effectiveSalt)}';
   }
 
   static bool hasPinSet() {
@@ -50,15 +76,31 @@ class AppSecurity {
     final box = Hive.box<String>('meta_box');
     final stored = box.get(_pinHashKey);
     if (stored != null && stored.isNotEmpty) {
-      if (stored.startsWith('v2:')) {
+      if (stored.startsWith('v3:')) {
         final parts = stored.split(':');
         if (parts.length == 3) {
-          return parts[2] == _deriveHash(enteredPin, parts[1]);
+          return _constantTimeEquals(
+            parts[2],
+            _derivePbkdf2Hash(enteredPin, parts[1]),
+          );
+        }
+        return false;
+      }
+      if (stored.startsWith('v2:')) {
+        final parts = stored.split(':');
+        if (parts.length == 3 &&
+            _constantTimeEquals(
+              parts[2],
+              _deriveV2Hash(enteredPin, parts[1]),
+            )) {
+          // Migrate legacy v2 hash to PBKDF2 v3 on successful verification.
+          box.put(_pinHashKey, hashPin(enteredPin));
+          return true;
         }
         return false;
       }
       // Migrate legacy v1 static-salt hash on successful verification.
-      if (stored == _legacyHashPin(enteredPin)) {
+      if (_constantTimeEquals(stored, _legacyHashPin(enteredPin))) {
         box.put(_pinHashKey, hashPin(enteredPin));
         return true;
       }

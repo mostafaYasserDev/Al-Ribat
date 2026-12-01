@@ -1,9 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 
 import '../../../application/providers.dart';
+import '../../../core/errors/error_reporter.dart';
 import '../data/local_context_builder.dart';
 import '../domain/ai_context_snapshot.dart';
 import '../domain/ai_permissions.dart';
@@ -91,7 +91,7 @@ class AiDismissedAlertsNotifier extends Notifier<Set<String>> {
 
   @override
   Set<String> build() {
-    final box = Hive.box<String>('meta_box');
+    final box = ref.watch(metaBoxProvider);
     final raw = box.get(_key);
     if (raw == null || raw.isEmpty) return const {};
     try {
@@ -103,7 +103,9 @@ class AiDismissedAlertsNotifier extends Notifier<Set<String>> {
             .where((e) => e.startsWith(prefix))
             .toSet();
       }
-    } catch (_) {}
+    } catch (e, st) {
+      reportError('AiDismissedAlertsNotifier._load', e, st);
+    }
     return const {};
   }
 
@@ -111,7 +113,7 @@ class AiDismissedAlertsNotifier extends Notifier<Set<String>> {
     final token = '${_todayPrefix()}$alertId';
     final next = {...state, token};
     state = next;
-    await Hive.box<String>('meta_box').put(_key, jsonEncode(next.toList()));
+    await ref.read(metaBoxProvider).put(_key, jsonEncode(next.toList()));
   }
 
   bool isDismissedToday(String alertId) {
@@ -150,7 +152,9 @@ final aiProactiveAlertProvider = Provider<AiProactiveAlert?>((ref) {
     Future.microtask(() async {
       try {
         await ref.read(notificationServiceProvider).cancelProactiveAiReminder();
-      } catch (_) {}
+      } catch (e, st) {
+        reportError('AiDismissedAlertsNotifier._load', e, st);
+      }
     });
     return null;
   }
@@ -161,7 +165,9 @@ final aiProactiveAlertProvider = Provider<AiProactiveAlert?>((ref) {
             title: alert.title,
             body: alert.body,
           );
-    } catch (_) {}
+    } catch (e, st) {
+      reportError('AiDismissedAlertsNotifier._load', e, st);
+    }
   });
 
   return alert;

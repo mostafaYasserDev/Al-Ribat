@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 
 import '../../../application/providers.dart';
 import '../../../core/errors/app_failure.dart';
@@ -23,11 +22,11 @@ import '../domain/ai_tool_call.dart';
 import 'ai_tool_executor.dart';
 
 final aiSettingsRepoProvider = Provider<AiSettingsHiveRepo>((ref) {
-  return AiSettingsHiveRepo(Hive.box<String>('meta_box'));
+  return AiSettingsHiveRepo(ref.watch(metaBoxProvider));
 });
 
 final aiConversationRepoProvider = Provider<AiConversationHiveRepo>((ref) {
-  return AiConversationHiveRepo(Hive.box<String>('meta_box'));
+  return AiConversationHiveRepo(ref.watch(metaBoxProvider));
 });
 
 final groqClientProvider = Provider<GroqClient>((ref) => GroqClient());

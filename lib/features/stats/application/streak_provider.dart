@@ -1,11 +1,13 @@
 import 'dart:async';
 
+import 'package:al_ribat/core/errors/error_reporter.dart';
+import 'package:al_ribat/core/providers/repository_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:intl/intl.dart';
 
 final streakProvider = FutureProvider<int>((ref) async {
-  final box = Hive.box<String>('meta_box');
+  final box = ref.watch(metaBoxProvider);
   final streak = int.tryParse(box.get('streak_count') ?? '0') ?? 0;
   final lastDate = box.get('streak_last_date');
   if (lastDate == null || streak == 0) return 0;
@@ -61,7 +63,11 @@ Future<void> updateStreakIfNeeded(dynamic ref, [String? dateStr]) async {
   }
   await box.put('streak_count', '$streak');
   await box.put('streak_last_date', targetDateStr);
-  try {
-    ref.invalidate(streakProvider);
-  } catch (_) {}
+  if (ref != null) {
+    try {
+      ref.invalidate(streakProvider);
+    } catch (e, st) {
+      reportError('updateStreakIfNeeded.invalidate', e, st);
+    }
+  }
 }

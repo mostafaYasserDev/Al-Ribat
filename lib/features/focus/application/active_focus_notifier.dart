@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/services/focus_foreground_service.dart';
 import 'package:al_ribat/services/motivation_quotes.dart';
@@ -371,7 +372,9 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
             sessionTitle: work.title,
             body: 'انتهى وقت التركيز! خذ استراحة 5 دقائق.',
           );
-    } catch (_) {}
+    } catch (e, st) {
+      reportError('ActiveFocusNotifier.showFocusSessionComplete', e, st);
+    }
   }
 
   /// Returns true if [activity] is measured in time units (minutes/hours).
@@ -517,7 +520,9 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
             sessionTitle: title,
             body: quote,
           );
-    } catch (_) {}
+    } catch (e, st) {
+      reportError('ActiveFocusNotifier.showFocusSessionCompleteEnd', e, st);
+    }
   }
 
   Future<WorkSessionItem> _saveSessionRecord({
@@ -558,7 +563,9 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
             referenceDate: ended,
           );
         }
-      } catch (_) {}
+      } catch (e, st) {
+        reportError('ActiveFocusNotifier.applyProgressToActivity', e, st);
+      }
     }
 
     return session;

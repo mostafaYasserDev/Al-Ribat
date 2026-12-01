@@ -37,7 +37,9 @@ abstract final class ReflectionSearch {
     var dateText = '';
     try {
       dateText = DateFormat('EEEE d MMMM yyyy', 'ar').format(entry.createdAt);
-    } catch (_) {}
+    } catch (_) {
+      // Fallback when ar locale data is not initialized in isolated unit tests.
+    }
 
     final haystack = normalizeArabic([
       entry.title ?? '',

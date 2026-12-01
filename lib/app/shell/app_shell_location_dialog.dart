@@ -219,7 +219,9 @@ class _OnboardingLocationCard extends StatelessWidget {
           }
           return;
         }
-      } catch (_) {}
+      } catch (e, st) {
+        reportError('AppShellLocationDialog.isLocationServiceEnabled', e, st);
+      }
     }
 
     LocationPermission permission;

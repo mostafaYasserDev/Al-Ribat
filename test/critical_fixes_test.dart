@@ -8,9 +8,11 @@ import 'package:al_ribat/features/activities/data/activity_item_model.dart';
 import 'package:al_ribat/features/activities/data/activity_repository_impl.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/ai_assistant/application/ai_tool_executor.dart';
+import 'package:al_ribat/features/ai_assistant/data/ai_conversation_hive_repo.dart';
 import 'package:al_ribat/features/ai_assistant/data/ai_settings_hive_repo.dart';
 import 'package:al_ribat/features/ai_assistant/data/groq_client.dart';
 import 'package:al_ribat/features/ai_assistant/data/model_download_manager.dart';
+import 'package:al_ribat/features/ai_assistant/domain/ai_chat_session.dart';
 import 'package:al_ribat/features/ai_assistant/domain/ai_local_model_spec.dart';
 import 'package:al_ribat/features/ai_assistant/domain/ai_message.dart';
 import 'package:al_ribat/features/ai_assistant/domain/ai_provider_config.dart';
@@ -295,5 +297,78 @@ void main() {
     File('${modelsDir.path}/${spec.fileName}.part')
         .writeAsBytesSync([1, 2, 3, 4, 5]);
     expect(await manager.getPartialBytes(spec), 5);
+  });
+
+  test('AiConversationHiveRepo migrates v1 sessions to per-session keys',
+      () async {
+    final meta = Hive.box<String>('meta_box');
+    final now = DateTime.now();
+    final legacySession = AiChatSession(
+      id: 's1',
+      title: 'جلسة قديمة',
+      updatedAt: now,
+      messages: [
+        AiMessage(
+          id: 'm1',
+          role: AiRole.user,
+          content: 'مرحباً',
+          createdAt: now,
+        ),
+      ],
+    );
+    await meta.put(
+      'ai_chat_sessions_v1',
+      jsonEncode([legacySession.toJson()]),
+    );
+
+    final repo = AiConversationHiveRepo(meta);
+    final loaded = repo.loadSessions();
+
+    expect(loaded.length, 1);
+    expect(loaded.first.id, 's1');
+    expect(meta.get('ai_chat_sessions_v1'), isNull);
+    expect(meta.get('ai_chat_session_index_v2'), isNotNull);
+    expect(meta.get('ai_chat_session_v2_s1'), isNotNull);
+  });
+
+  test('BackupExportService exports and restores AI sessions without API key',
+      () async {
+    final meta = Hive.box<String>('meta_box');
+    final repo = AiConversationHiveRepo(meta);
+    final now = DateTime.now();
+    await repo.saveSessions([
+      AiChatSession(
+        id: 'chat_1',
+        title: 'محادثة اختبار',
+        updatedAt: now,
+        messages: [
+          AiMessage(
+            id: 'msg_1',
+            role: AiRole.user,
+            content: 'خطط لي يومي',
+            createdAt: now,
+          ),
+        ],
+      ),
+    ]);
+    await meta.put(
+      'ai_provider_config_v1',
+      jsonEncode({'groqApiKey': 'secret-should-not-export'}),
+    );
+
+    final jsonStr = await BackupExportService.buildJsonString();
+    expect(jsonStr.contains('secret-should-not-export'), false);
+    expect(jsonStr.contains('محادثة اختبار'), true);
+
+    await repo.clear();
+    expect(repo.loadSessions(), isEmpty);
+
+    await BackupExportService.restoreFromJsonString(
+      jsonStr,
+      mode: BackupRestoreMode.replace,
+    );
+    final restored = repo.loadSessions();
+    expect(restored.length, 1);
+    expect(restored.first.title, 'محادثة اختبار');
   });
 }

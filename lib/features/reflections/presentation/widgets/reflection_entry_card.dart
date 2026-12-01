@@ -6,8 +6,9 @@ import 'package:share_plus/share_plus.dart';
 import 'package:al_ribat/core/theme/app_moods.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import '../../../settings/presentation/widgets/settings_action_sheet.dart';
-import '../../domain/reflection_colors.dart';
 import '../../domain/reflection_entry.dart';
+
+import '../reflection_colors_ui.dart';
 
 class ReflectionEntryCard extends StatefulWidget {
   const ReflectionEntryCard({
@@ -107,7 +108,7 @@ class _ReflectionEntryCardState extends State<ReflectionEntryCard> {
     final colorScheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
     final customBg =
-        ReflectionColors.resolveBackground(entry.colorKey, theme.brightness);
+        ReflectionColorsUi.resolveBackground(entry.colorKey, theme.brightness);
     final bgColor = customBg ??
         theme.cardTheme.color ??
         (isDark ? const Color(0xFF111B2E) : Colors.white);

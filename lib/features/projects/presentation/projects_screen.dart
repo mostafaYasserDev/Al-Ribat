@@ -4,10 +4,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/core/ui/error_view.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import '../data/project_metadata_service.dart';
-import '../domain/project_aggregate.dart';
 import 'project_details_screen.dart';
 import 'widgets/general_tasks_bottom_card.dart';
 import 'widgets/new_project_dialog.dart';
@@ -26,11 +26,8 @@ class ProjectsScreen extends ConsumerStatefulWidget {
 class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
   @override
   Widget build(BuildContext context) {
-    final acts = ref.watch(activitiesProvider).valueOrNull ?? const [];
-    final projects = ProjectAggregate.fromActivities(acts, Theme.of(context));
-    final general = acts
-        .where((a) => a.projectName == null || a.projectName!.isEmpty)
-        .toList();
+    final projectsAsync = ref.watch(projectsProvider);
+    final actsAsync = ref.watch(activitiesProvider);
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
@@ -126,41 +123,62 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                 ),
               ),
             ),
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 96),
-              sliver: SliverList(
-                delegate: SliverChildListDelegate([
-                  if (projects.isNotEmpty) ...[
-                    ProjectsOverviewHeader(
-                      projects: projects,
-                      onOpenTemplates: () => _openTemplates(context),
-                    ),
-                    const SizedBox(height: 14),
-                  ],
-                  ProjectsGridView(
-                    projects: projects,
-                    onSelectProject: (p) => Navigator.push(
-                      context,
-                      CupertinoPageRoute<void>(
-                        builder: (_) =>
-                            ProjectDetailsScreen(projectName: p.name),
-                      ),
-                    ),
-                    onOpenTemplates: () => _openTemplates(context),
-                    onNewProject: () => _openNewProject(context),
-                  ),
-                  if (general.isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    GeneralTasksBottomCard(
-                      tasks: general,
-                      onToggleDone: (act) =>
-                          ProjectTaskActions.toggleDone(context, ref, act),
-                      onOpenDetails: (act, anchorCtx) =>
-                          ProjectTaskActions.openDetails(anchorCtx, ref, act),
-                    ),
-                  ],
-                ]),
+            projectsAsync.when(
+              loading: () => const SliverFillRemaining(
+                hasScrollBody: false,
+                child: Center(child: CircularProgressIndicator()),
               ),
+              error: (err, _) => SliverFillRemaining(
+                hasScrollBody: false,
+                child: AppErrorView(
+                  error: err,
+                  onRetry: () => ref.invalidate(activitiesProvider),
+                ),
+              ),
+              data: (projects) {
+                final acts = actsAsync.valueOrNull ?? const <ActivityItem>[];
+                final general = acts
+                    .where(
+                        (a) => a.projectName == null || a.projectName!.isEmpty)
+                    .toList();
+                return SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 96),
+                  sliver: SliverList(
+                    delegate: SliverChildListDelegate([
+                      if (projects.isNotEmpty) ...[
+                        ProjectsOverviewHeader(
+                          projects: projects,
+                          onOpenTemplates: () => _openTemplates(context),
+                        ),
+                        const SizedBox(height: 14),
+                      ],
+                      ProjectsGridView(
+                        projects: projects,
+                        onSelectProject: (p) => Navigator.push(
+                          context,
+                          CupertinoPageRoute<void>(
+                            builder: (_) =>
+                                ProjectDetailsScreen(projectName: p.name),
+                          ),
+                        ),
+                        onOpenTemplates: () => _openTemplates(context),
+                        onNewProject: () => _openNewProject(context),
+                      ),
+                      if (general.isNotEmpty) ...[
+                        const SizedBox(height: 16),
+                        GeneralTasksBottomCard(
+                          tasks: general,
+                          onToggleDone: (act) =>
+                              ProjectTaskActions.toggleDone(context, ref, act),
+                          onOpenDetails: (act, anchorCtx) =>
+                              ProjectTaskActions.openDetails(
+                                  anchorCtx, ref, act),
+                        ),
+                      ],
+                    ]),
+                  ),
+                );
+              },
             ),
           ],
         ),
@@ -202,7 +220,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
               .addMultipleActivities(list);
         }
         if (!mounted) return;
-        setState(() {});
+        ref.read(projectsMetadataRevisionProvider.notifier).state++;
         appSnack(context, 'تم إنشاء مشروع "${t.title}".');
       },
     );
@@ -226,7 +244,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
           colorHex: colorHex,
         );
         if (!mounted) return;
-        setState(() {});
+        ref.read(projectsMetadataRevisionProvider.notifier).state++;
         appSnack(context, 'تم إنشاء مشروع "$projectName" بنجاح.');
       },
     );
