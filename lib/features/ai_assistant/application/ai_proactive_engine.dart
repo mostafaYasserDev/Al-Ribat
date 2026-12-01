@@ -145,15 +145,16 @@ final aiProactiveAlertProvider = Provider<AiProactiveAlert?>((ref) {
   final alert = engine.evaluate(snapshot, perms);
   if (alert == null) return null;
 
+  final notifService = ref.read(notificationServiceProvider);
   final now = DateTime.now();
   final todayToken =
       '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}_${alert.id}';
   if (dismissed.contains(todayToken)) {
     Future.microtask(() async {
       try {
-        await ref.read(notificationServiceProvider).cancelProactiveAiReminder();
+        await notifService.cancelProactiveAiReminder();
       } catch (e, st) {
-        reportError('AiDismissedAlertsNotifier._load', e, st);
+        reportError('aiProactiveAlertProvider.cancel', e, st);
       }
     });
     return null;
@@ -161,12 +162,12 @@ final aiProactiveAlertProvider = Provider<AiProactiveAlert?>((ref) {
 
   Future.microtask(() async {
     try {
-      await ref.read(notificationServiceProvider).scheduleProactiveAiReminder(
-            title: alert.title,
-            body: alert.body,
-          );
+      await notifService.scheduleProactiveAiReminder(
+        title: alert.title,
+        body: alert.body,
+      );
     } catch (e, st) {
-      reportError('AiDismissedAlertsNotifier._load', e, st);
+      reportError('aiProactiveAlertProvider.schedule', e, st);
     }
   });
 
