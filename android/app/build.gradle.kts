@@ -59,6 +59,11 @@ android {
                 allowDebugFallback -> signingConfigs.getByName("debug")
                 else -> signingConfigs.getByName("release")
             }
+            // Phones only: ARM64 + legacy ARM32. Keeps emulator-only x86/x86_64
+            // native libs (pulled in by some plugins) out of the store bundle.
+            ndk {
+                abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+            }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -66,6 +71,29 @@ android {
                 "proguard-rules.pro",
             )
         }
+    }
+}
+
+// Some plugins (jni, shared_preferences' datastore) ship prebuilt .so files for
+// every ABI. Filtering here keeps x86/x86_64 out of release APKs and, more
+// importantly, out of the App Bundle so Play never serves an ARM-less build to
+// x86 devices. Debug builds keep every ABI so emulators still work.
+//
+// `AL_RIBAT_TARGET_ABI` (set by "google play/scripts/build_all.sh") locks a
+// single-ABI APK: the other ARM ABI's leftover plugin libs are stripped too, so
+// the APK never claims compatibility with an ABI it cannot run.
+val lockedAbi = System.getenv("AL_RIBAT_TARGET_ABI")?.takeIf { it.isNotBlank() }
+
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        val excludedAbis = buildList {
+            add("lib/x86/**")
+            add("lib/x86_64/**")
+            for (abi in listOf("arm64-v8a", "armeabi-v7a")) {
+                if (lockedAbi != null && abi != lockedAbi) add("lib/$abi/**")
+            }
+        }
+        variant.packaging.jniLibs.excludes.addAll(excludedAbis)
     }
 }
 

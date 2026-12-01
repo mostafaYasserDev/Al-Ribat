@@ -44,6 +44,9 @@ tool/dev_preview.sh
 - [تحميل للهواتف الحديثة (ARM64)](https://github.com/mostafaYasserDev/Al-Ribat/releases/download/V2.1/al_ribat_release_arm64_v2.1.apk) - يُنصح به لمعظم الهواتف.
 - [تحميل للهواتف الأقدم (ARM32)](https://github.com/mostafaYasserDev/Al-Ribat/releases/download/V2.1/al_ribat_release_arm32_v2.1.apk) - مُخصص للأجهزة ذات المواصفات المحدودة.
 
+> 🧾 **حزمة النشر الكاملة** (APK / AAB / نسخة ديباج / توثيق الرفع على Google Play + نصوص المتجر):
+> [`google play/README.md`](google%20play/README.md)
+
 ---
 
 <div align="center">

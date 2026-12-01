@@ -46,6 +46,13 @@ app.*.map.json
 
 # APK files
 *.apk
+*.aab
+
+# Android signing secrets — never commit
+/android/key.properties
+/android/keystore/
+*.jks
+*.keystore
 
 # Editor directories
 .cursor/

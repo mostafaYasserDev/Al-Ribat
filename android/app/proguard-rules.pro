@@ -18,6 +18,10 @@
 -dontwarn com.google.errorprone.annotations.**
 -dontwarn javax.annotation.**
 
+# Play Core / deferred components (Flutter engine references them but the app
+# does not use deferred components, so R8 only needs to ignore the missing classes)
+-dontwarn com.google.android.play.core.**
+
 # Flutter Local Notifications & Foreground Task
 -keep class com.dexterous.flutterlocalnotifications.** { *; }
 -keep class com.pravera.flutter_foreground_task.** { *; }

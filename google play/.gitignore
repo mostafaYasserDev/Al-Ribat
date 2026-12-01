@@ -1,0 +1,8 @@
+# ملفات لا يجب رفعها إلى Git
+keystore/*
+!keystore/README.md
+symbols/
+releases/*.apk
+releases/*.aab
+releases/*.zip
+releases/*.txt
