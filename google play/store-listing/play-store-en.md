@@ -68,4 +68,5 @@ Productivity
 ## Contact
 - **Email:** mostafayasser.dev@gmail.com
 - **Website:** https://al-ribat.netlify.app/
-- **Privacy policy:** https://al-ribat.netlify.app/privacy.html
+- **Website:** https://al-ribat.pages.dev
+- **Privacy policy:** https://al-ribat.pages.dev/privacy

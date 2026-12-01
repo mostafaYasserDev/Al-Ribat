@@ -37,7 +37,8 @@ tool/dev_preview.sh
 ## 🔗 الروابط الهامة
 
 - **🌐 الموقع الرسمي:** [al-ribat.netlify.app](https://al-ribat.netlify.app/)
-- **🔒 سياسة الخصوصية:** [al-ribat.netlify.app/privacy.html](https://al-ribat.netlify.app/privacy.html)
+- **🌐 الموقع الرسمي:** [al-ribat.pages.dev](https://al-ribat.pages.dev)
+- **🔒 سياسة الخصوصية:** [al-ribat.pages.dev/privacy](https://al-ribat.pages.dev/privacy)
 - **💬 الدعم والمساعدة:** متاح من خلال قسم الدعم في [الموقع الرسمي](https://al-ribat.netlify.app/).
 
 ### 📥 روابط التحميل المباشرة (Android)

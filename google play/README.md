@@ -132,7 +132,7 @@ adb install -r "google play/releases/Al-Ribat-v2.1.0-release-arm64-v8a.apk"
    - أمان البيانات (Data safety) → استخدم `store-listing/data-safety.md`.
    - تصنيف المحتوى (Content rating) → إنتاجية، مناسب للجميع 3+.
    - الجمهور المستهدف، الإعلانات (لا)، سياسة الخصوصية:
-     `https://al-ribat.netlify.app/privacy.html`.
+     `https://al-ribat.pages.dev/privacy`.
 7. **ملاحظات الإصدار** → انسخ من `store-listing/release-notes.md`.
 8. **اختبار داخلي** ثم **إنتاج** (Staged rollout 20% → 100% للحماية من المفاجآت).
 
@@ -310,8 +310,8 @@ cd "google play/releases" && sha256sum -c SHA256SUMS.txt
 
 ## 📌 روابط سريعة
 
-- الموقع: https://al-ribat.netlify.app/
-- سياسة الخصوصية: https://al-ribat.netlify.app/privacy.html
+- الموقع: https://al-ribat.pages.dev/
+- سياسة الخصوصية: https://al-ribat.pages.dev/privacy
 - Play Console: https://play.google.com/console
 - Firebase Console: https://console.firebase.google.com/
 

@@ -75,7 +75,8 @@
 ## بيانات الاتصال
 - **البريد الإلكتروني:** mostafayasser.dev@gmail.com
 - **الموقع:** https://al-ribat.netlify.app/
-- **سياسة الخصوصية:** https://al-ribat.netlify.app/privacy.html
+- **الموقع الرسمي:** https://al-ribat.pages.dev
+- **سياسة الخصوصية:** https://al-ribat.pages.dev/privacy
 
 ## ملاحظات إعداد صفحة المتجر
 - **نوع التطبيق:** تطبيق (App) وليس لعبة.

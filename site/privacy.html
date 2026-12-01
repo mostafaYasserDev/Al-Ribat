@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>سياسة الخصوصية — تطبيق الرباط</title>
-  <meta name="description" content="سياسة الخصوصية وحماية البيانات لتطبيق الرباط (Al-Ribat)." />
+  <meta name="description" content="عهد الخصوصية في تطبيق الرباط: بياناتك لك وحدك، محفوظة على جهازك ومصانة بأعلى معايير الأمان." />
   <link rel="icon" type="image/png" href="assets/icon-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,85 +12,92 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
+  <div class="islamic-canvas" aria-hidden="true">
+    <div class="islamic-pattern"></div>
+    <div class="islamic-arch-glow"></div>
+    <div class="islamic-orb islamic-orb-a"></div>
+    <div class="islamic-orb islamic-orb-b"></div>
   </div>
 
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand">
-        <img src="assets/icon-512.png" alt="شعار تطبيق الرباط" />
-        <span>الرباط</span>
-      </a>
-      <nav class="nav-links">
-        <a href="index.html">الرئيسية</a>
-        <a href="index.html#download">تحميل النسخ</a>
-        <a href="https://groups.google.com/g/al-ribat-testers" target="_blank" rel="noopener noreferrer">مجموعة المختبرين</a>
-      </nav>
-      <a href="index.html#download" class="nav-cta">تحميل التطبيق ↓</a>
-    </div>
-  </header>
+  <div class="nav-wrap">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="index.html" class="brand">
+          <img src="assets/icon-512.png" alt="شعار تطبيق الرباط" />
+          <span>الرباط</span>
+        </a>
+        <nav class="nav-links">
+          <a href="index.html">الرئيسية</a>
+          <a href="index.html#testers">المختبرون</a>
+          <a href="index.html#download">التحميل</a>
+        </nav>
+        <a href="https://groups.google.com/g/al-ribat-testers" target="_blank" rel="noopener noreferrer" class="nav-cta">انضم للمختبرين ↗</a>
+      </div>
+    </header>
+  </div>
 
   <main class="section">
     <div class="container">
-      <div class="section-header">
-        <span class="pill">آخر تحديث: ديسمبر 2026</span>
-        <h1>سياسة الخصوصية — تطبيق الرباط</h1>
-        <p>توضح هذه الصفحة كيف يتعامل تطبيق الرباط (<code>com.mostafayasser.alribat</code>) مع بياناتك وخصوصيتك.</p>
+      <div class="section-header" style="margin-top:10px;">
+        <span class="eyebrow">عهد الخصوصية • ديسمبر 2026</span>
+        <h1 style="margin:0 0 12px; font-size:clamp(2rem,4vw,3rem); line-height:1.2;">
+          بياناتك… <span class="gradient-text">أمانةٌ لا تغادر هاتفك.</span>
+        </h1>
+        <p>توضح هذه الوثيقة كيف يصون تطبيق الرباط (<code>com.mostafayasser.alribat</code>) خصوصيتك في كل خطوة.</p>
       </div>
 
-      <div class="card prose-card">
+      <div class="card prose-card reveal is-visible">
         <section class="prose-block">
-          <h2>1. حفظ البيانات محلياً أولاً (Local-First)</h2>
+          <h2>١. البقاء على جهازك أولاً</h2>
           <p>
-            يعمل تطبيق الرباط وفق مبدأ الخصوصية أولاً؛ حيث تُحفظ جميع أنشطتك، عاداتك، مشاريعك، تأملاتك، وسجل جلسات التركيز ومحادثات المساعد الذكي محلياً على جهازك فقط عبر قاعدة بيانات Hive. لا يقوم التطبيق ببيع بياناتك أو مشاركتها مع شبكات إعلانية أو أطراف ثالثة.
+            صُمّم الرباط ليكون مساحتك الخاصة؛ فكل ما تدوّنه من أنشطةٍ وعاداتٍ ومشاريعٍ وتأملاتٍ ومحادثاتٍ مع المساعد الذكي يُحفظ محلياً على هاتفك فقط. لا يبيع التطبيق بياناتك، ولا يشاركها مع أي شبكاتٍ إعلانيةٍ أو جهاتٍ خارجية.
           </p>
         </section>
 
         <section class="prose-block">
-          <h2>2. الموقع الجغرافي (Location)</h2>
+          <h2>٢. الموقع الجغرافي لمواقيت الصلاة</h2>
           <p>
-            يُستخدم إذن الموقع الجغرافي <strong>بشكل اختياري فقط</strong> لحساب مواقيت الصلوات الخمس بدقة حسب موقعك الحالي. يمكنك بدلاً من ذلك تحديد المدينة أو الإحداثيات يدوياً من الإعدادات دون منح التطبيق إذن GPS. لا يتم إرسال موقعك لأي خادم تتبع أو إعلانات.
+            يُطلب إذن الموقع الجغرافي <strong>اختيارياً فقط</strong> لحساب مواقيت الصلوات الخمس بدقةٍ حسب مدينتك. ويمكنك في أي وقتٍ اختيار مدينتك أو إحداثياتك يدوياً من الإعدادات دون الحاجة لمنح إذن الموقع.
           </p>
         </section>
 
         <section class="prose-block">
-          <h2>3. الأمان وتشفير البيانات</h2>
+          <h2>٣. الحماية والتشفير</h2>
           <ul>
-            <li>عند تفعيل قفل التطبيق برمز PIN، يتم تشفير الرمز بخوارزمية <code>PBKDF2-HMAC-SHA256</code> ولا يُحفظ كنص مكشوف.</li>
-            <li>تُحفظ مفاتيح التشفير والأسرار الحساسة داخل مخزن النظام الآمن (Android Keystore / Secure Storage).</li>
-            <li>يمكنك أيضاً استخدام القفل البيومتري (البصمة) المدعوم من نظام جهازك.</li>
+            <li>عند تفعيل قفل التطبيق برمزٍ سري (PIN)، يُشفّر الرمز بخوارزمية <code>PBKDF2-HMAC-SHA256</code> ولا يُخزّن كنصٍّ مكشوف.</li>
+            <li>تُحفظ مفاتيح التشفير داخل مخزن النظام الآمن في جهازك، مع دعم القفل بالبصمة.</li>
           </ul>
         </section>
 
         <section class="prose-block">
-          <h2>4. المساعد الذكي (AI Assistant)</h2>
+          <h2>٤. المساعد الذكي</h2>
           <ul>
-            <li><strong>الوضع المحلي (On-Device AI):</strong> عند تنزيل وتشغيل النموذج المحلي، تتم معالجة طلباتك بالكامل على هاتفك دون إرسال أي بيانات عبر الإنترنت.</li>
-            <li><strong>الوضع السحابي الاختياري:</strong> إذا اخترت إدخال مفتاح API شخصي خاص بك (مثل Groq)، تُرسل استفساراتك مباشرة إلى المزوّد الذي اخترته وفق سياستهم، ولا يمر شيء عبر خوادم مطور التطبيق.</li>
+            <li><strong>الوضع المحلي:</strong> عند تشغيل النموذج الذكي على جهازك، تتم المعالجة كاملةً داخل الهاتف دون أي اتصالٍ خارجي.</li>
+            <li><strong>الوضع السحابي الاختياري:</strong> إذا اخترت إدخال مفتاح API شخصي خاصٍّ بك، يُرسل طلبك مباشرةً إلى المزوّد الذي اخترته وفق سياسته، دون مرورٍ عبر أي خادمٍ وسيط.</li>
           </ul>
         </section>
 
         <section class="prose-block">
-          <h2>5. النسخ الاحتياطي والمزامنة</h2>
+          <h2>٥. النسخ الاحتياطي والمزامنة</h2>
           <p>
-            يمكنك تصدير نسخة احتياطية محلية من بياناتك واستيرادها في أي وقت (مع استبعاد مفاتيح API السرية تلقائياً). كما تتوفر مزامنة سحابية اختيارية عبر حسابك الشخصي في حال قمت بتفعيلها طوعاً من الإعدادات.
+            تستطيع تصدير نسخةٍ احتياطيةٍ محليةٍ من بياناتك واستعادتها متى شئت، وتُستثنى المفاتيح السرية تلقائياً. كما تتاح المزامنة السحابية اختيارياً عبر حسابك الشخصي فقط متى قررت تفعيلها.
           </p>
         </section>
 
         <section class="prose-block">
-          <h2>6. الإشعارات وخدمة الخلفية</h2>
+          <h2>٦. الإشعارات وخدمة الخلفية</h2>
           <p>
-            يستخدم التطبيق أذونات الإشعارات وخدمة الخلفية (Foreground Service) لتشغيل تنبيهات الصلوات والمهام وإبقاء مؤقت التركيز دقيقاً حتى عند إغلاق الشاشة.
+            تُستخدم الإشعارات وخدمة الخلفية حصراً لتنبيهك بمواقيت الصلاة والمهام، ولضمان دقة مؤقت التركيز حتى عند إغلاق الشاشة.
           </p>
         </section>
 
         <section class="prose-block">
-          <h2>7. حذف البيانات والتواصل</h2>
+          <h2>٧. حقك في الحذف والتواصل</h2>
           <p>
-            تمتلك التحكم الكامل في بياناتك؛ يمكنك مسح بياناتك من داخل التطبيق أو عبر إلغاء تثبيته، كما يمكنك حذف بيانات المزامنة السحابية من حسابك. لأي استفسار متعلق بالخصوصية، يمكنك التواصل عبر صفحة المشروع على GitHub أو مجموعة المختبرين:
-            <a href="https://github.com/mostafaYasserDev/Al-Ribat" target="_blank" rel="noopener noreferrer" style="color:var(--primary-accent); font-weight:600;">github.com/mostafaYasserDev/Al-Ribat</a>.
+            لك السيطرة الكاملة على بياناتك؛ يمكنك محوها من داخل التطبيق أو بحذفه في أي لحظة. ولأي استفسارٍ يخص الخصوصية، يسعدنا تواصلك عبر صفحة المشروع على
+            <a href="https://github.com/mostafaYasserDev/Al-Ribat" target="_blank" rel="noopener noreferrer" style="color:var(--primary-accent); font-weight:600;">GitHub</a>
+            أو عبر
+            <a href="https://groups.google.com/g/al-ribat-testers" target="_blank" rel="noopener noreferrer" style="color:var(--primary-accent); font-weight:600;">مجموعة مختبري الرباط</a>.
           </p>
         </section>
       </div>
@@ -99,9 +106,9 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div>© 2026 تطبيق الرباط — سياسة الخصوصية.</div>
+      <div>© 2026 تطبيق الرباط — الصلاة محور يومك.</div>
       <div class="footer-links">
-        <a href="index.html">العودة للصفحة الرئيسية</a>
+        <a href="index.html">العودة للرئيسية</a>
         <a href="https://groups.google.com/g/al-ribat-testers" target="_blank" rel="noopener noreferrer">مجموعة المختبرين</a>
       </div>
     </div>

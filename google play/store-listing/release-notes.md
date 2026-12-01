@@ -1,5 +1,19 @@
 # ملاحظات الإصدار — Release notes
 
+## v2.1.1 (versionCode 3) — Android
+
+### العربية
+- تعزيز الأمان: نقل مفتاح تشفير الأسرار إلى مخزن النظام الآمن، وترقية تشفير رمز PIN إلى PBKDF2-HMAC-SHA256.
+- تحسين المعمارية والأداء: عزل طبقة البيانات عن الواجهة، وتقليل عمليات القراءة وإعادة الجدولة المتكررة.
+- تحسين تخزين محادثات المساعد الذكي وتضمينها (دون المفاتيح السرية) في النسخ الاحتياطي والاستعادة.
+- تحسين واجهة اختيار الموقع اليدوي بأسلوب متناسق مع بقية التطبيق.
+
+### English
+- Security hardening: moved encryption keys to platform secure storage and upgraded PIN hashing to PBKDF2-HMAC-SHA256.
+- Architecture & performance: isolated data access from UI and reduced redundant notification/widget reloads.
+- Improved AI chat session storage and included AI settings/sessions (excluding secret API keys) in backup & restore.
+- Unified manual location picker UI with the app's Apple/Telegram design language.
+
 ## v2.1.0 (versionCode 2) — Android
 
 ### العربية
