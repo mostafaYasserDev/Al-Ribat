@@ -4,7 +4,7 @@
 
 | البند | القيمة |
 |---|---|
-| اسم الحزمة | `com.mostafayasser.alribat` |
+| اسم الحزمة | `com.mostafayasser.alribat.app` |
 | الإصدار | `2.1.0` (versionCode **2**) |
 | نوع البناء | Flutter 3.47.9 · Dart 3.13.7 |
 | أقل إصدار أندرويد | **7.0** (API 24) |
