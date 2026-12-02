@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:al_ribat/core/ui/fast_reorderable_drag_listener.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'project_task_tile.dart';
 
@@ -229,7 +230,7 @@ class _ProjectGroupAccordionState extends State<ProjectGroupAccordion> {
                             },
                             itemBuilder: (context, i) {
                               final task = widget.tasks[i];
-                              return ReorderableDelayedDragStartListener(
+                              return FastReorderableDragListener(
                                 key: ValueKey(task.id),
                                 index: i,
                                 child: Column(

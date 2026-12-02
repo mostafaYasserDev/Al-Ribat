@@ -1,8 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:al_ribat/core/constants/prayer_phase.dart';
 import 'package:al_ribat/core/errors/app_failure.dart';
 import 'package:al_ribat/core/theme/app_theme.dart';
+import 'package:al_ribat/features/brain_dump/data/smart_triage_service.dart';
+import 'package:al_ribat/features/brain_dump/domain/brain_dump_item.dart';
 import 'package:al_ribat/features/activities/application/activities_notifier.dart';
 import 'package:al_ribat/features/activities/data/activity_item_model.dart';
 import 'package:al_ribat/features/activities/data/activity_repository_impl.dart';
@@ -471,5 +474,18 @@ void main() {
     );
     final groups = ProjectGroupsService.getGroups('مشروع ترتيب');
     expect(groups.map((g) => g.name).toList(), ['ثانياً', 'أولاً']);
+  });
+
+  test('SmartTriageService classifies tasks, contacts, and thoughts offline',
+      () {
+    final results = SmartTriageService.analyzeOffline(
+      'اكلم أحمد على العصر، فكرة فيديو جديد، اشتري شاحن',
+    );
+    expect(results.length, 3);
+    expect(results[0].kind, BrainDumpKind.contact);
+    expect(results[0].linkedPrayer, PrayerPhase.asr);
+    expect(results[1].kind, BrainDumpKind.thought);
+    expect(results[2].kind, BrainDumpKind.task);
+    expect(results[2].linkedPrayer, isNull);
   });
 }

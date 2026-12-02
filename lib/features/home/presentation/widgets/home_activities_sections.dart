@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../application/providers.dart';
 import '../../../../core/activity_schedule.dart';
 import '../../../../core/constants/prayer_phase.dart';
+import '../../../../core/ui/fast_reorderable_drag_listener.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/activities/presentation/widgets/activity_action_tile.dart';
 import 'home_prayer_hero_card.dart';
@@ -156,7 +157,7 @@ class HomePhaseActivitiesSection extends StatelessWidget {
                     },
                     itemBuilder: (context, index) {
                       final act = phaseActs[index];
-                      return ReorderableDelayedDragStartListener(
+                      return FastReorderableDragListener(
                         key: ValueKey(act.id),
                         index: index,
                         child: _buildTile(act),
@@ -377,7 +378,7 @@ class HomeIndependentActivitiesSection extends StatelessWidget {
             },
             itemBuilder: (context, index) {
               final act = indActs[index];
-              return ReorderableDelayedDragStartListener(
+              return FastReorderableDragListener(
                 key: ValueKey(act.id),
                 index: index,
                 child: _buildTile(act),

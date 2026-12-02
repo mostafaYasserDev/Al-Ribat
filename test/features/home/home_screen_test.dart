@@ -204,7 +204,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('ورد التلاوة اليومي'), findsOneWidget);
+    expect(find.text('ورد التلاوة اليومي'), findsAtLeastNWidgets(1));
 
     // Open anchored 3-dots popover on ActivityActionTile
     final moreBtn = find.byIcon(Icons.more_horiz_rounded).first;

@@ -17,11 +17,13 @@ import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
 import 'package:al_ribat/features/stats/presentation/stats_screen.dart';
 import '../../ai_assistant/presentation/ai_chat_screen.dart';
 import '../../ai_assistant/presentation/widgets/ai_proactive_banner.dart';
+import '../../brain_dump/presentation/brain_dump_sheet.dart';
 import 'package:al_ribat/features/activities/presentation/widgets/add_activity_sheet.dart';
 import '../../../services/motivation_quotes.dart';
 import 'widgets/home_activities_sections.dart';
 import 'widgets/home_date_pill.dart';
 import 'widgets/home_prayer_hero_card.dart';
+import 'widgets/home_up_next_card.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -244,6 +246,18 @@ class HomeScreenState extends ConsumerState<HomeScreen>
           actions: [
             Padding(
               padding: const EdgeInsetsDirectional.only(end: 6),
+              child: _HomeHeaderPillButton(
+                icon: Icons.psychology_alt_rounded,
+                tooltip: 'تفريغ الذهن',
+                color: const Color(0xFF0F3D2E),
+                onTap: () {
+                  HapticFeedback.lightImpact();
+                  BrainDumpSheet.open(context);
+                },
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 6),
               child: Builder(
                 builder: (aiBtnCtx) => _HomeHeaderPillButton(
                   icon: Icons.auto_awesome_rounded,
@@ -420,6 +434,13 @@ class HomeScreenState extends ConsumerState<HomeScreen>
                           },
                         ),
                         const SizedBox(height: 18),
+                        HomeUpNextCard(
+                          activities: activities,
+                          activePhase: activePhase,
+                          nextPrayer: nextPrayer,
+                          selectedDate: selectedDate,
+                          todayStr: todayStr,
+                        ),
                         HomePhaseActivitiesSection(
                           ref: ref,
                           activities: activities,
