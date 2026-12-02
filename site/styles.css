@@ -249,16 +249,13 @@ a {
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #0f3d2e 10%, #1d6b47 55%, #b87a14 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #0f3d2e;
 }
 
 .hero-lead {
-  margin: 0 auto 30px;
+  margin: 0 auto 28px;
   max-width: 54ch;
-  font-size: clamp(1.06rem, 1.8vw, 1.24rem);
+  font-size: clamp(1.06rem, 1.8vw, 1.22rem);
   color: var(--text-muted);
   font-weight: 400;
 }
@@ -268,38 +265,63 @@ a {
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-bottom: 42px;
+  margin-bottom: 14px;
+}
+
+.cta-sub {
+  margin-bottom: 38px;
+}
+
+.text-link-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--primary-accent);
+  padding: 6px 12px;
+  border-radius: 10px;
+  transition: background-color 0.2s ease, transform 0.25s var(--spring);
+}
+
+.text-link-cta:hover {
+  background: var(--primary-soft);
+  transform: translateY(-1px);
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 14px 26px;
-  border-radius: 999px;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 14px;
   font-family: inherit;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   font-weight: 600;
   border: 1px solid transparent;
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  transition: transform 0.3s var(--spring), box-shadow 0.25s ease;
+  transition: transform 0.25s var(--spring), background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 .btn:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #0f3d2e, #1d6b47);
+  background: #0f3d2e;
   color: #ffffff;
-  box-shadow: 0 14px 32px rgba(15, 61, 46, 0.24);
+  box-shadow: 0 8px 20px rgba(15, 61, 46, 0.18);
+}
+
+.btn-primary:hover {
+  background: #144d3a;
 }
 
 .btn-shimmer::after {
@@ -309,9 +331,9 @@ a {
   left: -120%;
   width: 60%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
   transform: skewX(-20deg);
-  animation: shimmer 4.5s ease-in-out infinite;
+  animation: shimmer 5.5s ease-in-out infinite;
 }
 
 @keyframes shimmer {
@@ -320,25 +342,24 @@ a {
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.9);
-  color: var(--text);
-  border-color: var(--border);
-  box-shadow: var(--shadow);
+  background: #ffffff;
+  color: var(--primary);
+  border-color: rgba(15, 61, 46, 0.16);
+  box-shadow: 0 4px 14px rgba(11, 31, 24, 0.05);
 }
 
-.btn-gold {
-  background: var(--gold-soft);
-  color: var(--gold);
-  border-color: rgba(184, 122, 20, 0.25);
+.btn-secondary:hover {
+  background: #f7faf8;
 }
 
-.btn-disabled {
-  opacity: 0.85;
-  cursor: default;
+.btn-soft {
+  background: #eaf1ed;
+  color: #0f3d2e;
+  border-color: rgba(15, 61, 46, 0.1);
 }
 
-.btn-disabled:hover {
-  transform: none;
+.btn-soft:hover {
+  background: #dfeae4;
 }
 
 /* Hero Phone Stage */
