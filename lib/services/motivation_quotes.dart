@@ -1,7 +1,10 @@
 import 'dart:math';
 
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
+
 /// Short Arabic lines for habit reminders (deterministic pick by [seed]).
 class MotivationQuotes {
+  static List<String> get builtInLines => _lines;
   static const _lines = <String>[
     'خطوة صغيرة اليوم تبني عادة الغد.',
     'ثباتك أثمن من اندفاعك؛ واصل بهدوء.',
@@ -37,5 +40,20 @@ class MotivationQuotes {
 
   static String randomEmptyLine() {
     return _emptyLines[Random().nextInt(_emptyLines.length)];
+  }
+
+  /// Resolves a quote respecting the user's [AppSettings] (pinned or rotating
+  /// through custom quotes, falling back to built-in suggestions).
+  static String resolveForSettings(AppSettings settings, {String? seed}) {
+    if (settings.quoteDisplayMode == QuoteDisplayMode.pinned) {
+      final pinned = settings.pinnedQuote?.trim() ?? '';
+      if (pinned.isNotEmpty) return pinned;
+    }
+    final pool =
+        settings.customQuotes.isNotEmpty ? settings.customQuotes : _lines;
+    if (seed != null) {
+      return pool[seed.hashCode.abs() % pool.length];
+    }
+    return pool[Random().nextInt(pool.length)];
   }
 }

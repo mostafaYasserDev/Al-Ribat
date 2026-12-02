@@ -15,6 +15,8 @@ class ProjectGroupAccordion extends StatefulWidget {
     required this.onOpenDetails,
     required this.onAddTask,
     this.onRenameGroup,
+    this.onReorderTasks,
+    this.dragHandle,
   });
 
   final String groupName;
@@ -26,6 +28,8 @@ class ProjectGroupAccordion extends StatefulWidget {
       onOpenDetails;
   final VoidCallback onAddTask;
   final void Function(BuildContext anchorContext)? onRenameGroup;
+  final void Function(int oldIndex, int newIndex)? onReorderTasks;
+  final Widget? dragHandle;
 
   @override
   State<ProjectGroupAccordion> createState() => _ProjectGroupAccordionState();
@@ -73,6 +77,10 @@ class _ProjectGroupAccordionState extends State<ProjectGroupAccordion> {
                   padding: const EdgeInsets.fromLTRB(10, 12, 14, 12),
                   child: Row(
                     children: [
+                      if (widget.dragHandle != null) ...[
+                        widget.dragHandle!,
+                        const SizedBox(width: 6),
+                      ],
                       Container(
                         width: 32,
                         height: 32,
@@ -209,24 +217,44 @@ class _ProjectGroupAccordionState extends State<ProjectGroupAccordion> {
                               label: const Text('أضف أول مهمة في هذا الجانب'),
                             ),
                           )
-                        else ...[
-                          for (var i = 0; i < widget.tasks.length; i++) ...[
-                            ProjectTaskTile(
-                              task: widget.tasks[i],
-                              onToggleDone: () =>
-                                  widget.onToggleDone(widget.tasks[i]),
-                              onOpenDetails: (anchorCtx) => widget
-                                  .onOpenDetails(widget.tasks[i], anchorCtx),
-                            ),
-                            if (i < widget.tasks.length - 1)
-                              Divider(
-                                height: 0.6,
-                                thickness: 0.6,
-                                indent: 52,
-                                color: colorScheme.onSurface
-                                    .withValues(alpha: 0.07),
-                              ),
-                          ],
+                        else if (widget.onReorderTasks != null) ...[
+                          ReorderableListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            buildDefaultDragHandles: false,
+                            itemCount: widget.tasks.length,
+                            onReorderItem: (oldIndex, newIndex) {
+                              HapticFeedback.selectionClick();
+                              widget.onReorderTasks!(oldIndex, newIndex);
+                            },
+                            itemBuilder: (context, i) {
+                              final task = widget.tasks[i];
+                              return ReorderableDelayedDragStartListener(
+                                key: ValueKey(task.id),
+                                index: i,
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    ProjectTaskTile(
+                                      task: task,
+                                      onToggleDone: () =>
+                                          widget.onToggleDone(task),
+                                      onOpenDetails: (anchorCtx) =>
+                                          widget.onOpenDetails(task, anchorCtx),
+                                    ),
+                                    if (i < widget.tasks.length - 1)
+                                      Divider(
+                                        height: 0.6,
+                                        thickness: 0.6,
+                                        indent: 52,
+                                        color: colorScheme.onSurface
+                                            .withValues(alpha: 0.07),
+                                      ),
+                                  ],
+                                ),
+                              );
+                            },
+                          ),
                           Divider(
                             height: 0.6,
                             thickness: 0.6,

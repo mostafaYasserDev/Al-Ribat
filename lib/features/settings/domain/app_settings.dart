@@ -13,6 +13,8 @@ enum AsrMadhab { shafi, hanafi }
 /// Automatic: GPS. Manual: coordinates from location search (geocoding).
 enum PrayerLocationMode { automatic, manual }
 
+enum QuoteDisplayMode { rotating, pinned }
+
 class AppSettings {
   const AppSettings({
     required this.themeMode,
@@ -31,6 +33,10 @@ class AppSettings {
     this.manualLatitude,
     this.manualLongitude,
     this.manualLocationLabel,
+    this.customQuotes = const [],
+    this.quoteDisplayMode = QuoteDisplayMode.rotating,
+    this.pinnedQuote,
+    this.showHomeQuoteBanner = false,
   });
 
   final AppThemeMode themeMode;
@@ -52,6 +58,10 @@ class AppSettings {
   final double? manualLatitude;
   final double? manualLongitude;
   final String? manualLocationLabel;
+  final List<String> customQuotes;
+  final QuoteDisplayMode quoteDisplayMode;
+  final String? pinnedQuote;
+  final bool showHomeQuoteBanner;
 
   AppSettings copyWith({
     AppThemeMode? themeMode,
@@ -72,6 +82,11 @@ class AppSettings {
     double? manualLongitude,
     String? manualLocationLabel,
     bool clearManualLocation = false,
+    List<String>? customQuotes,
+    QuoteDisplayMode? quoteDisplayMode,
+    String? pinnedQuote,
+    bool clearPinnedQuote = false,
+    bool? showHomeQuoteBanner,
   }) {
     return AppSettings(
       themeMode: themeMode ?? this.themeMode,
@@ -100,6 +115,10 @@ class AppSettings {
       manualLocationLabel: clearManualLocation
           ? null
           : (manualLocationLabel ?? this.manualLocationLabel),
+      customQuotes: customQuotes ?? this.customQuotes,
+      quoteDisplayMode: quoteDisplayMode ?? this.quoteDisplayMode,
+      pinnedQuote: clearPinnedQuote ? null : (pinnedQuote ?? this.pinnedQuote),
+      showHomeQuoteBanner: showHomeQuoteBanner ?? this.showHomeQuoteBanner,
     );
   }
 
@@ -120,5 +139,9 @@ class AppSettings {
     manualLatitude: null,
     manualLongitude: null,
     manualLocationLabel: null,
+    customQuotes: [],
+    quoteDisplayMode: QuoteDisplayMode.rotating,
+    pinnedQuote: null,
+    showHomeQuoteBanner: false,
   );
 }

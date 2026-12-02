@@ -279,4 +279,36 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
     state = AsyncData([...existing, ...newActs]);
     await _syncActivityNotifications();
   }
+
+  /// نقل مجموعة مهام موجودة إلى مشروع (ومجموعة اختيارية) دفعة واحدة مع الحفاظ على سجلها.
+  Future<void> bulkAssignProject(
+    Set<String> activityIds,
+    String projectName, {
+    String? groupName,
+  }) async {
+    if (activityIds.isEmpty) return;
+    final cleanProject = projectName.trim();
+    if (cleanProject.isEmpty) return;
+    final cleanGroup = (groupName == null || groupName.trim().isEmpty)
+        ? null
+        : groupName.trim();
+
+    final existing = state.valueOrNull ?? const <ActivityItem>[];
+    final updated = <ActivityItem>[];
+    for (final act in existing) {
+      if (activityIds.contains(act.id)) {
+        final next = act.copyWith(
+          projectName: cleanProject,
+          groupName: cleanGroup,
+          clearGroupName: cleanGroup == null,
+        );
+        await _repository.save(next);
+        updated.add(next);
+      } else {
+        updated.add(act);
+      }
+    }
+    state = AsyncData(updated);
+    await _syncActivityNotifications();
+  }
 }

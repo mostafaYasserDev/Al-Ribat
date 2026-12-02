@@ -97,7 +97,6 @@ class ProjectTaskActions {
       builder: (ctx) => AddActivitySheet(
         initialActivity: act,
         onSave: (h) async {
-          Navigator.pop(ctx);
           await ref.read(activitiesProvider.notifier).updateActivity(h);
           return true;
         },

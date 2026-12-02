@@ -13,6 +13,7 @@ import 'widgets/general_tasks_bottom_card.dart';
 import 'widgets/new_project_dialog.dart';
 import 'widgets/project_task_actions.dart';
 import 'widgets/project_templates_sheet.dart';
+import 'widgets/bulk_assign_tasks_sheet.dart';
 import 'widgets/projects_grid_view.dart';
 import 'widgets/projects_overview_header.dart';
 
@@ -69,6 +70,34 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
               scrolledUnderElevation: 0,
               backgroundColor: theme.scaffoldBackgroundColor,
               actions: [
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 6),
+                  child: Tooltip(
+                    message: 'توزيع المهام على المشاريع',
+                    child: Material(
+                      color: isDark
+                          ? const Color(0xFF152036)
+                          : theme.colorScheme.surfaceContainerHighest
+                              .withValues(alpha: 0.7),
+                      borderRadius: BorderRadius.circular(12),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(12),
+                        onTap: () {
+                          HapticFeedback.lightImpact();
+                          BulkAssignTasksSheet.open(context);
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.all(8),
+                          child: Icon(
+                            Icons.checklist_rtl_rounded,
+                            size: 20,
+                            color: theme.colorScheme.primary,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
                 Padding(
                   padding: const EdgeInsetsDirectional.only(end: 12),
                   child: Builder(

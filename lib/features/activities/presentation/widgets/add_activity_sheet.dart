@@ -240,6 +240,8 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
         reminderMinute: _notificationsEnabled ? _reminderTime.minute : null,
         createdAt: createdAt,
         history: widget.initialActivity?.history ?? const [],
+        historyDates: widget.initialActivity?.historyDates ?? const {},
+        skippedDates: widget.initialActivity?.skippedDates ?? const {},
         orderIndex: widget.initialActivity?.orderIndex ?? 0,
         iconName: _selectedIcon,
         colorHex: _selectedColor,

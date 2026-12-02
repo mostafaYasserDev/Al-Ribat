@@ -24,6 +24,8 @@ import 'package:al_ribat/features/focus/data/work_session_item_model.dart';
 import 'package:al_ribat/features/focus/data/work_session_repository_impl.dart';
 import 'package:al_ribat/features/focus/domain/work_session_item.dart';
 import 'package:al_ribat/features/prayer/domain/location_prayer_defaults.dart';
+import 'package:al_ribat/features/projects/data/project_metadata_service.dart';
+import 'package:al_ribat/services/motivation_quotes.dart';
 import 'package:al_ribat/features/reflections/data/reflection_entry_model.dart';
 import 'package:al_ribat/features/reflections/data/reflection_repository_impl.dart';
 import 'package:al_ribat/features/reflections/domain/reflection_entry.dart';
@@ -438,5 +440,36 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 50));
 
     expect(container.read(lastCompletedSessionProvider), isNull);
+  });
+
+  test('MotivationQuotes.resolveForSettings respects pinned and custom quotes',
+      () {
+    final pinned = AppSettings.defaults.copyWith(
+      quoteDisplayMode: QuoteDisplayMode.pinned,
+      pinnedQuote: 'جملة مثبتة خاصة',
+      customQuotes: ['جملة ١', 'جملة ٢'],
+    );
+    expect(MotivationQuotes.resolveForSettings(pinned), 'جملة مثبتة خاصة');
+
+    final rotatingCustom = AppSettings.defaults.copyWith(
+      quoteDisplayMode: QuoteDisplayMode.rotating,
+      customQuotes: ['جملة مخصصة وحيدة'],
+    );
+    expect(
+      MotivationQuotes.resolveForSettings(rotatingCustom, seed: 'abc'),
+      'جملة مخصصة وحيدة',
+    );
+  });
+
+  test('ProjectGroupsService.saveGroupsOrder persists reordered groups',
+      () async {
+    await ProjectGroupsService.saveGroup('مشروع ترتيب', 'أولاً', null);
+    await ProjectGroupsService.saveGroup('مشروع ترتيب', 'ثانياً', null);
+    await ProjectGroupsService.saveGroupsOrder(
+      'مشروع ترتيب',
+      ['ثانياً', 'أولاً'],
+    );
+    final groups = ProjectGroupsService.getGroups('مشروع ترتيب');
+    expect(groups.map((g) => g.name).toList(), ['ثانياً', 'أولاً']);
   });
 }

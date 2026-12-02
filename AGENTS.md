@@ -88,3 +88,23 @@ Follow this visual and interaction standard for all UI additions and edits (mobi
 After passing the Verification Gate on any code-modification task:
 1. **Push to GitHub**: Stage, commit with a clear message, and push to `origin main`.
 2. **Launch / Restart Linux App**: Restart `flutter run -d linux --no-pub` (killing any previous `al_ribat` process cleanly with `pkill -x al_ribat || true`) so the user can preview changes immediately.
+
+---
+
+## 7. Critical Engineering & Domain Rules (دروس هندسية ملزمة)
+
+1. **Preserve Activity History on Any Edit**:
+   - Whenever reconstructing an `ActivityItem` in sheets or dialogs (e.g., `AddActivitySheet`, `ProjectTaskActions`), ALWAYS preserve `history`, `historyDates`, `skippedDates`, and `orderIndex`. Never silently drop completion/skip records.
+
+2. **Nullable Fields in `copyWith`**:
+   - Never rely on `field ?? this.field` when a caller needs to clear a nullable field to `null`. Always provide explicit `bool clear<Field> = false` flags (e.g., `clearProjectName`, `clearGroupName`, `clearLocalModel`, `clearPinnedQuote`).
+
+3. **Android / Google Play Store Compliance**:
+   - Never include `com.google.firebase:firebase-analytics` or any dependency that injects `com.google.android.gms.permission.AD_ID` (keep `tools:node="remove"` for `AD_ID` in `AndroidManifest.xml`).
+   - Keep `FlutterForegroundTask` declared as `foregroundServiceType="specialUse"` with `FOREGROUND_SERVICE_SPECIAL_USE` (never `dataSync`) for the focus countdown timer.
+   - Never call `.request()` on `scheduleExactAlarm` inside automatic notification-scheduling loops; only check `.status` during background/automatic scheduling.
+
+4. **Time, Dates, & Prayer Calculation**:
+   - Use wall-clock timestamps (`DateTime.now()`) for timer elapsed/remaining calculations—never increment/decrement counters per `Timer.periodic` tick.
+   - Use calendar date arithmetic `DateTime(d.year, d.month, d.day ± 1)` instead of `Duration(days: 1)` to stay DST-safe.
+   - Always infer regional prayer calculation method and Asr madhab via `LocationPrayerDefaults.infer(...)` on both automatic GPS locks and manual city selection.

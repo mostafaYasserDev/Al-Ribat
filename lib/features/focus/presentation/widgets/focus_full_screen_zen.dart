@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/services/motivation_quotes.dart';
 import '../../application/active_focus_notifier.dart';
 import '../../domain/active_focus_state.dart';
@@ -41,12 +43,12 @@ class FocusFullScreenZen extends ConsumerStatefulWidget {
 }
 
 class _FocusFullScreenZenState extends ConsumerState<FocusFullScreenZen> {
-  late final String _quote;
+  late final String _quoteSeed;
 
   @override
   void initState() {
     super.initState();
-    _quote = MotivationQuotes.randomLine();
+    _quoteSeed = DateTime.now().millisecondsSinceEpoch.toString();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   }
 
@@ -113,6 +115,12 @@ class _FocusFullScreenZenState extends ConsumerState<FocusFullScreenZen> {
         active.isPaused ? const Color(0xFFFF9500) : theme.colorScheme.primary;
     final bgTop = isDark ? const Color(0xFF070E1A) : const Color(0xFFF2F5F3);
     final bgBottom = isDark ? const Color(0xFF0F1D32) : const Color(0xFFE7ECE9);
+    final appSettings =
+        ref.watch(settingsProvider).valueOrNull ?? AppSettings.defaults;
+    final quote = MotivationQuotes.resolveForSettings(
+      appSettings,
+      seed: _quoteSeed,
+    );
 
     return Directionality(
       textDirection: TextDirection.rtl,
@@ -282,7 +290,7 @@ class _FocusFullScreenZenState extends ConsumerState<FocusFullScreenZen> {
                             ),
                             const SizedBox(height: 36),
                             Text(
-                              _quote,
+                              quote,
                               style: theme.textTheme.bodySmall?.copyWith(
                                 fontSize: 12.5,
                                 color: theme.colorScheme.onSurface

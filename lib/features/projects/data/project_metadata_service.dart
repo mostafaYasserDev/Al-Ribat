@@ -48,6 +48,29 @@ class ProjectGroupsService {
     );
   }
 
+  static Future<void> saveGroupsOrder(
+    String projectName,
+    List<String> orderedGroupNames,
+  ) async {
+    final box = _getBox();
+    if (box == null) return;
+    final current = getGroups(projectName);
+    final byName = {for (final g in current) g.name: g};
+    final reordered = <ProjectGroupInfo>[
+      for (final name in orderedGroupNames)
+        byName[name] ?? ProjectGroupInfo(name: name),
+    ];
+    for (final g in current) {
+      if (!orderedGroupNames.contains(g.name)) {
+        reordered.add(g);
+      }
+    }
+    await box.put(
+      '$_prefix$projectName',
+      jsonEncode(reordered.map((e) => e.toJson()).toList()),
+    );
+  }
+
   static ProjectDetailsInfo? getProjectInfo(String projectName) {
     final box = _getBox();
     if (box == null) return null;

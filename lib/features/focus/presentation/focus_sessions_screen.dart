@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
@@ -34,13 +35,13 @@ class _FocusSessionsScreenState extends ConsumerState<FocusSessionsScreen> {
   bool _isPomodoroPreset = false;
   ActivityItem? _linkedActivity;
   String? _linkedProjectName;
-  late final String _dailyQuote;
+  late final String _quoteSeed;
   Timer? _prayerRefreshTimer;
 
   @override
   void initState() {
     super.initState();
-    _dailyQuote = MotivationQuotes.randomLine();
+    _quoteSeed = DateTime.now().millisecondsSinceEpoch.toString();
     _prayerRefreshTimer = Timer.periodic(
       const Duration(seconds: 30),
       (_) {
@@ -166,6 +167,12 @@ class _FocusSessionsScreenState extends ConsumerState<FocusSessionsScreen> {
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
     final isSessionActive = activeSession != null;
+    final appSettings =
+        ref.watch(settingsProvider).valueOrNull ?? AppSettings.defaults;
+    final dailyQuote = MotivationQuotes.resolveForSettings(
+      appSettings,
+      seed: _quoteSeed,
+    );
 
     String displayTime;
     double progress;
@@ -404,7 +411,7 @@ class _FocusSessionsScreenState extends ConsumerState<FocusSessionsScreen> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 28),
                     child: Text(
-                      _dailyQuote,
+                      dailyQuote,
                       style: theme.textTheme.bodySmall?.copyWith(
                         fontSize: 12.5,
                         color: colorScheme.onSurface.withValues(alpha: 0.55),

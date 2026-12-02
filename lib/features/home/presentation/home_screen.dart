@@ -392,6 +392,19 @@ class HomeScreenState extends ConsumerState<HomeScreen>
                           },
                         ),
                         const AiProactiveBanner(),
+                        if (ref
+                                .watch(settingsProvider)
+                                .valueOrNull
+                                ?.showHomeQuoteBanner ==
+                            true) ...[
+                          const SizedBox(height: 10),
+                          _HomeQuoteBanner(
+                            quote: MotivationQuotes.resolveForSettings(
+                              ref.watch(settingsProvider).valueOrNull!,
+                              seed: todayStr,
+                            ),
+                          ),
+                        ],
                         const SizedBox(height: 12),
                         HomePrayerHeroCard(
                           schedule: schedule,
@@ -433,6 +446,46 @@ class HomeScreenState extends ConsumerState<HomeScreen>
           ),
         ),
       ],
+    );
+  }
+}
+
+class _HomeQuoteBanner extends StatelessWidget {
+  const _HomeQuoteBanner({required this.quote});
+
+  final String quote;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final primary = theme.colorScheme.primary;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+      decoration: BoxDecoration(
+        color: primary.withValues(alpha: isDark ? 0.14 : 0.08),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: primary.withValues(alpha: 0.16),
+          width: 0.7,
+        ),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.format_quote_rounded, size: 18, color: primary),
+          const SizedBox(width: 9),
+          Expanded(
+            child: Text(
+              quote,
+              style: theme.textTheme.bodySmall?.copyWith(
+                fontWeight: FontWeight.w700,
+                height: 1.4,
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.86),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

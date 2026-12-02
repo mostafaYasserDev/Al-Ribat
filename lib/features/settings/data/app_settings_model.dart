@@ -28,6 +28,10 @@ class AppSettingsModel extends AppSettings {
     super.manualLatitude,
     super.manualLongitude,
     super.manualLocationLabel,
+    super.customQuotes = const [],
+    super.quoteDisplayMode = QuoteDisplayMode.rotating,
+    super.pinnedQuote,
+    super.showHomeQuoteBanner = false,
   });
 
   factory AppSettingsModel.fromEntity(AppSettings settings) {
@@ -48,6 +52,10 @@ class AppSettingsModel extends AppSettings {
       manualLatitude: settings.manualLatitude,
       manualLongitude: settings.manualLongitude,
       manualLocationLabel: settings.manualLocationLabel,
+      customQuotes: settings.customQuotes,
+      quoteDisplayMode: settings.quoteDisplayMode,
+      pinnedQuote: settings.pinnedQuote,
+      showHomeQuoteBanner: settings.showHomeQuoteBanner,
     );
   }
 
@@ -95,6 +103,19 @@ class AppSettingsModel extends AppSettings {
       manualLatitude: (json['manualLatitude'] as num?)?.toDouble(),
       manualLongitude: (json['manualLongitude'] as num?)?.toDouble(),
       manualLocationLabel: json['manualLocationLabel'] as String?,
+      customQuotes: (json['customQuotes'] as List?)
+              ?.whereType<String>()
+              .where((s) => s.trim().isNotEmpty)
+              .toList() ??
+          defaults.customQuotes,
+      quoteDisplayMode: _parseEnum(
+        QuoteDisplayMode.values,
+        json['quoteDisplayMode'] as String?,
+        defaults.quoteDisplayMode,
+      ),
+      pinnedQuote: json['pinnedQuote'] as String?,
+      showHomeQuoteBanner:
+          json['showHomeQuoteBanner'] as bool? ?? defaults.showHomeQuoteBanner,
     );
   }
 
@@ -116,6 +137,10 @@ class AppSettingsModel extends AppSettings {
       'manualLatitude': manualLatitude,
       'manualLongitude': manualLongitude,
       'manualLocationLabel': manualLocationLabel,
+      'customQuotes': customQuotes,
+      'quoteDisplayMode': quoteDisplayMode.name,
+      'pinnedQuote': pinnedQuote,
+      'showHomeQuoteBanner': showHomeQuoteBanner,
     });
   }
 }

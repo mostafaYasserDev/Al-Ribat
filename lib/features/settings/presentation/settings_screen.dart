@@ -12,6 +12,7 @@ import '../../ai_assistant/presentation/ai_settings_page.dart';
 import 'pages/about_app_screen.dart';
 import 'pages/notifications_timing_settings_page.dart';
 import 'pages/prayer_location_settings_page.dart';
+import 'pages/quotes_settings_page.dart';
 import 'pages/sync_backup_settings_page.dart';
 import 'widgets/app_lock_sheet.dart';
 import 'widgets/settings_ui_components.dart';
@@ -134,6 +135,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                                     );
                               },
                             ),
+                          ),
+                          SettingsNavTile(
+                            icon: Icons.format_quote_rounded,
+                            iconColor: const Color(0xFFD4AF37),
+                            title: 'الجمل التحفيزية',
+                            subtitle: settings.quoteDisplayMode ==
+                                    QuoteDisplayMode.pinned
+                                ? 'مثبّتة: ${settings.pinnedQuote ?? ''}'
+                                : settings.customQuotes.isNotEmpty
+                                    ? '${settings.customQuotes.length} جمل مخصصة'
+                                    : 'جمل جاهزة وقابلة للتخصيص',
+                            onTap: () => _pushPage(const QuotesSettingsPage()),
                           ),
                         ],
                       ),

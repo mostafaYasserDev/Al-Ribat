@@ -135,8 +135,33 @@ class HomePhaseActivitiesSection extends StatelessWidget {
                         'أضف ورداً أو سنة أو مهمة بعد أو قبل الصلاة لتنظيم وقتك.',
                     onAdd: () => onAddForPhase(selectedPhase),
                   )
-                : Column(
-                    children: phaseActs.map(_buildTile).toList(),
+                : ReorderableListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    buildDefaultDragHandles: false,
+                    proxyDecorator: (child, index, animation) => Material(
+                      color: Colors.transparent,
+                      elevation: 4,
+                      borderRadius: BorderRadius.circular(16),
+                      child: child,
+                    ),
+                    itemCount: phaseActs.length,
+                    onReorderItem: (oldIndex, newIndex) {
+                      HapticFeedback.selectionClick();
+                      ref.read(activitiesProvider.notifier).reorder(
+                            phaseActs[oldIndex],
+                            newIndex,
+                            phaseActs,
+                          );
+                    },
+                    itemBuilder: (context, index) {
+                      final act = phaseActs[index];
+                      return ReorderableDelayedDragStartListener(
+                        key: ValueKey(act.id),
+                        index: index,
+                        child: _buildTile(act),
+                      );
+                    },
                   ),
           ),
         ),
@@ -331,7 +356,34 @@ class HomeIndependentActivitiesSection extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          ...indActs.map(_buildTile),
+          ReorderableListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            buildDefaultDragHandles: false,
+            proxyDecorator: (child, index, animation) => Material(
+              color: Colors.transparent,
+              elevation: 4,
+              borderRadius: BorderRadius.circular(16),
+              child: child,
+            ),
+            itemCount: indActs.length,
+            onReorderItem: (oldIndex, newIndex) {
+              HapticFeedback.selectionClick();
+              ref.read(activitiesProvider.notifier).reorder(
+                    indActs[oldIndex],
+                    newIndex,
+                    indActs,
+                  );
+            },
+            itemBuilder: (context, index) {
+              final act = indActs[index];
+              return ReorderableDelayedDragStartListener(
+                key: ValueKey(act.id),
+                index: index,
+                child: _buildTile(act),
+              );
+            },
+          ),
         ],
       ),
     );

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/core/providers/repository_providers.dart';
@@ -81,6 +82,33 @@ final todayPrayerScheduleProvider = FutureProvider<PrayerSchedule>((ref) async {
   final settings = await ref.watch(settingsProvider.future);
   final repo = ref.watch(prayerRepositoryProvider);
   final schedule = await repo.getPrayerSchedule(settings, date: DateTime.now());
+
+  if (settings.prayerLocationMode == PrayerLocationMode.automatic &&
+      Hive.isBoxOpen('meta_box')) {
+    final box = Hive.box<String>('meta_box');
+    if (box.get('auto_method_inferred_v1') != '1') {
+      final gps = PrayerRepositoryImpl.cachedGpsCoordinates();
+      if (gps != null) {
+        await box.put('auto_method_inferred_v1', '1');
+        final smart = LocationPrayerDefaults.infer(
+          latitude: gps.latitude,
+          longitude: gps.longitude,
+        );
+        if (smart.method != settings.prayerMethod ||
+            smart.madhab != settings.asrMadhab) {
+          unawaited(
+            ref.read(settingsProvider.notifier).updateSettings(
+                  settings.copyWith(
+                    prayerMethod: smart.method,
+                    asrMadhab: smart.madhab,
+                  ),
+                ),
+          );
+        }
+      }
+    }
+  }
+
   unawaited(_syncNotificationsAfterSchedule(ref, schedule, settings));
   return schedule;
 });

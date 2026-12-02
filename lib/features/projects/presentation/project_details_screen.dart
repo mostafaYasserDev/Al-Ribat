@@ -11,6 +11,7 @@ import '../data/project_metadata_service.dart';
 import '../domain/project_aggregate.dart';
 import 'project_aggregate_ui.dart';
 import 'widgets/anchored_popover.dart';
+import 'widgets/bulk_assign_tasks_sheet.dart';
 import 'widgets/project_details_dialogs.dart';
 import 'widgets/project_details_header.dart';
 import 'widgets/project_group_accordion.dart';
@@ -113,6 +114,25 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
+                              PopoverActionRow(
+                                icon: Icons.playlist_add_check_rounded,
+                                color: const Color(0xFF0F3D2E),
+                                label: 'إضافة مهام حالية',
+                                onTap: () {
+                                  Navigator.pop(popCtx);
+                                  BulkAssignTasksSheet.open(
+                                    context,
+                                    initialProjectName: proj.name,
+                                  );
+                                },
+                              ),
+                              Divider(
+                                height: 0.6,
+                                thickness: 0.6,
+                                indent: 52,
+                                color: theme.colorScheme.onSurface
+                                    .withValues(alpha: 0.08),
+                              ),
                               PopoverActionRow(
                                 icon: Icons.edit_outlined,
                                 color: const Color(0xFF007AFF),
@@ -244,26 +264,65 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                     ),
                     const SizedBox(height: 12),
                   ],
-                  ...groupMap.entries.map((e) {
-                    final desc = savedGroups
-                        .where((g) => g.name == e.key)
-                        .firstOrNull
-                        ?.description;
-
-                    return ProjectGroupAccordion(
-                      groupName: e.key,
-                      description: desc,
-                      tasks: e.value,
-                      color: proj.color,
-                      onToggleDone: (t) =>
-                          ProjectTaskActions.toggleDone(context, ref, t),
-                      onOpenDetails: (t, anchorCtx) =>
-                          ProjectTaskActions.openDetails(anchorCtx, ref, t),
-                      onAddTask: () => _openAddTaskSheet(proj.name, e.key),
-                      onRenameGroup: (anchorCtx) =>
-                          _openRenameGroupPopover(anchorCtx, proj.name, e.key),
-                    );
-                  }),
+                  if (groupMap.isNotEmpty)
+                    ReorderableListView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      buildDefaultDragHandles: false,
+                      itemCount: groupMap.length,
+                      onReorderItem: (oldIndex, newIndex) async {
+                        final names = groupMap.keys.toList();
+                        final moved = names.removeAt(oldIndex);
+                        names.insert(newIndex, moved);
+                        HapticFeedback.selectionClick();
+                        await ProjectGroupsService.saveGroupsOrder(
+                          proj.name,
+                          names,
+                        );
+                        if (mounted) setState(() {});
+                      },
+                      itemBuilder: (context, index) {
+                        final entry = groupMap.entries.elementAt(index);
+                        final desc = savedGroups
+                            .where((g) => g.name == entry.key)
+                            .firstOrNull
+                            ?.description;
+                        return ProjectGroupAccordion(
+                          key: ValueKey('group_${entry.key}'),
+                          groupName: entry.key,
+                          description: desc,
+                          tasks: entry.value,
+                          color: proj.color,
+                          dragHandle: ReorderableDragStartListener(
+                            index: index,
+                            child: Icon(
+                              Icons.drag_indicator_rounded,
+                              size: 18,
+                              color: theme.colorScheme.onSurface
+                                  .withValues(alpha: 0.38),
+                            ),
+                          ),
+                          onToggleDone: (t) =>
+                              ProjectTaskActions.toggleDone(context, ref, t),
+                          onOpenDetails: (t, anchorCtx) =>
+                              ProjectTaskActions.openDetails(anchorCtx, ref, t),
+                          onAddTask: () =>
+                              _openAddTaskSheet(proj.name, entry.key),
+                          onRenameGroup: (anchorCtx) => _openRenameGroupPopover(
+                            anchorCtx,
+                            proj.name,
+                            entry.key,
+                          ),
+                          onReorderTasks: (oldIdx, newIdx) {
+                            ref.read(activitiesProvider.notifier).reorder(
+                                  entry.value[oldIdx],
+                                  newIdx,
+                                  entry.value,
+                                );
+                          },
+                        );
+                      },
+                    ),
                   if (proj.generalTasks.isNotEmpty)
                     ProjectGroupAccordion(
                       groupName: 'مهام عامة',
@@ -275,6 +334,13 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                       onOpenDetails: (t, anchorCtx) =>
                           ProjectTaskActions.openDetails(anchorCtx, ref, t),
                       onAddTask: () => _openAddTaskSheet(proj.name, null),
+                      onReorderTasks: (oldIdx, newIdx) {
+                        ref.read(activitiesProvider.notifier).reorder(
+                              proj.generalTasks[oldIdx],
+                              newIdx,
+                              proj.generalTasks,
+                            );
+                      },
                     ),
                   const SizedBox(height: 4),
                   _AddGroupActionCard(
