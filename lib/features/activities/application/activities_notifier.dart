@@ -258,7 +258,7 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
       final updated = <ActivityItem>[];
       for (final act in existing) {
         if (act.projectName == projectName) {
-          final u = act.copyWith(projectName: null, groupName: null);
+          final u = act.copyWith(clearProjectName: true, clearGroupName: true);
           await _repository.save(u);
           updated.add(u);
         } else {

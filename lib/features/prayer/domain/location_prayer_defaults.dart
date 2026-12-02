@@ -43,28 +43,33 @@ abstract final class LocationPrayerDefaults {
     }
 
     if (latitude != null && longitude != null) {
-      // Egypt
-      if (latitude >= 22.0 &&
-          latitude <= 31.7 &&
-          longitude >= 24.7 &&
-          longitude <= 36.9) {
+      // Egypt & Levant / North-East Africa (Egyptian General Authority)
+      if (latitude >= 15.0 &&
+          latitude <= 37.2 &&
+          longitude >= 20.0 &&
+          longitude <= 48.0 &&
+          !(latitude >= 16.3 && longitude >= 34.5)) {
         return (
           method: PrayerCalculationMethod.egyptian,
           madhab: AsrMadhab.shafi,
         );
       }
-      // UAE (checked before broader Saudi Arabia box)
-      if (latitude >= 22.6 &&
-          latitude <= 26.1 &&
-          longitude >= 51.5 &&
-          longitude <= 56.4) {
+      // Gulf (UAE, Oman, Qatar, Kuwait)
+      if ((latitude >= 16.5 &&
+              latitude <= 26.5 &&
+              longitude >= 51.5 &&
+              longitude <= 59.9) ||
+          (latitude >= 24.5 &&
+              latitude <= 30.1 &&
+              longitude >= 47.5 &&
+              longitude < 51.5)) {
         return (
           method: PrayerCalculationMethod.dubai,
           madhab: AsrMadhab.shafi,
         );
       }
-      // Saudi Arabia
-      if (latitude >= 16.3 &&
+      // Saudi Arabia & Yemen
+      if (latitude >= 12.1 &&
           latitude <= 32.2 &&
           longitude >= 34.5 &&
           longitude <= 55.7) {

@@ -19,14 +19,12 @@ Future<void> bootstrap() async {
   await openAiSecretsBox(metaBox);
   await initializeDateFormatting('ar');
   tzDataInit();
+  await _configureTimezone();
 }
 
 /// Non-critical startup tasks deferred until after the first frame renders.
 Future<void> bootstrapDeferred() async {
-  await Future.wait([
-    LocalAutoBackupService.initFromSettings(),
-    _configureTimezone(),
-  ]);
+  await LocalAutoBackupService.initFromSettings();
 }
 
 Future<void> openAiSecretsBox(
@@ -59,8 +57,19 @@ Future<void> openAiSecretsBox(
     await metaBox.delete(keyName);
   }
 
-  List<int> keyBytes;
-  if (encodedKey == null || encodedKey.isEmpty) {
+  List<int>? keyBytes;
+  if (encodedKey != null && encodedKey.isNotEmpty) {
+    try {
+      final decoded = base64Url.decode(encodedKey);
+      if (decoded.length == 32) {
+        keyBytes = decoded;
+      }
+    } catch (e, st) {
+      reportError('openAiSecretsBox.decodeKey', e, st);
+    }
+  }
+
+  if (keyBytes == null) {
     keyBytes = Hive.generateSecureKey();
     final encoded = base64UrlEncode(keyBytes);
     try {
@@ -69,14 +78,28 @@ Future<void> openAiSecretsBox(
       reportError('openAiSecretsBox.write', e, st);
       await metaBox.put(keyName, encoded);
     }
-  } else {
-    keyBytes = base64Url.decode(encodedKey);
   }
 
-  await Hive.openBox<String>(
-    'ai_secrets_box',
-    encryptionCipher: HiveAesCipher(keyBytes),
-  );
+  try {
+    await Hive.openBox<String>(
+      'ai_secrets_box',
+      encryptionCipher: HiveAesCipher(keyBytes),
+    );
+  } catch (e, st) {
+    reportError('openAiSecretsBox.openCorrupted', e, st);
+    await Hive.deleteBoxFromDisk('ai_secrets_box');
+    final freshKey = Hive.generateSecureKey();
+    final encoded = base64UrlEncode(freshKey);
+    try {
+      await store.write(keyName, encoded);
+    } catch (_) {
+      await metaBox.put(keyName, encoded);
+    }
+    await Hive.openBox<String>(
+      'ai_secrets_box',
+      encryptionCipher: HiveAesCipher(freshKey),
+    );
+  }
 }
 
 void tzDataInit() {

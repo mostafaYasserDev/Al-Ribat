@@ -53,12 +53,24 @@ class HomeScreenState extends ConsumerState<HomeScreen>
     );
   }
 
+  DateTime _lastTickDay = DateTime.now();
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _uiTicker = Timer.periodic(const Duration(seconds: 30), (_) {
-      if (mounted) setState(() {});
+      if (!mounted) return;
+      final now = DateTime.now();
+      if (now.year != _lastTickDay.year ||
+          now.month != _lastTickDay.month ||
+          now.day != _lastTickDay.day) {
+        _lastTickDay = now;
+        ref.invalidate(todayPrayerScheduleProvider);
+        ref.invalidate(prayerScheduleProvider);
+      }
+      ref.invalidate(dayStateProvider);
+      setState(() {});
     });
   }
 
@@ -78,6 +90,7 @@ class HomeScreenState extends ConsumerState<HomeScreen>
 
   Future<void> _refreshData() async {
     setState(() => _syncTurns += 1.0);
+    ref.invalidate(todayPrayerScheduleProvider);
     ref.invalidate(prayerScheduleProvider);
     ref.invalidate(activitiesProvider);
   }
@@ -349,11 +362,19 @@ class HomeScreenState extends ConsumerState<HomeScreen>
                           selectedDate: selectedDate,
                           onPreviousDay: () {
                             ref.read(selectedDateProvider.notifier).state =
-                                selectedDate.subtract(const Duration(days: 1));
+                                DateTime(
+                              selectedDate.year,
+                              selectedDate.month,
+                              selectedDate.day - 1,
+                            );
                           },
                           onNextDay: () {
                             ref.read(selectedDateProvider.notifier).state =
-                                selectedDate.add(const Duration(days: 1));
+                                DateTime(
+                              selectedDate.year,
+                              selectedDate.month,
+                              selectedDate.day + 1,
+                            );
                           },
                           onReturnToToday: () {
                             ref.read(selectedDateProvider.notifier).state =

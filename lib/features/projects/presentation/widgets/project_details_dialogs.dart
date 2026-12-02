@@ -139,15 +139,14 @@ class ProjectDetailsDialogs {
                               ),
                               onPressed: () async {
                                 final g = nameCtrl.text.trim();
+                                final desc = descCtrl.text.trim();
                                 if (g.isNotEmpty) {
                                   HapticFeedback.selectionClick();
                                   Navigator.pop(context);
                                   await ProjectGroupsService.saveGroup(
                                     projectName,
                                     g,
-                                    descCtrl.text.trim().isEmpty
-                                        ? null
-                                        : descCtrl.text.trim(),
+                                    desc.isEmpty ? null : desc,
                                   );
                                   onRefresh();
                                 }
@@ -168,7 +167,10 @@ class ProjectDetailsDialogs {
           ),
         ),
       ),
-    );
+    ).whenComplete(() {
+      nameCtrl.dispose();
+      descCtrl.dispose();
+    });
   }
 
   static void showRename(
@@ -264,7 +266,7 @@ class ProjectDetailsDialogs {
           ),
         ),
       ),
-    );
+    ).whenComplete(ctrl.dispose);
   }
 
   static void showDelete(
@@ -326,7 +328,10 @@ class ProjectDetailsDialogs {
                             flex: 2,
                             child: FilledButton(
                               style: FilledButton.styleFrom(
-                                backgroundColor: theme.colorScheme.error,
+                                backgroundColor: const Color(0xFFFF3B30)
+                                    .withValues(alpha: 0.12),
+                                foregroundColor: const Color(0xFFD92D20),
+                                elevation: 0,
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 12),
                                 shape: RoundedRectangleBorder(

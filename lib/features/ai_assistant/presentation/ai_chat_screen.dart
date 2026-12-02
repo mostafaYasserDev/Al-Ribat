@@ -87,6 +87,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
   }
 
   Future<void> _handleSend([String? preset]) async {
+    if (ref.read(aiIsStreamingProvider)) return;
     final text = (preset ?? _inputController.text).trim();
     if (text.isEmpty) return;
 

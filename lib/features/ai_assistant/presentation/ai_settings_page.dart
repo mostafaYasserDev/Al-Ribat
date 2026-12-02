@@ -575,8 +575,7 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                                         .updateConfig(
                                           config.copyWith(
                                             type: AiProviderType.groqCloud,
-                                            localModelId: null,
-                                            localModelPath: null,
+                                            clearLocalModel: true,
                                           ),
                                         );
                                   }

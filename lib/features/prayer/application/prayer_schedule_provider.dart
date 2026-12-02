@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/core/providers/repository_providers.dart';
+import 'package:al_ribat/features/prayer/data/prayer_repository_impl.dart';
+import 'package:al_ribat/features/prayer/domain/location_prayer_defaults.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/settings/application/settings_notifier.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
@@ -52,6 +54,30 @@ final prayerScheduleProvider = FutureProvider<PrayerSchedule>((ref) async {
 
 /// Real-time prayer schedule for [DateTime.now()], independent of [selectedDateProvider].
 final todayPrayerScheduleProvider = FutureProvider<PrayerSchedule>((ref) async {
+  final sub = PrayerRepositoryImpl.gpsRefreshedController.stream.listen((pos) {
+    final currentSettings = ref.read(settingsProvider).valueOrNull;
+    if (currentSettings != null &&
+        currentSettings.prayerLocationMode == PrayerLocationMode.automatic) {
+      final smart = LocationPrayerDefaults.infer(
+        latitude: pos.lat,
+        longitude: pos.lng,
+      );
+      if (smart.method != currentSettings.prayerMethod ||
+          smart.madhab != currentSettings.asrMadhab) {
+        unawaited(
+          ref.read(settingsProvider.notifier).updateSettings(
+                currentSettings.copyWith(
+                  prayerMethod: smart.method,
+                  asrMadhab: smart.madhab,
+                ),
+              ),
+        );
+      }
+    }
+    ref.invalidateSelf();
+  });
+  ref.onDispose(sub.cancel);
+
   final settings = await ref.watch(settingsProvider.future);
   final repo = ref.watch(prayerRepositoryProvider);
   final schedule = await repo.getPrayerSchedule(settings, date: DateTime.now());

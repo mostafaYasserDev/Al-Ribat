@@ -11,6 +11,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
+import 'package:al_ribat/features/prayer/domain/location_prayer_defaults.dart';
 import 'package:al_ribat/features/prayer/presentation/widgets/manual_location_dialog.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/features/settings/presentation/widgets/settings_ui_components.dart';
@@ -53,7 +54,7 @@ Future<void> showLocationModeDialog(BuildContext context, WidgetRef ref) async {
   );
 }
 
-class _OnboardingLocationCard extends StatelessWidget {
+class _OnboardingLocationCard extends StatefulWidget {
   const _OnboardingLocationCard({
     required this.parentContext,
     required this.ref,
@@ -63,6 +64,15 @@ class _OnboardingLocationCard extends StatelessWidget {
   final BuildContext parentContext;
   final WidgetRef ref;
   final Box<String> box;
+
+  @override
+  State<_OnboardingLocationCard> createState() =>
+      _OnboardingLocationCardState();
+}
+
+class _OnboardingLocationCardState extends State<_OnboardingLocationCard> {
+  String? _errorMessage;
+  bool _busy = false;
 
   @override
   Widget build(BuildContext context) {
@@ -119,8 +129,33 @@ class _OnboardingLocationCard extends StatelessWidget {
                     ),
                     textAlign: TextAlign.center,
                   ),
+                  if (_errorMessage != null) ...[
+                    const SizedBox(height: 14),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFF3B30).withValues(alpha: 0.10),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        _errorMessage!,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Color(0xFFD92D20),
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
+                          height: 1.4,
+                        ),
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 22),
                   PressableScale(
+                    enabled: !_busy,
                     onTap: () => _handleAutomatic(context),
                     child: Container(
                       width: double.infinity,
@@ -158,6 +193,7 @@ class _OnboardingLocationCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   PressableScale(
+                    enabled: !_busy,
                     onTap: () => _handleManual(context),
                     child: Container(
                       width: double.infinity,
@@ -204,18 +240,24 @@ class _OnboardingLocationCard extends StatelessWidget {
 
   Future<void> _handleAutomatic(BuildContext ctx) async {
     HapticFeedback.lightImpact();
-    final cur = ref.read(settingsProvider).valueOrNull ?? AppSettings.defaults;
+    setState(() {
+      _errorMessage = null;
+      _busy = true;
+    });
+    final cur =
+        widget.ref.read(settingsProvider).valueOrNull ?? AppSettings.defaults;
     final isMobile = !kIsWeb && (Platform.isAndroid || Platform.isIOS);
 
     if (isMobile) {
       try {
         final enabled = await Geolocator.isLocationServiceEnabled();
         if (!enabled) {
-          if (ctx.mounted) {
-            appSnack(
-              ctx,
-              'خدمة الموقع (GPS) مغلقة في الجهاز. فعّلها أو اختر المدينة يدوياً.',
-            );
+          if (mounted) {
+            setState(() {
+              _busy = false;
+              _errorMessage =
+                  'خدمة الموقع (GPS) مغلقة في الجهاز. فعّلها أو اختر المدينة يدوياً.';
+            });
           }
           return;
         }
@@ -233,15 +275,18 @@ class _OnboardingLocationCard extends StatelessWidget {
     } catch (e) {
       reportError('AppShell location permission', e);
       if (!isMobile) {
-        await ref.read(settingsProvider.notifier).updateSettings(
+        await widget.ref.read(settingsProvider.notifier).updateSettings(
               cur.copyWith(prayerLocationMode: PrayerLocationMode.automatic),
             );
-        await box.put('location_pref_v1', '1');
+        await widget.box.put('location_pref_v1', '1');
         if (ctx.mounted) Navigator.pop(ctx);
         return;
       }
-      if (ctx.mounted) {
-        appSnack(ctx, 'خدمة الموقع غير متاحة هنا، اختر المدينة يدوياً.');
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _errorMessage = 'خدمة الموقع غير متاحة هنا، اختر المدينة يدوياً.';
+        });
       }
       return;
     }
@@ -249,36 +294,48 @@ class _OnboardingLocationCard extends StatelessWidget {
     if (isMobile &&
         (permission == LocationPermission.denied ||
             permission == LocationPermission.deniedForever)) {
-      if (ctx.mounted) {
-        appSnack(ctx, 'يلزم منح صلاحية الموقع لاختيار الوضع التلقائي.');
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _errorMessage = 'يلزم منح صلاحية الموقع لاختيار الوضع التلقائي.';
+        });
       }
       return;
     }
 
-    await ref.read(settingsProvider.notifier).updateSettings(
+    await widget.ref.read(settingsProvider.notifier).updateSettings(
           cur.copyWith(prayerLocationMode: PrayerLocationMode.automatic),
         );
-    await box.put('location_pref_v1', '1');
+    await widget.box.put('location_pref_v1', '1');
     if (ctx.mounted) Navigator.pop(ctx);
   }
 
   Future<void> _handleManual(BuildContext ctx) async {
     HapticFeedback.selectionClick();
-    if (ctx.mounted) Navigator.pop(ctx);
-    final picked = await showManualLocationPickerDialog(parentContext);
+    setState(() => _errorMessage = null);
+    final picked = await showManualLocationPickerDialog(ctx);
     if (picked == null) return;
-    final cur = ref.read(settingsProvider).valueOrNull ?? AppSettings.defaults;
-    await ref.read(settingsProvider.notifier).updateSettings(
+    final cur =
+        widget.ref.read(settingsProvider).valueOrNull ?? AppSettings.defaults;
+    final smart = LocationPrayerDefaults.infer(
+      locationLabel: picked.$2,
+      latitude: picked.$1.latitude,
+      longitude: picked.$1.longitude,
+    );
+    await widget.ref.read(settingsProvider.notifier).updateSettings(
           cur.copyWith(
             prayerLocationMode: PrayerLocationMode.manual,
             manualLatitude: picked.$1.latitude,
             manualLongitude: picked.$1.longitude,
             manualLocationLabel: picked.$2,
+            prayerMethod: smart.method,
+            asrMadhab: smart.madhab,
           ),
         );
-    await box.put('location_pref_v1', '1');
-    if (parentContext.mounted) {
-      appSnack(parentContext, 'تم ضبط الموقع يدوياً: ${picked.$2}');
+    await widget.box.put('location_pref_v1', '1');
+    if (ctx.mounted) Navigator.pop(ctx);
+    if (widget.parentContext.mounted) {
+      appSnack(widget.parentContext, 'تم ضبط الموقع يدوياً: ${picked.$2}');
     }
   }
 }

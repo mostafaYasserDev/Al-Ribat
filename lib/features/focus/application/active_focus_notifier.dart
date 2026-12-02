@@ -24,6 +24,10 @@ final lastCompletedSessionProvider =
 class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
   Timer? _ticker;
   DateTime? _ignoreBackgroundSyncUntil;
+  DateTime? _targetEndAt;
+  DateTime? _segmentStartedAt;
+  int _accumulatedElapsedSec = 0;
+  bool _isCompleting = false;
 
   bool get _isIgnoringBackgroundTicks =>
       _ignoreBackgroundSyncUntil != null &&
@@ -41,27 +45,61 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
   }
 
   Future<void> _checkExistingForegroundSession() async {
+    final pending = await FocusForegroundService.consumePendingCompletion();
+    if (pending != null && state == null) {
+      final startedMs =
+          pending['startedMs'] as int? ?? DateTime.now().millisecondsSinceEpoch;
+      final endedMs =
+          pending['endedMs'] as int? ?? DateTime.now().millisecondsSinceEpoch;
+      final elapsedSec = ((endedMs - startedMs) / 1000).round().clamp(1, 86400);
+      final session = await _saveSessionRecord(
+        title: pending['title'] as String? ?? 'جلسة تركيز',
+        plannedMinutes: pending['plannedMin'] as int? ?? 25,
+        startedAt: DateTime.fromMillisecondsSinceEpoch(startedMs),
+        elapsedSeconds: elapsedSec,
+        completed: true,
+        linkedActivityId: pending['linkedActivityId'] as String?,
+        linkedActivityTitle: pending['linkedActivityTitle'] as String?,
+        mode: pending['mode'] as String?,
+      );
+      ref.read(lastCompletedSessionProvider.notifier).state = session;
+      return;
+    }
+
     final remain = await FocusForegroundService.remainingSecondsIfAny();
     final isPaused = await FocusForegroundService.isPausedAsync();
     if (remain != null && remain > 0) {
-      String title = 'جلسة تركيز';
-      int planned = 25;
-      int startedMs = DateTime.now().millisecondsSinceEpoch;
-      await FocusForegroundService.readSessionMeta(
-        onData: (t, p, s) {
-          title = t;
-          planned = p;
-          startedMs = s;
-        },
+      final meta = await FocusForegroundService.readFullSessionMeta();
+      if (state != null) return; // User already started a new session.
+      final title = meta?['title'] as String? ?? 'جلسة تركيز';
+      final planned = meta?['plannedMin'] as int? ?? 25;
+      final plannedSec = meta?['plannedSec'] as int? ?? (planned * 60);
+      final startedMs =
+          meta?['startedMs'] as int? ?? DateTime.now().millisecondsSinceEpoch;
+      final modeName = meta?['mode'] as String?;
+      final mode = FocusSessionMode.values.firstWhere(
+        (m) => m.name == modeName,
+        orElse: () => FocusSessionMode.customTimer,
       );
+      final elapsed = (plannedSec - remain).clamp(0, 86400);
+
+      _accumulatedElapsedSec = elapsed;
+      _segmentStartedAt = isPaused ? null : DateTime.now();
+      _targetEndAt =
+          isPaused ? null : DateTime.now().add(Duration(seconds: remain));
 
       state = ActiveFocusState(
         title: title,
         plannedMinutes: planned,
+        plannedSeconds: plannedSec,
         startedAt: DateTime.fromMillisecondsSinceEpoch(startedMs),
         remainingSeconds: remain,
-        elapsedSeconds: (planned * 60) - remain,
+        elapsedSeconds: elapsed,
         isPaused: isPaused,
+        mode: mode,
+        linkedActivityId: meta?['linkedActivityId'] as String?,
+        linkedActivityTitle: meta?['linkedActivityTitle'] as String?,
+        projectName: meta?['projectName'] as String?,
       );
 
       if (!isPaused) {
@@ -94,41 +132,89 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
         state = state!.copyWith(remainingSeconds: s, isPaused: true);
       }
     } else if (type == 'focus_paused') {
+      _freezeElapsed();
+      _targetEndAt = null;
       state = state?.copyWith(isPaused: true);
       _ticker?.cancel();
     } else if (type == 'focus_resumed') {
-      final s = data['remainSec'] as int?;
+      final s = data['remainSec'] as int? ?? state?.remainingSeconds ?? 0;
+      _segmentStartedAt = DateTime.now();
+      _targetEndAt = DateTime.now().add(Duration(seconds: s));
       state = state?.copyWith(
-        remainingSeconds: s ?? state?.remainingSeconds,
+        remainingSeconds: s,
         isPaused: false,
       );
       _startInternalTicker();
     } else if (type == 'focus_done') {
-      final title = data['title'] as String? ?? (state?.title ?? 'جلسة تركيز');
+      final current = state;
+      if (current == null || current.isBreak) return;
+      if (current.mode == FocusSessionMode.pomodoro) {
+        final finishedWork = current.copyWith(
+          elapsedSeconds: current.plannedSeconds,
+          remainingSeconds: 0,
+        );
+        _savePomodoroWorkAndStartBreak(finishedWork);
+        return;
+      }
+      final title = data['title'] as String? ?? current.title;
       _completeSession(title);
     } else if (type == 'focus_cancelled') {
       _ticker?.cancel();
+      _targetEndAt = null;
+      _segmentStartedAt = null;
+      _accumulatedElapsedSec = 0;
       state = null;
     } else if (type == 'focus_save_partial') {
-      final title = data['title'] as String? ?? (state?.title ?? 'جلسة تركيز');
-      final plannedRaw = data['plannedMin'];
-      final planned =
-          plannedRaw is int ? plannedRaw : (state?.plannedMinutes ?? 25);
-      final startedRaw = data['startedMs'];
-      final startedMs = startedRaw is int
-          ? startedRaw
-          : (state?.startedAt.millisecondsSinceEpoch ??
-              DateTime.now().millisecondsSinceEpoch);
-
-      _saveSessionRecord(
-        title: title,
-        plannedMinutes: planned,
-        startedAt: DateTime.fromMillisecondsSinceEpoch(startedMs),
-        completed: false,
-      );
-      _ticker?.cancel();
-      state = null;
+      _handleSavePartialFromForeground(data);
     }
+  }
+
+  Future<void> _handleSavePartialFromForeground(Map data) async {
+    final current = state;
+    final title = data['title'] as String? ?? (current?.title ?? 'جلسة تركيز');
+    final plannedRaw = data['plannedMin'];
+    final planned =
+        plannedRaw is int ? plannedRaw : (current?.plannedMinutes ?? 25);
+    final startedRaw = data['startedMs'];
+    final startedMs = startedRaw is int
+        ? startedRaw
+        : (current?.startedAt.millisecondsSinceEpoch ??
+            DateTime.now().millisecondsSinceEpoch);
+    final elapsedSec = current != null ? _currentElapsedSeconds() : null;
+    final linkedActId = current?.linkedActivityId;
+    final linkedActTitle = current?.linkedActivityTitle;
+    final modeName = current?.mode.name;
+
+    _ticker?.cancel();
+    _targetEndAt = null;
+    _segmentStartedAt = null;
+    _accumulatedElapsedSec = 0;
+    state = null;
+
+    final session = await _saveSessionRecord(
+      title: title,
+      plannedMinutes: planned,
+      startedAt: DateTime.fromMillisecondsSinceEpoch(startedMs),
+      elapsedSeconds: elapsedSec,
+      completed: false,
+      linkedActivityId: linkedActId,
+      linkedActivityTitle: linkedActTitle,
+      mode: modeName,
+    );
+    ref.read(lastCompletedSessionProvider.notifier).state = session;
+  }
+
+  int _currentElapsedSeconds([DateTime? now]) {
+    final refNow = now ?? DateTime.now();
+    final seg = _segmentStartedAt == null
+        ? 0
+        : refNow.difference(_segmentStartedAt!).inSeconds.clamp(0, 86400);
+    return (_accumulatedElapsedSec + seg).clamp(0, 86400);
+  }
+
+  void _freezeElapsed() {
+    _accumulatedElapsedSec = _currentElapsedSeconds();
+    _segmentStartedAt = null;
   }
 
   Future<void> startSession({
@@ -141,10 +227,15 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
     String? projectName,
   }) async {
     _ticker?.cancel();
+    _isCompleting = false;
     final now = DateTime.now();
     final totalSeconds =
         (plannedSeconds ?? (plannedMinutes * 60)).clamp(1, 86400);
     final effectiveMinutes = (totalSeconds / 60).ceil();
+
+    _accumulatedElapsedSec = 0;
+    _segmentStartedAt = now;
+    _targetEndAt = now.add(Duration(seconds: totalSeconds));
 
     state = ActiveFocusState(
       title: title.trim().isEmpty ? 'جلسة تركيز' : title.trim(),
@@ -165,6 +256,11 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
       await FocusForegroundService.startCountdown(
         title: state!.title,
         plannedMinutes: effectiveMinutes,
+        plannedSeconds: totalSeconds,
+        mode: mode.name,
+        linkedActivityId: linkedActivityId,
+        linkedActivityTitle: linkedActivityTitle,
+        projectName: projectName,
       );
     }
 
@@ -220,7 +316,11 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
     String? projectName,
   }) async {
     _ticker?.cancel();
+    _isCompleting = false;
     final now = DateTime.now();
+    _accumulatedElapsedSec = 0;
+    _segmentStartedAt = now;
+    _targetEndAt = null;
 
     state = ActiveFocusState(
       title: title.trim().isEmpty ? 'تركيز مفتوح' : title.trim(),
@@ -240,6 +340,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
 
   void _startInternalTicker() {
     _ticker?.cancel();
+    _segmentStartedAt ??= DateTime.now();
     _ticker = Timer.periodic(const Duration(seconds: 1), (timer) {
       final current = state;
       if (current == null || current.isPaused) {
@@ -247,25 +348,37 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
         return;
       }
 
+      final now = DateTime.now();
+      final elapsed = _currentElapsedSeconds(now);
+
       if (current.mode == FocusSessionMode.openStopwatch) {
         state = current.copyWith(
-          elapsedSeconds: current.elapsedSeconds + 1,
-          plannedMinutes: (current.elapsedSeconds + 1) ~/ 60,
+          elapsedSeconds: elapsed,
+          plannedMinutes: elapsed ~/ 60,
         );
         return;
       }
 
-      if (current.remainingSeconds <= 1) {
+      final targetEnd = _targetEndAt;
+      final remain = targetEnd != null
+          ? (targetEnd.difference(now).inMilliseconds / 1000)
+              .ceil()
+              .clamp(0, 86400)
+          : (current.remainingSeconds - 1).clamp(0, 86400);
+
+      if (remain <= 0) {
         if (current.mode == FocusSessionMode.pomodoro && !current.isBreak) {
-          // Save the completed work session first, then transition to 5-min break
+          timer.cancel();
           final finishedWork = current.copyWith(
-            elapsedSeconds: current.elapsedSeconds + 1,
+            elapsedSeconds: current.plannedSeconds,
             remainingSeconds: 0,
           );
           _savePomodoroWorkAndStartBreak(finishedWork);
         } else if (current.isBreak) {
-          // Break finished; end cleanly without logging break as work
           timer.cancel();
+          _targetEndAt = null;
+          _segmentStartedAt = null;
+          _accumulatedElapsedSec = 0;
           state = null;
         } else {
           timer.cancel();
@@ -273,8 +386,8 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
         }
       } else {
         state = current.copyWith(
-          remainingSeconds: current.remainingSeconds - 1,
-          elapsedSeconds: current.elapsedSeconds + 1,
+          remainingSeconds: remain,
+          elapsedSeconds: (current.plannedSeconds - remain).clamp(0, 86400),
         );
       }
     });
@@ -284,6 +397,8 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
     _ticker?.cancel();
     _ignoreBackgroundSyncUntil =
         DateTime.now().add(const Duration(milliseconds: 1600));
+    _freezeElapsed();
+    _targetEndAt = null;
     final remain = state?.remainingSeconds;
     if (state != null) {
       state = state!.copyWith(isPaused: true);
@@ -299,6 +414,10 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
         DateTime.now().add(const Duration(milliseconds: 1600));
     final remain = state?.remainingSeconds;
     if (state != null) {
+      _segmentStartedAt = DateTime.now();
+      _targetEndAt = remain != null && remain > 0
+          ? DateTime.now().add(Duration(seconds: remain))
+          : null;
       state = state!.copyWith(isPaused: false);
       _startInternalTicker();
     }
@@ -310,6 +429,9 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
 
   Future<void> cancelSession() async {
     _ticker?.cancel();
+    _targetEndAt = null;
+    _segmentStartedAt = null;
+    _accumulatedElapsedSec = 0;
     if (FocusForegroundService.isAndroidForegroundSupported) {
       await FocusForegroundService.cancelCompletely();
     }
@@ -345,35 +467,49 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
   }
 
   Future<void> _savePomodoroWorkAndStartBreak(ActiveFocusState work) async {
-    state = work.copyWith(
-      title: 'استراحة قصيرة ☕',
-      isBreak: true,
-      plannedMinutes: 5,
-      plannedSeconds: 5 * 60,
-      remainingSeconds: 5 * 60,
-      elapsedSeconds: 0,
-      clearLinkedActivity: true,
-    );
-
-    final session = await _saveSessionRecord(
-      title: work.title,
-      plannedMinutes: work.plannedMinutes,
-      startedAt: work.startedAt,
-      elapsedSeconds: work.elapsedSeconds,
-      completed: true,
-      linkedActivityId: work.linkedActivityId,
-      linkedActivityTitle: work.linkedActivityTitle,
-      mode: work.mode.name,
-    );
-
-    ref.read(lastCompletedSessionProvider.notifier).state = session;
+    if (_isCompleting) return;
+    _isCompleting = true;
     try {
-      await ref.read(notificationServiceProvider).showFocusSessionComplete(
-            sessionTitle: work.title,
-            body: 'انتهى وقت التركيز! خذ استراحة 5 دقائق.',
-          );
-    } catch (e, st) {
-      reportError('ActiveFocusNotifier.showFocusSessionComplete', e, st);
+      if (FocusForegroundService.isAndroidForegroundSupported) {
+        await FocusForegroundService.cancelCompletely();
+      }
+      _accumulatedElapsedSec = 0;
+      _segmentStartedAt = DateTime.now();
+      _targetEndAt = DateTime.now().add(const Duration(minutes: 5));
+
+      state = work.copyWith(
+        title: 'استراحة قصيرة ☕',
+        isBreak: true,
+        plannedMinutes: 5,
+        plannedSeconds: 5 * 60,
+        remainingSeconds: 5 * 60,
+        elapsedSeconds: 0,
+        clearLinkedActivity: true,
+      );
+      _startInternalTicker();
+
+      final session = await _saveSessionRecord(
+        title: work.title,
+        plannedMinutes: work.plannedMinutes,
+        startedAt: work.startedAt,
+        elapsedSeconds: work.elapsedSeconds,
+        completed: true,
+        linkedActivityId: work.linkedActivityId,
+        linkedActivityTitle: work.linkedActivityTitle,
+        mode: work.mode.name,
+      );
+
+      ref.read(lastCompletedSessionProvider.notifier).state = session;
+      try {
+        await ref.read(notificationServiceProvider).showFocusSessionComplete(
+              sessionTitle: work.title,
+              body: 'انتهى وقت التركيز! خذ استراحة 5 دقائق.',
+            );
+      } catch (e, st) {
+        reportError('ActiveFocusNotifier.showFocusSessionComplete', e, st);
+      }
+    } finally {
+      _isCompleting = false;
     }
   }
 
@@ -485,43 +621,54 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
 
   Future<void> _completeSession(String titleHint) async {
     final current = state;
-    final title = current?.title ?? titleHint;
-    final planned = current?.plannedMinutes ?? 25;
-    final started = current?.startedAt ?? DateTime.now();
-    final elapsedSec = current?.elapsedSeconds ?? (planned * 60);
-    final linkedActId = current?.linkedActivityId;
-    final linkedActTitle = current?.linkedActivityTitle;
-    final modeName = current?.mode.name ?? FocusSessionMode.customTimer.name;
-
-    _ticker?.cancel();
-    if (FocusForegroundService.isAndroidForegroundSupported) {
-      await FocusForegroundService.clearAllSessionPrefs();
-      await FlutterForegroundTask.stopService();
-    }
-
-    state = null;
-
-    final session = await _saveSessionRecord(
-      title: title,
-      plannedMinutes: planned,
-      startedAt: started,
-      elapsedSeconds: elapsedSec,
-      completed: true,
-      linkedActivityId: linkedActId,
-      linkedActivityTitle: linkedActTitle,
-      mode: modeName,
-    );
-
-    ref.read(lastCompletedSessionProvider.notifier).state = session;
-
-    final quote = MotivationQuotes.randomLine();
+    if (_isCompleting || current == null) return;
+    _isCompleting = true;
     try {
-      await ref.read(notificationServiceProvider).showFocusSessionComplete(
-            sessionTitle: title,
-            body: quote,
-          );
-    } catch (e, st) {
-      reportError('ActiveFocusNotifier.showFocusSessionCompleteEnd', e, st);
+      final title = current.title.isNotEmpty ? current.title : titleHint;
+      final planned = current.plannedMinutes;
+      final started = current.startedAt;
+      final elapsedSec = current.elapsedSeconds > 0
+          ? current.elapsedSeconds
+          : current.plannedSeconds;
+      final linkedActId = current.linkedActivityId;
+      final linkedActTitle = current.linkedActivityTitle;
+      final modeName = current.mode.name;
+
+      _ticker?.cancel();
+      _targetEndAt = null;
+      _segmentStartedAt = null;
+      _accumulatedElapsedSec = 0;
+      if (FocusForegroundService.isAndroidForegroundSupported) {
+        await FocusForegroundService.clearAllSessionPrefs();
+        await FlutterForegroundTask.stopService();
+      }
+
+      state = null;
+
+      final session = await _saveSessionRecord(
+        title: title,
+        plannedMinutes: planned,
+        startedAt: started,
+        elapsedSeconds: elapsedSec,
+        completed: true,
+        linkedActivityId: linkedActId,
+        linkedActivityTitle: linkedActTitle,
+        mode: modeName,
+      );
+
+      ref.read(lastCompletedSessionProvider.notifier).state = session;
+
+      final quote = MotivationQuotes.randomLine();
+      try {
+        await ref.read(notificationServiceProvider).showFocusSessionComplete(
+              sessionTitle: title,
+              body: quote,
+            );
+      } catch (e, st) {
+        reportError('ActiveFocusNotifier.showFocusSessionCompleteEnd', e, st);
+      }
+    } finally {
+      _isCompleting = false;
     }
   }
 

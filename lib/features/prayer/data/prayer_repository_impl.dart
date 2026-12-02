@@ -22,6 +22,12 @@ class _PrayerDayData {
 }
 
 class PrayerRepositoryImpl implements PrayerRepository {
+  /// Emits when a background GPS refresh finds coordinates significantly
+  /// different from the cached/last-known ones.
+  static final StreamController<({double lat, double lng})>
+      gpsRefreshedController =
+      StreamController<({double lat, double lng})>.broadcast();
+
   @override
   Future<List<PrayerTime>> getPrayerTimesForToday(
     AppSettings settings, {
@@ -41,7 +47,7 @@ class PrayerRepositoryImpl implements PrayerRepository {
     if (coords == null) {
       return fallbackSchedule(now);
     }
-    final tomorrow = now.add(const Duration(days: 1));
+    final tomorrow = DateTime(now.year, now.month, now.day + 1);
     final todayData = _computePrayerForDate(coords, settings, now);
     final tomorrowData = _computePrayerForDate(coords, settings, tomorrow);
     return PrayerSchedule(
@@ -53,7 +59,7 @@ class PrayerRepositoryImpl implements PrayerRepository {
   }
 
   static PrayerSchedule fallbackSchedule(DateTime now) {
-    final tomorrow = now.add(const Duration(days: 1));
+    final tomorrow = DateTime(now.year, now.month, now.day + 1);
     final t = fallbackPrayerForDate(now);
     final tm = fallbackPrayerForDate(tomorrow);
     return PrayerSchedule(
@@ -140,10 +146,20 @@ class PrayerRepositoryImpl implements PrayerRepository {
 
   Future<void> _fetchAndCacheCurrentPosition(Box<String>? box) async {
     try {
+      final prev = _getCachedPrayerCoordinates(box);
       final position = await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.medium,
       ).timeout(const Duration(seconds: 12));
       _saveCachedPrayerCoordinates(box, position.latitude, position.longitude);
+      final changedSignificantly = prev == null ||
+          (prev.latitude - position.latitude).abs() > 0.02 ||
+          (prev.longitude - position.longitude).abs() > 0.02;
+      if (changedSignificantly) {
+        gpsRefreshedController.add((
+          lat: position.latitude,
+          lng: position.longitude,
+        ));
+      }
     } catch (e, st) {
       reportError('PrayerRepository', e, st);
     }

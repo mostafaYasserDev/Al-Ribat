@@ -28,7 +28,9 @@ class AppPermissions {
     try {
       final status = await Permission.ignoreBatteryOptimizations.status;
       if (status.isGranted) return;
-      await Permission.ignoreBatteryOptimizations.request();
+      // Open standard App Settings (Battery -> Unrestricted) instead of
+      // requesting the restricted REQUEST_IGNORE_BATTERY_OPTIMIZATIONS permission.
+      await openAppSettings();
     } catch (e, st) {
       reportError(
         'AppPermissions.requestIgnoreBatteryOptimizationsIfNeeded',

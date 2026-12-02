@@ -136,7 +136,9 @@ class ActivityItem {
     String? colorHex,
     String? iconName,
     String? projectName,
+    bool clearProjectName = false,
     String? groupName,
+    bool clearGroupName = false,
   }) {
     return ActivityItem(
       id: id ?? this.id,
@@ -161,8 +163,8 @@ class ActivityItem {
       orderIndex: orderIndex ?? this.orderIndex,
       colorHex: colorHex ?? this.colorHex,
       iconName: iconName ?? this.iconName,
-      projectName: projectName ?? this.projectName,
-      groupName: groupName ?? this.groupName,
+      projectName: clearProjectName ? null : (projectName ?? this.projectName),
+      groupName: clearGroupName ? null : (groupName ?? this.groupName),
     );
   }
 }

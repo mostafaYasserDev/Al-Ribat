@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -21,9 +23,31 @@ Future<T?> showAnchoredPopover<T>(
 }) {
   final anchorRect = _captureAnchorRect(anchorContext);
   if (anchorRect == null) {
-    return showDialog<T>(
+    return showGeneralDialog<T>(
       context: anchorContext,
-      builder: (ctx) => Center(child: builder(ctx)),
+      barrierDismissible: true,
+      barrierLabel: 'إغلاق',
+      barrierColor: Colors.black.withValues(alpha: 0.35),
+      transitionDuration: const Duration(milliseconds: 220),
+      pageBuilder: (ctx, _, __) => Directionality(
+        textDirection: TextDirection.rtl,
+        child: Center(child: builder(ctx)),
+      ),
+      transitionBuilder: (ctx, anim, _, child) => BackdropFilter(
+        filter: ImageFilter.blur(
+          sigmaX: 8 * anim.value,
+          sigmaY: 8 * anim.value,
+        ),
+        child: FadeTransition(
+          opacity: anim,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.92, end: 1.0).animate(
+              CurvedAnimation(parent: anim, curve: Curves.easeOutBack),
+            ),
+            child: child,
+          ),
+        ),
+      ),
     );
   }
 

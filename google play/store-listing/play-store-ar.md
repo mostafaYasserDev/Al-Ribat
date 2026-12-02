@@ -73,8 +73,8 @@
 ```
 
 ## بيانات الاتصال
-- **البريد الإلكتروني:** mostafayasser.dev@gmail.com
-- **الموقع:** https://al-ribat.netlify.app/
+- **البريد الإلكتروني:** moustafa0yasser123@gmail.com
+- **الموقع:** https://al-ribat.pages.dev/
 - **الموقع الرسمي:** https://al-ribat.pages.dev
 - **سياسة الخصوصية:** https://al-ribat.pages.dev/privacy
 

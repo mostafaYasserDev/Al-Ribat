@@ -260,23 +260,9 @@ Future<AndroidScheduleMode> _resolveAndroidScheduleMode(
   if (!Platform.isAndroid) {
     return AndroidScheduleMode.exactAllowWhileIdle;
   }
-  final android = service._plugin.resolvePlatformSpecificImplementation<
-      AndroidFlutterLocalNotificationsPlugin>();
   try {
     final status = await Permission.scheduleExactAlarm.status;
     if (status.isGranted) {
-      return AndroidScheduleMode.exactAllowWhileIdle;
-    }
-    try {
-      final granted = await android?.requestExactAlarmsPermission();
-      if (granted == true) {
-        return AndroidScheduleMode.exactAllowWhileIdle;
-      }
-    } catch (e, st) {
-      reportError('NotificationService.requestExactAlarmsPermission', e, st);
-    }
-    final req = await Permission.scheduleExactAlarm.request();
-    if (req.isGranted) {
       return AndroidScheduleMode.exactAllowWhileIdle;
     }
   } catch (e, st) {
@@ -405,7 +391,7 @@ Future<void> _schedulePrayerNotifications(
 
   await _cancelPendingWhere(
     service,
-    (id) => (id >= 1 && id <= 40) || (id >= 100 && id < 200),
+    (id) => id >= 1 && id < 200,
   );
 
   final combinedPrayers = <PrayerTime>[
@@ -424,7 +410,7 @@ Future<void> _schedulePrayerNotifications(
     }
   }
 
-  for (var i = 0; i < uniquePrayers.length; i++) {
+  for (var i = 0; i < uniquePrayers.length && i < 99; i++) {
     final p = uniquePrayers[i];
     final scheduled = p.time.subtract(
       Duration(minutes: settings.focusLeadMinutes),
@@ -677,17 +663,20 @@ Future<int> _scheduleOnceActivity(
   NotificationDetails activityDetails,
   String todayStr,
 ) async {
-  if (act.isDoneOn(todayStr) || act.isSkippedOn(todayStr)) {
+  final target = act.targetDate;
+  if (target == null) return nid;
+  if (target == todayStr &&
+      (act.isDoneOn(todayStr) || act.isSkippedOn(todayStr))) {
     return nid;
   }
-  final target = act.targetDate;
-  if (target == null || target != todayStr) return nid;
+  final parsed = DateTime.tryParse(target);
+  if (parsed == null) return nid;
   final now = tz.TZDateTime.now(tz.local);
   final when = tz.TZDateTime(
     tz.local,
-    now.year,
-    now.month,
-    now.day,
+    parsed.year,
+    parsed.month,
+    parsed.day,
     act.reminderHour!,
     act.reminderMinute!,
   );
@@ -709,6 +698,33 @@ Future<int> _scheduleOnceActivity(
   return nid;
 }
 
+tz.TZDateTime _nextMonthlyOccurrence(
+  tz.TZDateTime now,
+  int dayOfMonth,
+  int hour,
+  int minute,
+) {
+  final clampedDay = dayOfMonth.clamp(1, 31);
+  for (var monthOffset = 0; monthOffset < 13; monthOffset++) {
+    final targetMonthStart = DateTime(now.year, now.month + monthOffset, 1);
+    final daysInMonth =
+        DateTime(targetMonthStart.year, targetMonthStart.month + 1, 0).day;
+    final day = clampedDay <= daysInMonth ? clampedDay : daysInMonth;
+    final candidate = tz.TZDateTime(
+      tz.local,
+      targetMonthStart.year,
+      targetMonthStart.month,
+      day,
+      hour,
+      minute,
+    );
+    if (candidate.isAfter(now)) {
+      return candidate;
+    }
+  }
+  return now.add(const Duration(days: 30));
+}
+
 Future<int> _scheduleMonthlyActivity(
   NotificationService service,
   ActivityItem act,
@@ -717,16 +733,14 @@ Future<int> _scheduleMonthlyActivity(
   NotificationDetails activityDetails,
 ) async {
   final tzNow = tz.TZDateTime.now(tz.local);
-  if (!act.repeatDays.contains(tzNow.day)) return nid;
-  var when = tz.TZDateTime(
-    tz.local,
-    tzNow.year,
-    tzNow.month,
-    tzNow.day,
-    act.reminderHour!,
-    act.reminderMinute!,
-  );
-  if (when.isAfter(tzNow)) {
+  for (final day in act.repeatDays) {
+    if (nid >= 9899) break;
+    final when = _nextMonthlyOccurrence(
+      tzNow,
+      day,
+      act.reminderHour!,
+      act.reminderMinute!,
+    );
     try {
       await _zonedScheduleWithFallback(
         service: service,

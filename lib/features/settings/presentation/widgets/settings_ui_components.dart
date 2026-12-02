@@ -188,17 +188,20 @@ class _PressableScaleState extends State<PressableScale> {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: widget.enabled ? widget.onTap : null,
-      onTapDown: (_) => _setPressed(true),
-      onTapUp: (_) => _setPressed(false),
-      onTapCancel: () => _setPressed(false),
-      child: AnimatedScale(
-        scale: _pressed ? 0.985 : 1.0,
-        duration: const Duration(milliseconds: 95),
-        curve: Curves.easeOutCubic,
-        child: widget.child,
+    final active = widget.enabled && widget.onTap != null;
+    return Listener(
+      onPointerDown: active ? (_) => _setPressed(true) : null,
+      onPointerUp: active ? (_) => _setPressed(false) : null,
+      onPointerCancel: active ? (_) => _setPressed(false) : null,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: active ? widget.onTap : null,
+        child: AnimatedScale(
+          scale: _pressed ? 0.985 : 1.0,
+          duration: const Duration(milliseconds: 95),
+          curve: Curves.easeOutCubic,
+          child: widget.child,
+        ),
       ),
     );
   }

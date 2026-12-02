@@ -117,7 +117,7 @@ class ModelDownloadManager {
     final targetFile = File('${dir.path}/${spec.fileName}');
     final partFile = File('${dir.path}/${spec.fileName}.part');
 
-    final existingBytes = await partFile.exists() ? await partFile.length() : 0;
+    var existingBytes = await partFile.exists() ? await partFile.length() : 0;
     final defaultTotal = spec.sizeMb * 1024 * 1024;
 
     final client = HttpClient()
@@ -135,25 +135,33 @@ class ModelDownloadManager {
       if (existingBytes > 0) {
         req.headers.set(HttpHeaders.rangeHeader, 'bytes=$existingBytes-');
       }
-      final res = await req.close();
+      var activeRes = await req.close();
 
-      if (res.statusCode == 416 && existingBytes > 0) {
-        // Range not satisfiable; restart cleanly if partial file is corrupt.
+      if (activeRes.statusCode == 416 && existingBytes > 0) {
+        // Range not satisfiable; discard stale partial file and restart cleanly.
+        await activeRes.drain<void>();
         await partFile.delete();
-      } else if (res.statusCode < 200 || res.statusCode >= 300) {
+        existingBytes = 0;
+        final freshReq = await client.getUrl(Uri.parse(spec.downloadUrl));
+        activeRes = await freshReq.close();
+      }
+
+      if (activeRes.statusCode < 200 || activeRes.statusCode >= 300) {
         yield ModelDownloadProgress(
           status: ModelDownloadStatus.error,
           receivedBytes: existingBytes,
           totalBytes: defaultTotal,
-          errorMessage: 'تعذر تنزيل النموذج (رمز ${res.statusCode}).',
+          errorMessage: 'تعذر تنزيل النموذج (رمز ${activeRes.statusCode}).',
         );
         return;
       }
 
-      final isResumed = res.statusCode == 206 && existingBytes > 0;
+      final isResumed = activeRes.statusCode == 206 && existingBytes > 0;
       var received = isResumed ? existingBytes : 0;
-      final total = res.contentLength > 0
-          ? (isResumed ? existingBytes + res.contentLength : res.contentLength)
+      final total = activeRes.contentLength > 0
+          ? (isResumed
+              ? existingBytes + activeRes.contentLength
+              : activeRes.contentLength)
           : defaultTotal;
       final activeSink = partFile.openWrite(
         mode: isResumed ? FileMode.append : FileMode.write,
@@ -163,7 +171,7 @@ class ModelDownloadManager {
       var lastEmit = DateTime.now();
       var lastBytes = received;
 
-      await for (final chunk in res) {
+      await for (final chunk in activeRes) {
         if (isCancelled?.call() == true) {
           await activeSink.close();
           sink = null;
@@ -207,11 +215,11 @@ class ModelDownloadManager {
       await activeSink.close();
       sink = null;
 
-      if (res.contentLength > 0 &&
+      if (activeRes.contentLength > 0 &&
           received !=
               (isResumed
-                  ? existingBytes + res.contentLength
-                  : res.contentLength)) {
+                  ? existingBytes + activeRes.contentLength
+                  : activeRes.contentLength)) {
         yield ModelDownloadProgress(
           status: ModelDownloadStatus.paused,
           receivedBytes: received,

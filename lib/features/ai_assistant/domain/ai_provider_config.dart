@@ -36,6 +36,7 @@ class AiProviderConfig {
     String? groqModel,
     String? localModelId,
     String? localModelPath,
+    bool clearLocalModel = false,
     bool? hasCompletedOnboarding,
     bool? proactiveAlertsEnabled,
   }) {
@@ -43,8 +44,10 @@ class AiProviderConfig {
       type: type ?? this.type,
       groqApiKey: clearGroqApiKey ? null : (groqApiKey ?? this.groqApiKey),
       groqModel: groqModel ?? this.groqModel,
-      localModelId: localModelId ?? this.localModelId,
-      localModelPath: localModelPath ?? this.localModelPath,
+      localModelId:
+          clearLocalModel ? null : (localModelId ?? this.localModelId),
+      localModelPath:
+          clearLocalModel ? null : (localModelPath ?? this.localModelPath),
       hasCompletedOnboarding:
           hasCompletedOnboarding ?? this.hasCompletedOnboarding,
       proactiveAlertsEnabled:

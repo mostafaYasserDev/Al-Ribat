@@ -23,6 +23,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:al_ribat/features/focus/data/work_session_item_model.dart';
 import 'package:al_ribat/features/focus/data/work_session_repository_impl.dart';
 import 'package:al_ribat/features/focus/domain/work_session_item.dart';
+import 'package:al_ribat/features/prayer/domain/location_prayer_defaults.dart';
 import 'package:al_ribat/features/reflections/data/reflection_entry_model.dart';
 import 'package:al_ribat/features/reflections/data/reflection_repository_impl.dart';
 import 'package:al_ribat/features/reflections/domain/reflection_entry.dart';
@@ -370,5 +371,72 @@ void main() {
     final restored = repo.loadSessions();
     expect(restored.length, 1);
     expect(restored.first.title, 'محادثة اختبار');
+  });
+
+  test('ActivityItem.copyWith clears projectName and groupName when requested',
+      () {
+    final item = ActivityItem(
+      id: 'act_clear_test',
+      title: 'مهمة مشروع',
+      repetition: ActivityRepetition.daily,
+      type: ActivityType.independent,
+      createdAt: DateTime(2026, 12, 1),
+      projectName: 'مشروعي',
+      groupName: 'مجموعة ١',
+    );
+    final cleared = item.copyWith(clearProjectName: true, clearGroupName: true);
+    expect(cleared.projectName, isNull);
+    expect(cleared.groupName, isNull);
+  });
+
+  test('AiProviderConfig.copyWith clears localModel when requested', () {
+    const cfg = AiProviderConfig(
+      type: AiProviderType.localLlm,
+      localModelId: 'qwen',
+      localModelPath: '/tmp/qwen.gguf',
+    );
+    final cleared = cfg.copyWith(
+      type: AiProviderType.groqCloud,
+      clearLocalModel: true,
+    );
+    expect(cleared.localModelId, isNull);
+    expect(cleared.localModelPath, isNull);
+    expect(cleared.isConfigured, false);
+  });
+
+  test('LocationPrayerDefaults.infer maps regions to official methods', () {
+    expect(
+      LocationPrayerDefaults.infer(latitude: 30.0444, longitude: 31.2357)
+          .method,
+      PrayerCalculationMethod.egyptian,
+    );
+    expect(
+      LocationPrayerDefaults.infer(latitude: 24.7136, longitude: 46.6753)
+          .method,
+      PrayerCalculationMethod.ummAlQura,
+    );
+    expect(
+      LocationPrayerDefaults.infer(latitude: 25.2048, longitude: 55.2708)
+          .method,
+      PrayerCalculationMethod.dubai,
+    );
+    expect(
+      LocationPrayerDefaults.infer(latitude: 24.8607, longitude: 67.0011)
+          .method,
+      PrayerCalculationMethod.karachi,
+    );
+  });
+
+  test('ActiveFocusNotifier ignores focus_done when state is already null',
+      () async {
+    SharedPreferences.setMockInitialValues({});
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+
+    final notifier = container.read(activeFocusProvider.notifier);
+    notifier.handleForegroundTaskDataForTest({'type': 'focus_done'});
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+
+    expect(container.read(lastCompletedSessionProvider), isNull);
   });
 }

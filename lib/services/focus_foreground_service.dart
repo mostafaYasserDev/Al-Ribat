@@ -26,8 +26,21 @@ class FocusForegroundService {
   static Future<bool> startCountdown({
     required String title,
     required int plannedMinutes,
+    int? plannedSeconds,
+    String? mode,
+    String? linkedActivityId,
+    String? linkedActivityTitle,
+    String? projectName,
   }) =>
-      _startCountdown(title, plannedMinutes);
+      _startCountdown(
+        title,
+        plannedMinutes,
+        plannedSeconds: plannedSeconds,
+        mode: mode,
+        linkedActivityId: linkedActivityId,
+        linkedActivityTitle: linkedActivityTitle,
+        projectName: projectName,
+      );
 
   static Future<bool> _startForegroundService() =>
       _startForegroundServiceImpl();
@@ -59,6 +72,12 @@ class FocusForegroundService {
   }) =>
       _readSessionMeta(onData);
 
+  static Future<Map<String, dynamic>?> readFullSessionMeta() =>
+      _readFullSessionMeta();
+
+  static Future<Map<String, dynamic>?> consumePendingCompletion() =>
+      _consumePendingCompletion();
+
   static Future<void> clearAllSessionPrefs() => _clearAllSessionPrefs();
 }
 
@@ -67,8 +86,20 @@ abstract final class FocusForegroundPrefs {
   static const endMs = 'focus_fg_end_ms';
   static const title = 'focus_fg_title';
   static const plannedMin = 'focus_fg_planned_min';
+  static const plannedSec = 'focus_fg_planned_sec';
   static const startedMs = 'focus_fg_started_ms';
   static const pausedRemainSec = 'focus_fg_paused_remain_sec';
+  static const mode = 'focus_fg_mode';
+  static const linkedActivityId = 'focus_fg_linked_act_id';
+  static const linkedActivityTitle = 'focus_fg_linked_act_title';
+  static const projectName = 'focus_fg_project_name';
+  static const pendingDoneTitle = 'focus_fg_pending_done_title';
+  static const pendingDonePlannedMin = 'focus_fg_pending_done_planned_min';
+  static const pendingDoneStartedMs = 'focus_fg_pending_done_started_ms';
+  static const pendingDoneEndedMs = 'focus_fg_pending_done_ended_ms';
+  static const pendingDoneMode = 'focus_fg_pending_done_mode';
+  static const pendingDoneLinkedActId = 'focus_fg_pending_done_act_id';
+  static const pendingDoneLinkedActTitle = 'focus_fg_pending_done_act_title';
 
   /// يُخزَّن عبر [SharedPreferences.setBool].
   static const paused = 'focus_fg_is_paused';
@@ -123,33 +154,68 @@ void focusCountdownTaskCallback() {
 }
 
 class FocusCountdownTaskHandler extends TaskHandler {
-  @override
-  Future<void> onStart(DateTime timestamp, TaskStarter starter) async {}
+  bool _loaded = false;
+  bool _busy = false;
+  String _title = 'جلسة تركيز';
+  int _plannedMin = 25;
+  int _startedMs = 0;
+  int? _endMs;
+  bool _isPaused = false;
+  int _pausedRemainSec = 0;
+  String? _mode;
+  String? _linkedActId;
+  String? _linkedActTitle;
+
+  Future<void> _ensureLoaded(SharedPreferences sp,
+      {bool forceReload = false}) async {
+    if (!_loaded || forceReload) {
+      await sp.reload();
+      _title = sp.getString(FocusForegroundPrefs.title) ?? 'جلسة تركيز';
+      _plannedMin = sp.getInt(FocusForegroundPrefs.plannedMin) ?? 25;
+      _startedMs = sp.getInt(FocusForegroundPrefs.startedMs) ??
+          DateTime.now().millisecondsSinceEpoch;
+      _endMs = sp.getInt(FocusForegroundPrefs.endMs);
+      _isPaused = sp.getBool(FocusForegroundPrefs.paused) ?? false;
+      _pausedRemainSec = sp.getInt(FocusForegroundPrefs.pausedRemainSec) ?? 0;
+      _mode = sp.getString(FocusForegroundPrefs.mode);
+      _linkedActId = sp.getString(FocusForegroundPrefs.linkedActivityId);
+      _linkedActTitle = sp.getString(FocusForegroundPrefs.linkedActivityTitle);
+      _loaded = true;
+    }
+  }
 
   @override
-  void onNotificationButtonPressed(String id) => _handleFocusButtonPress(id);
+  Future<void> onStart(DateTime timestamp, TaskStarter starter) async {
+    final sp = await SharedPreferences.getInstance();
+    await _ensureLoaded(sp, forceReload: true);
+  }
 
   @override
-  void onRepeatEvent(DateTime timestamp) => _handleFocusRepeatEvent(timestamp);
+  void onNotificationButtonPressed(String id) {
+    _handleButton(id);
+  }
+
+  @override
+  void onRepeatEvent(DateTime timestamp) {
+    _handleTick();
+  }
 
   @override
   Future<void> onDestroy(DateTime timestamp, bool isTimeout) async {}
-}
 
-void _handleFocusButtonPress(String id) {
-  SharedPreferences.getInstance().then((sp) async {
-    await sp.reload();
-    final title = sp.getString(FocusForegroundPrefs.title) ?? 'جلسة تركيز';
-    final planned = sp.getInt(FocusForegroundPrefs.plannedMin) ?? 25;
-    final started = sp.getInt(FocusForegroundPrefs.startedMs) ??
-        DateTime.now().millisecondsSinceEpoch;
+  Future<void> _handleButton(String id) async {
+    final sp = await SharedPreferences.getInstance();
+    await _ensureLoaded(sp, forceReload: true);
 
     if (id == 'focus_pause') {
-      final end = sp.getInt(FocusForegroundPrefs.endMs);
+      final end = _endMs;
       if (end == null) return;
       final remain =
           ((end - DateTime.now().millisecondsSinceEpoch) / 1000).ceil();
       if (remain > 0) {
+        _isPaused = true;
+        _pausedRemainSec = remain;
+        _endMs = null;
         await sp.setBool(FocusForegroundPrefs.paused, true);
         await sp.setInt(FocusForegroundPrefs.pausedRemainSec, remain);
         await sp.remove(FocusForegroundPrefs.endMs);
@@ -160,15 +226,19 @@ void _handleFocusButtonPress(String id) {
     }
 
     if (id == 'focus_resume') {
-      final rem = sp.getInt(FocusForegroundPrefs.pausedRemainSec) ?? 0;
+      final rem = _pausedRemainSec;
       if (rem <= 0) {
+        _isPaused = false;
         await sp.setBool(FocusForegroundPrefs.paused, false);
         return;
       }
-      await sp.setBool(FocusForegroundPrefs.paused, false);
-      await sp.remove(FocusForegroundPrefs.pausedRemainSec);
+      _isPaused = false;
+      _pausedRemainSec = 0;
       final endMs =
           DateTime.now().add(Duration(seconds: rem)).millisecondsSinceEpoch;
+      _endMs = endMs;
+      await sp.setBool(FocusForegroundPrefs.paused, false);
+      await sp.remove(FocusForegroundPrefs.pausedRemainSec);
       await sp.setInt(FocusForegroundPrefs.endMs, endMs);
       FlutterForegroundTask.sendDataToMain(<String, dynamic>{
         'type': 'focus_resumed',
@@ -178,6 +248,9 @@ void _handleFocusButtonPress(String id) {
     }
 
     if (id == 'focus_cancel') {
+      _endMs = null;
+      _isPaused = false;
+      _pausedRemainSec = 0;
       await FocusForegroundService.clearAllSessionPrefsStatic(sp);
       await FlutterForegroundTask.stopService();
       FlutterForegroundTask.sendDataToMain(
@@ -186,13 +259,19 @@ void _handleFocusButtonPress(String id) {
     }
 
     if (id == 'focus_save') {
-      final elapsed = DateTime.now().millisecondsSinceEpoch - started;
+      final elapsed = DateTime.now().millisecondsSinceEpoch - _startedMs;
       if (elapsed < 600000) {
         FlutterForegroundTask.sendDataToMain(<String, dynamic>{
           'type': 'focus_save_too_short',
         });
         return;
       }
+      final title = _title;
+      final planned = _plannedMin;
+      final started = _startedMs;
+      _endMs = null;
+      _isPaused = false;
+      _pausedRemainSec = 0;
       await FocusForegroundService.clearAllSessionPrefsStatic(sp);
       await FlutterForegroundTask.stopService();
       FlutterForegroundTask.sendDataToMain(<String, dynamic>{
@@ -202,78 +281,128 @@ void _handleFocusButtonPress(String id) {
         'startedMs': started,
       });
     }
-  });
-}
+  }
 
-void _handleFocusRepeatEvent(DateTime timestamp) {
-  SharedPreferences.getInstance().then((sp) async {
-    await sp.reload();
-    final title = sp.getString(FocusForegroundPrefs.title) ?? 'جلسة تركيز';
-    final isPaused = sp.getBool(FocusForegroundPrefs.paused) ?? false;
+  Future<void> _handleTick() async {
+    if (_busy) return;
+    _busy = true;
+    try {
+      final sp = await SharedPreferences.getInstance();
+      await _ensureLoaded(sp);
 
-    if (isPaused) {
-      final rem = sp.getInt(FocusForegroundPrefs.pausedRemainSec) ?? 0;
-      if (rem <= 0) {
-        await sp.setBool(FocusForegroundPrefs.paused, false);
+      // Sync pause/resume state written from the main isolate if needed.
+      final diskPaused = sp.getBool(FocusForegroundPrefs.paused);
+      if (diskPaused != null && diskPaused != _isPaused) {
+        await _ensureLoaded(sp, forceReload: true);
+      }
+
+      if (_isPaused) {
+        final rem = _pausedRemainSec;
+        if (rem <= 0) {
+          _isPaused = false;
+          await sp.setBool(FocusForegroundPrefs.paused, false);
+          await FlutterForegroundTask.stopService();
+          return;
+        }
+        final mm = rem ~/ 60;
+        final ss = rem % 60;
+        final timeStr =
+            '${mm.toString().padLeft(2, '0')}:${ss.toString().padLeft(2, '0')}';
+        await FlutterForegroundTask.updateService(
+          notificationTitle: '⏸ $timeStr · $_title',
+          notificationText:
+              'موقوفة مؤقتاً · اضغط «استئناف» للمتابعة أو «حفظ» (بعد ١٠د)',
+          notificationButtons: _kFocusPausedNotificationButtons,
+        );
+        FlutterForegroundTask.sendDataToMain(<String, dynamic>{
+          'type': 'focus_paused_tick',
+          'remainSec': rem,
+        });
+        return;
+      }
+
+      final end = _endMs;
+      if (end == null) {
         await FlutterForegroundTask.stopService();
         return;
       }
-      final mm = rem ~/ 60;
-      final ss = rem % 60;
+      final remainSec =
+          ((end - DateTime.now().millisecondsSinceEpoch) / 1000).ceil();
+      if (remainSec <= 0) {
+        final title = _title;
+        final plannedMin = _plannedMin;
+        final startedMs = _startedMs;
+        final mode = _mode;
+        final linkedActId = _linkedActId;
+        final linkedActTitle = _linkedActTitle;
+
+        // Persist pending completion in case main isolate is dead.
+        await sp.setString(FocusForegroundPrefs.pendingDoneTitle, title);
+        await sp.setInt(FocusForegroundPrefs.pendingDonePlannedMin, plannedMin);
+        await sp.setInt(FocusForegroundPrefs.pendingDoneStartedMs, startedMs);
+        await sp.setInt(
+          FocusForegroundPrefs.pendingDoneEndedMs,
+          DateTime.now().millisecondsSinceEpoch,
+        );
+        if (mode != null) {
+          await sp.setString(FocusForegroundPrefs.pendingDoneMode, mode);
+        }
+        if (linkedActId != null) {
+          await sp.setString(
+            FocusForegroundPrefs.pendingDoneLinkedActId,
+            linkedActId,
+          );
+        }
+        if (linkedActTitle != null) {
+          await sp.setString(
+            FocusForegroundPrefs.pendingDoneLinkedActTitle,
+            linkedActTitle,
+          );
+        }
+
+        _endMs = null;
+        _isPaused = false;
+        _pausedRemainSec = 0;
+        await FocusForegroundService.clearAllSessionPrefsStatic(sp);
+        await FlutterForegroundTask.stopService();
+        FlutterForegroundTask.sendDataToMain(<String, dynamic>{
+          'type': 'focus_done',
+          'title': title,
+        });
+        return;
+      }
+
+      final mm = remainSec ~/ 60;
+      final ss = remainSec % 60;
       final timeStr =
           '${mm.toString().padLeft(2, '0')}:${ss.toString().padLeft(2, '0')}';
       await FlutterForegroundTask.updateService(
-        notificationTitle: '⏸ $timeStr · $title',
-        notificationText:
-            'موقوفة مؤقتاً · اضغط «استئناف» للمتابعة أو «حفظ» (بعد ١٠د)',
-        notificationButtons: _kFocusPausedNotificationButtons,
+        notificationTitle: '⏱ $timeStr · $_title',
+        notificationText: 'جلسة تركيز نشطة · يمكنك الإيقاف أو الحفظ مباشرة',
+        notificationButtons: _kFocusNotificationButtons,
       );
       FlutterForegroundTask.sendDataToMain(<String, dynamic>{
-        'type': 'focus_paused_tick',
-        'remainSec': rem,
+        'type': 'focus_tick',
+        'remainSec': remainSec,
       });
-      return;
+    } finally {
+      _busy = false;
     }
-
-    final end = sp.getInt(FocusForegroundPrefs.endMs);
-    if (end == null) {
-      await FlutterForegroundTask.stopService();
-      return;
-    }
-    final remainSec =
-        ((end - DateTime.now().millisecondsSinceEpoch) / 1000).ceil();
-    if (remainSec <= 0) {
-      await sp.remove(FocusForegroundPrefs.endMs);
-      await FlutterForegroundTask.stopService();
-      FlutterForegroundTask.sendDataToMain(<String, dynamic>{
-        'type': 'focus_done',
-        'title': title,
-      });
-      return;
-    }
-    final mm = remainSec ~/ 60;
-    final ss = remainSec % 60;
-    final timeStr =
-        '${mm.toString().padLeft(2, '0')}:${ss.toString().padLeft(2, '0')}';
-    await FlutterForegroundTask.updateService(
-      notificationTitle: '⏱ $timeStr · $title',
-      notificationText: 'جلسة تركيز نشطة · يمكنك الإيقاف أو الحفظ مباشرة',
-      notificationButtons: _kFocusNotificationButtons,
-    );
-    FlutterForegroundTask.sendDataToMain(<String, dynamic>{
-      'type': 'focus_tick',
-      'remainSec': remainSec,
-    });
-  });
+  }
 }
 
 Future<void> _clearAllSessionPrefsStatic(SharedPreferences sp) async {
   await sp.remove(FocusForegroundPrefs.endMs);
   await sp.remove(FocusForegroundPrefs.title);
   await sp.remove(FocusForegroundPrefs.plannedMin);
+  await sp.remove(FocusForegroundPrefs.plannedSec);
   await sp.remove(FocusForegroundPrefs.startedMs);
   await sp.remove(FocusForegroundPrefs.pausedRemainSec);
   await sp.remove(FocusForegroundPrefs.paused);
+  await sp.remove(FocusForegroundPrefs.mode);
+  await sp.remove(FocusForegroundPrefs.linkedActivityId);
+  await sp.remove(FocusForegroundPrefs.linkedActivityTitle);
+  await sp.remove(FocusForegroundPrefs.projectName);
 }
 
 /// جلسة نشطة: مؤقت يعمل أو موقوفة مؤقتاً أو نهاية مخزّنة.
@@ -324,6 +453,51 @@ Future<void> _readSessionMeta(
   onData(title, planned, started);
 }
 
+Future<Map<String, dynamic>?> _readFullSessionMeta() async {
+  final sp = await SharedPreferences.getInstance();
+  await sp.reload();
+  return <String, dynamic>{
+    'title': sp.getString(FocusForegroundPrefs.title) ?? 'جلسة تركيز',
+    'plannedMin': sp.getInt(FocusForegroundPrefs.plannedMin) ?? 25,
+    'plannedSec': sp.getInt(FocusForegroundPrefs.plannedSec),
+    'startedMs': sp.getInt(FocusForegroundPrefs.startedMs) ??
+        DateTime.now().millisecondsSinceEpoch,
+    'mode': sp.getString(FocusForegroundPrefs.mode),
+    'linkedActivityId': sp.getString(FocusForegroundPrefs.linkedActivityId),
+    'linkedActivityTitle':
+        sp.getString(FocusForegroundPrefs.linkedActivityTitle),
+    'projectName': sp.getString(FocusForegroundPrefs.projectName),
+  };
+}
+
+Future<Map<String, dynamic>?> _consumePendingCompletion() async {
+  final sp = await SharedPreferences.getInstance();
+  await sp.reload();
+  final title = sp.getString(FocusForegroundPrefs.pendingDoneTitle);
+  if (title == null) return null;
+  final data = <String, dynamic>{
+    'title': title,
+    'plannedMin': sp.getInt(FocusForegroundPrefs.pendingDonePlannedMin) ?? 25,
+    'startedMs': sp.getInt(FocusForegroundPrefs.pendingDoneStartedMs) ??
+        DateTime.now().millisecondsSinceEpoch,
+    'endedMs': sp.getInt(FocusForegroundPrefs.pendingDoneEndedMs) ??
+        DateTime.now().millisecondsSinceEpoch,
+    'mode': sp.getString(FocusForegroundPrefs.pendingDoneMode),
+    'linkedActivityId':
+        sp.getString(FocusForegroundPrefs.pendingDoneLinkedActId),
+    'linkedActivityTitle':
+        sp.getString(FocusForegroundPrefs.pendingDoneLinkedActTitle),
+  };
+  await sp.remove(FocusForegroundPrefs.pendingDoneTitle);
+  await sp.remove(FocusForegroundPrefs.pendingDonePlannedMin);
+  await sp.remove(FocusForegroundPrefs.pendingDoneStartedMs);
+  await sp.remove(FocusForegroundPrefs.pendingDoneEndedMs);
+  await sp.remove(FocusForegroundPrefs.pendingDoneMode);
+  await sp.remove(FocusForegroundPrefs.pendingDoneLinkedActId);
+  await sp.remove(FocusForegroundPrefs.pendingDoneLinkedActTitle);
+  return data;
+}
+
 Future<void> _clearAllSessionPrefs() async {
   final sp = await SharedPreferences.getInstance();
   await _clearAllSessionPrefsStatic(sp);
@@ -362,25 +536,53 @@ Future<bool> _trySavePartialFromApp() async {
 Future<void> _stop() async {
   await FlutterForegroundTask.stopService();
   final sp = await SharedPreferences.getInstance();
-  await sp.remove(FocusForegroundPrefs.endMs);
-  await sp.remove(FocusForegroundPrefs.paused);
+  await _clearAllSessionPrefsStatic(sp);
 }
 
-Future<bool> _startCountdown(String title, int plannedMinutes) async {
+Future<bool> _startCountdown(
+  String title,
+  int plannedMinutes, {
+  int? plannedSeconds,
+  String? mode,
+  String? linkedActivityId,
+  String? linkedActivityTitle,
+  String? projectName,
+}) async {
   if (!FocusForegroundService.isAndroidForegroundSupported) return false;
-  if (await FocusForegroundService.hasBlockingSession()) return false;
+  if (await FlutterForegroundTask.isRunningService) {
+    await FlutterForegroundTask.stopService();
+  }
   await ensureForegroundTaskPluginInitialized();
   await _requestNotificationIfNeeded();
 
   final sp = await SharedPreferences.getInstance();
+  await _clearAllSessionPrefsStatic(sp);
   final started = DateTime.now();
+  final totalSeconds =
+      (plannedSeconds ?? (plannedMinutes * 60)).clamp(1, 86400);
   final endMs =
-      started.add(Duration(minutes: plannedMinutes)).millisecondsSinceEpoch;
+      started.add(Duration(seconds: totalSeconds)).millisecondsSinceEpoch;
   await sp.setInt(FocusForegroundPrefs.endMs, endMs);
   await sp.setString(FocusForegroundPrefs.title, title);
   await sp.setInt(FocusForegroundPrefs.plannedMin, plannedMinutes);
+  await sp.setInt(FocusForegroundPrefs.plannedSec, totalSeconds);
   await sp.setInt(
       FocusForegroundPrefs.startedMs, started.millisecondsSinceEpoch);
+  if (mode != null) {
+    await sp.setString(FocusForegroundPrefs.mode, mode);
+  }
+  if (linkedActivityId != null) {
+    await sp.setString(FocusForegroundPrefs.linkedActivityId, linkedActivityId);
+  }
+  if (linkedActivityTitle != null) {
+    await sp.setString(
+      FocusForegroundPrefs.linkedActivityTitle,
+      linkedActivityTitle,
+    );
+  }
+  if (projectName != null) {
+    await sp.setString(FocusForegroundPrefs.projectName, projectName);
+  }
   await sp.remove(FocusForegroundPrefs.pausedRemainSec);
   await sp.setBool(FocusForegroundPrefs.paused, false);
 
