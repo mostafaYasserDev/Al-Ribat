@@ -36,12 +36,18 @@ class TriageSuggestion {
     required this.kind,
     this.linkedPrayer,
     this.activityType = ActivityType.independent,
+    this.repetition = ActivityRepetition.once,
+    this.isTomorrow = false,
+    this.projectName,
   });
 
   final String title;
   final BrainDumpKind kind;
   final PrayerPhase? linkedPrayer;
   final ActivityType activityType;
+  final ActivityRepetition repetition;
+  final bool isTomorrow;
+  final String? projectName;
 
   TriageSuggestion copyWith({
     String? title,
@@ -49,6 +55,10 @@ class TriageSuggestion {
     PrayerPhase? linkedPrayer,
     bool clearLinkedPrayer = false,
     ActivityType? activityType,
+    ActivityRepetition? repetition,
+    bool? isTomorrow,
+    String? projectName,
+    bool clearProjectName = false,
   }) {
     return TriageSuggestion(
       title: title ?? this.title,
@@ -56,6 +66,9 @@ class TriageSuggestion {
       linkedPrayer:
           clearLinkedPrayer ? null : (linkedPrayer ?? this.linkedPrayer),
       activityType: activityType ?? this.activityType,
+      repetition: repetition ?? this.repetition,
+      isTomorrow: isTomorrow ?? this.isTomorrow,
+      projectName: clearProjectName ? null : (projectName ?? this.projectName),
     );
   }
 }

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/features/ai_assistant/presentation/widgets/ai_download_floating_pill.dart';
+import 'package:al_ribat/features/brain_dump/presentation/brain_dump_sheet.dart';
 import 'package:al_ribat/features/focus/application/active_focus_notifier.dart';
 import 'package:al_ribat/features/focus/domain/work_session_item.dart';
 import 'package:al_ribat/features/focus/presentation/widgets/focus_completion_sheet.dart';
@@ -250,7 +251,8 @@ class _FloatingNotchedNavBar extends StatelessWidget {
                 ),
               ),
 
-              // Elevated Center Orb: "إضافة نشاط" when on Home, "اليوم" otherwise
+              // Elevated Center Orb: "إضافة نشاط" when on Home, "اليوم" otherwise.
+              // Long-press from any tab opens Brain Dump right under the thumb.
               Positioned(
                 top: 0,
                 child: Builder(
@@ -258,6 +260,10 @@ class _FloatingNotchedNavBar extends StatelessWidget {
                     behavior: HitTestBehavior.opaque,
                     onTap: () =>
                         isHomeSelected ? onCenterAddTap(orbCtx) : onSelect(2),
+                    onLongPress: () {
+                      HapticFeedback.mediumImpact();
+                      BrainDumpSheet.open(context);
+                    },
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [

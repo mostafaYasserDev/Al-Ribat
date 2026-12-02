@@ -17,13 +17,13 @@ import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
 import 'package:al_ribat/features/stats/presentation/stats_screen.dart';
 import '../../ai_assistant/presentation/ai_chat_screen.dart';
 import '../../ai_assistant/presentation/widgets/ai_proactive_banner.dart';
+import '../../brain_dump/application/brain_dump_provider.dart';
 import '../../brain_dump/presentation/brain_dump_sheet.dart';
 import 'package:al_ribat/features/activities/presentation/widgets/add_activity_sheet.dart';
 import '../../../services/motivation_quotes.dart';
 import 'widgets/home_activities_sections.dart';
 import 'widgets/home_date_pill.dart';
 import 'widgets/home_prayer_hero_card.dart';
-import 'widgets/home_up_next_card.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -246,18 +246,6 @@ class HomeScreenState extends ConsumerState<HomeScreen>
           actions: [
             Padding(
               padding: const EdgeInsetsDirectional.only(end: 6),
-              child: _HomeHeaderPillButton(
-                icon: Icons.psychology_alt_rounded,
-                tooltip: 'تفريغ الذهن',
-                color: const Color(0xFF0F3D2E),
-                onTap: () {
-                  HapticFeedback.lightImpact();
-                  BrainDumpSheet.open(context);
-                },
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 6),
               child: Builder(
                 builder: (aiBtnCtx) => _HomeHeaderPillButton(
                   icon: Icons.auto_awesome_rounded,
@@ -434,13 +422,6 @@ class HomeScreenState extends ConsumerState<HomeScreen>
                           },
                         ),
                         const SizedBox(height: 18),
-                        HomeUpNextCard(
-                          activities: activities,
-                          activePhase: activePhase,
-                          nextPrayer: nextPrayer,
-                          selectedDate: selectedDate,
-                          todayStr: todayStr,
-                        ),
                         HomePhaseActivitiesSection(
                           ref: ref,
                           activities: activities,
@@ -457,6 +438,14 @@ class HomeScreenState extends ConsumerState<HomeScreen>
                           todayStr: todayStr,
                           onAddIndependent: () =>
                               _showAddActivitySheet(isIndependent: true),
+                        ),
+                        const SizedBox(height: 16),
+                        _HomeBrainDumpBar(
+                          pendingCount: ref.watch(brainDumpProvider).length,
+                          onTap: () {
+                            HapticFeedback.lightImpact();
+                            BrainDumpSheet.open(context);
+                          },
                         ),
                       ],
                     ),
@@ -541,6 +530,97 @@ class _HomeHeaderPillButton extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(8),
             child: Icon(icon, size: 20, color: color),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _HomeBrainDumpBar extends StatelessWidget {
+  const _HomeBrainDumpBar({
+    required this.pendingCount,
+    required this.onTap,
+  });
+
+  final int pendingCount;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final colorScheme = theme.colorScheme;
+    return Material(
+      color: isDark
+          ? const Color(0xFF152036)
+          : colorScheme.primary.withValues(alpha: 0.06),
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Row(
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: colorScheme.primary.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(
+                  Icons.psychology_alt_rounded,
+                  size: 19,
+                  color: colorScheme.primary,
+                ),
+              ),
+              const SizedBox(width: 11),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'أفرغ ذهنك الآن…',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    Text(
+                      'اكتب أي فكرة أو تواصل أو مهمة بلا ترتيب',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        fontSize: 11.5,
+                        color: colorScheme.onSurface.withValues(alpha: 0.58),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (pendingCount > 0)
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: colorScheme.primary,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    '$pendingCount',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      color: colorScheme.onPrimary,
+                    ),
+                  ),
+                )
+              else
+                Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  size: 14,
+                  color: colorScheme.onSurface.withValues(alpha: 0.4),
+                ),
+            ],
           ),
         ),
       ),

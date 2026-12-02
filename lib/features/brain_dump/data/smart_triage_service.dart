@@ -1,9 +1,16 @@
+import 'dart:convert';
+
 import 'package:al_ribat/core/constants/prayer_phase.dart';
+import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/features/ai_assistant/data/groq_client.dart';
+import 'package:al_ribat/features/ai_assistant/data/local_llm_client.dart';
+import 'package:al_ribat/features/ai_assistant/domain/ai_message.dart';
+import 'package:al_ribat/features/ai_assistant/domain/ai_provider_config.dart';
 import '../domain/brain_dump_item.dart';
 
-/// Fast offline Arabic analyzer that splits raw brain-dump text into structured
-/// tasks, contacts/follow-ups, and reflections without requiring an API key.
+/// Fast offline Arabic analyzer + optional RibatAI deep triage that turns messy
+/// brain-dump paragraphs into structured tasks, contacts, and reflections.
 abstract final class SmartTriageService {
   static final _splitPattern = RegExp(r'[\n،,;؛]+');
 
@@ -39,17 +46,171 @@ abstract final class SmartTriageService {
     'درس',
   ];
 
-  static List<TriageSuggestion> analyzeOffline(String rawText) {
+  static const _dailyKeywords = [
+    'كل يوم',
+    'يومياً',
+    'يوميا',
+    'يومي',
+  ];
+
+  static const _weeklyKeywords = [
+    'كل أسبوع',
+    'كل اسبوع',
+    'أسبوعياً',
+    'اسبوعيا',
+    'كل جمعة',
+    'كل سبت',
+    'كل أحد',
+    'كل احد',
+    'كل اثنين',
+    'كل ثلاثاء',
+    'كل أربعاء',
+    'كل اربعاء',
+    'كل خميس',
+  ];
+
+  static const _tomorrowKeywords = [
+    'بكرة',
+    'بكره',
+    'غداً',
+    'غدا',
+  ];
+
+  static List<TriageSuggestion> analyzeOffline(
+    String rawText, {
+    List<String> knownProjects = const [],
+  }) {
     final chunks = rawText
         .split(_splitPattern)
         .map((e) => e.trim())
         .where((e) => e.isNotEmpty)
         .toList();
 
-    return chunks.map(_classifyChunk).toList();
+    return chunks
+        .map((chunk) => _classifyChunk(chunk, knownProjects: knownProjects))
+        .toList();
   }
 
-  static TriageSuggestion _classifyChunk(String chunk) {
+  static Future<List<TriageSuggestion>> analyzeWithAi({
+    required String rawText,
+    required AiProviderConfig config,
+    required GroqClient groqClient,
+    required LocalLlmClient localClient,
+    List<String> knownProjects = const [],
+  }) async {
+    if (!config.isConfigured) {
+      return analyzeOffline(rawText, knownProjects: knownProjects);
+    }
+
+    final projectsHint = knownProjects.isEmpty
+        ? 'لا توجد مشاريع حالياً.'
+        : 'المشاريع المتاحة: ${knownProjects.join('، ')}';
+
+    final prompt = '''
+حلل النص التالي المستخرج من تفريغ ذهن المستخدم وأعد فقط مصفوفة JSON صالحة (دون أي نص إضافي) بهذا الشكل:
+[{"title":"عنوان مختصر واضح","kind":"task|contact|thought","prayer":"fajr|dhuhr|asr|maghrib|isha|null","repetition":"once|daily|weekly","isTomorrow":false,"project":"اسم المشروع أو null"}]
+
+$projectsHint
+النص:
+$rawText
+''';
+
+    try {
+      final userMsg = AiMessage(
+        id: 'triage_${DateTime.now().millisecondsSinceEpoch}',
+        role: AiRole.user,
+        content: prompt,
+        createdAt: DateTime.now(),
+      );
+
+      final stream = switch (config.type) {
+        AiProviderType.groqCloud => groqClient.streamChat(
+            apiKey: config.groqApiKey!,
+            model: config.groqModel,
+            systemPrompt:
+                'أنت مساعد تنظيم عربي دقيق. تُرجع مصفوفة JSON صالحة فقط.',
+            history: [userMsg],
+          ),
+        AiProviderType.localLlm => localClient.streamChat(
+            modelPath: config.localModelPath!,
+            systemPrompt:
+                'أنت مساعد تنظيم عربي دقيق. تُرجع مصفوفة JSON صالحة فقط.',
+            history: [userMsg],
+          ),
+      };
+
+      final buffer = StringBuffer();
+      await for (final chunk in stream) {
+        buffer.write(chunk);
+      }
+
+      final parsed = _parseAiJson(buffer.toString(), knownProjects);
+      if (parsed.isNotEmpty) return parsed;
+    } catch (e, st) {
+      reportError('SmartTriageService.analyzeWithAi', e, st);
+    }
+
+    return analyzeOffline(rawText, knownProjects: knownProjects);
+  }
+
+  static List<TriageSuggestion> _parseAiJson(
+    String raw,
+    List<String> knownProjects,
+  ) {
+    final start = raw.indexOf('[');
+    final end = raw.lastIndexOf(']');
+    if (start == -1 || end <= start) return const [];
+    final decoded = jsonDecode(raw.substring(start, end + 1));
+    if (decoded is! List) return const [];
+
+    final out = <TriageSuggestion>[];
+    for (final item in decoded) {
+      if (item is! Map) continue;
+      final title = (item['title'] as String? ?? '').trim();
+      if (title.isEmpty) continue;
+      final kindStr = (item['kind'] as String? ?? 'task').toLowerCase();
+      final kind = switch (kindStr) {
+        'contact' => BrainDumpKind.contact,
+        'thought' => BrainDumpKind.thought,
+        _ => BrainDumpKind.task,
+      };
+      final prayerStr = (item['prayer'] as String? ?? '').toLowerCase();
+      final prayer = PrayerPhase.values
+          .where((p) => p.name.toLowerCase() == prayerStr)
+          .firstOrNull;
+      final repStr = (item['repetition'] as String? ?? 'once').toLowerCase();
+      final rep = switch (repStr) {
+        'daily' => ActivityRepetition.daily,
+        'weekly' => ActivityRepetition.weekly,
+        _ => ActivityRepetition.once,
+      };
+      final isTomorrow = item['isTomorrow'] as bool? ?? false;
+      final projRaw = (item['project'] as String? ?? '').trim();
+      final matchedProj = knownProjects
+          .where((p) => p.toLowerCase() == projRaw.toLowerCase())
+          .firstOrNull;
+
+      out.add(
+        TriageSuggestion(
+          title: title,
+          kind: kind,
+          linkedPrayer: prayer,
+          activityType: prayer != null
+              ? ActivityType.afterPrayer
+              : ActivityType.independent,
+          repetition: rep,
+          isTomorrow: isTomorrow,
+          projectName: matchedProj,
+        ),
+      );
+    }
+    return out;
+  }
+
+  static TriageSuggestion _classifyChunk(
+    String chunk, {
+    List<String> knownProjects = const [],
+  }) {
     final lower = chunk.toLowerCase();
     final prayer = _detectPrayer(lower);
     final isBefore = lower.contains('قبل');
@@ -57,12 +218,26 @@ abstract final class SmartTriageService {
         ? ActivityType.independent
         : (isBefore ? ActivityType.beforePrayer : ActivityType.afterPrayer);
 
+    final repetition = _matchesAny(lower, _dailyKeywords)
+        ? ActivityRepetition.daily
+        : (_matchesAny(lower, _weeklyKeywords)
+            ? ActivityRepetition.weekly
+            : ActivityRepetition.once);
+
+    final isTomorrow = _matchesAny(lower, _tomorrowKeywords);
+    final matchedProject = knownProjects
+        .where((p) => p.trim().isNotEmpty && lower.contains(p.toLowerCase()))
+        .firstOrNull;
+
     if (_matchesAny(lower, _thoughtKeywords)) {
       return TriageSuggestion(
         title: chunk,
         kind: BrainDumpKind.thought,
         linkedPrayer: prayer,
         activityType: activityType,
+        repetition: repetition,
+        isTomorrow: isTomorrow,
+        projectName: matchedProject,
       );
     }
 
@@ -72,6 +247,9 @@ abstract final class SmartTriageService {
         kind: BrainDumpKind.contact,
         linkedPrayer: prayer,
         activityType: activityType,
+        repetition: repetition,
+        isTomorrow: isTomorrow,
+        projectName: matchedProject,
       );
     }
 
@@ -80,6 +258,9 @@ abstract final class SmartTriageService {
       kind: BrainDumpKind.task,
       linkedPrayer: prayer,
       activityType: activityType,
+      repetition: repetition,
+      isTomorrow: isTomorrow,
+      projectName: matchedProject,
     );
   }
 

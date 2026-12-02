@@ -2,14 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/constants/prayer_phase.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
+import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/features/ai_assistant/application/ai_providers.dart';
+import 'package:al_ribat/features/projects/data/project_metadata_service.dart';
 import '../application/brain_dump_provider.dart';
 import '../data/smart_triage_service.dart';
 import '../domain/brain_dump_item.dart';
 
 /// Zero-friction brain-dump & smart-triage sheet.
-/// Lets users dump raw messy thoughts in seconds and organize them in 1 tap.
+/// Accessible right under the thumb (Home bottom bar or long-press Center Orb).
 class BrainDumpSheet extends ConsumerStatefulWidget {
   const BrainDumpSheet({super.key});
 
@@ -31,7 +35,15 @@ class _BrainDumpSheetState extends ConsumerState<BrainDumpSheet> {
   final _ctrl = TextEditingController();
   List<TriageSuggestion>? _suggestions;
   String? _activeDumpId;
+  bool _analyzingAi = false;
   bool _applying = false;
+
+  static const _mindSweepPrompts = [
+    ('👥 تواصل:', 'اكلم '),
+    ('🛒 مشوار:', 'اشتري '),
+    ('💡 فكرة:', 'فكرة: '),
+    ('🧠 قراءة/بحث:', 'قراءة وبحث: '),
+  ];
 
   @override
   void dispose() {
@@ -39,18 +51,66 @@ class _BrainDumpSheetState extends ConsumerState<BrainDumpSheet> {
     super.dispose();
   }
 
-  void _analyzeText(String raw, {String? dumpId}) {
+  List<String> _knownProjectNames() {
+    final acts =
+        ref.read(activitiesProvider).valueOrNull ?? const <ActivityItem>[];
+    return <String>{
+      ...ProjectGroupsService.getAllProjectNames(),
+      for (final a in acts)
+        if ((a.projectName ?? '').trim().isNotEmpty) a.projectName!.trim(),
+    }.toList();
+  }
+
+  void _insertPromptPrefix(String prefix) {
+    final cur = _ctrl.text;
+    final needsNewline = cur.isNotEmpty && !cur.endsWith('\n');
+    final next = '$cur${needsNewline ? '\n' : ''}$prefix';
+    _ctrl.text = next;
+    _ctrl.selection = TextSelection.collapsed(offset: next.length);
+    HapticFeedback.selectionClick();
+  }
+
+  void _analyzeOffline(String raw, {String? dumpId}) {
     final clean = raw.trim();
     if (clean.isEmpty) {
       appSnack(context, 'اكتب ما في ذهنك أولاً ولو بكلمة واحدة.');
       return;
     }
-    final parsed = SmartTriageService.analyzeOffline(clean);
+    final parsed = SmartTriageService.analyzeOffline(
+      clean,
+      knownProjects: _knownProjectNames(),
+    );
     HapticFeedback.selectionClick();
     setState(() {
       _suggestions = parsed;
       _activeDumpId = dumpId;
     });
+  }
+
+  Future<void> _analyzeWithAi(String raw, {String? dumpId}) async {
+    final clean = raw.trim();
+    if (clean.isEmpty) {
+      appSnack(context, 'اكتب ما في ذهنك أولاً.');
+      return;
+    }
+    setState(() => _analyzingAi = true);
+    try {
+      final parsed = await SmartTriageService.analyzeWithAi(
+        rawText: clean,
+        config: ref.read(aiConfigProvider),
+        groqClient: ref.read(groqClientProvider),
+        localClient: ref.read(localLlmClientProvider),
+        knownProjects: _knownProjectNames(),
+      );
+      if (!mounted) return;
+      HapticFeedback.selectionClick();
+      setState(() {
+        _suggestions = parsed;
+        _activeDumpId = dumpId;
+      });
+    } finally {
+      if (mounted) setState(() => _analyzingAi = false);
+    }
   }
 
   Future<void> _saveForLater() async {
@@ -84,11 +144,48 @@ class _BrainDumpSheetState extends ConsumerState<BrainDumpSheet> {
     }
   }
 
+  Future<void> _editSuggestionTitle(int index) async {
+    final item = _suggestions![index];
+    final editCtrl = TextEditingController(text: item.title);
+    final updated = await showDialog<String>(
+      context: context,
+      builder: (ctx) => Directionality(
+        textDirection: TextDirection.rtl,
+        child: AlertDialog(
+          title: const Text('تعديل النص'),
+          content: TextField(
+            controller: editCtrl,
+            autofocus: true,
+            maxLines: 3,
+            minLines: 1,
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('إلغاء'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, editCtrl.text.trim()),
+              child: const Text('حفظ'),
+            ),
+          ],
+        ),
+      ),
+    );
+    editCtrl.dispose();
+    if (updated != null && updated.isNotEmpty && mounted) {
+      setState(() {
+        _suggestions![index] = item.copyWith(title: updated);
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final inbox = ref.watch(brainDumpProvider);
+    final aiConfigured = ref.watch(aiConfigProvider).isConfigured;
 
     return Directionality(
       textDirection: TextDirection.rtl,
@@ -141,7 +238,26 @@ class _BrainDumpSheetState extends ConsumerState<BrainDumpSheet> {
                   ),
                 ],
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    for (final (label, prefix) in _mindSweepPrompts) ...[
+                      ActionChip(
+                        label: Text(
+                          label,
+                          style: const TextStyle(fontSize: 12),
+                        ),
+                        visualDensity: VisualDensity.compact,
+                        onPressed: () => _insertPromptPrefix(prefix),
+                      ),
+                      const SizedBox(width: 6),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
               TextField(
                 controller: _ctrl,
                 maxLines: 4,
@@ -149,7 +265,7 @@ class _BrainDumpSheetState extends ConsumerState<BrainDumpSheet> {
                 autofocus: true,
                 decoration: InputDecoration(
                   hintText:
-                      'مثال: اكلم أحمد على العصر، فكرة مشروع جديد، اشتري شاحن…',
+                      'مثال: اكلم أحمد على العصر، فكرة فيديو، اشتري شاحن بكرة…',
                   hintStyle: TextStyle(
                     fontSize: 13,
                     color: colorScheme.onSurface.withValues(alpha: 0.42),
@@ -169,8 +285,8 @@ class _BrainDumpSheetState extends ConsumerState<BrainDumpSheet> {
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: _saveForLater,
-                      icon: const Icon(Icons.inbox_rounded, size: 18),
-                      label: const Text('احفظ لاحقاً'),
+                      icon: const Icon(Icons.inbox_rounded, size: 17),
+                      label: const Text('لاحقاً'),
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         shape: RoundedRectangleBorder(
@@ -183,10 +299,10 @@ class _BrainDumpSheetState extends ConsumerState<BrainDumpSheet> {
                   Expanded(
                     flex: 2,
                     child: FilledButton.icon(
-                      onPressed: () => _analyzeText(_ctrl.text),
-                      icon: const Icon(Icons.auto_awesome_rounded, size: 18),
+                      onPressed: () => _analyzeOffline(_ctrl.text),
+                      icon: const Icon(Icons.bolt_rounded, size: 18),
                       label: const Text(
-                        'فرز وتنظيم الآن',
+                        'فرز فوري',
                         style: TextStyle(fontWeight: FontWeight.w800),
                       ),
                       style: FilledButton.styleFrom(
@@ -197,6 +313,35 @@ class _BrainDumpSheetState extends ConsumerState<BrainDumpSheet> {
                       ),
                     ),
                   ),
+                  if (aiConfigured) ...[
+                    const SizedBox(width: 8),
+                    Expanded(
+                      flex: 2,
+                      child: FilledButton.tonalIcon(
+                        onPressed: _analyzingAi
+                            ? null
+                            : () => _analyzeWithAi(_ctrl.text),
+                        icon: _analyzingAi
+                            ? const SizedBox(
+                                width: 15,
+                                height: 15,
+                                child:
+                                    CircularProgressIndicator(strokeWidth: 2),
+                              )
+                            : const Icon(Icons.auto_awesome_rounded, size: 17),
+                        label: const Text(
+                          'فرز بـ AI',
+                          style: TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                        style: FilledButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(13),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
               if (_suggestions != null && _suggestions!.isNotEmpty) ...[
@@ -211,10 +356,18 @@ class _BrainDumpSheetState extends ConsumerState<BrainDumpSheet> {
                 for (var i = 0; i < _suggestions!.length; i++)
                   _SuggestionCard(
                     suggestion: _suggestions![i],
+                    onEditTitle: () => _editSuggestionTitle(i),
                     onKindChanged: (nextKind) {
                       setState(() {
                         _suggestions![i] =
                             _suggestions![i].copyWith(kind: nextKind);
+                      });
+                    },
+                    onToggleTomorrow: () {
+                      setState(() {
+                        _suggestions![i] = _suggestions![i].copyWith(
+                          isTomorrow: !_suggestions![i].isTomorrow,
+                        );
                       });
                     },
                     onRemove: () {
@@ -272,7 +425,7 @@ class _BrainDumpSheetState extends ConsumerState<BrainDumpSheet> {
                         ),
                         TextButton(
                           onPressed: () =>
-                              _analyzeText(item.rawText, dumpId: item.id),
+                              _analyzeOffline(item.rawText, dumpId: item.id),
                           child: const Text('فرز'),
                         ),
                         IconButton(
@@ -296,12 +449,16 @@ class _BrainDumpSheetState extends ConsumerState<BrainDumpSheet> {
 class _SuggestionCard extends StatelessWidget {
   const _SuggestionCard({
     required this.suggestion,
+    required this.onEditTitle,
     required this.onKindChanged,
+    required this.onToggleTomorrow,
     required this.onRemove,
   });
 
   final TriageSuggestion suggestion;
+  final VoidCallback onEditTitle;
   final ValueChanged<BrainDumpKind> onKindChanged;
+  final VoidCallback onToggleTomorrow;
   final VoidCallback onRemove;
 
   @override
@@ -346,13 +503,25 @@ class _SuggestionCard extends StatelessWidget {
               Icon(icon, size: 17, color: color),
               const SizedBox(width: 7),
               Expanded(
-                child: Text(
-                  suggestion.title,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 13.5,
+                child: InkWell(
+                  onTap: onEditTitle,
+                  child: Text(
+                    suggestion.title,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13.5,
+                    ),
                   ),
                 ),
+              ),
+              IconButton(
+                icon: Icon(
+                  Icons.edit_outlined,
+                  size: 16,
+                  color: colorScheme.onSurface.withValues(alpha: 0.5),
+                ),
+                onPressed: onEditTitle,
+                visualDensity: VisualDensity.compact,
               ),
               IconButton(
                 icon: Icon(
@@ -368,23 +537,43 @@ class _SuggestionCard extends StatelessWidget {
           const SizedBox(height: 6),
           Wrap(
             spacing: 6,
+            runSpacing: 4,
             children: [
               for (final k in BrainDumpKind.values)
                 ChoiceChip(
                   label: Text(
                     k == BrainDumpKind.task
-                        ? (suggestion.linkedPrayer != null &&
-                                suggestion.kind == BrainDumpKind.task
+                        ? (suggestion.kind == BrainDumpKind.task
                             ? label
                             : 'مهمة')
                         : k == BrainDumpKind.contact
-                            ? 'تواصل'
+                            ? (suggestion.kind == BrainDumpKind.contact
+                                ? label
+                                : 'تواصل')
                             : 'خاطرة',
                     style: const TextStyle(fontSize: 11.5),
                   ),
                   selected: suggestion.kind == k,
                   visualDensity: VisualDensity.compact,
                   onSelected: (_) => onKindChanged(k),
+                ),
+              if (suggestion.kind != BrainDumpKind.thought)
+                FilterChip(
+                  label: Text(
+                    suggestion.isTomorrow ? 'غداً' : 'اليوم',
+                    style: const TextStyle(fontSize: 11.5),
+                  ),
+                  selected: suggestion.isTomorrow,
+                  visualDensity: VisualDensity.compact,
+                  onSelected: (_) => onToggleTomorrow(),
+                ),
+              if (suggestion.projectName != null)
+                Chip(
+                  label: Text(
+                    '📁 ${suggestion.projectName}',
+                    style: const TextStyle(fontSize: 11),
+                  ),
+                  visualDensity: VisualDensity.compact,
                 ),
             ],
           ),

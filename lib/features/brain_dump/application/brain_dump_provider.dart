@@ -59,7 +59,11 @@ class BrainDumpNotifier extends Notifier<List<BrainDumpItem>> {
     List<TriageSuggestion> suggestions, {
     String? removeDumpId,
   }) async {
-    final todayStr = DateFormat('yyyy-MM-dd').format(DateTime.now());
+    final now = DateTime.now();
+    final todayStr = DateFormat('yyyy-MM-dd').format(now);
+    final tomorrow = DateTime(now.year, now.month, now.day + 1);
+    final tomorrowStr = DateFormat('yyyy-MM-dd').format(tomorrow);
+
     final activitiesNotifier = ref.read(activitiesProvider.notifier);
     final reflectionsNotifier = ref.read(reflectionsProvider.notifier);
 
@@ -71,17 +75,26 @@ class BrainDumpNotifier extends Notifier<List<BrainDumpItem>> {
       if (s.kind == BrainDumpKind.thought) {
         await reflectionsNotifier.add(title);
       } else {
+        final targetDate = s.repetition == ActivityRepetition.once
+            ? (s.isTomorrow ? tomorrowStr : todayStr)
+            : null;
+        final repeatDays = s.repetition == ActivityRepetition.weekly
+            ? [now.weekday]
+            : const <int>[];
+
         final act = ActivityItem(
           id: '${DateTime.now().microsecondsSinceEpoch}_$seq',
           title: title,
-          repetition: ActivityRepetition.once,
-          targetDate: todayStr,
+          repetition: s.repetition,
+          targetDate: targetDate,
+          repeatDays: repeatDays,
           type: s.linkedPrayer != null
               ? s.activityType
               : ActivityType.independent,
           linkedPrayer: s.linkedPrayer,
           iconName: s.kind == BrainDumpKind.contact ? 'phone' : null,
-          createdAt: DateTime.now(),
+          projectName: s.projectName,
+          createdAt: now,
         );
         await activitiesNotifier.addActivity(act);
       }

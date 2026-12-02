@@ -479,13 +479,21 @@ void main() {
   test('SmartTriageService classifies tasks, contacts, and thoughts offline',
       () {
     final results = SmartTriageService.analyzeOffline(
-      'اكلم أحمد على العصر، فكرة فيديو جديد، اشتري شاحن',
+      'اكلم أحمد على العصر بكرة، فكرة فيديو جديد، مراجعة جزء عم كل يوم',
+      knownProjects: const ['حفظ القرآن'],
     );
     expect(results.length, 3);
     expect(results[0].kind, BrainDumpKind.contact);
     expect(results[0].linkedPrayer, PrayerPhase.asr);
+    expect(results[0].isTomorrow, true);
     expect(results[1].kind, BrainDumpKind.thought);
     expect(results[2].kind, BrainDumpKind.task);
-    expect(results[2].linkedPrayer, isNull);
+    expect(results[2].repetition, ActivityRepetition.daily);
+
+    final withProj = SmartTriageService.analyzeOffline(
+      'مراجعة سورة البقرة حفظ القرآن',
+      knownProjects: const ['حفظ القرآن'],
+    );
+    expect(withProj.first.projectName, 'حفظ القرآن');
   });
 }
