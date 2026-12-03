@@ -180,10 +180,15 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
         ? startedRaw
         : (current?.startedAt.millisecondsSinceEpoch ??
             DateTime.now().millisecondsSinceEpoch);
-    final elapsedSec = current != null ? _currentElapsedSeconds() : null;
-    final linkedActId = current?.linkedActivityId;
-    final linkedActTitle = current?.linkedActivityTitle;
-    final modeName = current?.mode.name;
+    final bgElapsedRaw = data['elapsedSec'];
+    final elapsedSec = current != null
+        ? _currentElapsedSeconds()
+        : (bgElapsedRaw is int ? bgElapsedRaw : null);
+    final linkedActId =
+        current?.linkedActivityId ?? data['linkedActivityId'] as String?;
+    final linkedActTitle =
+        current?.linkedActivityTitle ?? data['linkedActivityTitle'] as String?;
+    final modeName = current?.mode.name ?? data['mode'] as String?;
 
     _ticker?.cancel();
     _targetEndAt = null;
@@ -380,9 +385,23 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
           _segmentStartedAt = null;
           _accumulatedElapsedSec = 0;
           state = null;
+          unawaited(
+            ref
+                .read(notificationServiceProvider)
+                .showFocusSessionComplete(
+                  sessionTitle: 'انتهت الاستراحة ☕',
+                  body: 'هل أنت مستعد لجولة تركيز جديدة؟',
+                )
+                .catchError((e, st) {
+              reportError('ActiveFocusNotifier.breakComplete', e, st);
+            }),
+          );
         } else {
           timer.cancel();
-          _completeSession(current.title);
+          _completeSession(
+            current.title,
+            elapsedSecondsOverride: current.plannedSeconds,
+          );
         }
       } else {
         state = current.copyWith(
@@ -446,6 +465,16 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
       linkedActivityTitle: title,
       clearLinkedProject: true,
     );
+    if (FocusForegroundService.isAndroidForegroundSupported &&
+        current.mode != FocusSessionMode.openStopwatch) {
+      unawaited(
+        FocusForegroundService.updateLinkedMeta(
+          linkedActivityId: id,
+          linkedActivityTitle: title,
+          clearProject: true,
+        ),
+      );
+    }
   }
 
   void linkProject(String projectName) {
@@ -455,6 +484,15 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
       projectName: projectName,
       clearLinkedActivity: true,
     );
+    if (FocusForegroundService.isAndroidForegroundSupported &&
+        current.mode != FocusSessionMode.openStopwatch) {
+      unawaited(
+        FocusForegroundService.updateLinkedMeta(
+          projectName: projectName,
+          clearActivity: true,
+        ),
+      );
+    }
   }
 
   void clearLinkedActivity() {
@@ -464,6 +502,15 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
       clearLinkedActivity: true,
       clearLinkedProject: true,
     );
+    if (FocusForegroundService.isAndroidForegroundSupported &&
+        current.mode != FocusSessionMode.openStopwatch) {
+      unawaited(
+        FocusForegroundService.updateLinkedMeta(
+          clearActivity: true,
+          clearProject: true,
+        ),
+      );
+    }
   }
 
   Future<void> _savePomodoroWorkAndStartBreak(ActiveFocusState work) async {
@@ -472,6 +519,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
     try {
       if (FocusForegroundService.isAndroidForegroundSupported) {
         await FocusForegroundService.cancelCompletely();
+        await FocusForegroundService.consumePendingCompletion();
       }
       _accumulatedElapsedSec = 0;
       _segmentStartedAt = DateTime.now();
@@ -480,6 +528,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
       state = work.copyWith(
         title: 'استراحة قصيرة ☕',
         isBreak: true,
+        pomodoroCycle: work.pomodoroCycle + 1,
         plannedMinutes: 5,
         plannedSeconds: 5 * 60,
         remainingSeconds: 5 * 60,
@@ -619,7 +668,10 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
     return true;
   }
 
-  Future<void> _completeSession(String titleHint) async {
+  Future<void> _completeSession(
+    String titleHint, {
+    int? elapsedSecondsOverride,
+  }) async {
     final current = state;
     if (_isCompleting || current == null) return;
     _isCompleting = true;
@@ -627,9 +679,10 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
       final title = current.title.isNotEmpty ? current.title : titleHint;
       final planned = current.plannedMinutes;
       final started = current.startedAt;
-      final elapsedSec = current.elapsedSeconds > 0
-          ? current.elapsedSeconds
-          : current.plannedSeconds;
+      final elapsedSec = elapsedSecondsOverride ??
+          (current.elapsedSeconds > 0
+              ? current.elapsedSeconds
+              : current.plannedSeconds);
       final linkedActId = current.linkedActivityId;
       final linkedActTitle = current.linkedActivityTitle;
       final modeName = current.mode.name;
@@ -640,6 +693,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
       _accumulatedElapsedSec = 0;
       if (FocusForegroundService.isAndroidForegroundSupported) {
         await FocusForegroundService.clearAllSessionPrefs();
+        await FocusForegroundService.consumePendingCompletion();
         await FlutterForegroundTask.stopService();
       }
 

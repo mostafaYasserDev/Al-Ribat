@@ -179,8 +179,18 @@ abstract final class LocalAutoBackupService {
     _subscriptions.clear();
   }
 
+  static bool _suspended = false;
+
+  static void setSuspended(bool suspended) {
+    _suspended = suspended;
+    if (suspended) {
+      _debounce?.cancel();
+      _debounce = null;
+    }
+  }
+
   static void _scheduleDebouncedWrite() {
-    if (!statusNotifier.value.enabled) return;
+    if (_suspended || !statusNotifier.value.enabled) return;
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 400), () {
       unawaited(writeNow());

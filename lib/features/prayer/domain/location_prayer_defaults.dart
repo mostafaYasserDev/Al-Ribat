@@ -43,9 +43,19 @@ abstract final class LocationPrayerDefaults {
     }
 
     if (latitude != null && longitude != null) {
+      // Turkey (checked before Egypt/Levant so southern Turkey is not captured)
+      if (latitude >= 35.8 &&
+          latitude <= 42.1 &&
+          longitude >= 26.0 &&
+          longitude <= 44.8) {
+        return (
+          method: PrayerCalculationMethod.muslimWorldLeague,
+          madhab: AsrMadhab.hanafi,
+        );
+      }
       // Egypt & Levant / North-East Africa (Egyptian General Authority)
       if (latitude >= 15.0 &&
-          latitude <= 37.2 &&
+          latitude <= 34.5 &&
           longitude >= 20.0 &&
           longitude <= 48.0 &&
           !(latitude >= 16.3 && longitude >= 34.5)) {
@@ -54,14 +64,18 @@ abstract final class LocationPrayerDefaults {
           madhab: AsrMadhab.shafi,
         );
       }
-      // Gulf (UAE, Oman, Qatar, Kuwait)
+      // Gulf (UAE, Oman, Qatar, Kuwait — excluding Eastern Saudi Arabia)
       if ((latitude >= 16.5 &&
               latitude <= 26.5 &&
               longitude >= 51.5 &&
               longitude <= 59.9) ||
-          (latitude >= 24.5 &&
+          (latitude >= 24.4 &&
+              latitude <= 26.2 &&
+              longitude >= 50.7 &&
+              longitude < 51.6) ||
+          (latitude >= 28.5 &&
               latitude <= 30.1 &&
-              longitude >= 47.5 &&
+              longitude >= 47.0 &&
               longitude < 51.5)) {
         return (
           method: PrayerCalculationMethod.dubai,
@@ -85,16 +99,6 @@ abstract final class LocationPrayerDefaults {
           longitude <= 97.4) {
         return (
           method: PrayerCalculationMethod.karachi,
-          madhab: AsrMadhab.hanafi,
-        );
-      }
-      // Turkey
-      if (latitude >= 35.8 &&
-          latitude <= 42.1 &&
-          longitude >= 26.0 &&
-          longitude <= 44.8) {
-        return (
-          method: PrayerCalculationMethod.muslimWorldLeague,
           madhab: AsrMadhab.hanafi,
         );
       }

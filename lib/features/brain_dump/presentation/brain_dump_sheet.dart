@@ -80,6 +80,10 @@ class _BrainDumpSheetState extends ConsumerState<BrainDumpSheet> {
       clean,
       knownProjects: _knownProjectNames(),
     );
+    if (parsed.isEmpty) {
+      appSnack(context, 'اكتب نصاً واضحاً للفرز بدلاً من الفواصل فقط.');
+      return;
+    }
     HapticFeedback.selectionClick();
     setState(() {
       _suggestions = parsed;

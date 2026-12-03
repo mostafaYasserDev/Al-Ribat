@@ -64,15 +64,19 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
     super.dispose();
   }
 
-  Future<void> _submit() async {
+  Future<void> _submit(
+    String? effectiveProject,
+    Set<String> visibleIds,
+  ) async {
     final targetProject = _creatingNewProject
         ? _newProjectCtrl.text.trim()
-        : (_selectedProject ?? '').trim();
+        : (effectiveProject ?? '').trim();
+    final idsToAssign = _selectedIds.intersection(visibleIds);
     if (targetProject.isEmpty) {
       appSnack(context, 'اختر مشروعاً أو اكتب اسم مشروع جديد أولاً.');
       return;
     }
-    if (_selectedIds.isEmpty) {
+    if (idsToAssign.isEmpty) {
       appSnack(context, 'اختر مهمة واحدة على الأقل لنقلها.');
       return;
     }
@@ -83,7 +87,7 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
         await ProjectGroupsService.saveProjectInfo(targetProject);
       }
       await ref.read(activitiesProvider.notifier).bulkAssignProject(
-            _selectedIds,
+            idsToAssign,
             targetProject,
             groupName: _selectedGroup,
           );
@@ -92,7 +96,7 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
       Navigator.pop(context);
       appSnack(
         context,
-        'تم نقل ${_selectedIds.length} مهام إلى مشروع «$targetProject».',
+        'تم نقل ${idsToAssign.length} مهام إلى مشروع «$targetProject».',
       );
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -112,16 +116,19 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
     }.toList()
       ..sort();
 
-    if (!_creatingNewProject &&
-        _selectedProject == null &&
-        knownProjects.isNotEmpty) {
-      _selectedProject = knownProjects.first;
-    }
-
-    final currentProject = _creatingNewProject ? null : _selectedProject;
-    final groups = currentProject != null
-        ? ProjectGroupsService.getGroups(currentProject)
-        : const [];
+    final currentProject = _creatingNewProject
+        ? null
+        : (_selectedProject ?? knownProjects.firstOrNull);
+    final groupNames = <String>{
+      if (currentProject != null) ...[
+        ...ProjectGroupsService.getGroups(currentProject).map((g) => g.name),
+        for (final a in allActs)
+          if (a.projectName?.trim() == currentProject &&
+              (a.groupName ?? '').trim().isNotEmpty)
+            a.groupName!.trim(),
+      ],
+    }.toList()
+      ..sort();
 
     final query = _searchCtrl.text.trim().toLowerCase();
     final filtered = allActs.where((a) {
@@ -211,7 +218,7 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                     for (final p in knownProjects)
                       ChoiceChip(
                         label: Text(p),
-                        selected: !_creatingNewProject && _selectedProject == p,
+                        selected: !_creatingNewProject && currentProject == p,
                         onSelected: (_) {
                           setState(() {
                             _creatingNewProject = false;
@@ -244,7 +251,7 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                 ],
                 const SizedBox(height: 10),
               ],
-              if (groups.isNotEmpty) ...[
+              if (groupNames.isNotEmpty) ...[
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
@@ -256,12 +263,12 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                             setState(() => _selectedGroup = null),
                       ),
                       const SizedBox(width: 8),
-                      for (final g in groups) ...[
+                      for (final gName in groupNames) ...[
                         ChoiceChip(
-                          label: Text(g.name),
-                          selected: _selectedGroup == g.name,
+                          label: Text(gName),
+                          selected: _selectedGroup == gName,
                           onSelected: (_) =>
-                              setState(() => _selectedGroup = g.name),
+                              setState(() => _selectedGroup = gName),
                         ),
                         const SizedBox(width: 8),
                       ],
@@ -362,7 +369,12 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
               ),
               const SizedBox(height: 10),
               FilledButton(
-                onPressed: _saving ? null : _submit,
+                onPressed: _saving
+                    ? null
+                    : () => _submit(
+                          currentProject,
+                          filtered.map((a) => a.id).toSet(),
+                        ),
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
@@ -372,7 +384,7 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                 child: Text(
                   _saving
                       ? 'جاري النقل…'
-                      : 'نقل (${_selectedIds.length}) إلى المشروع',
+                      : 'نقل (${_selectedIds.intersection(filtered.map((a) => a.id).toSet()).length}) إلى المشروع',
                   style: const TextStyle(fontWeight: FontWeight.w800),
                 ),
               ),

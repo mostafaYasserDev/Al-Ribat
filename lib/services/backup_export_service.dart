@@ -4,6 +4,9 @@ import 'dart:io';
 import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/features/ai_assistant/data/ai_conversation_hive_repo.dart';
 import 'package:al_ribat/features/ai_assistant/domain/ai_chat_session.dart';
+import 'package:al_ribat/features/settings/data/app_settings_model.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/services/backup/local_auto_backup_service.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -78,6 +81,8 @@ Future<String> _buildBackupJson() async {
     if (meta.get('ai_permissions_local_v1') != null)
       'aiLocalPermissions': meta.get('ai_permissions_local_v1'),
     if (aiSessions.isNotEmpty) 'aiSessions': aiSessions,
+    if (meta.get('brain_dump_v1') != null)
+      'brainDump': meta.get('brain_dump_v1'),
   };
   return const JsonEncoder.withIndent('  ').convert(payload);
 }
@@ -190,103 +195,176 @@ Future<void> _restoreBackupFromMap(
   final reflBox = Hive.box<String>('reflections_box');
   final workBox = Hive.box<String>('work_sessions_box');
 
-  if (mode == BackupRestoreMode.replace) {
-    await activitiesBox.clear();
-    await reflBox.clear();
-    await workBox.clear();
-    final metaKeysToDelete = meta.keys.where((k) {
-      final s = k.toString();
-      return s.startsWith('proj_groups_meta_') || s.startsWith('proj_info_');
-    }).toList();
-    for (final k in metaKeysToDelete) {
-      await meta.delete(k);
-    }
-  }
-
-  if (parsed.activities.isNotEmpty) {
-    await activitiesBox.putAll(parsed.activities);
-  }
-  if (parsed.reflections.isNotEmpty) {
-    await reflBox.putAll(parsed.reflections);
-  }
-  if (parsed.workSessions.isNotEmpty) {
-    await workBox.putAll(parsed.workSessions);
-  }
-
-  if (projectMeta.isNotEmpty) {
-    await meta.putAll(projectMeta);
-  }
-
-  if (mode == BackupRestoreMode.replace) {
-    if (settingsRaw == null) {
-      await meta.delete('settings');
-    } else {
-      await meta.put('settings', settingsRaw);
-    }
-
-    final streakCount = decoded['streakCount'];
-    if (streakCount is String && streakCount.isNotEmpty) {
-      await meta.put('streak_count', streakCount);
-    } else {
-      await meta.delete('streak_count');
-    }
-
-    final streakLastDate = decoded['streakLastDate'];
-    if (streakLastDate is String && streakLastDate.isNotEmpty) {
-      await meta.put('streak_last_date', streakLastDate);
-    } else {
-      await meta.delete('streak_last_date');
-    }
-
-    final aiConfig = decoded['aiProviderConfig'];
-    if (aiConfig is String && aiConfig.isNotEmpty) {
-      await meta.put('ai_provider_config_v1', aiConfig);
-    }
-    final aiCloudPerms = decoded['aiCloudPermissions'];
-    if (aiCloudPerms is String && aiCloudPerms.isNotEmpty) {
-      await meta.put('ai_permissions_cloud_v1', aiCloudPerms);
-    }
-    final aiLocalPerms = decoded['aiLocalPermissions'];
-    if (aiLocalPerms is String && aiLocalPerms.isNotEmpty) {
-      await meta.put('ai_permissions_local_v1', aiLocalPerms);
-    }
-    final aiSessionsRaw = decoded['aiSessions'];
-    if (aiSessionsRaw is List) {
-      final parsedSessions = aiSessionsRaw
-          .whereType<Map<String, dynamic>>()
-          .map(AiChatSession.fromJson)
-          .toList();
-      await AiConversationHiveRepo(meta).saveSessions(parsedSessions);
-    }
-  } else {
-    // Merge mode: preserve existing settings if present; keep highest streak.
-    if (meta.get('settings') == null && settingsRaw != null) {
-      await meta.put('settings', settingsRaw);
-    }
-    final aiSessionsRaw = decoded['aiSessions'];
-    if (aiSessionsRaw is List) {
-      final repo = AiConversationHiveRepo(meta);
-      final existing = repo.loadSessions();
-      final byId = {for (final s in existing) s.id: s};
-      for (final s in aiSessionsRaw
-          .whereType<Map<String, dynamic>>()
-          .map(AiChatSession.fromJson)) {
-        byId.putIfAbsent(s.id, () => s);
+  LocalAutoBackupService.setSuspended(true);
+  try {
+    if (mode == BackupRestoreMode.replace) {
+      await activitiesBox.clear();
+      await reflBox.clear();
+      await workBox.clear();
+      final metaKeysToDelete = meta.keys.where((k) {
+        final s = k.toString();
+        return s.startsWith('proj_groups_meta_') || s.startsWith('proj_info_');
+      }).toList();
+      for (final k in metaKeysToDelete) {
+        await meta.delete(k);
       }
-      final merged = byId.values.toList()
-        ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
-      await repo.saveSessions(merged);
     }
-    final importedCount =
-        int.tryParse(decoded['streakCount']?.toString() ?? '') ?? 0;
-    final currentCount = int.tryParse(meta.get('streak_count') ?? '') ?? 0;
-    if (importedCount > currentCount) {
-      await meta.put('streak_count', importedCount.toString());
+
+    if (parsed.activities.isNotEmpty) {
+      await activitiesBox.putAll(parsed.activities);
+    }
+    if (parsed.reflections.isNotEmpty) {
+      await reflBox.putAll(parsed.reflections);
+    }
+    if (parsed.workSessions.isNotEmpty) {
+      await workBox.putAll(parsed.workSessions);
+    }
+
+    if (projectMeta.isNotEmpty) {
+      if (mode == BackupRestoreMode.replace) {
+        await meta.putAll(projectMeta);
+      } else {
+        for (final entry in projectMeta.entries) {
+          if (entry.key.startsWith('proj_info_')) {
+            if (!meta.containsKey(entry.key)) {
+              await meta.put(entry.key, entry.value);
+            }
+          } else if (entry.key.startsWith('proj_groups_meta_')) {
+            final existingRaw = meta.get(entry.key);
+            if (existingRaw == null) {
+              await meta.put(entry.key, entry.value);
+            } else {
+              try {
+                final existingList = (jsonDecode(existingRaw) as List)
+                    .cast<Map<String, dynamic>>();
+                final incomingList = (jsonDecode(entry.value) as List)
+                    .cast<Map<String, dynamic>>();
+                final existingNames =
+                    existingList.map((e) => e['name']).toSet();
+                final merged = [
+                  ...existingList,
+                  for (final inc in incomingList)
+                    if (!existingNames.contains(inc['name'])) inc,
+                ];
+                await meta.put(entry.key, jsonEncode(merged));
+              } catch (_) {
+                await meta.put(entry.key, entry.value);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    final brainDumpRaw = decoded['brainDump'];
+    if (mode == BackupRestoreMode.replace) {
+      if (brainDumpRaw is String && brainDumpRaw.isNotEmpty) {
+        await meta.put('brain_dump_v1', brainDumpRaw);
+      } else {
+        await meta.delete('brain_dump_v1');
+      }
+    } else if (brainDumpRaw is String && brainDumpRaw.isNotEmpty) {
+      final existingRaw = meta.get('brain_dump_v1');
+      if (existingRaw == null || existingRaw.isEmpty) {
+        await meta.put('brain_dump_v1', brainDumpRaw);
+      } else {
+        try {
+          final existingList =
+              (jsonDecode(existingRaw) as List).cast<Map<String, dynamic>>();
+          final incomingList =
+              (jsonDecode(brainDumpRaw) as List).cast<Map<String, dynamic>>();
+          final existingIds = existingList.map((e) => e['id']).toSet();
+          final merged = [
+            ...existingList,
+            for (final inc in incomingList)
+              if (!existingIds.contains(inc['id'])) inc,
+          ];
+          await meta.put('brain_dump_v1', jsonEncode(merged));
+        } catch (_) {}
+      }
+    }
+
+    if (mode == BackupRestoreMode.replace) {
+      if (settingsRaw == null) {
+        await meta.delete('settings');
+      } else {
+        await meta.put('settings', settingsRaw);
+      }
+
+      final streakCount = decoded['streakCount'];
+      if (streakCount is String && streakCount.isNotEmpty) {
+        await meta.put('streak_count', streakCount);
+      } else {
+        await meta.delete('streak_count');
+      }
+
       final streakLastDate = decoded['streakLastDate'];
       if (streakLastDate is String && streakLastDate.isNotEmpty) {
         await meta.put('streak_last_date', streakLastDate);
+      } else {
+        await meta.delete('streak_last_date');
+      }
+
+      final aiConfig = decoded['aiProviderConfig'];
+      if (aiConfig is String && aiConfig.isNotEmpty) {
+        await meta.put('ai_provider_config_v1', aiConfig);
+      }
+      final aiCloudPerms = decoded['aiCloudPermissions'];
+      if (aiCloudPerms is String && aiCloudPerms.isNotEmpty) {
+        await meta.put('ai_permissions_cloud_v1', aiCloudPerms);
+      }
+      final aiLocalPerms = decoded['aiLocalPermissions'];
+      if (aiLocalPerms is String && aiLocalPerms.isNotEmpty) {
+        await meta.put('ai_permissions_local_v1', aiLocalPerms);
+      }
+      final aiSessionsRaw = decoded['aiSessions'];
+      if (aiSessionsRaw is List) {
+        final parsedSessions = aiSessionsRaw
+            .whereType<Map<String, dynamic>>()
+            .map(AiChatSession.fromJson)
+            .toList();
+        await AiConversationHiveRepo(meta).saveSessions(parsedSessions);
+      }
+    } else {
+      // Merge mode: preserve existing settings if present; keep highest streak.
+      if (meta.get('settings') == null && settingsRaw != null) {
+        await meta.put('settings', settingsRaw);
+      }
+      final aiSessionsRaw = decoded['aiSessions'];
+      if (aiSessionsRaw is List) {
+        final repo = AiConversationHiveRepo(meta);
+        final existing = repo.loadSessions();
+        final byId = {for (final s in existing) s.id: s};
+        for (final s in aiSessionsRaw
+            .whereType<Map<String, dynamic>>()
+            .map(AiChatSession.fromJson)) {
+          byId.putIfAbsent(s.id, () => s);
+        }
+        final merged = byId.values.toList()
+          ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+        await repo.saveSessions(merged);
+      }
+      final importedCount =
+          int.tryParse(decoded['streakCount']?.toString() ?? '') ?? 0;
+      final currentCount = int.tryParse(meta.get('streak_count') ?? '') ?? 0;
+      if (importedCount > currentCount) {
+        await meta.put('streak_count', importedCount.toString());
+        final streakLastDate = decoded['streakLastDate'];
+        if (streakLastDate is String && streakLastDate.isNotEmpty) {
+          await meta.put('streak_last_date', streakLastDate);
+        }
       }
     }
+    final restoredSettings = settingsRaw != null
+        ? AppSettingsModel.fromJson(settingsRaw)
+        : AppSettings.defaults;
+    try {
+      await LocalAutoBackupService.applySettings(restoredSettings);
+    } catch (e, st) {
+      reportError('BackupExportService.autoBackupSync', e, st);
+    }
+  } finally {
+    LocalAutoBackupService.setSuspended(false);
   }
 }
 

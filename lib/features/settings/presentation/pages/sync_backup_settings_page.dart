@@ -11,6 +11,7 @@ import 'package:intl/intl.dart' show DateFormat;
 import '../../../../application/providers.dart';
 import '../../../../core/app_startup.dart';
 import '../../../../core/ui_feedback.dart';
+import 'package:al_ribat/features/brain_dump/application/brain_dump_provider.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import '../../../../services/backup/local_auto_backup_service.dart';
 import '../../../../services/backup_export_service.dart';
@@ -55,6 +56,7 @@ class _SyncBackupSettingsPageState
     ref.invalidate(reflectionsProvider);
     ref.invalidate(prayerScheduleProvider);
     ref.invalidate(streakProvider);
+    ref.invalidate(brainDumpProvider);
   }
 
   Future<BackupRestoreMode?> _askRestoreMode({

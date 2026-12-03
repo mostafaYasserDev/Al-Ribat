@@ -95,7 +95,11 @@ ProjectStatsSnapshot buildProjectStats(
           skips++;
         } else {
           weekly++;
-          final idx = norm.difference(weekStart).inDays;
+          final idx = DateTime.utc(norm.year, norm.month, norm.day)
+              .difference(
+                DateTime.utc(weekStart.year, weekStart.month, weekStart.day),
+              )
+              .inDays;
           if (idx >= 0 && idx < 7) weeklyDailyCounts[idx]++;
         }
       }
@@ -107,14 +111,24 @@ ProjectStatsSnapshot buildProjectStats(
       }
     }
 
-    for (var d = weekStart;
-        !d.isAfter(today);
-        d = d.add(const Duration(days: 1))) {
-      if (!activityVisibleOnDate(act, d)) continue;
-      final dateStr = DateFormat('yyyy-MM-dd').format(d);
-      if (act.isSkippedOn(dateStr)) continue;
-      totalDueThisWeek++;
-      if (act.isDoneOn(dateStr)) totalDoneThisWeek++;
+    if (act.repetition == ActivityRepetition.open) {
+      final todayStr = DateFormat('yyyy-MM-dd').format(today);
+      if (activityVisibleOnDate(act, today) && !act.isSkippedOn(todayStr)) {
+        totalDueThisWeek++;
+        if (act.isDoneOn(todayStr) || act.historyDates.isNotEmpty) {
+          totalDoneThisWeek++;
+        }
+      }
+    } else {
+      for (var d = weekStart;
+          !d.isAfter(today);
+          d = DateTime(d.year, d.month, d.day + 1)) {
+        if (!activityVisibleOnDate(act, d)) continue;
+        final dateStr = DateFormat('yyyy-MM-dd').format(d);
+        if (act.isSkippedOn(dateStr)) continue;
+        totalDueThisWeek++;
+        if (act.isDoneOn(dateStr)) totalDoneThisWeek++;
+      }
     }
 
     if (skips > 0) skipsByTask[act.title] = skips;
@@ -169,7 +183,11 @@ ActivityStatsSnapshot buildActivityStats(
     if (!norm.isBefore(weekStart) && !norm.isAfter(today) && !h.isSkipped) {
       weekly++;
       weeklyProgress += h.progress;
-      final idx = norm.difference(weekStart).inDays;
+      final idx = DateTime.utc(norm.year, norm.month, norm.day)
+          .difference(
+            DateTime.utc(weekStart.year, weekStart.month, weekStart.day),
+          )
+          .inDays;
       if (idx >= 0 && idx < 7) weeklyDailyCounts[idx]++;
     }
     if (!norm.isBefore(monthStart) && !h.isSkipped) {
@@ -177,14 +195,25 @@ ActivityStatsSnapshot buildActivityStats(
     }
   }
 
-  for (var d = weekStart;
-      !d.isAfter(today);
-      d = d.add(const Duration(days: 1))) {
-    if (!activityVisibleOnDate(activity, d)) continue;
-    final dateStr = DateFormat('yyyy-MM-dd').format(d);
-    if (activity.isSkippedOn(dateStr)) continue;
-    totalDueThisWeek++;
-    if (activity.isDoneOn(dateStr)) totalDoneThisWeek++;
+  if (activity.repetition == ActivityRepetition.open) {
+    final todayStr = DateFormat('yyyy-MM-dd').format(today);
+    if (activityVisibleOnDate(activity, today) &&
+        !activity.isSkippedOn(todayStr)) {
+      totalDueThisWeek++;
+      if (activity.isDoneOn(todayStr) || activity.historyDates.isNotEmpty) {
+        totalDoneThisWeek++;
+      }
+    }
+  } else {
+    for (var d = weekStart;
+        !d.isAfter(today);
+        d = DateTime(d.year, d.month, d.day + 1)) {
+      if (!activityVisibleOnDate(activity, d)) continue;
+      final dateStr = DateFormat('yyyy-MM-dd').format(d);
+      if (activity.isSkippedOn(dateStr)) continue;
+      totalDueThisWeek++;
+      if (activity.isDoneOn(dateStr)) totalDoneThisWeek++;
+    }
   }
 
   final rate = totalDueThisWeek == 0

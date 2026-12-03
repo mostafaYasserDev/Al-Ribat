@@ -29,7 +29,9 @@ final streakProvider = FutureProvider<int>((ref) async {
 });
 
 Future<void> updateStreakIfNeeded(dynamic ref, [String? dateStr]) async {
-  final box = Hive.box<String>('meta_box');
+  final box = ref != null
+      ? (ref.read(metaBoxProvider) as Box<String>)
+      : Hive.box<String>('meta_box');
   final targetDateStr =
       dateStr ?? DateFormat('yyyy-MM-dd').format(DateTime.now());
 

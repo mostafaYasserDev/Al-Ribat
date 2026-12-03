@@ -124,6 +124,21 @@ class ProjectGroupsService {
     await box.delete('$_infoPrefix$projectName');
   }
 
+  static Future<void> renameProjectMeta(String oldName, String newName) async {
+    final box = _getBox();
+    if (box == null || oldName.trim() == newName.trim()) return;
+    final oldGroups = box.get('$_prefix$oldName');
+    final oldInfo = box.get('$_infoPrefix$oldName');
+    if (oldGroups != null) {
+      await box.put('$_prefix$newName', oldGroups);
+      await box.delete('$_prefix$oldName');
+    }
+    if (oldInfo != null) {
+      await box.put('$_infoPrefix$newName', oldInfo);
+      await box.delete('$_infoPrefix$oldName');
+    }
+  }
+
   static Future<void> deleteGroup(String projectName, String groupName) async {
     final box = _getBox();
     if (box == null) return;

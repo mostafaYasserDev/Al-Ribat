@@ -251,7 +251,7 @@ class HomePrayerHeroCard extends StatelessWidget {
                               ),
                             ),
                             TextSpan(
-                              text: selectedPhase == currentPhase
+                              text: isToday && selectedPhase == currentPhase
                                   ? '  •  متبقي $remainingFormatted'
                                   : '  (حتى ${DateFormat.jm('ar').format(nextOfActive.time)})',
                               style: TextStyle(

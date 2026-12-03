@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
 
 import 'package:al_ribat/core/ui/fast_reorderable_drag_listener.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
@@ -46,8 +47,14 @@ class _ProjectGroupAccordionState extends State<ProjectGroupAccordion> {
     final colorScheme = theme.colorScheme;
     final cardColor = theme.cardTheme.color ??
         (isDark ? const Color(0xFF111B2E) : Colors.white);
-    final doneCount =
-        widget.tasks.where((a) => a.historyDates.isNotEmpty).length;
+    final todayStr = DateFormat('yyyy-MM-dd').format(DateTime.now());
+    final doneCount = widget.tasks
+        .where(
+          (a) => a.isSingleCompletion
+              ? a.historyDates.isNotEmpty
+              : a.isDoneOn(todayStr),
+        )
+        .length;
     final isAllDone =
         widget.tasks.isNotEmpty && doneCount == widget.tasks.length;
 

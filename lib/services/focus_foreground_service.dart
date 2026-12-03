@@ -78,6 +78,21 @@ class FocusForegroundService {
   static Future<Map<String, dynamic>?> consumePendingCompletion() =>
       _consumePendingCompletion();
 
+  static Future<void> updateLinkedMeta({
+    String? linkedActivityId,
+    String? linkedActivityTitle,
+    String? projectName,
+    bool clearActivity = false,
+    bool clearProject = false,
+  }) =>
+      _updateLinkedMeta(
+        linkedActivityId: linkedActivityId,
+        linkedActivityTitle: linkedActivityTitle,
+        projectName: projectName,
+        clearActivity: clearActivity,
+        clearProject: clearProject,
+      );
+
   static Future<void> clearAllSessionPrefs() => _clearAllSessionPrefs();
 }
 
@@ -269,6 +284,19 @@ class FocusCountdownTaskHandler extends TaskHandler {
       final title = _title;
       final planned = _plannedMin;
       final started = _startedMs;
+      final linkedActId = _linkedActId;
+      final linkedActTitle = _linkedActTitle;
+      final mode = _mode;
+      final remain = _isPaused
+          ? _pausedRemainSec
+          : (_endMs != null
+              ? ((_endMs! - DateTime.now().millisecondsSinceEpoch) / 1000)
+                  .ceil()
+                  .clamp(0, 86400)
+              : 0);
+      final plannedSec =
+          sp.getInt(FocusForegroundPrefs.plannedSec) ?? (planned * 60);
+      final elapsedSec = (plannedSec - remain).clamp(0, 86400);
       _endMs = null;
       _isPaused = false;
       _pausedRemainSec = 0;
@@ -279,6 +307,10 @@ class FocusCountdownTaskHandler extends TaskHandler {
         'title': title,
         'plannedMin': planned,
         'startedMs': started,
+        'elapsedSec': elapsedSec,
+        'linkedActivityId': linkedActId,
+        'linkedActivityTitle': linkedActTitle,
+        'mode': mode,
       });
     }
   }
@@ -496,6 +528,34 @@ Future<Map<String, dynamic>?> _consumePendingCompletion() async {
   await sp.remove(FocusForegroundPrefs.pendingDoneLinkedActId);
   await sp.remove(FocusForegroundPrefs.pendingDoneLinkedActTitle);
   return data;
+}
+
+Future<void> _updateLinkedMeta({
+  String? linkedActivityId,
+  String? linkedActivityTitle,
+  String? projectName,
+  bool clearActivity = false,
+  bool clearProject = false,
+}) async {
+  final sp = await SharedPreferences.getInstance();
+  if (clearActivity) {
+    await sp.remove(FocusForegroundPrefs.linkedActivityId);
+    await sp.remove(FocusForegroundPrefs.linkedActivityTitle);
+  } else if (linkedActivityId != null && linkedActivityTitle != null) {
+    await sp.setString(
+      FocusForegroundPrefs.linkedActivityId,
+      linkedActivityId,
+    );
+    await sp.setString(
+      FocusForegroundPrefs.linkedActivityTitle,
+      linkedActivityTitle,
+    );
+  }
+  if (clearProject) {
+    await sp.remove(FocusForegroundPrefs.projectName);
+  } else if (projectName != null) {
+    await sp.setString(FocusForegroundPrefs.projectName, projectName);
+  }
 }
 
 Future<void> _clearAllSessionPrefs() async {

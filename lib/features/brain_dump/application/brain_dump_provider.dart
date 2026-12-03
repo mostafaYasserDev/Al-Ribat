@@ -5,6 +5,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:intl/intl.dart';
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/core/constants/prayer_phase.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import '../domain/brain_dump_item.dart';
 
@@ -73,14 +74,22 @@ class BrainDumpNotifier extends Notifier<List<BrainDumpItem>> {
       if (title.isEmpty) continue;
       seq++;
       if (s.kind == BrainDumpKind.thought) {
-        await reflectionsNotifier.add(title);
+        await reflectionsNotifier.add(
+          title,
+          prayerPhaseName: s.linkedPrayer?.arabicName,
+          linkedContextTitle:
+              s.projectName != null ? 'مشروع: ${s.projectName}' : null,
+        );
       } else {
         final targetDate = s.repetition == ActivityRepetition.once
             ? (s.isTomorrow ? tomorrowStr : todayStr)
             : null;
         final repeatDays = s.repetition == ActivityRepetition.weekly
-            ? [now.weekday]
+            ? (s.repeatDays.isNotEmpty ? s.repeatDays : [now.weekday])
             : const <int>[];
+        final startDate = s.isTomorrow
+            ? DateTime(tomorrow.year, tomorrow.month, tomorrow.day)
+            : now;
 
         final act = ActivityItem(
           id: '${DateTime.now().microsecondsSinceEpoch}_$seq',
@@ -94,7 +103,7 @@ class BrainDumpNotifier extends Notifier<List<BrainDumpItem>> {
           linkedPrayer: s.linkedPrayer,
           iconName: s.kind == BrainDumpKind.contact ? 'phone' : null,
           projectName: s.projectName,
-          createdAt: now,
+          createdAt: startDate,
         );
         await activitiesNotifier.addActivity(act);
       }

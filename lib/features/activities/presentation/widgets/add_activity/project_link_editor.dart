@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/features/projects/data/project_metadata_service.dart';
 import 'package:al_ribat/features/projects/domain/project_aggregate.dart';
 import 'package:al_ribat/features/projects/presentation/project_aggregate_ui.dart';
 import 'package:al_ribat/features/projects/presentation/widgets/anchored_popover.dart';
@@ -99,6 +100,12 @@ class ProjectLinkEditor extends ConsumerWidget {
                       String? iconName,
                       String? colorHex,
                     }) async {
+                      await ProjectGroupsService.saveProjectInfo(
+                        projectName,
+                        description: description,
+                        iconName: iconName,
+                        colorHex: colorHex,
+                      );
                       projectController.text = projectName;
                       groupController.clear();
                       onChanged();
@@ -289,7 +296,10 @@ class ProjectLinkEditor extends ConsumerWidget {
       }
     }
 
-    final groupsForSelected = <String>{};
+    final groupsForSelected = <String>{
+      if (currentProject.isNotEmpty)
+        ...ProjectGroupsService.getGroups(currentProject).map((g) => g.name),
+    };
     for (final a in activities) {
       if (a.projectName?.trim() == currentProject) {
         final g = a.groupName?.trim();

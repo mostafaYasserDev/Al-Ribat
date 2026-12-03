@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../core/activity_schedule.dart';
 import '../../core/constants/prayer_phase.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
@@ -52,7 +53,11 @@ abstract final class IcsExportService {
       );
     }
 
+    final dayKey = _dateKey(targetDate);
     for (final act in activities) {
+      if (!activityVisibleOnDate(act, targetDate) || act.isSkippedOn(dayKey)) {
+        continue;
+      }
       final start =
           _resolveActivityTime(act, schedule.today, targetDate, settings);
       if (start == null) continue;

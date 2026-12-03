@@ -229,6 +229,7 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
             : _descriptionController.text.trim(),
         repetition: _repetition,
         targetDate: onceTargetDate,
+        endDate: widget.initialActivity?.endDate,
         repeatDays: (_repetition == ActivityRepetition.weekly ||
                 _repetition == ActivityRepetition.monthly)
             ? _repeatDays.toList()
@@ -253,7 +254,9 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
             : _groupController.text.trim(),
         isMeasurable: _isMeasurable,
         targetGoal: _isMeasurable
-            ? double.tryParse(_targetGoalController.text.trim())
+            ? ((double.tryParse(_targetGoalController.text.trim()) ?? 0) > 0
+                ? double.parse(_targetGoalController.text.trim())
+                : 1.0)
             : null,
         goalUnit: _isMeasurable ? _goalUnitController.text.trim() : null,
       );

@@ -14,10 +14,17 @@ class AiToolExecutor {
     final now = DateTime.now();
     switch (call) {
       case AddActivityToolCall():
+        final rep = _parseRepetition(call.repetition);
+        final todayStr =
+            '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
         final activity = ActivityItem(
           id: 'ai_${now.microsecondsSinceEpoch}',
           title: call.title,
-          repetition: _parseRepetition(call.repetition),
+          repetition: rep,
+          targetDate: rep == ActivityRepetition.once ? todayStr : null,
+          repeatDays: rep == ActivityRepetition.weekly
+              ? [now.weekday]
+              : (rep == ActivityRepetition.monthly ? [now.day] : const []),
           type: _parseType(call.type),
           linkedPrayer: _parsePrayer(call.linkedPrayer),
           projectName:
@@ -28,15 +35,17 @@ class AiToolExecutor {
 
       case EditActivityToolCall():
         final target = _findByTitle(ref, call.targetTitle, allowFuzzy: true);
+        final newType = call.newType != null ? _parseType(call.newType!) : null;
         final updated = target.copyWith(
           title: call.newTitle?.isNotEmpty == true ? call.newTitle : null,
           repetition: call.newRepetition != null
               ? _parseRepetition(call.newRepetition!)
               : null,
-          type: call.newType != null ? _parseType(call.newType!) : null,
+          type: newType,
           linkedPrayer: call.newLinkedPrayer != null
               ? _parsePrayer(call.newLinkedPrayer)
               : null,
+          clearLinkedPrayer: newType == ActivityType.independent,
         );
         await ref.read(activitiesProvider.notifier).updateActivity(updated);
 

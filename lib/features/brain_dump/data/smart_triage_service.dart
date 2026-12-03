@@ -207,6 +207,50 @@ $rawText
     return out;
   }
 
+  static const _weekdayMap = <String, int>{
+    'الاثنين': DateTime.monday,
+    'الإثنين': DateTime.monday,
+    'اثنين': DateTime.monday,
+    'الثلاثاء': DateTime.tuesday,
+    'ثلاثاء': DateTime.tuesday,
+    'الأربعاء': DateTime.wednesday,
+    'الاربعاء': DateTime.wednesday,
+    'أربعاء': DateTime.wednesday,
+    'اربعاء': DateTime.wednesday,
+    'الخميس': DateTime.thursday,
+    'خميس': DateTime.thursday,
+    'الجمعة': DateTime.friday,
+    'جمعة': DateTime.friday,
+    'جمعه': DateTime.friday,
+    'السبت': DateTime.saturday,
+    'سبت': DateTime.saturday,
+    'الأحد': DateTime.sunday,
+    'الاحد': DateTime.sunday,
+    'احد': DateTime.sunday,
+  };
+
+  static List<int> _extractWeekdays(String lower) {
+    final days = <int>{};
+    for (final entry in _weekdayMap.entries) {
+      if (lower.contains(entry.key)) {
+        days.add(entry.value);
+      }
+    }
+    return days.toList()..sort();
+  }
+
+  static String? _matchProject(String lower, List<String> knownProjects) {
+    final sorted = knownProjects
+        .map((p) => p.trim())
+        .where((p) => p.isNotEmpty)
+        .toList()
+      ..sort((a, b) => b.length.compareTo(a.length));
+    for (final p in sorted) {
+      if (lower.contains(p.toLowerCase())) return p;
+    }
+    return null;
+  }
+
   static TriageSuggestion _classifyChunk(
     String chunk, {
     List<String> knownProjects = const [],
@@ -218,16 +262,15 @@ $rawText
         ? ActivityType.independent
         : (isBefore ? ActivityType.beforePrayer : ActivityType.afterPrayer);
 
+    final repeatDays = _extractWeekdays(lower);
     final repetition = _matchesAny(lower, _dailyKeywords)
         ? ActivityRepetition.daily
-        : (_matchesAny(lower, _weeklyKeywords)
+        : ((_matchesAny(lower, _weeklyKeywords) || repeatDays.isNotEmpty)
             ? ActivityRepetition.weekly
             : ActivityRepetition.once);
 
     final isTomorrow = _matchesAny(lower, _tomorrowKeywords);
-    final matchedProject = knownProjects
-        .where((p) => p.trim().isNotEmpty && lower.contains(p.toLowerCase()))
-        .firstOrNull;
+    final matchedProject = _matchProject(lower, knownProjects);
 
     if (_matchesAny(lower, _thoughtKeywords)) {
       return TriageSuggestion(
@@ -236,6 +279,7 @@ $rawText
         linkedPrayer: prayer,
         activityType: activityType,
         repetition: repetition,
+        repeatDays: repeatDays,
         isTomorrow: isTomorrow,
         projectName: matchedProject,
       );
@@ -248,6 +292,7 @@ $rawText
         linkedPrayer: prayer,
         activityType: activityType,
         repetition: repetition,
+        repeatDays: repeatDays,
         isTomorrow: isTomorrow,
         projectName: matchedProject,
       );
@@ -259,6 +304,7 @@ $rawText
       linkedPrayer: prayer,
       activityType: activityType,
       repetition: repetition,
+      repeatDays: repeatDays,
       isTomorrow: isTomorrow,
       projectName: matchedProject,
     );

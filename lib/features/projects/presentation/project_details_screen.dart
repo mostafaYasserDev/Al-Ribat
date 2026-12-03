@@ -273,7 +273,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                       onReorderItem: (oldIndex, newIndex) async {
                         final names = groupMap.keys.toList();
                         final moved = names.removeAt(oldIndex);
-                        names.insert(newIndex, moved);
+                        names.insert(newIndex.clamp(0, names.length), moved);
                         HapticFeedback.selectionClick();
                         await ProjectGroupsService.saveGroupsOrder(
                           proj.name,
@@ -456,15 +456,10 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
       initialGroup: groupName,
       isIndependentInitial: true,
       onSave: (activity) async {
-        await ref.read(activitiesProvider.notifier).addActivity(
-              activity.copyWith(
-                projectName: projectName,
-                groupName: groupName,
-              ),
-            );
+        await ref.read(activitiesProvider.notifier).addActivity(activity);
         lightSuccessHaptic();
         if (mounted) {
-          final target = groupName ?? 'المهام العامة';
+          final target = activity.groupName ?? 'المهام العامة';
           appSnack(context, 'أُضيفت المهمة إلى $target بنجاح.');
         }
         return true;

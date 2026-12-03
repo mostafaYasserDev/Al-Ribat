@@ -5,18 +5,20 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/core/providers/repository_providers.dart';
+import 'package:al_ribat/features/activities/domain/activity_repository.dart';
 import 'package:al_ribat/features/prayer/data/prayer_repository_impl.dart';
 import 'package:al_ribat/features/prayer/domain/location_prayer_defaults.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/settings/application/settings_notifier.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/services/notification_service.dart';
 
 Future<void> _syncNotificationsAfterSchedule(
-  Ref ref,
+  NotificationService notifier,
+  ActivityRepository activityRepo,
   PrayerSchedule schedule,
   AppSettings settings,
 ) async {
-  final notifier = ref.read(notificationServiceProvider);
   try {
     await notifier.schedulePrayerNotifications(
       schedule.today,
@@ -27,7 +29,7 @@ Future<void> _syncNotificationsAfterSchedule(
     reportError('schedulePrayerNotifications', e, st);
   }
   try {
-    final activities = await ref.read(activityRepositoryProvider).loadAll();
+    final activities = await activityRepo.loadAll();
     await notifier.scheduleActivityNotifications(activities, settings);
   } catch (e, st) {
     reportError('scheduleActivityNotifications', e, st);
@@ -48,15 +50,18 @@ final prayerScheduleProvider = FutureProvider<PrayerSchedule>((ref) async {
   }
   // Keep today's notifications synced when settings change even while browsing another date.
   ref.watch(todayPrayerScheduleProvider);
-  final settings = await ref.watch(settingsProvider.future);
   final repo = ref.watch(prayerRepositoryProvider);
+  final settings = await ref.watch(settingsProvider.future);
   return repo.getPrayerSchedule(settings, date: date);
 });
 
 /// Real-time prayer schedule for [DateTime.now()], independent of [selectedDateProvider].
 final todayPrayerScheduleProvider = FutureProvider<PrayerSchedule>((ref) async {
+  var disposed = false;
   final sub = PrayerRepositoryImpl.gpsRefreshedController.stream.listen((pos) {
+    if (disposed) return;
     final currentSettings = ref.read(settingsProvider).valueOrNull;
+    var updatedSettings = false;
     if (currentSettings != null &&
         currentSettings.prayerLocationMode == PrayerLocationMode.automatic) {
       final smart = LocationPrayerDefaults.infer(
@@ -65,6 +70,7 @@ final todayPrayerScheduleProvider = FutureProvider<PrayerSchedule>((ref) async {
       );
       if (smart.method != currentSettings.prayerMethod ||
           smart.madhab != currentSettings.asrMadhab) {
+        updatedSettings = true;
         unawaited(
           ref.read(settingsProvider.notifier).updateSettings(
                 currentSettings.copyWith(
@@ -75,13 +81,21 @@ final todayPrayerScheduleProvider = FutureProvider<PrayerSchedule>((ref) async {
         );
       }
     }
-    ref.invalidateSelf();
+    if (!updatedSettings) {
+      ref.invalidateSelf();
+    }
   });
-  ref.onDispose(sub.cancel);
+  ref.onDispose(() {
+    disposed = true;
+    sub.cancel();
+  });
 
-  final settings = await ref.watch(settingsProvider.future);
   final repo = ref.watch(prayerRepositoryProvider);
+  final notificationSvc = ref.read(notificationServiceProvider);
+  final activityRepo = ref.read(activityRepositoryProvider);
+  final settings = await ref.watch(settingsProvider.future);
   final schedule = await repo.getPrayerSchedule(settings, date: DateTime.now());
+  if (disposed) return schedule;
 
   if (settings.prayerLocationMode == PrayerLocationMode.automatic &&
       Hive.isBoxOpen('meta_box')) {
@@ -90,6 +104,7 @@ final todayPrayerScheduleProvider = FutureProvider<PrayerSchedule>((ref) async {
       final gps = PrayerRepositoryImpl.cachedGpsCoordinates();
       if (gps != null) {
         await box.put('auto_method_inferred_v1', '1');
+        if (disposed) return schedule;
         final smart = LocationPrayerDefaults.infer(
           latitude: gps.latitude,
           longitude: gps.longitude,
@@ -109,6 +124,13 @@ final todayPrayerScheduleProvider = FutureProvider<PrayerSchedule>((ref) async {
     }
   }
 
-  unawaited(_syncNotificationsAfterSchedule(ref, schedule, settings));
+  unawaited(
+    _syncNotificationsAfterSchedule(
+      notificationSvc,
+      activityRepo,
+      schedule,
+      settings,
+    ),
+  );
   return schedule;
 });

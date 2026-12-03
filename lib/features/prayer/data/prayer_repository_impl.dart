@@ -122,7 +122,7 @@ class PrayerRepositoryImpl implements PrayerRepository {
       // First run with no cache: medium accuracy locks reliably indoors
       final position = await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.medium,
-      ).timeout(const Duration(seconds: 12));
+      ).timeout(Duration(seconds: isMobile ? 12 : 3));
       _saveCachedPrayerCoordinates(box, position.latitude, position.longitude);
       return Coordinates(position.latitude, position.longitude);
     } catch (e, st) {

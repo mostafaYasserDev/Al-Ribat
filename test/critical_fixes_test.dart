@@ -495,5 +495,66 @@ void main() {
       knownProjects: const ['حفظ القرآن'],
     );
     expect(withProj.first.projectName, 'حفظ القرآن');
+
+    final friday = SmartTriageService.analyzeOffline('قراءة الكهف كل جمعة');
+    expect(friday.first.repetition, ActivityRepetition.weekly);
+    expect(friday.first.repeatDays, [DateTime.friday]);
+  });
+
+  test('LocationPrayerDefaults.infer handles Dammam and Antalya accurately',
+      () {
+    final dammam = LocationPrayerDefaults.infer(
+      latitude: 26.4207,
+      longitude: 50.0888,
+    );
+    expect(dammam.method, PrayerCalculationMethod.ummAlQura);
+
+    final antalya = LocationPrayerDefaults.infer(
+      latitude: 36.8969,
+      longitude: 30.7133,
+    );
+    expect(antalya.method, PrayerCalculationMethod.muslimWorldLeague);
+    expect(antalya.madhab, AsrMadhab.hanafi);
+  });
+
+  test('ProjectGroupsService renameProjectMeta and deleteProjectMeta clean up',
+      () async {
+    await ProjectGroupsService.saveGroup('مشروع قديم', 'جانب أ', null);
+    await ProjectGroupsService.saveProjectInfo(
+      'مشروع قديم',
+      description: 'وصف',
+    );
+    await ProjectGroupsService.renameProjectMeta('مشروع قديم', 'مشروع جديد');
+    expect(ProjectGroupsService.getGroups('مشروع قديم'), isEmpty);
+    expect(ProjectGroupsService.getGroups('مشروع جديد').length, 1);
+    expect(
+        ProjectGroupsService.getProjectInfo('مشروع جديد')?.description, 'وصف');
+
+    await ProjectGroupsService.deleteProjectMeta('مشروع جديد');
+    expect(ProjectGroupsService.getGroups('مشروع جديد'), isEmpty);
+    expect(ProjectGroupsService.getProjectInfo('مشروع جديد'), isNull);
+  });
+
+  test('BackupExportService exports and restores brain_dump_v1', () async {
+    final meta = Hive.box<String>('meta_box');
+    await meta.put(
+      'brain_dump_v1',
+      jsonEncode([
+        {
+          'id': 'bd_1',
+          'rawText': 'فكرة سريعة',
+          'createdAt': '2026-12-03T10:00:00.000',
+        },
+      ]),
+    );
+    final jsonStr = await BackupExportService.buildJsonString();
+    expect(jsonStr.contains('فكرة سريعة'), true);
+
+    await meta.delete('brain_dump_v1');
+    await BackupExportService.restoreFromJsonString(
+      jsonStr,
+      mode: BackupRestoreMode.replace,
+    );
+    expect(meta.get('brain_dump_v1')?.contains('فكرة سريعة'), true);
   });
 }

@@ -66,100 +66,99 @@ class HomeDatePill extends StatelessWidget {
         ? accentColor.withValues(alpha: isDark ? 0.42 : 0.35)
         : colorScheme.onSurface.withValues(alpha: isDark ? 0.09 : 0.07);
 
-    final pillKey = GlobalKey();
-
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Center(
-          child: AnimatedContainer(
-            key: pillKey,
-            duration: const Duration(milliseconds: 220),
-            curve: Curves.easeOutCubic,
-            decoration: BoxDecoration(
-              color: pillBg,
-              borderRadius: BorderRadius.circular(22),
-              border: Border.all(
-                color: pillBorder,
-                width: (isPast || isFuture) ? 1.0 : 0.7,
-              ),
-              boxShadow: isDark
-                  ? null
-                  : [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.025),
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
-                      ),
-                    ],
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _NavArrowButton(
-                  icon: Icons.chevron_right_rounded,
-                  tooltip: 'اليوم السابق',
-                  onTap: () {
-                    HapticFeedback.selectionClick();
-                    onPreviousDay();
-                  },
+          child: Builder(
+            builder: (pillCtx) => AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutCubic,
+              decoration: BoxDecoration(
+                color: pillBg,
+                borderRadius: BorderRadius.circular(22),
+                border: Border.all(
+                  color: pillBorder,
+                  width: (isPast || isFuture) ? 1.0 : 0.7,
                 ),
-                GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () {
-                    HapticFeedback.lightImpact();
-                    onPickDate(pillKey.currentContext ?? context);
-                  },
-                  child: Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          leadingIcon,
-                          size: 15,
-                          color: accentColor,
-                        ),
-                        const SizedBox(width: 7),
-                        AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 200),
-                          transitionBuilder: (child, anim) => FadeTransition(
-                            opacity: anim,
-                            child: SlideTransition(
-                              position: Tween<Offset>(
-                                begin: const Offset(0, 0.12),
-                                end: Offset.zero,
-                              ).animate(anim),
-                              child: child,
-                            ),
-                          ),
-                          child: Text(
-                            DateFormat('EEEE · d MMMM yyyy', 'ar')
-                                .format(selectedDate),
-                            key: ValueKey(
-                              '${selectedDate.year}-${selectedDate.month}-${selectedDate.day}',
-                            ),
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 13.5,
-                            ),
-                          ),
+                boxShadow: isDark
+                    ? null
+                    : [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.025),
+                          blurRadius: 8,
+                          offset: const Offset(0, 2),
                         ),
                       ],
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _NavArrowButton(
+                    icon: Icons.chevron_right_rounded,
+                    tooltip: 'اليوم السابق',
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      onPreviousDay();
+                    },
+                  ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      HapticFeedback.lightImpact();
+                      onPickDate(pillCtx);
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 6),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            leadingIcon,
+                            size: 15,
+                            color: accentColor,
+                          ),
+                          const SizedBox(width: 7),
+                          AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 200),
+                            transitionBuilder: (child, anim) => FadeTransition(
+                              opacity: anim,
+                              child: SlideTransition(
+                                position: Tween<Offset>(
+                                  begin: const Offset(0, 0.12),
+                                  end: Offset.zero,
+                                ).animate(anim),
+                                child: child,
+                              ),
+                            ),
+                            child: Text(
+                              DateFormat('EEEE · d MMMM yyyy', 'ar')
+                                  .format(selectedDate),
+                              key: ValueKey(
+                                '${selectedDate.year}-${selectedDate.month}-${selectedDate.day}',
+                              ),
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13.5,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                _NavArrowButton(
-                  icon: Icons.chevron_left_rounded,
-                  tooltip: 'اليوم التالي',
-                  onTap: () {
-                    HapticFeedback.selectionClick();
-                    onNextDay();
-                  },
-                ),
-              ],
+                  _NavArrowButton(
+                    icon: Icons.chevron_left_rounded,
+                    tooltip: 'اليوم التالي',
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      onNextDay();
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
         ),

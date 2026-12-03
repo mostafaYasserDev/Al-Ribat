@@ -303,142 +303,141 @@ class ActivityActionTile extends StatelessWidget {
     final iconColor =
         AppIcons.parseColor(activity.colorHex) ?? colorScheme.primary;
 
-    final moreKey = GlobalKey();
-    void openPopover() {
-      _showDetailsPopover(moreKey.currentContext ?? context, context);
-    }
-
-    return InkWell(
-      onTap: openPopover,
-      borderRadius: BorderRadius.circular(16),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-        child: Row(
-          children: [
-            InkWell(
-              onTap: () => _handleToggleDoneDirect(context),
-              borderRadius: BorderRadius.circular(20),
-              child: Padding(
-                padding: const EdgeInsets.all(6),
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 250),
-                  transitionBuilder: (child, anim) =>
-                      ScaleTransition(scale: anim, child: child),
-                  child: isDone
-                      ? const Icon(
-                          Icons.check_circle_rounded,
-                          key: ValueKey('done'),
-                          color: Colors.green,
-                          size: 24,
-                        )
-                      : (isSkipped
-                          ? const Icon(
-                              Icons.skip_next_rounded,
-                              key: ValueKey('skipped'),
-                              color: Colors.orange,
-                              size: 24,
-                            )
-                          : Icon(
-                              Icons.circle_outlined,
-                              key: const ValueKey('pending'),
-                              color: colorScheme.outline,
-                              size: 24,
-                            )),
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            if (activity.iconName != null) ...[
-              Container(
-                width: 34,
-                height: 34,
-                decoration: BoxDecoration(
-                  color: iconColor.withValues(alpha: 0.15),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  AppIcons.getIconData(activity.iconName),
-                  size: 18,
-                  color: iconColor,
-                ),
-              ),
-              const SizedBox(width: 10),
-            ],
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  AnimatedDefaultTextStyle(
-                    duration: const Duration(milliseconds: 200),
-                    style: (theme.textTheme.titleMedium ?? const TextStyle())
-                        .copyWith(
-                      fontWeight: FontWeight.w600,
-                      decoration: (isDone || isSkipped)
-                          ? TextDecoration.lineThrough
-                          : null,
-                      decorationColor: isSkipped
-                          ? Colors.orange
-                          : (isDone
-                              ? (theme.brightness == Brightness.light
-                                  ? const Color(0xFF374151)
-                                  : const Color(0xFFD1D5DB))
-                              : null),
-                      decorationThickness: 2.3,
-                      color: isSkipped
-                          ? Colors.orange
-                          : (isDone
-                              ? colorScheme.onSurface.withValues(alpha: 0.52)
-                              : (titleColor ?? colorScheme.onSurface)),
-                    ),
-                    child: Text(activity.title),
+    return Builder(
+      builder: (tileCtx) => InkWell(
+        onTap: () => _showDetailsPopover(tileCtx, context),
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          child: Row(
+            children: [
+              InkWell(
+                onTap: () => _handleToggleDoneDirect(context),
+                borderRadius: BorderRadius.circular(20),
+                child: Padding(
+                  padding: const EdgeInsets.all(6),
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 250),
+                    transitionBuilder: (child, anim) =>
+                        ScaleTransition(scale: anim, child: child),
+                    child: isDone
+                        ? const Icon(
+                            Icons.check_circle_rounded,
+                            key: ValueKey('done'),
+                            color: Colors.green,
+                            size: 24,
+                          )
+                        : (isSkipped
+                            ? const Icon(
+                                Icons.skip_next_rounded,
+                                key: ValueKey('skipped'),
+                                color: Colors.orange,
+                                size: 24,
+                              )
+                            : Icon(
+                                Icons.circle_outlined,
+                                key: const ValueKey('pending'),
+                                color: colorScheme.outline,
+                                size: 24,
+                              )),
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    _buildSubtitle(context),
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: isInsideGradientCard &&
-                              theme.brightness != Brightness.light
-                          ? const Color(0xFFD0D7DE)
-                          : colorScheme.onSurfaceVariant,
-                      fontSize: 11,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const SizedBox(width: 8),
+              if (activity.iconName != null) ...[
+                Container(
+                  width: 34,
+                  height: 34,
+                  decoration: BoxDecoration(
+                    color: iconColor.withValues(alpha: 0.15),
+                    shape: BoxShape.circle,
                   ),
-                  if (activity.isMeasurable && activity.targetGoal != null) ...[
-                    const SizedBox(height: 6),
-                    _buildProgressBar(context),
-                  ],
-                ],
-              ),
-            ),
-            if (activity.isMeasurable)
-              IconButton(
-                icon: const Icon(Icons.add_circle_outline, size: 22),
-                tooltip: 'إضافة تقدم',
-                color: colorScheme.primary,
-                onPressed: () => _showAddProgressDialog(context),
-              ),
-            GestureDetector(
-              key: moreKey,
-              behavior: HitTestBehavior.opaque,
-              onTap: () {
-                _showDetailsPopover(moreKey.currentContext ?? context, context);
-              },
-              child: SizedBox(
-                width: 32,
-                height: 32,
-                child: Center(
                   child: Icon(
-                    Icons.more_horiz_rounded,
-                    size: 19,
-                    color: colorScheme.onSurface.withValues(alpha: 0.5),
+                    AppIcons.getIconData(activity.iconName),
+                    size: 18,
+                    color: iconColor,
+                  ),
+                ),
+                const SizedBox(width: 10),
+              ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AnimatedDefaultTextStyle(
+                      duration: const Duration(milliseconds: 200),
+                      style: (theme.textTheme.titleMedium ?? const TextStyle())
+                          .copyWith(
+                        fontWeight: FontWeight.w600,
+                        decoration: (isDone || isSkipped)
+                            ? TextDecoration.lineThrough
+                            : null,
+                        decorationColor: isSkipped
+                            ? Colors.orange
+                            : (isDone
+                                ? (theme.brightness == Brightness.light
+                                    ? const Color(0xFF374151)
+                                    : const Color(0xFFD1D5DB))
+                                : null),
+                        decorationThickness: 2.3,
+                        color: isSkipped
+                            ? Colors.orange
+                            : (isDone
+                                ? colorScheme.onSurface.withValues(alpha: 0.52)
+                                : (titleColor ?? colorScheme.onSurface)),
+                      ),
+                      child: Text(activity.title),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      _buildSubtitle(context),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: isInsideGradientCard &&
+                                theme.brightness != Brightness.light
+                            ? const Color(0xFFD0D7DE)
+                            : colorScheme.onSurfaceVariant,
+                        fontSize: 11,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    if (activity.isMeasurable &&
+                        activity.targetGoal != null) ...[
+                      const SizedBox(height: 6),
+                      _buildProgressBar(context),
+                    ],
+                  ],
+                ),
+              ),
+              if (activity.isMeasurable)
+                IconButton(
+                  icon: const Icon(Icons.add_circle_outline, size: 22),
+                  tooltip: 'إضافة تقدم',
+                  color: colorScheme.primary,
+                  onPressed: () => _showAddProgressDialog(context),
+                ),
+              Builder(
+                builder: (moreCtx) => GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    _showDetailsPopover(moreCtx, context);
+                  },
+                  child: SizedBox(
+                    width: 32,
+                    height: 32,
+                    child: Center(
+                      child: Icon(
+                        Icons.more_horiz_rounded,
+                        size: 19,
+                        color: colorScheme.onSurface.withValues(alpha: 0.5),
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

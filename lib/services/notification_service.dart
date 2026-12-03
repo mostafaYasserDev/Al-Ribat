@@ -275,27 +275,9 @@ Future<void> _ensureNotificationPermission(NotificationService service) async {
   if (!NotificationService._notificationsSupported) return;
   if (Platform.isAndroid) {
     try {
-      final android = service._plugin.resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>();
-      await android?.requestNotificationsPermission();
-    } catch (e, st) {
-      reportError('NotificationService.androidRequestNotifications', e, st);
-    }
-    try {
-      final status = await Permission.notification.status;
-      if (!status.isGranted) {
-        await Permission.notification.request();
-      }
+      await Permission.notification.status;
     } catch (e, st) {
       reportError('NotificationService.permissionNotification', e, st);
-    }
-  } else if (Platform.isIOS) {
-    try {
-      final ios = service._plugin.resolvePlatformSpecificImplementation<
-          IOSFlutterLocalNotificationsPlugin>();
-      await ios?.requestPermissions(alert: true, badge: true, sound: true);
-    } catch (e, st) {
-      reportError('NotificationService.iosRequestPermissions', e, st);
     }
   }
 }
@@ -320,12 +302,12 @@ tz.TZDateTime _nextDartWeekdayOccurrence(
 ) {
   final now = tz.TZDateTime.now(tz.local);
   for (var add = 0; add < 14; add++) {
-    final base = now.add(Duration(days: add));
+    final cal = DateTime(now.year, now.month, now.day + add);
     final t = tz.TZDateTime(
       tz.local,
-      base.year,
-      base.month,
-      base.day,
+      cal.year,
+      cal.month,
+      cal.day,
       hour,
       minute,
     );
@@ -333,7 +315,8 @@ tz.TZDateTime _nextDartWeekdayOccurrence(
       return t;
     }
   }
-  return now.add(const Duration(days: 1));
+  return tz.TZDateTime(
+      tz.local, now.year, now.month, now.day + 1, hour, minute);
 }
 
 Future<void> _zonedScheduleWithFallback({
@@ -384,7 +367,7 @@ Future<void> _schedulePrayerNotifications(
   if (!NotificationService._notificationsSupported) return;
   await service._ready;
   if (!settings.notificationsEnabled) {
-    await service._plugin.cancelAll();
+    await _cancelPendingWhere(service, (id) => id >= 1 && id < 200);
     return;
   }
   await _ensureNotificationPermission(service);
@@ -554,6 +537,7 @@ Future<void> _scheduleActivityNotifications(
         nid,
         bodyText,
         activityDetails,
+        todayStr,
       );
     } else if (act.repetition == ActivityRepetition.daily) {
       nid = await _scheduleDailyActivity(
@@ -591,14 +575,28 @@ Future<int> _scheduleWeeklyActivity(
   int nid,
   String bodyText,
   NotificationDetails activityDetails,
+  String todayStr,
 ) async {
+  final now = tz.TZDateTime.now(tz.local);
   for (final wd in act.repeatDays) {
     if (nid >= 9899) break;
-    final when = _nextDartWeekdayOccurrence(
+    var when = _nextDartWeekdayOccurrence(
       act.reminderHour!,
       act.reminderMinute!,
       wd,
     );
+    final isSameDay =
+        when.year == now.year && when.month == now.month && when.day == now.day;
+    if (isSameDay && (act.isDoneOn(todayStr) || act.isSkippedOn(todayStr))) {
+      when = tz.TZDateTime(
+        tz.local,
+        when.year,
+        when.month,
+        when.day + 7,
+        act.reminderHour!,
+        act.reminderMinute!,
+      );
+    }
     try {
       await _zonedScheduleWithFallback(
         service: service,
@@ -637,7 +635,14 @@ Future<int> _scheduleDailyActivity(
   if (!when.isAfter(now) ||
       act.isDoneOn(todayStr) ||
       act.isSkippedOn(todayStr)) {
-    when = when.add(const Duration(days: 1));
+    when = tz.TZDateTime(
+      tz.local,
+      when.year,
+      when.month,
+      when.day + 1,
+      act.reminderHour!,
+      act.reminderMinute!,
+    );
   }
   try {
     await _zonedScheduleWithFallback(

@@ -67,6 +67,12 @@ class HomeScreenState extends ConsumerState<HomeScreen>
       if (now.year != _lastTickDay.year ||
           now.month != _lastTickDay.month ||
           now.day != _lastTickDay.day) {
+        final curSelected = ref.read(selectedDateProvider);
+        if (curSelected.year == _lastTickDay.year &&
+            curSelected.month == _lastTickDay.month &&
+            curSelected.day == _lastTickDay.day) {
+          ref.read(selectedDateProvider.notifier).state = now;
+        }
         _lastTickDay = now;
         ref.invalidate(todayPrayerScheduleProvider);
         ref.invalidate(prayerScheduleProvider);
@@ -91,6 +97,7 @@ class HomeScreenState extends ConsumerState<HomeScreen>
   }
 
   Future<void> _refreshData() async {
+    if (!mounted) return;
     setState(() => _syncTurns += 1.0);
     ref.invalidate(todayPrayerScheduleProvider);
     ref.invalidate(prayerScheduleProvider);

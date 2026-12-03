@@ -190,7 +190,7 @@ class _ReflectionEditorScreenState
   }
 
   Future<void> _deleteAndExit() async {
-    final existing = widget.entry;
+    final existing = _savedEntry ?? widget.entry;
     if (existing == null) return;
     final confirmed = await ReflectionDialogs.confirmDelete(context);
     if (!confirmed || !mounted) return;
@@ -342,6 +342,7 @@ class _ReflectionEditorScreenState
                         onTap: () {
                           HapticFeedback.selectionClick();
                           setState(() => _isPinned = !_isPinned);
+                          _persistNow();
                         },
                         child: Padding(
                           padding: const EdgeInsets.all(8),

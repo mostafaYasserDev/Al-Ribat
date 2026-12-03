@@ -55,7 +55,15 @@ StatsSnapshot buildStatsSnapshot(Ref ref) {
           actSkips++;
         } else {
           weekly++;
-          final dayIndex = normalizedHistory.difference(weekStart).inDays;
+          final dayIndex = DateTime.utc(
+            normalizedHistory.year,
+            normalizedHistory.month,
+            normalizedHistory.day,
+          )
+              .difference(
+                DateTime.utc(weekStart.year, weekStart.month, weekStart.day),
+              )
+              .inDays;
           if (dayIndex >= 0 && dayIndex < 7) {
             weeklyDailyCounts[dayIndex]++;
           }
@@ -76,15 +84,25 @@ StatsSnapshot buildStatsSnapshot(Ref ref) {
     }
 
     // Accurate weekly commitment: compare due days from Saturday..today vs done
-    for (var d = weekStart;
-        !d.isAfter(today);
-        d = d.add(const Duration(days: 1))) {
-      if (!activityVisibleOnDate(act, d)) continue;
-      final dateStr = DateFormat('yyyy-MM-dd').format(d);
-      if (act.isSkippedOn(dateStr)) continue;
-      totalDueThisWeek++;
-      if (act.isDoneOn(dateStr)) {
-        totalDoneThisWeek++;
+    if (act.repetition == ActivityRepetition.open) {
+      final todayStr = DateFormat('yyyy-MM-dd').format(today);
+      if (activityVisibleOnDate(act, today) && !act.isSkippedOn(todayStr)) {
+        totalDueThisWeek++;
+        if (act.isDoneOn(todayStr) || act.historyDates.isNotEmpty) {
+          totalDoneThisWeek++;
+        }
+      }
+    } else {
+      for (var d = weekStart;
+          !d.isAfter(today);
+          d = DateTime(d.year, d.month, d.day + 1)) {
+        if (!activityVisibleOnDate(act, d)) continue;
+        final dateStr = DateFormat('yyyy-MM-dd').format(d);
+        if (act.isSkippedOn(dateStr)) continue;
+        totalDueThisWeek++;
+        if (act.isDoneOn(dateStr)) {
+          totalDoneThisWeek++;
+        }
       }
     }
 
@@ -107,7 +125,13 @@ StatsSnapshot buildStatsSnapshot(Ref ref) {
       workSessions.where((e) => !e.startedAt.isBefore(weekStart)).toList();
   final workSessionsThisWeek = wsWeek.where((e) => e.completed).length;
   final focusMinutesThisWeek = wsWeek.where((e) => e.completed).fold<int>(
-      0, (a, b) => a + b.actualMinutes.clamp(0, b.plannedMinutes + 5));
+        0,
+        (a, b) =>
+            a +
+            (b.plannedMinutes > 0
+                ? b.actualMinutes.clamp(0, b.plannedMinutes + 5)
+                : b.actualMinutes),
+      );
 
   return StatsSnapshot(
     weeklyCompleted: weekly,

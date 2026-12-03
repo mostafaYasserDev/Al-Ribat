@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../application/providers.dart';
 import '../../../core/errors/app_failure.dart';
+import '../../../core/errors/error_reporter.dart';
 import '../data/ai_conversation_hive_repo.dart';
 import '../data/ai_settings_hive_repo.dart';
 import '../data/ai_tool_parser.dart';
@@ -77,11 +78,13 @@ class AiModelDownloadNotifier extends Notifier<AiModelDownloadState> {
   StreamSubscription<ModelDownloadProgress>? _sub;
   bool _cancelled = false;
   bool _paused = false;
+  bool _disposed = false;
   DateTime _lastNotifyAt = DateTime.fromMillisecondsSinceEpoch(0);
 
   @override
   AiModelDownloadState build() {
     ref.onDispose(() {
+      _disposed = true;
       _cancelled = true;
       _sub?.cancel();
     });
@@ -145,6 +148,7 @@ class AiModelDownloadNotifier extends Notifier<AiModelDownloadState> {
               );
           ref.invalidate(downloadedModelsProvider);
           Future.delayed(const Duration(seconds: 4), () {
+            if (_disposed) return;
             if (state.progress.status == ModelDownloadStatus.completed &&
                 state.activeSpec?.id == spec.id) {
               state = const AiModelDownloadState();
@@ -405,8 +409,12 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
       }
     }
     if (targetCall == null) return;
-    await _toolExecutor.execute(ref, targetCall);
-    await _updateActionStatus(messageId, actionId, ToolActionStatus.executed);
+    try {
+      await _toolExecutor.execute(ref, targetCall);
+      await _updateActionStatus(messageId, actionId, ToolActionStatus.executed);
+    } catch (e, st) {
+      reportError('AiChatNotifier.executeProposedAction', e, st);
+    }
   }
 
   Future<void> dismissProposedAction(String messageId, String actionId) async {
@@ -445,10 +453,11 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
     final nextSessions =
         ref.read(aiSessionsProvider).where((s) => s.id != activeId).toList();
     ref.read(aiSessionsProvider.notifier).state = nextSessions;
-    ref.read(aiActiveSessionIdProvider.notifier).state =
-        nextSessions.firstOrNull?.id;
-    await ref.read(aiConversationRepoProvider).saveSessions(nextSessions);
-    await ref.read(aiConversationRepoProvider).clear();
+    final nextActiveId = nextSessions.firstOrNull?.id;
+    ref.read(aiActiveSessionIdProvider.notifier).state = nextActiveId;
+    final repo = ref.read(aiConversationRepoProvider);
+    await repo.saveSessions(nextSessions);
+    await repo.setActiveSessionId(nextActiveId ?? '');
     state = AsyncData(nextSessions.firstOrNull?.messages ?? const []);
   }
 

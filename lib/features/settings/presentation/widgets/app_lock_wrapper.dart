@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:local_auth/local_auth.dart';
 
 import 'package:al_ribat/application/providers.dart';
@@ -21,7 +22,7 @@ class AppLockWrapper extends ConsumerStatefulWidget {
 
 abstract class _AppLockWrapperAuthBase extends ConsumerState<AppLockWrapper>
     with WidgetsBindingObserver, SingleTickerProviderStateMixin {
-  bool _isLocked = false;
+  bool _isLocked = Hive.isBoxOpen('meta_box') && AppSecurity.hasPinSet();
   String _pinInput = '';
   String? _errorText;
   int _cooldownSeconds = 0;
@@ -115,6 +116,9 @@ class _AppLockWrapperState extends _AppLockWrapperAuthBase
 mixin _AppLockWrapperAuth on _AppLockWrapperAuthBase {
   void _checkLock() async {
     final hasPin = AppSecurity.hasPinSet();
+    if (hasPin && !_isLocked) {
+      setState(() => _isLocked = true);
+    }
     try {
       _canCheckBiometrics =
           await auth.canCheckBiometrics || await auth.isDeviceSupported();
@@ -123,12 +127,15 @@ mixin _AppLockWrapperAuth on _AppLockWrapperAuthBase {
     }
 
     if (hasPin) {
-      final settings =
-          ref.read(settingsProvider).valueOrNull ?? AppSettings.defaults;
+      AppSettings settings;
+      try {
+        settings = await ref.read(settingsProvider.future);
+      } catch (_) {
+        settings =
+            ref.read(settingsProvider).valueOrNull ?? AppSettings.defaults;
+      }
+      if (!mounted) return;
       final remaining = AppSecurity.getRemainingLockoutSeconds();
-      setState(() {
-        _isLocked = true;
-      });
       if (remaining > 0) {
         _startCooldown(remaining);
       } else if (_canCheckBiometrics && settings.biometricLockEnabled) {

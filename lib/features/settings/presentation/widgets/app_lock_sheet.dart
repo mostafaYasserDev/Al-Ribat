@@ -141,11 +141,23 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
   Future<void> _savePin(bool hasPin) async {
     setState(() => _errorText = null);
     if (hasPin) {
-      final curr = _currentPinController.text.trim();
-      if (!AppSecurity.verifyPin(curr)) {
-        _showInlineError('الرمز الحالي غير صحيح.');
+      final lockSec = AppSecurity.getRemainingLockoutSeconds();
+      if (lockSec > 0) {
+        _showInlineError('محاولات كثيرة خاطئة. انتظر $lockSec ثانية.');
         return;
       }
+      final curr = _currentPinController.text.trim();
+      if (!AppSecurity.verifyPin(curr)) {
+        await AppSecurity.recordFailedAttempt();
+        final rem = AppSecurity.getRemainingLockoutSeconds();
+        _showInlineError(
+          rem > 0
+              ? 'محاولات كثيرة خاطئة. انتظر $rem ثانية.'
+              : 'الرمز الحالي غير صحيح.',
+        );
+        return;
+      }
+      await AppSecurity.resetFailedAttempts();
     }
 
     final newPin = _newPinController.text.trim();
@@ -174,11 +186,23 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
 
   Future<void> _removePin() async {
     setState(() => _errorText = null);
-    final curr = _currentPinController.text.trim();
-    if (!AppSecurity.verifyPin(curr)) {
-      _showInlineError('الرمز الحالي غير صحيح.');
+    final lockSec = AppSecurity.getRemainingLockoutSeconds();
+    if (lockSec > 0) {
+      _showInlineError('محاولات كثيرة خاطئة. انتظر $lockSec ثانية.');
       return;
     }
+    final curr = _currentPinController.text.trim();
+    if (!AppSecurity.verifyPin(curr)) {
+      await AppSecurity.recordFailedAttempt();
+      final rem = AppSecurity.getRemainingLockoutSeconds();
+      _showInlineError(
+        rem > 0
+            ? 'محاولات كثيرة خاطئة. انتظر $rem ثانية.'
+            : 'الرمز الحالي غير صحيح.',
+      );
+      return;
+    }
+    await AppSecurity.resetFailedAttempts();
     setState(() => _saving = true);
     await AppSecurity.removePin();
     HapticFeedback.mediumImpact();

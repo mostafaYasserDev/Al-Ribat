@@ -49,9 +49,7 @@ class _QuotesSettingsPageState extends ConsumerState<QuotesSettingsPage> {
           settings.copyWith(
             customQuotes: nextList,
             clearPinnedQuote: clearPinned,
-            quoteDisplayMode: clearPinned && nextList.isEmpty
-                ? QuoteDisplayMode.rotating
-                : null,
+            quoteDisplayMode: clearPinned ? QuoteDisplayMode.rotating : null,
           ),
         );
     HapticFeedback.lightImpact();

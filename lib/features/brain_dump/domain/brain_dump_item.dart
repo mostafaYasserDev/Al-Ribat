@@ -37,6 +37,7 @@ class TriageSuggestion {
     this.linkedPrayer,
     this.activityType = ActivityType.independent,
     this.repetition = ActivityRepetition.once,
+    this.repeatDays = const [],
     this.isTomorrow = false,
     this.projectName,
   });
@@ -46,6 +47,7 @@ class TriageSuggestion {
   final PrayerPhase? linkedPrayer;
   final ActivityType activityType;
   final ActivityRepetition repetition;
+  final List<int> repeatDays;
   final bool isTomorrow;
   final String? projectName;
 
@@ -56,6 +58,7 @@ class TriageSuggestion {
     bool clearLinkedPrayer = false,
     ActivityType? activityType,
     ActivityRepetition? repetition,
+    List<int>? repeatDays,
     bool? isTomorrow,
     String? projectName,
     bool clearProjectName = false,
@@ -67,6 +70,7 @@ class TriageSuggestion {
           clearLinkedPrayer ? null : (linkedPrayer ?? this.linkedPrayer),
       activityType: activityType ?? this.activityType,
       repetition: repetition ?? this.repetition,
+      repeatDays: repeatDays ?? this.repeatDays,
       isTomorrow: isTomorrow ?? this.isTomorrow,
       projectName: clearProjectName ? null : (projectName ?? this.projectName),
     );

@@ -122,6 +122,7 @@ class ActivityItem {
     String? endDate,
     ActivityType? type,
     PrayerPhase? linkedPrayer,
+    bool clearLinkedPrayer = false,
     bool? notificationsEnabled,
     int? reminderHour,
     int? reminderMinute,
@@ -149,7 +150,8 @@ class ActivityItem {
       targetDate: targetDate ?? this.targetDate,
       endDate: endDate ?? this.endDate,
       type: type ?? this.type,
-      linkedPrayer: linkedPrayer ?? this.linkedPrayer,
+      linkedPrayer:
+          clearLinkedPrayer ? null : (linkedPrayer ?? this.linkedPrayer),
       notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
       reminderHour: reminderHour ?? this.reminderHour,
       reminderMinute: reminderMinute ?? this.reminderMinute,

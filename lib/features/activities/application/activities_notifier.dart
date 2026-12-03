@@ -9,6 +9,8 @@ import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/core/providers/repository_providers.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/activities/domain/activity_repository.dart';
+import 'package:al_ribat/features/projects/application/projects_provider.dart';
+import 'package:al_ribat/features/projects/data/project_metadata_service.dart';
 import 'package:al_ribat/features/stats/application/streak_provider.dart';
 
 final activitiesProvider =
@@ -67,8 +69,14 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
 
   Future<void> addActivity(ActivityItem activity) async {
     final existing = state.valueOrNull ?? const <ActivityItem>[];
-    await _repository.save(activity);
-    state = AsyncData([...existing, activity]);
+    final nextOrder = existing.isEmpty
+        ? 0
+        : existing.map((e) => e.orderIndex).reduce((a, b) => a > b ? a : b) + 1;
+    final toSave = activity.orderIndex == 0 && existing.isNotEmpty
+        ? activity.copyWith(orderIndex: nextOrder)
+        : activity;
+    await _repository.save(toSave);
+    state = AsyncData([...existing, toSave]);
     await _syncActivityNotifications();
   }
 
@@ -97,21 +105,26 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
     final oldIndex = list.indexWhere((e) => e.id == movedActivity.id);
     if (oldIndex == -1) return;
     list.removeAt(oldIndex);
-    list.insert(newIndex, movedActivity);
+    final safeIndex = newIndex.clamp(0, list.length);
+    list.insert(safeIndex, movedActivity);
 
-    await _repository.reorder(list);
-    final all = state.valueOrNull ?? const <ActivityItem>[];
-
-    final updatedMap = {for (var i = 0; i < list.length; i++) list[i].id: i};
-    final updatedAll = all.map((e) {
-      if (updatedMap.containsKey(e.id)) {
-        return e.copyWith(orderIndex: updatedMap[e.id]);
+    final all = List<ActivityItem>.from(
+      state.valueOrNull ?? const <ActivityItem>[],
+    );
+    final sourceIds = {for (final s in source) s.id};
+    final slots = <int>[];
+    for (var i = 0; i < all.length; i++) {
+      if (sourceIds.contains(all[i].id)) {
+        slots.add(i);
       }
-      return e;
-    }).toList();
+    }
+    for (var i = 0; i < slots.length && i < list.length; i++) {
+      all[slots[i]] = list[i].copyWith(orderIndex: slots[i]);
+    }
 
-    updatedAll.sort((a, b) => a.orderIndex.compareTo(b.orderIndex));
-    state = AsyncData(updatedAll);
+    await _repository.reorder(all);
+    all.sort((a, b) => a.orderIndex.compareTo(b.orderIndex));
+    state = AsyncData(all);
     await _syncActivityNotifications();
   }
 
@@ -227,14 +240,16 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
     final existing = state.valueOrNull ?? const <ActivityItem>[];
     final updated = <ActivityItem>[];
     for (final act in existing) {
-      if (act.projectName == oldName) {
-        final u = act.copyWith(projectName: newName);
+      if (act.projectName?.trim() == oldName.trim()) {
+        final u = act.copyWith(projectName: newName.trim());
         await _repository.save(u);
         updated.add(u);
       } else {
         updated.add(act);
       }
     }
+    await ProjectGroupsService.renameProjectMeta(oldName, newName.trim());
+    ref.read(projectsMetadataRevisionProvider.notifier).state++;
     state = AsyncData(updated);
     await _syncActivityNotifications();
   }
@@ -247,17 +262,19 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
     final existing = state.valueOrNull ?? const <ActivityItem>[];
     if (deleteActivities) {
       for (final act in existing) {
-        if (act.projectName == projectName) {
+        if (act.projectName?.trim() == projectName.trim()) {
           await _repository.delete(act.id);
         }
       }
       state = AsyncData(
-        existing.where((a) => a.projectName != projectName).toList(),
+        existing
+            .where((a) => a.projectName?.trim() != projectName.trim())
+            .toList(),
       );
     } else {
       final updated = <ActivityItem>[];
       for (final act in existing) {
-        if (act.projectName == projectName) {
+        if (act.projectName?.trim() == projectName.trim()) {
           final u = act.copyWith(clearProjectName: true, clearGroupName: true);
           await _repository.save(u);
           updated.add(u);
@@ -267,6 +284,8 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
       }
       state = AsyncData(updated);
     }
+    await ProjectGroupsService.deleteProjectMeta(projectName);
+    ref.read(projectsMetadataRevisionProvider.notifier).state++;
     await _syncActivityNotifications();
   }
 
