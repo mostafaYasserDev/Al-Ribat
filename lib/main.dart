@@ -13,6 +13,11 @@ import 'services/focus_foreground_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await launchAlRibatApp();
+}
+
+/// Shared app launch sequence after a [WidgetsBinding] has been initialized.
+Future<void> launchAlRibatApp() async {
   FlutterForegroundTask.initCommunicationPort();
   await bootstrap();
   runApp(const ProviderScope(child: AlRibatApp()));
