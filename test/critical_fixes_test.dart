@@ -557,4 +557,28 @@ void main() {
     );
     expect(meta.get('brain_dump_v1')?.contains('فكرة سريعة'), true);
   });
+
+  test(
+      'BackupExportService preserves existing data when settings JSON is invalid',
+      () async {
+    final activitiesBox = Hive.box<String>('activities_box');
+    await activitiesBox.put('keep_act', '{"id":"keep_act","title":"نشاط مهم"}');
+
+    final badBackup = jsonEncode({
+      'schemaVersion': 2,
+      'activities': <String, String>{},
+      'reflections': <String, String>{},
+      'workSessions': <String, String>{},
+      'settings': '{not valid json',
+    });
+
+    await expectLater(
+      BackupExportService.restoreFromJsonString(
+        badBackup,
+        mode: BackupRestoreMode.replace,
+      ),
+      throwsA(anything),
+    );
+    expect(activitiesBox.get('keep_act'), isNotNull);
+  });
 }

@@ -219,6 +219,18 @@ class FocusCountdownTaskHandler extends TaskHandler {
   Future<void> onDestroy(DateTime timestamp, bool isTimeout) async {}
 
   Future<void> _handleButton(String id) async {
+    while (_busy) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+    _busy = true;
+    try {
+      await _handleButtonLocked(id);
+    } finally {
+      _busy = false;
+    }
+  }
+
+  Future<void> _handleButtonLocked(String id) async {
     final sp = await SharedPreferences.getInstance();
     await _ensureLoaded(sp, forceReload: true);
 
@@ -320,13 +332,9 @@ class FocusCountdownTaskHandler extends TaskHandler {
     _busy = true;
     try {
       final sp = await SharedPreferences.getInstance();
-      await _ensureLoaded(sp);
-
-      // Sync pause/resume state written from the main isolate if needed.
-      final diskPaused = sp.getBool(FocusForegroundPrefs.paused);
-      if (diskPaused != null && diskPaused != _isPaused) {
-        await _ensureLoaded(sp, forceReload: true);
-      }
+      // Always reload SharedPreferences in the background isolate so main-isolate
+      // updates (pause/resume/linked activity/title) are never missed.
+      await _ensureLoaded(sp, forceReload: true);
 
       if (_isPaused) {
         final rem = _pausedRemainSec;

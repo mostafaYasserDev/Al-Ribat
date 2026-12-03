@@ -26,6 +26,7 @@ class NotificationService {
   final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();
   late final Future<void> _ready;
+  Future<void> _activityScheduleQueue = Future<void>.value();
 
   /// التنبيهات مدعومة على المنصّات المحمولة فقط؛ معاينة سطح المكتب تتجاهلها
   /// بهدوء حتى تبقى الشاشات قابلة للعرض والتجربة.
@@ -52,8 +53,13 @@ class NotificationService {
   Future<void> scheduleActivityNotifications(
     List<ActivityItem> activities,
     AppSettings settings,
-  ) =>
-      _scheduleActivityNotifications(this, activities, settings);
+  ) {
+    final next = _activityScheduleQueue.then(
+      (_) => _scheduleActivityNotifications(this, activities, settings),
+    );
+    _activityScheduleQueue = next.catchError((_) {});
+    return next;
+  }
 
   Future<void> showFocusSessionComplete({
     required String sessionTitle,
@@ -564,6 +570,7 @@ Future<void> _scheduleActivityNotifications(
         nid,
         bodyText,
         activityDetails,
+        todayStr,
       );
     }
   }
@@ -736,16 +743,30 @@ Future<int> _scheduleMonthlyActivity(
   int nid,
   String bodyText,
   NotificationDetails activityDetails,
+  String todayStr,
 ) async {
   final tzNow = tz.TZDateTime.now(tz.local);
+  final doneOrSkippedToday =
+      act.isDoneOn(todayStr) || act.isSkippedOn(todayStr);
   for (final day in act.repeatDays) {
     if (nid >= 9899) break;
-    final when = _nextMonthlyOccurrence(
+    var when = _nextMonthlyOccurrence(
       tzNow,
       day,
       act.reminderHour!,
       act.reminderMinute!,
     );
+    final isSameDay = when.year == tzNow.year &&
+        when.month == tzNow.month &&
+        when.day == tzNow.day;
+    if (isSameDay && doneOrSkippedToday) {
+      when = _nextMonthlyOccurrence(
+        tz.TZDateTime(tz.local, tzNow.year, tzNow.month, tzNow.day, 23, 59, 59),
+        day,
+        act.reminderHour!,
+        act.reminderMinute!,
+      );
+    }
     try {
       await _zonedScheduleWithFallback(
         service: service,

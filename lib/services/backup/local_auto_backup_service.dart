@@ -193,8 +193,16 @@ abstract final class LocalAutoBackupService {
     if (_suspended || !statusNotifier.value.enabled) return;
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 400), () {
-      unawaited(writeNow());
+      unawaited(_writeSafely());
     });
+  }
+
+  /// Background-safe wrapper for [writeNow]; errors are already reported and
+  /// stored in [statusNotifier] inside [writeNow].
+  static Future<void> _writeSafely() async {
+    try {
+      await writeNow();
+    } catch (_) {}
   }
 
   static Future<String> writeNow() async {
@@ -235,7 +243,7 @@ abstract final class LocalAutoBackupService {
       _writing = false;
       if (_pendingWrite) {
         _pendingWrite = false;
-        unawaited(writeNow());
+        unawaited(_writeSafely());
       }
     }
   }

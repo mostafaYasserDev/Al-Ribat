@@ -35,13 +35,21 @@ Future<void> openAiSecretsBox(
   final store = keyStore ?? FlutterSecureKeyStore();
 
   String? encodedKey;
+  var readFailed = false;
   try {
     encodedKey = await store.read(keyName);
   } catch (e, st) {
+    readFailed = true;
     reportError('openAiSecretsBox.read', e, st);
   }
 
   final legacyKey = metaBox.get(keyName);
+  if (readFailed && (legacyKey == null || legacyKey.isEmpty)) {
+    // Do not generate a replacement key or delete ai_secrets_box on transient
+    // secure-storage read failures; leave the box closed so secrets remain intact.
+    return;
+  }
+
   if ((encodedKey == null || encodedKey.isEmpty) &&
       legacyKey != null &&
       legacyKey.isNotEmpty) {
@@ -75,8 +83,9 @@ Future<void> openAiSecretsBox(
     try {
       await store.write(keyName, encoded);
     } catch (e, st) {
+      // Never fall back to storing the encryption key in plaintext in meta_box.
       reportError('openAiSecretsBox.write', e, st);
-      await metaBox.put(keyName, encoded);
+      return;
     }
   }
 
@@ -87,14 +96,15 @@ Future<void> openAiSecretsBox(
     );
   } catch (e, st) {
     reportError('openAiSecretsBox.openCorrupted', e, st);
-    await Hive.deleteBoxFromDisk('ai_secrets_box');
     final freshKey = Hive.generateSecureKey();
     final encoded = base64UrlEncode(freshKey);
     try {
       await store.write(keyName, encoded);
-    } catch (_) {
-      await metaBox.put(keyName, encoded);
+    } catch (writeErr, writeSt) {
+      reportError('openAiSecretsBox.writeFresh', writeErr, writeSt);
+      return;
     }
+    await Hive.deleteBoxFromDisk('ai_secrets_box');
     await Hive.openBox<String>(
       'ai_secrets_box',
       encryptionCipher: HiveAesCipher(freshKey),

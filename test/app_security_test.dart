@@ -8,13 +8,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 
 class _InMemoryKeyStore implements SecureKeyStore {
+  _InMemoryKeyStore({this.throwOnRead = false, this.throwOnWrite = false});
+
   final Map<String, String> data = {};
+  final bool throwOnRead;
+  final bool throwOnWrite;
 
   @override
-  Future<String?> read(String key) async => data[key];
+  Future<String?> read(String key) async {
+    if (throwOnRead) throw StateError('transient read error');
+    return data[key];
+  }
 
   @override
   Future<void> write(String key, String value) async {
+    if (throwOnWrite) throw StateError('write error');
     data[key] = value;
   }
 }
@@ -110,5 +118,34 @@ void main() {
 
     await Hive.box<String>('ai_secrets_box').close();
     await Hive.deleteBoxFromDisk('ai_secrets_box');
+  });
+
+  test('openAiSecretsBox does not delete box on transient read error',
+      () async {
+    final store = _InMemoryKeyStore();
+    await openAiSecretsBox(box, keyStore: store);
+    await Hive.box<String>('ai_secrets_box').put('secret', 'keep_me');
+    await Hive.box<String>('ai_secrets_box').close();
+
+    final failingReadStore = _InMemoryKeyStore(throwOnRead: true)
+      ..data.addAll(store.data);
+    await openAiSecretsBox(box, keyStore: failingReadStore);
+    expect(Hive.isBoxOpen('ai_secrets_box'), false);
+
+    // Reopen with working store: data must still be intact.
+    await openAiSecretsBox(box, keyStore: store);
+    expect(Hive.box<String>('ai_secrets_box').get('secret'), 'keep_me');
+
+    await Hive.box<String>('ai_secrets_box').close();
+    await Hive.deleteBoxFromDisk('ai_secrets_box');
+  });
+
+  test('openAiSecretsBox never writes plaintext key to meta_box on write error',
+      () async {
+    final failingWriteStore = _InMemoryKeyStore(throwOnWrite: true);
+    await openAiSecretsBox(box, keyStore: failingWriteStore);
+
+    expect(Hive.isBoxOpen('ai_secrets_box'), false);
+    expect(box.get('ai_secrets_cipher_key_v1'), isNull);
   });
 }
