@@ -313,7 +313,7 @@ class _ReflectionEditorScreenState
         await _saveAndExit();
       },
       child: Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: Directionality.of(context),
         child: Scaffold(
           backgroundColor: bgColor,
           appBar: AppBar(

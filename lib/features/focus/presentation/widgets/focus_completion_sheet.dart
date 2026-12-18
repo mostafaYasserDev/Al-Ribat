@@ -97,7 +97,7 @@ class _FocusCompletionSheetState extends ConsumerState<FocusCompletionSheet> {
     final durationLabel = FocusTimeFormatter.formatSecondsReadable(actualSec);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Stack(
         alignment: Alignment.topCenter,
         children: [

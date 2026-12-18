@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
@@ -207,7 +208,7 @@ class _FocusSessionsScreenState extends ConsumerState<FocusSessionsScreen> {
     }
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         body: CustomScrollView(
           physics: const BouncingScrollPhysics(
@@ -248,7 +249,7 @@ class _FocusSessionsScreenState extends ConsumerState<FocusSessionsScreen> {
                 ),
                 centerTitle: false,
                 title: Text(
-                  'التركيز والرباط',
+                  AppLocalizations.of(context).navFocus,
                   style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),

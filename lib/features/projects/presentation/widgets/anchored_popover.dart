@@ -30,7 +30,7 @@ Future<T?> showAnchoredPopover<T>(
       barrierColor: Colors.black.withValues(alpha: 0.35),
       transitionDuration: const Duration(milliseconds: 220),
       pageBuilder: (ctx, _, __) => Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: Directionality.of(anchorContext),
         child: Center(child: builder(ctx)),
       ),
       transitionBuilder: (ctx, anim, _, child) => BackdropFilter(
@@ -180,7 +180,7 @@ class _AnchoredPopoverOverlay extends StatelessWidget {
                         ),
                         clipBehavior: Clip.antiAlias,
                         child: Directionality(
-                          textDirection: TextDirection.rtl,
+                          textDirection: Directionality.of(context),
                           child: SingleChildScrollView(
                             physics: const BouncingScrollPhysics(),
                             child: child,

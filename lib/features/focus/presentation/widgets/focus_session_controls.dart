@@ -15,7 +15,7 @@ Future<FinishSessionAction?> showFinishSessionSheet(BuildContext context) {
     backgroundColor: Colors.transparent,
     useSafeArea: true,
     builder: (ctx) => Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
         child: Material(

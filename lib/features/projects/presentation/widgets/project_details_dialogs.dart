@@ -142,7 +142,7 @@ class _AddGroupDialogBodyState extends State<_AddGroupDialogBody> {
         (isDark ? const Color(0xFF111B2E) : Colors.white);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Center(
         child: Padding(
           padding: EdgeInsets.fromLTRB(
@@ -334,7 +334,7 @@ class _RenameProjectDialogBodyState extends State<_RenameProjectDialogBody> {
         (isDark ? const Color(0xFF111B2E) : Colors.white);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Center(
         child: Padding(
           padding: EdgeInsets.fromLTRB(
@@ -464,7 +464,7 @@ class _DeleteProjectDialogBodyState extends State<_DeleteProjectDialogBody> {
         (isDark ? const Color(0xFF111B2E) : Colors.white);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),

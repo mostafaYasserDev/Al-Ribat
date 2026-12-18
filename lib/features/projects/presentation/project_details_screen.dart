@@ -57,14 +57,14 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
     final projectsAsync = ref.watch(projectsProvider);
     return projectsAsync.when(
       loading: () => Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: Directionality.of(context),
         child: Scaffold(
           appBar: AppBar(title: Text(_currentProjectName)),
           body: const Center(child: CircularProgressIndicator()),
         ),
       ),
       error: (err, _) => Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: Directionality.of(context),
         child: Scaffold(
           appBar: AppBar(title: Text(_currentProjectName)),
           body: AppErrorView(
@@ -86,7 +86,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
 
     if (proj == null) {
       return Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: Directionality.of(context),
         child: Scaffold(
           appBar: AppBar(title: Text(_currentProjectName)),
           body: const Center(child: Text('المشروع غير موجود أو تم حذفه.')),
@@ -104,7 +104,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
     }
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         body: CustomScrollView(
           physics: const BouncingScrollPhysics(

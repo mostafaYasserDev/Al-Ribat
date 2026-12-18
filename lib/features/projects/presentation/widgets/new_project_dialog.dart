@@ -119,7 +119,7 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
     final canSubmit = _nameCtrl.text.trim().isNotEmpty;
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         backgroundColor: theme.scaffoldBackgroundColor,
         appBar: AppBar(

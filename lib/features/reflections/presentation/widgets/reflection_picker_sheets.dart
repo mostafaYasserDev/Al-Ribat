@@ -56,7 +56,7 @@ Future<List<String>?> showMoodPickerSheet(
     barrierColor: Colors.transparent,
     transitionDuration: const Duration(milliseconds: 250),
     pageBuilder: (ctx, _, __) => Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Stack(
         children: [
           Positioned(

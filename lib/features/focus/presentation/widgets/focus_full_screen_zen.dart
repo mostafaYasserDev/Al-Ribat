@@ -79,7 +79,7 @@ class _FocusFullScreenZenState extends ConsumerState<FocusFullScreenZen> {
 
     if (active == null) {
       return Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: Directionality.of(context),
         child: Scaffold(
           backgroundColor:
               isDark ? const Color(0xFF08101C) : const Color(0xFFF3F6F4),
@@ -122,7 +122,7 @@ class _FocusFullScreenZenState extends ConsumerState<FocusFullScreenZen> {
     );
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         body: Container(
           decoration: BoxDecoration(

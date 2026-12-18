@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'project_task_tile.dart';
 
 class GeneralTasksBottomCard extends StatefulWidget {
@@ -103,7 +104,7 @@ class _GeneralTasksBottomCardState extends State<GeneralTasksBottomCard> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'مهام عامة (غير مرتبطة بمشروع)',
+                              AppLocalizations.of(context).projectsGeneralTasks,
                               style: theme.textTheme.titleSmall?.copyWith(
                                 fontWeight: FontWeight.w700,
                                 fontSize: 13.5,

@@ -220,7 +220,7 @@ class _ReflectionCardState extends State<ReflectionCard> {
         TextField(
           controller: _controller,
           maxLines: 3,
-          textDirection: TextDirection.rtl,
+          textDirection: Directionality.of(context),
           decoration: const InputDecoration(
             hintText: 'اكتب إنجازاتك، لحظات شكرك، أو ما تعلمته اليوم...',
           ),

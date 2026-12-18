@@ -387,7 +387,7 @@ class _ProjectTemplatesSheetState extends State<ProjectTemplatesSheet> {
     final templates = _filteredTemplates;
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         backgroundColor: theme.scaffoldBackgroundColor,
         body: SafeArea(

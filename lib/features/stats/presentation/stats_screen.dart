@@ -150,7 +150,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
     final dividerColor = colorScheme.onSurface.withValues(alpha: 0.08);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         backgroundColor: theme.scaffoldBackgroundColor,
         appBar: AppBar(

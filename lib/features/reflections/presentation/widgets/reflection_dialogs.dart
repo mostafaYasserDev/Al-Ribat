@@ -16,9 +16,9 @@ abstract final class ReflectionDialogs {
       barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
       barrierColor: Colors.transparent,
       transitionDuration: const Duration(milliseconds: 240),
-      pageBuilder: (ctx, _, __) => const Directionality(
-        textDirection: TextDirection.rtl,
-        child: _ConfirmDeleteDialog(),
+      pageBuilder: (ctx, _, __) => Directionality(
+        textDirection: Directionality.of(ctx),
+        child: const _ConfirmDeleteDialog(),
       ),
       transitionBuilder: (ctx, anim, _, child) {
         final curved = CurvedAnimation(
@@ -67,7 +67,7 @@ abstract final class ReflectionDialogs {
       isScrollControlled: true,
       showDragHandle: true,
       builder: (ctx) => Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: Directionality.of(context),
         child: Padding(
           padding: const EdgeInsets.only(left: 16, right: 16, bottom: 24),
           child: Column(
@@ -132,7 +132,7 @@ abstract final class ReflectionDialogs {
       useSafeArea: true,
       showDragHandle: true,
       builder: (ctx) => Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: Directionality.of(context),
         child: Padding(
           padding: const EdgeInsets.only(left: 16, right: 16, bottom: 24),
           child: Column(

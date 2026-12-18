@@ -75,7 +75,7 @@ class _FocusLinkedTaskCardState extends ConsumerState<FocusLinkedTaskCard> {
         return StatefulBuilder(
           builder: (ctx, setPopoverState) {
             return Directionality(
-              textDirection: TextDirection.rtl,
+              textDirection: Directionality.of(context),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,

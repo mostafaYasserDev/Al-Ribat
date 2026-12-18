@@ -8,6 +8,7 @@ import '../../../application/providers.dart';
 import '../../../core/theme/app_moods.dart';
 import '../../../core/ui/error_view.dart';
 import '../../../core/ui_feedback.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../settings/presentation/widgets/settings_action_sheet.dart';
 import '../../settings/presentation/widgets/settings_ui_components.dart';
 import '../domain/reflection_entry.dart';
@@ -127,7 +128,7 @@ class _ReflectionHistoryScreenState
     final isDark = theme.brightness == Brightness.dark;
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         floatingActionButton: Builder(
           builder: (fabCtx) => FloatingActionButton(
@@ -210,7 +211,7 @@ class _ReflectionHistoryScreenState
                 ),
                 centerTitle: false,
                 title: Text(
-                  'التأملات والخواطر',
+                  AppLocalizations.of(context).navReflections,
                   style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),

@@ -180,7 +180,7 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
         filteredIds.isNotEmpty && filteredIds.every(_selectedIds.contains);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: DraggableScrollableSheet(
         expand: false,
         initialChildSize: 0.85,

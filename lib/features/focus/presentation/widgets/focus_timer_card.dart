@@ -70,7 +70,7 @@ class FocusTimerCard extends StatelessWidget {
                 ((hours * 3600) + (minutes * 60) + seconds).clamp(1, 28800);
 
             return Directionality(
-              textDirection: TextDirection.rtl,
+              textDirection: Directionality.of(ctx),
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
                 child: Column(

@@ -32,7 +32,7 @@ class FocusHistorySheet extends ConsumerWidget {
     final now = DateTime.now();
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: DraggableScrollableSheet(
         initialChildSize: 0.68,
         minChildSize: 0.42,
