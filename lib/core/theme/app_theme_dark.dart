@@ -32,6 +32,8 @@ ThemeData buildDarkTheme() {
       onPrimary: Color(0xFF0D1321),
       secondary: Color(0xFFD8B26E),
       onSecondary: Color(0xFF1A1208),
+      secondaryContainer: Color(0xFF1B3028),
+      onSecondaryContainer: Color(0xFFBFE7CF),
       surfaceContainerHighest: Color(0xFF1E2A3D),
     ),
     scaffoldBackgroundColor: base,

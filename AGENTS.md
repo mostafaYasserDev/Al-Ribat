@@ -66,20 +66,33 @@ Zero analyzer errors or warnings allowed. All tests must pass before completing 
 
 ## 5. UI/UX Design Language (Telegram + Apple iOS)
 
-Follow this visual and interaction standard for all UI additions and edits (mobile-first, RTL Arabic):
+Follow this visual and interaction standard for all UI additions and edits (mobile-first, RTL Arabic).
+**Always read [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) and reuse `lib/core/ui/design_system.dart` + `lib/core/theme/app_design_tokens.dart` before creating new UI.**
 
-1. **Grouped Surfaces & Tactile Controls**:
-   - Prefer inset grouped cards (rounded containers, hairline dividers, subtle borders) and squircle tinted icon badges over flat Material lists.
-   - Use uniform, single-row soft-tinted quick-action bars or clean grouped rows instead of cluttered `Wrap` button chips or harsh solid-color Material pills.
-   - Soft destructive styling: use muted red text/icon with a light tinted background (`alpha: 0.10–0.14`), never heavy solid red blocks.
+1. **Use This Instead of Raw Material (Mandatory Mapping)**:
+   - Use `InsetGroupedCard` instead of flat Material `Card` / raw `ListTile` lists.
+   - Use `SquircleIconBadge` instead of bare icons or solid circles.
+   - Use `SelectablePill` instead of `ChoiceChip` / `FilterChip`.
+   - Use `SoftActionButton` instead of harsh solid-color buttons (`ElevatedButton`).
+   - Use `CircularCheckToggle` instead of square `Checkbox` / `CheckboxListTile`.
+   - Use `EdgeFadeHorizontalList` for horizontal scrolling pill rows so edges fade smoothly.
+   - Use `AppSheetHeader` for all modal bottom sheets (`radiusSheet = 26`).
+   - Use `appSnack(...)` (with `actionLabel: 'تراجع'` for deletes!) instead of raw `ScaffoldMessenger.showSnackBar`.
+   - Use `showAnchoredSettingsMenu` instead of abrupt generic Material `AlertDialog`s for contextual choices/confirmations.
 
-2. **Anchored Popovers & Smooth Apple/Telegram Motion**:
-   - **Never** use abrupt generic Material `AlertDialog`s for contextual choices or confirmations.
-   - Use **anchored floating menus** (`showAnchoredSettingsMenu` pattern: `ScaleTransition` anchored to the tapped widget's `GlobalKey` + `BackdropFilter` blur + fade) so the menu springs out of the pressed button and collapses back into it on dismiss.
-   - Wrap expandable sections in `AnimatedSize` / `AnimatedSwitcher` and interactive cards/buttons in `PressableScale` with subtle `HapticFeedback`.
+2. **Motion & Tactile Feedback**:
+   - Wrap interactive cards/buttons in `PressableScale` or `AnimatedScale` with subtle `HapticFeedback.selectionClick()` / `lightImpact()`.
+   - Use `StaggeredEntrance` for newly appearing grids/card lists and `AnimatedSize` / `AnimatedSwitcher` for expandable sections.
+   - Use `AppDesignTokens` curves (`easeOut`, `springOut`) and durations (`fast`, `normal`, `entrance`).
+   - Soft destructive styling: muted red text/icon with a light tinted background (`alpha: 0.10–0.14`), never heavy solid red blocks.
 
 3. **Sliders & Expensive Updates**:
    - Commit slider values on `onChangeEnd` (using local draft state during `onChanged`) to keep UI dragging 60fps without redundant disk writes or provider rebuilds.
+
+4. **Golden Reference Screens** (match this polish level on every new feature):
+   - `lib/features/projects/presentation/widgets/bulk_assign_tasks_sheet.dart`
+   - `lib/features/projects/presentation/widgets/project_templates_sheet.dart`
+   - `lib/features/projects/presentation/widgets/projects_grid_view.dart`
 
 ---
 

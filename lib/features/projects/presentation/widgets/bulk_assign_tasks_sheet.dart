@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/core/theme/app_design_tokens.dart';
+import 'package:al_ribat/core/ui/design_system.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/projects/data/project_metadata_service.dart';
@@ -31,7 +33,9 @@ class BulkAssignTasksSheet extends ConsumerStatefulWidget {
       useSafeArea: true,
       backgroundColor: theme.scaffoldBackgroundColor,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppDesignTokens.radiusSheet),
+        ),
       ),
       builder: (_) => BulkAssignTasksSheet(
         initialProjectName: initialProjectName,
@@ -116,8 +120,7 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
-    final cardBg = theme.cardTheme.color ??
-        (isDark ? const Color(0xFF111B2E) : Colors.white);
+    final cardBg = AppDesignTokens.cardColor(context);
     final allActs =
         ref.watch(activitiesProvider).valueOrNull ?? const <ActivityItem>[];
     final knownProjects = <String>{
@@ -190,75 +193,11 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Drag Handle
-              Center(
-                child: Container(
-                  margin: const EdgeInsets.only(top: 10, bottom: 8),
-                  width: 38,
-                  height: 4.5,
-                  decoration: BoxDecoration(
-                    color: colorScheme.onSurface.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
+              const AppSheetHeader(
+                icon: Icons.checklist_rtl_rounded,
+                title: 'توزيع المهام على مشروع',
+                subtitle: 'اختر المهام وانقلها دفعة واحدة مع حفظ سجلها',
               ),
-
-              // Header
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        color: colorScheme.primary.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(13),
-                      ),
-                      child: Icon(
-                        Icons.checklist_rtl_rounded,
-                        color: colorScheme.primary,
-                        size: 21,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'توزيع المهام على مشروع',
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          Text(
-                            'اختر المهام وانقلها دفعة واحدة مع حفظ سجلها',
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              fontSize: 12,
-                              color:
-                                  colorScheme.onSurface.withValues(alpha: 0.58),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    IconButton(
-                      onPressed: () => Navigator.pop(context),
-                      icon: Icon(
-                        Icons.close_rounded,
-                        color: colorScheme.onSurface.withValues(alpha: 0.55),
-                      ),
-                      style: IconButton.styleFrom(
-                        backgroundColor: colorScheme.surfaceContainerHighest
-                            .withValues(alpha: 0.5),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              // Project Selector
               if (widget.initialProjectName == null) ...[
                 Padding(
                   padding:
@@ -272,64 +211,35 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                     ),
                   ),
                 ),
-                SizedBox(
-                  height: 36,
-                  child: ShaderMask(
-                    shaderCallback: (bounds) => const LinearGradient(
-                      begin: Alignment.centerLeft,
-                      end: Alignment.centerRight,
-                      colors: [
-                        Colors.transparent,
-                        Colors.white,
-                        Colors.white,
-                        Colors.transparent,
-                      ],
-                      stops: [0.0, 0.04, 0.96, 1.0],
-                    ).createShader(bounds),
-                    blendMode: BlendMode.dstIn,
-                    child: ListView(
-                      scrollDirection: Axis.horizontal,
-                      physics: const BouncingScrollPhysics(),
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      children: [
-                        for (final p in knownProjects) ...[
-                          _SelectablePill(
-                            label: p,
-                            icon: Icons.folder_rounded,
-                            selected:
-                                !_creatingNewProject && currentProject == p,
-                            color: colorScheme.primary,
-                            onTap: () {
-                              HapticFeedback.selectionClick();
-                              setState(() {
-                                _creatingNewProject = false;
-                                _selectedProject = p;
-                                _selectedGroup = null;
-                              });
-                            },
-                          ),
-                          const SizedBox(width: 8),
-                        ],
-                        _SelectablePill(
-                          label: 'مشروع جديد',
-                          icon: Icons.add_rounded,
-                          selected: _creatingNewProject,
-                          color: colorScheme.primary,
-                          onTap: () {
-                            HapticFeedback.selectionClick();
-                            setState(() {
-                              _creatingNewProject = true;
-                              _selectedGroup = null;
-                            });
-                          },
-                        ),
-                      ],
+                EdgeFadeHorizontalList(
+                  children: [
+                    for (final p in knownProjects)
+                      SelectablePill(
+                        label: p,
+                        icon: Icons.folder_rounded,
+                        selected: !_creatingNewProject && currentProject == p,
+                        color: colorScheme.primary,
+                        onTap: () => setState(() {
+                          _creatingNewProject = false;
+                          _selectedProject = p;
+                          _selectedGroup = null;
+                        }),
+                      ),
+                    SelectablePill(
+                      label: 'مشروع جديد',
+                      icon: Icons.add_rounded,
+                      selected: _creatingNewProject,
+                      color: colorScheme.primary,
+                      onTap: () => setState(() {
+                        _creatingNewProject = true;
+                        _selectedGroup = null;
+                      }),
                     ),
-                  ),
+                  ],
                 ),
                 AnimatedSize(
-                  duration: const Duration(milliseconds: 200),
-                  curve: Curves.easeOutCubic,
+                  duration: AppDesignTokens.normal,
+                  curve: AppDesignTokens.easeOut,
                   child: _creatingNewProject
                       ? Padding(
                           padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
@@ -370,8 +280,6 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                 ),
                 const SizedBox(height: 10),
               ],
-
-              // Group Selector
               if (groupNames.isNotEmpty) ...[
                 Padding(
                   padding:
@@ -385,58 +293,29 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                     ),
                   ),
                 ),
-                SizedBox(
+                EdgeFadeHorizontalList(
                   height: 34,
-                  child: ShaderMask(
-                    shaderCallback: (bounds) => const LinearGradient(
-                      begin: Alignment.centerLeft,
-                      end: Alignment.centerRight,
-                      colors: [
-                        Colors.transparent,
-                        Colors.white,
-                        Colors.white,
-                        Colors.transparent,
-                      ],
-                      stops: [0.0, 0.04, 0.96, 1.0],
-                    ).createShader(bounds),
-                    blendMode: BlendMode.dstIn,
-                    child: ListView(
-                      scrollDirection: Axis.horizontal,
-                      physics: const BouncingScrollPhysics(),
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      children: [
-                        _SelectablePill(
-                          label: 'مهام عامة',
-                          selected: _selectedGroup == null,
-                          color: colorScheme.primary,
-                          compact: true,
-                          onTap: () {
-                            HapticFeedback.selectionClick();
-                            setState(() => _selectedGroup = null);
-                          },
-                        ),
-                        const SizedBox(width: 7),
-                        for (final gName in groupNames) ...[
-                          _SelectablePill(
-                            label: gName,
-                            selected: _selectedGroup == gName,
-                            color: colorScheme.primary,
-                            compact: true,
-                            onTap: () {
-                              HapticFeedback.selectionClick();
-                              setState(() => _selectedGroup = gName);
-                            },
-                          ),
-                          const SizedBox(width: 7),
-                        ],
-                      ],
+                  spacing: 7,
+                  children: [
+                    SelectablePill(
+                      label: 'مهام عامة',
+                      selected: _selectedGroup == null,
+                      color: colorScheme.primary,
+                      compact: true,
+                      onTap: () => setState(() => _selectedGroup = null),
                     ),
-                  ),
+                    for (final gName in groupNames)
+                      SelectablePill(
+                        label: gName,
+                        selected: _selectedGroup == gName,
+                        color: colorScheme.primary,
+                        compact: true,
+                        onTap: () => setState(() => _selectedGroup = gName),
+                      ),
+                  ],
                 ),
                 const SizedBox(height: 12),
               ],
-
-              // Search Field
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: TextField(
@@ -471,14 +350,13 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                       vertical: 11,
                     ),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius:
+                          BorderRadius.circular(AppDesignTokens.radiusControl),
                       borderSide: BorderSide.none,
                     ),
                   ),
                 ),
               ),
-
-              // Quick Selection Actions Bar
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
                 child: Row(
@@ -490,16 +368,13 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                             : 'غير المصنفة (${unassignedIds.length})',
                         active: allUnassignedSelected,
                         color: colorScheme.primary,
-                        onTap: () {
-                          HapticFeedback.selectionClick();
-                          setState(() {
-                            if (allUnassignedSelected) {
-                              _selectedIds.removeAll(unassignedIds);
-                            } else {
-                              _selectedIds.addAll(unassignedIds);
-                            }
-                          });
-                        },
+                        onTap: () => setState(() {
+                          if (allUnassignedSelected) {
+                            _selectedIds.removeAll(unassignedIds);
+                          } else {
+                            _selectedIds.addAll(unassignedIds);
+                          }
+                        }),
                       ),
                       const SizedBox(width: 7),
                     ],
@@ -509,16 +384,13 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                             allFilteredSelected ? 'إلغاء الكل' : 'تحديد الكل',
                         active: allFilteredSelected,
                         color: colorScheme.primary,
-                        onTap: () {
-                          HapticFeedback.selectionClick();
-                          setState(() {
-                            if (allFilteredSelected) {
-                              _selectedIds.removeAll(filteredIds);
-                            } else {
-                              _selectedIds.addAll(filteredIds);
-                            }
-                          });
-                        },
+                        onTap: () => setState(() {
+                          if (allFilteredSelected) {
+                            _selectedIds.removeAll(filteredIds);
+                          } else {
+                            _selectedIds.addAll(filteredIds);
+                          }
+                        }),
                       ),
                     const Spacer(),
                     if (selectedCount > 0)
@@ -543,8 +415,6 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                   ],
                 ),
               ),
-
-              // Tasks Inset Grouped List
               Expanded(
                 child: filtered.isEmpty
                     ? Center(
@@ -574,17 +444,9 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                         physics: const BouncingScrollPhysics(),
                         padding: const EdgeInsets.fromLTRB(16, 2, 16, 12),
                         children: [
-                          Container(
-                            decoration: BoxDecoration(
-                              color: cardBg,
-                              borderRadius: BorderRadius.circular(18),
-                              border: Border.all(
-                                color: colorScheme.onSurface
-                                    .withValues(alpha: isDark ? 0.08 : 0.06),
-                                width: 0.8,
-                              ),
-                            ),
-                            clipBehavior: Clip.antiAlias,
+                          InsetGroupedCard(
+                            borderRadius: 18,
+                            elevationShadow: false,
                             child: Column(
                               children: [
                                 for (var i = 0; i < filtered.length; i++) ...[
@@ -620,16 +482,13 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                         ],
                       ),
               ),
-
-              // Bottom Action Button
               Container(
                 padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
                 decoration: BoxDecoration(
                   color: theme.scaffoldBackgroundColor,
                   border: Border(
                     top: BorderSide(
-                      color: colorScheme.onSurface
-                          .withValues(alpha: isDark ? 0.08 : 0.06),
+                      color: AppDesignTokens.hairlineColor(context),
                       width: 0.6,
                     ),
                   ),
@@ -682,81 +541,6 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
   }
 }
 
-class _SelectablePill extends StatelessWidget {
-  const _SelectablePill({
-    required this.label,
-    required this.selected,
-    required this.color,
-    required this.onTap,
-    this.icon,
-    this.compact = false,
-  });
-
-  final String label;
-  final bool selected;
-  final Color color;
-  final VoidCallback onTap;
-  final IconData? icon;
-  final bool compact;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final colorScheme = theme.colorScheme;
-
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        curve: Curves.easeOutCubic,
-        padding: EdgeInsets.symmetric(
-          horizontal: compact ? 11 : 12,
-          vertical: compact ? 6 : 7,
-        ),
-        decoration: BoxDecoration(
-          color: selected
-              ? color.withValues(alpha: isDark ? 0.24 : 0.13)
-              : colorScheme.surfaceContainerHighest
-                  .withValues(alpha: isDark ? 0.35 : 0.55),
-          borderRadius: BorderRadius.circular(compact ? 11 : 12),
-          border: Border.all(
-            color: selected
-                ? color.withValues(alpha: 0.55)
-                : colorScheme.onSurface.withValues(alpha: 0.06),
-            width: selected ? 1.1 : 0.7,
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (icon != null) ...[
-              Icon(
-                selected ? Icons.check_circle_rounded : icon,
-                size: 14.5,
-                color: selected
-                    ? color
-                    : colorScheme.onSurface.withValues(alpha: 0.58),
-              ),
-              const SizedBox(width: 5),
-            ],
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: compact ? 12 : 12.5,
-                fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
-                color: selected
-                    ? color
-                    : colorScheme.onSurface.withValues(alpha: 0.78),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 class _QuickActionPill extends StatelessWidget {
   const _QuickActionPill({
     required this.label,
@@ -774,9 +558,12 @@ class _QuickActionPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final onSurface = Theme.of(context).colorScheme.onSurface;
     return GestureDetector(
-      onTap: onTap,
+      onTap: () {
+        HapticFeedback.selectionClick();
+        onTap();
+      },
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 160),
+        duration: AppDesignTokens.fast,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
           color: active
@@ -812,9 +599,8 @@ class _TaskSelectRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final colorScheme = theme.colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final colorScheme = Theme.of(context).colorScheme;
     final projectName = (activity.projectName ?? '').trim();
     final isUnassigned = projectName.isEmpty;
 
@@ -828,29 +614,7 @@ class _TaskSelectRow extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           child: Row(
             children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 180),
-                curve: Curves.easeOutCubic,
-                width: 23,
-                height: 23,
-                decoration: BoxDecoration(
-                  color: selected ? accent : Colors.transparent,
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: selected
-                        ? accent
-                        : colorScheme.onSurface.withValues(alpha: 0.25),
-                    width: 1.5,
-                  ),
-                ),
-                child: selected
-                    ? const Icon(
-                        Icons.check_rounded,
-                        size: 14,
-                        color: Colors.white,
-                      )
-                    : null,
-              ),
+              CircularCheckToggle(checked: selected, color: accent),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -865,32 +629,27 @@ class _TaskSelectRow extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 3),
-                    Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 7,
-                            vertical: 1.5,
-                          ),
-                          decoration: BoxDecoration(
-                            color: isUnassigned
-                                ? colorScheme.onSurface.withValues(alpha: 0.055)
-                                : accent.withValues(alpha: 0.10),
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(
-                            isUnassigned ? 'بدون مشروع' : projectName,
-                            style: TextStyle(
-                              fontSize: 10.5,
-                              fontWeight: FontWeight.w600,
-                              color: isUnassigned
-                                  ? colorScheme.onSurface
-                                      .withValues(alpha: 0.52)
-                                  : accent,
-                            ),
-                          ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 7,
+                        vertical: 1.5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: isUnassigned
+                            ? colorScheme.onSurface.withValues(alpha: 0.055)
+                            : accent.withValues(alpha: 0.10),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        isUnassigned ? 'بدون مشروع' : projectName,
+                        style: TextStyle(
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w600,
+                          color: isUnassigned
+                              ? colorScheme.onSurface.withValues(alpha: 0.52)
+                              : accent,
                         ),
-                      ],
+                      ),
                     ),
                   ],
                 ),

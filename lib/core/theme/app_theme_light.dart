@@ -52,6 +52,8 @@ ThemeData buildLightTheme() {
       onPrimary: Colors.white,
       secondary: Color(0xFFB8893A),
       onSecondary: Color(0xFF1A1208),
+      secondaryContainer: Color(0xFFE4EFE9),
+      onSecondaryContainer: Color(0xFF1A3A2B),
       surfaceContainerHighest: Color(0xFFE3E8E5),
     ),
     scaffoldBackgroundColor: surface,
