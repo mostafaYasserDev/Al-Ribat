@@ -458,12 +458,28 @@ class HomeScreenState extends ConsumerState<HomeScreen>
                               _showAddActivitySheet(isIndependent: true),
                         ),
                         const SizedBox(height: 16),
-                        _HomeBrainDumpBar(
-                          pendingCount: ref.watch(brainDumpProvider).length,
-                          onTap: () {
-                            HapticFeedback.lightImpact();
-                            BrainDumpSheet.open(context);
-                          },
+                        Builder(
+                          builder: (barCtx) => _HomeBrainDumpBar(
+                            pendingCount: ref.watch(brainDumpProvider).length,
+                            onTapCapture: () {
+                              HapticFeedback.lightImpact();
+                              BrainDumpSheet.open(
+                                context,
+                                initialTab: 0,
+                                sourceContext: barCtx,
+                                sourceColor: const Color(0xFF5856D6),
+                              );
+                            },
+                            onTapInbox: () {
+                              HapticFeedback.lightImpact();
+                              BrainDumpSheet.open(
+                                context,
+                                initialTab: 1,
+                                sourceContext: barCtx,
+                                sourceColor: const Color(0xFF5856D6),
+                              );
+                            },
+                          ),
                         ),
                       ],
                     ),
@@ -558,87 +574,126 @@ class _HomeHeaderPillButton extends StatelessWidget {
 class _HomeBrainDumpBar extends StatelessWidget {
   const _HomeBrainDumpBar({
     required this.pendingCount,
-    required this.onTap,
+    required this.onTapCapture,
+    required this.onTapInbox,
   });
 
   final int pendingCount;
-  final VoidCallback onTap;
+  final VoidCallback onTapCapture;
+  final VoidCallback onTapInbox;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
-    return Material(
-      color: isDark
-          ? const Color(0xFF152036)
-          : colorScheme.primary.withValues(alpha: 0.06),
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          child: Row(
-            children: [
-              Container(
-                width: 34,
-                height: 34,
-                decoration: BoxDecoration(
-                  color: colorScheme.primary.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(
-                  Icons.psychology_alt_rounded,
-                  size: 19,
-                  color: colorScheme.primary,
-                ),
-              ),
-              const SizedBox(width: 11),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'أفرغ ذهنك الآن…',
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    Text(
-                      'اكتب أي فكرة أو تواصل أو مهمة بلا ترتيب',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        fontSize: 11.5,
-                        color: colorScheme.onSurface.withValues(alpha: 0.58),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              if (pendingCount > 0)
+    const accent = Color(0xFF5856D6);
+    final cardBg = theme.cardTheme.color ??
+        (isDark ? const Color(0xFF152036) : Colors.white);
+
+    return Container(
+      decoration: BoxDecoration(
+        color: cardBg,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: colorScheme.onSurface.withValues(alpha: isDark ? 0.09 : 0.07),
+          width: 0.7,
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTapCapture,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
+            child: Row(
+              children: [
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  width: 36,
+                  height: 36,
                   decoration: BoxDecoration(
-                    color: colorScheme.primary,
-                    borderRadius: BorderRadius.circular(10),
+                    color: accent.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(11),
                   ),
-                  child: Text(
-                    '$pendingCount',
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w800,
-                      color: colorScheme.onPrimary,
+                  child: const Icon(
+                    Icons.psychology_alt_rounded,
+                    size: 20,
+                    color: accent,
+                  ),
+                ),
+                const SizedBox(width: 11),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'تفريغ الذهن',
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      Text(
+                        pendingCount > 0
+                            ? 'لديك $pendingCount عناصر بانتظار الفرز'
+                            : 'اكتب أي فكرة أو تواصل بلا ترتيب',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontSize: 11.5,
+                          color: colorScheme.onSurface.withValues(alpha: 0.58),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (pendingCount > 0) ...[
+                  Material(
+                    color: accent.withValues(alpha: 0.13),
+                    borderRadius: BorderRadius.circular(10),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(10),
+                      onTap: onTapInbox,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 9,
+                          vertical: 5,
+                        ),
+                        child: Text(
+                          'الصندوق ($pendingCount)',
+                          style: const TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w800,
+                            color: accent,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
-                )
-              else
-                Icon(
-                  Icons.arrow_forward_ios_rounded,
-                  size: 14,
-                  color: colorScheme.onSurface.withValues(alpha: 0.4),
+                  const SizedBox(width: 6),
+                ],
+                Material(
+                  color: colorScheme.primary.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(10),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(10),
+                    onTap: onTapCapture,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
+                      child: Text(
+                        'تفريغ',
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w800,
+                          color: colorScheme.primary,
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

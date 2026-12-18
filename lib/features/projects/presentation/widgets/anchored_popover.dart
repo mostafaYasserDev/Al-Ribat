@@ -100,8 +100,8 @@ class _AnchoredPopoverOverlay extends StatelessWidget {
         effectiveBottom - media.padding.bottom - anchorRect.bottom - 12;
     final showAbove = (preferAbove && spaceAbove >= 190) ||
         (!preferAbove && spaceBelow < 160 && spaceAbove > spaceBelow);
-    final maxCardHeight =
-        (showAbove ? spaceAbove : spaceBelow).clamp(120.0, screen.height * 0.72);
+    final maxCardHeight = (showAbove ? spaceAbove : spaceBelow)
+        .clamp(120.0, screen.height * 0.72);
 
     final double left;
     if (anchorRect.center.dx < screen.width / 2) {
@@ -169,24 +169,24 @@ class _AnchoredPopoverOverlay extends StatelessWidget {
                             width: 0.7,
                           ),
                           boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(
-                              alpha: (isDark ? 0.42 : 0.16) * t,
+                            BoxShadow(
+                              color: Colors.black.withValues(
+                                alpha: (isDark ? 0.42 : 0.16) * t,
+                              ),
+                              blurRadius: 24,
+                              offset: const Offset(0, 8),
                             ),
-                            blurRadius: 24,
-                            offset: const Offset(0, 8),
+                          ],
+                        ),
+                        clipBehavior: Clip.antiAlias,
+                        child: Directionality(
+                          textDirection: TextDirection.rtl,
+                          child: SingleChildScrollView(
+                            physics: const BouncingScrollPhysics(),
+                            child: child,
                           ),
-                        ],
-                      ),
-                      clipBehavior: Clip.antiAlias,
-                      child: Directionality(
-                        textDirection: TextDirection.rtl,
-                        child: SingleChildScrollView(
-                          physics: const BouncingScrollPhysics(),
-                          child: child,
                         ),
                       ),
-                    ),
                     ),
                   ),
                 ),

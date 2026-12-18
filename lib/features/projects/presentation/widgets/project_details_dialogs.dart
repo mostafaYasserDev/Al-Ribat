@@ -492,8 +492,8 @@ class _DeleteProjectDialogBodyState extends State<_DeleteProjectDialogBody> {
                     Text(
                       'اختر ما تريد فعله بمهام هذا المشروع:',
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurface
-                            .withValues(alpha: 0.65),
+                        color:
+                            theme.colorScheme.onSurface.withValues(alpha: 0.65),
                       ),
                     ),
                     const SizedBox(height: 14),
@@ -520,9 +520,7 @@ class _DeleteProjectDialogBodyState extends State<_DeleteProjectDialogBody> {
                           : () => _delete(deleteActivities: true),
                       icon: const Icon(Icons.delete_outline_rounded, size: 19),
                       label: Text(
-                        _deleting
-                            ? 'جاري الحذف…'
-                            : 'حذف المشروع مع جميع مهامه',
+                        _deleting ? 'جاري الحذف…' : 'حذف المشروع مع جميع مهامه',
                         style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
                       style: FilledButton.styleFrom(
@@ -538,8 +536,9 @@ class _DeleteProjectDialogBodyState extends State<_DeleteProjectDialogBody> {
                     ),
                     const SizedBox(height: 6),
                     TextButton(
-                      onPressed:
-                          _deleting ? null : () => Navigator.pop(context, false),
+                      onPressed: _deleting
+                          ? null
+                          : () => Navigator.pop(context, false),
                       child: const Text('إلغاء'),
                     ),
                   ],

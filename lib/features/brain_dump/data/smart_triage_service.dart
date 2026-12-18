@@ -9,10 +9,22 @@ import 'package:al_ribat/features/ai_assistant/domain/ai_message.dart';
 import 'package:al_ribat/features/ai_assistant/domain/ai_provider_config.dart';
 import '../domain/brain_dump_item.dart';
 
+/// Result of smart triage indicating whether AI succeeded or fell back to offline.
+typedef TriageResult = ({
+  List<TriageSuggestion> suggestions,
+  bool usedAi,
+  bool fellBackToOffline,
+});
+
 /// Fast offline Arabic analyzer + optional RibatAI deep triage that turns messy
 /// brain-dump paragraphs into structured tasks, contacts, and reflections.
 abstract final class SmartTriageService {
   static final _splitPattern = RegExp(r'[\n،,;؛]+');
+  static final _thinkTagPattern = RegExp(
+    r'<think>[\s\S]*?(?:</think>|$)',
+    caseSensitive: false,
+    multiLine: true,
+  );
 
   static const _contactKeywords = [
     'اكلم',
@@ -91,6 +103,103 @@ abstract final class SmartTriageService {
         .toList();
   }
 
+  /// Automatically uses AI when configured (with an 8-second timeout) and
+  /// transparently falls back to offline analysis on error, timeout, or offline mode.
+  static Future<TriageResult> analyzeSmart({
+    required String rawText,
+    required AiProviderConfig config,
+    required GroqClient groqClient,
+    required LocalLlmClient localClient,
+    List<String> knownProjects = const [],
+    bool forceOffline = false,
+  }) async {
+    if (forceOffline || !config.isConfigured) {
+      return (
+        suggestions: analyzeOffline(rawText, knownProjects: knownProjects),
+        usedAi: false,
+        fellBackToOffline: false,
+      );
+    }
+
+    try {
+      final aiSuggestions = await _tryAnalyzeWithAi(
+        rawText: rawText,
+        config: config,
+        groqClient: groqClient,
+        localClient: localClient,
+        knownProjects: knownProjects,
+      ).timeout(const Duration(seconds: 8));
+
+      if (aiSuggestions.isNotEmpty) {
+        return (
+          suggestions: aiSuggestions,
+          usedAi: true,
+          fellBackToOffline: false,
+        );
+      }
+    } catch (e, st) {
+      reportError('SmartTriageService.analyzeSmart.fallback', e, st);
+    }
+
+    return (
+      suggestions: analyzeOffline(rawText, knownProjects: knownProjects),
+      usedAi: false,
+      fellBackToOffline: true,
+    );
+  }
+
+  static Future<List<TriageSuggestion>> _tryAnalyzeWithAi({
+    required String rawText,
+    required AiProviderConfig config,
+    required GroqClient groqClient,
+    required LocalLlmClient localClient,
+    List<String> knownProjects = const [],
+  }) async {
+    final projectsHint = knownProjects.isEmpty
+        ? 'لا توجد مشاريع حالياً.'
+        : 'المشاريع المتاحة: ${knownProjects.join('، ')}';
+
+    final prompt = '''
+حلل النص التالي المستخرج من تفريغ ذهن المستخدم وأعد فقط مصفوفة JSON صالحة (دون أي نص إضافي) بهذا الشكل:
+[{"title":"عنوان مختصر واضح","kind":"task|contact|thought","prayer":"fajr|dhuhr|asr|maghrib|isha|null","activityType":"beforePrayer|afterPrayer|independent","repetition":"once|daily|weekly|open","isTomorrow":false,"project":"اسم المشروع أو null"}]
+
+$projectsHint
+النص:
+$rawText
+''';
+
+    final userMsg = AiMessage(
+      id: 'triage_${DateTime.now().millisecondsSinceEpoch}',
+      role: AiRole.user,
+      content: prompt,
+      createdAt: DateTime.now(),
+    );
+
+    final stream = switch (config.type) {
+      AiProviderType.groqCloud => groqClient.streamChat(
+          apiKey: config.groqApiKey!,
+          model: config.groqModel,
+          systemPrompt:
+              'أنت مساعد تنظيم عربي دقيق. تُرجع مصفوفة JSON صالحة فقط.',
+          history: [userMsg],
+        ),
+      AiProviderType.localLlm => localClient.streamChat(
+          modelPath: config.localModelPath!,
+          systemPrompt:
+              'أنت مساعد تنظيم عربي دقيق. تُرجع مصفوفة JSON صالحة فقط.',
+          history: [userMsg],
+        ),
+    };
+
+    final buffer = StringBuffer();
+    await for (final chunk in stream) {
+      buffer.write(chunk);
+    }
+
+    final cleaned = buffer.toString().replaceAll(_thinkTagPattern, '');
+    return _parseAiJson(cleaned, knownProjects);
+  }
+
   static Future<List<TriageSuggestion>> analyzeWithAi({
     required String rawText,
     required AiProviderConfig config,
@@ -98,59 +207,14 @@ abstract final class SmartTriageService {
     required LocalLlmClient localClient,
     List<String> knownProjects = const [],
   }) async {
-    if (!config.isConfigured) {
-      return analyzeOffline(rawText, knownProjects: knownProjects);
-    }
-
-    final projectsHint = knownProjects.isEmpty
-        ? 'لا توجد مشاريع حالياً.'
-        : 'المشاريع المتاحة: ${knownProjects.join('، ')}';
-
-    final prompt = '''
-حلل النص التالي المستخرج من تفريغ ذهن المستخدم وأعد فقط مصفوفة JSON صالحة (دون أي نص إضافي) بهذا الشكل:
-[{"title":"عنوان مختصر واضح","kind":"task|contact|thought","prayer":"fajr|dhuhr|asr|maghrib|isha|null","repetition":"once|daily|weekly","isTomorrow":false,"project":"اسم المشروع أو null"}]
-
-$projectsHint
-النص:
-$rawText
-''';
-
-    try {
-      final userMsg = AiMessage(
-        id: 'triage_${DateTime.now().millisecondsSinceEpoch}',
-        role: AiRole.user,
-        content: prompt,
-        createdAt: DateTime.now(),
-      );
-
-      final stream = switch (config.type) {
-        AiProviderType.groqCloud => groqClient.streamChat(
-            apiKey: config.groqApiKey!,
-            model: config.groqModel,
-            systemPrompt:
-                'أنت مساعد تنظيم عربي دقيق. تُرجع مصفوفة JSON صالحة فقط.',
-            history: [userMsg],
-          ),
-        AiProviderType.localLlm => localClient.streamChat(
-            modelPath: config.localModelPath!,
-            systemPrompt:
-                'أنت مساعد تنظيم عربي دقيق. تُرجع مصفوفة JSON صالحة فقط.',
-            history: [userMsg],
-          ),
-      };
-
-      final buffer = StringBuffer();
-      await for (final chunk in stream) {
-        buffer.write(chunk);
-      }
-
-      final parsed = _parseAiJson(buffer.toString(), knownProjects);
-      if (parsed.isNotEmpty) return parsed;
-    } catch (e, st) {
-      reportError('SmartTriageService.analyzeWithAi', e, st);
-    }
-
-    return analyzeOffline(rawText, knownProjects: knownProjects);
+    final res = await analyzeSmart(
+      rawText: rawText,
+      config: config,
+      groqClient: groqClient,
+      localClient: localClient,
+      knownProjects: knownProjects,
+    );
+    return res.suggestions;
   }
 
   static List<TriageSuggestion> _parseAiJson(
@@ -182,8 +246,18 @@ $rawText
       final rep = switch (repStr) {
         'daily' => ActivityRepetition.daily,
         'weekly' => ActivityRepetition.weekly,
+        'open' => ActivityRepetition.open,
         _ => ActivityRepetition.once,
       };
+      final typeStr = (item['activityType'] as String? ?? '').toLowerCase();
+      final actType = prayer == null
+          ? ActivityType.independent
+          : (typeStr == 'beforeprayer'
+              ? ActivityType.beforePrayer
+              : ActivityType.afterPrayer);
+      final weekdays = rep == ActivityRepetition.weekly
+          ? _extractWeekdays(title.toLowerCase())
+          : const <int>[];
       final isTomorrow = item['isTomorrow'] as bool? ?? false;
       final projRaw = (item['project'] as String? ?? '').trim();
       final matchedProj = knownProjects
@@ -195,10 +269,9 @@ $rawText
           title: title,
           kind: kind,
           linkedPrayer: prayer,
-          activityType: prayer != null
-              ? ActivityType.afterPrayer
-              : ActivityType.independent,
+          activityType: actType,
           repetition: rep,
+          repeatDays: weekdays,
           isTomorrow: isTomorrow,
           projectName: matchedProj,
         ),

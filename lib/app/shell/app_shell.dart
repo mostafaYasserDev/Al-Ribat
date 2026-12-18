@@ -252,117 +252,253 @@ class _FloatingNotchedNavBar extends StatelessWidget {
               ),
 
               // Elevated Center Orb: "إضافة نشاط" when on Home, "اليوم" otherwise.
-              // Long-press from any tab opens Brain Dump right under the thumb.
+              // Long-press charges a glowing ring and blooms directly into Brain Dump.
               Positioned(
                 top: 0,
-                child: Builder(
-                  builder: (orbCtx) => GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () =>
-                        isHomeSelected ? onCenterAddTap(orbCtx) : onSelect(2),
-                    onLongPress: () {
-                      HapticFeedback.mediumImpact();
-                      BrainDumpSheet.open(context);
-                    },
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        AnimatedScale(
-                          scale: isHomeSelected ? 1.06 : 0.96,
-                          duration: const Duration(milliseconds: 220),
-                          curve: Curves.easeOutBack,
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 220),
-                            width: 54,
-                            height: 54,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              gradient: isHomeSelected
-                                  ? LinearGradient(
-                                      colors: [
-                                        colorScheme.primary,
-                                        Color.lerp(
-                                              colorScheme.primary,
-                                              Colors.teal,
-                                              0.35,
-                                            ) ??
-                                            colorScheme.primary,
-                                      ],
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                    )
-                                  : null,
-                              color: isHomeSelected
-                                  ? null
-                                  : (isDark
-                                      ? const Color(0xFF1A2842)
-                                      : const Color(0xFFEAF0ED)),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: (isHomeSelected
-                                          ? colorScheme.primary
-                                          : Colors.black)
-                                      .withValues(
-                                    alpha: isHomeSelected ? 0.36 : 0.12,
-                                  ),
-                                  blurRadius: isHomeSelected ? 16 : 8,
-                                  offset: const Offset(0, 5),
-                                ),
-                              ],
-                            ),
-                            child: AnimatedSwitcher(
-                              duration: const Duration(milliseconds: 220),
-                              switchInCurve: Curves.easeOutBack,
-                              switchOutCurve: Curves.easeIn,
-                              transitionBuilder: (child, animation) =>
-                                  FadeTransition(
-                                opacity: animation,
-                                child: ScaleTransition(
-                                  scale: animation,
-                                  child: child,
-                                ),
-                              ),
-                              child: Icon(
-                                isHomeSelected
-                                    ? Icons.add_rounded
-                                    : _items[2].icon,
-                                key: ValueKey(isHomeSelected ? 'add' : 'home'),
-                                size: isHomeSelected ? 28 : 26,
-                                color: isHomeSelected
-                                    ? Colors.white
-                                    : colorScheme.onSurface
-                                        .withValues(alpha: 0.72),
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 3),
-                        AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 180),
-                          child: Text(
-                            isHomeSelected ? 'إضافة نشاط' : _items[2].label,
-                            key: ValueKey(
-                                isHomeSelected ? 'add_lbl' : 'home_lbl'),
-                            style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: isHomeSelected
-                                  ? FontWeight.w800
-                                  : FontWeight.w600,
-                              color: isHomeSelected
-                                  ? colorScheme.primary
-                                  : inactiveColor,
-                              height: 1.1,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                child: _CenterOrbButton(
+                  isHomeSelected: isHomeSelected,
+                  homeIcon: _items[2].icon,
+                  homeLabel: _items[2].label,
+                  inactiveColor: inactiveColor,
+                  onTap: (orbCtx) =>
+                      isHomeSelected ? onCenterAddTap(orbCtx) : onSelect(2),
+                  onLongPressBrainDump: (orbCtx) {
+                    BrainDumpSheet.open(
+                      context,
+                      sourceContext: orbCtx,
+                      sourceColor: const Color(0xFF5856D6),
+                      sourceRadius: 27,
+                    );
+                  },
                 ),
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Center floating orb with a tactile long-press charge ring that morphs
+/// directly into the full-screen Brain Dump workspace.
+class _CenterOrbButton extends StatefulWidget {
+  const _CenterOrbButton({
+    required this.isHomeSelected,
+    required this.homeIcon,
+    required this.homeLabel,
+    required this.inactiveColor,
+    required this.onTap,
+    required this.onLongPressBrainDump,
+  });
+
+  final bool isHomeSelected;
+  final IconData homeIcon;
+  final String homeLabel;
+  final Color inactiveColor;
+  final ValueChanged<BuildContext> onTap;
+  final ValueChanged<BuildContext> onLongPressBrainDump;
+
+  @override
+  State<_CenterOrbButton> createState() => _CenterOrbButtonState();
+}
+
+class _CenterOrbButtonState extends State<_CenterOrbButton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _chargeCtrl;
+  bool _pressing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _chargeCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 420),
+    );
+  }
+
+  @override
+  void dispose() {
+    _chargeCtrl.dispose();
+    super.dispose();
+  }
+
+  void _startCharge() {
+    if (_pressing) return;
+    setState(() => _pressing = true);
+    _chargeCtrl.forward(from: 0);
+  }
+
+  void _resetCharge() {
+    if (!_pressing && _chargeCtrl.value == 0) return;
+    setState(() => _pressing = false);
+    _chargeCtrl.reverse();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final colorScheme = theme.colorScheme;
+    const dumpAccent = Color(0xFF5856D6);
+
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTapDown: (_) => _startCharge(),
+      onTapUp: (_) => _resetCharge(),
+      onTapCancel: _resetCharge,
+      onTap: () {
+        _resetCharge();
+        widget.onTap(context);
+      },
+      onLongPress: () {
+        HapticFeedback.heavyImpact();
+        _chargeCtrl.value = 1.0;
+        widget.onLongPressBrainDump(context);
+        Future<void>.delayed(const Duration(milliseconds: 220), () {
+          if (mounted) _resetCharge();
+        });
+      },
+      child: AnimatedBuilder(
+        animation: _chargeCtrl,
+        builder: (context, _) {
+          final charge = Curves.easeOutCubic.transform(_chargeCtrl.value);
+          final showDumpMorph = charge > 0.28;
+          final baseColor = widget.isHomeSelected
+              ? colorScheme.primary
+              : (isDark ? const Color(0xFF1A2842) : const Color(0xFFEAF0ED));
+          final activeColor =
+              Color.lerp(baseColor, dumpAccent, charge) ?? baseColor;
+
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Transform.scale(
+                scale: (widget.isHomeSelected ? 1.06 : 0.96) *
+                    (1.0 + 0.08 * charge),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    if (charge > 0.01)
+                      SizedBox(
+                        width: 64,
+                        height: 64,
+                        child: CircularProgressIndicator(
+                          value: charge,
+                          strokeWidth: 2.6,
+                          backgroundColor:
+                              dumpAccent.withValues(alpha: 0.14 * charge),
+                          valueColor:
+                              const AlwaysStoppedAnimation<Color>(dumpAccent),
+                        ),
+                      ),
+                    Container(
+                      width: 54,
+                      height: 54,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: (widget.isHomeSelected || charge > 0.2)
+                            ? LinearGradient(
+                                colors: [
+                                  activeColor,
+                                  Color.lerp(
+                                        activeColor,
+                                        showDumpMorph
+                                            ? const Color(0xFF7C3AED)
+                                            : Colors.teal,
+                                        0.38,
+                                      ) ??
+                                      activeColor,
+                                ],
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                              )
+                            : null,
+                        color: (widget.isHomeSelected || charge > 0.2)
+                            ? null
+                            : baseColor,
+                        boxShadow: [
+                          BoxShadow(
+                            color: (showDumpMorph
+                                    ? dumpAccent
+                                    : (widget.isHomeSelected
+                                        ? colorScheme.primary
+                                        : Colors.black))
+                                .withValues(
+                              alpha: showDumpMorph
+                                  ? 0.42
+                                  : (widget.isHomeSelected ? 0.36 : 0.12),
+                            ),
+                            blurRadius: showDumpMorph
+                                ? 20
+                                : (widget.isHomeSelected ? 16 : 8),
+                            offset: const Offset(0, 5),
+                          ),
+                        ],
+                      ),
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 180),
+                        switchInCurve: Curves.easeOutBack,
+                        transitionBuilder: (child, anim) => ScaleTransition(
+                          scale: anim,
+                          child: FadeTransition(opacity: anim, child: child),
+                        ),
+                        child: Icon(
+                          showDumpMorph
+                              ? Icons.psychology_alt_rounded
+                              : (widget.isHomeSelected
+                                  ? Icons.add_rounded
+                                  : widget.homeIcon),
+                          key: ValueKey(
+                            showDumpMorph
+                                ? 'dump'
+                                : (widget.isHomeSelected ? 'add' : 'home'),
+                          ),
+                          size: showDumpMorph
+                              ? 26
+                              : (widget.isHomeSelected ? 28 : 26),
+                          color: (showDumpMorph || widget.isHomeSelected)
+                              ? (showDumpMorph
+                                  ? Colors.white
+                                  : colorScheme.onPrimary)
+                              : colorScheme.onSurface.withValues(alpha: 0.72),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 3),
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 160),
+                child: Text(
+                  showDumpMorph
+                      ? 'تفريغ الذهن'
+                      : (widget.isHomeSelected
+                          ? 'إضافة نشاط'
+                          : widget.homeLabel),
+                  key: ValueKey(
+                    showDumpMorph
+                        ? 'dump_lbl'
+                        : (widget.isHomeSelected ? 'add_lbl' : 'home_lbl'),
+                  ),
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: (showDumpMorph || widget.isHomeSelected)
+                        ? FontWeight.w800
+                        : FontWeight.w600,
+                    color: showDumpMorph
+                        ? dumpAccent
+                        : (widget.isHomeSelected
+                            ? colorScheme.primary
+                            : widget.inactiveColor),
+                    height: 1.1,
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

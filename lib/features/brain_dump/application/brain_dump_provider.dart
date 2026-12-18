@@ -52,8 +52,35 @@ class BrainDumpNotifier extends Notifier<List<BrainDumpItem>> {
     await _persist([item, ...state]);
   }
 
+  Future<void> updateDump(String id, String newText) async {
+    final clean = newText.trim();
+    if (clean.isEmpty) return;
+    await _persist([
+      for (final item in state)
+        if (item.id == id)
+          BrainDumpItem(
+            id: item.id,
+            rawText: clean,
+            createdAt: item.createdAt,
+          )
+        else
+          item,
+    ]);
+  }
+
+  Future<void> restoreDump(BrainDumpItem item) async {
+    if (state.any((e) => e.id == item.id)) return;
+    final next = [item, ...state]
+      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    await _persist(next);
+  }
+
   Future<void> removeDump(String id) async {
     await _persist(state.where((e) => e.id != id).toList());
+  }
+
+  Future<void> clearAllDumps() async {
+    await _persist(const []);
   }
 
   Future<void> applySuggestions(
