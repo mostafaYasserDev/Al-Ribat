@@ -434,32 +434,41 @@ class _LiveReorderableActivitiesListState
       onReorderStart: (_) => _setReordering(true),
       onReorderEnd: (_) => _setReordering(false),
       proxyDecorator: (child, index, animation) {
-        return AnimatedBuilder(
-          animation: animation,
-          builder: (ctx, c) {
-            final t = Curves.easeOutCubic.transform(animation.value);
-            final scale = 1.0 + (0.035 * t);
-            return Transform.scale(
-              scale: scale,
-              child: Opacity(
-                opacity: 0.96,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(15),
-                    boxShadow: [
-                      BoxShadow(
-                        color: colorScheme.primary.withValues(alpha: 0.22 * t),
-                        blurRadius: 18 * t,
-                        offset: Offset(0, 8 * t),
-                      ),
-                    ],
+        return Material(
+          type: MaterialType.transparency,
+          borderRadius: BorderRadius.circular(15),
+          child: AnimatedBuilder(
+            animation: animation,
+            builder: (ctx, c) {
+              final t = Curves.easeOutCubic.transform(animation.value);
+              final scale = 1.0 + (0.035 * t);
+              return Transform.scale(
+                scale: scale,
+                child: Opacity(
+                  opacity: 0.96,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(15),
+                      boxShadow: [
+                        BoxShadow(
+                          color:
+                              colorScheme.primary.withValues(alpha: 0.22 * t),
+                          blurRadius: 18 * t,
+                          offset: Offset(0, 8 * t),
+                        ),
+                      ],
+                    ),
+                    child: Material(
+                      type: MaterialType.transparency,
+                      borderRadius: BorderRadius.circular(15),
+                      child: c,
+                    ),
                   ),
-                  child: c,
                 ),
-              ),
-            );
-          },
-          child: child,
+              );
+            },
+            child: child,
+          ),
         );
       },
       itemCount: widget.items.length,

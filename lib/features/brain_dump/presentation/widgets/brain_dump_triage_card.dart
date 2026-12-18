@@ -7,20 +7,36 @@ import 'package:al_ribat/features/projects/presentation/widgets/anchored_popover
 import '../../domain/brain_dump_item.dart';
 
 /// Clean Apple/Telegram-style triage card with anchored popovers for editing
-/// title, kind, linked prayer (before/after), schedule/repetition, and project.
+/// title, kind, linked prayer (before/after), schedule/repetition (with weekday
+/// picker for weekly), project (with inline new project creation), and instant
+/// single-item approval.
 class BrainDumpTriageCard extends StatelessWidget {
   const BrainDumpTriageCard({
     super.key,
     required this.suggestion,
     required this.knownProjects,
     required this.onChanged,
+    required this.onApprove,
     required this.onRemove,
+    required this.onCreateProject,
   });
 
   final TriageSuggestion suggestion;
   final List<String> knownProjects;
   final ValueChanged<TriageSuggestion> onChanged;
+  final VoidCallback onApprove;
   final VoidCallback onRemove;
+  final Future<void> Function(String name) onCreateProject;
+
+  static const _weekDays = [
+    (DateTime.saturday, 'س'),
+    (DateTime.sunday, 'ح'),
+    (DateTime.monday, 'ن'),
+    (DateTime.tuesday, 'ث'),
+    (DateTime.wednesday, 'ر'),
+    (DateTime.thursday, 'خ'),
+    (DateTime.friday, 'ج'),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -54,11 +70,16 @@ class BrainDumpTriageCard extends StatelessWidget {
 
     final scheduleLabel = switch (suggestion.repetition) {
       ActivityRepetition.daily => 'يومي',
-      ActivityRepetition.weekly => 'أسبوعي',
+      ActivityRepetition.weekly => suggestion.repeatDays.isEmpty
+          ? 'أسبوعي'
+          : 'أسبوعي (${suggestion.repeatDays.length})',
       ActivityRepetition.monthly => 'شهري',
       ActivityRepetition.open => 'مفتوح',
       ActivityRepetition.once => suggestion.isTomorrow ? 'غداً' : 'اليوم',
     };
+
+    final isWeekly = suggestion.kind != BrainDumpKind.thought &&
+        suggestion.repetition == ActivityRepetition.weekly;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
@@ -102,17 +123,46 @@ class BrainDumpTriageCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                IconButton(
-                  tooltip: 'إزالة',
-                  visualDensity: VisualDensity.compact,
-                  onPressed: () {
-                    HapticFeedback.selectionClick();
-                    onRemove();
-                  },
-                  icon: Icon(
-                    Icons.close_rounded,
-                    size: 18,
-                    color: colorScheme.onSurface.withValues(alpha: 0.42),
+                const SizedBox(width: 4),
+                Material(
+                  color: const Color(0xFF34C759).withValues(alpha: 0.14),
+                  shape: const CircleBorder(),
+                  child: InkWell(
+                    customBorder: const CircleBorder(),
+                    onTap: () {
+                      HapticFeedback.mediumImpact();
+                      onApprove();
+                    },
+                    child: const SizedBox(
+                      width: 30,
+                      height: 30,
+                      child: Icon(
+                        Icons.check_rounded,
+                        size: 18,
+                        color: Color(0xFF28A745),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 4),
+                Material(
+                  color: colorScheme.onSurface.withValues(alpha: 0.06),
+                  shape: const CircleBorder(),
+                  child: InkWell(
+                    customBorder: const CircleBorder(),
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      onRemove();
+                    },
+                    child: SizedBox(
+                      width: 28,
+                      height: 28,
+                      child: Icon(
+                        Icons.close_rounded,
+                        size: 16,
+                        color: colorScheme.onSurface.withValues(alpha: 0.5),
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -145,7 +195,7 @@ class BrainDumpTriageCard extends StatelessWidget {
                       label: prayerLabel,
                       color: suggestion.linkedPrayer != null
                           ? const Color(0xFF0D9488)
-                          : colorScheme.onSurface.withValues(alpha: 0.6),
+                          : colorScheme.onSurface.withValues(alpha: 0.62),
                       onTap: () => _openPrayerPopover(ctx),
                     ),
                   ),
@@ -157,26 +207,55 @@ class BrainDumpTriageCard extends StatelessWidget {
                       color: suggestion.isTomorrow ||
                               suggestion.repetition != ActivityRepetition.once
                           ? const Color(0xFF007AFF)
-                          : colorScheme.onSurface.withValues(alpha: 0.6),
+                          : colorScheme.onSurface.withValues(alpha: 0.62),
                       onTap: () => _openSchedulePopover(ctx),
                     ),
                   ),
                 ],
-                if (knownProjects.isNotEmpty) ...[
-                  const SizedBox(width: 6),
-                  Builder(
-                    builder: (ctx) => _MetaPill(
-                      icon: Icons.folder_outlined,
-                      label: suggestion.projectName ?? 'مشروع',
-                      color: suggestion.projectName != null
-                          ? const Color(0xFF7C3AED)
-                          : colorScheme.onSurface.withValues(alpha: 0.6),
-                      onTap: () => _openProjectPopover(ctx),
-                    ),
+                const SizedBox(width: 6),
+                Builder(
+                  builder: (ctx) => _MetaPill(
+                    icon: Icons.folder_outlined,
+                    label: suggestion.projectName ?? 'مشروع',
+                    color: suggestion.projectName != null
+                        ? const Color(0xFF7C3AED)
+                        : colorScheme.onSurface.withValues(alpha: 0.62),
+                    onTap: () => _openProjectPopover(ctx),
                   ),
-                ],
+                ),
               ],
             ),
+          ),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+            child: isWeekly
+                ? Padding(
+                    padding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        for (final (weekday, shortLabel) in _weekDays)
+                          _WeekdayDot(
+                            label: shortLabel,
+                            selected: suggestion.repeatDays.contains(weekday),
+                            onTap: () {
+                              HapticFeedback.selectionClick();
+                              final next =
+                                  List<int>.from(suggestion.repeatDays);
+                              if (next.contains(weekday)) {
+                                next.remove(weekday);
+                              } else {
+                                next.add(weekday);
+                                next.sort();
+                              }
+                              onChanged(suggestion.copyWith(repeatDays: next));
+                            },
+                          ),
+                      ],
+                    ),
+                  )
+                : const SizedBox.shrink(),
           ),
         ],
       ),
@@ -302,7 +381,7 @@ class BrainDumpTriageCard extends StatelessWidget {
     HapticFeedback.lightImpact();
     showAnchoredPopover<void>(
       anchorCtx,
-      width: 200,
+      width: 205,
       preferAbove: false,
       anchorRadius: 10,
       builder: (popCtx) => Column(
@@ -353,12 +432,16 @@ class BrainDumpTriageCard extends StatelessWidget {
           PopoverActionRow(
             icon: Icons.date_range_rounded,
             color: const Color(0xFF5856D6),
-            label: 'أسبوعي',
+            label: 'أسبوعي (اختر الأيام)',
             onTap: () {
               Navigator.pop(popCtx);
+              final defaults = suggestion.repeatDays.isNotEmpty
+                  ? suggestion.repeatDays
+                  : [DateTime.now().weekday];
               onChanged(
                 suggestion.copyWith(
                   repetition: ActivityRepetition.weekly,
+                  repeatDays: defaults,
                   isTomorrow: false,
                 ),
               );
@@ -387,32 +470,64 @@ class BrainDumpTriageCard extends StatelessWidget {
     HapticFeedback.lightImpact();
     showAnchoredPopover<void>(
       anchorCtx,
-      width: 220,
+      width: 240,
       preferAbove: false,
       anchorRadius: 10,
-      builder: (popCtx) => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          PopoverActionRow(
-            icon: Icons.clear_rounded,
-            color: Colors.grey,
-            label: 'بدون مشروع',
-            onTap: () {
-              Navigator.pop(popCtx);
-              onChanged(suggestion.copyWith(clearProjectName: true));
-            },
-          ),
-          for (final proj in knownProjects)
-            PopoverActionRow(
-              icon: Icons.folder_rounded,
-              color: const Color(0xFF7C3AED),
-              label: proj,
-              onTap: () {
-                Navigator.pop(popCtx);
-                onChanged(suggestion.copyWith(projectName: proj));
-              },
+      builder: (_) => _ProjectPickerPopoverBody(
+        knownProjects: knownProjects,
+        onSelect: (proj) {
+          if (proj == null) {
+            onChanged(suggestion.copyWith(clearProjectName: true));
+          } else {
+            onChanged(suggestion.copyWith(projectName: proj));
+          }
+        },
+        onCreateNew: (name) async {
+          await onCreateProject(name);
+          onChanged(suggestion.copyWith(projectName: name));
+        },
+      ),
+    );
+  }
+}
+
+class _WeekdayDot extends StatelessWidget {
+  const _WeekdayDot({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    const accent = Color(0xFF5856D6);
+    return Material(
+      color: selected ? accent : colorScheme.onSurface.withValues(alpha: 0.06),
+      shape: const CircleBorder(),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: SizedBox(
+          width: 34,
+          height: 34,
+          child: Center(
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                color: selected
+                    ? Colors.white
+                    : colorScheme.onSurface.withValues(alpha: 0.72),
+              ),
             ),
-        ],
+          ),
+        ),
       ),
     );
   }
@@ -464,6 +579,101 @@ class _MetaPill extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _ProjectPickerPopoverBody extends StatefulWidget {
+  const _ProjectPickerPopoverBody({
+    required this.knownProjects,
+    required this.onSelect,
+    required this.onCreateNew,
+  });
+
+  final List<String> knownProjects;
+  final ValueChanged<String?> onSelect;
+  final Future<void> Function(String name) onCreateNew;
+
+  @override
+  State<_ProjectPickerPopoverBody> createState() =>
+      _ProjectPickerPopoverBodyState();
+}
+
+class _ProjectPickerPopoverBodyState extends State<_ProjectPickerPopoverBody> {
+  final _newCtrl = TextEditingController();
+  bool _creating = false;
+
+  @override
+  void dispose() {
+    _newCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submitNew() async {
+    final name = _newCtrl.text.trim();
+    if (name.isEmpty) return;
+    await widget.onCreateNew(name);
+    if (mounted) Navigator.pop(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        PopoverActionRow(
+          icon: Icons.clear_rounded,
+          color: Colors.grey,
+          label: 'بدون مشروع',
+          onTap: () {
+            Navigator.pop(context);
+            widget.onSelect(null);
+          },
+        ),
+        for (final proj in widget.knownProjects)
+          PopoverActionRow(
+            icon: Icons.folder_rounded,
+            color: const Color(0xFF7C3AED),
+            label: proj,
+            onTap: () {
+              Navigator.pop(context);
+              widget.onSelect(proj);
+            },
+          ),
+        const Divider(height: 0.6, thickness: 0.6),
+        if (!_creating)
+          PopoverActionRow(
+            icon: Icons.create_new_folder_outlined,
+            color: const Color(0xFF7C3AED),
+            label: 'إنشاء مشروع جديد',
+            onTap: () => setState(() => _creating = true),
+          )
+        else
+          Padding(
+            padding: const EdgeInsets.all(10),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _newCtrl,
+                    autofocus: true,
+                    onSubmitted: (_) => _submitNew(),
+                    decoration: const InputDecoration(
+                      hintText: 'اسم المشروع…',
+                      isDense: true,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 6),
+                IconButton.filled(
+                  onPressed: _submitNew,
+                  icon: const Icon(Icons.check_rounded, size: 18),
+                ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }

@@ -184,6 +184,41 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
     }
   }
 
+  Future<void> _approveSingle(int index) async {
+    final list = _suggestions;
+    if (list == null || index < 0 || index >= list.length) return;
+    final item = list[index];
+    final isLast = list.length == 1;
+    await ref.read(brainDumpProvider.notifier).applySuggestions(
+      [item],
+      removeDumpId: isLast ? _activeDumpId : null,
+    );
+    if (isLast && _bulkInboxMode) {
+      await ref.read(brainDumpProvider.notifier).clearAllDumps();
+    }
+    if (isLast && _activeDumpId == null && !_bulkInboxMode) {
+      _ctrl.clear();
+    }
+    if (!mounted) return;
+    setState(() {
+      _suggestions!.removeAt(index);
+      if (_suggestions!.isEmpty) {
+        _suggestions = null;
+        _activeDumpId = null;
+        _bulkInboxMode = false;
+      }
+    });
+    appSnack(context, 'تم اعتماد «${item.title}» ✓');
+  }
+
+  Future<void> _createProject(String name) async {
+    final clean = name.trim();
+    if (clean.isEmpty) return;
+    await ProjectGroupsService.saveProjectInfo(clean);
+    ref.read(projectsMetadataRevisionProvider.notifier).state++;
+    if (mounted) setState(() {});
+  }
+
   String _relativeTime(DateTime dt) {
     final diff = DateTime.now().difference(dt);
     if (diff.inMinutes < 1) return 'الآن';
@@ -411,26 +446,50 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
                 child: Row(
                   children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed:
-                            hasText && !_analyzing ? _saveForLater : null,
-                        icon: const Icon(Icons.inbox_rounded, size: 17),
-                        label: const Text(
-                          'حفظ للصندوق',
-                          style: TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                        style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 11),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(13),
+                    Material(
+                      color: hasText
+                          ? colorScheme.primary.withValues(alpha: 0.11)
+                          : colorScheme.onSurface.withValues(alpha: 0.05),
+                      borderRadius: BorderRadius.circular(13),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(13),
+                        onTap: hasText && !_analyzing ? _saveForLater : null,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 11.5,
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.inbox_rounded,
+                                size: 17,
+                                color: hasText
+                                    ? colorScheme.primary
+                                    : colorScheme.onSurface
+                                        .withValues(alpha: 0.35),
+                              ),
+                              const SizedBox(width: 6),
+                              Text(
+                                'حفظ',
+                                maxLines: 1,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 13.5,
+                                  color: hasText
+                                      ? colorScheme.primary
+                                      : colorScheme.onSurface
+                                          .withValues(alpha: 0.35),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
-                      flex: 2,
                       child: FilledButton.icon(
                         onPressed: hasText && !_analyzing
                             ? () => _runSmartTriage(_ctrl.text)
@@ -454,10 +513,13 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
                           _analyzing
                               ? 'جاري الفرز…'
                               : (aiConfigured ? 'فرز ذكي (AI)' : 'فرز ذكي'),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: const TextStyle(fontWeight: FontWeight.w800),
                         ),
                         style: FilledButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 11),
+                          elevation: 0,
+                          padding: const EdgeInsets.symmetric(vertical: 11.5),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(13),
                           ),
@@ -527,9 +589,11 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
                           onChanged: (next) {
                             setState(() => _suggestions![i] = next);
                           },
+                          onApprove: () => _approveSingle(i),
                           onRemove: () {
                             setState(() => _suggestions!.removeAt(i));
                           },
+                          onCreateProject: _createProject,
                         ),
                       const SizedBox(height: 6),
                       FilledButton.icon(

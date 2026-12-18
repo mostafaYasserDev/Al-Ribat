@@ -310,210 +310,198 @@ class ActivityActionTile extends StatelessWidget {
     final iconColor =
         AppIcons.parseColor(activity.colorHex) ?? colorScheme.primary;
     final hasProgress = activity.isMeasurable && activity.targetGoal != null;
+    final isGoalReached =
+        hasProgress && activity.getProgressOn(dateStr) >= activity.targetGoal!;
 
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        8,
-        8,
-        dragHandle != null ? 4 : 8,
-        hasProgress ? 8 : 8,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            children: [
-              if (dragHandle != null) ...[
-                dragHandle!,
-                const SizedBox(width: 2),
-              ],
-              InkWell(
-                onTap: () => _handleToggleDoneDirect(context),
-                borderRadius: BorderRadius.circular(18),
-                child: Padding(
-                  padding: const EdgeInsets.all(4),
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 220),
-                    switchInCurve: Curves.easeOutBack,
-                    transitionBuilder: (child, anim) =>
-                        ScaleTransition(scale: anim, child: child),
-                    child: isDone
-                        ? const Icon(
-                            Icons.check_circle_rounded,
-                            key: ValueKey('done'),
-                            color: Color(0xFF2EB85C),
-                            size: 23,
-                          )
-                        : (isSkipped
-                            ? const Icon(
-                                Icons.skip_next_rounded,
-                                key: ValueKey('skipped'),
-                                color: Color(0xFFFF9500),
-                                size: 23,
-                              )
-                            : Icon(
-                                Icons.circle_outlined,
-                                key: const ValueKey('pending'),
-                                color:
-                                    colorScheme.outline.withValues(alpha: 0.72),
-                                size: 23,
-                              )),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 6),
-              if (activity.iconName != null) ...[
-                Container(
-                  width: 30,
-                  height: 30,
-                  decoration: BoxDecoration(
-                    color: iconColor.withValues(
-                      alpha: isDone ? 0.09 : 0.14,
+    return Material(
+      type: MaterialType.transparency,
+      borderRadius: BorderRadius.circular(15),
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          8,
+          8,
+          dragHandle != null ? 4 : 8,
+          hasProgress ? 8 : 8,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                if (dragHandle != null) ...[
+                  dragHandle!,
+                  const SizedBox(width: 2),
+                ],
+                InkWell(
+                  onTap: () => _handleToggleDoneDirect(context),
+                  borderRadius: BorderRadius.circular(18),
+                  child: Padding(
+                    padding: const EdgeInsets.all(4),
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 220),
+                      switchInCurve: Curves.easeOutBack,
+                      transitionBuilder: (child, anim) =>
+                          ScaleTransition(scale: anim, child: child),
+                      child: isDone
+                          ? const Icon(
+                              Icons.check_circle_rounded,
+                              key: ValueKey('done'),
+                              color: Color(0xFF2EB85C),
+                              size: 23,
+                            )
+                          : (isSkipped
+                              ? const Icon(
+                                  Icons.skip_next_rounded,
+                                  key: ValueKey('skipped'),
+                                  color: Color(0xFFFF9500),
+                                  size: 23,
+                                )
+                              : Icon(
+                                  Icons.circle_outlined,
+                                  key: const ValueKey('pending'),
+                                  color: colorScheme.outline
+                                      .withValues(alpha: 0.72),
+                                  size: 23,
+                                )),
                     ),
-                    borderRadius: BorderRadius.circular(9),
-                  ),
-                  child: Icon(
-                    AppIcons.getIconData(activity.iconName),
-                    size: 16,
-                    color:
-                        isDone ? iconColor.withValues(alpha: 0.65) : iconColor,
                   ),
                 ),
-                const SizedBox(width: 9),
-              ],
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: AnimatedDefaultTextStyle(
-                            duration: const Duration(milliseconds: 200),
-                            style: (theme.textTheme.bodyMedium ??
-                                    const TextStyle())
-                                .copyWith(
-                              fontSize: 14.5,
-                              fontWeight:
-                                  isDone ? FontWeight.w600 : FontWeight.w700,
-                              decoration: (isDone || isSkipped)
-                                  ? TextDecoration.lineThrough
-                                  : null,
-                              decorationColor: isSkipped
-                                  ? const Color(0xFFFF9500)
-                                  : (isDone
-                                      ? colorScheme.onSurface
-                                          .withValues(alpha: 0.36)
-                                      : null),
-                              decorationThickness: 1.5,
-                              color: isSkipped
-                                  ? const Color(0xFFFF9500)
-                                  : (isDone
-                                      ? colorScheme.onSurface
-                                          .withValues(alpha: 0.56)
-                                      : (titleColor ?? colorScheme.onSurface)),
-                            ),
-                            child: Text(
-                              activity.title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
+                const SizedBox(width: 6),
+                if (activity.iconName != null) ...[
+                  Container(
+                    width: 30,
+                    height: 30,
+                    decoration: BoxDecoration(
+                      color: iconColor.withValues(
+                        alpha: isDone ? 0.09 : 0.14,
+                      ),
+                      borderRadius: BorderRadius.circular(9),
+                    ),
+                    child: Icon(
+                      AppIcons.getIconData(activity.iconName),
+                      size: 16,
+                      color: isDone
+                          ? iconColor.withValues(alpha: 0.65)
+                          : iconColor,
+                    ),
+                  ),
+                  const SizedBox(width: 9),
+                ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AnimatedDefaultTextStyle(
+                        duration: const Duration(milliseconds: 200),
+                        style: (theme.textTheme.bodyMedium ?? const TextStyle())
+                            .copyWith(
+                          fontSize: 14.5,
+                          fontWeight:
+                              isDone ? FontWeight.w600 : FontWeight.w700,
+                          decoration: (isDone || isSkipped)
+                              ? TextDecoration.lineThrough
+                              : null,
+                          decorationColor: isSkipped
+                              ? const Color(0xFFFF9500)
+                              : (isDone
+                                  ? colorScheme.onSurface
+                                      .withValues(alpha: 0.36)
+                                  : null),
+                          decorationThickness: 1.5,
+                          color: isSkipped
+                              ? const Color(0xFFFF9500)
+                              : (isDone
+                                  ? colorScheme.onSurface
+                                      .withValues(alpha: 0.56)
+                                  : (titleColor ?? colorScheme.onSurface)),
                         ),
-                        if (isDone) ...[
-                          const SizedBox(width: 6),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 6,
-                              vertical: 1.5,
-                            ),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFF34C759)
-                                  .withValues(alpha: 0.14),
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            child: const Text(
-                              'أُنجزت',
-                              style: TextStyle(
-                                fontSize: 10,
-                                fontWeight: FontWeight.w700,
-                                color: Color(0xFF28A745),
+                        child: Text(
+                          activity.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      const SizedBox(height: 1),
+                      Text(
+                        _buildSubtitle(context),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: isDone
+                              ? colorScheme.onSurface.withValues(alpha: 0.42)
+                              : (isInsideGradientCard &&
+                                      theme.brightness != Brightness.light
+                                  ? const Color(0xFFD0D7DE)
+                                  : colorScheme.onSurfaceVariant),
+                          fontSize: 11,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 200),
+                  transitionBuilder: (child, anim) => ScaleTransition(
+                    scale: anim,
+                    child: FadeTransition(opacity: anim, child: child),
+                  ),
+                  child: (activity.isMeasurable && !isDone && !isGoalReached)
+                      ? Padding(
+                          key: const ValueKey('add_prog_btn'),
+                          padding: const EdgeInsetsDirectional.only(start: 6),
+                          child: Material(
+                            color: colorScheme.primary.withValues(alpha: 0.12),
+                            shape: const CircleBorder(),
+                            child: InkWell(
+                              customBorder: const CircleBorder(),
+                              onTap: () {
+                                HapticFeedback.lightImpact();
+                                _showAddProgressDialog(context);
+                              },
+                              child: SizedBox(
+                                width: 28,
+                                height: 28,
+                                child: Icon(
+                                  Icons.add_rounded,
+                                  size: 17,
+                                  color: colorScheme.primary,
+                                ),
                               ),
                             ),
                           ),
-                        ],
-                      ],
-                    ),
-                    const SizedBox(height: 1),
-                    Text(
-                      _buildSubtitle(context),
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: isDone
-                            ? colorScheme.onSurface.withValues(alpha: 0.42)
-                            : (isInsideGradientCard &&
-                                    theme.brightness != Brightness.light
-                                ? const Color(0xFFD0D7DE)
-                                : colorScheme.onSurfaceVariant),
-                        fontSize: 11,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
+                        )
+                      : const SizedBox.shrink(key: ValueKey('add_prog_empty')),
                 ),
-              ),
-              if (activity.isMeasurable) ...[
-                const SizedBox(width: 6),
-                Material(
-                  color: colorScheme.primary.withValues(alpha: 0.12),
-                  shape: const CircleBorder(),
-                  child: InkWell(
-                    customBorder: const CircleBorder(),
-                    onTap: () {
-                      HapticFeedback.lightImpact();
-                      _showAddProgressDialog(context);
-                    },
+                const SizedBox(width: 2),
+                Builder(
+                  builder: (moreCtx) => GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => _showDetailsPopover(moreCtx, context),
                     child: SizedBox(
-                      width: 28,
-                      height: 28,
-                      child: Icon(
-                        Icons.add_rounded,
-                        size: 17,
-                        color: colorScheme.primary,
+                      width: 30,
+                      height: 30,
+                      child: Center(
+                        child: Icon(
+                          Icons.more_horiz_rounded,
+                          size: 19,
+                          color: colorScheme.onSurface.withValues(alpha: 0.48),
+                        ),
                       ),
                     ),
                   ),
                 ),
               ],
-              const SizedBox(width: 2),
-              Builder(
-                builder: (moreCtx) => GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => _showDetailsPopover(moreCtx, context),
-                  child: SizedBox(
-                    width: 30,
-                    height: 30,
-                    child: Center(
-                      child: Icon(
-                        Icons.more_horiz_rounded,
-                        size: 19,
-                        color: colorScheme.onSurface.withValues(alpha: 0.48),
-                      ),
-                    ),
-                  ),
-                ),
+            ),
+            if (hasProgress) ...[
+              const SizedBox(height: 7),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                child: _buildProgressBar(context),
               ),
             ],
-          ),
-          if (hasProgress) ...[
-            const SizedBox(height: 7),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 6),
-              child: _buildProgressBar(context),
-            ),
           ],
-        ],
+        ),
       ),
     );
   }

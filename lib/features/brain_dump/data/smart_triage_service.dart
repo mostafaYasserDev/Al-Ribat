@@ -88,15 +88,107 @@ abstract final class SmartTriageService {
     'غدا',
   ];
 
+  static const _clauseStartVerbs = [
+    'اكلم',
+    'أكلم',
+    'كلم',
+    'اتصل',
+    'أتصل',
+    'تواصل',
+    'راسل',
+    'أرسل',
+    'ارسل',
+    'ابعت',
+    'اقرأ',
+    'اقرا',
+    'أقرأ',
+    'اسمع',
+    'استمع',
+    'أستمع',
+    'شاهد',
+    'اتفرج',
+    'تفرج',
+    'اشتري',
+    'أشتري',
+    'جيب',
+    'ادفع',
+    'سدد',
+    'اكتب',
+    'أكتب',
+    'ابحث',
+    'أبحث',
+    'ذاكر',
+    'اعمل',
+    'أعمل',
+    'العب',
+    'ألعب',
+    'صمم',
+    'برمج',
+    'رتب',
+    'نظف',
+    'روح',
+    'اذهب',
+    'فكرة',
+    'فكره',
+    'خاطرة',
+    'خاطره',
+    'تأمل',
+  ];
+
+  static final _clauseStartRegex = RegExp(
+    '(?:^|\\s)(?:و)?(${_clauseStartVerbs.map(RegExp.escape).join('|')})(?=\\s|\$)',
+    unicode: true,
+  );
+
+  /// Splits unpunctuated Arabic sentences like "اقرا كتاب اسمع فيلم وكلم صديق"
+  /// into individual actionable items while stripping leading conjunction "و".
+  static List<String> _smartSplitArabic(String rawText) {
+    final rough = rawText
+        .split(_splitPattern)
+        .map((e) => e.trim())
+        .where((e) => e.isNotEmpty);
+
+    final out = <String>[];
+    for (final segment in rough) {
+      final matches = _clauseStartRegex.allMatches(segment).toList();
+      if (matches.length <= 1) {
+        out.add(segment);
+        continue;
+      }
+
+      var lastStart = 0;
+      for (var i = 0; i < matches.length; i++) {
+        final m = matches[i];
+        final verbStart = m.start;
+        if (i > 0 && verbStart > lastStart) {
+          final part = segment.substring(lastStart, verbStart).trim();
+          if (part.isNotEmpty) out.add(part);
+          lastStart = verbStart;
+        }
+      }
+      final tail = segment.substring(lastStart).trim();
+      if (tail.isNotEmpty) out.add(tail);
+    }
+
+    return out
+        .map((e) {
+          final cleaned = e.trim();
+          for (final v in _clauseStartVerbs) {
+            if (cleaned.startsWith('و$v ') || cleaned == 'و$v') {
+              return cleaned.substring(1).trim();
+            }
+          }
+          return cleaned;
+        })
+        .where((e) => e.isNotEmpty)
+        .toList();
+  }
+
   static List<TriageSuggestion> analyzeOffline(
     String rawText, {
     List<String> knownProjects = const [],
   }) {
-    final chunks = rawText
-        .split(_splitPattern)
-        .map((e) => e.trim())
-        .where((e) => e.isNotEmpty)
-        .toList();
+    final chunks = _smartSplitArabic(rawText);
 
     return chunks
         .map((chunk) => _classifyChunk(chunk, knownProjects: knownProjects))
