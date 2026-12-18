@@ -19,6 +19,7 @@ class ActivityActionTile extends StatelessWidget {
     required this.onToggleDone,
     required this.onToggleSkip,
     required this.onDelete,
+    this.onRestore,
     required this.onUpdate,
     required this.onAddProgress,
     this.isInsideGradientCard = false,
@@ -30,6 +31,7 @@ class ActivityActionTile extends StatelessWidget {
   final Future<void> Function(ActivityItem, String) onToggleDone;
   final Future<void> Function(ActivityItem, String) onToggleSkip;
   final Future<void> Function(ActivityItem) onDelete;
+  final Future<void> Function(ActivityItem)? onRestore;
   final Future<void> Function(ActivityItem) onUpdate;
   final Future<void> Function(ActivityItem, String, double) onAddProgress;
   final bool isInsideGradientCard;
@@ -242,24 +244,55 @@ class ActivityActionTile extends StatelessWidget {
   }
 
   Future<void> _handleDelete(BuildContext context) async {
-    final option = await showActivityDeleteOptions(context, activity.title);
+    final snapshot = activity;
+    final option = await showActivityDeleteOptions(context, snapshot.title);
     if (option == null || !context.mounted) return;
     switch (option) {
       case ActivityDeleteOption.skipToday:
-        await onToggleSkip(activity, dateStr);
+        await onToggleSkip(snapshot, dateStr);
+        if (context.mounted) {
+          appSnack(
+            context,
+            'تم تخطي «${snapshot.title}» لليوم.',
+            actionLabel: 'تراجع',
+            onAction: () => onToggleSkip(snapshot, dateStr),
+          );
+        }
         break;
       case ActivityDeleteOption.endFuture:
         final current = DateTime.tryParse(dateStr) ?? DateTime.now();
         final prev = DateTime(current.year, current.month, current.day - 1);
         final prevStr =
             "${prev.year.toString().padLeft(4, '0')}-${prev.month.toString().padLeft(2, '0')}-${prev.day.toString().padLeft(2, '0')}";
-        await onUpdate(activity.copyWith(endDate: prevStr));
+        await onUpdate(snapshot.copyWith(endDate: prevStr));
+        if (context.mounted) {
+          appSnack(
+            context,
+            'تم إيقاف «${snapshot.title}» للمستقبل.',
+            actionLabel: 'تراجع',
+            onAction: () => onUpdate(snapshot),
+          );
+        }
         break;
       case ActivityDeleteOption.deleteCompletely:
-        await onDelete(activity);
+        await onDelete(snapshot);
+        if (context.mounted) {
+          appSnack(
+            context,
+            'تم حذف «${snapshot.title}».',
+            actionLabel: 'تراجع',
+            onAction: () {
+              final restore = onRestore;
+              if (restore != null) {
+                restore(snapshot);
+              } else {
+                onUpdate(snapshot);
+              }
+            },
+          );
+        }
         break;
     }
-    if (context.mounted) appSnack(context, 'تم تنفيذ الإجراء بنجاح.');
   }
 
   Future<void> _handleEdit(BuildContext context) async {

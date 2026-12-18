@@ -56,22 +56,7 @@ class AiProactiveEngine {
       );
     }
 
-    // 3. Focus balance suggestion when tasks exist but weekly focus is 0.
-    if (perms.allowWorkSessions &&
-        perms.allowActivities &&
-        snapshot.dueToday >= 2 &&
-        snapshot.totalFocusMinutesWeek == 0) {
-      return const AiProactiveAlert(
-        id: 'focus_balance_zero',
-        type: ProactiveAlertType.focusBalance,
-        title: 'جرّب جلسة تركيز قصيرة',
-        body:
-            'لم تسجل جلسات تركيز هذا الأسبوع بعد. تقسيم مهامك إلى جلسة 25 دقيقة قد يرفع إنجازك.',
-        suggestedPrompt:
-            'اقترح لي كيف أستخدم جلسات التركيز لإنجاز مهامي اليوم بدون إرهاق.',
-      );
-    }
-
+    // Focus balance nudge intentionally removed per user feedback (distracting).
     return null;
   }
 }

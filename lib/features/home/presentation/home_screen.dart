@@ -16,7 +16,6 @@ import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
 import 'package:al_ribat/features/stats/presentation/stats_screen.dart';
 import '../../ai_assistant/presentation/ai_chat_screen.dart';
-import '../../ai_assistant/presentation/widgets/ai_proactive_banner.dart';
 import '../../brain_dump/application/brain_dump_provider.dart';
 import '../../brain_dump/presentation/brain_dump_sheet.dart';
 import 'package:al_ribat/features/activities/presentation/widgets/add_activity_sheet.dart';
@@ -411,7 +410,6 @@ class HomeScreenState extends ConsumerState<HomeScreen>
                             );
                           },
                         ),
-                        const AiProactiveBanner(),
                         if (ref
                                 .watch(settingsProvider)
                                 .valueOrNull

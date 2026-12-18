@@ -46,6 +46,8 @@ class HomePhaseActivitiesSection extends StatelessWidget {
               ref.read(activitiesProvider.notifier).toggleSkip(a, d),
           onDelete: (a) =>
               ref.read(activitiesProvider.notifier).deleteActivity(a.id),
+          onRestore: (a) =>
+              ref.read(activitiesProvider.notifier).restoreActivity(a),
           onUpdate: (a) =>
               ref.read(activitiesProvider.notifier).updateActivity(a),
         ),
@@ -267,6 +269,8 @@ class HomeIndependentActivitiesSection extends StatelessWidget {
               ref.read(activitiesProvider.notifier).toggleSkip(a, d),
           onDelete: (a) =>
               ref.read(activitiesProvider.notifier).deleteActivity(a.id),
+          onRestore: (a) =>
+              ref.read(activitiesProvider.notifier).restoreActivity(a),
           onUpdate: (a) =>
               ref.read(activitiesProvider.notifier).updateActivity(a),
         ),
@@ -409,15 +413,23 @@ class _LiveReorderableActivitiesListState
 
   void _setReordering(bool active) {
     if (_isReordering == active) return;
-    setState(() => _isReordering = active);
     if (active) {
+      setState(() => _isReordering = true);
       HapticFeedback.mediumImpact();
       _jiggleCtrl.repeat(reverse: true);
     } else {
       HapticFeedback.selectionClick();
       _jiggleCtrl
-        ..stop()
-        ..animateTo(0, duration: const Duration(milliseconds: 140));
+          .animateTo(
+        0,
+        duration: const Duration(milliseconds: 160),
+        curve: Curves.easeOutCubic,
+      )
+          .whenComplete(() {
+        if (mounted && _jiggleCtrl.value == 0) {
+          setState(() => _isReordering = false);
+        }
+      });
     }
   }
 

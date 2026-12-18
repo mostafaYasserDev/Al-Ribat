@@ -61,19 +61,30 @@ class ProjectTaskActions {
       },
       onDelete: () async {
         final rootCtx = Navigator.of(anchorContext).context;
-        final messenger = ScaffoldMessenger.maybeOf(anchorContext);
         Navigator.pop(anchorContext);
         final choice = await showActivityDeleteOptions(rootCtx, act.title);
         if (choice == ActivityDeleteOption.deleteCompletely) {
           await ref.read(activitiesProvider.notifier).deleteActivity(act.id);
-          messenger?.showSnackBar(
-            const SnackBar(content: Text('تم حذف المهمة.')),
-          );
+          if (rootCtx.mounted) {
+            appSnack(
+              rootCtx,
+              'تم حذف «${act.title}».',
+              actionLabel: 'تراجع',
+              onAction: () =>
+                  ref.read(activitiesProvider.notifier).restoreActivity(act),
+            );
+          }
         } else if (choice == ActivityDeleteOption.skipToday) {
           await ref.read(activitiesProvider.notifier).toggleSkip(act, d);
-          messenger?.showSnackBar(
-            const SnackBar(content: Text('تم تخطي المهمة لليوم فقط.')),
-          );
+          if (rootCtx.mounted) {
+            appSnack(
+              rootCtx,
+              'تم تخطي «${act.title}» لليوم.',
+              actionLabel: 'تراجع',
+              onAction: () =>
+                  ref.read(activitiesProvider.notifier).toggleSkip(act, d),
+            );
+          }
         } else if (choice == ActivityDeleteOption.endFuture) {
           final yesterday = DateTime(now.year, now.month, now.day - 1);
           final endStr =
@@ -81,9 +92,15 @@ class ProjectTaskActions {
           await ref
               .read(activitiesProvider.notifier)
               .updateActivity(act.copyWith(endDate: endStr));
-          messenger?.showSnackBar(
-            const SnackBar(content: Text('تم إيقاف المهمة للمستقبل.')),
-          );
+          if (rootCtx.mounted) {
+            appSnack(
+              rootCtx,
+              'تم إيقاف «${act.title}» للمستقبل.',
+              actionLabel: 'تراجع',
+              onAction: () =>
+                  ref.read(activitiesProvider.notifier).updateActivity(act),
+            );
+          }
         }
       },
       onAddProgress: () {

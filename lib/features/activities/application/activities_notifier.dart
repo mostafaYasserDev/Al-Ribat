@@ -100,6 +100,17 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
     await _syncActivityNotifications();
   }
 
+  /// Restores a previously deleted activity preserving its exact id, history, and orderIndex.
+  Future<void> restoreActivity(ActivityItem activity) async {
+    final existing = await _ensureExisting();
+    if (existing.any((e) => e.id == activity.id)) return;
+    await _repository.save(activity);
+    final next = [...existing, activity]
+      ..sort((a, b) => a.orderIndex.compareTo(b.orderIndex));
+    state = AsyncData(next);
+    await _syncActivityNotifications();
+  }
+
   Future<void> reorder(
     ActivityItem movedActivity,
     int newIndex,
@@ -127,9 +138,11 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
       all[i] = all[i].copyWith(orderIndex: i);
     }
 
-    await _repository.reorder(all);
+    // Optimistic state update BEFORE awaiting Hive so the dropped item never
+    // snaps back to its old position during the drop animation.
     all.sort((a, b) => a.orderIndex.compareTo(b.orderIndex));
     state = AsyncData(all);
+    await _repository.reorder(all);
     await _syncActivityNotifications();
   }
 

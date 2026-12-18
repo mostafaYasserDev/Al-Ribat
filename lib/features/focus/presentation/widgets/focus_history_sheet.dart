@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/ui/error_view.dart';
+import 'package:al_ribat/core/ui_feedback.dart';
 import '../../domain/focus_time_formatter.dart';
 import 'focus_session_tile.dart';
 
@@ -179,9 +180,23 @@ class FocusHistorySheet extends ConsumerWidget {
                                   for (var i = 0; i < sessions.length; i++) ...[
                                     FocusSessionTile(
                                       session: sessions[i],
-                                      onDelete: () => ref
-                                          .read(workSessionsProvider.notifier)
-                                          .deleteSession(sessions[i].id),
+                                      onDelete: () async {
+                                        final removed = sessions[i];
+                                        await ref
+                                            .read(workSessionsProvider.notifier)
+                                            .deleteSession(removed.id);
+                                        if (!context.mounted) return;
+                                        appSnack(
+                                          context,
+                                          'تم حذف جلسة «${removed.name}».',
+                                          actionLabel: 'تراجع',
+                                          onAction: () => ref
+                                              .read(
+                                                workSessionsProvider.notifier,
+                                              )
+                                              .addSession(removed),
+                                        );
+                                      },
                                     ),
                                     if (i < sessions.length - 1)
                                       Divider(
