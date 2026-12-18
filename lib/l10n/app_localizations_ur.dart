@@ -1,0 +1,209 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Urdu (`ur`).
+class AppLocalizationsUr extends AppLocalizations {
+  AppLocalizationsUr([String locale = 'ur']) : super(locale);
+
+  @override
+  String get appTitle => 'الرباط';
+
+  @override
+  String get appTagline => 'نمازوں کے درمیان سکون اور استقامت';
+
+  @override
+  String get navProjects => 'منصوبے';
+
+  @override
+  String get navFocus => 'توجہ';
+
+  @override
+  String get navToday => 'آج';
+
+  @override
+  String get navReflections => 'تأملات';
+
+  @override
+  String get navSettings => 'ترتیبات';
+
+  @override
+  String get navAddActivity => 'شامل کریں';
+
+  @override
+  String get actionSave => 'محفوظ کریں';
+
+  @override
+  String get actionCancel => 'منسوخ';
+
+  @override
+  String get actionDelete => 'حذف کریں';
+
+  @override
+  String get actionUndo => 'واپس کریں';
+
+  @override
+  String get actionSelectAll => 'سب منتخب کریں';
+
+  @override
+  String get actionClearAll => 'سب صاف کریں';
+
+  @override
+  String get actionSearch => 'تلاش...';
+
+  @override
+  String get actionDone => 'مکمل';
+
+  @override
+  String get actionClose => 'بند کریں';
+
+  @override
+  String get homeYesterday => 'گزشتہ کل';
+
+  @override
+  String get homeTomorrow => 'کل';
+
+  @override
+  String get homeReturnToToday => 'آج پر واپس جائیں';
+
+  @override
+  String get homePreviousDay => 'پچھلا دن';
+
+  @override
+  String get homeNextDay => 'اگلا دن';
+
+  @override
+  String homePastArchiveDays(int days) {
+    return 'ماضی · $days دن پہلے';
+  }
+
+  @override
+  String homeFuturePlanDays(int days) {
+    return 'آئندہ · $days دن بعد';
+  }
+
+  @override
+  String get prayerFajr => 'فجر';
+
+  @override
+  String get prayerDhuhr => 'ظہر';
+
+  @override
+  String get prayerAsr => 'عصر';
+
+  @override
+  String get prayerMaghrib => 'مغرب';
+
+  @override
+  String get prayerIsha => 'عشاء';
+
+  @override
+  String get brainDumpTitle => 'ذہن ہلکا کریں';
+
+  @override
+  String get brainDumpInbox => 'ان باکس';
+
+  @override
+  String get brainDumpQuickCapture => 'فوری اندراج';
+
+  @override
+  String get brainDumpAction => 'لکھیں';
+
+  @override
+  String get projectsTitle => 'منصوبے اور اہداف';
+
+  @override
+  String get projectsEmptyTitle => 'ابھی کوئی منصوبہ شامل نہیں';
+
+  @override
+  String get projectsEmptySubtitle =>
+      'اپنے بڑے اہداف کو آسان اور واضح مراحل میں\nتقسیم کریں اور سکون سے آگے بڑھیں۔';
+
+  @override
+  String get projectsTemplatesButton => 'تیار ٹیمپلیٹس';
+
+  @override
+  String get projectsNewButton => 'نیا منصوبہ';
+
+  @override
+  String get projectsGeneralTasks => 'عمومی کام';
+
+  @override
+  String get settingsTitle => 'ترتیبات';
+
+  @override
+  String get settingsAppearanceSection => 'ظاہری شکل';
+
+  @override
+  String get settingsThemeLight => 'روشن';
+
+  @override
+  String get settingsThemeDark => 'تاریک';
+
+  @override
+  String get settingsThemeSystem => 'خودکار';
+
+  @override
+  String get settingsTypographyTitle => 'زبان، فونٹ اور تاریخ';
+
+  @override
+  String get settingsLanguageLabel => 'ایپ کی زبان';
+
+  @override
+  String get settingsLanguageSystem => 'ڈیوائس کے مطابق';
+
+  @override
+  String get settingsFontLabel => 'فونٹ';
+
+  @override
+  String get settingsTextSizeLabel => 'متن کا سائز';
+
+  @override
+  String get settingsNumeralsLabel => 'ہندسے';
+
+  @override
+  String get settingsNumeralsHint => 'وقت، تاریخ اور گنتی پر لاگو ہوتا ہے';
+
+  @override
+  String get settingsShowHijri => 'ہجری تاریخ دکھائیں';
+
+  @override
+  String get settingsShowHijriHint => 'ہوم اسکرین پر تاریخ کے نیچے ظاہر ہوگی';
+
+  @override
+  String get settingsLivePreview => 'براہِ راست منظر';
+
+  @override
+  String settingsPreviewSample(String time) {
+    return 'الرباط — اپنے روزانہ ورد کو قائم رکھیں $time';
+  }
+
+  @override
+  String get fontTajawal => 'تجوّل — Tajawal';
+
+  @override
+  String get fontCairo => 'کائرو — Cairo';
+
+  @override
+  String get fontIbmPlex => 'IBM Plex Arabic';
+
+  @override
+  String get fontThmanyah => 'ثمانیہ — Thmanyah';
+
+  @override
+  String get fontCustom => 'اپنا فونٹ';
+
+  @override
+  String get scaleCompact => 'چھوٹا';
+
+  @override
+  String get scaleNormal => 'معمول';
+
+  @override
+  String get scaleComfortable => 'آرام دہ';
+
+  @override
+  String get scaleLarge => 'بڑا';
+}

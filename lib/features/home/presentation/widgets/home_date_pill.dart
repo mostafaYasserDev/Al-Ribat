@@ -149,8 +149,11 @@ class HomeDatePill extends StatelessWidget {
                               children: [
                                 Text(
                                   NumeralFormatter.format(
-                                    DateFormat('EEEE · d MMMM yyyy', 'ar')
-                                        .format(selectedDate),
+                                    DateFormat(
+                                      'EEEE · d MMMM yyyy',
+                                      Localizations.localeOf(context)
+                                          .toLanguageTag(),
+                                    ).format(selectedDate),
                                     numeralSystem,
                                   ),
                                   style: theme.textTheme.titleSmall?.copyWith(

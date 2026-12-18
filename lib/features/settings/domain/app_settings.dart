@@ -45,6 +45,20 @@ enum AppNumeralSystem {
   final String arabicLabel;
 }
 
+enum AppLanguage {
+  system('تلقائي', null),
+  ar('العربية', 'ar'),
+  en('English', 'en'),
+  id('Bahasa Indonesia', 'id'),
+  tr('Türkçe', 'tr'),
+  fr('Français', 'fr'),
+  ur('اردو', 'ur');
+
+  const AppLanguage(this.nativeLabel, this.localeCode);
+  final String nativeLabel;
+  final String? localeCode;
+}
+
 class AppSettings {
   const AppSettings({
     required this.themeMode,
@@ -73,6 +87,7 @@ class AppSettings {
     this.textScale = AppTextScale.normal,
     this.numeralSystem = AppNumeralSystem.western,
     this.showHijriDate = true,
+    this.language = AppLanguage.ar,
   });
 
   final AppThemeMode themeMode;
@@ -104,6 +119,7 @@ class AppSettings {
   final AppTextScale textScale;
   final AppNumeralSystem numeralSystem;
   final bool showHijriDate;
+  final AppLanguage language;
 
   AppSettings copyWith({
     AppThemeMode? themeMode,
@@ -136,6 +152,7 @@ class AppSettings {
     AppTextScale? textScale,
     AppNumeralSystem? numeralSystem,
     bool? showHijriDate,
+    AppLanguage? language,
   }) {
     return AppSettings(
       themeMode: themeMode ?? this.themeMode,
@@ -176,6 +193,7 @@ class AppSettings {
       textScale: textScale ?? this.textScale,
       numeralSystem: numeralSystem ?? this.numeralSystem,
       showHijriDate: showHijriDate ?? this.showHijriDate,
+      language: language ?? this.language,
     );
   }
 
@@ -206,5 +224,6 @@ class AppSettings {
     textScale: AppTextScale.normal,
     numeralSystem: AppNumeralSystem.western,
     showHijriDate: true,
+    language: AppLanguage.ar,
   );
 }

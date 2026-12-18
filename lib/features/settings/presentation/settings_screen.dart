@@ -138,11 +138,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                             ),
                           ),
                           SettingsNavTile(
-                            icon: Icons.text_fields_rounded,
+                            icon: Icons.translate_rounded,
                             iconColor: const Color(0xFF0A84FF),
-                            title: 'الخطوط والمظهر والتاريخ',
+                            title: 'اللغة والخطوط والمظهر',
                             subtitle:
-                                '${settings.fontFamily == AppFontFamily.custom ? (settings.customFontName ?? 'خط مخصص') : settings.fontFamily.arabicLabel} • ${settings.textScale.arabicLabel} • ${settings.numeralSystem.arabicLabel}',
+                                '${settings.language == AppLanguage.system ? 'تلقائي' : settings.language.nativeLabel} • ${settings.fontFamily == AppFontFamily.custom ? (settings.customFontName ?? 'خط مخصص') : settings.fontFamily.arabicLabel} • ${settings.numeralSystem.arabicLabel}',
                             onTap: () =>
                                 AppearanceTypographySheet.open(context),
                           ),

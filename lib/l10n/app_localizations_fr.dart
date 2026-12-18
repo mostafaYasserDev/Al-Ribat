@@ -1,0 +1,210 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for French (`fr`).
+class AppLocalizationsFr extends AppLocalizations {
+  AppLocalizationsFr([String locale = 'fr']) : super(locale);
+
+  @override
+  String get appTitle => 'Ribat';
+
+  @override
+  String get appTagline => 'Rester ancré entre les prières';
+
+  @override
+  String get navProjects => 'Projets';
+
+  @override
+  String get navFocus => 'Focus';
+
+  @override
+  String get navToday => 'Aujourd\'hui';
+
+  @override
+  String get navReflections => 'Journal';
+
+  @override
+  String get navSettings => 'Réglages';
+
+  @override
+  String get navAddActivity => 'Ajouter';
+
+  @override
+  String get actionSave => 'Enregistrer';
+
+  @override
+  String get actionCancel => 'Annuler';
+
+  @override
+  String get actionDelete => 'Supprimer';
+
+  @override
+  String get actionUndo => 'Annuler';
+
+  @override
+  String get actionSelectAll => 'Tout sélectionner';
+
+  @override
+  String get actionClearAll => 'Tout effacer';
+
+  @override
+  String get actionSearch => 'Rechercher...';
+
+  @override
+  String get actionDone => 'Terminé';
+
+  @override
+  String get actionClose => 'Fermer';
+
+  @override
+  String get homeYesterday => 'Hier';
+
+  @override
+  String get homeTomorrow => 'Demain';
+
+  @override
+  String get homeReturnToToday => 'Retour à aujourd\'hui';
+
+  @override
+  String get homePreviousDay => 'Jour précédent';
+
+  @override
+  String get homeNextDay => 'Jour suivant';
+
+  @override
+  String homePastArchiveDays(int days) {
+    return 'Archive · il y a $days j';
+  }
+
+  @override
+  String homeFuturePlanDays(int days) {
+    return 'À venir · dans $days j';
+  }
+
+  @override
+  String get prayerFajr => 'Fajr';
+
+  @override
+  String get prayerDhuhr => 'Dhuhr';
+
+  @override
+  String get prayerAsr => 'Asr';
+
+  @override
+  String get prayerMaghrib => 'Maghrib';
+
+  @override
+  String get prayerIsha => 'Isha';
+
+  @override
+  String get brainDumpTitle => 'Esprit Clair';
+
+  @override
+  String get brainDumpInbox => 'Boîte de réception';
+
+  @override
+  String get brainDumpQuickCapture => 'Capture rapide';
+
+  @override
+  String get brainDumpAction => 'Noter';
+
+  @override
+  String get projectsTitle => 'Projets';
+
+  @override
+  String get projectsEmptyTitle => 'Aucun projet pour le moment';
+
+  @override
+  String get projectsEmptySubtitle =>
+      'Découpez vos grands objectifs en étapes simples\nà suivre chaque jour avec sérénité.';
+
+  @override
+  String get projectsTemplatesButton => 'Modèles';
+
+  @override
+  String get projectsNewButton => 'Nouveau projet';
+
+  @override
+  String get projectsGeneralTasks => 'Tâches générales';
+
+  @override
+  String get settingsTitle => 'Réglages';
+
+  @override
+  String get settingsAppearanceSection => 'Apparence';
+
+  @override
+  String get settingsThemeLight => 'Clair';
+
+  @override
+  String get settingsThemeDark => 'Sombre';
+
+  @override
+  String get settingsThemeSystem => 'Auto';
+
+  @override
+  String get settingsTypographyTitle => 'Langue, polices et affichage';
+
+  @override
+  String get settingsLanguageLabel => 'Langue de l\'app';
+
+  @override
+  String get settingsLanguageSystem => 'Suivre l\'appareil';
+
+  @override
+  String get settingsFontLabel => 'Police';
+
+  @override
+  String get settingsTextSizeLabel => 'Taille du texte';
+
+  @override
+  String get settingsNumeralsLabel => 'Chiffres';
+
+  @override
+  String get settingsNumeralsHint =>
+      'S\'applique aux heures, dates et compteurs';
+
+  @override
+  String get settingsShowHijri => 'Afficher la date hégirienne';
+
+  @override
+  String get settingsShowHijriHint => 'Affichée discrètement sous la date';
+
+  @override
+  String get settingsLivePreview => 'Aperçu en direct';
+
+  @override
+  String settingsPreviewSample(String time) {
+    return 'Ribat — gardez le rythme de votre wird $time';
+  }
+
+  @override
+  String get fontTajawal => 'Tajawal';
+
+  @override
+  String get fontCairo => 'Cairo';
+
+  @override
+  String get fontIbmPlex => 'IBM Plex Arabic';
+
+  @override
+  String get fontThmanyah => 'Thmanyah';
+
+  @override
+  String get fontCustom => 'Police personnalisée';
+
+  @override
+  String get scaleCompact => 'Petit';
+
+  @override
+  String get scaleNormal => 'Normal';
+
+  @override
+  String get scaleComfortable => 'Confort';
+
+  @override
+  String get scaleLarge => 'Grand';
+}

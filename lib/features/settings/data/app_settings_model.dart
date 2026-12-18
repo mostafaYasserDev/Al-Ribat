@@ -38,6 +38,7 @@ class AppSettingsModel extends AppSettings {
     super.textScale = AppTextScale.normal,
     super.numeralSystem = AppNumeralSystem.western,
     super.showHijriDate = true,
+    super.language = AppLanguage.ar,
   });
 
   factory AppSettingsModel.fromEntity(AppSettings settings) {
@@ -68,6 +69,7 @@ class AppSettingsModel extends AppSettings {
       textScale: settings.textScale,
       numeralSystem: settings.numeralSystem,
       showHijriDate: settings.showHijriDate,
+      language: settings.language,
     );
   }
 
@@ -146,6 +148,11 @@ class AppSettingsModel extends AppSettings {
         defaults.numeralSystem,
       ),
       showHijriDate: json['showHijriDate'] as bool? ?? defaults.showHijriDate,
+      language: _parseEnum(
+        AppLanguage.values,
+        json['language'] as String?,
+        defaults.language,
+      ),
     );
   }
 
@@ -177,6 +184,7 @@ class AppSettingsModel extends AppSettings {
       'textScale': textScale.name,
       'numeralSystem': numeralSystem.name,
       'showHijriDate': showHijriDate,
+      'language': language.name,
     });
   }
 }

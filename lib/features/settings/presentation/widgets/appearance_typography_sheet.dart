@@ -13,6 +13,7 @@ import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/core/utils/hijri_date.dart';
 import 'package:al_ribat/core/utils/numeral_formatter.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 
 class AppearanceTypographySheet extends ConsumerStatefulWidget {
   const AppearanceTypographySheet({super.key});
@@ -117,6 +118,7 @@ class _AppearanceTypographySheetState
     final settings =
         ref.watch(settingsProvider).valueOrNull ?? AppSettings.defaults;
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
     final hasCustom = (settings.customFontPath ?? '').isNotEmpty;
@@ -155,18 +157,18 @@ class _AppearanceTypographySheetState
     ];
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: DraggableScrollableSheet(
         expand: false,
-        initialChildSize: 0.86,
+        initialChildSize: 0.88,
         minChildSize: 0.55,
         maxChildSize: 0.94,
         builder: (context, scrollCtrl) => Column(
           children: [
-            const AppSheetHeader(
-              icon: Icons.text_fields_rounded,
-              title: 'الخطوط والمظهر والتاريخ',
-              subtitle: 'اختر الخط وحجمه ونظام الأرقام والتاريخ الهجري',
+            AppSheetHeader(
+              icon: Icons.translate_rounded,
+              title: l10n.settingsTypographyTitle,
+              subtitle: l10n.appTagline,
             ),
             Expanded(
               child: ListView(
@@ -229,8 +231,7 @@ class _AppearanceTypographySheetState
                         AnimatedDefaultTextStyle(
                           duration: AppDesignTokens.fast,
                           style: previewStyle,
-                          child:
-                              Text('الرباط — حافظ على وردك اليومي $sampleTime'),
+                          child: Text(l10n.settingsPreviewSample(sampleTime)),
                         ),
                         if (settings.showHijriDate) ...[
                           const SizedBox(height: 5),
@@ -250,7 +251,27 @@ class _AppearanceTypographySheetState
                   ),
 
                   const SizedBox(height: 18),
-                  const _SectionLabel(label: 'خط التطبيق'),
+                  _SectionLabel(label: l10n.settingsLanguageLabel),
+                  const SizedBox(height: 8),
+                  EdgeFadeHorizontalList(
+                    height: 38,
+                    padding: EdgeInsets.zero,
+                    children: [
+                      for (final lang in AppLanguage.values)
+                        SelectablePill(
+                          label: lang == AppLanguage.system
+                              ? l10n.settingsLanguageSystem
+                              : lang.nativeLabel,
+                          selected: settings.language == lang,
+                          color: colorScheme.primary,
+                          onTap: () =>
+                              _update(settings.copyWith(language: lang)),
+                        ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 18),
+                  _SectionLabel(label: l10n.settingsFontLabel),
                   const SizedBox(height: 8),
                   InsetGroupedCard(
                     child: Column(

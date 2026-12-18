@@ -1,0 +1,96 @@
+{
+  "@@locale": "ar",
+  "appTitle": "الرباط",
+  "appTagline": "ثباتٌ بين الصلوات",
+
+  "navProjects": "المشاريع",
+  "navFocus": "التركيز",
+  "navToday": "اليوم",
+  "navReflections": "التأملات",
+  "navSettings": "الإعدادات",
+  "navAddActivity": "إضافة نشاط",
+
+  "actionSave": "حفظ",
+  "actionCancel": "إلغاء",
+  "actionDelete": "حذف",
+  "actionUndo": "تراجع",
+  "actionSelectAll": "تحديد الكل",
+  "actionClearAll": "إلغاء الكل",
+  "actionSearch": "بحث...",
+  "actionDone": "تم",
+  "actionClose": "إغلاق",
+
+  "homeYesterday": "أمس",
+  "homeTomorrow": "غداً",
+  "homeReturnToToday": "العودة لليوم",
+  "homePreviousDay": "اليوم السابق",
+  "homeNextDay": "اليوم التالي",
+  "homePastArchiveDays": "أرشيف الماضي · قبل {days} أيام",
+  "@homePastArchiveDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "homeFuturePlanDays": "تخطيط مستقبلي · بعد {days} أيام",
+  "@homeFuturePlanDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+
+  "prayerFajr": "الفجر",
+  "prayerDhuhr": "الظهر",
+  "prayerAsr": "العصر",
+  "prayerMaghrib": "المغرب",
+  "prayerIsha": "العشاء",
+
+  "brainDumpTitle": "تفريغ الذهن",
+  "brainDumpInbox": "صندوق الانتظار",
+  "brainDumpQuickCapture": "تفريغ سريع",
+  "brainDumpAction": "تفريغ",
+
+  "projectsTitle": "المشاريع والأهداف",
+  "projectsEmptyTitle": "لا توجد مشاريع مضافة حتى الآن",
+  "projectsEmptySubtitle": "قسّم أهدافك الكبرى إلى مراحل ومهام واضحة\nتتابعها يومياً بهدوء وإتقان.",
+  "projectsTemplatesButton": "قوالب جاهزة",
+  "projectsNewButton": "مشروع جديد",
+  "projectsGeneralTasks": "مهام عامة (غير مرتبطة بمشروع)",
+
+  "settingsTitle": "الإعدادات",
+  "settingsAppearanceSection": "المظهر والواجهة",
+  "settingsThemeLight": "فاتح",
+  "settingsThemeDark": "داكن",
+  "settingsThemeSystem": "تلقائي",
+  "settingsTypographyTitle": "الخطوط والمظهر واللغة",
+  "settingsLanguageLabel": "لغة التطبيق",
+  "settingsLanguageSystem": "تلقائي (لغة الجهاز)",
+  "settingsFontLabel": "خط التطبيق",
+  "settingsTextSizeLabel": "حجم النص",
+  "settingsNumeralsLabel": "نظام الأرقام",
+  "settingsNumeralsHint": "ينطبق على الساعات والتواريخ والأرقام",
+  "settingsShowHijri": "إظهار التاريخ الهجري",
+  "settingsShowHijriHint": "يظهر بهدوء أسفل التاريخ الميلادي في الرئيسية",
+  "settingsLivePreview": "معاينة مباشرة",
+  "settingsPreviewSample": "الرباط — حافظ على وردك اليومي {time}",
+  "@settingsPreviewSample": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+
+  "fontTajawal": "تجوّل — Tajawal",
+  "fontCairo": "كايرو — Cairo",
+  "fontIbmPlex": "IBM Plex Arabic",
+  "fontThmanyah": "ثمانية — Thmanyah",
+  "fontCustom": "خط مخصص",
+  "scaleCompact": "صغير",
+  "scaleNormal": "عادي",
+  "scaleComfortable": "مريح",
+  "scaleLarge": "كبير"
+}

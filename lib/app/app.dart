@@ -8,6 +8,7 @@ import '../core/theme/app_theme.dart';
 import '../core/theme/custom_font_loader.dart';
 import 'package:al_ribat/app/shell/app_shell.dart';
 import 'package:al_ribat/features/settings/presentation/widgets/app_lock_wrapper.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 
 class AlRibatApp extends ConsumerStatefulWidget {
   const AlRibatApp({super.key});
@@ -77,12 +78,17 @@ class _AlRibatAppState extends ConsumerState<AlRibatApp> {
       AppThemeMode.system => ThemeMode.system,
     };
 
+    final selectedLocale = settings.language.localeCode != null
+        ? Locale(settings.language.localeCode!)
+        : null;
+
     return MaterialApp(
       navigatorKey: AlRibatApp.navigatorKey,
       debugShowCheckedModeBanner: false,
-      title: 'الرباط',
-      // Future i18n hook: see docs/LOCALIZATION_GUIDE.md for ARB + Transcreation.
-      locale: const Locale('ar'),
+      onGenerateTitle: (ctx) => AppLocalizations.of(ctx).appTitle,
+      locale: selectedLocale,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       theme: _cachedLight ?? AppTheme.lightTheme,
       darkTheme: _cachedDark ?? AppTheme.darkTheme,
       themeMode: mode,
@@ -95,11 +101,8 @@ class _AlRibatAppState extends ConsumerState<AlRibatApp> {
           data: mq.copyWith(
             textScaler: TextScaler.linear(scaled.clamp(0.80, 1.35)),
           ),
-          child: Directionality(
-            textDirection: TextDirection.rtl,
-            child: AppLockWrapper(
-              child: child ?? const SizedBox.shrink(),
-            ),
+          child: AppLockWrapper(
+            child: child ?? const SizedBox.shrink(),
           ),
         );
       },
