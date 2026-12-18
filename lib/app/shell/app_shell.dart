@@ -13,6 +13,7 @@ import 'package:al_ribat/features/reflections/presentation/reflection_history_sc
 import 'package:al_ribat/features/home/presentation/home_screen.dart';
 import 'package:al_ribat/features/projects/projects.dart';
 import 'package:al_ribat/features/settings/presentation/settings_screen.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 
 import 'app_shell_location_dialog.dart';
 
@@ -144,37 +145,10 @@ class _FloatingNotchedNavBar extends StatelessWidget {
   final ValueChanged<int> onSelect;
   final void Function(BuildContext orbContext) onCenterAddTap;
 
-  static const _items = [
-    _NavTabItem(
-      icon: Icons.folder_outlined,
-      selectedIcon: Icons.folder_rounded,
-      label: 'المشاريع',
-    ),
-    _NavTabItem(
-      icon: Icons.center_focus_strong_outlined,
-      selectedIcon: Icons.center_focus_strong_rounded,
-      label: 'التركيز',
-    ),
-    _NavTabItem(
-      icon: Icons.home_outlined,
-      selectedIcon: Icons.home_rounded,
-      label: 'اليوم',
-    ),
-    _NavTabItem(
-      icon: Icons.menu_book_outlined,
-      selectedIcon: Icons.menu_book_rounded,
-      label: 'التأملات',
-    ),
-    _NavTabItem(
-      icon: Icons.settings_outlined,
-      selectedIcon: Icons.settings_rounded,
-      label: 'الإعدادات',
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
     final dockColor = isDark ? const Color(0xFF10192B) : Colors.white;
@@ -182,6 +156,33 @@ class _FloatingNotchedNavBar extends StatelessWidget {
         colorScheme.onSurface.withValues(alpha: isDark ? 0.1 : 0.07);
     final inactiveColor = colorScheme.onSurface.withValues(alpha: 0.52);
     final isHomeSelected = selectedIndex == 2;
+    final items = [
+      _NavTabItem(
+        icon: Icons.folder_outlined,
+        selectedIcon: Icons.folder_rounded,
+        label: l10n.navProjects,
+      ),
+      _NavTabItem(
+        icon: Icons.center_focus_strong_outlined,
+        selectedIcon: Icons.center_focus_strong_rounded,
+        label: l10n.navFocus,
+      ),
+      _NavTabItem(
+        icon: Icons.home_outlined,
+        selectedIcon: Icons.home_rounded,
+        label: l10n.navToday,
+      ),
+      _NavTabItem(
+        icon: Icons.menu_book_outlined,
+        selectedIcon: Icons.menu_book_rounded,
+        label: l10n.navReflections,
+      ),
+      _NavTabItem(
+        icon: Icons.settings_outlined,
+        selectedIcon: Icons.settings_rounded,
+        label: l10n.navSettings,
+      ),
+    ];
 
     return SafeArea(
       top: false,
@@ -211,7 +212,7 @@ class _FloatingNotchedNavBar extends StatelessWidget {
                     children: [
                       Expanded(
                         child: _SideNavTab(
-                          item: _items[0],
+                          item: items[0],
                           selected: selectedIndex == 0,
                           activeColor: colorScheme.primary,
                           inactiveColor: inactiveColor,
@@ -220,7 +221,7 @@ class _FloatingNotchedNavBar extends StatelessWidget {
                       ),
                       Expanded(
                         child: _SideNavTab(
-                          item: _items[1],
+                          item: items[1],
                           selected: selectedIndex == 1,
                           activeColor: colorScheme.primary,
                           inactiveColor: inactiveColor,
@@ -230,7 +231,7 @@ class _FloatingNotchedNavBar extends StatelessWidget {
                       const SizedBox(width: 74),
                       Expanded(
                         child: _SideNavTab(
-                          item: _items[3],
+                          item: items[3],
                           selected: selectedIndex == 3,
                           activeColor: colorScheme.primary,
                           inactiveColor: inactiveColor,
@@ -239,7 +240,7 @@ class _FloatingNotchedNavBar extends StatelessWidget {
                       ),
                       Expanded(
                         child: _SideNavTab(
-                          item: _items[4],
+                          item: items[4],
                           selected: selectedIndex == 4,
                           activeColor: colorScheme.primary,
                           inactiveColor: inactiveColor,
@@ -257,8 +258,8 @@ class _FloatingNotchedNavBar extends StatelessWidget {
                 top: 0,
                 child: _CenterOrbButton(
                   isHomeSelected: isHomeSelected,
-                  homeIcon: _items[2].icon,
-                  homeLabel: _items[2].label,
+                  homeIcon: items[2].icon,
+                  homeLabel: items[2].label,
                   inactiveColor: inactiveColor,
                   onTap: (orbCtx) =>
                       isHomeSelected ? onCenterAddTap(orbCtx) : onSelect(2),
@@ -473,9 +474,9 @@ class _CenterOrbButtonState extends State<_CenterOrbButton>
                 duration: const Duration(milliseconds: 160),
                 child: Text(
                   showDumpMorph
-                      ? 'تفريغ الذهن'
+                      ? AppLocalizations.of(context).brainDumpTitle
                       : (widget.isHomeSelected
-                          ? 'إضافة نشاط'
+                          ? AppLocalizations.of(context).navAddActivity
                           : widget.homeLabel),
                   key: ValueKey(
                     showDumpMorph

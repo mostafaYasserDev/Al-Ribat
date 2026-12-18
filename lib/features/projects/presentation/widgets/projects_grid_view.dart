@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../domain/project_aggregate.dart';
 import 'project_grid_card.dart';
 
@@ -49,6 +50,7 @@ class ProjectsGridView extends StatelessWidget {
 
   Widget _buildEmptyState(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
     final cardColor = theme.cardTheme.color ??
@@ -112,7 +114,7 @@ class ProjectsGridView extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'لا توجد مشاريع مضافة حتى الآن',
+              l10n.projectsEmptyTitle,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w800,
               ),
@@ -120,7 +122,7 @@ class ProjectsGridView extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'قسّم أهدافك الكبرى إلى مراحل ومهام واضحة\nتتابعها يومياً بهدوء وإتقان.',
+              l10n.projectsEmptySubtitle,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurface.withValues(alpha: 0.6),
@@ -133,7 +135,7 @@ class ProjectsGridView extends StatelessWidget {
                 Expanded(
                   child: _SoftActionButton(
                     icon: Icons.auto_awesome_rounded,
-                    label: 'قوالب جاهزة',
+                    label: l10n.projectsTemplatesButton,
                     color: colorScheme.primary,
                     filled: false,
                     onTap: onOpenTemplates,
@@ -143,7 +145,7 @@ class ProjectsGridView extends StatelessWidget {
                 Expanded(
                   child: _SoftActionButton(
                     icon: Icons.add_rounded,
-                    label: 'مشروع جديد',
+                    label: l10n.projectsNewButton,
                     color: colorScheme.primary,
                     filled: true,
                     onTap: onNewProject,

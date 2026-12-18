@@ -206,4 +206,128 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get scaleLarge => 'Besar';
+
+  @override
+  String get settingsSectionPersonalization => 'Personalisasi';
+
+  @override
+  String get settingsSectionPrayer => 'Salat & Pengingat';
+
+  @override
+  String get settingsSectionAi => 'Asisten AI';
+
+  @override
+  String get settingsSectionDataSecurity => 'Data & Keamanan';
+
+  @override
+  String get settingsSectionAbout => 'Tentang';
+
+  @override
+  String get settingsAppearanceTitle => 'Tampilan & Font';
+
+  @override
+  String get settingsQuotesTitle => 'Kutipan Harian';
+
+  @override
+  String get settingsQuotesSubtitle => 'Pengingat pilihan dan kustom';
+
+  @override
+  String get settingsPrayerLocationTitle => 'Salat & Lokasi';
+
+  @override
+  String get settingsNotificationsTitle => 'Notifikasi & Fokus';
+
+  @override
+  String get settingsNotificationsSubtitle => 'Pengingat azan dan mode tenang';
+
+  @override
+  String get settingsAiTitle => 'Ribat AI';
+
+  @override
+  String get settingsAiSubtitle => 'Pengaturan penyedia dan privasi';
+
+  @override
+  String get settingsSyncTitle => 'Sinkron & Cadangan';
+
+  @override
+  String get settingsSyncSubtitle => 'Google Cloud dan file JSON';
+
+  @override
+  String get settingsAppLockTitle => 'Kunci Aplikasi';
+
+  @override
+  String get settingsAppLockSubtitle => 'Lindungi data dengan PIN 4 digit';
+
+  @override
+  String get settingsAboutTitle => 'Tentang Ribat';
+
+  @override
+  String get settingsAboutSubtitle => 'Versi, kontak, dan kebijakan privasi';
+
+  @override
+  String get settingsLocalBackupLabel => 'Ribat — Penyimpanan Lokal';
+
+  @override
+  String get settingsLocalBackupHint => 'Cadangan JSON lokal tersedia';
+
+  @override
+  String get statusEnabled => 'Aktif';
+
+  @override
+  String get statusDisabled => 'Nonaktif';
+
+  @override
+  String get statusActive => 'Aktif';
+
+  @override
+  String get statusInactive => 'Nonaktif';
+
+  @override
+  String get settingsLanguageSubtitleSystem =>
+      'Otomatis mengikuti bahasa perangkat';
+
+  @override
+  String get settingsLanguageSubtitleRtl => 'Tata letak kanan ke kiri';
+
+  @override
+  String get settingsLanguageSubtitleLtr => 'Tata letak kiri ke kanan';
+
+  @override
+  String get settingsFontPickFromDevice =>
+      'Pilih font dari perangkat (TTF / OTF)';
+
+  @override
+  String get settingsFontPickHint => 'Gunakan font pilihan di seluruh aplikasi';
+
+  @override
+  String get settingsFontCustomSaved => 'Font kustom tersimpan di perangkat';
+
+  @override
+  String get settingsFontRemoved => 'Font kustom dihapus';
+
+  @override
+  String get settingsFontError =>
+      'Gagal memuat font. Pastikan berformat TTF atau OTF.';
+
+  @override
+  String get homeNoPhaseTasksTitle => 'Belum ada agenda untuk waktu ini';
+
+  @override
+  String get homeNoPhaseTasksSubtitle =>
+      'Tambahkan wirid, sunah, atau tugas dengan tenang.';
+
+  @override
+  String get homeAddActivityNow => 'Tambah aktivitas';
+
+  @override
+  String get homeIndependentTasks => 'Tugas Bebas (Sepanjang Hari)';
+
+  @override
+  String get homeAllDone => 'Selesai';
+
+  @override
+  String get homeAdd => 'Tambah';
+
+  @override
+  String get brainDumpSubtitle => 'Tulis pikiran atau tugas apa saja';
 }

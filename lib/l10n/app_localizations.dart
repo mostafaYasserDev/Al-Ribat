@@ -489,6 +489,246 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'كبير'**
   String get scaleLarge;
+
+  /// No description provided for @settingsSectionPersonalization.
+  ///
+  /// In ar, this message translates to:
+  /// **'التخصيص والمظهر'**
+  String get settingsSectionPersonalization;
+
+  /// No description provided for @settingsSectionPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاة والتنبيهات'**
+  String get settingsSectionPrayer;
+
+  /// No description provided for @settingsSectionAi.
+  ///
+  /// In ar, this message translates to:
+  /// **'الذكاء الاصطناعي'**
+  String get settingsSectionAi;
+
+  /// No description provided for @settingsSectionDataSecurity.
+  ///
+  /// In ar, this message translates to:
+  /// **'البيانات والأمان'**
+  String get settingsSectionDataSecurity;
+
+  /// No description provided for @settingsSectionAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'حول التطبيق'**
+  String get settingsSectionAbout;
+
+  /// No description provided for @settingsAppearanceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المظهر والخطوط'**
+  String get settingsAppearanceTitle;
+
+  /// No description provided for @settingsQuotesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجمل التحفيزية'**
+  String get settingsQuotesTitle;
+
+  /// No description provided for @settingsQuotesSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جمل جاهزة وقابلة للتخصيص'**
+  String get settingsQuotesSubtitle;
+
+  /// No description provided for @settingsPrayerLocationTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاة والموقع'**
+  String get settingsPrayerLocationTitle;
+
+  /// No description provided for @settingsNotificationsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات والتركيز'**
+  String get settingsNotificationsTitle;
+
+  /// No description provided for @settingsNotificationsSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيهات الأذان ووضع الهدوء'**
+  String get settingsNotificationsSubtitle;
+
+  /// No description provided for @settingsAiTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعد الذكي'**
+  String get settingsAiTitle;
+
+  /// No description provided for @settingsAiSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعداد المزوِّد وصلاحيات الخصوصية'**
+  String get settingsAiSubtitle;
+
+  /// No description provided for @settingsSyncTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزامنة والنسخ'**
+  String get settingsSyncTitle;
+
+  /// No description provided for @settingsSyncSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سحابة Google وملفات JSON'**
+  String get settingsSyncSubtitle;
+
+  /// No description provided for @settingsAppLockTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قفل التطبيق'**
+  String get settingsAppLockTitle;
+
+  /// No description provided for @settingsAppLockSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حماية بياناتك برمز من 4 أرقام'**
+  String get settingsAppLockSubtitle;
+
+  /// No description provided for @settingsAboutTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن التطبيق'**
+  String get settingsAboutTitle;
+
+  /// No description provided for @settingsAboutSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإصدار، التواصل، وسياسة الخصوصية'**
+  String get settingsAboutSubtitle;
+
+  /// No description provided for @settingsLocalBackupLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرباط — الحفظ المحلي'**
+  String get settingsLocalBackupLabel;
+
+  /// No description provided for @settingsLocalBackupHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'النسخ الاحتياطي المحلي (JSON) متاح'**
+  String get settingsLocalBackupHint;
+
+  /// No description provided for @statusEnabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفعّلة'**
+  String get statusEnabled;
+
+  /// No description provided for @statusDisabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوقفة'**
+  String get statusDisabled;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفعّل'**
+  String get statusActive;
+
+  /// No description provided for @statusInactive.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مفعّل'**
+  String get statusInactive;
+
+  /// No description provided for @settingsLanguageSubtitleSystem.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلقائي حسب لغة الجهاز'**
+  String get settingsLanguageSubtitleSystem;
+
+  /// No description provided for @settingsLanguageSubtitleRtl.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتجاه القراءة من اليمين لليسار'**
+  String get settingsLanguageSubtitleRtl;
+
+  /// No description provided for @settingsLanguageSubtitleLtr.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتجاه القراءة من اليسار لليمين'**
+  String get settingsLanguageSubtitleLtr;
+
+  /// No description provided for @settingsFontPickFromDevice.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار خط من جهازك (TTF / OTF)'**
+  String get settingsFontPickFromDevice;
+
+  /// No description provided for @settingsFontPickHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف أي خط تملكه لتطبيقه على كامل الواجهة'**
+  String get settingsFontPickHint;
+
+  /// No description provided for @settingsFontCustomSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'خط مخصص محفوظ محلياً داخل التطبيق'**
+  String get settingsFontCustomSaved;
+
+  /// No description provided for @settingsFontRemoved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إزالة الخط المخصص'**
+  String get settingsFontRemoved;
+
+  /// No description provided for @settingsFontError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تحميل ملف الخط. تأكد أنه بصيغة TTF أو OTF.'**
+  String get settingsFontError;
+
+  /// No description provided for @homeNoPhaseTasksTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مهام مرتبطة بهذه الصلاة'**
+  String get homeNoPhaseTasksTitle;
+
+  /// No description provided for @homeNoPhaseTasksSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف ورداً أو سنة أو مهمة لتنظيم وقتك بهدوء.'**
+  String get homeNoPhaseTasksSubtitle;
+
+  /// No description provided for @homeAddActivityNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف نشاطاً الآن'**
+  String get homeAddActivityNow;
+
+  /// No description provided for @homeIndependentTasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهام الحرة (طوال اليوم)'**
+  String get homeIndependentTasks;
+
+  /// No description provided for @homeAllDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتملة'**
+  String get homeAllDone;
+
+  /// No description provided for @homeAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة'**
+  String get homeAdd;
+
+  /// No description provided for @brainDumpSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب أي فكرة أو تواصل بلا ترتيب'**
+  String get brainDumpSubtitle;
 }
 
 class _AppLocalizationsDelegate

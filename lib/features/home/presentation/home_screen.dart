@@ -15,6 +15,7 @@ import 'package:al_ribat/features/home/domain/day_state.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/features/stats/presentation/stats_screen.dart';
 import '../../ai_assistant/presentation/ai_chat_screen.dart';
 import '../../brain_dump/application/brain_dump_provider.dart';
@@ -349,7 +350,7 @@ class HomeScreenState extends ConsumerState<HomeScreen>
                 ref.read(selectedDateProvider.notifier).state = DateTime.now();
               },
               child: Text(
-                'الرباط',
+                AppLocalizations.of(context).appTitle,
                 style: theme.textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),

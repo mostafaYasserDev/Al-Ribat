@@ -206,4 +206,128 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scaleLarge => 'Large';
+
+  @override
+  String get settingsSectionPersonalization => 'Personalization';
+
+  @override
+  String get settingsSectionPrayer => 'Prayer & Alerts';
+
+  @override
+  String get settingsSectionAi => 'AI Assistant';
+
+  @override
+  String get settingsSectionDataSecurity => 'Data & Security';
+
+  @override
+  String get settingsSectionAbout => 'About';
+
+  @override
+  String get settingsAppearanceTitle => 'Appearance & Fonts';
+
+  @override
+  String get settingsQuotesTitle => 'Daily Quotes';
+
+  @override
+  String get settingsQuotesSubtitle => 'Curated and custom reminders';
+
+  @override
+  String get settingsPrayerLocationTitle => 'Prayer & Location';
+
+  @override
+  String get settingsNotificationsTitle => 'Notifications & Focus';
+
+  @override
+  String get settingsNotificationsSubtitle => 'Adhan alerts and quiet mode';
+
+  @override
+  String get settingsAiTitle => 'Ribat AI';
+
+  @override
+  String get settingsAiSubtitle => 'Provider setup and privacy controls';
+
+  @override
+  String get settingsSyncTitle => 'Sync & Backup';
+
+  @override
+  String get settingsSyncSubtitle => 'Google Cloud and JSON backups';
+
+  @override
+  String get settingsAppLockTitle => 'App Lock';
+
+  @override
+  String get settingsAppLockSubtitle => 'Protect your data with a 4-digit PIN';
+
+  @override
+  String get settingsAboutTitle => 'About Ribat';
+
+  @override
+  String get settingsAboutSubtitle => 'Version, contact, and privacy policy';
+
+  @override
+  String get settingsLocalBackupLabel => 'Ribat — Local Storage';
+
+  @override
+  String get settingsLocalBackupHint => 'Local JSON backup available';
+
+  @override
+  String get statusEnabled => 'On';
+
+  @override
+  String get statusDisabled => 'Off';
+
+  @override
+  String get statusActive => 'On';
+
+  @override
+  String get statusInactive => 'Off';
+
+  @override
+  String get settingsLanguageSubtitleSystem =>
+      'Automatically matches your device';
+
+  @override
+  String get settingsLanguageSubtitleRtl => 'Right-to-left layout';
+
+  @override
+  String get settingsLanguageSubtitleLtr => 'Left-to-right layout';
+
+  @override
+  String get settingsFontPickFromDevice =>
+      'Import font from device (TTF / OTF)';
+
+  @override
+  String get settingsFontPickHint => 'Apply any font file across the whole app';
+
+  @override
+  String get settingsFontCustomSaved => 'Custom font saved locally';
+
+  @override
+  String get settingsFontRemoved => 'Custom font removed';
+
+  @override
+  String get settingsFontError =>
+      'Could not load font. Ensure it is TTF or OTF.';
+
+  @override
+  String get homeNoPhaseTasksTitle => 'Quiet for this prayer window';
+
+  @override
+  String get homeNoPhaseTasksSubtitle =>
+      'Add a wird, sunnah, or task to anchor your time.';
+
+  @override
+  String get homeAddActivityNow => 'Add activity';
+
+  @override
+  String get homeIndependentTasks => 'Anytime Tasks';
+
+  @override
+  String get homeAllDone => 'Done';
+
+  @override
+  String get homeAdd => 'Add';
+
+  @override
+  String get brainDumpSubtitle => 'Write any thought or task freely';
 }

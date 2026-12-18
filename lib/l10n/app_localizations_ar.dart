@@ -207,4 +207,126 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get scaleLarge => 'كبير';
+
+  @override
+  String get settingsSectionPersonalization => 'التخصيص والمظهر';
+
+  @override
+  String get settingsSectionPrayer => 'الصلاة والتنبيهات';
+
+  @override
+  String get settingsSectionAi => 'الذكاء الاصطناعي';
+
+  @override
+  String get settingsSectionDataSecurity => 'البيانات والأمان';
+
+  @override
+  String get settingsSectionAbout => 'حول التطبيق';
+
+  @override
+  String get settingsAppearanceTitle => 'المظهر والخطوط';
+
+  @override
+  String get settingsQuotesTitle => 'الجمل التحفيزية';
+
+  @override
+  String get settingsQuotesSubtitle => 'جمل جاهزة وقابلة للتخصيص';
+
+  @override
+  String get settingsPrayerLocationTitle => 'الصلاة والموقع';
+
+  @override
+  String get settingsNotificationsTitle => 'الإشعارات والتركيز';
+
+  @override
+  String get settingsNotificationsSubtitle => 'تنبيهات الأذان ووضع الهدوء';
+
+  @override
+  String get settingsAiTitle => 'المساعد الذكي';
+
+  @override
+  String get settingsAiSubtitle => 'إعداد المزوِّد وصلاحيات الخصوصية';
+
+  @override
+  String get settingsSyncTitle => 'المزامنة والنسخ';
+
+  @override
+  String get settingsSyncSubtitle => 'سحابة Google وملفات JSON';
+
+  @override
+  String get settingsAppLockTitle => 'قفل التطبيق';
+
+  @override
+  String get settingsAppLockSubtitle => 'حماية بياناتك برمز من 4 أرقام';
+
+  @override
+  String get settingsAboutTitle => 'عن التطبيق';
+
+  @override
+  String get settingsAboutSubtitle => 'الإصدار، التواصل، وسياسة الخصوصية';
+
+  @override
+  String get settingsLocalBackupLabel => 'الرباط — الحفظ المحلي';
+
+  @override
+  String get settingsLocalBackupHint => 'النسخ الاحتياطي المحلي (JSON) متاح';
+
+  @override
+  String get statusEnabled => 'مفعّلة';
+
+  @override
+  String get statusDisabled => 'متوقفة';
+
+  @override
+  String get statusActive => 'مفعّل';
+
+  @override
+  String get statusInactive => 'غير مفعّل';
+
+  @override
+  String get settingsLanguageSubtitleSystem => 'تلقائي حسب لغة الجهاز';
+
+  @override
+  String get settingsLanguageSubtitleRtl => 'اتجاه القراءة من اليمين لليسار';
+
+  @override
+  String get settingsLanguageSubtitleLtr => 'اتجاه القراءة من اليسار لليمين';
+
+  @override
+  String get settingsFontPickFromDevice => 'اختيار خط من جهازك (TTF / OTF)';
+
+  @override
+  String get settingsFontPickHint => 'أضف أي خط تملكه لتطبيقه على كامل الواجهة';
+
+  @override
+  String get settingsFontCustomSaved => 'خط مخصص محفوظ محلياً داخل التطبيق';
+
+  @override
+  String get settingsFontRemoved => 'تمت إزالة الخط المخصص';
+
+  @override
+  String get settingsFontError =>
+      'تعذر تحميل ملف الخط. تأكد أنه بصيغة TTF أو OTF.';
+
+  @override
+  String get homeNoPhaseTasksTitle => 'لا توجد مهام مرتبطة بهذه الصلاة';
+
+  @override
+  String get homeNoPhaseTasksSubtitle =>
+      'أضف ورداً أو سنة أو مهمة لتنظيم وقتك بهدوء.';
+
+  @override
+  String get homeAddActivityNow => 'أضف نشاطاً الآن';
+
+  @override
+  String get homeIndependentTasks => 'المهام الحرة (طوال اليوم)';
+
+  @override
+  String get homeAllDone => 'مكتملة';
+
+  @override
+  String get homeAdd => 'إضافة';
+
+  @override
+  String get brainDumpSubtitle => 'اكتب أي فكرة أو تواصل بلا ترتيب';
 }

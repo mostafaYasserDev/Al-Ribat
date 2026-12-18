@@ -13,34 +13,21 @@ import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/core/utils/hijri_date.dart';
 import 'package:al_ribat/core/utils/numeral_formatter.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/features/settings/presentation/widgets/settings_ui_components.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 
-class AppearanceTypographySheet extends ConsumerStatefulWidget {
-  const AppearanceTypographySheet({super.key});
-
-  static Future<void> open(BuildContext context) {
-    final theme = Theme.of(context);
-    return showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: theme.scaffoldBackgroundColor,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(AppDesignTokens.radiusSheet),
-        ),
-      ),
-      builder: (_) => const AppearanceTypographySheet(),
-    );
-  }
+/// Full dedicated page for configuring fonts (built-in & custom TTF/OTF),
+/// text scale, numeral system (123 / ١٢٣), and Hijri date visibility.
+class AppearanceSettingsPage extends ConsumerStatefulWidget {
+  const AppearanceSettingsPage({super.key});
 
   @override
-  ConsumerState<AppearanceTypographySheet> createState() =>
-      _AppearanceTypographySheetState();
+  ConsumerState<AppearanceSettingsPage> createState() =>
+      _AppearanceSettingsPageState();
 }
 
-class _AppearanceTypographySheetState
-    extends ConsumerState<AppearanceTypographySheet> {
+class _AppearanceSettingsPageState
+    extends ConsumerState<AppearanceSettingsPage> {
   bool _importingFont = false;
 
   Future<void> _update(AppSettings next) async {
@@ -49,6 +36,7 @@ class _AppearanceTypographySheetState
 
   Future<void> _pickCustomFont(AppSettings current) async {
     if (_importingFont) return;
+    final l10n = AppLocalizations.of(context);
     setState(() => _importingFont = true);
     try {
       final result = await AppSecurity.runExternalFlow(
@@ -71,19 +59,20 @@ class _AppearanceTypographySheetState
       );
       if (!mounted) return;
       HapticFeedback.mediumImpact();
-      appSnack(context, 'تم تفعيل الخط «${imported.displayName}».');
+      appSnack(context, imported.displayName);
     } on FormatException catch (e) {
       if (!mounted) return;
       appSnack(context, e.message);
     } catch (_) {
       if (!mounted) return;
-      appSnack(context, 'تعذر تحميل ملف الخط. تأكد أنه بصيغة TTF أو OTF.');
+      appSnack(context, l10n.settingsFontError);
     } finally {
       if (mounted) setState(() => _importingFont = false);
     }
   }
 
   Future<void> _removeCustomFont(AppSettings current) async {
+    final l10n = AppLocalizations.of(context);
     final prevPath = current.customFontPath;
     final prevName = current.customFontName;
     final wasActive = current.fontFamily == AppFontFamily.custom;
@@ -96,8 +85,8 @@ class _AppearanceTypographySheetState
     if (!mounted) return;
     appSnack(
       context,
-      'تمت إزالة الخط المخصص.',
-      actionLabel: 'تراجع',
+      l10n.settingsFontRemoved,
+      actionLabel: l10n.actionUndo,
       onAction: () {
         if (prevPath == null) return;
         CustomFontLoader.ensureLoaded(prevPath).then((_) {
@@ -113,12 +102,20 @@ class _AppearanceTypographySheetState
     );
   }
 
+  String _scaleLabel(AppLocalizations l10n, AppTextScale scale) =>
+      switch (scale) {
+        AppTextScale.compact => l10n.scaleCompact,
+        AppTextScale.normal => l10n.scaleNormal,
+        AppTextScale.comfortable => l10n.scaleComfortable,
+        AppTextScale.large => l10n.scaleLarge,
+      };
+
   @override
   Widget build(BuildContext context) {
     final settings =
         ref.watch(settingsProvider).valueOrNull ?? AppSettings.defaults;
-    final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
     final hasCustom = (settings.customFontPath ?? '').isNotEmpty;
@@ -133,51 +130,28 @@ class _AppearanceTypographySheetState
       color: colorScheme.onSurface,
     );
 
-    const builtInFonts = [
-      (
-        family: AppFontFamily.tajawal,
-        label: 'تجوّل — Tajawal',
-        hint: 'الافتراضي • سلس وهادئ للقراءة اليومية',
-      ),
-      (
-        family: AppFontFamily.cairo,
-        label: 'كايرو — Cairo',
-        hint: 'عصري وواضح بزوايا متوازنة',
-      ),
-      (
-        family: AppFontFamily.ibmPlexSansArabic,
-        label: 'IBM Plex Arabic',
-        hint: 'هندسي احترافي مريح للأرقام والنصوص',
-      ),
-      (
-        family: AppFontFamily.thmanyah,
-        label: 'ثمانية — Thmanyah',
-        hint: 'يُحمّل محلياً من حزمة الخطوط إن توفّر',
-      ),
+    final builtInFonts = [
+      (family: AppFontFamily.tajawal, label: l10n.fontTajawal),
+      (family: AppFontFamily.cairo, label: l10n.fontCairo),
+      (family: AppFontFamily.ibmPlexSansArabic, label: l10n.fontIbmPlex),
+      (family: AppFontFamily.thmanyah, label: l10n.fontThmanyah),
     ];
 
-    return Directionality(
-      textDirection: Directionality.of(context),
-      child: DraggableScrollableSheet(
-        expand: false,
-        initialChildSize: 0.88,
-        minChildSize: 0.55,
-        maxChildSize: 0.94,
-        builder: (context, scrollCtrl) => Column(
-          children: [
-            AppSheetHeader(
-              icon: Icons.translate_rounded,
-              title: l10n.settingsTypographyTitle,
-              subtitle: l10n.appTagline,
-            ),
-            Expanded(
-              child: ListView(
-                controller: scrollCtrl,
-                physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 28),
-                children: [
-                  // Live Preview Card
-                  InsetGroupedCard(
+    return Scaffold(
+      body: CustomScrollView(
+        physics: const BouncingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
+        slivers: [
+          FrostedSettingsSliverAppBar(title: l10n.settingsAppearanceTitle),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 36),
+            sliver: SliverList(
+              delegate: SliverChildListDelegate([
+                // Live Preview Card
+                StaggeredEntrance(
+                  index: 0,
+                  child: InsetGroupedCard(
                     padding: const EdgeInsets.all(16),
                     gradient: LinearGradient(
                       begin: AlignmentDirectional.topStart,
@@ -196,7 +170,7 @@ class _AppearanceTypographySheetState
                         Row(
                           children: [
                             Text(
-                              'معاينة مباشرة',
+                              l10n.settingsLivePreview,
                               style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w700,
@@ -216,7 +190,8 @@ class _AppearanceTypographySheetState
                               ),
                               child: Text(
                                 settings.fontFamily == AppFontFamily.custom
-                                    ? (settings.customFontName ?? 'خط مخصص')
+                                    ? (settings.customFontName ??
+                                        l10n.fontCustom)
                                     : settings.fontFamily.arabicLabel,
                                 style: TextStyle(
                                   fontSize: 11,
@@ -249,37 +224,20 @@ class _AppearanceTypographySheetState
                       ],
                     ),
                   ),
+                ),
 
-                  const SizedBox(height: 18),
-                  _SectionLabel(label: l10n.settingsLanguageLabel),
-                  const SizedBox(height: 8),
-                  EdgeFadeHorizontalList(
-                    height: 38,
-                    padding: EdgeInsets.zero,
-                    children: [
-                      for (final lang in AppLanguage.values)
-                        SelectablePill(
-                          label: lang == AppLanguage.system
-                              ? l10n.settingsLanguageSystem
-                              : lang.nativeLabel,
-                          selected: settings.language == lang,
-                          color: colorScheme.primary,
-                          onTap: () =>
-                              _update(settings.copyWith(language: lang)),
-                        ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 18),
-                  _SectionLabel(label: l10n.settingsFontLabel),
-                  const SizedBox(height: 8),
-                  InsetGroupedCard(
+                // Font Selector
+                const SizedBox(height: 20),
+                _SectionHeader(label: l10n.settingsFontLabel),
+                const SizedBox(height: 8),
+                StaggeredEntrance(
+                  index: 1,
+                  child: InsetGroupedCard(
                     child: Column(
                       children: [
                         for (var i = 0; i < builtInFonts.length; i++) ...[
-                          _FontOptionRow(
+                          _FontRow(
                             title: builtInFonts[i].label,
-                            subtitle: builtInFonts[i].hint,
                             titleStyle: AppTypography.previewStyleFor(
                               builtInFonts[i].family,
                               fontSize: 14.5,
@@ -305,14 +263,13 @@ class _AppearanceTypographySheetState
                             color: AppDesignTokens.hairlineColor(context),
                           ),
                         ],
-                        // Custom Font Row
-                        _FontOptionRow(
+                        _FontRow(
                           title: hasCustom
-                              ? (settings.customFontName ?? 'خط مخصص')
-                              : 'اختيار خط من جهازك (TTF / OTF)',
+                              ? (settings.customFontName ?? l10n.fontCustom)
+                              : l10n.settingsFontPickFromDevice,
                           subtitle: hasCustom
-                              ? 'خط مخصص محفوظ محلياً داخل التطبيق'
-                              : 'أضف أي خط تملكه لتطبيقه على كامل الواجهة',
+                              ? l10n.settingsFontCustomSaved
+                              : l10n.settingsFontPickHint,
                           titleStyle: hasCustom
                               ? AppTypography.previewStyleFor(
                                   AppFontFamily.custom,
@@ -334,7 +291,7 @@ class _AppearanceTypographySheetState
                             children: [
                               if (hasCustom)
                                 IconButton(
-                                  tooltip: 'إزالة الخط المخصص',
+                                  tooltip: l10n.actionDelete,
                                   onPressed: () => _removeCustomFont(settings),
                                   icon: Icon(
                                     Icons.delete_outline_rounded,
@@ -344,8 +301,6 @@ class _AppearanceTypographySheetState
                                   ),
                                 ),
                               IconButton(
-                                tooltip:
-                                    hasCustom ? 'تغيير ملف الخط' : 'رفع ملف خط',
                                 onPressed: _importingFont
                                     ? null
                                     : () => _pickCustomFont(settings),
@@ -385,52 +340,103 @@ class _AppearanceTypographySheetState
                       ],
                     ),
                   ),
+                ),
 
-                  const SizedBox(height: 18),
-                  const _SectionLabel(label: 'حجم النص'),
-                  const SizedBox(height: 8),
-                  EdgeFadeHorizontalList(
-                    height: 38,
-                    padding: EdgeInsets.zero,
-                    children: [
-                      for (final scale in AppTextScale.values)
-                        SelectablePill(
-                          label: scale.arabicLabel,
-                          selected: settings.textScale == scale,
-                          color: colorScheme.primary,
-                          onTap: () =>
-                              _update(settings.copyWith(textScale: scale)),
-                        ),
-                    ],
+                // Text Size
+                const SizedBox(height: 20),
+                _SectionHeader(label: l10n.settingsTextSizeLabel),
+                const SizedBox(height: 8),
+                StaggeredEntrance(
+                  index: 2,
+                  child: InsetGroupedCard(
+                    padding: const EdgeInsets.all(10),
+                    child: Row(
+                      children: [
+                        for (final scale in AppTextScale.values)
+                          Expanded(
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 3),
+                              child: GestureDetector(
+                                onTap: () {
+                                  HapticFeedback.selectionClick();
+                                  _update(settings.copyWith(textScale: scale));
+                                },
+                                child: AnimatedContainer(
+                                  duration: AppDesignTokens.fast,
+                                  curve: AppDesignTokens.easeOut,
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 10),
+                                  decoration: BoxDecoration(
+                                    color: settings.textScale == scale
+                                        ? colorScheme.primary
+                                            .withValues(alpha: 0.14)
+                                        : Colors.transparent,
+                                    borderRadius: BorderRadius.circular(11),
+                                    border: Border.all(
+                                      color: settings.textScale == scale
+                                          ? colorScheme.primary
+                                              .withValues(alpha: 0.45)
+                                          : Colors.transparent,
+                                    ),
+                                  ),
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    _scaleLabel(l10n, scale),
+                                    style: TextStyle(
+                                      fontSize: 12.5,
+                                      fontWeight: settings.textScale == scale
+                                          ? FontWeight.w800
+                                          : FontWeight.w600,
+                                      color: settings.textScale == scale
+                                          ? colorScheme.primary
+                                          : colorScheme.onSurface
+                                              .withValues(alpha: 0.72),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
+                ),
 
-                  const SizedBox(height: 18),
-                  const _SectionLabel(label: 'الأرقام والتاريخ'),
-                  const SizedBox(height: 8),
-                  InsetGroupedCard(
+                // Numerals & Hijri Date
+                const SizedBox(height: 20),
+                _SectionHeader(label: l10n.settingsNumeralsLabel),
+                const SizedBox(height: 8),
+                StaggeredEntrance(
+                  index: 3,
+                  child: InsetGroupedCard(
                     child: Column(
                       children: [
                         Padding(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 14,
-                            vertical: 11,
+                            vertical: 12,
                           ),
                           child: Row(
                             children: [
-                              const Expanded(
+                              Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'نظام الأرقام',
-                                      style: TextStyle(
+                                      l10n.settingsNumeralsLabel,
+                                      style: const TextStyle(
                                         fontSize: 13.5,
                                         fontWeight: FontWeight.w700,
                                       ),
                                     ),
                                     Text(
-                                      'ينطبق على الساعات والتواريخ والأرقام',
-                                      style: TextStyle(fontSize: 11.5),
+                                      l10n.settingsNumeralsHint,
+                                      style: TextStyle(
+                                        fontSize: 11.5,
+                                        color: colorScheme.onSurface
+                                            .withValues(alpha: 0.56),
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -478,24 +484,28 @@ class _AppearanceTypographySheetState
                         Padding(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 14,
-                            vertical: 8,
+                            vertical: 9,
                           ),
                           child: Row(
                             children: [
-                              const Expanded(
+                              Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'إظهار التاريخ الهجري',
-                                      style: TextStyle(
+                                      l10n.settingsShowHijri,
+                                      style: const TextStyle(
                                         fontSize: 13.5,
                                         fontWeight: FontWeight.w700,
                                       ),
                                     ),
                                     Text(
-                                      'يظهر بهدوء أسفل التاريخ الميلادي في الرئيسية',
-                                      style: TextStyle(fontSize: 11.5),
+                                      l10n.settingsShowHijriHint,
+                                      style: TextStyle(
+                                        fontSize: 11.5,
+                                        color: colorScheme.onSurface
+                                            .withValues(alpha: 0.56),
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -514,18 +524,18 @@ class _AppearanceTypographySheetState
                       ],
                     ),
                   ),
-                ],
-              ),
+                ),
+              ]),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 }
 
-class _SectionLabel extends StatelessWidget {
-  const _SectionLabel({required this.label});
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({required this.label});
   final String label;
 
   @override
@@ -535,7 +545,7 @@ class _SectionLabel extends StatelessWidget {
       child: Text(
         label,
         style: TextStyle(
-          fontSize: 12,
+          fontSize: 12.5,
           fontWeight: FontWeight.w700,
           color:
               Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.58),
@@ -545,19 +555,19 @@ class _SectionLabel extends StatelessWidget {
   }
 }
 
-class _FontOptionRow extends StatelessWidget {
-  const _FontOptionRow({
+class _FontRow extends StatelessWidget {
+  const _FontRow({
     required this.title,
-    required this.subtitle,
     required this.titleStyle,
     required this.selected,
     required this.accent,
     required this.onTap,
+    this.subtitle,
     this.trailing,
   });
 
   final String title;
-  final String subtitle;
+  final String? subtitle;
   final TextStyle titleStyle;
   final bool selected;
   final Color accent;
@@ -575,7 +585,7 @@ class _FontOptionRow extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           child: Row(
             children: [
               CircularCheckToggle(checked: selected, color: accent, size: 22),
@@ -585,14 +595,16 @@ class _FontOptionRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(title, style: titleStyle),
-                    const SizedBox(height: 1),
-                    Text(
-                      subtitle,
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        color: colorScheme.onSurface.withValues(alpha: 0.55),
+                    if (subtitle != null) ...[
+                      const SizedBox(height: 1),
+                      Text(
+                        subtitle!,
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          color: colorScheme.onSurface.withValues(alpha: 0.55),
+                        ),
                       ),
-                    ),
+                    ],
                   ],
                 ),
               ),

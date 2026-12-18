@@ -207,4 +207,125 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get scaleLarge => 'Grand';
+
+  @override
+  String get settingsSectionPersonalization => 'Personnalisation';
+
+  @override
+  String get settingsSectionPrayer => 'Prière et alertes';
+
+  @override
+  String get settingsSectionAi => 'Assistant IA';
+
+  @override
+  String get settingsSectionDataSecurity => 'Données et sécurité';
+
+  @override
+  String get settingsSectionAbout => 'À propos';
+
+  @override
+  String get settingsAppearanceTitle => 'Apparence et polices';
+
+  @override
+  String get settingsQuotesTitle => 'Citations du jour';
+
+  @override
+  String get settingsQuotesSubtitle => 'Rappels prêts et personnalisés';
+
+  @override
+  String get settingsPrayerLocationTitle => 'Prière et position';
+
+  @override
+  String get settingsNotificationsTitle => 'Notifications et focus';
+
+  @override
+  String get settingsNotificationsSubtitle => 'Alertes adhan et mode calme';
+
+  @override
+  String get settingsAiTitle => 'Ribat AI';
+
+  @override
+  String get settingsAiSubtitle => 'Fournisseur et confidentialité';
+
+  @override
+  String get settingsSyncTitle => 'Synchro et sauvegarde';
+
+  @override
+  String get settingsSyncSubtitle => 'Google Cloud et fichiers JSON';
+
+  @override
+  String get settingsAppLockTitle => 'Verrouillage';
+
+  @override
+  String get settingsAppLockSubtitle => 'Protégez vos données par code PIN';
+
+  @override
+  String get settingsAboutTitle => 'À propos de Ribat';
+
+  @override
+  String get settingsAboutSubtitle => 'Version, contact et confidentialité';
+
+  @override
+  String get settingsLocalBackupLabel => 'Ribat — Stockage local';
+
+  @override
+  String get settingsLocalBackupHint => 'Sauvegarde JSON locale disponible';
+
+  @override
+  String get statusEnabled => 'Activé';
+
+  @override
+  String get statusDisabled => 'Désactivé';
+
+  @override
+  String get statusActive => 'Activé';
+
+  @override
+  String get statusInactive => 'Désactivé';
+
+  @override
+  String get settingsLanguageSubtitleSystem => 'Suit la langue de l\'appareil';
+
+  @override
+  String get settingsLanguageSubtitleRtl => 'Lecture de droite à gauche';
+
+  @override
+  String get settingsLanguageSubtitleLtr => 'Lecture de gauche à droite';
+
+  @override
+  String get settingsFontPickFromDevice => 'Importer une police (TTF / OTF)';
+
+  @override
+  String get settingsFontPickHint => 'Appliquez votre police à toute l\'app';
+
+  @override
+  String get settingsFontCustomSaved => 'Police personnalisée enregistrée';
+
+  @override
+  String get settingsFontRemoved => 'Police personnalisée retirée';
+
+  @override
+  String get settingsFontError => 'Impossible de charger la police (TTF/OTF).';
+
+  @override
+  String get homeNoPhaseTasksTitle => 'Aucune tâche pour cette prière';
+
+  @override
+  String get homeNoPhaseTasksSubtitle =>
+      'Ajoutez un wird ou une tâche en douceur.';
+
+  @override
+  String get homeAddActivityNow => 'Ajouter';
+
+  @override
+  String get homeIndependentTasks => 'Tâches libres';
+
+  @override
+  String get homeAllDone => 'Terminé';
+
+  @override
+  String get homeAdd => 'Ajouter';
+
+  @override
+  String get brainDumpSubtitle => 'Notez toute idée sans ordre';
 }

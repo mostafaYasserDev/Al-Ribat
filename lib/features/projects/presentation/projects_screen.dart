@@ -7,6 +7,7 @@ import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/ui/error_view.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../data/project_metadata_service.dart';
 import 'project_details_screen.dart';
 import 'widgets/general_tasks_bottom_card.dart';
@@ -28,13 +29,14 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
   Widget build(BuildContext context) {
     final projectsAsync = ref.watch(projectsProvider);
     final actsAsync = ref.watch(activitiesProvider);
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
     final hasProjects = projectsAsync.valueOrNull?.isNotEmpty ?? false;
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         floatingActionButton: Builder(
           builder: (fabCtx) => AnimatedScale(
@@ -60,9 +62,9 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                       _openNewProject(fabCtx);
                     },
                     icon: const Icon(Icons.add_rounded, size: 20),
-                    label: const Text(
-                      'مشروع جديد',
-                      style: TextStyle(
+                    label: Text(
+                      l10n.projectsNewButton,
+                      style: const TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 13.5,
                       ),
@@ -114,7 +116,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                 ),
                 centerTitle: false,
                 title: Text(
-                  'المشاريع والأهداف',
+                  l10n.projectsTitle,
                   style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w800,
                     fontSize: 20,

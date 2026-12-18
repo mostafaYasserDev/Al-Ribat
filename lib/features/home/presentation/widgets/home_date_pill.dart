@@ -5,6 +5,7 @@ import 'package:intl/intl.dart' show DateFormat;
 import 'package:al_ribat/core/utils/hijri_date.dart';
 import 'package:al_ribat/core/utils/numeral_formatter.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 
 /// Telegram/Apple-style animated date capsule pill with clear visual
 /// distinction between Past, Today, and Future dates.
@@ -31,6 +32,7 @@ class HomeDatePill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
     final baseCardColor = theme.cardTheme.color ??
@@ -51,13 +53,14 @@ class HomeDatePill extends StatelessWidget {
     if (isPast) {
       accentColor = const Color(0xFFD97706);
       leadingIcon = Icons.history_rounded;
-      statusText =
-          diffDays == -1 ? 'أمس' : 'أرشيف الماضي · قبل ${diffDays.abs()} أيام';
+      statusText = diffDays == -1
+          ? l10n.homeYesterday
+          : l10n.homePastArchiveDays(diffDays.abs());
     } else if (isFuture) {
       accentColor = const Color(0xFF007AFF);
       leadingIcon = Icons.upcoming_rounded;
       statusText =
-          diffDays == 1 ? 'غداً' : 'تخطيط مستقبلي · بعد $diffDays أيام';
+          diffDays == 1 ? l10n.homeTomorrow : l10n.homeFuturePlanDays(diffDays);
     } else {
       accentColor = colorScheme.primary;
       leadingIcon = Icons.calendar_today_rounded;
@@ -105,7 +108,7 @@ class HomeDatePill extends StatelessWidget {
                 children: [
                   _NavArrowButton(
                     icon: Icons.chevron_right_rounded,
-                    tooltip: 'اليوم السابق',
+                    tooltip: l10n.homePreviousDay,
                     onTap: () {
                       HapticFeedback.selectionClick();
                       onPreviousDay();
@@ -183,7 +186,7 @@ class HomeDatePill extends StatelessWidget {
                   ),
                   _NavArrowButton(
                     icon: Icons.chevron_left_rounded,
-                    tooltip: 'اليوم التالي',
+                    tooltip: l10n.homeNextDay,
                     onTap: () {
                       HapticFeedback.selectionClick();
                       onNextDay();

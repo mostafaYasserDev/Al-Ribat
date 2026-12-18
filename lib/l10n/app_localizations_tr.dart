@@ -207,4 +207,127 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get scaleLarge => 'Büyük';
+
+  @override
+  String get settingsSectionPersonalization => 'Kişiselleştirme';
+
+  @override
+  String get settingsSectionPrayer => 'Namaz ve Bildirimler';
+
+  @override
+  String get settingsSectionAi => 'Yapay Zeka';
+
+  @override
+  String get settingsSectionDataSecurity => 'Veri ve Güvenlik';
+
+  @override
+  String get settingsSectionAbout => 'Hakkında';
+
+  @override
+  String get settingsAppearanceTitle => 'Görünüm ve Yazı Tipi';
+
+  @override
+  String get settingsQuotesTitle => 'İlham Sözleri';
+
+  @override
+  String get settingsQuotesSubtitle => 'Hazır ve özel hatırlatmalar';
+
+  @override
+  String get settingsPrayerLocationTitle => 'Namaz ve Konum';
+
+  @override
+  String get settingsNotificationsTitle => 'Bildirimler ve Odak';
+
+  @override
+  String get settingsNotificationsSubtitle => 'Ezan uyarıları ve sessiz mod';
+
+  @override
+  String get settingsAiTitle => 'Ribat AI';
+
+  @override
+  String get settingsAiSubtitle => 'Sağlayıcı ve gizlilik ayarları';
+
+  @override
+  String get settingsSyncTitle => 'Eşitleme ve Yedek';
+
+  @override
+  String get settingsSyncSubtitle => 'Google Bulut ve JSON yedekleri';
+
+  @override
+  String get settingsAppLockTitle => 'Uygulama Kilidi';
+
+  @override
+  String get settingsAppLockSubtitle => 'Verilerini 4 haneli PIN ile koru';
+
+  @override
+  String get settingsAboutTitle => 'Ribat Hakkında';
+
+  @override
+  String get settingsAboutSubtitle => 'Sürüm, iletişim ve gizlilik politikası';
+
+  @override
+  String get settingsLocalBackupLabel => 'Ribat — Yerel Kayıt';
+
+  @override
+  String get settingsLocalBackupHint => 'Yerel JSON yedekleme kullanılabilir';
+
+  @override
+  String get statusEnabled => 'Açık';
+
+  @override
+  String get statusDisabled => 'Kapalı';
+
+  @override
+  String get statusActive => 'Açık';
+
+  @override
+  String get statusInactive => 'Kapalı';
+
+  @override
+  String get settingsLanguageSubtitleSystem =>
+      'Cihaz dilini otomatik takip eder';
+
+  @override
+  String get settingsLanguageSubtitleRtl => 'Sağdan sola düzen';
+
+  @override
+  String get settingsLanguageSubtitleLtr => 'Soldan sağa düzen';
+
+  @override
+  String get settingsFontPickFromDevice => 'Cihazdan yazı tipi seç (TTF / OTF)';
+
+  @override
+  String get settingsFontPickHint => 'Kendi yazı tipini tüm uygulamaya uygula';
+
+  @override
+  String get settingsFontCustomSaved =>
+      'Özel yazı tipi yerel olarak kaydedildi';
+
+  @override
+  String get settingsFontRemoved => 'Özel yazı tipi kaldırıldı';
+
+  @override
+  String get settingsFontError => 'Yazı tipi yüklenemedi. TTF veya OTF olmalı.';
+
+  @override
+  String get homeNoPhaseTasksTitle => 'Bu vakit için görev yok';
+
+  @override
+  String get homeNoPhaseTasksSubtitle =>
+      'Vaktini düzenlemek için bir vird veya görev ekle.';
+
+  @override
+  String get homeAddActivityNow => 'Görev ekle';
+
+  @override
+  String get homeIndependentTasks => 'Günlük Serbest Görevler';
+
+  @override
+  String get homeAllDone => 'Tamamlandı';
+
+  @override
+  String get homeAdd => 'Ekle';
+
+  @override
+  String get brainDumpSubtitle => 'Aklına gelenleri sırasızca yaz';
 }

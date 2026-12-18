@@ -6,6 +6,7 @@ import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/activities/domain/activity_repository.dart';
 import 'package:al_ribat/features/projects/presentation/project_details_screen.dart';
 import 'package:al_ribat/features/projects/presentation/projects_screen.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -74,6 +75,9 @@ void main() {
         activityRepositoryProvider.overrideWithValue(repo),
       ],
       child: MaterialApp(
+        locale: const Locale('ar'),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
         theme: AppTheme.lightTheme,
         home: const ProjectsScreen(),
       ),

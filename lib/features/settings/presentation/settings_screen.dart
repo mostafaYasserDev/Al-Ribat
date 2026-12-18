@@ -7,15 +7,17 @@ import '../../../application/providers.dart';
 import '../../../core/app_startup.dart';
 import '../../../core/security/app_security.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../../services/cloud_sync_service.dart';
 import '../../ai_assistant/presentation/ai_settings_page.dart';
 import 'pages/about_app_screen.dart';
+import 'pages/appearance_settings_page.dart';
+import 'pages/language_settings_page.dart';
 import 'pages/notifications_timing_settings_page.dart';
 import 'pages/prayer_location_settings_page.dart';
 import 'pages/quotes_settings_page.dart';
 import 'pages/sync_backup_settings_page.dart';
 import 'widgets/app_lock_sheet.dart';
-import 'widgets/appearance_typography_sheet.dart';
 import 'widgets/settings_ui_components.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -73,6 +75,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
   Widget build(BuildContext context) {
     final settings =
         ref.watch(settingsProvider).valueOrNull ?? AppSettings.defaults;
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
 
     return Scaffold(
@@ -81,8 +84,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
           parent: AlwaysScrollableScrollPhysics(),
         ),
         slivers: [
-          const FrostedSettingsSliverAppBar(
-            title: 'الإعدادات',
+          FrostedSettingsSliverAppBar(
+            title: l10n.settingsTitle,
             large: true,
           ),
           SliverToBoxAdapter(
@@ -97,33 +100,36 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                     onTap: () => _pushPage(const SyncBackupSettingsPage()),
                   ),
                 ),
+                // 1. Personalization & Appearance
                 _StaggeredEntrance(
                   controller: _introController,
-                  intervalStart: 0.12,
+                  intervalStart: 0.10,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const SettingsSectionHeader(title: 'المظهر والواجهة'),
+                      SettingsSectionHeader(
+                        title: l10n.settingsSectionPersonalization,
+                      ),
                       SettingsGroupCard(
                         dividerIndent: 16,
                         children: [
                           Padding(
                             padding: const EdgeInsets.all(12),
                             child: AnimatedSegmentedControl<AppThemeMode>(
-                              options: const [
+                              options: [
                                 SegmentOption(
                                   value: AppThemeMode.light,
-                                  label: 'فاتح',
+                                  label: l10n.settingsThemeLight,
                                   icon: Icons.light_mode_rounded,
                                 ),
                                 SegmentOption(
                                   value: AppThemeMode.dark,
-                                  label: 'داكن',
+                                  label: l10n.settingsThemeDark,
                                   icon: Icons.dark_mode_rounded,
                                 ),
                                 SegmentOption(
                                   value: AppThemeMode.system,
-                                  label: 'تلقائي',
+                                  label: l10n.settingsThemeSystem,
                                   icon: Icons.brightness_auto_rounded,
                                 ),
                               ],
@@ -140,22 +146,31 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                           SettingsNavTile(
                             icon: Icons.translate_rounded,
                             iconColor: const Color(0xFF0A84FF),
-                            title: 'اللغة والخطوط والمظهر',
-                            subtitle:
-                                '${settings.language == AppLanguage.system ? 'تلقائي' : settings.language.nativeLabel} • ${settings.fontFamily == AppFontFamily.custom ? (settings.customFontName ?? 'خط مخصص') : settings.fontFamily.arabicLabel} • ${settings.numeralSystem.arabicLabel}',
+                            title: l10n.settingsLanguageLabel,
+                            subtitle: settings.language == AppLanguage.system
+                                ? l10n.settingsLanguageSystem
+                                : settings.language.nativeLabel,
                             onTap: () =>
-                                AppearanceTypographySheet.open(context),
+                                _pushPage(const LanguageSettingsPage()),
+                          ),
+                          SettingsNavTile(
+                            icon: Icons.text_fields_rounded,
+                            iconColor: const Color(0xFF5E5CE6),
+                            title: l10n.settingsAppearanceTitle,
+                            subtitle:
+                                '${settings.fontFamily == AppFontFamily.custom ? (settings.customFontName ?? l10n.fontCustom) : settings.fontFamily.arabicLabel} • ${settings.numeralSystem.arabicLabel}',
+                            onTap: () =>
+                                _pushPage(const AppearanceSettingsPage()),
                           ),
                           SettingsNavTile(
                             icon: Icons.format_quote_rounded,
                             iconColor: const Color(0xFFD4AF37),
-                            title: 'الجمل التحفيزية',
+                            title: l10n.settingsQuotesTitle,
                             subtitle: settings.quoteDisplayMode ==
                                     QuoteDisplayMode.pinned
-                                ? 'مثبّتة: ${settings.pinnedQuote ?? ''}'
-                                : settings.customQuotes.isNotEmpty
-                                    ? '${settings.customQuotes.length} جمل مخصصة'
-                                    : 'جمل جاهزة وقابلة للتخصيص',
+                                ? (settings.pinnedQuote ??
+                                    l10n.settingsQuotesSubtitle)
+                                : l10n.settingsQuotesSubtitle,
                             onTap: () => _pushPage(const QuotesSettingsPage()),
                           ),
                         ],
@@ -163,19 +178,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                     ],
                   ),
                 ),
+                // 2. Prayer & Alerts
                 _StaggeredEntrance(
                   controller: _introController,
-                  intervalStart: 0.24,
+                  intervalStart: 0.20,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const SettingsSectionHeader(title: 'الصلاة والتنبيهات'),
+                      SettingsSectionHeader(title: l10n.settingsSectionPrayer),
                       SettingsGroupCard(
                         children: [
                           SettingsNavTile(
                             icon: Icons.mosque_rounded,
                             iconColor: const Color(0xFF1F6F4A),
-                            title: 'الموقع وطريقة الحساب',
+                            title: l10n.settingsPrayerLocationTitle,
                             subtitle: _locationSummary(settings),
                             onTap: () =>
                                 _pushPage(const PrayerLocationSettingsPage()),
@@ -183,14 +199,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                           SettingsNavTile(
                             icon: Icons.notifications_active_rounded,
                             iconColor: const Color(0xFFFF3B30),
-                            title: 'الإشعارات ومواقيت التركيز',
-                            subtitle: settings.focusModeEnabled
-                                ? 'وضع الهدوء قبل الصلاة بـ ${settings.focusLeadMinutes} د'
-                                : 'تنبيهات الأذان ومدة الصلاة',
+                            title: l10n.settingsNotificationsTitle,
+                            subtitle: l10n.settingsNotificationsSubtitle,
                             trailingWidget: SettingsStatusPill(
                               label: settings.notificationsEnabled
-                                  ? 'مفعّلة'
-                                  : 'متوقفة',
+                                  ? l10n.statusEnabled
+                                  : l10n.statusDisabled,
                               color: settings.notificationsEnabled
                                   ? const Color(0xFF34C759)
                                   : theme.colorScheme.onSurface
@@ -205,27 +219,45 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                     ],
                   ),
                 ),
+                // 3. AI Assistant (own dedicated category!)
                 _StaggeredEntrance(
                   controller: _introController,
-                  intervalStart: 0.36,
+                  intervalStart: 0.30,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const SettingsSectionHeader(title: 'البيانات والأمان'),
+                      SettingsSectionHeader(title: l10n.settingsSectionAi),
                       SettingsGroupCard(
                         children: [
                           SettingsNavTile(
                             icon: Icons.auto_awesome_rounded,
-                            iconColor: const Color(0xFF5856D6),
-                            title: 'المساعد الذكي (RibatAI)',
-                            subtitle: 'إعداد المزوِّد وصلاحيات الخصوصية',
+                            iconColor: const Color(0xFF7C3AED),
+                            title: l10n.settingsAiTitle,
+                            subtitle: l10n.settingsAiSubtitle,
                             onTap: () => _pushPage(const AiSettingsPage()),
                           ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                // 4. Data & Security
+                _StaggeredEntrance(
+                  controller: _introController,
+                  intervalStart: 0.40,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SettingsSectionHeader(
+                        title: l10n.settingsSectionDataSecurity,
+                      ),
+                      SettingsGroupCard(
+                        children: [
                           SettingsNavTile(
                             icon: Icons.cloud_sync_rounded,
                             iconColor: const Color(0xFF007AFF),
-                            title: 'المزامنة والنسخ الاحتياطي',
-                            subtitle: 'سحابة Google وملفات JSON',
+                            title: l10n.settingsSyncTitle,
+                            subtitle: l10n.settingsSyncSubtitle,
                             onTap: () =>
                                 _pushPage(const SyncBackupSettingsPage()),
                           ),
@@ -234,10 +266,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                             child: SettingsNavTile(
                               icon: Icons.lock_rounded,
                               iconColor: const Color(0xFF5856D6),
-                              title: 'قفل التطبيق برمز مرور',
-                              subtitle: 'حماية بياناتك برمز من 4 أرقام',
+                              title: l10n.settingsAppLockTitle,
+                              subtitle: l10n.settingsAppLockSubtitle,
                               trailingWidget: SettingsStatusPill(
-                                label: _hasPin ? 'مفعّل' : 'غير مفعّل',
+                                label: _hasPin
+                                    ? l10n.statusActive
+                                    : l10n.statusInactive,
                                 color: _hasPin
                                     ? const Color(0xFF34C759)
                                     : theme.colorScheme.onSurface
@@ -261,20 +295,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                     ],
                   ),
                 ),
+                // 5. About
                 _StaggeredEntrance(
                   controller: _introController,
-                  intervalStart: 0.48,
+                  intervalStart: 0.50,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const SettingsSectionHeader(title: 'حول التطبيق'),
+                      SettingsSectionHeader(title: l10n.settingsSectionAbout),
                       SettingsGroupCard(
                         children: [
                           SettingsNavTile(
                             icon: Icons.info_rounded,
                             iconColor: const Color(0xFF8E8E93),
-                            title: 'عن تطبيق الرباط',
-                            subtitle: 'الفكرة، الخصوصية، والدعم',
+                            title: l10n.settingsAboutTitle,
+                            subtitle: l10n.settingsAboutSubtitle,
                             onTap: () => _pushPage(const AboutAppScreen()),
                           ),
                         ],

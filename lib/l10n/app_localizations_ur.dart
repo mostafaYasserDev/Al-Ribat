@@ -206,4 +206,127 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get scaleLarge => 'بڑا';
+
+  @override
+  String get settingsSectionPersonalization => 'ظاہری شکل اور زبان';
+
+  @override
+  String get settingsSectionPrayer => 'نماز اور تنبیہات';
+
+  @override
+  String get settingsSectionAi => 'ذہین معاون';
+
+  @override
+  String get settingsSectionDataSecurity => 'ڈیٹا اور حفاظت';
+
+  @override
+  String get settingsSectionAbout => 'ایپ کے بارے میں';
+
+  @override
+  String get settingsAppearanceTitle => 'مظہر اور فونٹس';
+
+  @override
+  String get settingsQuotesTitle => 'حکمت کے اقوال';
+
+  @override
+  String get settingsQuotesSubtitle => 'تیار اور ذاتی یاد دہانیاں';
+
+  @override
+  String get settingsPrayerLocationTitle => 'نماز اور مقام';
+
+  @override
+  String get settingsNotificationsTitle => 'اطلاعات اور توجہ';
+
+  @override
+  String get settingsNotificationsSubtitle => 'اذان الرٹس اور سکون موڈ';
+
+  @override
+  String get settingsAiTitle => 'Ribat AI';
+
+  @override
+  String get settingsAiSubtitle => 'فراہم کنندہ اور رازداری کی ترتیبات';
+
+  @override
+  String get settingsSyncTitle => 'ہم آہنگی اور بیک اپ';
+
+  @override
+  String get settingsSyncSubtitle => 'Google کلاؤڈ اور JSON فائلیں';
+
+  @override
+  String get settingsAppLockTitle => 'ایپ لاک';
+
+  @override
+  String get settingsAppLockSubtitle => '4 ہندسوں کے پن سے حفاظت';
+
+  @override
+  String get settingsAboutTitle => 'الرباط کے بارے میں';
+
+  @override
+  String get settingsAboutSubtitle => 'ورژن، رابطہ اور رازداری پالیسی';
+
+  @override
+  String get settingsLocalBackupLabel => 'الرباط — مقامی ذخیرہ';
+
+  @override
+  String get settingsLocalBackupHint => 'مقامی JSON بیک اپ دستیاب ہے';
+
+  @override
+  String get statusEnabled => 'فعال';
+
+  @override
+  String get statusDisabled => 'بند';
+
+  @override
+  String get statusActive => 'فعال';
+
+  @override
+  String get statusInactive => 'غیر فعال';
+
+  @override
+  String get settingsLanguageSubtitleSystem => 'ڈیوائس کی زبان کے مطابق';
+
+  @override
+  String get settingsLanguageSubtitleRtl => 'دائیں سے بائیں ترتیب';
+
+  @override
+  String get settingsLanguageSubtitleLtr => 'بائیں سے دائیں ترتیب';
+
+  @override
+  String get settingsFontPickFromDevice =>
+      'ڈیوائس سے فونٹ منتخب کریں (TTF / OTF)';
+
+  @override
+  String get settingsFontPickHint => 'پوری ایپ پر اپنا فونٹ لاگو کریں';
+
+  @override
+  String get settingsFontCustomSaved => 'ذاتی فونٹ مقامی طور پر محفوظ ہے';
+
+  @override
+  String get settingsFontRemoved => 'ذاتی فونٹ ہٹا دیا گیا';
+
+  @override
+  String get settingsFontError =>
+      'فونٹ لوڈ نہیں ہو سکا۔ TTF یا OTF فائل منتخب کریں۔';
+
+  @override
+  String get homeNoPhaseTasksTitle => 'اس نماز کے لیے کوئی کام نہیں';
+
+  @override
+  String get homeNoPhaseTasksSubtitle =>
+      'وقت منظم کرنے کے لیے کوئی ورد یا کام شامل کریں۔';
+
+  @override
+  String get homeAddActivityNow => 'کام شامل کریں';
+
+  @override
+  String get homeIndependentTasks => 'آزاد کام (سارا دن)';
+
+  @override
+  String get homeAllDone => 'مکمل';
+
+  @override
+  String get homeAdd => 'شامل کریں';
+
+  @override
+  String get brainDumpSubtitle => 'کوئی بھی خیال بے ترتیب لکھیں';
 }
