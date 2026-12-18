@@ -477,67 +477,89 @@ class _ProjectTemplatesSheetState extends State<ProjectTemplatesSheet> {
                 ),
               ),
 
-              // Category Chips
+              // Category Chips with soft edge fade
               SizedBox(
                 height: 38,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  itemCount: ProjectTemplateCategory.values.length,
-                  separatorBuilder: (_, __) => const SizedBox(width: 8),
-                  itemBuilder: (context, idx) {
-                    final cat = ProjectTemplateCategory.values[idx];
-                    final selected = _selectedCategory == cat;
-                    return GestureDetector(
-                      onTap: () {
-                        HapticFeedback.selectionClick();
-                        setState(() {
-                          _selectedCategory = cat;
-                          _expandedIndex = null;
-                        });
-                      },
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 160),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 7,
-                        ),
-                        decoration: BoxDecoration(
-                          color: selected
-                              ? colorScheme.primary
-                              : colorScheme.surfaceContainerHighest
-                                  .withValues(alpha: 0.5),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              cat.icon,
-                              size: 14,
+                child: ShaderMask(
+                  shaderCallback: (bounds) => const LinearGradient(
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                    colors: [
+                      Colors.transparent,
+                      Colors.white,
+                      Colors.white,
+                      Colors.transparent,
+                    ],
+                    stops: [0.0, 0.05, 0.95, 1.0],
+                  ).createShader(bounds),
+                  blendMode: BlendMode.dstIn,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    physics: const BouncingScrollPhysics(),
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    itemCount: ProjectTemplateCategory.values.length,
+                    separatorBuilder: (_, __) => const SizedBox(width: 8),
+                    itemBuilder: (context, idx) {
+                      final cat = ProjectTemplateCategory.values[idx];
+                      final selected = _selectedCategory == cat;
+                      return GestureDetector(
+                        onTap: () {
+                          HapticFeedback.selectionClick();
+                          setState(() {
+                            _selectedCategory = cat;
+                            _expandedIndex = null;
+                          });
+                        },
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 180),
+                          curve: Curves.easeOutCubic,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 13,
+                            vertical: 7,
+                          ),
+                          decoration: BoxDecoration(
+                            color: selected
+                                ? colorScheme.primary
+                                : colorScheme.surfaceContainerHighest
+                                    .withValues(alpha: 0.55),
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(
                               color: selected
-                                  ? Colors.white
-                                  : colorScheme.onSurfaceVariant,
+                                  ? colorScheme.primary
+                                  : colorScheme.onSurface
+                                      .withValues(alpha: 0.05),
+                              width: 0.7,
                             ),
-                            const SizedBox(width: 5),
-                            Text(
-                              cat.label,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: selected
-                                    ? FontWeight.w700
-                                    : FontWeight.w500,
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                cat.icon,
+                                size: 14.5,
                                 color: selected
                                     ? Colors.white
-                                    : colorScheme.onSurface,
+                                    : colorScheme.onSurfaceVariant,
                               ),
-                            ),
-                          ],
+                              const SizedBox(width: 6),
+                              Text(
+                                cat.label,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: selected
+                                      ? FontWeight.w700
+                                      : FontWeight.w600,
+                                  color: selected
+                                      ? Colors.white
+                                      : colorScheme.onSurface,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                    );
-                  },
+                      );
+                    },
+                  ),
                 ),
               ),
               const SizedBox(height: 8),
@@ -660,12 +682,32 @@ class _ProjectTemplatesSheetState extends State<ProjectTemplatesSheet> {
                                             ],
                                           ),
                                         ),
-                                        Icon(
-                                          isExpanded
-                                              ? Icons.keyboard_arrow_up_rounded
-                                              : Icons
-                                                  .keyboard_arrow_down_rounded,
-                                          color: colorScheme.onSurfaceVariant,
+                                        AnimatedRotation(
+                                          turns: isExpanded ? 0.5 : 0.0,
+                                          duration:
+                                              const Duration(milliseconds: 220),
+                                          curve: Curves.easeOutCubic,
+                                          child: Container(
+                                            width: 28,
+                                            height: 28,
+                                            decoration: BoxDecoration(
+                                              color: isExpanded
+                                                  ? color.withValues(
+                                                      alpha: 0.12)
+                                                  : colorScheme.onSurface
+                                                      .withValues(alpha: 0.04),
+                                              borderRadius:
+                                                  BorderRadius.circular(9),
+                                            ),
+                                            child: Icon(
+                                              Icons.keyboard_arrow_down_rounded,
+                                              size: 19,
+                                              color: isExpanded
+                                                  ? color
+                                                  : colorScheme
+                                                      .onSurfaceVariant,
+                                            ),
+                                          ),
                                         ),
                                       ],
                                     ),
@@ -703,6 +745,15 @@ class _ProjectTemplatesSheetState extends State<ProjectTemplatesSheet> {
     ProjectStarterTemplate t,
     Color color,
   ) {
+    final isDark = theme.brightness == Brightness.dark;
+    final selectedTotal = t.groups.entries.fold<int>(
+      0,
+      (sum, e) => sum + (_selectedTasksByGroup[e.key]?.length ?? 0),
+    );
+    final groupBg = isDark
+        ? Colors.white.withValues(alpha: 0.04)
+        : color.withValues(alpha: 0.04);
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
       child: Column(
@@ -713,103 +764,316 @@ class _ProjectTemplatesSheetState extends State<ProjectTemplatesSheet> {
             color: colorScheme.onSurface.withValues(alpha: 0.08),
           ),
           const SizedBox(height: 12),
-          TextField(
-            controller: _titleController,
-            decoration: InputDecoration(
-              labelText: 'اسم المشروع (قابل للتعديل)',
-              isDense: true,
-              filled: true,
-              fillColor:
-                  colorScheme.surfaceContainerHighest.withValues(alpha: 0.45),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide.none,
+          // Clean label above title field
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6, right: 2),
+            child: Text(
+              'اسم المشروع',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: colorScheme.onSurface.withValues(alpha: 0.65),
               ),
             ),
           ),
-          const SizedBox(height: 10),
-          Material(
-            type: MaterialType.transparency,
-            child: SwitchListTile.adaptive(
-              contentPadding: EdgeInsets.zero,
-              dense: true,
-              title: const Text(
-                'تضمين المجموعات والمهام الجاهزة',
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+          TextField(
+            controller: _titleController,
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+            decoration: InputDecoration(
+              hintText: 'اكتب اسم المشروع...',
+              isDense: true,
+              filled: true,
+              fillColor: colorScheme.surfaceContainerHighest
+                  .withValues(alpha: isDark ? 0.35 : 0.45),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 12,
               ),
-              subtitle: Text(
-                _includeGroupsAndTasks
-                    ? 'يمكنك إلغاء تحديد أي مهمة أو مجموعة لا تحتاجها'
-                    : 'سيُنشأ المشروع فارغاً بالاسم والأيقونة واللون فقط',
-                style: const TextStyle(fontSize: 11.5),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(13),
+                borderSide: BorderSide.none,
               ),
-              value: _includeGroupsAndTasks,
-              onChanged: (v) {
-                HapticFeedback.selectionClick();
-                setState(() => _includeGroupsAndTasks = v);
-              },
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(13),
+                borderSide: BorderSide(
+                  color: color.withValues(alpha: 0.65),
+                  width: 1.2,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          // Soft grouped toggle row
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: groupBg,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color: color.withValues(alpha: 0.14),
+                width: 0.7,
+              ),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'تضمين المجموعات والمهام الجاهزة',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        _includeGroupsAndTasks
+                            ? 'اختر المهام التي تناسبك من الأسفل'
+                            : 'سيُنشأ المشروع فارغاً بالاسم والأيقونة فقط',
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          color: colorScheme.onSurface.withValues(alpha: 0.58),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Switch.adaptive(
+                  value: _includeGroupsAndTasks,
+                  activeTrackColor: color,
+                  onChanged: (v) {
+                    HapticFeedback.selectionClick();
+                    setState(() => _includeGroupsAndTasks = v);
+                  },
+                ),
+              ],
             ),
           ),
           if (_includeGroupsAndTasks) ...[
-            const SizedBox(height: 6),
+            const SizedBox(height: 12),
             for (final entry in t.groups.entries) ...[
-              Padding(
-                padding: const EdgeInsets.only(top: 6, bottom: 4),
-                child: Text(
-                  entry.key,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
-                    color: color,
-                  ),
-                ),
-              ),
-              Wrap(
-                spacing: 6,
-                runSpacing: 6,
-                children: entry.value.map((task) {
-                  final selected =
-                      _selectedTasksByGroup[entry.key]?.contains(task) ?? false;
-                  return FilterChip(
-                    selected: selected,
-                    label: Text(
-                      task,
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        decoration:
-                            selected ? null : TextDecoration.lineThrough,
-                      ),
-                    ),
-                    onSelected: (val) {
-                      HapticFeedback.selectionClick();
-                      setState(() {
-                        final set = _selectedTasksByGroup.putIfAbsent(
-                            entry.key, () => <String>{});
-                        if (val) {
-                          set.add(task);
-                        } else {
-                          set.remove(task);
-                        }
-                      });
-                    },
+              Builder(
+                builder: (context) {
+                  final selectedSet = _selectedTasksByGroup.putIfAbsent(
+                    entry.key,
+                    () => <String>{},
                   );
-                }).toList(),
+                  final groupTotal = entry.value.length;
+                  final groupSelected = selectedSet.length;
+                  final allGroupSelected = groupSelected == groupTotal;
+
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 4,
+                            vertical: 4,
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 6,
+                                height: 6,
+                                decoration: BoxDecoration(
+                                  color: color,
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                              const SizedBox(width: 7),
+                              Text(
+                                entry.key,
+                                style: TextStyle(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w800,
+                                  color: color,
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              Text(
+                                '$groupSelected/$groupTotal',
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                  color: colorScheme.onSurface
+                                      .withValues(alpha: 0.45),
+                                ),
+                              ),
+                              const Spacer(),
+                              GestureDetector(
+                                onTap: () {
+                                  HapticFeedback.selectionClick();
+                                  setState(() {
+                                    if (allGroupSelected) {
+                                      selectedSet.clear();
+                                    } else {
+                                      selectedSet.addAll(entry.value);
+                                    }
+                                  });
+                                },
+                                child: Text(
+                                  allGroupSelected
+                                      ? 'إلغاء الكل'
+                                      : 'تحديد الكل',
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: color.withValues(alpha: 0.85),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Container(
+                          decoration: BoxDecoration(
+                            color: isDark
+                                ? Colors.white.withValues(alpha: 0.035)
+                                : colorScheme.surfaceContainerHighest
+                                    .withValues(alpha: 0.28),
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(
+                              color: colorScheme.onSurface
+                                  .withValues(alpha: isDark ? 0.07 : 0.06),
+                              width: 0.7,
+                            ),
+                          ),
+                          clipBehavior: Clip.antiAlias,
+                          child: Column(
+                            children: [
+                              for (var i = 0; i < entry.value.length; i++) ...[
+                                Builder(
+                                  builder: (_) {
+                                    final task = entry.value[i];
+                                    final selected = selectedSet.contains(task);
+                                    return Material(
+                                      color: selected
+                                          ? color.withValues(
+                                              alpha: isDark ? 0.10 : 0.06,
+                                            )
+                                          : Colors.transparent,
+                                      child: InkWell(
+                                        onTap: () {
+                                          HapticFeedback.selectionClick();
+                                          setState(() {
+                                            if (selected) {
+                                              selectedSet.remove(task);
+                                            } else {
+                                              selectedSet.add(task);
+                                            }
+                                          });
+                                        },
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 12,
+                                            vertical: 10,
+                                          ),
+                                          child: Row(
+                                            children: [
+                                              AnimatedContainer(
+                                                duration: const Duration(
+                                                  milliseconds: 180,
+                                                ),
+                                                curve: Curves.easeOutCubic,
+                                                width: 22,
+                                                height: 22,
+                                                decoration: BoxDecoration(
+                                                  color: selected
+                                                      ? color
+                                                      : Colors.transparent,
+                                                  shape: BoxShape.circle,
+                                                  border: Border.all(
+                                                    color: selected
+                                                        ? color
+                                                        : colorScheme.onSurface
+                                                            .withValues(
+                                                            alpha: 0.28,
+                                                          ),
+                                                    width: 1.5,
+                                                  ),
+                                                ),
+                                                child: selected
+                                                    ? const Icon(
+                                                        Icons.check_rounded,
+                                                        size: 14,
+                                                        color: Colors.white,
+                                                      )
+                                                    : null,
+                                              ),
+                                              const SizedBox(width: 10),
+                                              Expanded(
+                                                child: AnimatedDefaultTextStyle(
+                                                  duration: const Duration(
+                                                    milliseconds: 180,
+                                                  ),
+                                                  style: TextStyle(
+                                                    fontFamily: theme.textTheme
+                                                        .bodyMedium?.fontFamily,
+                                                    fontSize: 13,
+                                                    fontWeight: selected
+                                                        ? FontWeight.w600
+                                                        : FontWeight.w500,
+                                                    color: selected
+                                                        ? colorScheme.onSurface
+                                                        : colorScheme.onSurface
+                                                            .withValues(
+                                                            alpha: 0.42,
+                                                          ),
+                                                    decoration: selected
+                                                        ? null
+                                                        : TextDecoration
+                                                            .lineThrough,
+                                                  ),
+                                                  child: Text(task),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                                if (i < entry.value.length - 1)
+                                  Divider(
+                                    height: 0.6,
+                                    thickness: 0.6,
+                                    indent: 44,
+                                    color: colorScheme.onSurface
+                                        .withValues(alpha: 0.07),
+                                  ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
               ),
             ],
           ],
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           FilledButton.icon(
             style: FilledButton.styleFrom(
               backgroundColor: color,
               foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              shape: const StadiumBorder(),
+              padding: const EdgeInsets.symmetric(vertical: 13),
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
             ),
             onPressed: () => _submitTemplate(t),
             icon: const Icon(Icons.add_rounded, size: 19),
             label: Text(
               _includeGroupsAndTasks
-                  ? 'إنشاء المشروع بالمحدد'
+                  ? 'إنشاء المشروع بالمحدد ($selectedTotal)'
                   : 'إنشاء مشروع فارغ',
               style: const TextStyle(fontWeight: FontWeight.w800),
             ),

@@ -41,17 +41,30 @@ class _GeneralTasksBottomCardState extends State<GeneralTasksBottomCard> {
           ? a.historyDates.isNotEmpty
           : a.isDoneOn(todayStr);
     }).length;
+    final total = widget.tasks.length;
+    final progress = total > 0 ? (doneCount / total).clamp(0.0, 1.0) : 0.0;
+    final allDone = doneCount == total;
+    final accent = allDone ? const Color(0xFF34C759) : colorScheme.primary;
 
     return RepaintBoundary(
       child: Container(
         decoration: BoxDecoration(
           color: cardColor,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color:
-                colorScheme.onSurface.withValues(alpha: isDark ? 0.08 : 0.07),
-            width: 0.7,
+                colorScheme.onSurface.withValues(alpha: isDark ? 0.08 : 0.06),
+            width: 0.8,
           ),
+          boxShadow: isDark
+              ? null
+              : [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.025),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
         ),
         clipBehavior: Clip.antiAlias,
         child: Column(
@@ -66,20 +79,22 @@ class _GeneralTasksBottomCardState extends State<GeneralTasksBottomCard> {
                 },
                 child: Padding(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
                   child: Row(
                     children: [
                       Container(
-                        width: 34,
-                        height: 34,
+                        width: 38,
+                        height: 38,
                         decoration: BoxDecoration(
-                          color: colorScheme.primary.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(10),
+                          color: accent.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                         child: Icon(
-                          Icons.inbox_rounded,
-                          size: 19,
-                          color: colorScheme.primary,
+                          allDone
+                              ? Icons.task_alt_rounded
+                              : Icons.inbox_rounded,
+                          size: 20,
+                          color: accent,
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -94,24 +109,54 @@ class _GeneralTasksBottomCardState extends State<GeneralTasksBottomCard> {
                                 fontSize: 13.5,
                               ),
                             ),
-                            Text(
-                              '$doneCount من ${widget.tasks.length} مهام مكتملة',
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                fontSize: 11.5,
-                                color: colorScheme.onSurface
-                                    .withValues(alpha: 0.58),
+                            const SizedBox(height: 5),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(4),
+                              child: TweenAnimationBuilder<double>(
+                                tween: Tween<double>(begin: 0, end: progress),
+                                duration: const Duration(milliseconds: 380),
+                                curve: Curves.easeOutCubic,
+                                builder: (ctx, val, _) =>
+                                    LinearProgressIndicator(
+                                  value: val,
+                                  minHeight: 3,
+                                  backgroundColor:
+                                      accent.withValues(alpha: 0.12),
+                                  valueColor:
+                                      AlwaysStoppedAnimation<Color>(accent),
+                                ),
                               ),
                             ),
                           ],
                         ),
                       ),
+                      const SizedBox(width: 10),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          color: accent.withValues(alpha: 0.11),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          '$doneCount/$total',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w800,
+                            color: accent,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
                       AnimatedRotation(
                         turns: _expanded ? 0.5 : 0.0,
-                        duration: const Duration(milliseconds: 200),
+                        duration: const Duration(milliseconds: 220),
                         curve: Curves.easeOutCubic,
                         child: Icon(
                           Icons.keyboard_arrow_down_rounded,
-                          color: colorScheme.onSurface.withValues(alpha: 0.5),
+                          color: colorScheme.onSurface.withValues(alpha: 0.45),
                         ),
                       ),
                     ],

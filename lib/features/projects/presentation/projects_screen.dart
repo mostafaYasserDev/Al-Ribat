@@ -32,27 +32,44 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
+    final hasProjects = projectsAsync.valueOrNull?.isNotEmpty ?? false;
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
         floatingActionButton: Builder(
-          builder: (fabCtx) => SizedBox(
-            height: 46,
-            child: FloatingActionButton.extended(
-              heroTag: 'projects_fab',
-              elevation: 3,
-              highlightElevation: 6,
-              shape: const StadiumBorder(),
-              backgroundColor: theme.colorScheme.primary,
-              foregroundColor: Colors.white,
-              onPressed: () {
-                HapticFeedback.lightImpact();
-                _openNewProject(fabCtx);
-              },
-              icon: const Icon(Icons.add_rounded, size: 20),
-              label: const Text(
-                'مشروع جديد',
-                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
+          builder: (fabCtx) => AnimatedScale(
+            scale: hasProjects ? 1.0 : 0.0,
+            duration: const Duration(milliseconds: 240),
+            curve: Curves.easeOutBack,
+            child: AnimatedOpacity(
+              opacity: hasProjects ? 1.0 : 0.0,
+              duration: const Duration(milliseconds: 180),
+              child: IgnorePointer(
+                ignoring: !hasProjects,
+                child: SizedBox(
+                  height: 46,
+                  child: FloatingActionButton.extended(
+                    heroTag: 'projects_fab',
+                    elevation: 2,
+                    highlightElevation: 4,
+                    shape: const StadiumBorder(),
+                    backgroundColor: theme.colorScheme.primary,
+                    foregroundColor: Colors.white,
+                    onPressed: () {
+                      HapticFeedback.lightImpact();
+                      _openNewProject(fabCtx);
+                    },
+                    icon: const Icon(Icons.add_rounded, size: 20),
+                    label: const Text(
+                      'مشروع جديد',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13.5,
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
@@ -65,66 +82,27 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
             SliverAppBar(
               pinned: true,
               stretch: true,
-              expandedHeight: 96,
+              expandedHeight: 92,
               elevation: 0,
               scrolledUnderElevation: 0,
               backgroundColor: theme.scaffoldBackgroundColor,
               actions: [
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 6),
-                  child: Tooltip(
-                    message: 'توزيع المهام على المشاريع',
-                    child: Material(
-                      color: isDark
-                          ? const Color(0xFF152036)
-                          : theme.colorScheme.surfaceContainerHighest
-                              .withValues(alpha: 0.7),
-                      borderRadius: BorderRadius.circular(12),
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(12),
-                        onTap: () {
-                          HapticFeedback.lightImpact();
-                          BulkAssignTasksSheet.open(context);
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.all(8),
-                          child: Icon(
-                            Icons.checklist_rtl_rounded,
-                            size: 20,
-                            color: theme.colorScheme.primary,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
+                _HeaderActionButton(
+                  tooltip: 'توزيع المهام على المشاريع',
+                  icon: Icons.checklist_rtl_rounded,
+                  isDark: isDark,
+                  onTap: () => BulkAssignTasksSheet.open(context),
                 ),
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 12),
-                  child: Builder(
-                    builder: (btnCtx) => Tooltip(
-                      message: 'قوالب ملهمة',
-                      child: Material(
-                        color: isDark
-                            ? const Color(0xFF152036)
-                            : theme.colorScheme.surfaceContainerHighest
-                                .withValues(alpha: 0.7),
-                        borderRadius: BorderRadius.circular(12),
-                        child: InkWell(
-                          borderRadius: BorderRadius.circular(12),
-                          onTap: () {
-                            HapticFeedback.lightImpact();
-                            _openTemplates(btnCtx);
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.all(8),
-                            child: Icon(
-                              Icons.auto_awesome_rounded,
-                              size: 20,
-                              color: theme.colorScheme.primary,
-                            ),
-                          ),
-                        ),
-                      ),
+                const SizedBox(width: 8),
+                Builder(
+                  builder: (btnCtx) => Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 16),
+                    child: _HeaderActionButton(
+                      tooltip: 'قوالب ملهمة',
+                      icon: Icons.auto_awesome_rounded,
+                      isDark: isDark,
+                      tinted: true,
+                      onTap: () => _openTemplates(btnCtx),
                     ),
                   ),
                 ),
@@ -133,14 +111,18 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                 titlePadding: const EdgeInsetsDirectional.only(
                   start: 20,
                   bottom: 14,
-                  end: 72,
+                  end: 108,
                 ),
                 centerTitle: false,
                 title: Text(
                   'المشاريع والأهداف',
                   style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w800,
+                    fontSize: 20,
+                    letterSpacing: -0.2,
                   ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
               bottom: PreferredSize(
@@ -276,6 +258,84 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
         ref.read(projectsMetadataRevisionProvider.notifier).state++;
         appSnack(context, 'تم إنشاء مشروع "$projectName" بنجاح.');
       },
+    );
+  }
+}
+
+class _HeaderActionButton extends StatefulWidget {
+  const _HeaderActionButton({
+    required this.tooltip,
+    required this.icon,
+    required this.isDark,
+    required this.onTap,
+    this.tinted = false,
+  });
+
+  final String tooltip;
+  final IconData icon;
+  final bool isDark;
+  final bool tinted;
+  final VoidCallback onTap;
+
+  @override
+  State<_HeaderActionButton> createState() => _HeaderActionButtonState();
+}
+
+class _HeaderActionButtonState extends State<_HeaderActionButton> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final bg = widget.tinted
+        ? colorScheme.primary.withValues(alpha: widget.isDark ? 0.18 : 0.11)
+        : (widget.isDark
+            ? const Color(0xFF152036)
+            : colorScheme.surfaceContainerHighest.withValues(alpha: 0.72));
+
+    return Tooltip(
+      message: widget.tooltip,
+      child: AnimatedScale(
+        scale: _pressed ? 0.92 : 1.0,
+        duration: const Duration(milliseconds: 100),
+        curve: Curves.easeOutCubic,
+        child: Material(
+          color: bg,
+          borderRadius: BorderRadius.circular(12),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onHighlightChanged: (v) {
+              if (_pressed != v) setState(() => _pressed = v);
+            },
+            onTap: () {
+              HapticFeedback.lightImpact();
+              widget.onTap();
+            },
+            child: Container(
+              width: 38,
+              height: 38,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: widget.tinted
+                      ? colorScheme.primary.withValues(alpha: 0.18)
+                      : colorScheme.onSurface
+                          .withValues(alpha: widget.isDark ? 0.08 : 0.05),
+                  width: 0.7,
+                ),
+              ),
+              child: Icon(
+                widget.icon,
+                size: 19,
+                color: widget.tinted
+                    ? colorScheme.primary
+                    : colorScheme.onSurface.withValues(alpha: 0.8),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../domain/project_aggregate.dart';
 import 'project_grid_card.dart';
@@ -31,13 +32,16 @@ class ProjectsGridView extends StatelessWidget {
         crossAxisCount: 2,
         crossAxisSpacing: 12,
         mainAxisSpacing: 12,
-        childAspectRatio: 1.06,
+        childAspectRatio: 1.04,
       ),
       itemBuilder: (context, index) {
         final proj = projects[index];
-        return ProjectGridCard(
-          project: proj,
-          onTap: () => onSelectProject(proj),
+        return _StaggeredGridEntry(
+          index: index,
+          child: ProjectGridCard(
+            project: proj,
+            onTap: () => onSelectProject(proj),
+          ),
         );
       },
     );
@@ -50,80 +54,217 @@ class ProjectsGridView extends StatelessWidget {
     final cardColor = theme.cardTheme.color ??
         (isDark ? const Color(0xFF111B2E) : Colors.white);
 
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: cardColor,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: colorScheme.onSurface.withValues(alpha: isDark ? 0.08 : 0.07),
-          width: 0.7,
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0.0, end: 1.0),
+      duration: const Duration(milliseconds: 380),
+      curve: Curves.easeOutCubic,
+      builder: (context, t, child) => Opacity(
+        opacity: t,
+        child: Transform.translate(
+          offset: Offset(0, 14 * (1 - t)),
+          child: child,
         ),
       ),
-      child: Column(
-        children: [
-          Container(
-            width: 64,
-            height: 64,
-            decoration: BoxDecoration(
-              color: colorScheme.primary.withValues(alpha: 0.1),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              Icons.folder_open_rounded,
-              size: 32,
-              color: colorScheme.primary,
-            ),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(22, 28, 22, 22),
+        decoration: BoxDecoration(
+          color: cardColor,
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(
+            color:
+                colorScheme.onSurface.withValues(alpha: isDark ? 0.08 : 0.06),
+            width: 0.8,
           ),
-          const SizedBox(height: 14),
-          Text(
-            'لا توجد مشاريع مضافة حتى الآن',
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            'قسّم أهدافك الكبرى إلى جوانب ومهام محددة للمتابعة والإنجاز.',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurface.withValues(alpha: 0.6),
-            ),
-          ),
-          const SizedBox(height: 18),
-          Row(
-            children: [
-              Expanded(
-                child: FilledButton.tonalIcon(
-                  onPressed: onOpenTemplates,
-                  icon: const Icon(Icons.auto_awesome_rounded, size: 17),
-                  label: const Text('قوالب جاهزة'),
-                  style: FilledButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 11),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
+          boxShadow: isDark
+              ? null
+              : [
+                  BoxShadow(
+                    color: colorScheme.primary.withValues(alpha: 0.04),
+                    blurRadius: 20,
+                    offset: const Offset(0, 8),
                   ),
+                ],
+        ),
+        child: Column(
+          children: [
+            // Soft layered squircle halo
+            Container(
+              width: 78,
+              height: 78,
+              decoration: BoxDecoration(
+                color: colorScheme.primary.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(26),
+              ),
+              alignment: Alignment.center,
+              child: Container(
+                width: 56,
+                height: 56,
+                decoration: BoxDecoration(
+                  color: colorScheme.primary.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: Icon(
+                  Icons.folder_special_rounded,
+                  size: 28,
+                  color: colorScheme.primary,
                 ),
               ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: FilledButton.icon(
-                  onPressed: onNewProject,
-                  icon: const Icon(Icons.add_rounded, size: 17),
-                  label: const Text('مشروع جديد'),
-                  style: FilledButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 11),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'لا توجد مشاريع مضافة حتى الآن',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'قسّم أهدافك الكبرى إلى مراحل ومهام واضحة\nتتابعها يومياً بهدوء وإتقان.',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colorScheme.onSurface.withValues(alpha: 0.6),
+                height: 1.45,
+              ),
+            ),
+            const SizedBox(height: 22),
+            Row(
+              children: [
+                Expanded(
+                  child: _SoftActionButton(
+                    icon: Icons.auto_awesome_rounded,
+                    label: 'قوالب جاهزة',
+                    color: colorScheme.primary,
+                    filled: false,
+                    onTap: onOpenTemplates,
                   ),
                 ),
-              ),
-            ],
-          ),
-        ],
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _SoftActionButton(
+                    icon: Icons.add_rounded,
+                    label: 'مشروع جديد',
+                    color: colorScheme.primary,
+                    filled: true,
+                    onTap: onNewProject,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
+    );
+  }
+}
+
+class _SoftActionButton extends StatefulWidget {
+  const _SoftActionButton({
+    required this.icon,
+    required this.label,
+    required this.color,
+    required this.filled,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color color;
+  final bool filled;
+  final VoidCallback onTap;
+
+  @override
+  State<_SoftActionButton> createState() => _SoftActionButtonState();
+}
+
+class _SoftActionButtonState extends State<_SoftActionButton> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final bg =
+        widget.filled ? widget.color : widget.color.withValues(alpha: 0.11);
+    final fg = widget.filled ? Colors.white : widget.color;
+
+    return AnimatedScale(
+      scale: _pressed ? 0.96 : 1.0,
+      duration: const Duration(milliseconds: 100),
+      curve: Curves.easeOutCubic,
+      child: Material(
+        color: bg,
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onHighlightChanged: (v) {
+            if (_pressed != v) setState(() => _pressed = v);
+          },
+          onTap: () {
+            HapticFeedback.lightImpact();
+            widget.onTap();
+          },
+          child: Container(
+            height: 44,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              border: widget.filled
+                  ? null
+                  : Border.all(
+                      color: widget.color.withValues(alpha: 0.18),
+                      width: 0.8,
+                    ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(widget.icon, size: 18, color: fg),
+                const SizedBox(width: 6),
+                Text(
+                  widget.label,
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                    color: fg,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _StaggeredGridEntry extends StatelessWidget {
+  const _StaggeredGridEntry({required this.index, required this.child});
+
+  final int index;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final delayMs = (index * 45).clamp(0, 270);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0.0, end: 1.0),
+      duration: Duration(milliseconds: 300 + delayMs),
+      curve: Curves.easeOutCubic,
+      builder: (context, value, c) {
+        final normalized = delayMs == 0
+            ? value
+            : ((value * (300 + delayMs) - delayMs) / 300).clamp(0.0, 1.0);
+        return Opacity(
+          opacity: normalized,
+          child: Transform.translate(
+            offset: Offset(0, 12 * (1 - normalized)),
+            child: Transform.scale(
+              scale: 0.96 + (0.04 * normalized),
+              child: c,
+            ),
+          ),
+        );
+      },
+      child: child,
     );
   }
 }

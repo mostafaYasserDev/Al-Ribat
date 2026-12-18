@@ -86,7 +86,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('المشاريع والأهداف'), findsOneWidget);
-    expect(find.text('إنجاز المشاريع والأهداف'), findsOneWidget);
+    expect(find.text('لوحة إنجاز المشاريع'), findsOneWidget);
     expect(find.text('ختمة القرآن'), findsOneWidget);
     expect(find.text('مهام عامة (غير مرتبطة بمشروع)'), findsOneWidget);
 
@@ -123,7 +123,7 @@ void main() {
     await tester.pumpWidget(buildTestApp());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(Icons.auto_awesome_rounded));
+    await tester.tap(find.byIcon(Icons.auto_awesome_rounded).first);
     await tester.pumpAndSettle();
 
     expect(find.text('قوالب مشاريع ملهمة'), findsOneWidget);

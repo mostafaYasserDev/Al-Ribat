@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -392,9 +393,14 @@ class _LiveReorderableActivitiesList extends StatefulWidget {
 
 class _LiveReorderableActivitiesListState
     extends State<_LiveReorderableActivitiesList>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final AnimationController _jiggleCtrl;
+  late final Ticker _autoScrollTicker;
   bool _isReordering = false;
+  double? _lastPointerGlobalY;
+  double _scrollVelocity = 0;
+  Duration? _lastTickElapsed;
+  bool _wasAutoScrolling = false;
 
   @override
   void initState() {
@@ -403,12 +409,89 @@ class _LiveReorderableActivitiesListState
       vsync: this,
       duration: const Duration(milliseconds: 280),
     );
+    _autoScrollTicker = createTicker(_onAutoScrollTick);
   }
 
   @override
   void dispose() {
+    _stopAutoScroll();
+    _autoScrollTicker.dispose();
     _jiggleCtrl.dispose();
     super.dispose();
+  }
+
+  void _stopAutoScroll() {
+    _scrollVelocity = 0;
+    _lastTickElapsed = null;
+    _wasAutoScrolling = false;
+    if (_autoScrollTicker.isActive) {
+      _autoScrollTicker.stop();
+    }
+  }
+
+  void _updateAutoScrollVelocity() {
+    final ptrY = _lastPointerGlobalY;
+    if (!_isReordering || ptrY == null || !mounted) {
+      _stopAutoScroll();
+      return;
+    }
+
+    final mq = MediaQuery.of(context);
+    const edgeZone = 96.0;
+    final topEdge = mq.padding.top + kToolbarHeight + edgeZone;
+    final bottomEdge = mq.size.height - mq.padding.bottom - 124.0;
+
+    double newVelocity = 0;
+    if (ptrY < topEdge) {
+      final t = ((topEdge - ptrY) / edgeZone).clamp(0.0, 1.0);
+      newVelocity = -520.0 * Curves.easeInQuad.transform(t);
+    } else if (ptrY > bottomEdge) {
+      final t = ((ptrY - bottomEdge) / edgeZone).clamp(0.0, 1.0);
+      newVelocity = 520.0 * Curves.easeInQuad.transform(t);
+    }
+
+    _scrollVelocity = newVelocity;
+    if (newVelocity != 0) {
+      if (!_autoScrollTicker.isActive) {
+        _lastTickElapsed = null;
+        _autoScrollTicker.start();
+      }
+    } else {
+      _stopAutoScroll();
+    }
+  }
+
+  void _onAutoScrollTick(Duration elapsed) {
+    if (!_isReordering || _scrollVelocity == 0 || !mounted) {
+      _stopAutoScroll();
+      return;
+    }
+    final scrollable = Scrollable.maybeOf(context);
+    if (scrollable == null) {
+      _stopAutoScroll();
+      return;
+    }
+    final prev = _lastTickElapsed;
+    _lastTickElapsed = elapsed;
+    if (prev == null) return;
+
+    final dt = (elapsed - prev).inMicroseconds / 1000000.0;
+    if (dt <= 0) return;
+
+    final pos = scrollable.position;
+    final target = (pos.pixels + _scrollVelocity * dt)
+        .clamp(pos.minScrollExtent, pos.maxScrollExtent);
+
+    if ((target - pos.pixels).abs() < 0.01) {
+      _wasAutoScrolling = false;
+      return;
+    }
+
+    if (!_wasAutoScrolling) {
+      _wasAutoScrolling = true;
+      HapticFeedback.selectionClick();
+    }
+    pos.jumpTo(target);
   }
 
   void _setReordering(bool active) {
@@ -417,7 +500,10 @@ class _LiveReorderableActivitiesListState
       setState(() => _isReordering = true);
       HapticFeedback.mediumImpact();
       _jiggleCtrl.repeat(reverse: true);
+      _updateAutoScrollVelocity();
     } else {
+      _lastPointerGlobalY = null;
+      _stopAutoScroll();
       HapticFeedback.selectionClick();
       _jiggleCtrl
           .animateTo(
@@ -439,95 +525,114 @@ class _LiveReorderableActivitiesListState
     final colorScheme = theme.colorScheme;
     final canReorder = widget.items.length > 1;
 
-    return ReorderableListView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      buildDefaultDragHandles: false,
-      onReorderStart: (_) => _setReordering(true),
-      onReorderEnd: (_) => _setReordering(false),
-      proxyDecorator: (child, index, animation) {
-        return Material(
-          type: MaterialType.transparency,
-          borderRadius: BorderRadius.circular(15),
-          child: AnimatedBuilder(
-            animation: animation,
-            builder: (ctx, c) {
-              final t = Curves.easeOutCubic.transform(animation.value);
-              final scale = 1.0 + (0.035 * t);
-              return Transform.scale(
-                scale: scale,
-                child: Opacity(
-                  opacity: 0.96,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(15),
-                      boxShadow: [
-                        BoxShadow(
-                          color:
-                              colorScheme.primary.withValues(alpha: 0.22 * t),
-                          blurRadius: 18 * t,
-                          offset: Offset(0, 8 * t),
-                        ),
-                      ],
-                    ),
-                    child: Material(
-                      type: MaterialType.transparency,
-                      borderRadius: BorderRadius.circular(15),
-                      child: c,
-                    ),
-                  ),
-                ),
-              );
-            },
-            child: child,
-          ),
-        );
+    return Listener(
+      onPointerDown: (e) {
+        _lastPointerGlobalY = e.position.dy;
       },
-      itemCount: widget.items.length,
-      onReorderItem: widget.onReorder,
-      itemBuilder: (context, index) {
-        final act = widget.items[index];
-        final isDone = act.isDoneOn(widget.todayStr);
-        final handle = canReorder
-            ? ReorderableDragStartListener(
-                index: index,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 2,
-                    vertical: 6,
-                  ),
-                  child: Icon(
-                    Icons.drag_indicator_rounded,
-                    size: 16,
-                    color: colorScheme.onSurface.withValues(
-                      alpha: _isReordering ? 0.52 : (isDone ? 0.16 : 0.26),
+      onPointerMove: (e) {
+        _lastPointerGlobalY = e.position.dy;
+        if (_isReordering) {
+          _updateAutoScrollVelocity();
+        }
+      },
+      onPointerUp: (_) {
+        _lastPointerGlobalY = null;
+        _stopAutoScroll();
+      },
+      onPointerCancel: (_) {
+        _lastPointerGlobalY = null;
+        _stopAutoScroll();
+      },
+      child: ReorderableListView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        buildDefaultDragHandles: false,
+        onReorderStart: (_) => _setReordering(true),
+        onReorderEnd: (_) => _setReordering(false),
+        proxyDecorator: (child, index, animation) {
+          return Material(
+            type: MaterialType.transparency,
+            borderRadius: BorderRadius.circular(15),
+            child: AnimatedBuilder(
+              animation: animation,
+              builder: (ctx, c) {
+                final t = Curves.easeOutCubic.transform(animation.value);
+                final scale = 1.0 + (0.035 * t);
+                return Transform.scale(
+                  scale: scale,
+                  child: Opacity(
+                    opacity: 0.96,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(15),
+                        boxShadow: [
+                          BoxShadow(
+                            color:
+                                colorScheme.primary.withValues(alpha: 0.22 * t),
+                            blurRadius: 18 * t,
+                            offset: Offset(0, 8 * t),
+                          ),
+                        ],
+                      ),
+                      child: Material(
+                        type: MaterialType.transparency,
+                        borderRadius: BorderRadius.circular(15),
+                        child: c,
+                      ),
                     ),
                   ),
-                ),
-              )
-            : null;
+                );
+              },
+              child: child,
+            ),
+          );
+        },
+        itemCount: widget.items.length,
+        onReorderItem: widget.onReorder,
+        itemBuilder: (context, index) {
+          final act = widget.items[index];
+          final isDone = act.isDoneOn(widget.todayStr);
+          final handle = canReorder
+              ? ReorderableDragStartListener(
+                  index: index,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 2,
+                      vertical: 6,
+                    ),
+                    child: Icon(
+                      Icons.drag_indicator_rounded,
+                      size: 16,
+                      color: colorScheme.onSurface.withValues(
+                        alpha: _isReordering ? 0.52 : (isDone ? 0.16 : 0.26),
+                      ),
+                    ),
+                  ),
+                )
+              : null;
 
-        final phase = (index.isEven ? 1.0 : -1.0);
-        return FastReorderableDragListener(
-          key: ValueKey(act.id),
-          index: index,
-          enabled: canReorder,
-          delay: const Duration(milliseconds: 220),
-          child: AnimatedBuilder(
-            animation: _jiggleCtrl,
-            builder: (ctx, child) {
-              if (!_isReordering && _jiggleCtrl.value == 0) return child!;
-              final angle =
-                  math.sin(_jiggleCtrl.value * math.pi) * 0.009 * phase;
-              return Transform.rotate(
-                angle: angle,
-                child: child,
-              );
-            },
-            child: widget.tileBuilder(act, handle),
-          ),
-        );
-      },
+          final phase = (index.isEven ? 1.0 : -1.0);
+          return FastReorderableDragListener(
+            key: ValueKey(act.id),
+            index: index,
+            enabled: canReorder,
+            delay: const Duration(milliseconds: 220),
+            child: AnimatedBuilder(
+              animation: _jiggleCtrl,
+              builder: (ctx, child) {
+                if (!_isReordering && _jiggleCtrl.value == 0) return child!;
+                final angle =
+                    math.sin(_jiggleCtrl.value * math.pi) * 0.009 * phase;
+                return Transform.rotate(
+                  angle: angle,
+                  child: child,
+                );
+              },
+              child: widget.tileBuilder(act, handle),
+            ),
+          );
+        },
+      ),
     );
   }
 }
