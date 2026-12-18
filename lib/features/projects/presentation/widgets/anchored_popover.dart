@@ -91,13 +91,17 @@ class _AnchoredPopoverOverlay extends StatelessWidget {
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
     final screen = media.size;
+    final bottomInset = media.viewInsets.bottom;
+    final effectiveBottom = screen.height - bottomInset;
     final cardWidth = width.clamp(180.0, screen.width - 24.0);
 
-    final spaceAbove = anchorRect.top - media.padding.top - 10;
+    final spaceAbove = anchorRect.top - media.padding.top - 12;
     final spaceBelow =
-        screen.height - media.padding.bottom - anchorRect.bottom - 10;
+        effectiveBottom - media.padding.bottom - anchorRect.bottom - 12;
     final showAbove = (preferAbove && spaceAbove >= 190) ||
         (!preferAbove && spaceBelow < 160 && spaceAbove > spaceBelow);
+    final maxCardHeight =
+        (showAbove ? spaceAbove : spaceBelow).clamp(120.0, screen.height * 0.72);
 
     final double left;
     if (anchorRect.center.dx < screen.width / 2) {
@@ -153,16 +157,18 @@ class _AnchoredPopoverOverlay extends StatelessWidget {
                   child: Transform.scale(
                     alignment: Alignment(ax, ay),
                     scale: 0.25 + (0.75 * t),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: cardBg,
-                        borderRadius: BorderRadius.circular(18),
-                        border: Border.all(
-                          color: theme.colorScheme.onSurface
-                              .withValues(alpha: isDark ? 0.1 : 0.07),
-                          width: 0.7,
-                        ),
-                        boxShadow: [
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(maxHeight: maxCardHeight),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: cardBg,
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(
+                            color: theme.colorScheme.onSurface
+                                .withValues(alpha: isDark ? 0.1 : 0.07),
+                            width: 0.7,
+                          ),
+                          boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(
                               alpha: (isDark ? 0.42 : 0.16) * t,
@@ -175,8 +181,12 @@ class _AnchoredPopoverOverlay extends StatelessWidget {
                       clipBehavior: Clip.antiAlias,
                       child: Directionality(
                         textDirection: TextDirection.rtl,
-                        child: child,
+                        child: SingleChildScrollView(
+                          physics: const BouncingScrollPhysics(),
+                          child: child,
+                        ),
                       ),
+                    ),
                     ),
                   ),
                 ),

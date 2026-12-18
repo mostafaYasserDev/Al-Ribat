@@ -126,16 +126,23 @@ class ProjectGroupsService {
 
   static Future<void> renameProjectMeta(String oldName, String newName) async {
     final box = _getBox();
-    if (box == null || oldName.trim() == newName.trim()) return;
-    final oldGroups = box.get('$_prefix$oldName');
-    final oldInfo = box.get('$_infoPrefix$oldName');
+    final cleanOld = oldName.trim();
+    final cleanNew = newName.trim();
+    if (box == null || cleanOld.isEmpty || cleanNew.isEmpty) return;
+    if (cleanOld == cleanNew) return;
+    final oldGroups =
+        box.get('$_prefix$cleanOld') ?? box.get('$_prefix$oldName');
+    final oldInfo =
+        box.get('$_infoPrefix$cleanOld') ?? box.get('$_infoPrefix$oldName');
     if (oldGroups != null) {
-      await box.put('$_prefix$newName', oldGroups);
-      await box.delete('$_prefix$oldName');
+      await box.put('$_prefix$cleanNew', oldGroups);
+      await box.delete('$_prefix$cleanOld');
+      if (oldName != cleanOld) await box.delete('$_prefix$oldName');
     }
     if (oldInfo != null) {
-      await box.put('$_infoPrefix$newName', oldInfo);
-      await box.delete('$_infoPrefix$oldName');
+      await box.put('$_infoPrefix$cleanNew', oldInfo);
+      await box.delete('$_infoPrefix$cleanOld');
+      if (oldName != cleanOld) await box.delete('$_infoPrefix$oldName');
     }
   }
 
@@ -157,14 +164,22 @@ class ProjectGroupsService {
   ) async {
     final box = _getBox();
     if (box == null) return;
+    final cleanOld = oldName.trim();
+    final cleanNew = newName.trim();
+    if (cleanOld.isEmpty || cleanNew.isEmpty || cleanOld == cleanNew) return;
     final current = getGroups(projectName);
-    final updated = current
-        .map((g) => g.name == oldName
-            ? ProjectGroupInfo(name: newName, description: g.description)
-            : g)
-        .toList();
-    if (!updated.any((g) => g.name == newName)) {
-      updated.add(ProjectGroupInfo(name: newName));
+    final seen = <String>{};
+    final updated = <ProjectGroupInfo>[];
+    for (final g in current) {
+      final mappedName = g.name.trim() == cleanOld ? cleanNew : g.name.trim();
+      if (seen.add(mappedName)) {
+        updated.add(
+          ProjectGroupInfo(name: mappedName, description: g.description),
+        );
+      }
+    }
+    if (seen.add(cleanNew)) {
+      updated.add(ProjectGroupInfo(name: cleanNew));
     }
     await box.put(
       '$_prefix$projectName',

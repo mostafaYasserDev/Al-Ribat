@@ -62,13 +62,12 @@ class _FocusFullScreenZenState extends ConsumerState<FocusFullScreenZen> {
     final action = await showFinishSessionSheet(context);
     if (action == null || !mounted) return;
     final notifier = ref.read(activeFocusProvider.notifier);
+    // Close Zen first so any completion sheet opens on the main route cleanly.
+    Navigator.pop(context);
     if (action == FinishSessionAction.saveAndFinish) {
-      notifier.savePartial();
+      await notifier.savePartial();
     } else {
-      notifier.cancelSession();
-    }
-    if (mounted) {
-      Navigator.pop(context);
+      await notifier.cancelSession();
     }
   }
 

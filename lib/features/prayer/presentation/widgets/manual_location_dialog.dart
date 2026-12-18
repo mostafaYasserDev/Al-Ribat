@@ -203,7 +203,12 @@ class _ManualLocationDialogState extends State<_ManualLocationDialog> {
       textDirection: TextDirection.rtl,
       child: Center(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+          padding: EdgeInsets.fromLTRB(
+            20,
+            24,
+            20,
+            MediaQuery.viewInsetsOf(context).bottom + 24,
+          ),
           child: Material(
             color: cardColor,
             elevation: 16,

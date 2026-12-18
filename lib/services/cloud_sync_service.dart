@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:al_ribat/core/errors/app_failure.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -62,10 +63,12 @@ Future<void> _signOut() => GoogleAccountService.signOut();
 
 Future<User> _signedInUser() {
   final auth = _authInstance();
-  if (auth == null) throw Exception(CloudSyncService.notConfiguredMessage);
+  if (auth == null) {
+    throw const ValidationFailure(CloudSyncService.notConfiguredMessage);
+  }
   final user = auth.currentUser;
   if (user == null) {
-    throw Exception('يجب تسجيل الدخول أولًا لمزامنة البيانات.');
+    throw const ValidationFailure('يجب تسجيل الدخول أولاً لمزامنة البيانات.');
   }
   return Future.value(user);
 }
@@ -95,5 +98,5 @@ Future<void> _downloadBackup({
     }
   }
 
-  throw Exception('لا توجد نسخة سحابية محفوظة لهذا الحساب.');
+  throw const ValidationFailure('لا توجد نسخة سحابية محفوظة لهذا الحساب.');
 }

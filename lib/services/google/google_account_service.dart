@@ -1,7 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:al_ribat/core/errors/app_failure.dart';
 import 'package:al_ribat/core/errors/error_reporter.dart';
+import 'package:al_ribat/core/security/app_security.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -12,6 +14,8 @@ abstract final class GoogleAccountService {
   static final GoogleSignIn _googleSignIn = GoogleSignIn(
     scopes: const ['email', 'profile'],
   );
+
+  static final Map<String, Set<String>> _grantedScopesByAccount = {};
 
   static bool get isFirebaseAvailable {
     try {
@@ -40,12 +44,14 @@ abstract final class GoogleAccountService {
   /// Signs in with minimal scopes (`email`, `profile`). Returns `null` if the
   /// user cancelled the sign-in flow.
   static Future<UserCredential?> signIn() async {
-    final googleUser = await _googleSignIn.signIn();
+    final googleUser = await AppSecurity.runExternalFlow(
+      () => _googleSignIn.signIn(),
+    );
     if (googleUser == null) return null;
 
     final auth = _auth;
     if (auth == null) {
-      throw Exception('خدمة Firebase غير مهيأة على هذا الجهاز.');
+      throw const ValidationFailure('خدمة Firebase غير مهيأة على هذا الجهاز.');
     }
 
     final googleAuth = await googleUser.authentication;
@@ -57,6 +63,7 @@ abstract final class GoogleAccountService {
   }
 
   static Future<void> signOut() async {
+    _grantedScopesByAccount.clear();
     try {
       await _googleSignIn.signOut();
     } catch (e, st) {
@@ -74,15 +81,33 @@ abstract final class GoogleAccountService {
   ) async {
     var user = _googleSignIn.currentUser;
     user ??= await _googleSignIn.signInSilently();
-    user ??= await _googleSignIn.signIn();
+    user ??= await AppSecurity.runExternalFlow(() => _googleSignIn.signIn());
     if (user == null) {
-      throw Exception('تم إلغاء تسجيل الدخول بحساب Google.');
+      throw const ValidationFailure('تم إلغاء تسجيل الدخول بحساب Google.');
+    }
+
+    final fbEmail = currentFirebaseUser?.email?.toLowerCase();
+    if (fbEmail != null &&
+        fbEmail.isNotEmpty &&
+        user.email.toLowerCase() != fbEmail) {
+      throw const ValidationFailure(
+        'حساب Google المختار لا يطابق الحساب المسجّل به في التطبيق. أعد تسجيل الدخول بنفس الحساب.',
+      );
     }
 
     if (scopes.isNotEmpty) {
-      final granted = await _googleSignIn.requestScopes(scopes);
-      if (!granted) {
-        throw Exception('لم يتم منح الصلاحية المطلوبة من Google.');
+      final cached = _grantedScopesByAccount.putIfAbsent(user.id, () => {});
+      final missing = scopes.where((s) => !cached.contains(s)).toList();
+      if (missing.isNotEmpty) {
+        final granted = await AppSecurity.runExternalFlow(
+          () => _googleSignIn.requestScopes(missing),
+        );
+        if (!granted) {
+          throw const ValidationFailure(
+            'لم يتم منح الصلاحية المطلوبة من حساب Google.',
+          );
+        }
+        cached.addAll(missing);
       }
     }
 
@@ -106,9 +131,10 @@ abstract final class GoogleAccountService {
     );
 
     if (result.statusCode == 401) {
-      final user = _googleSignIn.currentUser;
+      var user = _googleSignIn.currentUser;
       if (user != null) {
         await user.clearAuthCache();
+        user = await _googleSignIn.signInSilently(reAuthenticate: true) ?? user;
         headers = await user.authHeaders;
         result = await _sendHttp(
           method: method,

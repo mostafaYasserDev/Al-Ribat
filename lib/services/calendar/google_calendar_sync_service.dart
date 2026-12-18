@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import 'package:al_ribat/core/errors/app_failure.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
@@ -102,8 +103,10 @@ abstract final class GoogleCalendarSyncService {
     );
 
     var synced = 0;
+    final activeUids = <String>{for (final ev in events) ev.uid};
     for (final ev in events) {
       final body = jsonEncode({
+        'status': 'confirmed',
         'summary': ev.summary,
         'description': ev.description,
         'start': {
@@ -134,6 +137,10 @@ abstract final class GoogleCalendarSyncService {
           synced++;
           continue;
         }
+        // Only fall back to creating a new event if the existing one was deleted.
+        if (patch.statusCode != 404 && patch.statusCode != 410) {
+          continue;
+        }
       }
 
       final insert = await GoogleAccountService.authorizedRequest(
@@ -156,7 +163,37 @@ abstract final class GoogleCalendarSyncService {
       }
     }
 
+    // Delete orphaned events from today that were deleted or skipped in Al-Ribat.
+    final now = DateTime.now();
+    final todayPrefix =
+        'alribat-act-${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}-';
+    final staleUids = syncMap.keys
+        .where(
+            (uid) => uid.startsWith(todayPrefix) && !activeUids.contains(uid))
+        .toList();
+    for (final uid in staleUids) {
+      final staleId = syncMap[uid];
+      if (staleId != null && staleId.isNotEmpty) {
+        try {
+          await GoogleAccountService.authorizedRequest(
+            method: 'DELETE',
+            uri: Uri.https(
+              'www.googleapis.com',
+              '/calendar/v3/calendars/${Uri.encodeComponent(calendarId)}/events/${Uri.encodeComponent(staleId)}',
+            ),
+            scopes: const [_scope],
+          );
+        } catch (_) {}
+      }
+      syncMap.remove(uid);
+    }
+
     await box?.put(_syncMapKey, jsonEncode(syncMap));
+    if (events.isNotEmpty && synced == 0) {
+      throw const ValidationFailure(
+        'تعذرت مزامنة أحداث اليوم مع تقويم Google. تحقق من الاتصال والصلاحيات.',
+      );
+    }
     return (syncedEvents: synced);
   }
 

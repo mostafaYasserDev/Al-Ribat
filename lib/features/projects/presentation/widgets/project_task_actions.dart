@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/core/ui_confirm.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/activities/presentation/widgets/activity_add_progress_sheet.dart';
@@ -59,9 +60,31 @@ class ProjectTaskActions {
         editActivity(anchorContext, ref, act);
       },
       onDelete: () async {
+        final rootCtx = Navigator.of(anchorContext).context;
+        final messenger = ScaffoldMessenger.maybeOf(anchorContext);
         Navigator.pop(anchorContext);
-        await ref.read(activitiesProvider.notifier).deleteActivity(act.id);
-        if (anchorContext.mounted) appSnack(anchorContext, 'تم حذف المهمة.');
+        final choice = await showActivityDeleteOptions(rootCtx, act.title);
+        if (choice == ActivityDeleteOption.deleteCompletely) {
+          await ref.read(activitiesProvider.notifier).deleteActivity(act.id);
+          messenger?.showSnackBar(
+            const SnackBar(content: Text('تم حذف المهمة.')),
+          );
+        } else if (choice == ActivityDeleteOption.skipToday) {
+          await ref.read(activitiesProvider.notifier).toggleSkip(act, d);
+          messenger?.showSnackBar(
+            const SnackBar(content: Text('تم تخطي المهمة لليوم فقط.')),
+          );
+        } else if (choice == ActivityDeleteOption.endFuture) {
+          final yesterday = DateTime(now.year, now.month, now.day - 1);
+          final endStr =
+              "${yesterday.year}-${yesterday.month.toString().padLeft(2, '0')}-${yesterday.day.toString().padLeft(2, '0')}";
+          await ref
+              .read(activitiesProvider.notifier)
+              .updateActivity(act.copyWith(endDate: endStr));
+          messenger?.showSnackBar(
+            const SnackBar(content: Text('تم إيقاف المهمة للمستقبل.')),
+          );
+        }
       },
       onAddProgress: () {
         Navigator.pop(anchorContext);
@@ -89,18 +112,14 @@ class ProjectTaskActions {
     BuildContext context,
     WidgetRef ref,
     ActivityItem act,
-  ) async {
-    await showModalBottomSheet<ActivityItem>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (ctx) => AddActivitySheet(
-        initialActivity: act,
-        onSave: (h) async {
-          await ref.read(activitiesProvider.notifier).updateActivity(h);
-          return true;
-        },
-      ),
+  ) {
+    AddActivitySheet.open(
+      context,
+      initialActivity: act,
+      onSave: (h) async {
+        await ref.read(activitiesProvider.notifier).updateActivity(h);
+        return true;
+      },
     );
   }
 }

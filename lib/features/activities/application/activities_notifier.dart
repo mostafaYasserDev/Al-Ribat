@@ -261,20 +261,100 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
 
   /// إعادة تسمية مشروع لجميع أنشطته
   Future<void> renameProject(String oldName, String newName) async {
-    final existing = state.valueOrNull ?? const <ActivityItem>[];
+    final cleanOld = oldName.trim();
+    final cleanNew = newName.trim();
+    if (cleanOld.isEmpty || cleanNew.isEmpty || cleanOld == cleanNew) return;
+    final existing = await _ensureExisting();
     final updated = <ActivityItem>[];
     for (final act in existing) {
-      if (act.projectName?.trim() == oldName.trim()) {
-        final u = act.copyWith(projectName: newName.trim());
+      if (act.projectName?.trim() == cleanOld) {
+        final u = act.copyWith(projectName: cleanNew);
         await _repository.save(u);
         updated.add(u);
       } else {
         updated.add(act);
       }
     }
-    await ProjectGroupsService.renameProjectMeta(oldName, newName.trim());
+    await ProjectGroupsService.renameProjectMeta(cleanOld, cleanNew);
     ref.read(projectsMetadataRevisionProvider.notifier).state++;
     state = AsyncData(updated);
+    await _syncActivityNotifications();
+  }
+
+  /// إعادة تسمية مجموعة داخل مشروع دفعة واحدة
+  Future<void> renameGroup(
+    String projectName,
+    String oldGroup,
+    String newGroup,
+  ) async {
+    final cleanProj = projectName.trim();
+    final cleanOld = oldGroup.trim();
+    final cleanNew = newGroup.trim();
+    if (cleanProj.isEmpty ||
+        cleanOld.isEmpty ||
+        cleanNew.isEmpty ||
+        cleanOld == cleanNew) {
+      return;
+    }
+    await ProjectGroupsService.renameGroup(cleanProj, cleanOld, cleanNew);
+    final existing = await _ensureExisting();
+    final updated = <ActivityItem>[];
+    for (final act in existing) {
+      if (act.projectName?.trim() == cleanProj &&
+          act.groupName?.trim() == cleanOld) {
+        final next = act.copyWith(groupName: cleanNew);
+        await _repository.save(next);
+        updated.add(next);
+      } else {
+        updated.add(act);
+      }
+    }
+    ref.read(projectsMetadataRevisionProvider.notifier).state++;
+    state = AsyncData(updated);
+    await _syncActivityNotifications();
+  }
+
+  /// حذف مجموعة داخل مشروع: إما بحذف مهامها أو بنقلها إلى المهام العامة للمشروع
+  Future<void> deleteGroup(
+    String projectName,
+    String groupName, {
+    bool deleteActivities = false,
+  }) async {
+    final cleanProj = projectName.trim();
+    final cleanGroup = groupName.trim();
+    if (cleanProj.isEmpty || cleanGroup.isEmpty) return;
+    final existing = await _ensureExisting();
+    if (deleteActivities) {
+      for (final act in existing) {
+        if (act.projectName?.trim() == cleanProj &&
+            act.groupName?.trim() == cleanGroup) {
+          await _repository.delete(act.id);
+        }
+      }
+      state = AsyncData(
+        existing
+            .where(
+              (a) => !(a.projectName?.trim() == cleanProj &&
+                  a.groupName?.trim() == cleanGroup),
+            )
+            .toList(),
+      );
+    } else {
+      final updated = <ActivityItem>[];
+      for (final act in existing) {
+        if (act.projectName?.trim() == cleanProj &&
+            act.groupName?.trim() == cleanGroup) {
+          final next = act.copyWith(clearGroupName: true);
+          await _repository.save(next);
+          updated.add(next);
+        } else {
+          updated.add(act);
+        }
+      }
+      state = AsyncData(updated);
+    }
+    await ProjectGroupsService.deleteGroup(cleanProj, cleanGroup);
+    ref.read(projectsMetadataRevisionProvider.notifier).state++;
     await _syncActivityNotifications();
   }
 
@@ -283,22 +363,22 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
     String projectName, {
     bool deleteActivities = false,
   }) async {
-    final existing = state.valueOrNull ?? const <ActivityItem>[];
+    final cleanProj = projectName.trim();
+    if (cleanProj.isEmpty) return;
+    final existing = await _ensureExisting();
     if (deleteActivities) {
       for (final act in existing) {
-        if (act.projectName?.trim() == projectName.trim()) {
+        if (act.projectName?.trim() == cleanProj) {
           await _repository.delete(act.id);
         }
       }
       state = AsyncData(
-        existing
-            .where((a) => a.projectName?.trim() != projectName.trim())
-            .toList(),
+        existing.where((a) => a.projectName?.trim() != cleanProj).toList(),
       );
     } else {
       final updated = <ActivityItem>[];
       for (final act in existing) {
-        if (act.projectName?.trim() == projectName.trim()) {
+        if (act.projectName?.trim() == cleanProj) {
           final u = act.copyWith(clearProjectName: true, clearGroupName: true);
           await _repository.save(u);
           updated.add(u);
@@ -308,7 +388,7 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
       }
       state = AsyncData(updated);
     }
-    await ProjectGroupsService.deleteProjectMeta(projectName);
+    await ProjectGroupsService.deleteProjectMeta(cleanProj);
     ref.read(projectsMetadataRevisionProvider.notifier).state++;
     await _syncActivityNotifications();
   }

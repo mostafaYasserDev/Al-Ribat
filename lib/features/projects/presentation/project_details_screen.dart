@@ -27,6 +27,31 @@ class ProjectDetailsScreen extends ConsumerStatefulWidget {
 }
 
 class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
+  late String _currentProjectName;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentProjectName = widget.projectName;
+  }
+
+  Future<void> _handleRenameProject(String projName) async {
+    final newName =
+        await ProjectDetailsDialogs.showRename(context, ref, projName);
+    if (newName != null && newName.isNotEmpty && mounted) {
+      setState(() => _currentProjectName = newName);
+      appSnack(context, 'تم تعديل اسم المشروع إلى «$newName».');
+    }
+  }
+
+  Future<void> _handleDeleteProject(String projName) async {
+    final deleted =
+        await ProjectDetailsDialogs.showDelete(context, ref, projName);
+    if (deleted && mounted) {
+      Navigator.of(context).pop();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final projectsAsync = ref.watch(projectsProvider);
@@ -34,14 +59,14 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
       loading: () => Directionality(
         textDirection: TextDirection.rtl,
         child: Scaffold(
-          appBar: AppBar(title: Text(widget.projectName)),
+          appBar: AppBar(title: Text(_currentProjectName)),
           body: const Center(child: CircularProgressIndicator()),
         ),
       ),
       error: (err, _) => Directionality(
         textDirection: TextDirection.rtl,
         child: Scaffold(
-          appBar: AppBar(title: Text(widget.projectName)),
+          appBar: AppBar(title: Text(_currentProjectName)),
           body: AppErrorView(
             error: err,
             onRetry: () => ref.invalidate(activitiesProvider),
@@ -53,7 +78,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
   }
 
   Widget _buildLoaded(BuildContext context, List<ProjectAggregate> all) {
-    final proj = all.where((p) => p.name == widget.projectName).firstOrNull;
+    final proj = all.where((p) => p.name == _currentProjectName).firstOrNull;
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final cardColor = theme.cardTheme.color ??
@@ -63,7 +88,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
       return Directionality(
         textDirection: TextDirection.rtl,
         child: Scaffold(
-          appBar: AppBar(title: Text(widget.projectName)),
+          appBar: AppBar(title: Text(_currentProjectName)),
           body: const Center(child: Text('المشروع غير موجود أو تم حذفه.')),
         ),
       );
@@ -139,11 +164,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                                 label: 'تعديل اسم المشروع',
                                 onTap: () {
                                   Navigator.pop(popCtx);
-                                  ProjectDetailsDialogs.showRename(
-                                    context,
-                                    ref,
-                                    proj.name,
-                                  );
+                                  _handleRenameProject(proj.name);
                                 },
                               ),
                               Divider(
@@ -160,11 +181,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                                 isDestructive: true,
                                 onTap: () {
                                   Navigator.pop(popCtx);
-                                  ProjectDetailsDialogs.showDelete(
-                                    context,
-                                    ref,
-                                    proj.name,
-                                  );
+                                  _handleDeleteProject(proj.name);
                                 },
                               ),
                             ],
@@ -207,10 +224,8 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                 delegate: SliverChildListDelegate([
                   ProjectDetailsHeader(
                     project: proj,
-                    onRename: () => ProjectDetailsDialogs.showRename(
-                        context, ref, proj.name),
-                    onDelete: () => ProjectDetailsDialogs.showDelete(
-                        context, ref, proj.name),
+                    onRename: () => _handleRenameProject(proj.name),
+                    onDelete: () => _handleDeleteProject(proj.name),
                   ),
                   const SizedBox(height: 16),
                   if (groupMap.isEmpty && proj.generalTasks.isEmpty) ...[
@@ -347,8 +362,11 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                     accentColor: proj.color,
                     onTap: () => ProjectDetailsDialogs.showAddGroup(
                       context,
+                      ref,
                       proj.name,
-                      () => setState(() {}),
+                      () {
+                        if (mounted) setState(() {});
+                      },
                     ),
                   ),
                 ]),
@@ -365,87 +383,22 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
     String projectName,
     String oldName,
   ) {
-    final ctrl = TextEditingController(text: oldName);
-    showAnchoredPopover(
+    showAnchoredPopover<void>(
       anchorCtx,
-      width: 260,
+      width: 268,
       preferAbove: false,
       anchorRadius: 8,
-      builder: (popCtx) {
-        final theme = Theme.of(popCtx);
-        final colorScheme = theme.colorScheme;
-        return Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                'تعديل اسم الجانب',
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 10),
-              TextField(
-                controller: ctrl,
-                autofocus: true,
-                decoration: InputDecoration(
-                  hintText: 'اسم الجانب الجديد…',
-                  hintStyle: TextStyle(
-                    fontSize: 12.5,
-                    color: colorScheme.onSurface.withValues(alpha: 0.36),
-                  ),
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 10,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
-              FilledButton(
-                onPressed: () async {
-                  final newName = ctrl.text.trim();
-                  if (newName.isEmpty || newName == oldName) {
-                    Navigator.pop(popCtx);
-                    return;
-                  }
-                  await ProjectGroupsService.renameGroup(
-                    projectName,
-                    oldName,
-                    newName,
-                  );
-                  final acts = ref.read(activitiesProvider).valueOrNull ??
-                      const <ActivityItem>[];
-                  for (final act in acts) {
-                    if (act.projectName?.trim() == projectName &&
-                        act.groupName?.trim() == oldName) {
-                      await ref
-                          .read(activitiesProvider.notifier)
-                          .updateActivity(act.copyWith(groupName: newName));
-                    }
-                  }
-                  if (popCtx.mounted) Navigator.pop(popCtx);
-                  if (mounted) {
-                    setState(() {});
-                    appSnack(context, 'تم تعديل اسم الجانب إلى «$newName»');
-                  }
-                },
-                style: FilledButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                child: const Text(
-                  'حفظ',
-                  style: TextStyle(fontWeight: FontWeight.w700),
-                ),
-              ),
-            ],
-          ),
-        );
-      },
+      builder: (popCtx) => _RenameGroupPopoverBody(
+        projectName: projectName,
+        oldName: oldName,
+        ref: ref,
+        onDone: (msg) {
+          if (mounted) {
+            setState(() {});
+            appSnack(context, msg);
+          }
+        },
+      ),
     );
   }
 
@@ -464,6 +417,149 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
         }
         return true;
       },
+    );
+  }
+}
+
+class _RenameGroupPopoverBody extends StatefulWidget {
+  const _RenameGroupPopoverBody({
+    required this.projectName,
+    required this.oldName,
+    required this.ref,
+    required this.onDone,
+  });
+
+  final String projectName;
+  final String oldName;
+  final WidgetRef ref;
+  final ValueChanged<String> onDone;
+
+  @override
+  State<_RenameGroupPopoverBody> createState() =>
+      _RenameGroupPopoverBodyState();
+}
+
+class _RenameGroupPopoverBodyState extends State<_RenameGroupPopoverBody> {
+  late final TextEditingController _ctrl;
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = TextEditingController(text: widget.oldName);
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _rename() async {
+    final newName = _ctrl.text.trim();
+    if (newName.isEmpty || newName == widget.oldName.trim()) {
+      Navigator.pop(context);
+      return;
+    }
+    setState(() => _busy = true);
+    try {
+      await widget.ref
+          .read(activitiesProvider.notifier)
+          .renameGroup(widget.projectName, widget.oldName, newName);
+      if (mounted) Navigator.pop(context);
+      widget.onDone('تم تعديل اسم الجانب إلى «$newName»');
+    } catch (e) {
+      if (mounted) appError(context, e);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _delete() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await widget.ref.read(activitiesProvider.notifier).deleteGroup(
+            widget.projectName,
+            widget.oldName,
+            deleteActivities: false,
+          );
+      if (mounted) Navigator.pop(context);
+      widget.onDone('تم حذف الجانب ونقل مهامه إلى المهام العامة.');
+    } catch (e) {
+      if (mounted) appError(context, e);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            'تعديل اسم الجانب',
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 10),
+          TextField(
+            controller: _ctrl,
+            autofocus: true,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => _rename(),
+            decoration: InputDecoration(
+              hintText: 'اسم الجانب الجديد…',
+              hintStyle: TextStyle(
+                fontSize: 12.5,
+                color: colorScheme.onSurface.withValues(alpha: 0.36),
+              ),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 10,
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton(
+                  onPressed: _busy ? null : _rename,
+                  style: FilledButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Text(
+                    'حفظ',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              IconButton.filledTonal(
+                tooltip: 'حذف الجانب (الاحتفاظ بالمهام)',
+                onPressed: _busy ? null : _delete,
+                style: IconButton.styleFrom(
+                  backgroundColor:
+                      const Color(0xFFFF3B30).withValues(alpha: 0.14),
+                  foregroundColor: const Color(0xFFFF3B30),
+                ),
+                icon: const Icon(Icons.delete_outline_rounded, size: 19),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
