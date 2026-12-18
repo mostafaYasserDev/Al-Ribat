@@ -15,7 +15,6 @@ import 'widgets/project_task_actions.dart';
 import 'widgets/project_templates_sheet.dart';
 import 'widgets/bulk_assign_tasks_sheet.dart';
 import 'widgets/projects_grid_view.dart';
-import 'widgets/projects_overview_header.dart';
 
 class ProjectsScreen extends ConsumerStatefulWidget {
   const ProjectsScreen({super.key});
@@ -156,13 +155,6 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 14, 16, 96),
                   sliver: SliverList(
                     delegate: SliverChildListDelegate([
-                      if (projects.isNotEmpty) ...[
-                        ProjectsOverviewHeader(
-                          projects: projects,
-                          onOpenTemplates: () => _openTemplates(context),
-                        ),
-                        const SizedBox(height: 14),
-                      ],
                       ProjectsGridView(
                         projects: projects,
                         onSelectProject: (p) => Navigator.push(
