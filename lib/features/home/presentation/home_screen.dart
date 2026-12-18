@@ -638,15 +638,15 @@ class _HomeBrainDumpBar extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'تفريغ الذهن',
+                        AppLocalizations.of(context).brainDumpTitle,
                         style: theme.textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w800,
                         ),
                       ),
                       Text(
                         pendingCount > 0
-                            ? 'لديك $pendingCount عناصر بانتظار الفرز'
-                            : 'اكتب أي فكرة أو تواصل بلا ترتيب',
+                            ? '${AppLocalizations.of(context).brainDumpInbox} ($pendingCount)'
+                            : AppLocalizations.of(context).brainDumpSubtitle,
                         style: theme.textTheme.bodySmall?.copyWith(
                           fontSize: 11.5,
                           color: colorScheme.onSurface.withValues(alpha: 0.58),
@@ -668,7 +668,7 @@ class _HomeBrainDumpBar extends StatelessWidget {
                           vertical: 5,
                         ),
                         child: Text(
-                          'الصندوق ($pendingCount)',
+                          '${AppLocalizations.of(context).brainDumpInbox} ($pendingCount)',
                           style: const TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w800,
@@ -692,7 +692,7 @@ class _HomeBrainDumpBar extends StatelessWidget {
                         vertical: 5,
                       ),
                       child: Text(
-                        'تفريغ',
+                        AppLocalizations.of(context).brainDumpAction,
                         style: TextStyle(
                           fontSize: 11.5,
                           fontWeight: FontWeight.w800,

@@ -11,6 +11,7 @@ import '../../../../core/constants/prayer_phase.dart';
 import '../../../../core/ui/fast_reorderable_drag_listener.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/activities/presentation/widgets/activity_action_tile.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'home_prayer_hero_card.dart';
 
 class HomePhaseActivitiesSection extends StatelessWidget {
@@ -136,10 +137,9 @@ class HomePhaseActivitiesSection extends StatelessWidget {
                 ? _buildEmptyState(
                     context,
                     visual: visual,
-                    title:
-                        'لا توجد مهام مرتبطة بصلاة ${selectedPhase.arabicName}',
+                    title: AppLocalizations.of(context).homeNoPhaseTasksTitle,
                     subtitle:
-                        'أضف ورداً أو سنة أو مهمة بعد أو قبل الصلاة لتنظيم وقتك.',
+                        AppLocalizations.of(context).homeNoPhaseTasksSubtitle,
                     onAdd: () => onAddForPhase(selectedPhase),
                   )
                 : _LiveReorderableActivitiesList(
@@ -218,9 +218,9 @@ class HomePhaseActivitiesSection extends StatelessWidget {
               onAdd();
             },
             icon: const Icon(Icons.add_rounded, size: 18),
-            label: const Text(
-              'أضف نشاطاً الآن',
-              style: TextStyle(fontWeight: FontWeight.w700),
+            label: Text(
+              AppLocalizations.of(context).homeAddActivityNow,
+              style: const TextStyle(fontWeight: FontWeight.w700),
             ),
             style: FilledButton.styleFrom(
               backgroundColor: visual.color,
@@ -316,7 +316,7 @@ class HomeIndependentActivitiesSection extends StatelessWidget {
               ),
               const SizedBox(width: 9),
               Text(
-                'المهام الحرة (طوال اليوم)',
+                AppLocalizations.of(context).homeIndependentTasks,
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
@@ -329,7 +329,9 @@ class HomeIndependentActivitiesSection extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  allDone ? 'مكتملة ✓' : '$pendingCount متبقية',
+                  allDone
+                      ? '${AppLocalizations.of(context).homeAllDone} ✓'
+                      : '$pendingCount',
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
@@ -344,7 +346,7 @@ class HomeIndependentActivitiesSection extends StatelessWidget {
                   onAddIndependent();
                 },
                 icon: const Icon(Icons.add_rounded, size: 17),
-                label: const Text('إضافة'),
+                label: Text(AppLocalizations.of(context).homeAdd),
                 style: TextButton.styleFrom(
                   visualDensity: VisualDensity.compact,
                 ),
