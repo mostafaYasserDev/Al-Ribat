@@ -97,7 +97,9 @@ class ActivityItem {
 
   // Query helpers
   bool isDoneOn(String date) {
-    return historyDates.contains(date);
+    return isSingleCompletion
+        ? historyDates.isNotEmpty
+        : historyDates.contains(date);
   }
 
   bool isSkippedOn(String date) {
@@ -105,6 +107,14 @@ class ActivityItem {
   }
 
   double getProgressOn(String date) {
+    if (isSingleCompletion) {
+      if (!isMeasurable) {
+        return historyDates.isNotEmpty ? 1.0 : 0.0;
+      }
+      return history
+          .where((r) => !r.isSkipped)
+          .fold<double>(0.0, (sum, r) => sum + r.progress);
+    }
     final r = history.where((r) => r.date == date).firstOrNull;
     if (r == null) return 0.0;
     if (r.isSkipped) return 0.0;
@@ -116,26 +126,35 @@ class ActivityItem {
     String? id,
     String? title,
     String? description,
+    bool clearDescription = false,
     ActivityRepetition? repetition,
     List<int>? repeatDays,
     String? targetDate,
+    bool clearTargetDate = false,
     String? endDate,
+    bool clearEndDate = false,
     ActivityType? type,
     PrayerPhase? linkedPrayer,
     bool clearLinkedPrayer = false,
     bool? notificationsEnabled,
     int? reminderHour,
+    bool clearReminderHour = false,
     int? reminderMinute,
+    bool clearReminderMinute = false,
     bool? isMeasurable,
     double? targetGoal,
+    bool clearTargetGoal = false,
     String? goalUnit,
+    bool clearGoalUnit = false,
     DateTime? createdAt,
     List<ActivityRecord>? history,
     Set<String>? historyDates,
     Set<String>? skippedDates,
     int? orderIndex,
     String? colorHex,
+    bool clearColorHex = false,
     String? iconName,
+    bool clearIconName = false,
     String? projectName,
     bool clearProjectName = false,
     String? groupName,
@@ -144,27 +163,29 @@ class ActivityItem {
     return ActivityItem(
       id: id ?? this.id,
       title: title ?? this.title,
-      description: description ?? this.description,
+      description: clearDescription ? null : (description ?? this.description),
       repetition: repetition ?? this.repetition,
       repeatDays: repeatDays ?? this.repeatDays,
-      targetDate: targetDate ?? this.targetDate,
-      endDate: endDate ?? this.endDate,
+      targetDate: clearTargetDate ? null : (targetDate ?? this.targetDate),
+      endDate: clearEndDate ? null : (endDate ?? this.endDate),
       type: type ?? this.type,
       linkedPrayer:
           clearLinkedPrayer ? null : (linkedPrayer ?? this.linkedPrayer),
       notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
-      reminderHour: reminderHour ?? this.reminderHour,
-      reminderMinute: reminderMinute ?? this.reminderMinute,
+      reminderHour:
+          clearReminderHour ? null : (reminderHour ?? this.reminderHour),
+      reminderMinute:
+          clearReminderMinute ? null : (reminderMinute ?? this.reminderMinute),
       isMeasurable: isMeasurable ?? this.isMeasurable,
-      targetGoal: targetGoal ?? this.targetGoal,
-      goalUnit: goalUnit ?? this.goalUnit,
+      targetGoal: clearTargetGoal ? null : (targetGoal ?? this.targetGoal),
+      goalUnit: clearGoalUnit ? null : (goalUnit ?? this.goalUnit),
       createdAt: createdAt ?? this.createdAt,
       history: history ?? this.history,
       historyDates: historyDates ?? this.historyDates,
       skippedDates: skippedDates ?? this.skippedDates,
       orderIndex: orderIndex ?? this.orderIndex,
-      colorHex: colorHex ?? this.colorHex,
-      iconName: iconName ?? this.iconName,
+      colorHex: clearColorHex ? null : (colorHex ?? this.colorHex),
+      iconName: clearIconName ? null : (iconName ?? this.iconName),
       projectName: clearProjectName ? null : (projectName ?? this.projectName),
       groupName: clearGroupName ? null : (groupName ?? this.groupName),
     );

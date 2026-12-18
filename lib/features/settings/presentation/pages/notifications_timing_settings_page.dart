@@ -82,12 +82,11 @@ class _NotificationsTimingSettingsPageState
         context,
         'التنبيهات المحلية مدعومة على أندرويد وiOS وmacOS فقط.',
       );
+      return;
     }
 
     if (value && _isAndroid) {
       await AppPermissions.requestNotificationIfNeeded();
-      await AppPermissions.requestExactAlarmIfNeeded();
-      await AppPermissions.requestIgnoreBatteryOptimizationsIfNeeded();
       await _refreshPermissions();
       if (_notifGranted == false) {
         if (mounted) {

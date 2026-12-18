@@ -386,10 +386,46 @@ class StatsActivitySection extends ConsumerWidget {
             .where((a) => a.title.toLowerCase().contains(q))
             .toList();
 
-    final current = filtered.isNotEmpty
-        ? (filtered.where((a) => a.id == selectedActivityId).firstOrNull ??
-            filtered.first)
-        : allActivities.first;
+    if (filtered.isEmpty) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (allActivities.length > 5) ...[
+            SizedBox(
+              height: 38,
+              child: TextField(
+                controller: searchController,
+                textInputAction: TextInputAction.search,
+                decoration: InputDecoration(
+                  hintText: 'ابحث باسم النشاط...',
+                  prefixIcon: const Icon(Icons.search_rounded, size: 18),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+                  filled: true,
+                  fillColor: colorScheme.surfaceContainerHighest
+                      .withValues(alpha: 0.45),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
+          _EmptyScopedCard(
+            icon: Icons.search_off_rounded,
+            title: 'لا توجد أنشطة مطابقة للبحث',
+            subtitle: 'جرّب كلمات بحث مختلفة أو امسح مربع البحث.',
+            cardColor: cardColor,
+            dividerColor: dividerColor,
+          ),
+        ],
+      );
+    }
+
+    final current =
+        filtered.where((a) => a.id == selectedActivityId).firstOrNull ??
+            filtered.first;
 
     final snap = buildActivityStats(current);
     final actColor =

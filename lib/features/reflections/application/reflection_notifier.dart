@@ -33,7 +33,7 @@ class ReflectionNotifier extends AsyncNotifier<List<ReflectionEntry>> {
     final at = createdAt ?? DateTime.now();
     final cleanTitle = title?.trim();
     final entry = ReflectionEntry(
-      id: at.microsecondsSinceEpoch.toString(),
+      id: '${at.microsecondsSinceEpoch}_${DateTime.now().microsecondsSinceEpoch % 10000}',
       title: (cleanTitle != null && cleanTitle.isNotEmpty) ? cleanTitle : null,
       text: text.trim(),
       createdAt: at,
@@ -49,6 +49,12 @@ class ReflectionNotifier extends AsyncNotifier<List<ReflectionEntry>> {
     return entry;
   }
 
+  /// Restores a deleted reflection preserving its original id and editHistory.
+  Future<void> restore(ReflectionEntry entry) async {
+    await _repo.add(entry);
+    state = AsyncData(await _repo.loadAll());
+  }
+
   Future<ReflectionEntry> updateReflection(
     ReflectionEntry oldEntry,
     String newText, {
@@ -59,15 +65,18 @@ class ReflectionNotifier extends AsyncNotifier<List<ReflectionEntry>> {
     bool clearColor = false,
     String? newMood,
     List<String>? newMoods,
+    bool clearMood = false,
     String? linkedContextTitle,
     bool clearLinkedContext = false,
+    bool recordHistory = true,
   }) async {
-    final resolvedMoods =
-        newMoods ?? (newMood != null ? [newMood] : const <String>[]);
+    final resolvedMoods = clearMood
+        ? const <String>[]
+        : (newMoods ?? (newMood != null ? [newMood] : oldEntry.moods));
     final moodsChanged = oldEntry.moods.length != resolvedMoods.length ||
         !oldEntry.moods.every(resolvedMoods.contains);
     final contentChanged = oldEntry.text != newText.trim() || moodsChanged;
-    final editRecord = contentChanged
+    final editRecord = (recordHistory && contentChanged)
         ? ReflectionEditRecord(
             editedAt: DateTime.now(),
             oldText: oldEntry.text,
@@ -87,7 +96,7 @@ class ReflectionNotifier extends AsyncNotifier<List<ReflectionEntry>> {
       colorKey: colorKey,
       clearColor: clearColor,
       moods: resolvedMoods,
-      clearMood: resolvedMoods.isEmpty,
+      clearMood: clearMood || resolvedMoods.isEmpty,
       linkedContextTitle: linkedContextTitle,
       clearLinkedContext: clearLinkedContext,
       editHistory: editRecord != null

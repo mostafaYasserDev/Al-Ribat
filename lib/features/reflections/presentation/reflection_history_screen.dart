@@ -113,16 +113,7 @@ class _ReflectionHistoryScreenState
         action: SnackBarAction(
           label: 'تراجع',
           onPressed: () {
-            ref.read(reflectionsProvider.notifier).add(
-                  entry.text,
-                  title: entry.title,
-                  isPinned: entry.isPinned,
-                  colorKey: entry.colorKey,
-                  moods: entry.moods,
-                  prayerPhaseName: entry.prayerPhaseName,
-                  linkedContextTitle: entry.linkedContextTitle,
-                  createdAt: entry.createdAt,
-                );
+            ref.read(reflectionsProvider.notifier).restore(entry);
           },
         ),
       ),
@@ -614,7 +605,10 @@ class _ReflectionHistoryScreenState
           TextButton(
             onPressed: () {
               _searchController.clear();
-              setState(() => _searchQuery = '');
+              setState(() {
+                _searchQuery = '';
+                _activeFilter = 'الكل';
+              });
             },
             child: const Text('مسح البحث'),
           ),

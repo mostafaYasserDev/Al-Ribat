@@ -585,7 +585,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
     final todayStr = DateFormat('yyyy-MM-dd').format(referenceDate);
 
     if (!activity.isMeasurable) {
-      final isDone = activity.repetition == ActivityRepetition.once
+      final isDone = activity.isSingleCompletion
           ? activity.historyDates.isNotEmpty
           : activity.isDoneOn(todayStr);
       if (!isDone) {
@@ -652,11 +652,12 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
       return true;
     }
 
+    final elapsed = _currentElapsedSeconds();
     final session = await _saveSessionRecord(
       title: current.title,
       plannedMinutes: current.plannedMinutes,
       startedAt: current.startedAt,
-      elapsedSeconds: current.elapsedSeconds,
+      elapsedSeconds: elapsed,
       completed: false,
       linkedActivityId: current.linkedActivityId,
       linkedActivityTitle: current.linkedActivityTitle,
@@ -737,9 +738,9 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
     String? mode,
   }) async {
     final now = DateTime.now();
-    final actualSec = elapsedSeconds ?? now.difference(startedAt).inSeconds;
-    final ended =
-        actualSec > 0 ? startedAt.add(Duration(seconds: actualSec)) : now;
+    final rawSec = elapsedSeconds ?? now.difference(startedAt).inSeconds;
+    final actualSec = rawSec.clamp(0, 86400);
+    final ended = startedAt.add(Duration(seconds: actualSec));
 
     final session = WorkSessionItem(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
@@ -753,14 +754,14 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
     );
     await ref.read(workSessionsProvider.notifier).addSession(session);
 
-    if (linkedActivityId != null) {
+    if (linkedActivityId != null && actualSec >= 5) {
       try {
-        final acts = ref.read(activitiesProvider).valueOrNull ?? [];
+        final acts = await ref.read(activitiesProvider.future);
         final act = acts.where((a) => a.id == linkedActivityId).firstOrNull;
         if (act != null) {
           await _applyProgressToActivity(
             act,
-            elapsedSeconds: actualSec.clamp(1, 86400),
+            elapsedSeconds: actualSec,
             referenceDate: ended,
           );
         }

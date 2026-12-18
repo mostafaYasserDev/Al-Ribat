@@ -16,20 +16,33 @@ class AiToolParser {
   const AiToolParser();
 
   static final RegExp _actionBlockRegex = RegExp(
-    r'```ribat_action\s*([\s\S]*?)```',
+    r'```\s*ribat_action\b\s*([\s\S]*?)```',
     multiLine: true,
+    caseSensitive: false,
+  );
+
+  static final RegExp _thinkBlockRegex = RegExp(
+    r'<think>[\s\S]*?(?:</think>|$)',
+    multiLine: true,
+    caseSensitive: false,
   );
 
   ParsedAiResponse parse(String rawResponse, {required String messageId}) {
     final actions = <ProposedToolAction>[];
     var idx = 0;
 
-    final clean = rawResponse.replaceAllMapped(_actionBlockRegex, (match) {
+    final withoutThink = rawResponse.replaceAll(_thinkBlockRegex, '');
+    final clean = withoutThink.replaceAllMapped(_actionBlockRegex, (match) {
       final jsonStr = (match.group(1) ?? '').trim();
       try {
         final decoded = jsonDecode(jsonStr);
-        if (decoded is Map<String, dynamic>) {
-          final call = AiToolCall.fromJson(decoded);
+        final items = decoded is List
+            ? decoded.whereType<Map<String, dynamic>>()
+            : (decoded is Map<String, dynamic>
+                ? <Map<String, dynamic>>[decoded]
+                : const <Map<String, dynamic>>[]);
+        for (final map in items) {
+          final call = AiToolCall.fromJson(map);
           if (call != null && _isValidCall(call)) {
             actions.add(
               ProposedToolAction(

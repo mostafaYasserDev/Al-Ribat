@@ -536,6 +536,17 @@ Future<void> _scheduleActivityNotifications(
       ),
     );
 
+    if (act.endDate != null) {
+      final parsedEnd = DateTime.tryParse(act.endDate!);
+      if (parsedEnd != null) {
+        final endDay = DateTime(parsedEnd.year, parsedEnd.month, parsedEnd.day);
+        final todayDate = DateTime.tryParse(todayStr);
+        if (todayDate != null && endDay.isBefore(todayDate)) {
+          continue;
+        }
+      }
+    }
+
     if (act.repetition == ActivityRepetition.weekly) {
       nid = await _scheduleWeeklyActivity(
         service,
@@ -563,6 +574,17 @@ Future<void> _scheduleActivityNotifications(
         activityDetails,
         todayStr,
       );
+    } else if (act.repetition == ActivityRepetition.open) {
+      if (act.historyDates.isEmpty) {
+        nid = await _scheduleDailyActivity(
+          service,
+          act,
+          nid,
+          bodyText,
+          activityDetails,
+          todayStr,
+        );
+      }
     } else {
       nid = await _scheduleMonthlyActivity(
         service,
@@ -675,13 +697,12 @@ Future<int> _scheduleOnceActivity(
   NotificationDetails activityDetails,
   String todayStr,
 ) async {
-  final target = act.targetDate;
-  if (target == null) return nid;
-  if (target == todayStr &&
-      (act.isDoneOn(todayStr) || act.isSkippedOn(todayStr))) {
+  final effectiveTarget =
+      act.targetDate ?? DateFormat('yyyy-MM-dd').format(act.createdAt);
+  if (act.historyDates.isNotEmpty || act.isSkippedOn(effectiveTarget)) {
     return nid;
   }
-  final parsed = DateTime.tryParse(target);
+  final parsed = DateTime.tryParse(effectiveTarget);
   if (parsed == null) return nid;
   final now = tz.TZDateTime.now(tz.local);
   final when = tz.TZDateTime(

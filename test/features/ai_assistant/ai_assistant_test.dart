@@ -184,7 +184,13 @@ void main() {
 
   test('AiSettingsHiveRepo and AiConversationHiveRepo persist state', () async {
     final box = Hive.box<String>('meta_box');
-    final settingsRepo = AiSettingsHiveRepo(box);
+    final secretsBox = Hive.isBoxOpen('ai_secrets_box')
+        ? Hive.box<String>('ai_secrets_box')
+        : await Hive.openBox<String>(
+            'ai_secrets_box',
+            encryptionCipher: HiveAesCipher(Hive.generateSecureKey()),
+          );
+    final settingsRepo = AiSettingsHiveRepo(box, secretsBox: secretsBox);
     final chatRepo = AiConversationHiveRepo(box);
 
     await settingsRepo.saveConfig(

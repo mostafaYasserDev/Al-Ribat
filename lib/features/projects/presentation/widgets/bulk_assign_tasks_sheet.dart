@@ -93,10 +93,14 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
           );
       if (!mounted) return;
       HapticFeedback.mediumImpact();
+      final messenger = ScaffoldMessenger.maybeOf(context);
       Navigator.pop(context);
-      appSnack(
-        context,
-        'تم نقل ${idsToAssign.length} مهام إلى مشروع «$targetProject».',
+      messenger?.showSnackBar(
+        SnackBar(
+          content: Text(
+            'تم نقل ${idsToAssign.length} مهام إلى مشروع «$targetProject».',
+          ),
+        ),
       );
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -131,12 +135,16 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
       ..sort();
 
     final query = _searchCtrl.text.trim().toLowerCase();
-    final filtered = allActs.where((a) {
+    final eligible = allActs.where((a) {
       if (currentProject != null &&
           a.projectName?.trim() == currentProject &&
           (a.groupName?.trim() ?? '') == (_selectedGroup ?? '')) {
         return false;
       }
+      return true;
+    }).toList();
+    final eligibleIds = eligible.map((a) => a.id).toSet();
+    final filtered = eligible.where((a) {
       if (query.isEmpty) return true;
       return a.title.toLowerCase().contains(query) ||
           (a.projectName ?? '').toLowerCase().contains(query);
@@ -373,7 +381,7 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                     ? null
                     : () => _submit(
                           currentProject,
-                          filtered.map((a) => a.id).toSet(),
+                          eligibleIds,
                         ),
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
@@ -384,7 +392,7 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                 child: Text(
                   _saving
                       ? 'جاري النقل…'
-                      : 'نقل (${_selectedIds.intersection(filtered.map((a) => a.id).toSet()).length}) إلى المشروع',
+                      : 'نقل (${_selectedIds.intersection(eligibleIds).length}) إلى المشروع',
                   style: const TextStyle(fontWeight: FontWeight.w800),
                 ),
               ),

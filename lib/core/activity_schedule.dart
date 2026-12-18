@@ -8,6 +8,13 @@ bool activityVisibleOnDate(ActivityItem activity, DateTime date) {
   final dateStr = DateFormat('yyyy-MM-dd').format(date);
   final queryDate = DateTime(date.year, date.month, date.day);
 
+  // Completed open tasks always remain visible on the date(s) they were completed,
+  // even if completed before createdAt.
+  if (activity.repetition == ActivityRepetition.open &&
+      activity.historyDates.isNotEmpty) {
+    return activity.historyDates.contains(dateStr);
+  }
+
   final createdDate = DateTime(
     activity.createdAt.year,
     activity.createdAt.month,
@@ -39,14 +46,18 @@ bool activityVisibleOnDate(ActivityItem activity, DateTime date) {
           DateFormat('yyyy-MM-dd').format(activity.createdAt);
       return target == dateStr;
     case ActivityRepetition.open:
-      if (activity.historyDates.isEmpty) return true;
-      return activity.historyDates.contains(dateStr);
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      // Uncompleted open tasks show from today onwards (never cluttering past archive days).
+      return !queryDate.isBefore(today);
     case ActivityRepetition.daily:
       return true;
     case ActivityRepetition.weekly:
       return activity.repeatDays.contains(date.weekday);
     case ActivityRepetition.monthly:
-      return activity.repeatDays.contains(date.day);
+      if (activity.repeatDays.contains(date.day)) return true;
+      final lastDay = DateTime(date.year, date.month + 1, 0).day;
+      return date.day == lastDay && activity.repeatDays.any((d) => d > lastDay);
   }
 }
 

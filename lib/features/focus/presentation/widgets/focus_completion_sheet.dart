@@ -38,6 +38,7 @@ class _FocusCompletionSheetState extends ConsumerState<FocusCompletionSheet> {
   final _reflectionController = TextEditingController();
   String? _selectedMood;
   ActivityItem? _postLinkedActivity;
+  bool _saving = false;
 
   @override
   void initState() {
@@ -55,29 +56,35 @@ class _FocusCompletionSheetState extends ConsumerState<FocusCompletionSheet> {
   }
 
   Future<void> _saveReflection() async {
-    if (_postLinkedActivity != null &&
-        widget.session.linkedActivityTitle == null) {
-      await ref
-          .read(activeFocusProvider.notifier)
-          .linkActivityToCompletedSession(
-            widget.session,
-            _postLinkedActivity!,
-          );
-    }
+    if (_saving) return;
+    setState(() => _saving = true);
+    try {
+      if (_postLinkedActivity != null &&
+          widget.session.linkedActivityTitle == null) {
+        await ref
+            .read(activeFocusProvider.notifier)
+            .linkActivityToCompletedSession(
+              widget.session,
+              _postLinkedActivity!,
+            );
+      }
 
-    final text = _reflectionController.text.trim();
-    if (text.isNotEmpty || _selectedMood != null) {
-      final prayerName =
-          ref.read(dayStateProvider).currentPrayerPhase.arabicName;
-      await ref.read(reflectionsProvider.notifier).add(
-            text.isEmpty ? 'تم إنجاز جلسة تركيز مباركة' : text,
-            mood: _selectedMood,
-            prayerPhaseName: prayerName,
-            linkedContextTitle: 'تركيز: ${widget.session.name}',
-          );
-    }
-    if (mounted) {
-      Navigator.pop(context);
+      final text = _reflectionController.text.trim();
+      if (text.isNotEmpty || _selectedMood != null) {
+        final prayerName =
+            ref.read(dayStateProvider).currentPrayerPhase.arabicName;
+        await ref.read(reflectionsProvider.notifier).add(
+              text.isEmpty ? 'تم إنجاز جلسة تركيز مباركة' : text,
+              mood: _selectedMood,
+              prayerPhaseName: prayerName,
+              linkedContextTitle: 'تركيز: ${widget.session.name}',
+            );
+      }
+      if (mounted) {
+        Navigator.pop(context);
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
     }
   }
 
@@ -197,8 +204,9 @@ class _FocusCompletionSheetState extends ConsumerState<FocusCompletionSheet> {
                         avatar: Icon(m.icon, size: 16, color: m.color),
                         label: Text(m.label),
                         selected: selected,
-                        onSelected: (_) =>
-                            setState(() => _selectedMood = m.label),
+                        onSelected: (isSelected) => setState(
+                          () => _selectedMood = isSelected ? m.label : null,
+                        ),
                       );
                     }).toList(),
                   ),

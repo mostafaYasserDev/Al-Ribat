@@ -229,10 +229,16 @@ $rawText
     'احد': DateTime.sunday,
   };
 
+  static bool _matchesWholePhrase(String text, String phrase) {
+    final escaped = RegExp.escape(phrase);
+    final pattern = RegExp('(^|[\\s،,.!?؛:()])$escaped([\\s،,.!?؛:()]|\$)');
+    return pattern.hasMatch(text);
+  }
+
   static List<int> _extractWeekdays(String lower) {
     final days = <int>{};
     for (final entry in _weekdayMap.entries) {
-      if (lower.contains(entry.key)) {
+      if (_matchesWholePhrase(lower, entry.key)) {
         days.add(entry.value);
       }
     }
@@ -311,11 +317,26 @@ $rawText
   }
 
   static PrayerPhase? _detectPrayer(String text) {
-    if (text.contains('فجر')) return PrayerPhase.fajr;
-    if (text.contains('ظهر')) return PrayerPhase.dhuhr;
-    if (text.contains('عصر')) return PrayerPhase.asr;
-    if (text.contains('مغرب')) return PrayerPhase.maghrib;
-    if (text.contains('عشاء') || text.contains('عشا')) {
+    if (_matchesWholePhrase(text, 'فجر') ||
+        _matchesWholePhrase(text, 'الفجر')) {
+      return PrayerPhase.fajr;
+    }
+    if (_matchesWholePhrase(text, 'ظهر') ||
+        _matchesWholePhrase(text, 'الظهر')) {
+      return PrayerPhase.dhuhr;
+    }
+    if (_matchesWholePhrase(text, 'عصر') ||
+        _matchesWholePhrase(text, 'العصر')) {
+      return PrayerPhase.asr;
+    }
+    if (_matchesWholePhrase(text, 'مغرب') ||
+        _matchesWholePhrase(text, 'المغرب')) {
+      return PrayerPhase.maghrib;
+    }
+    if (_matchesWholePhrase(text, 'عشاء') ||
+        _matchesWholePhrase(text, 'العشاء') ||
+        _matchesWholePhrase(text, 'عشا') ||
+        _matchesWholePhrase(text, 'العشا')) {
       return PrayerPhase.isha;
     }
     return null;
@@ -323,7 +344,7 @@ $rawText
 
   static bool _matchesAny(String value, List<String> keywords) {
     for (final k in keywords) {
-      if (value.contains(k)) return true;
+      if (_matchesWholePhrase(value, k)) return true;
     }
     return false;
   }

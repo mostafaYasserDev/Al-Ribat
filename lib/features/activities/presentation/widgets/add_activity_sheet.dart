@@ -131,8 +131,13 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
         text: initial?.groupName ?? widget.initialGroup ?? '');
 
     _isMeasurable = initial?.isMeasurable ?? false;
+    final initialGoal = initial?.targetGoal;
     _targetGoalController = TextEditingController(
-      text: initial?.targetGoal?.toInt().toString() ?? '',
+      text: initialGoal == null
+          ? ''
+          : (initialGoal == initialGoal.roundToDouble()
+              ? initialGoal.toInt().toString()
+              : initialGoal.toString()),
     );
     _goalUnitController = TextEditingController(text: initial?.goalUnit ?? '');
 
@@ -189,10 +194,17 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
       _selectedIcon = t.iconName;
       _selectedColor = t.colorHex;
       _repetition = t.repetition;
+      _repeatDays
+        ..clear()
+        ..addAll(t.repeatDays);
       _isMeasurable = t.isMeasurable;
       if (t.isMeasurable) {
-        _targetGoalController.text =
-            t.targetGoal != null ? t.targetGoal!.toInt().toString() : '';
+        final tg = t.targetGoal;
+        _targetGoalController.text = tg == null
+            ? ''
+            : (tg == tg.roundToDouble()
+                ? tg.toInt().toString()
+                : tg.toString());
         _goalUnitController.text = t.goalUnit ?? '';
       } else {
         _targetGoalController.clear();
@@ -230,10 +242,14 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
         repetition: _repetition,
         targetDate: onceTargetDate,
         endDate: widget.initialActivity?.endDate,
-        repeatDays: (_repetition == ActivityRepetition.weekly ||
-                _repetition == ActivityRepetition.monthly)
-            ? _repeatDays.toList()
-            : const [],
+        repeatDays: switch (_repetition) {
+          ActivityRepetition.weekly => _repeatDays.isNotEmpty
+              ? _repeatDays.toList()
+              : [selectedDate.weekday],
+          ActivityRepetition.monthly =>
+            _repeatDays.isNotEmpty ? _repeatDays.toList() : [selectedDate.day],
+          _ => const [],
+        },
         type: _type,
         linkedPrayer: _type != ActivityType.independent ? _linkedPrayer : null,
         notificationsEnabled: _notificationsEnabled,

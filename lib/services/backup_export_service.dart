@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:al_ribat/core/errors/error_reporter.dart';
+import 'package:al_ribat/core/security/app_security.dart';
 import 'package:al_ribat/features/ai_assistant/data/ai_conversation_hive_repo.dart';
 import 'package:al_ribat/features/ai_assistant/domain/ai_chat_session.dart';
 import 'package:al_ribat/features/settings/data/app_settings_model.dart';
@@ -97,19 +98,23 @@ Future<bool> _exportBackupInteractive() async {
       final path = '${dir.path}/$name';
       final file = File(path);
       await file.writeAsString(json, flush: true);
-      await Share.shareXFiles([XFile(path)], subject: name);
-      return true;
+      final res = await AppSecurity.runExternalFlow(
+        () => Share.shareXFiles([XFile(path)], subject: name),
+      );
+      return res.status == ShareResultStatus.success;
     } catch (e, st) {
       reportError('BackupExportService', e, st);
     }
   }
 
   try {
-    final path = await FilePicker.platform.saveFile(
-      dialogTitle: 'حفظ النسخة الاحتياطية',
-      fileName: name,
-      type: FileType.custom,
-      allowedExtensions: const ['json'],
+    final path = await AppSecurity.runExternalFlow(
+      () => FilePicker.platform.saveFile(
+        dialogTitle: 'حفظ النسخة الاحتياطية',
+        fileName: name,
+        type: FileType.custom,
+        allowedExtensions: const ['json'],
+      ),
     );
     if (path == null) return false;
     final p = path.toLowerCase().endsWith('.json') ? path : '$path.json';

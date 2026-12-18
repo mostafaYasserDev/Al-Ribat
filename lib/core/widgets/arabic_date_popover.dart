@@ -98,12 +98,14 @@ class _ArabicCalendarPopoverContentState
                 color: const Color(0xFFD97706),
                 selected: _sameDay(
                   selected,
-                  today.subtract(const Duration(days: 1)),
+                  DateTime(today.year, today.month, today.day - 1),
                 ),
                 bg: innerBg,
                 onTap: () {
                   HapticFeedback.selectionClick();
-                  widget.onSelected(today.subtract(const Duration(days: 1)));
+                  widget.onSelected(
+                    DateTime(today.year, today.month, today.day - 1),
+                  );
                 },
               ),
               const SizedBox(width: 6),
@@ -123,12 +125,14 @@ class _ArabicCalendarPopoverContentState
                 color: const Color(0xFF007AFF),
                 selected: _sameDay(
                   selected,
-                  today.add(const Duration(days: 1)),
+                  DateTime(today.year, today.month, today.day + 1),
                 ),
                 bg: innerBg,
                 onTap: () {
                   HapticFeedback.selectionClick();
-                  widget.onSelected(today.add(const Duration(days: 1)));
+                  widget.onSelected(
+                    DateTime(today.year, today.month, today.day + 1),
+                  );
                 },
               ),
             ],

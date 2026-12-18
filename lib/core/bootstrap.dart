@@ -95,20 +95,39 @@ Future<void> openAiSecretsBox(
       encryptionCipher: HiveAesCipher(keyBytes),
     );
   } catch (e, st) {
-    reportError('openAiSecretsBox.openCorrupted', e, st);
-    final freshKey = Hive.generateSecureKey();
-    final encoded = base64UrlEncode(freshKey);
+    reportError('openAiSecretsBox.openRetry', e, st);
+    // Retry once for transient file-lock contention before considering corruption.
+    await Future<void>.delayed(const Duration(milliseconds: 120));
     try {
-      await store.write(keyName, encoded);
-    } catch (writeErr, writeSt) {
-      reportError('openAiSecretsBox.writeFresh', writeErr, writeSt);
-      return;
+      await Hive.openBox<String>(
+        'ai_secrets_box',
+        encryptionCipher: HiveAesCipher(keyBytes),
+      );
+    } catch (retryErr, retrySt) {
+      reportError('openAiSecretsBox.openFailed', retryErr, retrySt);
+      // Only wipe and recreate if Hive explicitly reports cipher/format corruption.
+      final msg = retryErr.toString().toLowerCase();
+      final isLockOrIo = msg.contains('lock') ||
+          msg.contains('permission') ||
+          msg.contains('resource temporarily unavailable') ||
+          msg.contains('being used by another process');
+      if (retryErr is! HiveError || isLockOrIo) {
+        return;
+      }
+      final freshKey = Hive.generateSecureKey();
+      final encoded = base64UrlEncode(freshKey);
+      try {
+        await store.write(keyName, encoded);
+      } catch (writeErr, writeSt) {
+        reportError('openAiSecretsBox.writeFresh', writeErr, writeSt);
+        return;
+      }
+      await Hive.deleteBoxFromDisk('ai_secrets_box');
+      await Hive.openBox<String>(
+        'ai_secrets_box',
+        encryptionCipher: HiveAesCipher(freshKey),
+      );
     }
-    await Hive.deleteBoxFromDisk('ai_secrets_box');
-    await Hive.openBox<String>(
-      'ai_secrets_box',
-      encryptionCipher: HiveAesCipher(freshKey),
-    );
   }
 }
 
@@ -119,12 +138,24 @@ void tzDataInit() {
 /// IANA `Etc/GMT` names use inverted signs vs «UTC±N». See `tzdata` `etcetera`.
 String? _etcGmtIdForOffset(Duration offset) {
   final totalMinutes = offset.inMinutes;
-  if (totalMinutes % 60 != 0) return null;
-  final h = totalMinutes ~/ 60;
-  if (h == 0) return 'Etc/UTC';
-  final sign = h > 0 ? '-' : '+';
-  final absH = h.abs();
-  return 'Etc/GMT$sign$absH';
+  if (totalMinutes % 60 == 0) {
+    final h = totalMinutes ~/ 60;
+    if (h == 0) return 'Etc/UTC';
+    final sign = h > 0 ? '-' : '+';
+    final absH = h.abs();
+    return 'Etc/GMT$sign$absH';
+  }
+  // Common half-hour / 45-minute offset zones (avoid falling back to UTC).
+  return switch (totalMinutes) {
+    330 => 'Asia/Kolkata',
+    345 => 'Asia/Kathmandu',
+    210 => 'Asia/Tehran',
+    270 => 'Asia/Kabul',
+    390 => 'Asia/Yangon',
+    570 => 'Australia/Adelaide',
+    -210 => 'America/St_Johns',
+    _ => null,
+  };
 }
 
 Future<void> _configureTimezone() async {

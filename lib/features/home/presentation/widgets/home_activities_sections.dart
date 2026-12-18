@@ -293,8 +293,9 @@ class HomeIndependentActivitiesSection extends StatelessWidget {
     }
 
     final theme = Theme.of(context);
-    final pendingCount =
-        indActs.where((a) => !a.historyDates.contains(todayStr)).length;
+    final pendingCount = indActs
+        .where((a) => !a.isDoneOn(todayStr) && !a.isSkippedOn(todayStr))
+        .length;
     final allDone = pendingCount == 0 && indActs.isNotEmpty;
     final badgeColor =
         allDone ? const Color(0xFF34C759) : const Color(0xFF007AFF);

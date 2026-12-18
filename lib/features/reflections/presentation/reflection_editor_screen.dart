@@ -66,6 +66,8 @@ class _ReflectionEditorScreenState
   String? _linkedContextTitle;
   bool _isSaving = false;
   bool _didExit = false;
+  bool _recordedSessionEdit = false;
+  Future<void>? _activeSaveFuture;
 
   @override
   void initState() {
@@ -136,12 +138,17 @@ class _ReflectionEditorScreenState
 
   Future<void> _persistNow() async {
     _autoSaveTimer?.cancel();
-    if (_isSaving || !_hasChanges || !_hasContent) return;
+    if (_activeSaveFuture != null) {
+      await _activeSaveFuture;
+    }
+    if (!_hasChanges || !_hasContent) return;
 
     final title = _titleController.text.trim();
     final body = _bodyController.text.trim();
 
     if (mounted) setState(() => _isSaving = true);
+    final completer = Completer<void>();
+    _activeSaveFuture = completer.future;
     try {
       final notifier = ref.read(reflectionsProvider.notifier);
       final existing = _savedEntry;
@@ -158,6 +165,8 @@ class _ReflectionEditorScreenState
         );
         _savedEntry = created;
       } else {
+        // Record at most one editHistory snapshot per editor session on existing notes.
+        final shouldRecord = widget.entry != null && !_recordedSessionEdit;
         final updated = await notifier.updateReflection(
           existing,
           body,
@@ -165,12 +174,17 @@ class _ReflectionEditorScreenState
           clearTitle: title.isEmpty,
           isPinned: _isPinned,
           newMoods: _selectedMoods,
+          clearMood: _selectedMoods.isEmpty,
           linkedContextTitle: _linkedContextTitle,
           clearLinkedContext: _linkedContextTitle == null,
+          recordHistory: shouldRecord,
         );
+        if (shouldRecord) _recordedSessionEdit = true;
         _savedEntry = updated;
       }
     } finally {
+      _activeSaveFuture = null;
+      if (!completer.isCompleted) completer.complete();
       if (mounted) setState(() => _isSaving = false);
     }
   }
@@ -180,7 +194,14 @@ class _ReflectionEditorScreenState
     _didExit = true;
     _autoSaveTimer?.cancel();
 
-    if (_hasChanges && _hasContent) {
+    if (_activeSaveFuture != null) {
+      await _activeSaveFuture;
+    }
+
+    if (!_hasContent && widget.entry == null && _savedEntry != null) {
+      // Auto-discard empty draft created in this session.
+      await ref.read(reflectionsProvider.notifier).delete(_savedEntry!.id);
+    } else if (_hasChanges && _hasContent) {
       await _persistNow();
       lightSuccessHaptic();
     }
@@ -267,7 +288,7 @@ class _ReflectionEditorScreenState
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final bgColor = theme.scaffoldBackgroundColor;
-    final existing = widget.entry;
+    final existing = _savedEntry ?? widget.entry;
 
     final activities = ref.watch(activitiesProvider).valueOrNull ?? const [];
     final projectNames = activities
@@ -525,6 +546,7 @@ class _ReflectionEditorScreenState
                                 onRemove: () {
                                   HapticFeedback.selectionClick();
                                   setState(() => _selectedMoods.remove(mood));
+                                  _persistNow();
                                 },
                               ),
                           ],

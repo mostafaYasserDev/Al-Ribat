@@ -32,7 +32,7 @@ final dayStateProvider = Provider<DayState>((ref) {
     current = PrayerPhase.isha;
   } else {
     for (final p in prayers) {
-      if (now.isAfter(p.time)) {
+      if (!now.isBefore(p.time)) {
         current = p.phase;
       }
     }

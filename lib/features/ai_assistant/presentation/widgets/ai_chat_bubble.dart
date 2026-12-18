@@ -29,7 +29,7 @@ class AiChatBubble extends StatelessWidget {
         : (isUser ? colorScheme.primary : theme.cardColor);
     final textColor = message.isError
         ? const Color(0xFFFF3B30)
-        : (isUser ? Colors.white : colorScheme.onSurface);
+        : (isUser ? colorScheme.onPrimary : colorScheme.onSurface);
 
     return Align(
       alignment: isUser

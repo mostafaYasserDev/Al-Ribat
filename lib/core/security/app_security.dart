@@ -13,6 +13,38 @@ class AppSecurity {
   static const int maxAttemptsBeforeLockout = 5;
   static const int lockoutDurationSeconds = 30;
 
+  static int _externalFlowDepth = 0;
+  static DateTime? _externalFlowStartedAt;
+
+  /// True while a user-initiated external OS activity (file picker, share sheet,
+  /// OAuth sign-in, permission dialog) is in progress so AppLockWrapper does not
+  /// immediately re-lock mid-action.
+  static bool get isInExternalFlow {
+    if (_externalFlowDepth <= 0) return false;
+    final started = _externalFlowStartedAt;
+    if (started != null &&
+        DateTime.now().difference(started) > const Duration(minutes: 2)) {
+      _externalFlowDepth = 0;
+      _externalFlowStartedAt = null;
+      return false;
+    }
+    return true;
+  }
+
+  /// Wraps a user-initiated external OS flow to suppress auto-lock on return.
+  static Future<T> runExternalFlow<T>(Future<T> Function() action) async {
+    _externalFlowDepth++;
+    _externalFlowStartedAt ??= DateTime.now();
+    try {
+      return await action();
+    } finally {
+      _externalFlowDepth = (_externalFlowDepth - 1).clamp(0, 1000);
+      if (_externalFlowDepth == 0) {
+        _externalFlowStartedAt = null;
+      }
+    }
+  }
+
   static String _generateSalt() {
     final rng = Random.secure();
     final bytes = List<int>.generate(16, (_) => rng.nextInt(256));

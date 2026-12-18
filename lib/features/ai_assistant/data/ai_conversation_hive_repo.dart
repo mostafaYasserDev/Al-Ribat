@@ -99,7 +99,9 @@ class AiConversationHiveRepo {
   }
 
   Future<void> saveSessions(List<AiChatSession> sessions) async {
-    final trimmedSessions = sessions.take(_maxSessions).map((s) {
+    final sorted = List<AiChatSession>.from(sessions)
+      ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    final trimmedSessions = sorted.take(_maxSessions).map((s) {
       final msgs = s.messages.length > _maxStoredMessages
           ? s.messages.sublist(s.messages.length - _maxStoredMessages)
           : s.messages;

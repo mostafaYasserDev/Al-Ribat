@@ -90,10 +90,11 @@ ProjectStatsSnapshot buildProjectStats(
       if (d == null) continue;
       final norm = DateTime(d.year, d.month, d.day);
 
+      final isCompleted = !h.isSkipped && act.historyDates.contains(h.date);
       if (!norm.isBefore(weekStart) && !norm.isAfter(today)) {
         if (h.isSkipped) {
           skips++;
-        } else {
+        } else if (isCompleted) {
           weekly++;
           final idx = DateTime.utc(norm.year, norm.month, norm.day)
               .difference(
@@ -103,19 +104,29 @@ ProjectStatsSnapshot buildProjectStats(
           if (idx >= 0 && idx < 7) weeklyDailyCounts[idx]++;
         }
       }
-      if (!norm.isBefore(monthStart) && !h.isSkipped) {
+      if (!norm.isBefore(monthStart) && !norm.isAfter(today) && isCompleted) {
         monthly++;
       }
-      if (!h.isSkipped) {
+      if (!norm.isAfter(today) && isCompleted) {
         byGroup[group] = (byGroup[group] ?? 0) + 1;
       }
     }
 
     if (act.repetition == ActivityRepetition.open) {
       final todayStr = DateFormat('yyyy-MM-dd').format(today);
-      if (activityVisibleOnDate(act, today) && !act.isSkippedOn(todayStr)) {
+      final doneThisWeek = act.historyDates.any((ds) {
+        final parsed = DateTime.tryParse(ds);
+        if (parsed == null) return false;
+        final norm = DateTime(parsed.year, parsed.month, parsed.day);
+        return !norm.isBefore(weekStart) && !norm.isAfter(today);
+      });
+      if (doneThisWeek) {
         totalDueThisWeek++;
-        if (act.isDoneOn(todayStr) || act.historyDates.isNotEmpty) {
+        totalDoneThisWeek++;
+      } else if (activityVisibleOnDate(act, today) &&
+          !act.isSkippedOn(todayStr)) {
+        totalDueThisWeek++;
+        if (act.historyDates.isNotEmpty) {
           totalDoneThisWeek++;
         }
       }
@@ -131,7 +142,9 @@ ProjectStatsSnapshot buildProjectStats(
       }
     }
 
-    if (skips > 0) skipsByTask[act.title] = skips;
+    if (skips > 0) {
+      skipsByTask[act.title] = (skipsByTask[act.title] ?? 0) + skips;
+    }
   }
 
   final rate = totalDueThisWeek == 0
@@ -171,9 +184,10 @@ ActivityStatsSnapshot buildActivityStats(
   final weeklyDailyCounts = List<int>.filled(7, 0);
 
   for (final h in activity.history) {
+    final isCompleted = !h.isSkipped && activity.historyDates.contains(h.date);
     if (h.isSkipped) {
       totalSkipped++;
-    } else {
+    } else if (isCompleted) {
       totalDone++;
     }
     final d = DateTime.tryParse(h.date);
@@ -181,26 +195,37 @@ ActivityStatsSnapshot buildActivityStats(
     final norm = DateTime(d.year, d.month, d.day);
 
     if (!norm.isBefore(weekStart) && !norm.isAfter(today) && !h.isSkipped) {
-      weekly++;
       weeklyProgress += h.progress;
-      final idx = DateTime.utc(norm.year, norm.month, norm.day)
-          .difference(
-            DateTime.utc(weekStart.year, weekStart.month, weekStart.day),
-          )
-          .inDays;
-      if (idx >= 0 && idx < 7) weeklyDailyCounts[idx]++;
+      if (isCompleted) {
+        weekly++;
+        final idx = DateTime.utc(norm.year, norm.month, norm.day)
+            .difference(
+              DateTime.utc(weekStart.year, weekStart.month, weekStart.day),
+            )
+            .inDays;
+        if (idx >= 0 && idx < 7) weeklyDailyCounts[idx]++;
+      }
     }
-    if (!norm.isBefore(monthStart) && !h.isSkipped) {
+    if (!norm.isBefore(monthStart) && !norm.isAfter(today) && isCompleted) {
       monthly++;
     }
   }
 
   if (activity.repetition == ActivityRepetition.open) {
     final todayStr = DateFormat('yyyy-MM-dd').format(today);
-    if (activityVisibleOnDate(activity, today) &&
+    final doneThisWeek = activity.historyDates.any((ds) {
+      final parsed = DateTime.tryParse(ds);
+      if (parsed == null) return false;
+      final norm = DateTime(parsed.year, parsed.month, parsed.day);
+      return !norm.isBefore(weekStart) && !norm.isAfter(today);
+    });
+    if (doneThisWeek) {
+      totalDueThisWeek++;
+      totalDoneThisWeek++;
+    } else if (activityVisibleOnDate(activity, today) &&
         !activity.isSkippedOn(todayStr)) {
       totalDueThisWeek++;
-      if (activity.isDoneOn(todayStr) || activity.historyDates.isNotEmpty) {
+      if (activity.historyDates.isNotEmpty) {
         totalDoneThisWeek++;
       }
     }

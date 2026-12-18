@@ -11,6 +11,7 @@ import 'package:intl/intl.dart' show DateFormat;
 import '../../../../application/providers.dart';
 import '../../../../core/app_startup.dart';
 import '../../../../core/ui_feedback.dart';
+import 'package:al_ribat/features/ai_assistant/application/ai_providers.dart';
 import 'package:al_ribat/features/brain_dump/application/brain_dump_provider.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import '../../../../services/backup/local_auto_backup_service.dart';
@@ -54,9 +55,17 @@ class _SyncBackupSettingsPageState
     ref.invalidate(activitiesProvider);
     ref.invalidate(workSessionsProvider);
     ref.invalidate(reflectionsProvider);
+    ref.invalidate(todayPrayerScheduleProvider);
     ref.invalidate(prayerScheduleProvider);
     ref.invalidate(streakProvider);
     ref.invalidate(brainDumpProvider);
+    ref.invalidate(projectsMetadataRevisionProvider);
+    ref.invalidate(aiConfigProvider);
+    ref.invalidate(aiCloudPermissionsProvider);
+    ref.invalidate(aiLocalPermissionsProvider);
+    ref.invalidate(aiSessionsProvider);
+    ref.invalidate(aiActiveSessionIdProvider);
+    ref.invalidate(aiChatProvider);
   }
 
   Future<BackupRestoreMode?> _askRestoreMode({

@@ -36,12 +36,12 @@ class AlRibatApp extends ConsumerWidget {
       themeAnimationCurve: Curves.easeOutCubic,
       builder: (context, child) => Directionality(
         textDirection: TextDirection.rtl,
-        child: child ?? const SizedBox.shrink(),
-      ),
-      home: const AppLockWrapper(
-        child: WithForegroundTask(
-          child: AppShell(),
+        child: AppLockWrapper(
+          child: child ?? const SizedBox.shrink(),
         ),
+      ),
+      home: const WithForegroundTask(
+        child: AppShell(),
       ),
     );
   }

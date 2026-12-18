@@ -237,7 +237,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                 id: (now.microsecondsSinceEpoch + list.length).toString(),
                 title: title,
                 createdAt: now,
-                repetition: ActivityRepetition.once,
+                repetition: ActivityRepetition.open,
                 projectName: t.title,
                 groupName: entry.key,
                 colorHex: t.colorHex,

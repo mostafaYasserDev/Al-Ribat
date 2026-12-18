@@ -98,9 +98,20 @@ class HomeScreenState extends ConsumerState<HomeScreen>
 
   Future<void> _refreshData() async {
     if (!mounted) return;
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final selected = ref.read(selectedDateProvider);
+    final selectedDay = DateTime(selected.year, selected.month, selected.day);
+    // Roll over selectedDateProvider if the app resumed across midnight.
+    if (selectedDay == _lastTickDay && _lastTickDay != today) {
+      ref.read(selectedDateProvider.notifier).state = today;
+      setState(() => _selectedPhase = null);
+    }
+    _lastTickDay = today;
     setState(() => _syncTurns += 1.0);
     ref.invalidate(todayPrayerScheduleProvider);
     ref.invalidate(prayerScheduleProvider);
+    ref.invalidate(dayStateProvider);
     ref.invalidate(activitiesProvider);
   }
 

@@ -48,24 +48,37 @@ class PrayerRepositoryImpl implements PrayerRepository {
       return fallbackSchedule(now);
     }
     final tomorrow = DateTime(now.year, now.month, now.day + 1);
-    final todayData = _computePrayerForDate(coords, settings, now);
-    final tomorrowData = _computePrayerForDate(coords, settings, tomorrow);
-    return PrayerSchedule(
-      today: todayData.prayers,
-      tomorrowFajr:
-          tomorrowData.prayers.firstWhere((p) => p.phase == PrayerPhase.fajr),
-      todaySunrise: todayData.sunrise,
-    );
+    final yesterday = DateTime(now.year, now.month, now.day - 1);
+    try {
+      final todayData = _computePrayerForDate(coords, settings, now);
+      final tomorrowData = _computePrayerForDate(coords, settings, tomorrow);
+      final yesterdayData = _computePrayerForDate(coords, settings, yesterday);
+      return PrayerSchedule(
+        today: todayData.prayers,
+        tomorrowFajr:
+            tomorrowData.prayers.firstWhere((p) => p.phase == PrayerPhase.fajr),
+        todaySunrise: todayData.sunrise,
+        yesterdayIsha: yesterdayData.prayers
+            .firstWhere((p) => p.phase == PrayerPhase.isha),
+      );
+    } catch (e, st) {
+      reportError('getPrayerSchedule.compute', e, st);
+      return fallbackSchedule(now);
+    }
   }
 
   static PrayerSchedule fallbackSchedule(DateTime now) {
     final tomorrow = DateTime(now.year, now.month, now.day + 1);
+    final yesterday = DateTime(now.year, now.month, now.day - 1);
     final t = fallbackPrayerForDate(now);
     final tm = fallbackPrayerForDate(tomorrow);
+    final y = fallbackPrayerForDate(yesterday);
     return PrayerSchedule(
       today: t,
       tomorrowFajr: tm.firstWhere((p) => p.phase == PrayerPhase.fajr),
       todaySunrise: DateTime(now.year, now.month, now.day, 6, 20),
+      yesterdayIsha: y.firstWhere((p) => p.phase == PrayerPhase.isha),
+      isFallback: true,
     );
   }
 
@@ -205,6 +218,9 @@ class PrayerRepositoryImpl implements PrayerRepository {
     final params = _toPrayerMethod(settings.prayerMethod).getParameters()
       ..madhab =
           settings.asrMadhab == AsrMadhab.hanafi ? Madhab.hanafi : Madhab.shafi;
+    if (coordinates.latitude.abs() >= 48.0) {
+      params.highLatitudeRule = HighLatitudeRule.seventh_of_the_night;
+    }
     final dc = DateComponents(date.year, date.month, date.day);
     final prayerTimes = PrayerTimes(coordinates, dc, params);
     return _PrayerDayData(

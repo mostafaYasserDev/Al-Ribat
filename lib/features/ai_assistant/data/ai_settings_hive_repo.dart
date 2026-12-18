@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:al_ribat/core/errors/app_failure.dart';
 import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
@@ -57,15 +58,20 @@ class AiSettingsHiveRepo {
   Future<void> saveConfig(AiProviderConfig config) async {
     final secrets = _resolvedSecretsBox;
     final json = config.toJson();
+    final key = config.groqApiKey?.trim();
     if (secrets != null) {
-      final key = config.groqApiKey?.trim();
       if (key == null || key.isEmpty) {
         await secrets.delete(_apiKeySecretKey);
       } else {
         await secrets.put(_apiKeySecretKey, key);
       }
-      json.remove('groqApiKey');
+    } else if (key != null && key.isNotEmpty) {
+      throw const ValidationFailure(
+        'تعذّر الوصول إلى التخزين المشفر لحفظ مفتاح API بأمان. لم يُحفظ المفتاح كنص صريح.',
+      );
     }
+    // Never write groqApiKey into unencrypted meta_box.
+    json.remove('groqApiKey');
     await _box.put(_configKey, jsonEncode(json));
   }
 

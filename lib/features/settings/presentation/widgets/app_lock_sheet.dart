@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../application/providers.dart';
 import '../../../../core/security/app_security.dart';
-import '../../../../core/ui_feedback.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'settings_ui_components.dart';
 
@@ -148,6 +147,7 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
       }
       final curr = _currentPinController.text.trim();
       if (!AppSecurity.verifyPin(curr)) {
+        _currentPinController.clear();
         await AppSecurity.recordFailedAttempt();
         final rem = AppSecurity.getRemainingLockoutSeconds();
         _showInlineError(
@@ -172,16 +172,21 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
       return;
     }
     if (newPin != confirmPin) {
+      _confirmPinController.clear();
       _showInlineError('الرمزان غير متطابقين.');
       return;
     }
 
     setState(() => _saving = true);
+    if (!mounted) return;
+    final messenger = ScaffoldMessenger.maybeOf(context);
     await AppSecurity.setPin(newPin);
     HapticFeedback.mediumImpact();
     if (!mounted) return;
     Navigator.pop(context, true);
-    appSnack(context, 'تم حفظ رمز المرور بنجاح.');
+    messenger?.showSnackBar(
+      const SnackBar(content: Text('تم حفظ رمز المرور بنجاح.')),
+    );
   }
 
   Future<void> _removePin() async {
@@ -193,6 +198,7 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
     }
     final curr = _currentPinController.text.trim();
     if (!AppSecurity.verifyPin(curr)) {
+      _currentPinController.clear();
       await AppSecurity.recordFailedAttempt();
       final rem = AppSecurity.getRemainingLockoutSeconds();
       _showInlineError(
@@ -204,11 +210,15 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
     }
     await AppSecurity.resetFailedAttempts();
     setState(() => _saving = true);
+    if (!mounted) return;
+    final messenger = ScaffoldMessenger.maybeOf(context);
     await AppSecurity.removePin();
     HapticFeedback.mediumImpact();
     if (!mounted) return;
     Navigator.pop(context, true);
-    appSnack(context, 'تم إلغاء قفل التطبيق بنجاح.');
+    messenger?.showSnackBar(
+      const SnackBar(content: Text('تم إلغاء قفل التطبيق بنجاح.')),
+    );
   }
 
   @override
@@ -548,7 +558,12 @@ class _PasscodeRowState extends State<_PasscodeRow> {
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () => widget.focusNode.requestFocus(),
+      onTap: () {
+        widget.focusNode.requestFocus();
+        widget.controller.selection = TextSelection.collapsed(
+          offset: widget.controller.text.length,
+        );
+      },
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         child: Row(

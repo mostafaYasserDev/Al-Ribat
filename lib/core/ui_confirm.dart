@@ -91,13 +91,19 @@ Future<bool> confirmDestructiveAction(
                           child: FilledButton(
                             onPressed: () => Navigator.pop(context, true),
                             style: FilledButton.styleFrom(
-                              backgroundColor: const Color(0xFFFF3B30),
+                              backgroundColor: const Color(0xFFFF3B30)
+                                  .withValues(alpha: 0.14),
+                              foregroundColor: const Color(0xFFFF3B30),
                               padding: const EdgeInsets.symmetric(vertical: 11),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(14),
                               ),
                             ),
-                            child: Text(confirmLabel),
+                            child: Text(
+                              confirmLabel,
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.w700),
+                            ),
                           ),
                         ),
                       ],

@@ -150,32 +150,21 @@ class _PrayerLocationSettingsPageState
     } else {
       await ref.read(settingsProvider.notifier).updateSettings(updated);
     }
+    ref.invalidate(todayPrayerScheduleProvider);
     ref.invalidate(prayerScheduleProvider);
   }
 
   Future<void> _refreshAutomaticLocation(AppSettings settings) async {
+    ref.invalidate(todayPrayerScheduleProvider);
     ref.invalidate(prayerScheduleProvider);
     final schedule = await ref.read(prayerScheduleProvider.future);
     final cachedGps = PrayerRepositoryImpl.cachedGpsCoordinates();
     if (!mounted) return;
     if (cachedGps != null) {
-      final smart = LocationPrayerDefaults.infer(
-        latitude: cachedGps.latitude,
-        longitude: cachedGps.longitude,
+      appSnack(
+        context,
+        'تم تحديث الموقع (${cachedGps.latitude.toStringAsFixed(2)}, ${cachedGps.longitude.toStringAsFixed(2)}) مع الحفاظ على طريقة الحساب والمذهب.',
       );
-      await ref.read(settingsProvider.notifier).updateSettings(
-            settings.copyWith(
-              prayerLocationMode: PrayerLocationMode.automatic,
-              prayerMethod: smart.method,
-              asrMadhab: smart.madhab,
-            ),
-          );
-      if (mounted) {
-        appSnack(
-          context,
-          'تم تحديث الموقع (${cachedGps.latitude.toStringAsFixed(2)}, ${cachedGps.longitude.toStringAsFixed(2)}) وضبط ${prayerMethodShortLabel(smart.method)}.',
-        );
-      }
     } else if (schedule.today.isNotEmpty) {
       appSnack(context, 'تم تحديث جدول المواقيت.');
     }

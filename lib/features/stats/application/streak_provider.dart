@@ -40,6 +40,11 @@ Future<void> updateStreakIfNeeded(dynamic ref, [String? dateStr]) async {
 
   final normalizedTarget =
       DateTime(targetDate.year, targetDate.month, targetDate.day);
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+  // Never advance or overwrite streak using future dates.
+  if (normalizedTarget.isAfter(today)) return;
+
   final previousDay = DateTime(
     normalizedTarget.year,
     normalizedTarget.month,

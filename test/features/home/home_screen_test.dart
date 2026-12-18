@@ -331,8 +331,10 @@ void main() {
     expect(find.text('مشروع اختبار'), findsWidgets);
   });
 
-  test('ActivityRepetition.open stays visible every day until completed', () {
-    final created = DateTime(2026, 11, 20, 10);
+  test('ActivityRepetition.open shows from today onward until completed', () {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final created = DateTime(today.year, today.month, today.day - 5, 10);
     final openTask = ActivityItem(
       id: 'open_1',
       title: 'مراجعة أوراق المشروع',
@@ -341,9 +343,11 @@ void main() {
       type: ActivityType.independent,
     );
 
-    expect(activityVisibleOnDate(openTask, DateTime(2026, 11, 20)), isTrue);
-    expect(activityVisibleOnDate(openTask, DateTime(2026, 11, 25)), isTrue);
-    expect(activityVisibleOnDate(openTask, DateTime(2026, 11, 19)), isFalse);
+    final yesterday = DateTime(today.year, today.month, today.day - 1);
+    final tomorrow = DateTime(today.year, today.month, today.day + 1);
+    expect(activityVisibleOnDate(openTask, yesterday), isFalse);
+    expect(activityVisibleOnDate(openTask, today), isTrue);
+    expect(activityVisibleOnDate(openTask, tomorrow), isTrue);
 
     final doneTask = openTask.copyWith(historyDates: const {'2026-11-25'});
     expect(activityVisibleOnDate(doneTask, DateTime(2026, 11, 25)), isTrue);

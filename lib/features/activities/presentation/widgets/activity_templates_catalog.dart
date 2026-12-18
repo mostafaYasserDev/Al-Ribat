@@ -9,6 +9,7 @@ class ActivityTemplate {
   final String iconName;
   final String colorHex;
   final ActivityRepetition repetition;
+  final List<int> repeatDays;
   final bool isMeasurable;
   final double? targetGoal;
   final String? goalUnit;
@@ -21,6 +22,7 @@ class ActivityTemplate {
     required this.iconName,
     required this.colorHex,
     this.repetition = ActivityRepetition.daily,
+    this.repeatDays = const [],
     this.isMeasurable = false,
     this.targetGoal,
     this.goalUnit,
@@ -99,6 +101,7 @@ const List<ActivityTemplate> _worshipB = [
     iconName: 'menu_book',
     colorHex: '#8D6E63',
     repetition: ActivityRepetition.weekly,
+    repeatDays: [DateTime.friday],
     isMeasurable: true,
     targetGoal: 1,
     goalUnit: 'سورة',
@@ -172,6 +175,7 @@ const List<ActivityTemplate> _worshipB = [
     iconName: 'crescent',
     colorHex: '#7C3AED',
     repetition: ActivityRepetition.weekly,
+    repeatDays: [DateTime.monday, DateTime.thursday],
   ),
   ActivityTemplate(
     title: 'صيام الأيام البيض',
@@ -180,6 +184,7 @@ const List<ActivityTemplate> _worshipB = [
     iconName: 'calendar_month',
     colorHex: '#6366F1',
     repetition: ActivityRepetition.monthly,
+    repeatDays: [13, 14, 15],
     isMeasurable: true,
     targetGoal: 3,
     goalUnit: 'أيام',
@@ -259,6 +264,7 @@ const List<ActivityTemplate> _selfDevelopmentA = [
     iconName: 'insights',
     colorHex: '#10B981',
     repetition: ActivityRepetition.weekly,
+    repeatDays: [DateTime.friday],
   ),
 ];
 
@@ -825,6 +831,7 @@ const List<ActivityTemplate> _financeTemplates = [
     iconName: 'account_balance_wallet',
     colorHex: '#14B8A6',
     repetition: ActivityRepetition.weekly,
+    repeatDays: [DateTime.saturday],
   ),
   ActivityTemplate(
     title: 'مراجعة الميزانية الشهرية',
@@ -833,6 +840,7 @@ const List<ActivityTemplate> _financeTemplates = [
     iconName: 'analytics',
     colorHex: '#3B82F6',
     repetition: ActivityRepetition.monthly,
+    repeatDays: [1],
   ),
   ActivityTemplate(
     title: 'تعلم مهارة مالية أو استثمارية',
@@ -841,6 +849,7 @@ const List<ActivityTemplate> _financeTemplates = [
     iconName: 'trending_up',
     colorHex: '#F59E0B',
     repetition: ActivityRepetition.weekly,
+    repeatDays: [DateTime.saturday],
     isMeasurable: true,
     targetGoal: 20,
     goalUnit: 'دقيقة',
@@ -900,6 +909,7 @@ const List<ActivityTemplate> _digitalWellnessTemplates = [
     iconName: 'notifications_off',
     colorHex: '#EC4899',
     repetition: ActivityRepetition.weekly,
+    repeatDays: [DateTime.friday],
   ),
   ActivityTemplate(
     title: 'خلوة أسبوعية بلا إنترنت',
@@ -908,6 +918,7 @@ const List<ActivityTemplate> _digitalWellnessTemplates = [
     iconName: 'nature_people',
     colorHex: '#10B981',
     repetition: ActivityRepetition.weekly,
+    repeatDays: [DateTime.friday],
     isMeasurable: true,
     targetGoal: 120,
     goalUnit: 'دقيقة',

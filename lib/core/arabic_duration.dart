@@ -14,7 +14,11 @@ class ArabicTimeFormatter {
     final h = totalMin ~/ 60;
     final m = totalMin % 60;
     if (h == 0) {
-      return m == 1 ? 'دقيقة واحدة متبقية' : '$m دقائق متبقية';
+      if (m == 0) return 'أقل من دقيقة متبقية';
+      if (m == 1) return 'دقيقة واحدة متبقية';
+      if (m == 2) return 'دقيقتان متبقيتان';
+      if (m <= 10) return '$m دقائق متبقية';
+      return '$m دقيقة متبقية';
     }
     final hourPart = () {
       if (h == 1) return 'ساعة واحدة';
@@ -23,7 +27,12 @@ class ArabicTimeFormatter {
       return '$h ساعة';
     }();
     if (m == 0) return '$hourPart متبقية';
-    final minPart = m == 1 ? 'ودقيقة واحدة' : 'و$m دقائق';
+    final minPart = () {
+      if (m == 1) return 'ودقيقة واحدة';
+      if (m == 2) return 'ودقيقتان';
+      if (m <= 10) return 'و$m دقائق';
+      return 'و$m دقيقة';
+    }();
     return '$hourPart $minPart متبقية';
   }
 

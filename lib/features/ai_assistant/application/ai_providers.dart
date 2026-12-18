@@ -391,6 +391,7 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
           else
             s,
       ];
+      sessions.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
     }
 
     ref.read(aiSessionsProvider.notifier).state = sessions;
@@ -449,6 +450,9 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
   }
 
   Future<void> clearHistory() async {
+    if (ref.read(aiIsStreamingProvider)) {
+      stopGeneration();
+    }
     final activeId = ref.read(aiActiveSessionIdProvider);
     final nextSessions =
         ref.read(aiSessionsProvider).where((s) => s.id != activeId).toList();

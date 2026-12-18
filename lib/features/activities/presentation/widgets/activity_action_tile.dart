@@ -273,6 +273,11 @@ class ActivityActionTile extends StatelessWidget {
 
   String _buildSubtitle(BuildContext context) {
     final parts = <String>[];
+    if (activity.type != ActivityType.independent &&
+        activity.linkedPrayer != null) {
+      final rel = activity.type == ActivityType.beforePrayer ? 'قبل' : 'بعد';
+      parts.add('$rel ${activity.linkedPrayer!.arabicName}');
+    }
     if (activity.projectName != null && activity.projectName!.isNotEmpty) {
       parts.add('[${activity.projectName}]');
     }

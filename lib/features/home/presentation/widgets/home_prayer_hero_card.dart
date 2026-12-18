@@ -67,9 +67,26 @@ class HomePrayerHeroCard extends StatelessWidget {
     final isToday = selectedDate.year == now.year &&
         selectedDate.month == now.month &&
         selectedDate.day == now.day;
+    final isPostMidnightIsha = isToday &&
+        schedule.today.isNotEmpty &&
+        currentPrayer.phase == PrayerPhase.isha &&
+        now.isBefore(schedule.today.first.time);
+    final effectiveCurrent = isPostMidnightIsha
+        ? (schedule.yesterdayIsha ??
+            PrayerTime(
+              phase: PrayerPhase.isha,
+              time: DateTime(
+                currentPrayer.time.year,
+                currentPrayer.time.month,
+                currentPrayer.time.day - 1,
+                currentPrayer.time.hour,
+                currentPrayer.time.minute,
+              ),
+            ))
+        : currentPrayer;
     final remaining = nextPrayer.time.difference(now);
-    final totalSpan = nextPrayer.time.difference(currentPrayer.time);
-    final elapsed = now.difference(currentPrayer.time);
+    final totalSpan = nextPrayer.time.difference(effectiveCurrent.time);
+    final elapsed = now.difference(effectiveCurrent.time);
     final double progress = (isToday && totalSpan.inSeconds > 0)
         ? (elapsed.inSeconds / totalSpan.inSeconds).clamp(0.0, 1.0)
         : 0.0;

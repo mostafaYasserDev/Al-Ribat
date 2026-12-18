@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
 
@@ -15,21 +17,27 @@ class CelebrationDialog extends StatefulWidget {
 
 class _CelebrationDialogState extends State<CelebrationDialog> {
   late final ConfettiController _controller;
+  Timer? _autoCloseTimer;
 
   @override
   void initState() {
     super.initState();
     _controller = ConfettiController(duration: const Duration(seconds: 2))
       ..play();
-    Future.delayed(const Duration(milliseconds: 2500), () {
-      if (mounted && Navigator.of(context).canPop()) {
+    _autoCloseTimer = Timer(const Duration(milliseconds: 2500), () {
+      if (!mounted) return;
+      final route = ModalRoute.of(context);
+      if (route != null && route.isActive && route.isCurrent) {
         Navigator.of(context).pop();
+      } else if (route != null && route.isActive) {
+        Navigator.of(context).removeRoute(route);
       }
     });
   }
 
   @override
   void dispose() {
+    _autoCloseTimer?.cancel();
     _controller.dispose();
     super.dispose();
   }

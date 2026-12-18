@@ -32,6 +32,7 @@ abstract class _AppLockWrapperAuthBase extends ConsumerState<AppLockWrapper>
   final FocusNode _keyboardFocusNode = FocusNode();
   final LocalAuthentication auth = LocalAuthentication();
   bool _canCheckBiometrics = false;
+  bool _isPrivacyShieldActive = false;
   DateTime? _lastPausedTime;
   bool _isAuthenticating = false;
 }
@@ -60,18 +61,46 @@ class _AppLockWrapperState extends _AppLockWrapperAuthBase
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused) {
-      if (!_isAuthenticating) {
-        _lastPausedTime = DateTime.now();
+    final hasPin = Hive.isBoxOpen('meta_box') && AppSecurity.hasPinSet();
+    if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.paused) {
+      if (!_isAuthenticating && !AppSecurity.isInExternalFlow) {
+        if (state == AppLifecycleState.paused) {
+          _lastPausedTime = DateTime.now();
+        }
+        if (hasPin && !_isPrivacyShieldActive) {
+          setState(() => _isPrivacyShieldActive = true);
+        }
       }
     } else if (state == AppLifecycleState.resumed) {
-      if (_isAuthenticating) return;
+      if (_isPrivacyShieldActive) {
+        setState(() => _isPrivacyShieldActive = false);
+      }
+      if (_isLocked) {
+        final rem = AppSecurity.getRemainingLockoutSeconds();
+        if (rem != _cooldownSeconds) {
+          if (rem > 0) {
+            _startCooldown(rem);
+          } else {
+            _cooldownTimer?.cancel();
+            setState(() {
+              _cooldownSeconds = 0;
+              _errorText = null;
+            });
+          }
+        }
+      }
+      if (_isAuthenticating || AppSecurity.isInExternalFlow) {
+        _lastPausedTime = null;
+        return;
+      }
       final settings =
           ref.read(settingsProvider).valueOrNull ?? AppSettings.defaults;
       final timeoutSec = settings.autoLockTimeoutSeconds;
       if (_lastPausedTime != null &&
           DateTime.now().difference(_lastPausedTime!).inSeconds >= timeoutSec) {
-        if (AppSecurity.hasPinSet() && !_isLocked) {
+        if (hasPin && !_isLocked) {
           setState(() {
             _isLocked = true;
             _pinInput = '';
@@ -87,28 +116,29 @@ class _AppLockWrapperState extends _AppLockWrapperAuthBase
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 340),
-      switchInCurve: Curves.easeOutCubic,
-      switchOutCurve: Curves.easeInCubic,
-      transitionBuilder: (child, anim) {
-        return FadeTransition(
-          opacity: anim,
-          child: ScaleTransition(
-            scale: Tween<double>(begin: 0.97, end: 1.0).animate(anim),
-            child: child,
-          ),
-        );
-      },
-      child: _isLocked
-          ? KeyedSubtree(
-              key: const ValueKey('locked_screen'),
-              child: _buildLockedScreen(context),
-            )
-          : KeyedSubtree(
-              key: const ValueKey('unlocked_app'),
+    final showOverlay = _isLocked || _isPrivacyShieldActive;
+    return PopScope(
+      canPop: !showOverlay,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          IgnorePointer(
+            ignoring: showOverlay,
+            child: ExcludeSemantics(
+              excluding: showOverlay,
               child: widget.child,
             ),
+          ),
+          if (_isLocked)
+            Positioned.fill(
+              child: _buildLockedScreen(context),
+            )
+          else if (_isPrivacyShieldActive)
+            Positioned.fill(
+              child: _buildPrivacyShield(context),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -120,8 +150,10 @@ mixin _AppLockWrapperAuth on _AppLockWrapperAuthBase {
       setState(() => _isLocked = true);
     }
     try {
-      _canCheckBiometrics =
-          await auth.canCheckBiometrics || await auth.isDeviceSupported();
+      final canCheck = await auth.canCheckBiometrics;
+      final available =
+          canCheck ? await auth.getAvailableBiometrics() : const <dynamic>[];
+      _canCheckBiometrics = canCheck && available.isNotEmpty;
     } catch (_) {
       _canCheckBiometrics = false;
     }
@@ -233,8 +265,9 @@ mixin _AppLockWrapperAuth on _AppLockWrapperAuthBase {
         timer.cancel();
         return;
       }
+      final remaining = AppSecurity.getRemainingLockoutSeconds();
       setState(() {
-        _cooldownSeconds--;
+        _cooldownSeconds = remaining;
         if (_cooldownSeconds <= 0) {
           timer.cancel();
           _errorText = null;
@@ -243,6 +276,33 @@ mixin _AppLockWrapperAuth on _AppLockWrapperAuthBase {
         }
       });
     });
+  }
+
+  Widget _buildPrivacyShield(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final bgColors = isDark
+        ? const [Color(0xFF0A1220), Color(0xFF101C32), Color(0xFF0A1424)]
+        : const [Color(0xFFF3F6F9), Color(0xFFE9F1EE), Color(0xFFF6F8FA)];
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: bgColors,
+        ),
+      ),
+      child: Center(
+        child: Container(
+          width: 72,
+          height: 72,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Image.asset('assets/app_icon.png', fit: BoxFit.cover),
+        ),
+      ),
+    );
   }
 }
 

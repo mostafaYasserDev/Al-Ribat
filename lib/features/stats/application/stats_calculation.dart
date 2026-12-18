@@ -53,7 +53,7 @@ StatsSnapshot buildStatsSnapshot(Ref ref) {
           !normalizedHistory.isAfter(today)) {
         if (history.isSkipped) {
           actSkips++;
-        } else {
+        } else if (act.historyDates.contains(history.date)) {
           weekly++;
           final dayIndex = DateTime.utc(
             normalizedHistory.year,
@@ -70,11 +70,16 @@ StatsSnapshot buildStatsSnapshot(Ref ref) {
         }
       }
 
-      if (!normalizedHistory.isBefore(monthStart) && !history.isSkipped) {
+      if (!normalizedHistory.isBefore(monthStart) &&
+          !normalizedHistory.isAfter(today) &&
+          !history.isSkipped &&
+          act.historyDates.contains(history.date)) {
         monthly++;
       }
 
-      if (!history.isSkipped) {
+      if (!normalizedHistory.isAfter(today) &&
+          !history.isSkipped &&
+          act.historyDates.contains(history.date)) {
         if (act.linkedPrayer != null) {
           byPhase[act.linkedPrayer!] = (byPhase[act.linkedPrayer!] ?? 0) + 1;
         } else {
@@ -86,9 +91,19 @@ StatsSnapshot buildStatsSnapshot(Ref ref) {
     // Accurate weekly commitment: compare due days from Saturday..today vs done
     if (act.repetition == ActivityRepetition.open) {
       final todayStr = DateFormat('yyyy-MM-dd').format(today);
-      if (activityVisibleOnDate(act, today) && !act.isSkippedOn(todayStr)) {
+      final doneThisWeek = act.historyDates.any((ds) {
+        final parsed = DateTime.tryParse(ds);
+        if (parsed == null) return false;
+        final norm = DateTime(parsed.year, parsed.month, parsed.day);
+        return !norm.isBefore(weekStart) && !norm.isAfter(today);
+      });
+      if (doneThisWeek) {
         totalDueThisWeek++;
-        if (act.isDoneOn(todayStr) || act.historyDates.isNotEmpty) {
+        totalDoneThisWeek++;
+      } else if (activityVisibleOnDate(act, today) &&
+          !act.isSkippedOn(todayStr)) {
+        totalDueThisWeek++;
+        if (act.historyDates.isNotEmpty) {
           totalDoneThisWeek++;
         }
       }
@@ -107,7 +122,7 @@ StatsSnapshot buildStatsSnapshot(Ref ref) {
     }
 
     if (actSkips > 0) {
-      skipsByActivity[act.title] = actSkips;
+      skipsByActivity[act.title] = (skipsByActivity[act.title] ?? 0) + actSkips;
     }
   }
 

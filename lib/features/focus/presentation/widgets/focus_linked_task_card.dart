@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/core/activity_schedule.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/projects/presentation/widgets/anchored_popover.dart';
 import '../../application/active_focus_notifier.dart';
@@ -39,9 +40,10 @@ class _FocusLinkedTaskCardState extends ConsumerState<FocusLinkedTaskCard> {
   void _showLinkPopover(BuildContext anchorContext) {
     HapticFeedback.lightImpact();
     final raw = ref.read(activitiesProvider).valueOrNull ?? const [];
-    final todayStr = DateFormat('yyyy-MM-dd').format(DateTime.now());
+    final now = DateTime.now();
+    final todayStr = DateFormat('yyyy-MM-dd').format(now);
 
-    final activities = List<ActivityItem>.from(raw)
+    final activities = raw.where((a) => activityVisibleOnDate(a, now)).toList()
       ..sort((a, b) {
         final aDone = a.isDoneOn(todayStr) ? 1 : 0;
         final bDone = b.isDoneOn(todayStr) ? 1 : 0;

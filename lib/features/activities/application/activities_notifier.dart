@@ -67,8 +67,12 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
     }
   }
 
+  Future<List<ActivityItem>> _ensureExisting() async {
+    return state.valueOrNull ?? await _repository.loadAll();
+  }
+
   Future<void> addActivity(ActivityItem activity) async {
-    final existing = state.valueOrNull ?? const <ActivityItem>[];
+    final existing = await _ensureExisting();
     final nextOrder = existing.isEmpty
         ? 0
         : existing.map((e) => e.orderIndex).reduce((a, b) => a > b ? a : b) + 1;
@@ -82,7 +86,7 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
 
   Future<void> updateActivity(ActivityItem activity) async {
     await _repository.save(activity);
-    final existing = state.valueOrNull ?? const <ActivityItem>[];
+    final existing = await _ensureExisting();
     state = AsyncData(
       existing.map((e) => e.id == activity.id ? activity : e).toList(),
     );
@@ -91,7 +95,7 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
 
   Future<void> deleteActivity(String id) async {
     await _repository.delete(id);
-    final existing = state.valueOrNull ?? const <ActivityItem>[];
+    final existing = await _ensureExisting();
     state = AsyncData(existing.where((e) => e.id != id).toList());
     await _syncActivityNotifications();
   }
@@ -108,9 +112,7 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
     final safeIndex = newIndex.clamp(0, list.length);
     list.insert(safeIndex, movedActivity);
 
-    final all = List<ActivityItem>.from(
-      state.valueOrNull ?? const <ActivityItem>[],
-    );
+    final all = List<ActivityItem>.from(await _ensureExisting());
     final sourceIds = {for (final s in source) s.id};
     final slots = <int>[];
     for (var i = 0; i < all.length; i++) {
@@ -119,7 +121,10 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
       }
     }
     for (var i = 0; i < slots.length && i < list.length; i++) {
-      all[slots[i]] = list[i].copyWith(orderIndex: slots[i]);
+      all[slots[i]] = list[i];
+    }
+    for (var i = 0; i < all.length; i++) {
+      all[i] = all[i].copyWith(orderIndex: i);
     }
 
     await _repository.reorder(all);
@@ -129,12 +134,15 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
   }
 
   Future<void> toggleDone(ActivityItem activity, String date) async {
-    final isOnce = activity.isSingleCompletion;
+    final existing = await _ensureExisting();
+    final current =
+        existing.where((e) => e.id == activity.id).firstOrNull ?? activity;
+    final isOnce = current.isSingleCompletion;
     final isDone =
-        isOnce ? activity.historyDates.isNotEmpty : activity.isDoneOn(date);
-    final newHistory = List<ActivityRecord>.from(activity.history);
-    final newHistoryDates = Set<String>.from(activity.historyDates);
-    final newSkippedDates = Set<String>.from(activity.skippedDates);
+        isOnce ? current.historyDates.isNotEmpty : current.isDoneOn(date);
+    final newHistory = List<ActivityRecord>.from(current.history);
+    final newHistoryDates = Set<String>.from(current.historyDates);
+    final newSkippedDates = Set<String>.from(current.skippedDates);
 
     if (isDone) {
       if (isOnce) {
@@ -147,29 +155,33 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
     } else {
       newHistory.removeWhere((r) => r.date == date);
       newHistory.add(
-        ActivityRecord(date: date, progress: activity.targetGoal ?? 1.0),
+        ActivityRecord(date: date, progress: current.targetGoal ?? 1.0),
       );
       newHistoryDates.add(date);
       newSkippedDates.remove(date);
     }
 
     await updateActivity(
-      activity.copyWith(
+      current.copyWith(
         history: newHistory,
         historyDates: newHistoryDates,
         skippedDates: newSkippedDates,
       ),
     );
+    ref.invalidate(streakProvider);
     if (!isDone) {
       await updateStreakIfNeeded(ref, date);
     }
   }
 
   Future<void> toggleSkip(ActivityItem activity, String date) async {
-    final isSkipped = activity.isSkippedOn(date);
-    final newHistory = List<ActivityRecord>.from(activity.history);
-    final newHistoryDates = Set<String>.from(activity.historyDates);
-    final newSkippedDates = Set<String>.from(activity.skippedDates);
+    final existing = await _ensureExisting();
+    final current =
+        existing.where((e) => e.id == activity.id).firstOrNull ?? activity;
+    final isSkipped = current.isSkippedOn(date);
+    final newHistory = List<ActivityRecord>.from(current.history);
+    final newHistoryDates = Set<String>.from(current.historyDates);
+    final newSkippedDates = Set<String>.from(current.skippedDates);
 
     if (isSkipped) {
       newHistory.removeWhere((r) => r.date == date);
@@ -182,12 +194,13 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
     }
 
     await updateActivity(
-      activity.copyWith(
+      current.copyWith(
         history: newHistory,
         historyDates: newHistoryDates,
         skippedDates: newSkippedDates,
       ),
     );
+    ref.invalidate(streakProvider);
   }
 
   Future<void> addProgress(
@@ -195,42 +208,53 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
     String date,
     double addedProgress,
   ) async {
-    final newHistory = List<ActivityRecord>.from(activity.history);
+    final existing = await _ensureExisting();
+    final current =
+        existing.where((e) => e.id == activity.id).firstOrNull ?? activity;
+    final newHistory = List<ActivityRecord>.from(current.history);
     final idx = newHistory.indexWhere((r) => r.date == date);
 
     double newProgress = addedProgress;
     if (idx >= 0) {
       final old = newHistory[idx];
-      newProgress = old.progress + addedProgress;
+      newProgress =
+          old.isSkipped ? addedProgress : old.progress + addedProgress;
       newHistory[idx] = ActivityRecord(
         date: date,
-        isSkipped: old.isSkipped,
+        isSkipped: false,
         progress: newProgress,
       );
     } else {
       newHistory.add(ActivityRecord(date: date, progress: newProgress));
     }
 
-    final newHistoryDates = Set<String>.from(activity.historyDates);
-    if (newProgress >= (activity.targetGoal ?? 1.0)) {
+    final goal = current.targetGoal ?? 1.0;
+    final effectiveProgress = current.isSingleCompletion
+        ? newHistory
+            .where((r) => !r.isSkipped)
+            .fold<double>(0.0, (sum, r) => sum + r.progress)
+        : newProgress;
+
+    final newHistoryDates = Set<String>.from(current.historyDates);
+    if (effectiveProgress >= goal && goal > 0) {
       newHistoryDates.add(date);
-    } else {
+    } else if (!current.isSingleCompletion) {
       newHistoryDates.remove(date);
     }
 
-    final newSkippedDates = Set<String>.from(activity.skippedDates);
+    final newSkippedDates = Set<String>.from(current.skippedDates);
     newSkippedDates.remove(date);
 
     await updateActivity(
-      activity.copyWith(
+      current.copyWith(
         history: newHistory,
         historyDates: newHistoryDates,
         skippedDates: newSkippedDates,
       ),
     );
+    ref.invalidate(streakProvider);
 
-    if (newProgress >= (activity.targetGoal ?? 1.0) &&
-        (activity.targetGoal ?? 1.0) > 0) {
+    if (effectiveProgress >= goal && goal > 0) {
       await updateStreakIfNeeded(ref, date);
     }
   }
@@ -291,11 +315,20 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
 
   /// إضافة مجموعة أنشطة معاً (لقوالب المشاريع)
   Future<void> addMultipleActivities(List<ActivityItem> newActs) async {
-    final existing = state.valueOrNull ?? const <ActivityItem>[];
+    final existing = await _ensureExisting();
+    var nextOrder = existing.isEmpty
+        ? 0
+        : existing.map((e) => e.orderIndex).reduce((a, b) => a > b ? a : b) + 1;
+    final indexed = <ActivityItem>[];
     for (final a in newActs) {
-      await _repository.save(a);
+      final toSave =
+          a.orderIndex == 0 && (existing.isNotEmpty || indexed.isNotEmpty)
+              ? a.copyWith(orderIndex: nextOrder++)
+              : a;
+      await _repository.save(toSave);
+      indexed.add(toSave);
     }
-    state = AsyncData([...existing, ...newActs]);
+    state = AsyncData([...existing, ...indexed]);
     await _syncActivityNotifications();
   }
 

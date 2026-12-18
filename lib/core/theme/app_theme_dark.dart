@@ -38,8 +38,14 @@ ThemeData buildDarkTheme() {
     textTheme: textTheme,
     cardTheme: CardThemeData(
       color: card,
+      surfaceTintColor: Colors.transparent,
       elevation: 0,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+    ),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: base,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
