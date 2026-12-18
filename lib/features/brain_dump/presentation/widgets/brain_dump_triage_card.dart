@@ -555,24 +555,24 @@ class _MetaPill extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5.5),
+          padding: const EdgeInsets.symmetric(horizontal: 7.5, vertical: 5),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 13.5, color: color),
-              const SizedBox(width: 4),
+              Icon(icon, size: 12.5, color: color),
+              const SizedBox(width: 3.5),
               Text(
                 label,
                 style: TextStyle(
-                  fontSize: 11.5,
+                  fontSize: 11,
                   fontWeight: FontWeight.w700,
                   color: color,
                 ),
               ),
-              const SizedBox(width: 2),
+              const SizedBox(width: 1.5),
               Icon(
                 Icons.keyboard_arrow_down_rounded,
-                size: 14,
+                size: 13,
                 color: color.withValues(alpha: 0.75),
               ),
             ],

@@ -11,10 +11,15 @@ void appSnack(
   String? actionLabel,
   VoidCallback? onAction,
   bool isError = false,
-  Duration duration = const Duration(seconds: 4),
+  bool? showCountdown,
+  Duration? duration,
 }) {
   final messenger = ScaffoldMessenger.maybeOf(context);
   if (messenger == null) return;
+  final isUndo = actionLabel == 'تراجع';
+  final useCountdown = showCountdown ?? isUndo;
+  final effectiveDuration = duration ??
+      (useCountdown ? const Duration(seconds: 3) : const Duration(seconds: 4));
   final theme = Theme.of(context);
   final isDark = theme.brightness == Brightness.dark;
   final colorScheme = theme.colorScheme;
@@ -26,7 +31,7 @@ void appSnack(
   messenger.showSnackBar(
     SnackBar(
       behavior: SnackBarBehavior.floating,
-      duration: duration,
+      duration: effectiveDuration,
       backgroundColor: Colors.transparent,
       elevation: 0,
       padding: EdgeInsets.zero,
@@ -54,21 +59,27 @@ void appSnack(
           ),
           child: Row(
             children: [
-              Container(
-                width: 28,
-                height: 28,
-                decoration: BoxDecoration(
-                  color: accent.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(9),
-                ),
-                child: Icon(
-                  isError
-                      ? Icons.error_outline_rounded
-                      : Icons.check_circle_rounded,
-                  size: 17,
+              if (useCountdown)
+                _CountdownRingBadge(
+                  duration: effectiveDuration,
                   color: accent,
+                )
+              else
+                Container(
+                  width: 28,
+                  height: 28,
+                  decoration: BoxDecoration(
+                    color: accent.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(9),
+                  ),
+                  child: Icon(
+                    isError
+                        ? Icons.error_outline_rounded
+                        : Icons.check_circle_rounded,
+                    size: 17,
+                    color: accent,
+                  ),
                 ),
-              ),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -118,6 +129,79 @@ void appSnack(
       ),
     ),
   );
+}
+
+/// Telegram-style circular shrinking countdown indicator (e.g. 3 → 2 → 1).
+class _CountdownRingBadge extends StatefulWidget {
+  const _CountdownRingBadge({
+    required this.duration,
+    required this.color,
+  });
+
+  final Duration duration;
+  final Color color;
+
+  @override
+  State<_CountdownRingBadge> createState() => _CountdownRingBadgeState();
+}
+
+class _CountdownRingBadgeState extends State<_CountdownRingBadge>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _ctrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = AnimationController(
+      vsync: this,
+      duration: widget.duration,
+    )..forward();
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 28,
+      height: 28,
+      child: AnimatedBuilder(
+        animation: _ctrl,
+        builder: (context, _) {
+          final remainingRatio = (1.0 - _ctrl.value).clamp(0.0, 1.0);
+          final remainingSec =
+              (widget.duration.inMilliseconds * remainingRatio / 1000).ceil();
+          return Stack(
+            alignment: Alignment.center,
+            children: [
+              SizedBox(
+                width: 26,
+                height: 26,
+                child: CircularProgressIndicator(
+                  value: remainingRatio,
+                  strokeWidth: 2.5,
+                  backgroundColor: widget.color.withValues(alpha: 0.16),
+                  valueColor: AlwaysStoppedAnimation<Color>(widget.color),
+                ),
+              ),
+              Text(
+                '$remainingSec',
+                style: TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w800,
+                  color: widget.color,
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
 }
 
 /// يعرض الخطأ بصيغة المستخدم، وليس نص الاستثناء التقني.

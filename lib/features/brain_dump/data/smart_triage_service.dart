@@ -30,13 +30,18 @@ abstract final class SmartTriageService {
     'اكلم',
     'أكلم',
     'كلم',
+    'تكلم',
     'اتصل',
     'أتصل',
+    'تتصل',
     'تواصل',
     'راسل',
+    'تراسل',
     'أرسل',
     'ارسل',
+    'ترسل',
     'ابعت',
+    'تبعت',
     'مكالمة',
     'موعد مع',
     'رد على',
@@ -92,29 +97,39 @@ abstract final class SmartTriageService {
     'اكلم',
     'أكلم',
     'كلم',
+    'تكلم',
     'اتصل',
     'أتصل',
+    'تتصل',
     'تواصل',
     'راسل',
+    'تراسل',
     'أرسل',
     'ارسل',
+    'ترسل',
     'ابعت',
+    'تبعت',
     'اقرأ',
     'اقرا',
     'أقرأ',
+    'تقرا',
+    'تقرأ',
     'اسمع',
     'استمع',
     'أستمع',
+    'تسمع',
     'شاهد',
     'اتفرج',
     'تفرج',
     'اشتري',
     'أشتري',
+    'تشتري',
     'جيب',
     'ادفع',
     'سدد',
     'اكتب',
     'أكتب',
+    'تكتب',
     'ابحث',
     'أبحث',
     'ذاكر',
@@ -122,6 +137,7 @@ abstract final class SmartTriageService {
     'أعمل',
     'العب',
     'ألعب',
+    'نام',
     'صمم',
     'برمج',
     'رتب',
@@ -135,16 +151,28 @@ abstract final class SmartTriageService {
     'تأمل',
   ];
 
+  static final _elongationRegex = RegExp(r'(.)\1{2,}');
+  static final _transitionRegex = RegExp(
+    r'\s+(?:و(?:متنساش|ماتنساش|لا تنسى|ما تنساش|بعدين|كمان|برضو|لما تصحى|لما تقوم)|متنساش|ماتنساش|لا تنسى|ما تنساش|وبعدين|ثم)\s+',
+    unicode: true,
+  );
+
   static final _clauseStartRegex = RegExp(
     '(?:^|\\s)(?:و)?(${_clauseStartVerbs.map(RegExp.escape).join('|')})(?=\\s|\$)',
     unicode: true,
   );
 
+  static String _normalizeElongation(String input) =>
+      input.replaceAllMapped(_elongationRegex, (m) => m.group(1)!);
+
   /// Splits unpunctuated Arabic sentences like "اقرا كتاب اسمع فيلم وكلم صديق"
+  /// or colloquial chains like "ناااام ولما تصحى كل ومتنساش تتصل بعمار بعد الاكل"
   /// into individual actionable items while stripping leading conjunction "و".
   static List<String> _smartSplitArabic(String rawText) {
-    final rough = rawText
+    final normalized = _normalizeElongation(rawText);
+    final rough = normalized
         .split(_splitPattern)
+        .expand((seg) => seg.split(_transitionRegex))
         .map((e) => e.trim())
         .where((e) => e.isNotEmpty);
 

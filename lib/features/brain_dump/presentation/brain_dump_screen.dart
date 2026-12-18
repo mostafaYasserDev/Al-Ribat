@@ -701,63 +701,62 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
               ),
             ),
           ),
-        Container(
-          decoration: BoxDecoration(
-            color: cardBg,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: dividerColor, width: 0.7),
+        for (var i = 0; i < inbox.length; i++)
+          _InboxCard(
+            key: ValueKey('inbox_${inbox[i].id}'),
+            item: inbox[i],
+            relativeTime: _relativeTime(inbox[i].createdAt),
+            onApprove: () async {
+              final item = inbox[i];
+              final suggestions = SmartTriageService.analyzeOffline(
+                item.rawText,
+                knownProjects: _knownProjectNames(),
+              );
+              if (suggestions.isEmpty) return;
+              await ref.read(brainDumpProvider.notifier).applySuggestions(
+                    suggestions,
+                    removeDumpId: item.id,
+                  );
+              HapticFeedback.mediumImpact();
+              if (!context.mounted) return;
+              appSnack(
+                context,
+                suggestions.length == 1
+                    ? 'تم اعتماد «${suggestions.first.title}» ✓'
+                    : 'تم اعتماد وتوزيع ${suggestions.length} عناصر ✓',
+              );
+            },
+            onTriage: () => _runSmartTriage(
+              inbox[i].rawText,
+              dumpId: inbox[i].id,
+            ),
+            onEdit: (newText) => ref
+                .read(brainDumpProvider.notifier)
+                .updateDump(inbox[i].id, newText),
+            onDelete: () async {
+              final removed = inbox[i];
+              await ref.read(brainDumpProvider.notifier).removeDump(removed.id);
+              if (!context.mounted) return;
+              appSnack(
+                context,
+                'تم حذف العنصر.',
+                actionLabel: 'تراجع',
+                onAction: () =>
+                    ref.read(brainDumpProvider.notifier).restoreDump(removed),
+              );
+            },
           ),
-          clipBehavior: Clip.antiAlias,
-          child: Column(
-            children: [
-              for (var i = 0; i < inbox.length; i++) ...[
-                if (i > 0)
-                  Divider(
-                    height: 0.6,
-                    thickness: 0.6,
-                    indent: 14,
-                    endIndent: 14,
-                    color: dividerColor,
-                  ),
-                _InboxRow(
-                  item: inbox[i],
-                  relativeTime: _relativeTime(inbox[i].createdAt),
-                  onTriage: () => _runSmartTriage(
-                    inbox[i].rawText,
-                    dumpId: inbox[i].id,
-                  ),
-                  onEdit: (newText) => ref
-                      .read(brainDumpProvider.notifier)
-                      .updateDump(inbox[i].id, newText),
-                  onDelete: () async {
-                    final removed = inbox[i];
-                    await ref
-                        .read(brainDumpProvider.notifier)
-                        .removeDump(removed.id);
-                    if (!context.mounted) return;
-                    appSnack(
-                      context,
-                      'تم حذف العنصر.',
-                      actionLabel: 'تراجع',
-                      onAction: () => ref
-                          .read(brainDumpProvider.notifier)
-                          .restoreDump(removed),
-                    );
-                  },
-                ),
-              ],
-            ],
-          ),
-        ),
       ],
     );
   }
 }
 
-class _InboxRow extends StatelessWidget {
-  const _InboxRow({
+class _InboxCard extends StatelessWidget {
+  const _InboxCard({
+    super.key,
     required this.item,
     required this.relativeTime,
+    required this.onApprove,
     required this.onTriage,
     required this.onEdit,
     required this.onDelete,
@@ -765,6 +764,7 @@ class _InboxRow extends StatelessWidget {
 
   final BrainDumpItem item;
   final String relativeTime;
+  final VoidCallback onApprove;
   final VoidCallback onTriage;
   final ValueChanged<String> onEdit;
   final VoidCallback onDelete;
@@ -772,41 +772,80 @@ class _InboxRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    final cardBg = theme.cardTheme.color ??
+        (isDark ? const Color(0xFF111B2E) : Colors.white);
+    final dividerColor = colorScheme.onSurface.withValues(alpha: 0.07);
+    const indigo = Color(0xFF5856D6);
+    const green = Color(0xFF28A745);
+    const red = Color(0xFFFF3B30);
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      decoration: BoxDecoration(
+        color: cardBg,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: colorScheme.onSurface.withValues(alpha: isDark ? 0.09 : 0.07),
+          width: 0.7,
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(
-            child: Builder(
-              builder: (ctx) => GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => showAnchoredPopover<void>(
-                  ctx,
-                  width: 280,
-                  preferAbove: false,
-                  builder: (_) => _EditInboxTextPopover(
-                    initialText: item.rawText,
-                    onSave: onEdit,
-                  ),
+          Builder(
+            builder: (ctx) => InkWell(
+              onTap: () => showAnchoredPopover<void>(
+                ctx,
+                width: 280,
+                preferAbove: false,
+                builder: (_) => _EditInboxTextPopover(
+                  initialText: item.rawText,
+                  onSave: onEdit,
                 ),
-                child: Column(
+              ),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
+                child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      item.rawText,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        height: 1.4,
+                    Container(
+                      width: 32,
+                      height: 32,
+                      decoration: BoxDecoration(
+                        color: indigo.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(9),
+                      ),
+                      child: const Icon(
+                        Icons.sticky_note_2_outlined,
+                        size: 17,
+                        color: indigo,
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      relativeTime,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        fontSize: 11,
-                        color: colorScheme.onSurface.withValues(alpha: 0.48),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            item.rawText,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.w600,
+                              height: 1.4,
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            relativeTime,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              fontSize: 11,
+                              color:
+                                  colorScheme.onSurface.withValues(alpha: 0.48),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
@@ -814,23 +853,88 @@ class _InboxRow extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 8),
-          IconButton.filledTonal(
-            tooltip: 'فرز ذكي',
-            visualDensity: VisualDensity.compact,
-            onPressed: onTriage,
-            icon: const Icon(Icons.auto_awesome_rounded, size: 17),
-          ),
-          IconButton(
-            tooltip: 'حذف',
-            visualDensity: VisualDensity.compact,
-            onPressed: onDelete,
-            style: IconButton.styleFrom(
-              foregroundColor: const Color(0xFFFF3B30),
+          Divider(height: 0.6, thickness: 0.6, color: dividerColor),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: _InboxActionPill(
+                    icon: Icons.check_rounded,
+                    label: 'اعتماد',
+                    color: green,
+                    onTap: onApprove,
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: _InboxActionPill(
+                    icon: Icons.auto_awesome_rounded,
+                    label: 'فرز',
+                    color: indigo,
+                    onTap: onTriage,
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: _InboxActionPill(
+                    icon: Icons.delete_outline_rounded,
+                    label: 'حذف',
+                    color: red,
+                    onTap: onDelete,
+                  ),
+                ),
+              ],
             ),
-            icon: const Icon(Icons.delete_outline_rounded, size: 18),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _InboxActionPill extends StatelessWidget {
+  const _InboxActionPill({
+    required this.icon,
+    required this.label,
+    required this.color,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: color.withValues(alpha: 0.11),
+      borderRadius: BorderRadius.circular(11),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(11),
+        onTap: () {
+          HapticFeedback.selectionClick();
+          onTap();
+        },
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 15.5, color: color),
+              const SizedBox(width: 4),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w800,
+                  color: color,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
