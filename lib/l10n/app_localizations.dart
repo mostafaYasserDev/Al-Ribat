@@ -729,6 +729,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اكتب أي فكرة أو تواصل بلا ترتيب'**
   String get brainDumpSubtitle;
+
+  /// No description provided for @homeRibatAfterPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'رباط ما بعد {prayer}'**
+  String homeRibatAfterPrayer(String prayer);
+
+  /// No description provided for @homeRemainingToPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'{remaining} متبقية حتى أذان {prayer}'**
+  String homeRemainingToPrayer(String remaining, String prayer);
+
+  /// No description provided for @homeFromToPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {from} إلى {to}: '**
+  String homeFromToPrayer(String from, String to);
+
+  /// No description provided for @homeRemainingShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'متبقي {remaining}'**
+  String homeRemainingShort(String remaining);
+
+  /// No description provided for @homePrayerWindowTasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهام صلاة {prayer}'**
+  String homePrayerWindowTasks(String prayer);
+
+  /// No description provided for @homeAddToPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة لـ{prayer}'**
+  String homeAddToPrayer(String prayer);
 }
 
 class _AppLocalizationsDelegate

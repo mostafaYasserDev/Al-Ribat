@@ -190,7 +190,7 @@ class HomeScreenState extends ConsumerState<HomeScreen>
     final isDark = theme.brightness == Brightness.dark;
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         body: scheduleAsync.when(
           skipLoadingOnReload: true,

@@ -133,5 +133,17 @@
   "homeIndependentTasks": "المهام الحرة (طوال اليوم)",
   "homeAllDone": "مكتملة",
   "homeAdd": "إضافة",
-  "brainDumpSubtitle": "اكتب أي فكرة أو تواصل بلا ترتيب"
+  "brainDumpSubtitle": "اكتب أي فكرة أو تواصل بلا ترتيب",
+  "homeRibatAfterPrayer": "رباط ما بعد {prayer}",
+  "@homeRibatAfterPrayer": { "placeholders": { "prayer": { "type": "String" } } },
+  "homeRemainingToPrayer": "{remaining} متبقية حتى أذان {prayer}",
+  "@homeRemainingToPrayer": { "placeholders": { "remaining": { "type": "String" }, "prayer": { "type": "String" } } },
+  "homeFromToPrayer": "من {from} إلى {to}: ",
+  "@homeFromToPrayer": { "placeholders": { "from": { "type": "String" }, "to": { "type": "String" } } },
+  "homeRemainingShort": "متبقي {remaining}",
+  "@homeRemainingShort": { "placeholders": { "remaining": { "type": "String" } } },
+  "homePrayerWindowTasks": "مهام صلاة {prayer}",
+  "@homePrayerWindowTasks": { "placeholders": { "prayer": { "type": "String" } } },
+  "homeAddToPrayer": "إضافة لـ{prayer}",
+  "@homeAddToPrayer": { "placeholders": { "prayer": { "type": "String" } } }
 }

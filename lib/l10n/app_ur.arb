@@ -112,5 +112,11 @@
   "homeIndependentTasks": "آزاد کام (سارا دن)",
   "homeAllDone": "مکمل",
   "homeAdd": "شامل کریں",
-  "brainDumpSubtitle": "کوئی بھی خیال بے ترتیب لکھیں"
+  "brainDumpSubtitle": "کوئی بھی خیال بے ترتیب لکھیں",
+  "homeRibatAfterPrayer": "{prayer} کے بعد",
+  "homeRemainingToPrayer": "{prayer} میں {remaining} باقی",
+  "homeFromToPrayer": "{from} سے {to}: ",
+  "homeRemainingShort": "{remaining} باقی",
+  "homePrayerWindowTasks": "{prayer} کے کام",
+  "homeAddToPrayer": "{prayer} میں شامل کریں"
 }

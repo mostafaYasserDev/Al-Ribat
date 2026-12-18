@@ -80,7 +80,12 @@ class HomePhaseActivitiesSection extends StatelessWidget {
             ),
             const SizedBox(width: 9),
             Text(
-              'مهام صلاة ${selectedPhase.arabicName}',
+              AppLocalizations.of(context).homePrayerWindowTasks(
+                localizedPrayerName(
+                  AppLocalizations.of(context),
+                  selectedPhase,
+                ),
+              ),
               style: theme.textTheme.titleSmall?.copyWith(
                 fontWeight: FontWeight.w800,
               ),
@@ -110,7 +115,14 @@ class HomePhaseActivitiesSection extends StatelessWidget {
                 onAddForPhase(selectedPhase);
               },
               icon: const Icon(Icons.add_rounded, size: 17),
-              label: Text('إضافة لـ${selectedPhase.arabicName}'),
+              label: Text(
+                AppLocalizations.of(context).homeAddToPrayer(
+                  localizedPrayerName(
+                    AppLocalizations.of(context),
+                    selectedPhase,
+                  ),
+                ),
+              ),
               style: TextButton.styleFrom(
                 visualDensity: VisualDensity.compact,
               ),

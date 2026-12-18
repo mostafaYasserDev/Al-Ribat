@@ -112,5 +112,11 @@
   "homeIndependentTasks": "Günlük Serbest Görevler",
   "homeAllDone": "Tamamlandı",
   "homeAdd": "Ekle",
-  "brainDumpSubtitle": "Aklına gelenleri sırasızca yaz"
+  "brainDumpSubtitle": "Aklına gelenleri sırasızca yaz",
+  "homeRibatAfterPrayer": "{prayer} Sonrası",
+  "homeRemainingToPrayer": "{prayer} vaktine {remaining}",
+  "homeFromToPrayer": "{from} - {to}: ",
+  "homeRemainingShort": "{remaining} kaldı",
+  "homePrayerWindowTasks": "{prayer} Görevleri",
+  "homeAddToPrayer": "{prayer} için ekle"
 }

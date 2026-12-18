@@ -112,5 +112,11 @@
   "homeIndependentTasks": "Tugas Bebas (Sepanjang Hari)",
   "homeAllDone": "Selesai",
   "homeAdd": "Tambah",
-  "brainDumpSubtitle": "Tulis pikiran atau tugas apa saja"
+  "brainDumpSubtitle": "Tulis pikiran atau tugas apa saja",
+  "homeRibatAfterPrayer": "Setelah {prayer}",
+  "homeRemainingToPrayer": "{remaining} menuju {prayer}",
+  "homeFromToPrayer": "{from} ke {to}: ",
+  "homeRemainingShort": "Sisa {remaining}",
+  "homePrayerWindowTasks": "Agenda {prayer}",
+  "homeAddToPrayer": "Tambah ke {prayer}"
 }

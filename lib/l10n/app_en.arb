@@ -112,5 +112,11 @@
   "homeIndependentTasks": "Anytime Tasks",
   "homeAllDone": "Done",
   "homeAdd": "Add",
-  "brainDumpSubtitle": "Write any thought or task freely"
+  "brainDumpSubtitle": "Write any thought or task freely",
+  "homeRibatAfterPrayer": "After {prayer}",
+  "homeRemainingToPrayer": "{remaining} until {prayer}",
+  "homeFromToPrayer": "{from} to {to}: ",
+  "homeRemainingShort": "{remaining} left",
+  "homePrayerWindowTasks": "{prayer} Tasks",
+  "homeAddToPrayer": "Add to {prayer}"
 }

@@ -328,4 +328,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get brainDumpSubtitle => 'Notez toute idée sans ordre';
+
+  @override
+  String homeRibatAfterPrayer(String prayer) {
+    return 'Après $prayer';
+  }
+
+  @override
+  String homeRemainingToPrayer(String remaining, String prayer) {
+    return '$remaining avant $prayer';
+  }
+
+  @override
+  String homeFromToPrayer(String from, String to) {
+    return '$from à $to : ';
+  }
+
+  @override
+  String homeRemainingShort(String remaining) {
+    return '$remaining restant';
+  }
+
+  @override
+  String homePrayerWindowTasks(String prayer) {
+    return 'Tâches de $prayer';
+  }
+
+  @override
+  String homeAddToPrayer(String prayer) {
+    return 'Ajouter à $prayer';
+  }
 }

@@ -168,7 +168,12 @@ class HomeDatePill extends StatelessWidget {
                                   const SizedBox(height: 1),
                                   Text(
                                     HijriDate.fromGregorian(selectedDate)
-                                        .formatArabic(numerals: numeralSystem),
+                                        .formatLocalized(
+                                      languageCode:
+                                          Localizations.localeOf(context)
+                                              .languageCode,
+                                      numerals: numeralSystem,
+                                    ),
                                     style: TextStyle(
                                       fontSize: 10.5,
                                       fontWeight: FontWeight.w600,

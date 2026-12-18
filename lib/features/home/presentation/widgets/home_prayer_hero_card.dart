@@ -8,6 +8,29 @@ import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
+
+String localizedPrayerName(AppLocalizations l10n, PrayerPhase phase) =>
+    switch (phase) {
+      PrayerPhase.fajr => l10n.prayerFajr,
+      PrayerPhase.dhuhr => l10n.prayerDhuhr,
+      PrayerPhase.asr => l10n.prayerAsr,
+      PrayerPhase.maghrib => l10n.prayerMaghrib,
+      PrayerPhase.isha => l10n.prayerIsha,
+    };
+
+String formatLocalizedDuration(Duration d, String languageCode) {
+  final isRtlScript = languageCode == 'ar' || languageCode == 'ur';
+  if (isRtlScript) {
+    return ArabicTimeFormatter.formatRemaining(d);
+  }
+  final totalMinutes = d.inMinutes.abs();
+  final hours = totalMinutes ~/ 60;
+  final minutes = totalMinutes.remainder(60);
+  if (hours > 0 && minutes > 0) return '${hours}h ${minutes}m';
+  if (hours > 0) return '${hours}h';
+  return '${minutes}m';
+}
 
 /// Distinct icon & signature color for each prayer phase.
 ({IconData icon, Color color}) prayerPhaseVisual(PrayerPhase phase) {
@@ -25,16 +48,23 @@ import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
   }
 }
 
-String formatPrayerInterval(DateTime start, DateTime end) {
+String formatPrayerInterval(
+  DateTime start,
+  DateTime end, {
+  String languageCode = 'ar',
+}) {
   var diff = end.difference(start);
   if (diff.isNegative) {
     diff += const Duration(days: 1);
   }
   final hours = diff.inHours;
   final minutes = diff.inMinutes.remainder(60);
-  if (hours > 0 && minutes > 0) return '$hoursس $minutesد';
-  if (hours > 0) return '$hoursس';
-  return '$minutesد';
+  final isRtlScript = languageCode == 'ar' || languageCode == 'ur';
+  final hUnit = isRtlScript ? 'س' : 'h';
+  final mUnit = isRtlScript ? 'د' : 'm';
+  if (hours > 0 && minutes > 0) return '$hours$hUnit $minutes$mUnit';
+  if (hours > 0) return '$hours$hUnit';
+  return '$minutes$mUnit';
 }
 
 class HomePrayerHeroCard extends StatelessWidget {
@@ -92,9 +122,12 @@ class HomePrayerHeroCard extends StatelessWidget {
         : 0.0;
 
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final localeTag = Localizations.localeOf(context).toLanguageTag();
+    final langCode = Localizations.localeOf(context).languageCode;
     final light = theme.brightness == Brightness.light;
     final colorScheme = theme.colorScheme;
-    final remainingFormatted = ArabicTimeFormatter.formatRemaining(remaining);
+    final remainingFormatted = formatLocalizedDuration(remaining, langCode);
 
     final gradientColors = light
         ? currentPrayer.phase.lightGradient
@@ -111,8 +144,11 @@ class HomePrayerHeroCard extends StatelessWidget {
         (activeIdx >= 0 && activeIdx < todayPrayers.length - 1)
             ? todayPrayers[activeIdx + 1]
             : schedule.tomorrowFajr;
-    final intervalStr =
-        formatPrayerInterval(activePrayer.time, nextOfActive.time);
+    final intervalStr = formatPrayerInterval(
+      activePrayer.time,
+      nextOfActive.time,
+      languageCode: langCode,
+    );
 
     return RepaintBoundary(
       child: Container(
@@ -165,7 +201,9 @@ class HomePrayerHeroCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'رباط ما بعد ${currentPrayer.phase.arabicName}',
+                        l10n.homeRibatAfterPrayer(
+                          localizedPrayerName(l10n, currentPrayer.phase),
+                        ),
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w800,
@@ -175,8 +213,12 @@ class HomePrayerHeroCard extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         isToday
-                            ? '$remainingFormatted حتى أذان ${nextPrayer.phase.arabicName}'
-                            : 'مواقيت ${DateFormat('EEEE d MMMM', 'ar').format(selectedDate)}',
+                            ? l10n.homeRemainingToPrayer(
+                                remainingFormatted,
+                                localizedPrayerName(l10n, nextPrayer.phase),
+                              )
+                            : DateFormat('EEEE d MMMM', localeTag)
+                                .format(selectedDate),
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
@@ -247,8 +289,10 @@ class HomePrayerHeroCard extends StatelessWidget {
                         TextSpan(
                           children: [
                             TextSpan(
-                              text:
-                                  'من ${activePrayer.phase.arabicName} إلى ${nextOfActive.phase.arabicName}: ',
+                              text: l10n.homeFromToPrayer(
+                                localizedPrayerName(l10n, activePrayer.phase),
+                                localizedPrayerName(l10n, nextOfActive.phase),
+                              ),
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
@@ -269,8 +313,8 @@ class HomePrayerHeroCard extends StatelessWidget {
                             ),
                             TextSpan(
                               text: isToday && selectedPhase == currentPhase
-                                  ? '  •  متبقي $remainingFormatted'
-                                  : '  (حتى ${DateFormat.jm('ar').format(nextOfActive.time)})',
+                                  ? '  •  ${l10n.homeRemainingShort(remainingFormatted)}'
+                                  : '  (${DateFormat.jm(localeTag).format(nextOfActive.time)})',
                               style: TextStyle(
                                 fontSize: 11,
                                 color: light
@@ -378,7 +422,10 @@ class _SlidingPrayerDock extends StatelessWidget {
                             ),
                             const SizedBox(height: 3),
                             Text(
-                              prayer.phase.arabicName,
+                              localizedPrayerName(
+                                AppLocalizations.of(context),
+                                prayer.phase,
+                              ),
                               style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: isSelected || isNow
@@ -410,7 +457,11 @@ class _SlidingPrayerDock extends StatelessWidget {
                                     ),
                                   ),
                                 Text(
-                                  DateFormat('h:mm', 'ar').format(prayer.time),
+                                  DateFormat(
+                                    'h:mm',
+                                    Localizations.localeOf(context)
+                                        .toLanguageTag(),
+                                  ).format(prayer.time),
                                   style: TextStyle(
                                     fontSize: 10,
                                     fontWeight: isSelected

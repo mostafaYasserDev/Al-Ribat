@@ -330,4 +330,34 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get brainDumpSubtitle => 'Tulis pikiran atau tugas apa saja';
+
+  @override
+  String homeRibatAfterPrayer(String prayer) {
+    return 'Setelah $prayer';
+  }
+
+  @override
+  String homeRemainingToPrayer(String remaining, String prayer) {
+    return '$remaining menuju $prayer';
+  }
+
+  @override
+  String homeFromToPrayer(String from, String to) {
+    return '$from ke $to: ';
+  }
+
+  @override
+  String homeRemainingShort(String remaining) {
+    return 'Sisa $remaining';
+  }
+
+  @override
+  String homePrayerWindowTasks(String prayer) {
+    return 'Agenda $prayer';
+  }
+
+  @override
+  String homeAddToPrayer(String prayer) {
+    return 'Tambah ke $prayer';
+  }
 }

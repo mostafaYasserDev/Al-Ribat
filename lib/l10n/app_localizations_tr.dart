@@ -330,4 +330,34 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get brainDumpSubtitle => 'Aklına gelenleri sırasızca yaz';
+
+  @override
+  String homeRibatAfterPrayer(String prayer) {
+    return '$prayer Sonrası';
+  }
+
+  @override
+  String homeRemainingToPrayer(String remaining, String prayer) {
+    return '$prayer vaktine $remaining';
+  }
+
+  @override
+  String homeFromToPrayer(String from, String to) {
+    return '$from - $to: ';
+  }
+
+  @override
+  String homeRemainingShort(String remaining) {
+    return '$remaining kaldı';
+  }
+
+  @override
+  String homePrayerWindowTasks(String prayer) {
+    return '$prayer Görevleri';
+  }
+
+  @override
+  String homeAddToPrayer(String prayer) {
+    return '$prayer için ekle';
+  }
 }

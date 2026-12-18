@@ -76,6 +76,36 @@ class HijriDate {
   String get monthName =>
       (month >= 1 && month <= 12) ? arabicMonthNames[month - 1] : '';
 
+  static const List<String> latinMonthNames = [
+    'Muharram',
+    'Safar',
+    'Rabi al-Awwal',
+    'Rabi al-Thani',
+    'Jumada al-Ula',
+    'Jumada al-Akhirah',
+    'Rajab',
+    'Shaban',
+    'Ramadan',
+    'Shawwal',
+    'Dhu al-Qadah',
+    'Dhu al-Hijjah',
+  ];
+
+  String formatLocalized({
+    required String languageCode,
+    AppNumeralSystem numerals = AppNumeralSystem.western,
+    bool includeYear = true,
+  }) {
+    final isRtlScript = languageCode == 'ar' || languageCode == 'ur';
+    if (isRtlScript) {
+      return formatArabic(numerals: numerals, includeYear: includeYear);
+    }
+    final name = (month >= 1 && month <= 12) ? latinMonthNames[month - 1] : '';
+    final suffix = languageCode == 'fr' ? 'H' : 'AH';
+    final base = includeYear ? '$day $name $year $suffix' : '$day $name';
+    return NumeralFormatter.format(base, numerals);
+  }
+
   String formatArabic({
     AppNumeralSystem numerals = AppNumeralSystem.western,
     bool includeYear = true,

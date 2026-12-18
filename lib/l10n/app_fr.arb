@@ -112,5 +112,11 @@
   "homeIndependentTasks": "Tâches libres",
   "homeAllDone": "Terminé",
   "homeAdd": "Ajouter",
-  "brainDumpSubtitle": "Notez toute idée sans ordre"
+  "brainDumpSubtitle": "Notez toute idée sans ordre",
+  "homeRibatAfterPrayer": "Après {prayer}",
+  "homeRemainingToPrayer": "{remaining} avant {prayer}",
+  "homeFromToPrayer": "{from} à {to} : ",
+  "homeRemainingShort": "{remaining} restant",
+  "homePrayerWindowTasks": "Tâches de {prayer}",
+  "homeAddToPrayer": "Ajouter à {prayer}"
 }
