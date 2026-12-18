@@ -360,4 +360,16 @@ class AppLocalizationsId extends AppLocalizations {
   String homeAddToPrayer(String prayer) {
     return 'Tambah ke $prayer';
   }
+
+  @override
+  String get statsTitle => 'Statistik';
+
+  @override
+  String get focusFullScreen => 'Layar penuh';
+
+  @override
+  String get focusHistory => 'Riwayat sesi';
+
+  @override
+  String get reflectionsNew => 'Catatan baru';
 }

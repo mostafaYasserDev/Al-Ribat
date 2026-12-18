@@ -19,6 +19,7 @@ import 'package:al_ribat/features/ai_assistant/application/ai_providers.dart';
 import 'package:al_ribat/features/brain_dump/application/brain_dump_provider.dart';
 import 'package:al_ribat/features/focus/application/active_focus_notifier.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../../../services/backup/local_auto_backup_service.dart';
 import '../../../../services/backup_export_service.dart';
 import '../../../../services/calendar/google_calendar_sync_service.dart';
@@ -441,15 +442,15 @@ class _SyncBackupSettingsPageState
         ref.watch(settingsProvider).valueOrNull ?? AppSettings.defaults;
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         body: CustomScrollView(
           physics: const BouncingScrollPhysics(
             parent: AlwaysScrollableScrollPhysics(),
           ),
           slivers: [
-            const FrostedSettingsSliverAppBar(
-              title: 'المزامنة والنسخ الاحتياطي',
+            FrostedSettingsSliverAppBar(
+              title: AppLocalizations.of(context).settingsSyncTitle,
             ),
             SliverToBoxAdapter(
               child: StreamBuilder<User?>(

@@ -228,7 +228,7 @@ class _FocusSessionsScreenState extends ConsumerState<FocusSessionsScreen> {
                     padding: const EdgeInsetsDirectional.only(end: 6),
                     child: _HeaderPillButton(
                       icon: Icons.fullscreen_rounded,
-                      tooltip: 'وضع ملء الشاشة',
+                      tooltip: AppLocalizations.of(context).focusFullScreen,
                       onTap: () => FocusFullScreenZen.open(context),
                     ),
                   ),
@@ -236,7 +236,7 @@ class _FocusSessionsScreenState extends ConsumerState<FocusSessionsScreen> {
                   padding: const EdgeInsetsDirectional.only(end: 12),
                   child: _HeaderPillButton(
                     icon: Icons.history_rounded,
-                    tooltip: 'سجل الجلسات السابقة',
+                    tooltip: AppLocalizations.of(context).focusHistory,
                     onTap: () => FocusHistorySheet.show(context),
                   ),
                 ),

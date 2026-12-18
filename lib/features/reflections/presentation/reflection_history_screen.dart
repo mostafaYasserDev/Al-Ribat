@@ -138,7 +138,7 @@ class _ReflectionHistoryScreenState
               sourceColor: theme.colorScheme.primaryContainer,
               sourceRadius: 16,
             ),
-            tooltip: 'خاطرة جديدة',
+            tooltip: AppLocalizations.of(context).reflectionsNew,
             child: const Icon(Icons.add_rounded),
           ),
         ),

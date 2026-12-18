@@ -118,5 +118,9 @@
   "homeFromToPrayer": "{from} سے {to}: ",
   "homeRemainingShort": "{remaining} باقی",
   "homePrayerWindowTasks": "{prayer} کے کام",
-  "homeAddToPrayer": "{prayer} میں شامل کریں"
+  "homeAddToPrayer": "{prayer} میں شامل کریں",
+  "statsTitle": "اعداد و شمار",
+  "focusFullScreen": "فل اسکرین",
+  "focusHistory": "پچھلے سیشن",
+  "reflectionsNew": "نیا تأمل"
 }

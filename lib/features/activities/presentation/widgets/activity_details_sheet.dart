@@ -34,7 +34,7 @@ class ActivityDetailsSheet extends StatelessWidget {
         AppIcons.parseColor(activity.colorHex) ?? colorScheme.primary;
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 10, 20, 30),
         child: Column(

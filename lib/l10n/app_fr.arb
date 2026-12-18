@@ -118,5 +118,9 @@
   "homeFromToPrayer": "{from} à {to} : ",
   "homeRemainingShort": "{remaining} restant",
   "homePrayerWindowTasks": "Tâches de {prayer}",
-  "homeAddToPrayer": "Ajouter à {prayer}"
+  "homeAddToPrayer": "Ajouter à {prayer}",
+  "statsTitle": "Statistiques",
+  "focusFullScreen": "Plein écran",
+  "focusHistory": "Historique des sessions",
+  "reflectionsNew": "Nouvelle note"
 }

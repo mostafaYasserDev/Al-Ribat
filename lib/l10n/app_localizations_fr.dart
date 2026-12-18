@@ -358,4 +358,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String homeAddToPrayer(String prayer) {
     return 'Ajouter à $prayer';
   }
+
+  @override
+  String get statsTitle => 'Statistiques';
+
+  @override
+  String get focusFullScreen => 'Plein écran';
+
+  @override
+  String get focusHistory => 'Historique des sessions';
+
+  @override
+  String get reflectionsNew => 'Nouvelle note';
 }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/ui_feedback.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../widgets/settings_ui_components.dart';
 
 class AboutAppScreen extends StatelessWidget {
@@ -15,14 +16,16 @@ class AboutAppScreen extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         body: CustomScrollView(
           physics: const BouncingScrollPhysics(
             parent: AlwaysScrollableScrollPhysics(),
           ),
           slivers: [
-            const FrostedSettingsSliverAppBar(title: 'عن التطبيق'),
+            FrostedSettingsSliverAppBar(
+              title: AppLocalizations.of(context).settingsAboutTitle,
+            ),
             SliverToBoxAdapter(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -174,7 +177,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         appBar: AppBar(title: const Text('سياسة الخصوصية')),
         body: ListView(
@@ -213,7 +216,7 @@ class TermsOfUseScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         appBar: AppBar(title: const Text('شروط الاستخدام')),
         body: ListView(

@@ -359,4 +359,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String homeAddToPrayer(String prayer) {
     return 'إضافة لـ$prayer';
   }
+
+  @override
+  String get statsTitle => 'الإحصائيات';
+
+  @override
+  String get focusFullScreen => 'وضع ملء الشاشة';
+
+  @override
+  String get focusHistory => 'سجل الجلسات السابقة';
+
+  @override
+  String get reflectionsNew => 'خاطرة جديدة';
 }

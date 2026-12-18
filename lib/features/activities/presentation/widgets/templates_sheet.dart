@@ -251,7 +251,7 @@ class _TemplatesSheetState extends State<TemplatesSheet> {
     final templates = _getFilteredTemplates();
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         backgroundColor: theme.scaffoldBackgroundColor,
         body: SafeArea(

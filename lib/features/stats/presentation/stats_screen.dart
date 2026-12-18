@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/features/projects/presentation/widgets/anchored_popover.dart';
 import 'package:al_ribat/features/reflections/presentation/widgets/apple_morph_route.dart';
 
@@ -158,7 +159,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
           elevation: 0,
           scrolledUnderElevation: 0,
           title: Text(
-            'الإحصائيات',
+            AppLocalizations.of(context).statsTitle,
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w800,
             ),

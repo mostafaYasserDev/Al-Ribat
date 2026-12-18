@@ -10,6 +10,7 @@ import '../../../../application/providers.dart';
 import '../../../../core/errors/error_reporter.dart';
 import '../../../../core/ui_feedback.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../../prayer/data/location_search_service.dart';
 import '../../../prayer/data/prayer_repository_impl.dart';
 import '../../../prayer/domain/location_prayer_defaults.dart';
@@ -258,14 +259,16 @@ class _PrayerLocationSettingsPageState
     final isManual = settings.prayerLocationMode == PrayerLocationMode.manual;
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         body: CustomScrollView(
           physics: const BouncingScrollPhysics(
             parent: AlwaysScrollableScrollPhysics(),
           ),
           slivers: [
-            const FrostedSettingsSliverAppBar(title: 'أوقات الصلاة والموقع'),
+            FrostedSettingsSliverAppBar(
+              title: AppLocalizations.of(context).settingsPrayerLocationTitle,
+            ),
             SliverToBoxAdapter(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -60,14 +60,14 @@ class AiChatBubble extends StatelessWidget {
             : isUser || message.isError
                 ? SelectableText(
                     message.content,
-                    textDirection: TextDirection.rtl,
+                    textDirection: Directionality.of(context),
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: textColor,
                       height: 1.5,
                     ),
                   )
                 : Directionality(
-                    textDirection: TextDirection.rtl,
+                    textDirection: Directionality.of(context),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       mainAxisSize: MainAxisSize.min,

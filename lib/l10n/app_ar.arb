@@ -145,5 +145,9 @@
   "homePrayerWindowTasks": "مهام صلاة {prayer}",
   "@homePrayerWindowTasks": { "placeholders": { "prayer": { "type": "String" } } },
   "homeAddToPrayer": "إضافة لـ{prayer}",
-  "@homeAddToPrayer": { "placeholders": { "prayer": { "type": "String" } } }
+  "@homeAddToPrayer": { "placeholders": { "prayer": { "type": "String" } } },
+  "statsTitle": "الإحصائيات",
+  "focusFullScreen": "وضع ملء الشاشة",
+  "focusHistory": "سجل الجلسات السابقة",
+  "reflectionsNew": "خاطرة جديدة"
 }

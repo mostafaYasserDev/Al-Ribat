@@ -68,7 +68,7 @@ class _ActivityAddProgressSheetState extends State<ActivityAddProgressSheet> {
     final u = act.goalUnit ?? '';
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Padding(
         padding: EdgeInsets.only(
           left: 20,

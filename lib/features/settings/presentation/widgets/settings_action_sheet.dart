@@ -161,7 +161,7 @@ class _AnchoredMenuOverlay<T> extends StatelessWidget {
         theme.colorScheme.onSurface.withValues(alpha: isDark ? 0.1 : 0.08);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Stack(
         children: [
           Positioned(

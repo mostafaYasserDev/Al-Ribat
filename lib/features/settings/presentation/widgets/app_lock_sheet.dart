@@ -32,9 +32,9 @@ Future<bool?> showAppLockSheet(
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
     barrierColor: Colors.transparent,
     transitionDuration: const Duration(milliseconds: 280),
-    pageBuilder: (ctx, _, __) => const Directionality(
-      textDirection: TextDirection.rtl,
-      child: _AppLockDialog(),
+    pageBuilder: (ctx, _, __) => Directionality(
+      textDirection: Directionality.of(ctx),
+      child: const _AppLockDialog(),
     ),
     transitionBuilder: (ctx, animation, _, child) {
       final curved = CurvedAnimation(

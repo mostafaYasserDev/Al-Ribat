@@ -297,7 +297,7 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
         AppIcons.parseColor(_selectedColor) ?? colorScheme.primary;
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         backgroundColor: theme.scaffoldBackgroundColor,
         appBar: AppBar(

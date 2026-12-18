@@ -765,6 +765,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إضافة لـ{prayer}'**
   String homeAddToPrayer(String prayer);
+
+  /// No description provided for @statsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإحصائيات'**
+  String get statsTitle;
+
+  /// No description provided for @focusFullScreen.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع ملء الشاشة'**
+  String get focusFullScreen;
+
+  /// No description provided for @focusHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل الجلسات السابقة'**
+  String get focusHistory;
+
+  /// No description provided for @reflectionsNew.
+  ///
+  /// In ar, this message translates to:
+  /// **'خاطرة جديدة'**
+  String get reflectionsNew;
 }
 
 class _AppLocalizationsDelegate

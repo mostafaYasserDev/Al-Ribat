@@ -359,4 +359,16 @@ class AppLocalizationsUr extends AppLocalizations {
   String homeAddToPrayer(String prayer) {
     return '$prayer میں شامل کریں';
   }
+
+  @override
+  String get statsTitle => 'اعداد و شمار';
+
+  @override
+  String get focusFullScreen => 'فل اسکرین';
+
+  @override
+  String get focusHistory => 'پچھلے سیشن';
+
+  @override
+  String get reflectionsNew => 'نیا تأمل';
 }

@@ -240,7 +240,7 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
         (isDark ? const Color(0xFF111B2E) : Colors.white);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         backgroundColor: theme.scaffoldBackgroundColor,
         appBar: AppBar(

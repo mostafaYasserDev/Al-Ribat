@@ -77,7 +77,7 @@ class _QuotesSettingsPageState extends ConsumerState<QuotesSettingsPage> {
     final isDark = theme.brightness == Brightness.dark;
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         appBar: AppBar(
           title: const Text(

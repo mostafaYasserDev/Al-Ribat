@@ -10,6 +10,7 @@ import '../../../../application/providers.dart';
 import '../../../../core/errors/error_reporter.dart';
 import '../../../../core/ui_feedback.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../../../services/app_permissions.dart';
 import '../widgets/settings_ui_components.dart';
 
@@ -114,15 +115,15 @@ class _NotificationsTimingSettingsPageState
             .round();
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Scaffold(
         body: CustomScrollView(
           physics: const BouncingScrollPhysics(
             parent: AlwaysScrollableScrollPhysics(),
           ),
           slivers: [
-            const FrostedSettingsSliverAppBar(
-              title: 'الإشعارات ومواقيت التركيز',
+            FrostedSettingsSliverAppBar(
+              title: AppLocalizations.of(context).settingsNotificationsTitle,
             ),
             SliverToBoxAdapter(
               child: Column(

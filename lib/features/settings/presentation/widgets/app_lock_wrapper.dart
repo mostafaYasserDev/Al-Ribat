@@ -319,7 +319,7 @@ extension _AppLockWrapperView on _AppLockWrapperState {
         : const [Color(0xFFF3F6F9), Color(0xFFE9F1EE), Color(0xFFF6F8FA)];
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: KeyboardListener(
         focusNode: _keyboardFocusNode,
         autofocus: true,

@@ -360,4 +360,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String homeAddToPrayer(String prayer) {
     return 'Add to $prayer';
   }
+
+  @override
+  String get statsTitle => 'Insights';
+
+  @override
+  String get focusFullScreen => 'Focus full screen';
+
+  @override
+  String get focusHistory => 'Session history';
+
+  @override
+  String get reflectionsNew => 'New note';
 }

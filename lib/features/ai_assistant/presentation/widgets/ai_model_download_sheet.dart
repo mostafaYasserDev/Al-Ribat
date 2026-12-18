@@ -51,7 +51,7 @@ class _ModelDownloadSheet extends ConsumerWidget {
     final ramGb = (spec.requiredRamMb / 1000).toStringAsFixed(1);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Container(
         margin: const EdgeInsets.all(12),
         padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),

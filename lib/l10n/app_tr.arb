@@ -118,5 +118,9 @@
   "homeFromToPrayer": "{from} - {to}: ",
   "homeRemainingShort": "{remaining} kaldı",
   "homePrayerWindowTasks": "{prayer} Görevleri",
-  "homeAddToPrayer": "{prayer} için ekle"
+  "homeAddToPrayer": "{prayer} için ekle",
+  "statsTitle": "İstatistikler",
+  "focusFullScreen": "Tam ekran",
+  "focusHistory": "Geçmiş oturumlar",
+  "reflectionsNew": "Yeni not"
 }

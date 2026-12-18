@@ -558,7 +558,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
                 controller: _inputController,
                 minLines: 1,
                 maxLines: 4,
-                textDirection: TextDirection.rtl,
+                textDirection: Directionality.of(context),
                 textAlign: TextAlign.start,
                 textInputAction: TextInputAction.send,
                 onSubmitted: (_) => _handleSend(),

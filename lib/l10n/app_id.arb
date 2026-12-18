@@ -118,5 +118,9 @@
   "homeFromToPrayer": "{from} ke {to}: ",
   "homeRemainingShort": "Sisa {remaining}",
   "homePrayerWindowTasks": "Agenda {prayer}",
-  "homeAddToPrayer": "Tambah ke {prayer}"
+  "homeAddToPrayer": "Tambah ke {prayer}",
+  "statsTitle": "Statistik",
+  "focusFullScreen": "Layar penuh",
+  "focusHistory": "Riwayat sesi",
+  "reflectionsNew": "Catatan baru"
 }
