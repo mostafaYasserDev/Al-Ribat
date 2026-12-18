@@ -22,6 +22,7 @@ class ActivityActionTile extends StatelessWidget {
     required this.onUpdate,
     required this.onAddProgress,
     this.isInsideGradientCard = false,
+    this.dragHandle,
   });
 
   final ActivityItem activity;
@@ -32,6 +33,7 @@ class ActivityActionTile extends StatelessWidget {
   final Future<void> Function(ActivityItem) onUpdate;
   final Future<void> Function(ActivityItem, String, double) onAddProgress;
   final bool isInsideGradientCard;
+  final Widget? dragHandle;
 
   static String formatProgress(double p) {
     return p == p.toInt() ? p.toInt().toString() : p.toStringAsFixed(1);
@@ -307,135 +309,196 @@ class ActivityActionTile extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final iconColor =
         AppIcons.parseColor(activity.colorHex) ?? colorScheme.primary;
+    final hasProgress = activity.isMeasurable && activity.targetGoal != null;
 
-    return Builder(
-      builder: (tileCtx) => InkWell(
-        onTap: () => _showDetailsPopover(tileCtx, context),
-        borderRadius: BorderRadius.circular(16),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-          child: Row(
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        8,
+        8,
+        dragHandle != null ? 4 : 8,
+        hasProgress ? 8 : 8,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
             children: [
+              if (dragHandle != null) ...[
+                dragHandle!,
+                const SizedBox(width: 2),
+              ],
               InkWell(
                 onTap: () => _handleToggleDoneDirect(context),
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(18),
                 child: Padding(
-                  padding: const EdgeInsets.all(6),
+                  padding: const EdgeInsets.all(4),
                   child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 250),
+                    duration: const Duration(milliseconds: 220),
+                    switchInCurve: Curves.easeOutBack,
                     transitionBuilder: (child, anim) =>
                         ScaleTransition(scale: anim, child: child),
                     child: isDone
                         ? const Icon(
                             Icons.check_circle_rounded,
                             key: ValueKey('done'),
-                            color: Colors.green,
-                            size: 24,
+                            color: Color(0xFF2EB85C),
+                            size: 23,
                           )
                         : (isSkipped
                             ? const Icon(
                                 Icons.skip_next_rounded,
                                 key: ValueKey('skipped'),
-                                color: Colors.orange,
-                                size: 24,
+                                color: Color(0xFFFF9500),
+                                size: 23,
                               )
                             : Icon(
                                 Icons.circle_outlined,
                                 key: const ValueKey('pending'),
-                                color: colorScheme.outline,
-                                size: 24,
+                                color:
+                                    colorScheme.outline.withValues(alpha: 0.72),
+                                size: 23,
                               )),
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               if (activity.iconName != null) ...[
                 Container(
-                  width: 34,
-                  height: 34,
+                  width: 30,
+                  height: 30,
                   decoration: BoxDecoration(
-                    color: iconColor.withValues(alpha: 0.15),
-                    shape: BoxShape.circle,
+                    color: iconColor.withValues(
+                      alpha: isDone ? 0.09 : 0.14,
+                    ),
+                    borderRadius: BorderRadius.circular(9),
                   ),
                   child: Icon(
                     AppIcons.getIconData(activity.iconName),
-                    size: 18,
-                    color: iconColor,
+                    size: 16,
+                    color:
+                        isDone ? iconColor.withValues(alpha: 0.65) : iconColor,
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 9),
               ],
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    AnimatedDefaultTextStyle(
-                      duration: const Duration(milliseconds: 200),
-                      style: (theme.textTheme.titleMedium ?? const TextStyle())
-                          .copyWith(
-                        fontWeight: FontWeight.w600,
-                        decoration: (isDone || isSkipped)
-                            ? TextDecoration.lineThrough
-                            : null,
-                        decorationColor: isSkipped
-                            ? Colors.orange
-                            : (isDone
-                                ? (theme.brightness == Brightness.light
-                                    ? const Color(0xFF374151)
-                                    : const Color(0xFFD1D5DB))
-                                : null),
-                        decorationThickness: 2.3,
-                        color: isSkipped
-                            ? Colors.orange
-                            : (isDone
-                                ? colorScheme.onSurface.withValues(alpha: 0.52)
-                                : (titleColor ?? colorScheme.onSurface)),
-                      ),
-                      child: Text(activity.title),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: AnimatedDefaultTextStyle(
+                            duration: const Duration(milliseconds: 200),
+                            style: (theme.textTheme.bodyMedium ??
+                                    const TextStyle())
+                                .copyWith(
+                              fontSize: 14.5,
+                              fontWeight:
+                                  isDone ? FontWeight.w600 : FontWeight.w700,
+                              decoration: (isDone || isSkipped)
+                                  ? TextDecoration.lineThrough
+                                  : null,
+                              decorationColor: isSkipped
+                                  ? const Color(0xFFFF9500)
+                                  : (isDone
+                                      ? colorScheme.onSurface
+                                          .withValues(alpha: 0.36)
+                                      : null),
+                              decorationThickness: 1.5,
+                              color: isSkipped
+                                  ? const Color(0xFFFF9500)
+                                  : (isDone
+                                      ? colorScheme.onSurface
+                                          .withValues(alpha: 0.56)
+                                      : (titleColor ?? colorScheme.onSurface)),
+                            ),
+                            child: Text(
+                              activity.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ),
+                        if (isDone) ...[
+                          const SizedBox(width: 6),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 1.5,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF34C759)
+                                  .withValues(alpha: 0.14),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: const Text(
+                              'أُنجزت',
+                              style: TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFF28A745),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 1),
                     Text(
                       _buildSubtitle(context),
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: isInsideGradientCard &&
-                                theme.brightness != Brightness.light
-                            ? const Color(0xFFD0D7DE)
-                            : colorScheme.onSurfaceVariant,
+                        color: isDone
+                            ? colorScheme.onSurface.withValues(alpha: 0.42)
+                            : (isInsideGradientCard &&
+                                    theme.brightness != Brightness.light
+                                ? const Color(0xFFD0D7DE)
+                                : colorScheme.onSurfaceVariant),
                         fontSize: 11,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    if (activity.isMeasurable &&
-                        activity.targetGoal != null) ...[
-                      const SizedBox(height: 6),
-                      _buildProgressBar(context),
-                    ],
                   ],
                 ),
               ),
-              if (activity.isMeasurable)
-                IconButton(
-                  icon: const Icon(Icons.add_circle_outline, size: 22),
-                  tooltip: 'إضافة تقدم',
-                  color: colorScheme.primary,
-                  onPressed: () => _showAddProgressDialog(context),
+              if (activity.isMeasurable) ...[
+                const SizedBox(width: 6),
+                Material(
+                  color: colorScheme.primary.withValues(alpha: 0.12),
+                  shape: const CircleBorder(),
+                  child: InkWell(
+                    customBorder: const CircleBorder(),
+                    onTap: () {
+                      HapticFeedback.lightImpact();
+                      _showAddProgressDialog(context);
+                    },
+                    child: SizedBox(
+                      width: 28,
+                      height: 28,
+                      child: Icon(
+                        Icons.add_rounded,
+                        size: 17,
+                        color: colorScheme.primary,
+                      ),
+                    ),
+                  ),
                 ),
+              ],
+              const SizedBox(width: 2),
               Builder(
                 builder: (moreCtx) => GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTap: () {
-                    _showDetailsPopover(moreCtx, context);
-                  },
+                  onTap: () => _showDetailsPopover(moreCtx, context),
                   child: SizedBox(
-                    width: 32,
-                    height: 32,
+                    width: 30,
+                    height: 30,
                     child: Center(
                       child: Icon(
                         Icons.more_horiz_rounded,
                         size: 19,
-                        color: colorScheme.onSurface.withValues(alpha: 0.5),
+                        color: colorScheme.onSurface.withValues(alpha: 0.48),
                       ),
                     ),
                   ),
@@ -443,7 +506,14 @@ class ActivityActionTile extends StatelessWidget {
               ),
             ],
           ),
-        ),
+          if (hasProgress) ...[
+            const SizedBox(height: 7),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+              child: _buildProgressBar(context),
+            ),
+          ],
+        ],
       ),
     );
   }
@@ -453,6 +523,8 @@ class ActivityActionTile extends StatelessWidget {
     final target = activity.targetGoal!;
     final progress = (current / target).clamp(0.0, 1.0);
     final isComplete = current >= target;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
 
     return Row(
       children: [
@@ -461,23 +533,24 @@ class ActivityActionTile extends StatelessWidget {
             borderRadius: BorderRadius.circular(4),
             child: LinearProgressIndicator(
               value: progress,
-              minHeight: 6,
-              backgroundColor: Colors.grey.withValues(alpha: 0.2),
+              minHeight: 4.5,
+              backgroundColor: colorScheme.onSurface.withValues(alpha: 0.08),
               valueColor: AlwaysStoppedAnimation<Color>(
-                isComplete ? Colors.green : Theme.of(context).primaryColor,
+                isComplete ? const Color(0xFF2EB85C) : colorScheme.primary,
               ),
             ),
           ),
         ),
         const SizedBox(width: 8),
         Text(
-          '${formatProgress(current)}/${formatProgress(target)} ${activity.goalUnit ?? ""}',
+          '${formatProgress(current)}/${formatProgress(target)} ${activity.goalUnit ?? ""}'
+              .trim(),
           style: TextStyle(
-            fontSize: 10,
+            fontSize: 10.5,
             color: isComplete
-                ? Colors.green
-                : Theme.of(context).colorScheme.outline,
-            fontWeight: FontWeight.bold,
+                ? const Color(0xFF2EB85C)
+                : colorScheme.onSurface.withValues(alpha: 0.56),
+            fontWeight: FontWeight.w700,
           ),
         ),
       ],
@@ -497,30 +570,31 @@ class ActivityActionTile extends StatelessWidget {
     Color borderColor;
 
     if (isDone) {
-      titleColor = light ? const Color(0xFF8A9590) : const Color(0xFFB8C4D4);
-      bgColor = light ? const Color(0xFFF0FDF4) : const Color(0xFF0D2416);
-      borderColor = Colors.green.withValues(alpha: 0.25);
+      titleColor = light ? const Color(0xFF6B7872) : const Color(0xFFA9B7C7);
+      bgColor = light ? const Color(0xFFF3FAF5) : const Color(0xFF0E2118);
+      borderColor = const Color(0xFF34C759).withValues(alpha: 0.22);
     } else if (isSkipped) {
-      titleColor = Colors.orange;
-      bgColor = light ? const Color(0xFFFFFBEB) : const Color(0xFF261D0C);
-      borderColor = Colors.orange.withValues(alpha: 0.3);
+      titleColor = const Color(0xFFFF9500);
+      bgColor = light ? const Color(0xFFFFFBF2) : const Color(0xFF261D0C);
+      borderColor = const Color(0xFFFF9500).withValues(alpha: 0.26);
     } else if (isInsideGradientCard && !light) {
       titleColor = const Color(0xFFF2F6FC);
       bgColor = Colors.black.withValues(alpha: 0.25);
       borderColor = Colors.white12;
     } else {
-      bgColor = colorScheme.surfaceContainerHighest
-          .withValues(alpha: light ? 0.45 : 0.25);
-      borderColor = colorScheme.outlineVariant.withValues(alpha: 0.35);
+      bgColor = theme.cardTheme.color ??
+          (light ? Colors.white : const Color(0xFF152036));
+      borderColor =
+          colorScheme.onSurface.withValues(alpha: light ? 0.08 : 0.09);
     }
 
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
+      duration: const Duration(milliseconds: 240),
+      curve: Curves.easeOutCubic,
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: borderColor),
+        borderRadius: BorderRadius.circular(15),
+        border: Border.all(color: borderColor, width: 0.7),
       ),
       child: _buildCardContent(context, titleColor, isDone, isSkipped),
     );

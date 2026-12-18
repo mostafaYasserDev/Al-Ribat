@@ -546,4 +546,3 @@ class _EditTitlePopoverBodyState extends State<_EditTitlePopoverBody> {
     );
   }
 }
-

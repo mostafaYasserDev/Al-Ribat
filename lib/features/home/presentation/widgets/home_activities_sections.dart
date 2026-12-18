@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,13 +30,14 @@ class HomePhaseActivitiesSection extends StatelessWidget {
   final PrayerPhase selectedPhase;
   final ValueChanged<PrayerPhase> onAddForPhase;
 
-  Widget _buildTile(ActivityItem act) {
+  Widget _buildTile(ActivityItem act, {Widget? dragHandle}) {
     return RepaintBoundary(
       child: Padding(
         padding: const EdgeInsets.only(bottom: 7),
         child: ActivityActionTile(
           activity: act,
           dateStr: todayStr,
+          dragHandle: dragHandle,
           onToggleDone: (a, d) =>
               ref.read(activitiesProvider.notifier).toggleDone(a, d),
           onAddProgress: (a, d, val) =>
@@ -136,33 +139,18 @@ class HomePhaseActivitiesSection extends StatelessWidget {
                         'أضف ورداً أو سنة أو مهمة بعد أو قبل الصلاة لتنظيم وقتك.',
                     onAdd: () => onAddForPhase(selectedPhase),
                   )
-                : ReorderableListView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    buildDefaultDragHandles: false,
-                    proxyDecorator: (child, index, animation) => Material(
-                      color: Colors.transparent,
-                      elevation: 4,
-                      borderRadius: BorderRadius.circular(16),
-                      child: child,
-                    ),
-                    itemCount: phaseActs.length,
-                    onReorderItem: (oldIndex, newIndex) {
-                      HapticFeedback.selectionClick();
+                : _LiveReorderableActivitiesList(
+                    items: phaseActs,
+                    todayStr: todayStr,
+                    onReorder: (oldIndex, newIndex) {
                       ref.read(activitiesProvider.notifier).reorder(
                             phaseActs[oldIndex],
                             newIndex,
                             phaseActs,
                           );
                     },
-                    itemBuilder: (context, index) {
-                      final act = phaseActs[index];
-                      return FastReorderableDragListener(
-                        key: ValueKey(act.id),
-                        index: index,
-                        child: _buildTile(act),
-                      );
-                    },
+                    tileBuilder: (act, dragHandle) =>
+                        _buildTile(act, dragHandle: dragHandle),
                   ),
           ),
         ),
@@ -263,13 +251,14 @@ class HomeIndependentActivitiesSection extends StatelessWidget {
   final String todayStr;
   final VoidCallback onAddIndependent;
 
-  Widget _buildTile(ActivityItem act) {
+  Widget _buildTile(ActivityItem act, {Widget? dragHandle}) {
     return RepaintBoundary(
       child: Padding(
         padding: const EdgeInsets.only(bottom: 7),
         child: ActivityActionTile(
           activity: act,
           dateStr: todayStr,
+          dragHandle: dragHandle,
           onToggleDone: (a, d) =>
               ref.read(activitiesProvider.notifier).toggleDone(a, d),
           onAddProgress: (a, d, val) =>
@@ -358,36 +347,166 @@ class HomeIndependentActivitiesSection extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          ReorderableListView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            buildDefaultDragHandles: false,
-            proxyDecorator: (child, index, animation) => Material(
-              color: Colors.transparent,
-              elevation: 4,
-              borderRadius: BorderRadius.circular(16),
-              child: child,
-            ),
-            itemCount: indActs.length,
-            onReorderItem: (oldIndex, newIndex) {
-              HapticFeedback.selectionClick();
+          _LiveReorderableActivitiesList(
+            items: indActs,
+            todayStr: todayStr,
+            onReorder: (oldIndex, newIndex) {
               ref.read(activitiesProvider.notifier).reorder(
                     indActs[oldIndex],
                     newIndex,
                     indActs,
                   );
             },
-            itemBuilder: (context, index) {
-              final act = indActs[index];
-              return FastReorderableDragListener(
-                key: ValueKey(act.id),
-                index: index,
-                child: _buildTile(act),
-              );
-            },
+            tileBuilder: (act, dragHandle) =>
+                _buildTile(act, dragHandle: dragHandle),
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Reorderable activity list with subtle drag handles, tactile lift proxy,
+/// and organic continuous iOS-style jiggle animation while dragging.
+class _LiveReorderableActivitiesList extends StatefulWidget {
+  const _LiveReorderableActivitiesList({
+    required this.items,
+    required this.todayStr,
+    required this.onReorder,
+    required this.tileBuilder,
+  });
+
+  final List<ActivityItem> items;
+  final String todayStr;
+  final void Function(int oldIndex, int newIndex) onReorder;
+  final Widget Function(ActivityItem act, Widget? dragHandle) tileBuilder;
+
+  @override
+  State<_LiveReorderableActivitiesList> createState() =>
+      _LiveReorderableActivitiesListState();
+}
+
+class _LiveReorderableActivitiesListState
+    extends State<_LiveReorderableActivitiesList>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _jiggleCtrl;
+  bool _isReordering = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _jiggleCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 280),
+    );
+  }
+
+  @override
+  void dispose() {
+    _jiggleCtrl.dispose();
+    super.dispose();
+  }
+
+  void _setReordering(bool active) {
+    if (_isReordering == active) return;
+    setState(() => _isReordering = active);
+    if (active) {
+      HapticFeedback.mediumImpact();
+      _jiggleCtrl.repeat(reverse: true);
+    } else {
+      HapticFeedback.selectionClick();
+      _jiggleCtrl
+        ..stop()
+        ..animateTo(0, duration: const Duration(milliseconds: 140));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final canReorder = widget.items.length > 1;
+
+    return ReorderableListView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      buildDefaultDragHandles: false,
+      onReorderStart: (_) => _setReordering(true),
+      onReorderEnd: (_) => _setReordering(false),
+      proxyDecorator: (child, index, animation) {
+        return AnimatedBuilder(
+          animation: animation,
+          builder: (ctx, c) {
+            final t = Curves.easeOutCubic.transform(animation.value);
+            final scale = 1.0 + (0.035 * t);
+            return Transform.scale(
+              scale: scale,
+              child: Opacity(
+                opacity: 0.96,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(15),
+                    boxShadow: [
+                      BoxShadow(
+                        color: colorScheme.primary.withValues(alpha: 0.22 * t),
+                        blurRadius: 18 * t,
+                        offset: Offset(0, 8 * t),
+                      ),
+                    ],
+                  ),
+                  child: c,
+                ),
+              ),
+            );
+          },
+          child: child,
+        );
+      },
+      itemCount: widget.items.length,
+      onReorderItem: widget.onReorder,
+      itemBuilder: (context, index) {
+        final act = widget.items[index];
+        final isDone = act.isDoneOn(widget.todayStr);
+        final handle = canReorder
+            ? ReorderableDragStartListener(
+                index: index,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 2,
+                    vertical: 6,
+                  ),
+                  child: Icon(
+                    Icons.drag_indicator_rounded,
+                    size: 16,
+                    color: colorScheme.onSurface.withValues(
+                      alpha: _isReordering ? 0.52 : (isDone ? 0.16 : 0.26),
+                    ),
+                  ),
+                ),
+              )
+            : null;
+
+        final phase = (index.isEven ? 1.0 : -1.0);
+        return FastReorderableDragListener(
+          key: ValueKey(act.id),
+          index: index,
+          enabled: canReorder,
+          delay: const Duration(milliseconds: 220),
+          child: AnimatedBuilder(
+            animation: _jiggleCtrl,
+            builder: (ctx, child) {
+              if (!_isReordering && _jiggleCtrl.value == 0) return child!;
+              final angle =
+                  math.sin(_jiggleCtrl.value * math.pi) * 0.009 * phase;
+              return Transform.rotate(
+                angle: angle,
+                child: child,
+              );
+            },
+            child: widget.tileBuilder(act, handle),
+          ),
+        );
+      },
     );
   }
 }

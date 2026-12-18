@@ -413,7 +413,8 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
                   children: [
                     Expanded(
                       child: OutlinedButton.icon(
-                        onPressed: hasText && !_analyzing ? _saveForLater : null,
+                        onPressed:
+                            hasText && !_analyzing ? _saveForLater : null,
                         icon: const Icon(Icons.inbox_rounded, size: 17),
                         label: const Text(
                           'حفظ للصندوق',
@@ -834,4 +835,3 @@ class _EditInboxTextPopoverState extends State<_EditInboxTextPopover> {
     );
   }
 }
-
