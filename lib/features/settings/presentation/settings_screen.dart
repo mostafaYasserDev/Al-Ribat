@@ -15,6 +15,7 @@ import 'pages/prayer_location_settings_page.dart';
 import 'pages/quotes_settings_page.dart';
 import 'pages/sync_backup_settings_page.dart';
 import 'widgets/app_lock_sheet.dart';
+import 'widgets/appearance_typography_sheet.dart';
 import 'widgets/settings_ui_components.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -135,6 +136,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                                     );
                               },
                             ),
+                          ),
+                          SettingsNavTile(
+                            icon: Icons.text_fields_rounded,
+                            iconColor: const Color(0xFF0A84FF),
+                            title: 'الخطوط والمظهر والتاريخ',
+                            subtitle:
+                                '${settings.fontFamily == AppFontFamily.custom ? (settings.customFontName ?? 'خط مخصص') : settings.fontFamily.arabicLabel} • ${settings.textScale.arabicLabel} • ${settings.numeralSystem.arabicLabel}',
+                            onTap: () =>
+                                AppearanceTypographySheet.open(context),
                           ),
                           SettingsNavTile(
                             icon: Icons.format_quote_rounded,

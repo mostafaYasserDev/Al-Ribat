@@ -14,6 +14,7 @@ import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/home/domain/day_state.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/features/stats/presentation/stats_screen.dart';
 import '../../ai_assistant/presentation/ai_chat_screen.dart';
 import '../../brain_dump/application/brain_dump_provider.dart';
@@ -379,6 +380,16 @@ class HomeScreenState extends ConsumerState<HomeScreen>
                       children: [
                         HomeDatePill(
                           selectedDate: selectedDate,
+                          showHijriDate: ref
+                                  .watch(settingsProvider)
+                                  .valueOrNull
+                                  ?.showHijriDate ??
+                              true,
+                          numeralSystem: ref
+                                  .watch(settingsProvider)
+                                  .valueOrNull
+                                  ?.numeralSystem ??
+                              AppNumeralSystem.western,
                           onPreviousDay: () {
                             ref.read(selectedDateProvider.notifier).state =
                                 DateTime(

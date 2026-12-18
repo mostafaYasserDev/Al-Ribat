@@ -32,6 +32,12 @@ class AppSettingsModel extends AppSettings {
     super.quoteDisplayMode = QuoteDisplayMode.rotating,
     super.pinnedQuote,
     super.showHomeQuoteBanner = false,
+    super.fontFamily = AppFontFamily.tajawal,
+    super.customFontPath,
+    super.customFontName,
+    super.textScale = AppTextScale.normal,
+    super.numeralSystem = AppNumeralSystem.western,
+    super.showHijriDate = true,
   });
 
   factory AppSettingsModel.fromEntity(AppSettings settings) {
@@ -56,6 +62,12 @@ class AppSettingsModel extends AppSettings {
       quoteDisplayMode: settings.quoteDisplayMode,
       pinnedQuote: settings.pinnedQuote,
       showHomeQuoteBanner: settings.showHomeQuoteBanner,
+      fontFamily: settings.fontFamily,
+      customFontPath: settings.customFontPath,
+      customFontName: settings.customFontName,
+      textScale: settings.textScale,
+      numeralSystem: settings.numeralSystem,
+      showHijriDate: settings.showHijriDate,
     );
   }
 
@@ -116,6 +128,24 @@ class AppSettingsModel extends AppSettings {
       pinnedQuote: json['pinnedQuote'] as String?,
       showHomeQuoteBanner:
           json['showHomeQuoteBanner'] as bool? ?? defaults.showHomeQuoteBanner,
+      fontFamily: _parseEnum(
+        AppFontFamily.values,
+        json['fontFamily'] as String?,
+        defaults.fontFamily,
+      ),
+      customFontPath: json['customFontPath'] as String?,
+      customFontName: json['customFontName'] as String?,
+      textScale: _parseEnum(
+        AppTextScale.values,
+        json['textScale'] as String?,
+        defaults.textScale,
+      ),
+      numeralSystem: _parseEnum(
+        AppNumeralSystem.values,
+        json['numeralSystem'] as String?,
+        defaults.numeralSystem,
+      ),
+      showHijriDate: json['showHijriDate'] as bool? ?? defaults.showHijriDate,
     );
   }
 
@@ -141,6 +171,12 @@ class AppSettingsModel extends AppSettings {
       'quoteDisplayMode': quoteDisplayMode.name,
       'pinnedQuote': pinnedQuote,
       'showHomeQuoteBanner': showHomeQuoteBanner,
+      'fontFamily': fontFamily.name,
+      'customFontPath': customFontPath,
+      'customFontName': customFontName,
+      'textScale': textScale.name,
+      'numeralSystem': numeralSystem.name,
+      'showHijriDate': showHijriDate,
     });
   }
 }

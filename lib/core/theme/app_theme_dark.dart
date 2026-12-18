@@ -1,27 +1,25 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
-ThemeData buildDarkTheme() {
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'app_typography.dart';
+
+ThemeData buildDarkTheme({
+  AppFontFamily fontFamily = AppFontFamily.tajawal,
+  String? customFontPath,
+}) {
   const base = Color(0xFF0D1321);
   const accent = Color(0xFF76C893);
   const card = Color(0xFF111B2E);
   final baseText =
       ThemeData(brightness: Brightness.dark, useMaterial3: true).textTheme;
-  final textTheme = Platform.environment.containsKey('FLUTTER_TEST')
-      ? baseText
-      : GoogleFonts.tajawalTextTheme(baseText).copyWith(
-          titleLarge:
-              GoogleFonts.tajawal(fontSize: 22, fontWeight: FontWeight.w700),
-          titleMedium:
-              GoogleFonts.tajawal(fontSize: 17, fontWeight: FontWeight.w600),
-          titleSmall:
-              GoogleFonts.tajawal(fontSize: 15, fontWeight: FontWeight.w600),
-          bodyLarge: GoogleFonts.tajawal(fontSize: 16, height: 1.45),
-          bodyMedium: GoogleFonts.tajawal(fontSize: 15, height: 1.45),
-          bodySmall: GoogleFonts.tajawal(fontSize: 13, height: 1.35),
-        );
+  final textTheme = AppTypography.buildTextTheme(
+    base: baseText,
+    fontFamily: fontFamily,
+    bodyColor: const Color(0xFFE8ECF0),
+    displayColor: const Color(0xFFE8ECF0),
+    titleColor: const Color(0xFFF3F6F9),
+    customFontPath: customFontPath,
+  );
   return ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,

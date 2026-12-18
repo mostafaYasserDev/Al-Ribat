@@ -15,6 +15,36 @@ enum PrayerLocationMode { automatic, manual }
 
 enum QuoteDisplayMode { rotating, pinned }
 
+enum AppFontFamily {
+  tajawal('تجوّل'),
+  cairo('كايرو'),
+  ibmPlexSansArabic('IBM Plex Arabic'),
+  thmanyah('ثمانية'),
+  custom('خط مخصص');
+
+  const AppFontFamily(this.arabicLabel);
+  final String arabicLabel;
+}
+
+enum AppTextScale {
+  compact('صغير', 0.90),
+  normal('عادي', 1.00),
+  comfortable('مريح', 1.10),
+  large('كبير', 1.20);
+
+  const AppTextScale(this.arabicLabel, this.factor);
+  final String arabicLabel;
+  final double factor;
+}
+
+enum AppNumeralSystem {
+  western('123 غربية'),
+  arabicIndic('١٢٣ مشرقية');
+
+  const AppNumeralSystem(this.arabicLabel);
+  final String arabicLabel;
+}
+
 class AppSettings {
   const AppSettings({
     required this.themeMode,
@@ -37,6 +67,12 @@ class AppSettings {
     this.quoteDisplayMode = QuoteDisplayMode.rotating,
     this.pinnedQuote,
     this.showHomeQuoteBanner = false,
+    this.fontFamily = AppFontFamily.tajawal,
+    this.customFontPath,
+    this.customFontName,
+    this.textScale = AppTextScale.normal,
+    this.numeralSystem = AppNumeralSystem.western,
+    this.showHijriDate = true,
   });
 
   final AppThemeMode themeMode;
@@ -62,6 +98,12 @@ class AppSettings {
   final QuoteDisplayMode quoteDisplayMode;
   final String? pinnedQuote;
   final bool showHomeQuoteBanner;
+  final AppFontFamily fontFamily;
+  final String? customFontPath;
+  final String? customFontName;
+  final AppTextScale textScale;
+  final AppNumeralSystem numeralSystem;
+  final bool showHijriDate;
 
   AppSettings copyWith({
     AppThemeMode? themeMode,
@@ -87,6 +129,13 @@ class AppSettings {
     String? pinnedQuote,
     bool clearPinnedQuote = false,
     bool? showHomeQuoteBanner,
+    AppFontFamily? fontFamily,
+    String? customFontPath,
+    String? customFontName,
+    bool clearCustomFont = false,
+    AppTextScale? textScale,
+    AppNumeralSystem? numeralSystem,
+    bool? showHijriDate,
   }) {
     return AppSettings(
       themeMode: themeMode ?? this.themeMode,
@@ -119,6 +168,14 @@ class AppSettings {
       quoteDisplayMode: quoteDisplayMode ?? this.quoteDisplayMode,
       pinnedQuote: clearPinnedQuote ? null : (pinnedQuote ?? this.pinnedQuote),
       showHomeQuoteBanner: showHomeQuoteBanner ?? this.showHomeQuoteBanner,
+      fontFamily: fontFamily ?? this.fontFamily,
+      customFontPath:
+          clearCustomFont ? null : (customFontPath ?? this.customFontPath),
+      customFontName:
+          clearCustomFont ? null : (customFontName ?? this.customFontName),
+      textScale: textScale ?? this.textScale,
+      numeralSystem: numeralSystem ?? this.numeralSystem,
+      showHijriDate: showHijriDate ?? this.showHijriDate,
     );
   }
 
@@ -143,5 +200,11 @@ class AppSettings {
     quoteDisplayMode: QuoteDisplayMode.rotating,
     pinnedQuote: null,
     showHomeQuoteBanner: false,
+    fontFamily: AppFontFamily.tajawal,
+    customFontPath: null,
+    customFontName: null,
+    textScale: AppTextScale.normal,
+    numeralSystem: AppNumeralSystem.western,
+    showHijriDate: true,
   );
 }

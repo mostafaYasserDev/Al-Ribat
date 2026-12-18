@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
+import 'package:al_ribat/core/utils/hijri_date.dart';
+import 'package:al_ribat/core/utils/numeral_formatter.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
+
 /// Telegram/Apple-style animated date capsule pill with clear visual
 /// distinction between Past, Today, and Future dates.
 class HomeDatePill extends StatelessWidget {
@@ -12,6 +16,8 @@ class HomeDatePill extends StatelessWidget {
     required this.onNextDay,
     required this.onPickDate,
     this.onReturnToToday,
+    this.showHijriDate = true,
+    this.numeralSystem = AppNumeralSystem.western,
   });
 
   final DateTime selectedDate;
@@ -19,6 +25,8 @@ class HomeDatePill extends StatelessWidget {
   final VoidCallback onNextDay;
   final void Function(BuildContext anchorContext) onPickDate;
   final VoidCallback? onReturnToToday;
+  final bool showHijriDate;
+  final AppNumeralSystem numeralSystem;
 
   @override
   Widget build(BuildContext context) {
@@ -133,16 +141,37 @@ class HomeDatePill extends StatelessWidget {
                                 child: child,
                               ),
                             ),
-                            child: Text(
-                              DateFormat('EEEE · d MMMM yyyy', 'ar')
-                                  .format(selectedDate),
+                            child: Column(
                               key: ValueKey(
-                                '${selectedDate.year}-${selectedDate.month}-${selectedDate.day}',
+                                '${selectedDate.year}-${selectedDate.month}-${selectedDate.day}-${numeralSystem.name}-$showHijriDate',
                               ),
-                              style: theme.textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w700,
-                                fontSize: 13.5,
-                              ),
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  NumeralFormatter.format(
+                                    DateFormat('EEEE · d MMMM yyyy', 'ar')
+                                        .format(selectedDate),
+                                    numeralSystem,
+                                  ),
+                                  style: theme.textTheme.titleSmall?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 13.5,
+                                  ),
+                                ),
+                                if (showHijriDate) ...[
+                                  const SizedBox(height: 1),
+                                  Text(
+                                    HijriDate.fromGregorian(selectedDate)
+                                        .formatArabic(numerals: numeralSystem),
+                                    style: TextStyle(
+                                      fontSize: 10.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: colorScheme.onSurface
+                                          .withValues(alpha: 0.56),
+                                    ),
+                                  ),
+                                ],
+                              ],
                             ),
                           ),
                         ],
