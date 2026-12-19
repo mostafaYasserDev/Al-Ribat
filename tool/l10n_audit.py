@@ -25,7 +25,7 @@ ALLOWLIST_FILES = {
     "lib/features/activities/presentation/widgets/activity_templates_catalog.dart",
     "lib/features/activities/presentation/widgets/activity_templates_l10n.dart",
     "lib/features/activities/presentation/widgets/templates_sheet.dart",
-    "lib/features/projects/presentation/widgets/project_templates_sheet.dart",
+    "lib/features/projects/presentation/widgets/project_templates_catalog.dart",
     "lib/core/widgets/icon_color_picker.dart",
     # Internal AI prompt / context builders
     "lib/features/ai_assistant/domain/ai_context_snapshot.dart",
