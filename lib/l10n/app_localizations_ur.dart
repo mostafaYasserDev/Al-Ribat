@@ -1655,4 +1655,181 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get wordAfter => 'بعد';
+
+  @override
+  String projectRenamedSnack(Object name) {
+    return 'منصوبے کا نام «$name» رکھ دیا گیا۔';
+  }
+
+  @override
+  String get projectNotFound => 'منصوبہ موجود نہیں یا حذف ہو چکا ہے۔';
+
+  @override
+  String get projectAddExistingTasks => 'موجودہ کام شامل کریں';
+
+  @override
+  String get projectDeleteMenuLabel => 'منصوبہ حذف کریں';
+
+  @override
+  String get projectEmptyGroupsTitle => 'اس منصوبے میں ابھی کوئی گروپ نہیں';
+
+  @override
+  String get projectEmptyGroupsSub =>
+      'کام ترتیب دینے کے لیے پہلا گروپ شامل کریں';
+
+  @override
+  String get projectGeneralTasks => 'عمومی کام';
+
+  @override
+  String get projectGeneralTasksSub => 'کسی خاص گروپ سے غیر منسلک کام';
+
+  @override
+  String projectTaskAddedTo(Object target) {
+    return 'کام $target میں شامل کر دیا گیا۔';
+  }
+
+  @override
+  String projectGroupRenamedSnack(Object name) {
+    return 'گروپ کا نام «$name» رکھ دیا گیا';
+  }
+
+  @override
+  String get projectGroupDeletedSnack => 'گروپ حذف؛ کام عمومی میں منتقل۔';
+
+  @override
+  String get projectGroupEditTitle => 'گروپ کا نام تبدیل کریں';
+
+  @override
+  String get projectGroupNewNameHint => 'نیا گروپ نام…';
+
+  @override
+  String get projectGroupDeleteTooltip => 'گروپ حذف کریں (کام محفوظ رکھیں)';
+
+  @override
+  String get projectAddNewGroupCard => 'نیا گروپ یا شعبہ شامل کریں';
+
+  @override
+  String get bulkAssignPickProjectErr =>
+      'پہلے منصوبہ منتخب کریں یا نیا نام لکھیں۔';
+
+  @override
+  String get bulkAssignPickTaskErr =>
+      'منتقل کرنے کے لیے کم از کم ایک کام منتخب کریں۔';
+
+  @override
+  String bulkAssignDoneSnack(Object count, Object project) {
+    return '$count کام «$project» میں منتقل ہو گئے۔';
+  }
+
+  @override
+  String get bulkAssignTitle => 'منصوبے میں کام تقسیم کریں';
+
+  @override
+  String get bulkAssignSubtitle =>
+      'تاریخ محفوظ رکھتے ہوئے کام ایک ساتھ منتقل کریں';
+
+  @override
+  String get bulkAssignTargetProject => 'مطلوبہ منصوبہ';
+
+  @override
+  String get bulkAssignNewProject => 'نیا منصوبہ';
+
+  @override
+  String get bulkAssignNewProjectHint => 'نیا نام (مثال: حفظِ قرآن)';
+
+  @override
+  String get bulkAssignGroupLabel => 'منصوبے کے اندر گروپ';
+
+  @override
+  String get bulkAssignSearchHint => 'کام یا منصوبہ تلاش کریں...';
+
+  @override
+  String get bulkAssignClearUnassigned => 'غیر درجہ بند ہٹائیں';
+
+  @override
+  String bulkAssignUnassignedCount(Object count) {
+    return 'غیر درجہ بند ($count)';
+  }
+
+  @override
+  String get bulkAssignClearAll => 'سب ختم کریں';
+
+  @override
+  String get bulkAssignSelectAll => 'سب منتخب کریں';
+
+  @override
+  String bulkAssignSelectedCount(Object count) {
+    return '$count منتخب';
+  }
+
+  @override
+  String get bulkAssignEmpty => 'اس وقت منتقلی کے لیے کوئی کام نہیں';
+
+  @override
+  String get bulkAssignMoving => 'منتقل ہو رہا ہے...';
+
+  @override
+  String get bulkAssignChooseTasks => 'منتقلی کے لیے کام چنیں';
+
+  @override
+  String bulkAssignMoveCount(Object count) {
+    return '($count) کو منصوبے میں منتقل کریں';
+  }
+
+  @override
+  String get tplFilterLinkedPrayer => 'نماز سے منسلک';
+
+  @override
+  String get tplFilterMeasurable => 'عددی ہدف';
+
+  @override
+  String get tplFilterPeriodic => 'ہفتہ وار اور ماہانہ';
+
+  @override
+  String get tplTitle => 'تیار سرگرمی سانچے';
+
+  @override
+  String get tplSubtitle => 'آسانی سے آغاز کے لیے سانچہ چنیں یا ترمیم کریں';
+
+  @override
+  String get tplSearchHint => 'ورد، سنت، گہری توجہ، صدقہ، نیند تلاش کریں...';
+
+  @override
+  String get tplNoResults => 'کوئی مطابقت رکھنے والا سانچہ نہیں ملا';
+
+  @override
+  String get tplFreeTaskBadge => 'آزاد کام';
+
+  @override
+  String get tplCatWorship => 'عبادات و اذکار';
+
+  @override
+  String get tplCatSelfDev => 'ذاتی ترقی';
+
+  @override
+  String get tplCatDigitalCalm => 'ڈیجیٹل سکون اور نیند';
+
+  @override
+  String get tplCatHealth => 'صحت اور ورزش';
+
+  @override
+  String get tplCatFinance => 'مالیات اور صدقہ';
+
+  @override
+  String get tplCatDiet => 'خوراک اور پرہیز';
+
+  @override
+  String get tplCatRelations => 'تعلقات';
+
+  @override
+  String get tplCatBodyCare => 'جسمانی نگہداشت';
+
+  @override
+  String get tplCatQuitHabits => 'بری عادتیں چھوڑنا';
+
+  @override
+  String get tplCatHome => 'گھر';
+
+  @override
+  String get tplCatLifestyle => 'طرزِ زندگی';
 }

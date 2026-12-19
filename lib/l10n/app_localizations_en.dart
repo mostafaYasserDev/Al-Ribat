@@ -1666,4 +1666,183 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wordAfter => 'After';
+
+  @override
+  String projectRenamedSnack(Object name) {
+    return 'Project renamed to \"$name\".';
+  }
+
+  @override
+  String get projectNotFound => 'Project not found or deleted.';
+
+  @override
+  String get projectAddExistingTasks => 'Add existing tasks';
+
+  @override
+  String get projectDeleteMenuLabel => 'Delete project';
+
+  @override
+  String get projectEmptyGroupsTitle => 'No groups in this project yet';
+
+  @override
+  String get projectEmptyGroupsSub =>
+      'Add your first group to organize tasks inside';
+
+  @override
+  String get projectGeneralTasks => 'General tasks';
+
+  @override
+  String get projectGeneralTasksSub => 'Tasks not linked to a specific group';
+
+  @override
+  String projectTaskAddedTo(Object target) {
+    return 'Task added to $target.';
+  }
+
+  @override
+  String projectGroupRenamedSnack(Object name) {
+    return 'Group renamed to \"$name\"';
+  }
+
+  @override
+  String get projectGroupDeletedSnack =>
+      'Group deleted; tasks moved to General.';
+
+  @override
+  String get projectGroupEditTitle => 'Rename group';
+
+  @override
+  String get projectGroupNewNameHint => 'New group name…';
+
+  @override
+  String get projectGroupDeleteTooltip => 'Delete group (keep tasks)';
+
+  @override
+  String get projectAddNewGroupCard => 'Add new group or area';
+
+  @override
+  String get bulkAssignPickProjectErr =>
+      'Select a project or type a new name first.';
+
+  @override
+  String get bulkAssignPickTaskErr => 'Select at least one task to move.';
+
+  @override
+  String bulkAssignDoneSnack(Object count, Object project) {
+    return 'Moved $count tasks to \"$project\".';
+  }
+
+  @override
+  String get bulkAssignTitle => 'Assign tasks to project';
+
+  @override
+  String get bulkAssignSubtitle =>
+      'Select tasks and move them together, keeping history';
+
+  @override
+  String get bulkAssignTargetProject => 'Target project';
+
+  @override
+  String get bulkAssignNewProject => 'New project';
+
+  @override
+  String get bulkAssignNewProjectHint => 'New project name (e.g. Quran Hifz)';
+
+  @override
+  String get bulkAssignGroupLabel => 'Group inside project';
+
+  @override
+  String get bulkAssignSearchHint => 'Search task or project...';
+
+  @override
+  String get bulkAssignClearUnassigned => 'Clear unassigned';
+
+  @override
+  String bulkAssignUnassignedCount(Object count) {
+    return 'Unassigned ($count)';
+  }
+
+  @override
+  String get bulkAssignClearAll => 'Clear all';
+
+  @override
+  String get bulkAssignSelectAll => 'Select all';
+
+  @override
+  String bulkAssignSelectedCount(Object count) {
+    return '$count selected';
+  }
+
+  @override
+  String get bulkAssignEmpty => 'No tasks available to move right now';
+
+  @override
+  String get bulkAssignMoving => 'Moving...';
+
+  @override
+  String get bulkAssignChooseTasks => 'Select tasks to move';
+
+  @override
+  String bulkAssignMoveCount(Object count) {
+    return 'Move ($count) to project';
+  }
+
+  @override
+  String get tplFilterLinkedPrayer => 'Prayer-linked';
+
+  @override
+  String get tplFilterMeasurable => 'Measurable';
+
+  @override
+  String get tplFilterPeriodic => 'Weekly & Monthly';
+
+  @override
+  String get tplTitle => 'Activity templates';
+
+  @override
+  String get tplSubtitle =>
+      'Pick a ready template to start easily or customize';
+
+  @override
+  String get tplSearchHint =>
+      'Search wird, sunnah, deep work, charity, sleep...';
+
+  @override
+  String get tplNoResults => 'No matching templates found';
+
+  @override
+  String get tplFreeTaskBadge => 'Open task';
+
+  @override
+  String get tplCatWorship => 'Worship & Dhikr';
+
+  @override
+  String get tplCatSelfDev => 'Personal growth';
+
+  @override
+  String get tplCatDigitalCalm => 'Digital calm & sleep';
+
+  @override
+  String get tplCatHealth => 'Health & fitness';
+
+  @override
+  String get tplCatFinance => 'Wealth & charity';
+
+  @override
+  String get tplCatDiet => 'Diet & nutrition';
+
+  @override
+  String get tplCatRelations => 'Relationships';
+
+  @override
+  String get tplCatBodyCare => 'Self-care';
+
+  @override
+  String get tplCatQuitHabits => 'Break bad habits';
+
+  @override
+  String get tplCatHome => 'Home';
+
+  @override
+  String get tplCatLifestyle => 'Lifestyle';
 }

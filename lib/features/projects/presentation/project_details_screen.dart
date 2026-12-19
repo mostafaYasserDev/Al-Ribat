@@ -7,6 +7,7 @@ import 'package:al_ribat/core/ui/error_view.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/activities/presentation/widgets/add_activity_sheet.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../data/project_metadata_service.dart';
 import '../domain/project_aggregate.dart';
 import 'project_aggregate_ui.dart';
@@ -40,7 +41,10 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
         await ProjectDetailsDialogs.showRename(context, ref, projName);
     if (newName != null && newName.isNotEmpty && mounted) {
       setState(() => _currentProjectName = newName);
-      appSnack(context, 'تم تعديل اسم المشروع إلى «$newName».');
+      appSnack(
+        context,
+        AppLocalizations.of(context).projectRenamedSnack(newName),
+      );
     }
   }
 
@@ -80,6 +84,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
   Widget _buildLoaded(BuildContext context, List<ProjectAggregate> all) {
     final proj = all.where((p) => p.name == _currentProjectName).firstOrNull;
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final cardColor = theme.cardTheme.color ??
         (isDark ? const Color(0xFF111B2E) : Colors.white);
@@ -89,7 +94,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
         textDirection: Directionality.of(context),
         child: Scaffold(
           appBar: AppBar(title: Text(_currentProjectName)),
-          body: const Center(child: Text('المشروع غير موجود أو تم حذفه.')),
+          body: Center(child: Text(l10n.projectNotFound)),
         ),
       );
     }
@@ -142,7 +147,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                               PopoverActionRow(
                                 icon: Icons.playlist_add_check_rounded,
                                 color: const Color(0xFF0F3D2E),
-                                label: 'إضافة مهام حالية',
+                                label: l10n.projectAddExistingTasks,
                                 onTap: () {
                                   Navigator.pop(popCtx);
                                   BulkAssignTasksSheet.open(
@@ -161,7 +166,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                               PopoverActionRow(
                                 icon: Icons.edit_outlined,
                                 color: const Color(0xFF007AFF),
-                                label: 'تعديل اسم المشروع',
+                                label: l10n.projectRenameTitle,
                                 onTap: () {
                                   Navigator.pop(popCtx);
                                   _handleRenameProject(proj.name);
@@ -177,7 +182,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                               PopoverActionRow(
                                 icon: Icons.delete_outline_rounded,
                                 color: const Color(0xFFFF3B30),
-                                label: 'حذف المشروع',
+                                label: l10n.projectDeleteMenuLabel,
                                 isDestructive: true,
                                 onTap: () {
                                   Navigator.pop(popCtx);
@@ -260,7 +265,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                           ),
                           const SizedBox(height: 10),
                           Text(
-                            'لا توجد جوانب أو مجموعات بعد في هذا المشروع',
+                            l10n.projectEmptyGroupsTitle,
                             style: theme.textTheme.bodyMedium?.copyWith(
                               fontWeight: FontWeight.w600,
                             ),
@@ -268,7 +273,7 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'أضف أول جانب لتنظيم مهام المشروع بداخله',
+                            l10n.projectEmptyGroupsSub,
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: theme.colorScheme.onSurface
                                   .withValues(alpha: 0.55),
@@ -340,8 +345,8 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                     ),
                   if (proj.generalTasks.isNotEmpty)
                     ProjectGroupAccordion(
-                      groupName: 'مهام عامة',
-                      description: 'مهام غير مرتبطة بجانب معين',
+                      groupName: l10n.projectGeneralTasks,
+                      description: l10n.projectGeneralTasksSub,
                       tasks: proj.generalTasks,
                       color: proj.color,
                       onToggleDone: (t) =>
@@ -412,8 +417,9 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
         await ref.read(activitiesProvider.notifier).addActivity(activity);
         lightSuccessHaptic();
         if (mounted) {
-          final target = activity.groupName ?? 'المهام العامة';
-          appSnack(context, 'أُضيفت المهمة إلى $target بنجاح.');
+          final l10n = AppLocalizations.of(context);
+          final target = activity.groupName ?? l10n.projectGeneralTasks;
+          appSnack(context, l10n.projectTaskAddedTo(target));
         }
         return true;
       },
@@ -466,8 +472,12 @@ class _RenameGroupPopoverBodyState extends State<_RenameGroupPopoverBody> {
       await widget.ref
           .read(activitiesProvider.notifier)
           .renameGroup(widget.projectName, widget.oldName, newName);
-      if (mounted) Navigator.pop(context);
-      widget.onDone('تم تعديل اسم الجانب إلى «$newName»');
+      if (mounted) {
+        final msg =
+            AppLocalizations.of(context).projectGroupRenamedSnack(newName);
+        Navigator.pop(context);
+        widget.onDone(msg);
+      }
     } catch (e) {
       if (mounted) appError(context, e);
     } finally {
@@ -484,8 +494,11 @@ class _RenameGroupPopoverBodyState extends State<_RenameGroupPopoverBody> {
             widget.oldName,
             deleteActivities: false,
           );
-      if (mounted) Navigator.pop(context);
-      widget.onDone('تم حذف الجانب ونقل مهامه إلى المهام العامة.');
+      if (mounted) {
+        final msg = AppLocalizations.of(context).projectGroupDeletedSnack;
+        Navigator.pop(context);
+        widget.onDone(msg);
+      }
     } catch (e) {
       if (mounted) appError(context, e);
     } finally {
@@ -496,6 +509,7 @@ class _RenameGroupPopoverBodyState extends State<_RenameGroupPopoverBody> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final colorScheme = theme.colorScheme;
     return Padding(
       padding: const EdgeInsets.all(14),
@@ -504,7 +518,7 @@ class _RenameGroupPopoverBodyState extends State<_RenameGroupPopoverBody> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'تعديل اسم الجانب',
+            l10n.projectGroupEditTitle,
             style: theme.textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.w800,
             ),
@@ -516,7 +530,7 @@ class _RenameGroupPopoverBodyState extends State<_RenameGroupPopoverBody> {
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => _rename(),
             decoration: InputDecoration(
-              hintText: 'اسم الجانب الجديد…',
+              hintText: l10n.projectGroupNewNameHint,
               hintStyle: TextStyle(
                 fontSize: 12.5,
                 color: colorScheme.onSurface.withValues(alpha: 0.36),
@@ -539,15 +553,15 @@ class _RenameGroupPopoverBodyState extends State<_RenameGroupPopoverBody> {
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  child: const Text(
-                    'حفظ',
-                    style: TextStyle(fontWeight: FontWeight.w700),
+                  child: Text(
+                    l10n.brainDumpBtnSave,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
               ),
               const SizedBox(width: 8),
               IconButton.filledTonal(
-                tooltip: 'حذف الجانب (الاحتفاظ بالمهام)',
+                tooltip: l10n.projectGroupDeleteTooltip,
                 onPressed: _busy ? null : _delete,
                 style: IconButton.styleFrom(
                   backgroundColor:
@@ -632,7 +646,7 @@ class _AddGroupActionCardState extends State<_AddGroupActionCard> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      'إضافة جانب أو مجموعة جديدة',
+                      AppLocalizations.of(context).projectAddNewGroupCard,
                       style: theme.textTheme.bodyLarge?.copyWith(
                         fontWeight: FontWeight.w700,
                         fontSize: 14.5,
@@ -641,7 +655,9 @@ class _AddGroupActionCardState extends State<_AddGroupActionCard> {
                     ),
                   ),
                   Icon(
-                    Icons.chevron_left_rounded,
+                    Directionality.of(context) == TextDirection.rtl
+                        ? Icons.chevron_left_rounded
+                        : Icons.chevron_right_rounded,
                     size: 20,
                     color: widget.accentColor.withValues(alpha: 0.7),
                   ),

@@ -3,8 +3,9 @@ import 'package:flutter/services.dart';
 
 import 'package:al_ribat/core/theme/app_icons.dart';
 import 'package:al_ribat/features/reflections/presentation/widgets/apple_morph_route.dart';
-import 'package:al_ribat/core/constants/prayer_phase.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/features/home/presentation/widgets/home_prayer_hero_card.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 
 import 'activity_templates_catalog.dart';
 export 'activity_templates_catalog.dart' show ActivityTemplate;
@@ -47,14 +48,20 @@ Color _getColor(String hex) {
 }
 
 enum _TemplateFilter {
-  all('الكل', Icons.apps_rounded),
-  afterPrayer('مرتبط بالصلاة', Icons.mosque_rounded),
-  measurable('بهدف كمي', Icons.track_changes_rounded),
-  periodic('أسبوعي وشهري', Icons.event_repeat_rounded);
+  all(Icons.apps_rounded),
+  afterPrayer(Icons.mosque_rounded),
+  measurable(Icons.track_changes_rounded),
+  periodic(Icons.event_repeat_rounded);
 
-  const _TemplateFilter(this.label, this.icon);
-  final String label;
+  const _TemplateFilter(this.icon);
   final IconData icon;
+
+  String localizedLabel(AppLocalizations l10n) => switch (this) {
+        _TemplateFilter.all => l10n.reflectionHistoryFilterAll,
+        _TemplateFilter.afterPrayer => l10n.tplFilterLinkedPrayer,
+        _TemplateFilter.measurable => l10n.tplFilterMeasurable,
+        _TemplateFilter.periodic => l10n.tplFilterPeriodic,
+      };
 }
 
 class _TemplatesSheetState extends State<TemplatesSheet> {
@@ -206,24 +213,44 @@ class _TemplatesSheetState extends State<TemplatesSheet> {
     );
   }
 
-  Widget _buildPrimaryBadge(ActivityTemplate t, ColorScheme colorScheme) {
+  String _localizedCategoryName(AppLocalizations l10n, String name) =>
+      switch (name) {
+        'العبادات والأذكار' => l10n.tplCatWorship,
+        'تطوير الذات' => l10n.tplCatSelfDev,
+        'الهدوء الرقمي والنوم' => l10n.tplCatDigitalCalm,
+        'الصحة والرياضة' => l10n.tplCatHealth,
+        'المال والصدقة' => l10n.tplCatFinance,
+        'حمية غذائية ونظام غذائي' => l10n.tplCatDiet,
+        'العلاقات' => l10n.tplCatRelations,
+        'العناية بالصحة والجسد' => l10n.tplCatBodyCare,
+        'ترك عادات سيئة' => l10n.tplCatQuitHabits,
+        'المنزل' => l10n.tplCatHome,
+        'نمط حياة' => l10n.tplCatLifestyle,
+        _ => name,
+      };
+
+  Widget _buildPrimaryBadge(
+    AppLocalizations l10n,
+    ActivityTemplate t,
+    ColorScheme colorScheme,
+  ) {
     if (t.linkedPrayer != null) {
       return _buildBadge(
-        'بعد ${t.linkedPrayer!.arabicName}',
+        l10n.triageAfterPrayer(localizedPrayerName(l10n, t.linkedPrayer!)),
         Icons.mosque_rounded,
         colorScheme.primary,
       );
     }
     if (t.repetition == ActivityRepetition.weekly) {
       return _buildBadge(
-        'أسبوعي',
+        l10n.triageScheduleWeekly,
         Icons.event_repeat_rounded,
         const Color(0xFF8B5CF6),
       );
     }
     if (t.repetition == ActivityRepetition.monthly) {
       return _buildBadge(
-        'شهري',
+        l10n.triageScheduleMonthly,
         Icons.calendar_month_rounded,
         const Color(0xFF0EA5E9),
       );
@@ -236,7 +263,7 @@ class _TemplatesSheetState extends State<TemplatesSheet> {
       );
     }
     return _buildBadge(
-      'مهمة حرة',
+      l10n.tplFreeTaskBadge,
       Icons.star_outline_rounded,
       colorScheme.secondary,
     );
@@ -245,6 +272,7 @@ class _TemplatesSheetState extends State<TemplatesSheet> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
     final isSearching = _searchController.text.trim().isNotEmpty;
@@ -282,13 +310,13 @@ class _TemplatesSheetState extends State<TemplatesSheet> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'قوالب الأنشطة الجاهزة',
+                            l10n.tplTitle,
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w800,
                             ),
                           ),
                           Text(
-                            'اختر قالباً لبدء رحلتك بسهولة أو عدّل عليه',
+                            l10n.tplSubtitle,
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: colorScheme.onSurfaceVariant,
                             ),
@@ -312,7 +340,7 @@ class _TemplatesSheetState extends State<TemplatesSheet> {
                   controller: _searchController,
                   onChanged: (_) => setState(() {}),
                   decoration: InputDecoration(
-                    hintText: 'ابحث عن ورد، سنة، عمل عميق، صدقة، نوم...',
+                    hintText: l10n.tplSearchHint,
                     hintStyle: TextStyle(
                       fontSize: 13,
                       color:
@@ -389,7 +417,7 @@ class _TemplatesSheetState extends State<TemplatesSheet> {
                             ),
                             const SizedBox(width: 5),
                             Text(
-                              filter.label,
+                              filter.localizedLabel(l10n),
                               style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: selected
@@ -467,7 +495,7 @@ class _TemplatesSheetState extends State<TemplatesSheet> {
                                     ),
                                     const SizedBox(width: 6),
                                     Text(
-                                      name,
+                                      _localizedCategoryName(l10n, name),
                                       style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: isSelected
@@ -529,7 +557,7 @@ class _TemplatesSheetState extends State<TemplatesSheet> {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              'لا توجد قوالب مطابقة للبحث',
+                              l10n.tplNoResults,
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 color: colorScheme.onSurfaceVariant,
                               ),
@@ -631,7 +659,7 @@ class _TemplatesSheetState extends State<TemplatesSheet> {
                                         ],
                                       ],
                                     ),
-                                    _buildPrimaryBadge(t, colorScheme),
+                                    _buildPrimaryBadge(l10n, t, colorScheme),
                                     Container(
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 12, vertical: 3.5),
@@ -650,7 +678,7 @@ class _TemplatesSheetState extends State<TemplatesSheet> {
                                           ),
                                           const SizedBox(width: 3),
                                           Text(
-                                            'إضافة',
+                                            l10n.projectGroupAddBtn,
                                             style: TextStyle(
                                               fontSize: 10.5,
                                               fontWeight: FontWeight.w700,

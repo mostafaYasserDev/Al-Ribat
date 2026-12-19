@@ -1663,4 +1663,185 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get wordAfter => 'Setelah';
+
+  @override
+  String projectRenamedSnack(Object name) {
+    return 'Nama proyek diubah menjadi «$name».';
+  }
+
+  @override
+  String get projectNotFound => 'Proyek tidak ditemukan atau sudah dihapus.';
+
+  @override
+  String get projectAddExistingTasks => 'Tambah tugas yang ada';
+
+  @override
+  String get projectDeleteMenuLabel => 'Hapus proyek';
+
+  @override
+  String get projectEmptyGroupsTitle => 'Belum ada kelompok di proyek ini';
+
+  @override
+  String get projectEmptyGroupsSub =>
+      'Tambahkan kelompok pertama untuk menata tugas';
+
+  @override
+  String get projectGeneralTasks => 'Tugas umum';
+
+  @override
+  String get projectGeneralTasksSub => 'Tugas tanpa kelompok tertentu';
+
+  @override
+  String projectTaskAddedTo(Object target) {
+    return 'Tugas ditambahkan ke $target.';
+  }
+
+  @override
+  String projectGroupRenamedSnack(Object name) {
+    return 'Nama kelompok diubah menjadi «$name»';
+  }
+
+  @override
+  String get projectGroupDeletedSnack =>
+      'Kelompok dihapus; tugas dipindah ke Umum.';
+
+  @override
+  String get projectGroupEditTitle => 'Ubah nama kelompok';
+
+  @override
+  String get projectGroupNewNameHint => 'Nama kelompok baru…';
+
+  @override
+  String get projectGroupDeleteTooltip => 'Hapus kelompok (simpan tugas)';
+
+  @override
+  String get projectAddNewGroupCard => 'Tambah kelompok baru';
+
+  @override
+  String get bulkAssignPickProjectErr =>
+      'Pilih proyek atau ketik nama baru terlebih dahulu.';
+
+  @override
+  String get bulkAssignPickTaskErr =>
+      'Pilih minimal satu tugas untuk dipindahkan.';
+
+  @override
+  String bulkAssignDoneSnack(Object count, Object project) {
+    return '$count tugas dipindahkan ke «$project».';
+  }
+
+  @override
+  String get bulkAssignTitle => 'Atur tugas ke proyek';
+
+  @override
+  String get bulkAssignSubtitle =>
+      'Pilih tugas dan pindahkan sekaligus tanpa menghapus riwayat';
+
+  @override
+  String get bulkAssignTargetProject => 'Proyek tujuan';
+
+  @override
+  String get bulkAssignNewProject => 'Proyek baru';
+
+  @override
+  String get bulkAssignNewProjectHint =>
+      'Nama proyek baru (cth: Hafalan Qur\'an)';
+
+  @override
+  String get bulkAssignGroupLabel => 'Kelompok dalam proyek';
+
+  @override
+  String get bulkAssignSearchHint => 'Cari tugas atau proyek...';
+
+  @override
+  String get bulkAssignClearUnassigned => 'Hapus belum tertata';
+
+  @override
+  String bulkAssignUnassignedCount(Object count) {
+    return 'Belum tertata ($count)';
+  }
+
+  @override
+  String get bulkAssignClearAll => 'Hapus semua';
+
+  @override
+  String get bulkAssignSelectAll => 'Pilih semua';
+
+  @override
+  String bulkAssignSelectedCount(Object count) {
+    return '$count dipilih';
+  }
+
+  @override
+  String get bulkAssignEmpty => 'Tidak ada tugas untuk dipindahkan saat ini';
+
+  @override
+  String get bulkAssignMoving => 'Memindahkan...';
+
+  @override
+  String get bulkAssignChooseTasks => 'Pilih tugas untuk dipindah';
+
+  @override
+  String bulkAssignMoveCount(Object count) {
+    return 'Pindahkan ($count) ke proyek';
+  }
+
+  @override
+  String get tplFilterLinkedPrayer => 'Terkait salat';
+
+  @override
+  String get tplFilterMeasurable => 'Target angka';
+
+  @override
+  String get tplFilterPeriodic => 'Mingguan & Bulanan';
+
+  @override
+  String get tplTitle => 'Templat aktivitas';
+
+  @override
+  String get tplSubtitle =>
+      'Pilih templat siap pakai untuk memulai dengan mudah';
+
+  @override
+  String get tplSearchHint =>
+      'Cari wirid, sunnah, kerja fokus, sedekah, tidur...';
+
+  @override
+  String get tplNoResults => 'Tidak ada templat yang cocok';
+
+  @override
+  String get tplFreeTaskBadge => 'Tugas bebas';
+
+  @override
+  String get tplCatWorship => 'Ibadah & Zikir';
+
+  @override
+  String get tplCatSelfDev => 'Pengembangan diri';
+
+  @override
+  String get tplCatDigitalCalm => 'Tenang digital & tidur';
+
+  @override
+  String get tplCatHealth => 'Kesehatan & olahraga';
+
+  @override
+  String get tplCatFinance => 'Keuangan & sedekah';
+
+  @override
+  String get tplCatDiet => 'Pola makan & diet';
+
+  @override
+  String get tplCatRelations => 'Hubungan';
+
+  @override
+  String get tplCatBodyCare => 'Perawatan tubuh';
+
+  @override
+  String get tplCatQuitHabits => 'Hentikan kebiasaan buruk';
+
+  @override
+  String get tplCatHome => 'Rumah';
+
+  @override
+  String get tplCatLifestyle => 'Gaya hidup';
 }

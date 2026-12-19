@@ -3039,6 +3039,324 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'بعد'**
   String get wordAfter;
+
+  /// No description provided for @projectRenamedSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تعديل اسم المشروع إلى «{name}».'**
+  String projectRenamedSnack(Object name);
+
+  /// No description provided for @projectNotFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشروع غير موجود أو تم حذفه.'**
+  String get projectNotFound;
+
+  /// No description provided for @projectAddExistingTasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة مهام حالية'**
+  String get projectAddExistingTasks;
+
+  /// No description provided for @projectDeleteMenuLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المشروع'**
+  String get projectDeleteMenuLabel;
+
+  /// No description provided for @projectEmptyGroupsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد جوانب أو مجموعات بعد في هذا المشروع'**
+  String get projectEmptyGroupsTitle;
+
+  /// No description provided for @projectEmptyGroupsSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف أول جانب لتنظيم مهام المشروع بداخله'**
+  String get projectEmptyGroupsSub;
+
+  /// No description provided for @projectGeneralTasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهام عامة'**
+  String get projectGeneralTasks;
+
+  /// No description provided for @projectGeneralTasksSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهام غير مرتبطة بجانب معين'**
+  String get projectGeneralTasksSub;
+
+  /// No description provided for @projectTaskAddedTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُضيفت المهمة إلى {target} بنجاح.'**
+  String projectTaskAddedTo(Object target);
+
+  /// No description provided for @projectGroupRenamedSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تعديل اسم الجانب إلى «{name}»'**
+  String projectGroupRenamedSnack(Object name);
+
+  /// No description provided for @projectGroupDeletedSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف الجانب ونقل مهامه إلى المهام العامة.'**
+  String get projectGroupDeletedSnack;
+
+  /// No description provided for @projectGroupEditTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل اسم الجانب'**
+  String get projectGroupEditTitle;
+
+  /// No description provided for @projectGroupNewNameHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الجانب الجديد…'**
+  String get projectGroupNewNameHint;
+
+  /// No description provided for @projectGroupDeleteTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الجانب (الاحتفاظ بالمهام)'**
+  String get projectGroupDeleteTooltip;
+
+  /// No description provided for @projectAddNewGroupCard.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة جانب أو مجموعة جديدة'**
+  String get projectAddNewGroupCard;
+
+  /// No description provided for @bulkAssignPickProjectErr.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر مشروعاً أو اكتب اسم مشروع جديد أولاً.'**
+  String get bulkAssignPickProjectErr;
+
+  /// No description provided for @bulkAssignPickTaskErr.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر مهمة واحدة على الأقل لنقلها.'**
+  String get bulkAssignPickTaskErr;
+
+  /// No description provided for @bulkAssignDoneSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نقل {count} مهام إلى مشروع «{project}».'**
+  String bulkAssignDoneSnack(Object count, Object project);
+
+  /// No description provided for @bulkAssignTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'توزيع المهام على مشروع'**
+  String get bulkAssignTitle;
+
+  /// No description provided for @bulkAssignSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر المهام وانقلها دفعة واحدة مع حفظ سجلها'**
+  String get bulkAssignSubtitle;
+
+  /// No description provided for @bulkAssignTargetProject.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشروع المستهدف'**
+  String get bulkAssignTargetProject;
+
+  /// No description provided for @bulkAssignNewProject.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشروع جديد'**
+  String get bulkAssignNewProject;
+
+  /// No description provided for @bulkAssignNewProjectHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المشروع الجديد (مثال: حفظ القرآن)'**
+  String get bulkAssignNewProjectHint;
+
+  /// No description provided for @bulkAssignGroupLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المجموعة داخل المشروع'**
+  String get bulkAssignGroupLabel;
+
+  /// No description provided for @bulkAssignSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن مهمة أو مشروع...'**
+  String get bulkAssignSearchHint;
+
+  /// No description provided for @bulkAssignClearUnassigned.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء غير المصنفة'**
+  String get bulkAssignClearUnassigned;
+
+  /// No description provided for @bulkAssignUnassignedCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير المصنفة ({count})'**
+  String bulkAssignUnassignedCount(Object count);
+
+  /// No description provided for @bulkAssignClearAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الكل'**
+  String get bulkAssignClearAll;
+
+  /// No description provided for @bulkAssignSelectAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد الكل'**
+  String get bulkAssignSelectAll;
+
+  /// No description provided for @bulkAssignSelectedCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} محددة'**
+  String bulkAssignSelectedCount(Object count);
+
+  /// No description provided for @bulkAssignEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مهام متاحة للنقل حالياً'**
+  String get bulkAssignEmpty;
+
+  /// No description provided for @bulkAssignMoving.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاري النقل...'**
+  String get bulkAssignMoving;
+
+  /// No description provided for @bulkAssignChooseTasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر المهام للنقل'**
+  String get bulkAssignChooseTasks;
+
+  /// No description provided for @bulkAssignMoveCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقل ({count}) إلى المشروع'**
+  String bulkAssignMoveCount(Object count);
+
+  /// No description provided for @tplFilterLinkedPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتبط بالصلاة'**
+  String get tplFilterLinkedPrayer;
+
+  /// No description provided for @tplFilterMeasurable.
+  ///
+  /// In ar, this message translates to:
+  /// **'بهدف كمي'**
+  String get tplFilterMeasurable;
+
+  /// No description provided for @tplFilterPeriodic.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوعي وشهري'**
+  String get tplFilterPeriodic;
+
+  /// No description provided for @tplTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قوالب الأنشطة الجاهزة'**
+  String get tplTitle;
+
+  /// No description provided for @tplSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر قالباً لبدء رحلتك بسهولة أو عدّل عليه'**
+  String get tplSubtitle;
+
+  /// No description provided for @tplSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن ورد، سنة، عمل عميق، صدقة، نوم...'**
+  String get tplSearchHint;
+
+  /// No description provided for @tplNoResults.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد قوالب مطابقة للبحث'**
+  String get tplNoResults;
+
+  /// No description provided for @tplFreeTaskBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهمة حرة'**
+  String get tplFreeTaskBadge;
+
+  /// No description provided for @tplCatWorship.
+  ///
+  /// In ar, this message translates to:
+  /// **'العبادات والأذكار'**
+  String get tplCatWorship;
+
+  /// No description provided for @tplCatSelfDev.
+  ///
+  /// In ar, this message translates to:
+  /// **'تطوير الذات'**
+  String get tplCatSelfDev;
+
+  /// No description provided for @tplCatDigitalCalm.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهدوء الرقمي والنوم'**
+  String get tplCatDigitalCalm;
+
+  /// No description provided for @tplCatHealth.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصحة والرياضة'**
+  String get tplCatHealth;
+
+  /// No description provided for @tplCatFinance.
+  ///
+  /// In ar, this message translates to:
+  /// **'المال والصدقة'**
+  String get tplCatFinance;
+
+  /// No description provided for @tplCatDiet.
+  ///
+  /// In ar, this message translates to:
+  /// **'حمية غذائية ونظام غذائي'**
+  String get tplCatDiet;
+
+  /// No description provided for @tplCatRelations.
+  ///
+  /// In ar, this message translates to:
+  /// **'العلاقات'**
+  String get tplCatRelations;
+
+  /// No description provided for @tplCatBodyCare.
+  ///
+  /// In ar, this message translates to:
+  /// **'العناية بالصحة والجسد'**
+  String get tplCatBodyCare;
+
+  /// No description provided for @tplCatQuitHabits.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترك عادات سيئة'**
+  String get tplCatQuitHabits;
+
+  /// No description provided for @tplCatHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنزل'**
+  String get tplCatHome;
+
+  /// No description provided for @tplCatLifestyle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نمط حياة'**
+  String get tplCatLifestyle;
 }
 
 class _AppLocalizationsDelegate

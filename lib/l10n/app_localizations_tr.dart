@@ -1664,4 +1664,180 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get wordAfter => 'Sonra';
+
+  @override
+  String projectRenamedSnack(Object name) {
+    return 'Proje adı «$name» olarak güncellendi.';
+  }
+
+  @override
+  String get projectNotFound => 'Proje bulunamadı veya silinmiş.';
+
+  @override
+  String get projectAddExistingTasks => 'Mevcut görevleri ekle';
+
+  @override
+  String get projectDeleteMenuLabel => 'Projeyi sil';
+
+  @override
+  String get projectEmptyGroupsTitle => 'Bu projede henüz grup yok';
+
+  @override
+  String get projectEmptyGroupsSub =>
+      'Görevleri düzenlemek için ilk grubunu ekle';
+
+  @override
+  String get projectGeneralTasks => 'Genel görevler';
+
+  @override
+  String get projectGeneralTasksSub =>
+      'Belirli bir gruba bağlı olmayan görevler';
+
+  @override
+  String projectTaskAddedTo(Object target) {
+    return 'Görev $target bölümüne eklendi.';
+  }
+
+  @override
+  String projectGroupRenamedSnack(Object name) {
+    return 'Grup adı «$name» oldu';
+  }
+
+  @override
+  String get projectGroupDeletedSnack =>
+      'Grup silindi; görevler Genel\'e taşındı.';
+
+  @override
+  String get projectGroupEditTitle => 'Grup adını düzenle';
+
+  @override
+  String get projectGroupNewNameHint => 'Yeni grup adı…';
+
+  @override
+  String get projectGroupDeleteTooltip => 'Grubu sil (görevleri koru)';
+
+  @override
+  String get projectAddNewGroupCard => 'Yeni grup veya alan ekle';
+
+  @override
+  String get bulkAssignPickProjectErr => 'Önce bir proje seç veya yeni ad yaz.';
+
+  @override
+  String get bulkAssignPickTaskErr => 'Taşımak için en az bir görev seç.';
+
+  @override
+  String bulkAssignDoneSnack(Object count, Object project) {
+    return '$count görev «$project» projesine taşındı.';
+  }
+
+  @override
+  String get bulkAssignTitle => 'Görevleri projeye dağıt';
+
+  @override
+  String get bulkAssignSubtitle => 'Geçmişi koruyarak görevleri topluca taşı';
+
+  @override
+  String get bulkAssignTargetProject => 'Hedef proje';
+
+  @override
+  String get bulkAssignNewProject => 'Yeni proje';
+
+  @override
+  String get bulkAssignNewProjectHint => 'Yeni proje adı (örn: Kur\'an Ezberi)';
+
+  @override
+  String get bulkAssignGroupLabel => 'Proje içindeki grup';
+
+  @override
+  String get bulkAssignSearchHint => 'Görev veya proje ara...';
+
+  @override
+  String get bulkAssignClearUnassigned => 'Sınıfsızları temizle';
+
+  @override
+  String bulkAssignUnassignedCount(Object count) {
+    return 'Sınıfsız ($count)';
+  }
+
+  @override
+  String get bulkAssignClearAll => 'Tümünü kaldır';
+
+  @override
+  String get bulkAssignSelectAll => 'Tümünü seç';
+
+  @override
+  String bulkAssignSelectedCount(Object count) {
+    return '$count seçili';
+  }
+
+  @override
+  String get bulkAssignEmpty => 'Şu an taşınabilecek görev yok';
+
+  @override
+  String get bulkAssignMoving => 'Taşınıyor...';
+
+  @override
+  String get bulkAssignChooseTasks => 'Taşınacak görevleri seç';
+
+  @override
+  String bulkAssignMoveCount(Object count) {
+    return '($count) görevi projeye taşı';
+  }
+
+  @override
+  String get tplFilterLinkedPrayer => 'Namaza bağlı';
+
+  @override
+  String get tplFilterMeasurable => 'Hedefli';
+
+  @override
+  String get tplFilterPeriodic => 'Haftalık ve Aylık';
+
+  @override
+  String get tplTitle => 'Hazır etkinlik şablonları';
+
+  @override
+  String get tplSubtitle => 'Kolayca başlamak için bir şablon seç veya düzenle';
+
+  @override
+  String get tplSearchHint => 'Vird, sünnet, derin odak, sadaka, uyku ara...';
+
+  @override
+  String get tplNoResults => 'Eşleşen şablon bulunamadı';
+
+  @override
+  String get tplFreeTaskBadge => 'Serbest görev';
+
+  @override
+  String get tplCatWorship => 'İbadet ve Zikir';
+
+  @override
+  String get tplCatSelfDev => 'Kişisel gelişim';
+
+  @override
+  String get tplCatDigitalCalm => 'Dijital sakinlik ve uyku';
+
+  @override
+  String get tplCatHealth => 'Sağlık ve spor';
+
+  @override
+  String get tplCatFinance => 'Finans ve sadaka';
+
+  @override
+  String get tplCatDiet => 'Beslenme ve diyet';
+
+  @override
+  String get tplCatRelations => 'İlişkiler';
+
+  @override
+  String get tplCatBodyCare => 'Kişisel bakım';
+
+  @override
+  String get tplCatQuitHabits => 'Kötü alışkanlıkları bırakma';
+
+  @override
+  String get tplCatHome => 'Ev';
+
+  @override
+  String get tplCatLifestyle => 'Yaşam tarzı';
 }

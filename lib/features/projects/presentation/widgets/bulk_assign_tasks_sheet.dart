@@ -8,6 +8,7 @@ import 'package:al_ribat/core/ui/design_system.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/projects/data/project_metadata_service.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 
 /// Bottom sheet allowing users to select multiple existing tasks and assign
 /// them to a project (and optional group) in one action.
@@ -76,16 +77,17 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
     String? effectiveProject,
     Set<String> visibleIds,
   ) async {
+    final l10n = AppLocalizations.of(context);
     final targetProject = _creatingNewProject
         ? _newProjectCtrl.text.trim()
         : (effectiveProject ?? '').trim();
     final idsToAssign = _selectedIds.intersection(visibleIds);
     if (targetProject.isEmpty) {
-      appSnack(context, 'اختر مشروعاً أو اكتب اسم مشروع جديد أولاً.');
+      appSnack(context, l10n.bulkAssignPickProjectErr);
       return;
     }
     if (idsToAssign.isEmpty) {
-      appSnack(context, 'اختر مهمة واحدة على الأقل لنقلها.');
+      appSnack(context, l10n.bulkAssignPickTaskErr);
       return;
     }
 
@@ -107,7 +109,7 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
       if (rootContext.mounted) {
         appSnack(
           rootContext,
-          'تم نقل ${idsToAssign.length} مهام إلى مشروع «$targetProject».',
+          l10n.bulkAssignDoneSnack(idsToAssign.length, targetProject),
         );
       }
     } finally {
@@ -118,6 +120,7 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
     final cardBg = AppDesignTokens.cardColor(context);
@@ -193,17 +196,17 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const AppSheetHeader(
+              AppSheetHeader(
                 icon: Icons.checklist_rtl_rounded,
-                title: 'توزيع المهام على مشروع',
-                subtitle: 'اختر المهام وانقلها دفعة واحدة مع حفظ سجلها',
+                title: l10n.bulkAssignTitle,
+                subtitle: l10n.bulkAssignSubtitle,
               ),
               if (widget.initialProjectName == null) ...[
                 Padding(
                   padding:
                       const EdgeInsetsDirectional.only(start: 16, bottom: 6),
                   child: Text(
-                    'المشروع المستهدف',
+                    l10n.bulkAssignTargetProject,
                     style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w700,
@@ -226,7 +229,7 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                         }),
                       ),
                     SelectablePill(
-                      label: 'مشروع جديد',
+                      label: l10n.bulkAssignNewProject,
                       icon: Icons.add_rounded,
                       selected: _creatingNewProject,
                       color: colorScheme.primary,
@@ -251,7 +254,7 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                               fontWeight: FontWeight.w700,
                             ),
                             decoration: InputDecoration(
-                              hintText: 'اسم المشروع الجديد (مثال: حفظ القرآن)',
+                              hintText: l10n.bulkAssignNewProjectHint,
                               isDense: true,
                               filled: true,
                               fillColor: cardBg,
@@ -285,7 +288,7 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                   padding:
                       const EdgeInsetsDirectional.only(start: 16, bottom: 6),
                   child: Text(
-                    'المجموعة داخل المشروع',
+                    l10n.bulkAssignGroupLabel,
                     style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w700,
@@ -298,7 +301,7 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                   spacing: 7,
                   children: [
                     SelectablePill(
-                      label: 'مهام عامة',
+                      label: l10n.projectGeneralTasks,
                       selected: _selectedGroup == null,
                       color: colorScheme.primary,
                       compact: true,
@@ -322,7 +325,7 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                   controller: _searchCtrl,
                   onChanged: (_) => setState(() {}),
                   decoration: InputDecoration(
-                    hintText: 'ابحث عن مهمة أو مشروع...',
+                    hintText: l10n.bulkAssignSearchHint,
                     hintStyle: TextStyle(
                       fontSize: 13,
                       color: colorScheme.onSurface.withValues(alpha: 0.45),
@@ -364,8 +367,10 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                     if (unassignedIds.isNotEmpty) ...[
                       _QuickActionPill(
                         label: allUnassignedSelected
-                            ? 'إلغاء غير المصنفة'
-                            : 'غير المصنفة (${unassignedIds.length})',
+                            ? l10n.bulkAssignClearUnassigned
+                            : l10n.bulkAssignUnassignedCount(
+                                unassignedIds.length,
+                              ),
                         active: allUnassignedSelected,
                         color: colorScheme.primary,
                         onTap: () => setState(() {
@@ -380,8 +385,9 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                     ],
                     if (filteredIds.isNotEmpty)
                       _QuickActionPill(
-                        label:
-                            allFilteredSelected ? 'إلغاء الكل' : 'تحديد الكل',
+                        label: allFilteredSelected
+                            ? l10n.bulkAssignClearAll
+                            : l10n.bulkAssignSelectAll,
                         active: allFilteredSelected,
                         color: colorScheme.primary,
                         onTap: () => setState(() {
@@ -404,7 +410,7 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
-                          '$selectedCount محددة',
+                          l10n.bulkAssignSelectedCount(selectedCount),
                           style: TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w800,
@@ -429,7 +435,7 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              'لا توجد مهام متاحة للنقل حالياً',
+                              l10n.bulkAssignEmpty,
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 color: colorScheme.onSurface
                                     .withValues(alpha: 0.5),
@@ -522,10 +528,10 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                   ),
                   label: Text(
                     _saving
-                        ? 'جاري النقل...'
+                        ? l10n.bulkAssignMoving
                         : selectedCount == 0
-                            ? 'اختر المهام للنقل'
-                            : 'نقل ($selectedCount) إلى المشروع',
+                            ? l10n.bulkAssignChooseTasks
+                            : l10n.bulkAssignMoveCount(selectedCount),
                     style: const TextStyle(
                       fontWeight: FontWeight.w800,
                       fontSize: 14,
@@ -641,7 +647,9 @@ class _TaskSelectRow extends StatelessWidget {
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(
-                        isUnassigned ? 'بدون مشروع' : projectName,
+                        isUnassigned
+                            ? AppLocalizations.of(context).triageNoProject
+                            : projectName,
                         style: TextStyle(
                           fontSize: 10.5,
                           fontWeight: FontWeight.w600,

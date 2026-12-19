@@ -1669,4 +1669,185 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get wordAfter => 'Après';
+
+  @override
+  String projectRenamedSnack(Object name) {
+    return 'Projet renommé en « $name ».';
+  }
+
+  @override
+  String get projectNotFound => 'Projet introuvable ou supprimé.';
+
+  @override
+  String get projectAddExistingTasks => 'Ajouter des tâches existantes';
+
+  @override
+  String get projectDeleteMenuLabel => 'Supprimer le projet';
+
+  @override
+  String get projectEmptyGroupsTitle => 'Aucun groupe dans ce projet';
+
+  @override
+  String get projectEmptyGroupsSub =>
+      'Ajoute un premier groupe pour organiser tes tâches';
+
+  @override
+  String get projectGeneralTasks => 'Tâches générales';
+
+  @override
+  String get projectGeneralTasksSub => 'Tâches non liées à un groupe';
+
+  @override
+  String projectTaskAddedTo(Object target) {
+    return 'Tâche ajoutée à $target.';
+  }
+
+  @override
+  String projectGroupRenamedSnack(Object name) {
+    return 'Groupe renommé en « $name »';
+  }
+
+  @override
+  String get projectGroupDeletedSnack =>
+      'Groupe supprimé ; tâches déplacées vers Général.';
+
+  @override
+  String get projectGroupEditTitle => 'Renommer le groupe';
+
+  @override
+  String get projectGroupNewNameHint => 'Nouveau nom du groupe…';
+
+  @override
+  String get projectGroupDeleteTooltip =>
+      'Supprimer le groupe (garder les tâches)';
+
+  @override
+  String get projectAddNewGroupCard => 'Ajouter un nouveau groupe';
+
+  @override
+  String get bulkAssignPickProjectErr =>
+      'Sélectionne un projet ou saisis un nom.';
+
+  @override
+  String get bulkAssignPickTaskErr =>
+      'Sélectionne au moins une tâche à déplacer.';
+
+  @override
+  String bulkAssignDoneSnack(Object count, Object project) {
+    return '$count tâches déplacées vers « $project ».';
+  }
+
+  @override
+  String get bulkAssignTitle => 'Assigner des tâches';
+
+  @override
+  String get bulkAssignSubtitle =>
+      'Déplace plusieurs tâches en gardant leur historique';
+
+  @override
+  String get bulkAssignTargetProject => 'Projet cible';
+
+  @override
+  String get bulkAssignNewProject => 'Nouveau projet';
+
+  @override
+  String get bulkAssignNewProjectHint =>
+      'Nom du projet (ex. : Mémorisation Coran)';
+
+  @override
+  String get bulkAssignGroupLabel => 'Groupe dans le projet';
+
+  @override
+  String get bulkAssignSearchHint => 'Rechercher une tâche ou un projet...';
+
+  @override
+  String get bulkAssignClearUnassigned => 'Retirer sans projet';
+
+  @override
+  String bulkAssignUnassignedCount(Object count) {
+    return 'Sans projet ($count)';
+  }
+
+  @override
+  String get bulkAssignClearAll => 'Tout désélectionner';
+
+  @override
+  String get bulkAssignSelectAll => 'Tout sélectionner';
+
+  @override
+  String bulkAssignSelectedCount(Object count) {
+    return '$count sélectionnées';
+  }
+
+  @override
+  String get bulkAssignEmpty => 'Aucune tâche disponible à déplacer';
+
+  @override
+  String get bulkAssignMoving => 'Déplacement...';
+
+  @override
+  String get bulkAssignChooseTasks => 'Choisir les tâches';
+
+  @override
+  String bulkAssignMoveCount(Object count) {
+    return 'Déplacer ($count) vers le projet';
+  }
+
+  @override
+  String get tplFilterLinkedPrayer => 'Lié à la prière';
+
+  @override
+  String get tplFilterMeasurable => 'Quantifiable';
+
+  @override
+  String get tplFilterPeriodic => 'Hebdo & Mensuel';
+
+  @override
+  String get tplTitle => 'Modèles d\'activités';
+
+  @override
+  String get tplSubtitle => 'Choisis un modèle prêt ou adapte-le à ton rythme';
+
+  @override
+  String get tplSearchHint =>
+      'Rechercher wird, sunna, focus, aumône, sommeil...';
+
+  @override
+  String get tplNoResults => 'Aucun modèle trouvé';
+
+  @override
+  String get tplFreeTaskBadge => 'Tâche libre';
+
+  @override
+  String get tplCatWorship => 'Adoration & Dhikr';
+
+  @override
+  String get tplCatSelfDev => 'Développement personnel';
+
+  @override
+  String get tplCatDigitalCalm => 'Calme numérique & sommeil';
+
+  @override
+  String get tplCatHealth => 'Santé & sport';
+
+  @override
+  String get tplCatFinance => 'Finances & aumône';
+
+  @override
+  String get tplCatDiet => 'Alimentation';
+
+  @override
+  String get tplCatRelations => 'Relations';
+
+  @override
+  String get tplCatBodyCare => 'Soin de soi';
+
+  @override
+  String get tplCatQuitHabits => 'Arrêter les mauvaises habitudes';
+
+  @override
+  String get tplCatHome => 'Maison';
+
+  @override
+  String get tplCatLifestyle => 'Mode de vie';
 }

@@ -1652,4 +1652,182 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wordAfter => 'بعد';
+
+  @override
+  String projectRenamedSnack(Object name) {
+    return 'تم تعديل اسم المشروع إلى «$name».';
+  }
+
+  @override
+  String get projectNotFound => 'المشروع غير موجود أو تم حذفه.';
+
+  @override
+  String get projectAddExistingTasks => 'إضافة مهام حالية';
+
+  @override
+  String get projectDeleteMenuLabel => 'حذف المشروع';
+
+  @override
+  String get projectEmptyGroupsTitle =>
+      'لا توجد جوانب أو مجموعات بعد في هذا المشروع';
+
+  @override
+  String get projectEmptyGroupsSub => 'أضف أول جانب لتنظيم مهام المشروع بداخله';
+
+  @override
+  String get projectGeneralTasks => 'مهام عامة';
+
+  @override
+  String get projectGeneralTasksSub => 'مهام غير مرتبطة بجانب معين';
+
+  @override
+  String projectTaskAddedTo(Object target) {
+    return 'أُضيفت المهمة إلى $target بنجاح.';
+  }
+
+  @override
+  String projectGroupRenamedSnack(Object name) {
+    return 'تم تعديل اسم الجانب إلى «$name»';
+  }
+
+  @override
+  String get projectGroupDeletedSnack =>
+      'تم حذف الجانب ونقل مهامه إلى المهام العامة.';
+
+  @override
+  String get projectGroupEditTitle => 'تعديل اسم الجانب';
+
+  @override
+  String get projectGroupNewNameHint => 'اسم الجانب الجديد…';
+
+  @override
+  String get projectGroupDeleteTooltip => 'حذف الجانب (الاحتفاظ بالمهام)';
+
+  @override
+  String get projectAddNewGroupCard => 'إضافة جانب أو مجموعة جديدة';
+
+  @override
+  String get bulkAssignPickProjectErr =>
+      'اختر مشروعاً أو اكتب اسم مشروع جديد أولاً.';
+
+  @override
+  String get bulkAssignPickTaskErr => 'اختر مهمة واحدة على الأقل لنقلها.';
+
+  @override
+  String bulkAssignDoneSnack(Object count, Object project) {
+    return 'تم نقل $count مهام إلى مشروع «$project».';
+  }
+
+  @override
+  String get bulkAssignTitle => 'توزيع المهام على مشروع';
+
+  @override
+  String get bulkAssignSubtitle =>
+      'اختر المهام وانقلها دفعة واحدة مع حفظ سجلها';
+
+  @override
+  String get bulkAssignTargetProject => 'المشروع المستهدف';
+
+  @override
+  String get bulkAssignNewProject => 'مشروع جديد';
+
+  @override
+  String get bulkAssignNewProjectHint =>
+      'اسم المشروع الجديد (مثال: حفظ القرآن)';
+
+  @override
+  String get bulkAssignGroupLabel => 'المجموعة داخل المشروع';
+
+  @override
+  String get bulkAssignSearchHint => 'ابحث عن مهمة أو مشروع...';
+
+  @override
+  String get bulkAssignClearUnassigned => 'إلغاء غير المصنفة';
+
+  @override
+  String bulkAssignUnassignedCount(Object count) {
+    return 'غير المصنفة ($count)';
+  }
+
+  @override
+  String get bulkAssignClearAll => 'إلغاء الكل';
+
+  @override
+  String get bulkAssignSelectAll => 'تحديد الكل';
+
+  @override
+  String bulkAssignSelectedCount(Object count) {
+    return '$count محددة';
+  }
+
+  @override
+  String get bulkAssignEmpty => 'لا توجد مهام متاحة للنقل حالياً';
+
+  @override
+  String get bulkAssignMoving => 'جاري النقل...';
+
+  @override
+  String get bulkAssignChooseTasks => 'اختر المهام للنقل';
+
+  @override
+  String bulkAssignMoveCount(Object count) {
+    return 'نقل ($count) إلى المشروع';
+  }
+
+  @override
+  String get tplFilterLinkedPrayer => 'مرتبط بالصلاة';
+
+  @override
+  String get tplFilterMeasurable => 'بهدف كمي';
+
+  @override
+  String get tplFilterPeriodic => 'أسبوعي وشهري';
+
+  @override
+  String get tplTitle => 'قوالب الأنشطة الجاهزة';
+
+  @override
+  String get tplSubtitle => 'اختر قالباً لبدء رحلتك بسهولة أو عدّل عليه';
+
+  @override
+  String get tplSearchHint => 'ابحث عن ورد، سنة، عمل عميق، صدقة، نوم...';
+
+  @override
+  String get tplNoResults => 'لا توجد قوالب مطابقة للبحث';
+
+  @override
+  String get tplFreeTaskBadge => 'مهمة حرة';
+
+  @override
+  String get tplCatWorship => 'العبادات والأذكار';
+
+  @override
+  String get tplCatSelfDev => 'تطوير الذات';
+
+  @override
+  String get tplCatDigitalCalm => 'الهدوء الرقمي والنوم';
+
+  @override
+  String get tplCatHealth => 'الصحة والرياضة';
+
+  @override
+  String get tplCatFinance => 'المال والصدقة';
+
+  @override
+  String get tplCatDiet => 'حمية غذائية ونظام غذائي';
+
+  @override
+  String get tplCatRelations => 'العلاقات';
+
+  @override
+  String get tplCatBodyCare => 'العناية بالصحة والجسد';
+
+  @override
+  String get tplCatQuitHabits => 'ترك عادات سيئة';
+
+  @override
+  String get tplCatHome => 'المنزل';
+
+  @override
+  String get tplCatLifestyle => 'نمط حياة';
 }
