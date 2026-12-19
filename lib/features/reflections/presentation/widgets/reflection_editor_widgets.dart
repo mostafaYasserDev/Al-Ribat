@@ -59,34 +59,45 @@ class ReflectionBottomComposeBar extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
               child: Row(
                 children: [
-                  KeyedSubtree(
-                    key: moodBtnKey,
-                    child: ReflectionBottomActionButton(
-                      icon: Icons.mood_rounded,
-                      label: moodCount > 0
-                          ? l10n.reflectionEditorMoodsCount(moodCount)
-                          : l10n.reflectionEditorAddMood,
-                      color: theme.colorScheme.primary,
-                      isActive: moodCount > 0,
-                      onTap: onPickMoods,
-                    ),
-                  ),
-                  if (showProjectAction) ...[
-                    const SizedBox(width: 8),
-                    KeyedSubtree(
-                      key: projectBtnKey,
-                      child: ReflectionBottomActionButton(
-                        icon: Icons.folder_rounded,
-                        label: hasProject
-                            ? l10n.reflectionEditorProjectSelected
-                            : l10n.reflectionEditorLinkProject,
-                        color: const Color(0xFF007AFF),
-                        isActive: hasProject,
-                        onTap: onPickProject,
+                  Expanded(
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      physics: const BouncingScrollPhysics(),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          KeyedSubtree(
+                            key: moodBtnKey,
+                            child: ReflectionBottomActionButton(
+                              icon: Icons.mood_rounded,
+                              label: moodCount > 0
+                                  ? l10n.reflectionEditorMoodsCount(moodCount)
+                                  : l10n.reflectionEditorAddMood,
+                              color: theme.colorScheme.primary,
+                              isActive: moodCount > 0,
+                              onTap: onPickMoods,
+                            ),
+                          ),
+                          if (showProjectAction) ...[
+                            const SizedBox(width: 8),
+                            KeyedSubtree(
+                              key: projectBtnKey,
+                              child: ReflectionBottomActionButton(
+                                icon: Icons.folder_rounded,
+                                label: hasProject
+                                    ? l10n.reflectionEditorProjectSelected
+                                    : l10n.reflectionEditorLinkProject,
+                                color: const Color(0xFF007AFF),
+                                isActive: hasProject,
+                                onTap: onPickProject,
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
                     ),
-                  ],
-                  const Spacer(),
+                  ),
+                  const SizedBox(width: 8),
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [

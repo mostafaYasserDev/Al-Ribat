@@ -79,52 +79,74 @@ class HomePhaseActivitiesSection extends StatelessWidget {
               child: Icon(visual.icon, size: 16, color: visual.color),
             ),
             const SizedBox(width: 9),
-            Text(
-              AppLocalizations.of(context).homePrayerWindowTasks(
-                localizedPrayerName(
-                  AppLocalizations.of(context),
-                  selectedPhase,
-                ),
-              ),
-              style: theme.textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w800,
+            Expanded(
+              child: Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      AppLocalizations.of(context).homePrayerWindowTasks(
+                        localizedPrayerName(
+                          AppLocalizations.of(context),
+                          selectedPhase,
+                        ),
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                  if (phaseActs.isNotEmpty) ...[
+                    const SizedBox(width: 7),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 7,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: visual.color.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        '${phaseActs.length}',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: visual.color,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
               ),
             ),
-            if (phaseActs.isNotEmpty) ...[
-              const SizedBox(width: 7),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                decoration: BoxDecoration(
-                  color: visual.color.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(10),
+            const SizedBox(width: 6),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 148),
+              child: TextButton.icon(
+                onPressed: () {
+                  HapticFeedback.lightImpact();
+                  onAddForPhase(selectedPhase);
+                },
+                icon: const Icon(Icons.add_rounded, size: 17),
+                label: Text(
+                  AppLocalizations.of(context).homeAddToPrayer(
+                    localizedPrayerName(
+                      AppLocalizations.of(context),
+                      selectedPhase,
+                    ),
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                child: Text(
-                  '${phaseActs.length}',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: visual.color,
+                style: TextButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
                   ),
                 ),
-              ),
-            ],
-            const Spacer(),
-            TextButton.icon(
-              onPressed: () {
-                HapticFeedback.lightImpact();
-                onAddForPhase(selectedPhase);
-              },
-              icon: const Icon(Icons.add_rounded, size: 17),
-              label: Text(
-                AppLocalizations.of(context).homeAddToPrayer(
-                  localizedPrayerName(
-                    AppLocalizations.of(context),
-                    selectedPhase,
-                  ),
-                ),
-              ),
-              style: TextButton.styleFrom(
-                visualDensity: VisualDensity.compact,
               ),
             ),
           ],
@@ -327,40 +349,64 @@ class HomeIndependentActivitiesSection extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 9),
-              Text(
-                AppLocalizations.of(context).homeIndependentTasks,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w800,
+              Expanded(
+                child: Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        AppLocalizations.of(context).homeIndependentTasks,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 7),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: badgeColor.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        allDone
+                            ? '${AppLocalizations.of(context).homeAllDone} ✓'
+                            : '$pendingCount',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: badgeColor,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(width: 8),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  color: badgeColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text(
-                  allDone
-                      ? '${AppLocalizations.of(context).homeAllDone} ✓'
-                      : '$pendingCount',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: badgeColor,
+              const SizedBox(width: 6),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 140),
+                child: TextButton.icon(
+                  onPressed: () {
+                    HapticFeedback.lightImpact();
+                    onAddIndependent();
+                  },
+                  icon: const Icon(Icons.add_rounded, size: 17),
+                  label: Text(
+                    AppLocalizations.of(context).homeAdd,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                ),
-              ),
-              const Spacer(),
-              TextButton.icon(
-                onPressed: () {
-                  HapticFeedback.lightImpact();
-                  onAddIndependent();
-                },
-                icon: const Icon(Icons.add_rounded, size: 17),
-                label: Text(AppLocalizations.of(context).homeAdd),
-                style: TextButton.styleFrom(
-                  visualDensity: VisualDensity.compact,
+                  style: TextButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
+                  ),
                 ),
               ),
             ],

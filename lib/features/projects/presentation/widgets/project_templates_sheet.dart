@@ -664,12 +664,16 @@ class _ProjectTemplatesSheetState extends State<ProjectTemplatesSheet> {
                                 ),
                               ),
                               const SizedBox(width: 7),
-                              Text(
-                                entry.key,
-                                style: TextStyle(
-                                  fontSize: 12.5,
-                                  fontWeight: FontWeight.w800,
-                                  color: color,
+                              Flexible(
+                                child: Text(
+                                  entry.key,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.w800,
+                                    color: color,
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: 6),

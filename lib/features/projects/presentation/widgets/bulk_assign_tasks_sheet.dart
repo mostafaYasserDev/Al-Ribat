@@ -364,41 +364,48 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
                 padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
                 child: Row(
                   children: [
-                    if (unassignedIds.isNotEmpty) ...[
-                      _QuickActionPill(
-                        label: allUnassignedSelected
-                            ? l10n.bulkAssignClearUnassigned
-                            : l10n.bulkAssignUnassignedCount(
-                                unassignedIds.length,
-                              ),
-                        active: allUnassignedSelected,
-                        color: colorScheme.primary,
-                        onTap: () => setState(() {
-                          if (allUnassignedSelected) {
-                            _selectedIds.removeAll(unassignedIds);
-                          } else {
-                            _selectedIds.addAll(unassignedIds);
-                          }
-                        }),
+                    Expanded(
+                      child: Wrap(
+                        spacing: 7,
+                        runSpacing: 6,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          if (unassignedIds.isNotEmpty)
+                            _QuickActionPill(
+                              label: allUnassignedSelected
+                                  ? l10n.bulkAssignClearUnassigned
+                                  : l10n.bulkAssignUnassignedCount(
+                                      unassignedIds.length,
+                                    ),
+                              active: allUnassignedSelected,
+                              color: colorScheme.primary,
+                              onTap: () => setState(() {
+                                if (allUnassignedSelected) {
+                                  _selectedIds.removeAll(unassignedIds);
+                                } else {
+                                  _selectedIds.addAll(unassignedIds);
+                                }
+                              }),
+                            ),
+                          if (filteredIds.isNotEmpty)
+                            _QuickActionPill(
+                              label: allFilteredSelected
+                                  ? l10n.bulkAssignClearAll
+                                  : l10n.bulkAssignSelectAll,
+                              active: allFilteredSelected,
+                              color: colorScheme.primary,
+                              onTap: () => setState(() {
+                                if (allFilteredSelected) {
+                                  _selectedIds.removeAll(filteredIds);
+                                } else {
+                                  _selectedIds.addAll(filteredIds);
+                                }
+                              }),
+                            ),
+                        ],
                       ),
-                      const SizedBox(width: 7),
-                    ],
-                    if (filteredIds.isNotEmpty)
-                      _QuickActionPill(
-                        label: allFilteredSelected
-                            ? l10n.bulkAssignClearAll
-                            : l10n.bulkAssignSelectAll,
-                        active: allFilteredSelected,
-                        color: colorScheme.primary,
-                        onTap: () => setState(() {
-                          if (allFilteredSelected) {
-                            _selectedIds.removeAll(filteredIds);
-                          } else {
-                            _selectedIds.addAll(filteredIds);
-                          }
-                        }),
-                      ),
-                    const Spacer(),
+                    ),
+                    const SizedBox(width: 8),
                     if (selectedCount > 0)
                       Container(
                         padding: const EdgeInsets.symmetric(

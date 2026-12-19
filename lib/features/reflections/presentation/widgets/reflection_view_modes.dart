@@ -318,11 +318,16 @@ class _TimelineRowState extends State<_TimelineRow> {
                                 ),
                                 if (entry.prayerPhaseName != null) ...[
                                   const SizedBox(width: 6),
-                                  Text(
-                                    '• ${entry.prayerPhaseName!}',
-                                    style: theme.textTheme.labelSmall?.copyWith(
-                                      color: theme.colorScheme.primary,
-                                      fontWeight: FontWeight.w700,
+                                  Flexible(
+                                    child: Text(
+                                      '• ${entry.prayerPhaseName!}',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style:
+                                          theme.textTheme.labelSmall?.copyWith(
+                                        color: theme.colorScheme.primary,
+                                        fontWeight: FontWeight.w700,
+                                      ),
                                     ),
                                   ),
                                 ],
