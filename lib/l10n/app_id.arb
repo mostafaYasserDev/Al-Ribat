@@ -1611,5 +1611,6 @@
   "reflectionStarterPrompt2": "Pelajaran atau gagasan yang berkesan hari ini",
   "reflectionStarterPrompt3": "Doa atau niat di hati Anda saat ini",
   "settingsHubPersonalizationSub": "Bahasa, font, kutipan, dan visibilitas proyek",
-  "settingsHubPrayerAlertsSub": "Lokasi, metode perhitungan, dan peringatan"
+  "settingsHubPrayerAlertsSub": "Lokasi, metode perhitungan, dan peringatan",
+  "homeUntilAdhanLabel": "menuju {prayer}"
 }

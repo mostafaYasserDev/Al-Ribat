@@ -1611,5 +1611,6 @@
   "reflectionStarterPrompt2": "A lesson or thought that stood out today",
   "reflectionStarterPrompt3": "A du'a or intention in your heart right now",
   "settingsHubPersonalizationSub": "Language, font, quotes, and project visibility",
-  "settingsHubPrayerAlertsSub": "Location, calculation method, and alerts"
+  "settingsHubPrayerAlertsSub": "Location, calculation method, and alerts",
+  "homeUntilAdhanLabel": "until {prayer}"
 }

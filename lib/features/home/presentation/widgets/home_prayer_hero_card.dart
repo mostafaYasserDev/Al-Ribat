@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat;
@@ -5,6 +8,9 @@ import 'package:intl/intl.dart' show DateFormat;
 import '../../../../core/arabic_duration.dart';
 import '../../../../core/theme/prayer_phase_theme.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/features/focus/domain/focus_time_formatter.dart';
+import 'package:al_ribat/features/focus/presentation/focus_sessions_screen.dart';
+import 'package:al_ribat/features/focus/presentation/widgets/animated_timer_digits.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
@@ -127,7 +133,6 @@ class HomePrayerHeroCard extends StatelessWidget {
     final langCode = Localizations.localeOf(context).languageCode;
     final light = theme.brightness == Brightness.light;
     final colorScheme = theme.colorScheme;
-    final remainingFormatted = formatLocalizedDuration(remaining, langCode);
 
     final gradientColors = light
         ? currentPrayer.phase.lightGradient
@@ -210,46 +215,42 @@ class HomePrayerHeroCard extends StatelessWidget {
                           color: light ? colorScheme.onSurface : Colors.white,
                         ),
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        isToday
-                            ? l10n.homeRemainingToPrayer(
-                                remainingFormatted,
-                                localizedPrayerName(l10n, nextPrayer.phase),
-                              )
-                            : DateFormat('EEEE d MMMM', localeTag)
-                                .format(selectedDate),
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: light
+                      const SizedBox(height: 4),
+                      if (isToday)
+                        _LivePrayerCountdown(
+                          targetTime: nextPrayer.time,
+                          fallbackRemaining: remaining,
+                          nextPrayerName:
+                              localizedPrayerName(l10n, nextPrayer.phase),
+                          baseColor: light
                               ? colorScheme.primary
                               : Colors.amber.shade200,
+                          light: light,
+                        )
+                      else
+                        Text(
+                          DateFormat('EEEE d MMMM', localeTag)
+                              .format(selectedDate),
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: light
+                                ? colorScheme.primary
+                                : Colors.amber.shade200,
+                          ),
                         ),
-                      ),
                     ],
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 11),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(6),
-              child: TweenAnimationBuilder<double>(
-                tween: Tween<double>(begin: 0.0, end: progress),
-                duration: const Duration(milliseconds: 450),
-                curve: Curves.easeOutCubic,
-                builder: (_, val, __) => LinearProgressIndicator(
-                  value: val,
-                  minHeight: 4.5,
-                  backgroundColor: light
-                      ? colorScheme.primary.withValues(alpha: 0.12)
-                      : Colors.white24,
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    light ? colorScheme.primary : colorScheme.secondary,
-                  ),
-                ),
-              ),
+            const SizedBox(height: 12),
+            _LivingProgressBar(
+              progress: progress,
+              color: light ? colorScheme.primary : colorScheme.secondary,
+              trackColor: light
+                  ? colorScheme.primary.withValues(alpha: 0.12)
+                  : Colors.white24,
             ),
             const SizedBox(height: 12),
             _SlidingPrayerDock(
@@ -489,5 +490,459 @@ class _SlidingPrayerDock extends StatelessWidget {
         },
       ),
     );
+  }
+}
+
+/// Isolated live countdown ticking every second via wall-clock [DateTime.now],
+/// wrapped in [RepaintBoundary] so the Home screen never rebuilds on ticks.
+class _LivePrayerCountdown extends StatefulWidget {
+  const _LivePrayerCountdown({
+    required this.targetTime,
+    required this.fallbackRemaining,
+    required this.nextPrayerName,
+    required this.baseColor,
+    required this.light,
+  });
+
+  final DateTime targetTime;
+  final Duration fallbackRemaining;
+  final String nextPrayerName;
+  final Color baseColor;
+  final bool light;
+
+  @override
+  State<_LivePrayerCountdown> createState() => _LivePrayerCountdownState();
+}
+
+class _LivePrayerCountdownState extends State<_LivePrayerCountdown> {
+  Timer? _timer;
+  late Duration _remaining;
+
+  Duration _computeRemaining() {
+    final diff = widget.targetTime.difference(DateTime.now());
+    if (diff.isNegative) {
+      return widget.fallbackRemaining.isNegative
+          ? Duration.zero
+          : widget.fallbackRemaining;
+    }
+    return diff;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _remaining = _computeRemaining();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (!mounted) return;
+      final next = _computeRemaining();
+      if (next.inSeconds != _remaining.inSeconds) {
+        setState(() => _remaining = next);
+      }
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant _LivePrayerCountdown oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.targetTime != widget.targetTime) {
+      _remaining = _computeRemaining();
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  Color _urgencyColor() {
+    final mins = _remaining.inMinutes;
+    if (mins < 10) return const Color(0xFFDC2626);
+    if (mins < 30) return const Color(0xFFD97706);
+    return widget.baseColor;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final accent = _urgencyColor();
+    final sec = _remaining.inSeconds.clamp(0, 86400);
+    final formatted = FocusTimeFormatter.formatCountdown(sec);
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
+
+    return RepaintBoundary(
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: () {
+            HapticFeedback.selectionClick();
+            Navigator.of(context).push(
+              CupertinoPageRoute<void>(
+                builder: (_) => const FocusSessionsScreen(),
+              ),
+            );
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 2),
+            child: Wrap(
+              spacing: 7,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: accent.withValues(alpha: widget.light ? 0.12 : 0.18),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color:
+                          accent.withValues(alpha: widget.light ? 0.24 : 0.30),
+                      width: 0.7,
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _PulseDot(
+                        color: accent,
+                        urgent: _remaining.inMinutes < 10,
+                        disableAnimations: disableAnimations,
+                      ),
+                      const SizedBox(width: 6),
+                      AnimatedTimerDigits(
+                        displayTime: formatted,
+                        isActive: true,
+                        isPaused: false,
+                        countUp: false,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.5,
+                          color: accent,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Text(
+                  l10n.homeUntilAdhanLabel(widget.nextPrayerName),
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: widget.light
+                        ? Theme.of(context)
+                            .colorScheme
+                            .onSurface
+                            .withValues(alpha: 0.68)
+                        : Colors.white.withValues(alpha: 0.85),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PulseDot extends StatefulWidget {
+  const _PulseDot({
+    required this.color,
+    required this.urgent,
+    required this.disableAnimations,
+  });
+
+  final Color color;
+  final bool urgent;
+  final bool disableAnimations;
+
+  @override
+  State<_PulseDot> createState() => _PulseDotState();
+}
+
+class _PulseDotState extends State<_PulseDot>
+    with SingleTickerProviderStateMixin {
+  AnimationController? _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(covariant _PulseDot oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.disableAnimations != widget.disableAnimations ||
+        oldWidget.urgent != widget.urgent) {
+      _sync();
+    }
+  }
+
+  void _sync() {
+    if (widget.disableAnimations) {
+      _controller?.stop();
+      return;
+    }
+    final duration = Duration(milliseconds: widget.urgent ? 850 : 1500);
+    if (_controller == null) {
+      _controller = AnimationController(vsync: this, duration: duration)
+        ..repeat(reverse: true);
+    } else {
+      _controller!.duration = duration;
+      if (!_controller!.isAnimating) {
+        _controller!.repeat(reverse: true);
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final dot = Container(
+      width: 6.5,
+      height: 6.5,
+      decoration: BoxDecoration(
+        color: widget.color,
+        shape: BoxShape.circle,
+      ),
+    );
+
+    if (widget.disableAnimations || _controller == null) {
+      return dot;
+    }
+
+    return AnimatedBuilder(
+      animation: _controller!,
+      builder: (_, child) {
+        final t = Curves.easeInOut.transform(_controller!.value);
+        return SizedBox(
+          width: 11,
+          height: 11,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Container(
+                width: 6.5 + (t * 4.5),
+                height: 6.5 + (t * 4.5),
+                decoration: BoxDecoration(
+                  color: widget.color.withValues(alpha: 0.38 * (1.0 - t)),
+                  shape: BoxShape.circle,
+                ),
+              ),
+              child!,
+            ],
+          ),
+        );
+      },
+      child: dot,
+    );
+  }
+}
+
+/// Living gradient progress bar with a gentle periodic shimmer sweep
+/// and a glowing pulsing frontier dot.
+class _LivingProgressBar extends StatefulWidget {
+  const _LivingProgressBar({
+    required this.progress,
+    required this.color,
+    required this.trackColor,
+  });
+
+  final double progress;
+  final Color color;
+  final Color trackColor;
+
+  @override
+  State<_LivingProgressBar> createState() => _LivingProgressBarState();
+}
+
+class _LivingProgressBarState extends State<_LivingProgressBar>
+    with SingleTickerProviderStateMixin {
+  AnimationController? _shimmer;
+
+  @override
+  void initState() {
+    super.initState();
+    _sync(listenDisabled: false);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _sync(listenDisabled: true);
+  }
+
+  void _sync({required bool listenDisabled}) {
+    final disabled = listenDisabled && MediaQuery.disableAnimationsOf(context);
+    if (!disabled) {
+      _shimmer ??= AnimationController(
+        vsync: this,
+        duration: const Duration(milliseconds: 3600),
+      );
+      if (!_shimmer!.isAnimating) {
+        _shimmer!.repeat();
+      }
+    } else {
+      _shimmer?.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _shimmer?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final disabled = MediaQuery.disableAnimationsOf(context);
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: 0.0, end: widget.progress.clamp(0.0, 1.0)),
+      duration: const Duration(milliseconds: 650),
+      curve: Curves.easeOutCubic,
+      builder: (_, val, __) {
+        if (disabled || _shimmer == null) {
+          return SizedBox(
+            height: 7,
+            width: double.infinity,
+            child: CustomPaint(
+              painter: _LivingProgressPainter(
+                progress: val,
+                color: widget.color,
+                trackColor: widget.trackColor,
+                shimmerPhase: -1.0,
+                isRtl: isRtl,
+              ),
+            ),
+          );
+        }
+        return AnimatedBuilder(
+          animation: _shimmer!,
+          builder: (_, __) => SizedBox(
+            height: 7,
+            width: double.infinity,
+            child: CustomPaint(
+              painter: _LivingProgressPainter(
+                progress: val,
+                color: widget.color,
+                trackColor: widget.trackColor,
+                shimmerPhase: _shimmer!.value,
+                isRtl: isRtl,
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _LivingProgressPainter extends CustomPainter {
+  const _LivingProgressPainter({
+    required this.progress,
+    required this.color,
+    required this.trackColor,
+    required this.shimmerPhase,
+    required this.isRtl,
+  });
+
+  final double progress;
+  final Color color;
+  final Color trackColor;
+  final double shimmerPhase;
+  final bool isRtl;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const barHeight = 5.0;
+    final top = (size.height - barHeight) / 2;
+    const radius = Radius.circular(barHeight / 2);
+
+    // Track
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(0, top, size.width, barHeight),
+        radius,
+      ),
+      Paint()..color = trackColor,
+    );
+
+    final fillW = (size.width * progress).clamp(0.0, size.width);
+    if (fillW <= 0.5) return;
+
+    final startX = isRtl ? (size.width - fillW) : 0.0;
+    final tipX = isRtl ? startX : fillW;
+    final fillRect = Rect.fromLTWH(startX, top, fillW, barHeight);
+    final fillRRect = RRect.fromRectAndRadius(fillRect, radius);
+
+    canvas.drawRRect(
+      fillRRect,
+      Paint()
+        ..shader = LinearGradient(
+          colors: isRtl
+              ? [color, color.withValues(alpha: 0.72)]
+              : [color.withValues(alpha: 0.72), color],
+        ).createShader(fillRect),
+    );
+
+    // Gentle shimmer sweep across the filled bar.
+    if (shimmerPhase >= 0.0 && fillW > 18) {
+      final sweepPos = isRtl
+          ? startX + fillW - (shimmerPhase * (fillW + 44)) + 22
+          : (shimmerPhase * (fillW + 44)) - 22;
+      final shimmerRect = Rect.fromLTWH(sweepPos - 22, top, 44, barHeight);
+      canvas.save();
+      canvas.clipRRect(fillRRect);
+      canvas.drawRect(
+        shimmerRect,
+        Paint()
+          ..shader = LinearGradient(
+            colors: [
+              Colors.white.withValues(alpha: 0.0),
+              Colors.white.withValues(alpha: 0.42),
+              Colors.white.withValues(alpha: 0.0),
+            ],
+          ).createShader(shimmerRect),
+      );
+      canvas.restore();
+    }
+
+    // Glowing frontier tip at the leading edge.
+    final pulse = shimmerPhase < 0.0
+        ? 0.8
+        : (0.65 + 0.35 * (1.0 - (2.0 * (shimmerPhase - 0.5)).abs()));
+    canvas.drawCircle(
+      Offset(tipX, size.height / 2),
+      4.8,
+      Paint()
+        ..color = color.withValues(alpha: 0.28 * pulse)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
+    );
+    canvas.drawCircle(
+      Offset(tipX, size.height / 2),
+      3.1,
+      Paint()..color = color,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _LivingProgressPainter oldDelegate) {
+    return oldDelegate.progress != progress ||
+        oldDelegate.color != color ||
+        oldDelegate.trackColor != trackColor ||
+        oldDelegate.shimmerPhase != shimmerPhase ||
+        oldDelegate.isRtl != isRtl;
   }
 }

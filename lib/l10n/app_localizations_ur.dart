@@ -351,6 +351,11 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String homeUntilAdhanLabel(String prayer) {
+    return '$prayer تک';
+  }
+
+  @override
   String homeFromToPrayer(String from, String to) {
     return '$from سے $to: ';
   }

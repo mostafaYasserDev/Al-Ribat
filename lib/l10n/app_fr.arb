@@ -1611,5 +1611,6 @@
   "reflectionStarterPrompt2": "Une leçon ou une pensée marquante d'aujourd'hui",
   "reflectionStarterPrompt3": "Une invocation ou une intention dans votre cœur",
   "settingsHubPersonalizationSub": "Langue, police, citations et visibilité des projets",
-  "settingsHubPrayerAlertsSub": "Lieu, méthode de calcul et alertes"
+  "settingsHubPrayerAlertsSub": "Lieu, méthode de calcul et alertes",
+  "homeUntilAdhanLabel": "avant {prayer}"
 }

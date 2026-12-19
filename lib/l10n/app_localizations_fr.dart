@@ -350,6 +350,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String homeUntilAdhanLabel(String prayer) {
+    return 'avant $prayer';
+  }
+
+  @override
   String homeFromToPrayer(String from, String to) {
     return '$from à $to : ';
   }

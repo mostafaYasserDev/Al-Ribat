@@ -136,7 +136,15 @@
       }
     }
   },
-  "homeRemainingToPrayer": "{remaining} متبقية حتى أذان {prayer}",
+  "homeRemainingToPrayer": "{remaining} حتى أذان {prayer}",
+  "homeUntilAdhanLabel": "حتى أذان {prayer}",
+  "@homeUntilAdhanLabel": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
   "@homeRemainingToPrayer": {
     "placeholders": {
       "remaining": {

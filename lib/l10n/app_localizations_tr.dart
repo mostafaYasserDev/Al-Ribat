@@ -353,6 +353,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String homeUntilAdhanLabel(String prayer) {
+    return '$prayer vaktine';
+  }
+
+  @override
   String homeFromToPrayer(String from, String to) {
     return '$from - $to: ';
   }

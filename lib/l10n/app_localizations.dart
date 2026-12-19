@@ -757,8 +757,14 @@ abstract class AppLocalizations {
   /// No description provided for @homeRemainingToPrayer.
   ///
   /// In ar, this message translates to:
-  /// **'{remaining} متبقية حتى أذان {prayer}'**
+  /// **'{remaining} حتى أذان {prayer}'**
   String homeRemainingToPrayer(String remaining, String prayer);
+
+  /// No description provided for @homeUntilAdhanLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'حتى أذان {prayer}'**
+  String homeUntilAdhanLabel(String prayer);
 
   /// No description provided for @homeFromToPrayer.
   ///

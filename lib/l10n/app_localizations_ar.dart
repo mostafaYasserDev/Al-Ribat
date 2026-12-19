@@ -347,7 +347,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String homeRemainingToPrayer(String remaining, String prayer) {
-    return '$remaining متبقية حتى أذان $prayer';
+    return '$remaining حتى أذان $prayer';
+  }
+
+  @override
+  String homeUntilAdhanLabel(String prayer) {
+    return 'حتى أذان $prayer';
   }
 
   @override
