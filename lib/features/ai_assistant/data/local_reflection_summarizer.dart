@@ -83,7 +83,14 @@ class LocalReflectionSummarizer {
     DateTime? now,
   }) {
     final current = now ?? DateTime.now();
-    final cutoff = current.subtract(Duration(days: lastDays));
+    final cutoff = DateTime(
+      current.year,
+      current.month,
+      current.day - lastDays,
+      current.hour,
+      current.minute,
+      current.second,
+    );
     final recent = entries.where((e) => e.createdAt.isAfter(cutoff)).toList();
 
     if (recent.isEmpty) {

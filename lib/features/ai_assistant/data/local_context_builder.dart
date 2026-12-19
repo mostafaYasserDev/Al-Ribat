@@ -65,7 +65,14 @@ class LocalContextBuilder {
             ? _summarizer.summarize(reflections, now: current)
             : null;
 
-    final weekAgo = current.subtract(const Duration(days: 7));
+    final weekAgo = DateTime(
+      current.year,
+      current.month,
+      current.day - 7,
+      current.hour,
+      current.minute,
+      current.second,
+    );
     final recentSessions = workSessions
         .where((s) => s.startedAt.isAfter(weekAgo))
         .toList()

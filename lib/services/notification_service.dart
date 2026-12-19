@@ -756,7 +756,15 @@ tz.TZDateTime _nextMonthlyOccurrence(
       return candidate;
     }
   }
-  return now.add(const Duration(days: 30));
+  return tz.TZDateTime(
+    tz.local,
+    now.year,
+    now.month,
+    now.day + 30,
+    now.hour,
+    now.minute,
+    now.second,
+  );
 }
 
 Future<int> _scheduleMonthlyActivity(
