@@ -91,7 +91,17 @@ void main() {
 
     expect(find.text('المشـاريع'), findsOneWidget);
     expect(find.text('ختمة القرآن'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('مهام عامة (غير مرتبطة بمشروع)'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('مهام عامة (غير مرتبطة بمشروع)'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('ختمة القرآن'),
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
 
     await tester.tap(find.text('ختمة القرآن'));
     await tester.pumpAndSettle();

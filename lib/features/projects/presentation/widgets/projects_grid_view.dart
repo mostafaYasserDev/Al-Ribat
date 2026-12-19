@@ -31,10 +31,13 @@ class ProjectsGridView extends StatelessWidget {
       return _buildEmptyState(context);
     }
 
+    final showAddCard = projects.length.isOdd;
+    final totalItems = projects.length + (showAddCard ? 1 : 0);
+
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: projects.length,
+      itemCount: totalItems,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         crossAxisSpacing: 12,
@@ -42,6 +45,12 @@ class ProjectsGridView extends StatelessWidget {
         childAspectRatio: 1.04,
       ),
       itemBuilder: (context, index) {
+        if (showAddCard && index == projects.length) {
+          return _StaggeredGridEntry(
+            index: index,
+            child: _AddProjectGridCard(onTap: onNewProject),
+          );
+        }
         final proj = projects[index];
         return _StaggeredGridEntry(
           index: index,
@@ -293,6 +302,88 @@ class ProjectsGridView extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _AddProjectGridCard extends StatefulWidget {
+  const _AddProjectGridCard({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  State<_AddProjectGridCard> createState() => _AddProjectGridCardState();
+}
+
+class _AddProjectGridCardState extends State<_AddProjectGridCard> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final colorScheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context);
+    final primary = colorScheme.primary;
+
+    return AnimatedScale(
+      scale: _pressed ? 0.96 : 1.0,
+      duration: const Duration(milliseconds: 110),
+      curve: Curves.easeOutCubic,
+      child: Material(
+        color: primary.withValues(alpha: isDark ? 0.08 : 0.045),
+        borderRadius: BorderRadius.circular(20),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onHighlightChanged: (v) {
+            if (_pressed != v) setState(() => _pressed = v);
+          },
+          onTap: () {
+            HapticFeedback.lightImpact();
+            widget.onTap();
+          },
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: primary.withValues(alpha: isDark ? 0.22 : 0.16),
+                width: 1.0,
+              ),
+            ),
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: primary.withValues(alpha: isDark ? 0.18 : 0.11),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Icon(
+                    Icons.add_rounded,
+                    color: primary,
+                    size: 24,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  l10n.projectsNewButton,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: primary,
+                    fontSize: 13.5,
+                  ),
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

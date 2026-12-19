@@ -1,13 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:al_ribat/core/theme/app_design_tokens.dart';
 import 'package:al_ribat/core/theme/app_icons.dart';
+import 'package:al_ribat/core/ui/design_system.dart';
 import 'package:al_ribat/core/widgets/icon_color_picker.dart';
 import 'package:al_ribat/features/reflections/presentation/widgets/apple_morph_route.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 
 class NewProjectDialog extends StatefulWidget {
-  const NewProjectDialog({super.key, required this.onCreate});
+  const NewProjectDialog({
+    super.key,
+    required this.onCreate,
+    this.onOpenTemplates,
+    this.onImportProject,
+  });
 
   final Future<void> Function({
     required String projectName,
@@ -15,6 +22,8 @@ class NewProjectDialog extends StatefulWidget {
     String? iconName,
     String? colorHex,
   }) onCreate;
+  final VoidCallback? onOpenTemplates;
+  final VoidCallback? onImportProject;
 
   /// Opens [NewProjectDialog] with an Apple spatial morph from [sourceContext].
   static Future<void> open(
@@ -25,6 +34,8 @@ class NewProjectDialog extends StatefulWidget {
       String? iconName,
       String? colorHex,
     }) onCreate,
+    VoidCallback? onOpenTemplates,
+    VoidCallback? onImportProject,
     BuildContext? sourceContext,
     Color? sourceColor,
     double sourceRadius = 18,
@@ -35,7 +46,11 @@ class NewProjectDialog extends StatefulWidget {
         sourceRect: sourceRect,
         sourceColor: sourceColor,
         sourceRadius: sourceRadius,
-        builder: (_) => NewProjectDialog(onCreate: onCreate),
+        builder: (_) => NewProjectDialog(
+          onCreate: onCreate,
+          onOpenTemplates: onOpenTemplates,
+          onImportProject: onImportProject,
+        ),
       ),
     );
   }
@@ -119,6 +134,10 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
         AppIcons.parseColor(_selectedColor) ?? colorScheme.primary;
     final canSubmit = _nameCtrl.text.trim().isNotEmpty;
 
+    final l10n = AppLocalizations.of(context);
+    final hasQuickActions =
+        widget.onOpenTemplates != null || widget.onImportProject != null;
+
     return Directionality(
       textDirection: Directionality.of(context),
       child: Scaffold(
@@ -129,54 +148,134 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
           scrolledUnderElevation: 0,
           leading: IconButton(
             icon: const Icon(Icons.close_rounded),
-            tooltip: AppLocalizations.of(context).actionCancel,
+            tooltip: l10n.actionCancel,
             onPressed: () => Navigator.pop(context),
           ),
           title: Text(
-            AppLocalizations.of(context).projectsNewButton,
+            l10n.projectsNewButton,
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w800,
             ),
           ),
-          actions: [
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 12),
-              child: FilledButton(
-                onPressed: canSubmit && !_loading ? _submit : null,
-                style: FilledButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 18),
-                  minimumSize: const Size(0, 34),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18),
-                  ),
-                ),
-                child: _loading
-                    ? const SizedBox(
-                        width: 14,
-                        height: 14,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : Text(
-                        AppLocalizations.of(context).projectCreateAction,
-                        style: const TextStyle(fontWeight: FontWeight.w700),
-                      ),
-              ),
-            ),
-          ],
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(0.6),
             child: Container(height: 0.6, color: dividerColor),
           ),
         ),
+        bottomNavigationBar: SafeArea(
+          top: false,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              16,
+              10,
+              16,
+              MediaQuery.of(context).viewInsets.bottom + 14,
+            ),
+            child: AnimatedContainer(
+              duration: AppDesignTokens.fast,
+              curve: AppDesignTokens.easeOut,
+              height: 50,
+              decoration: BoxDecoration(
+                color: canSubmit
+                    ? activeColor
+                    : colorScheme.onSurface.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: canSubmit && !isDark
+                    ? [
+                        BoxShadow(
+                          color: activeColor.withValues(alpha: 0.26),
+                          blurRadius: 14,
+                          offset: const Offset(0, 6),
+                        ),
+                      ]
+                    : null,
+              ),
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(16),
+                  onTap: canSubmit && !_loading ? _submit : null,
+                  child: Center(
+                    child: _loading
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2.2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.add_rounded,
+                                size: 20,
+                                color: canSubmit
+                                    ? Colors.white
+                                    : colorScheme.onSurface
+                                        .withValues(alpha: 0.38),
+                              ),
+                              const SizedBox(width: 6),
+                              Text(
+                                l10n.projectCreateAction,
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
+                                  color: canSubmit
+                                      ? Colors.white
+                                      : colorScheme.onSurface
+                                          .withValues(alpha: 0.38),
+                                ),
+                              ),
+                            ],
+                          ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
         body: ListView(
           physics: const BouncingScrollPhysics(),
-          padding: EdgeInsets.fromLTRB(
-            16,
-            16,
-            16,
-            MediaQuery.of(context).viewInsets.bottom + 32,
-          ),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
           children: [
+            if (hasQuickActions) ...[
+              Row(
+                children: [
+                  if (widget.onOpenTemplates != null)
+                    Expanded(
+                      child: _QuickOptionTile(
+                        icon: Icons.auto_awesome_rounded,
+                        label: l10n.projectsTemplatesButton,
+                        color: colorScheme.primary,
+                        onTap: () {
+                          HapticFeedback.lightImpact();
+                          Navigator.pop(context);
+                          widget.onOpenTemplates!();
+                        },
+                      ),
+                    ),
+                  if (widget.onOpenTemplates != null &&
+                      widget.onImportProject != null)
+                    const SizedBox(width: 10),
+                  if (widget.onImportProject != null)
+                    Expanded(
+                      child: _QuickOptionTile(
+                        icon: Icons.qr_code_scanner_rounded,
+                        label: l10n.projectsImportSharedTitle,
+                        color: const Color(0xFF007AFF),
+                        onTap: () {
+                          HapticFeedback.lightImpact();
+                          Navigator.pop(context);
+                          widget.onImportProject!();
+                        },
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 16),
+            ],
             Container(
               decoration: BoxDecoration(
                 color: cardColor,
@@ -211,20 +310,25 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
                             autofocus: true,
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w700,
+                              fontSize: 15.5,
                             ),
                             decoration: InputDecoration(
-                              hintText:
-                                  AppLocalizations.of(context).projectNameHint,
-                              hintStyle: theme.textTheme.titleMedium?.copyWith(
+                              isDense: true,
+                              hintText: l10n.projectNameHint,
+                              hintStyle: theme.textTheme.bodyMedium?.copyWith(
+                                fontSize: 14.5,
                                 fontWeight: FontWeight.w500,
                                 color: colorScheme.onSurface
-                                    .withValues(alpha: 0.36),
+                                    .withValues(alpha: 0.38),
                               ),
                               border: InputBorder.none,
                               enabledBorder: InputBorder.none,
                               focusedBorder: InputBorder.none,
                               filled: false,
-                              contentPadding: EdgeInsets.zero,
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 2,
+                                vertical: 6,
+                              ),
                             ),
                           ),
                         ),
@@ -233,13 +337,14 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
                   ),
                   Divider(height: 0.6, thickness: 0.6, color: dividerColor),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
+                    padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
                     child: TextField(
                       controller: _descCtrl,
                       maxLines: 2,
                       minLines: 1,
                       decoration: InputDecoration(
-                        hintText: AppLocalizations.of(context).projectDescHint,
+                        isDense: true,
+                        hintText: l10n.projectDescHint,
                         hintStyle: theme.textTheme.bodySmall?.copyWith(
                           color: colorScheme.onSurface.withValues(alpha: 0.45),
                         ),
@@ -247,7 +352,10 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
                         enabledBorder: InputBorder.none,
                         focusedBorder: InputBorder.none,
                         filled: false,
-                        contentPadding: EdgeInsets.zero,
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 2,
+                          vertical: 4,
+                        ),
                       ),
                     ),
                   ),
@@ -257,7 +365,7 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(6, 18, 6, 8),
               child: Text(
-                AppLocalizations.of(context).projectIconColorLabel,
+                l10n.projectIconColorLabel,
                 style: theme.textTheme.bodySmall?.copyWith(
                   fontWeight: FontWeight.w700,
                   color: colorScheme.onSurface.withValues(alpha: 0.56),
@@ -282,6 +390,62 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _QuickOptionTile extends StatelessWidget {
+  const _QuickOptionTile({
+    required this.icon,
+    required this.label,
+    required this.color,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return InsetGroupedCard(
+      borderRadius: 16,
+      elevationShadow: false,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SquircleIconBadge(
+                  icon: icon,
+                  color: color,
+                  size: 30,
+                  iconSize: 16,
+                ),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 12.5,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

@@ -20,6 +20,7 @@ import 'widgets/project_templates_sheet.dart';
 import 'widgets/bulk_assign_tasks_sheet.dart';
 import 'widgets/import_project_sheet.dart';
 import 'widgets/projects_grid_view.dart';
+import 'widgets/projects_overview_header.dart';
 
 class ProjectsScreen extends ConsumerStatefulWidget {
   const ProjectsScreen({super.key});
@@ -104,25 +105,69 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
               duration: const Duration(milliseconds: 180),
               child: IgnorePointer(
                 ignoring: !hasProjects,
-                child: SizedBox(
+                child: Container(
                   height: 46,
-                  child: FloatingActionButton.extended(
-                    heroTag: 'projects_fab',
-                    elevation: 2,
-                    highlightElevation: 4,
-                    shape: const StadiumBorder(),
-                    backgroundColor: theme.colorScheme.primary,
-                    foregroundColor: Colors.white,
-                    onPressed: () {
-                      HapticFeedback.lightImpact();
-                      _openNewProject(fabCtx);
-                    },
-                    icon: const Icon(Icons.add_rounded, size: 20),
-                    label: Text(
-                      l10n.projectsNewButton,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 13.5,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(23),
+                    gradient: LinearGradient(
+                      begin: AlignmentDirectional.topStart,
+                      end: AlignmentDirectional.bottomEnd,
+                      colors: [
+                        Color.lerp(
+                          theme.colorScheme.primary,
+                          const Color(0xFF10B981),
+                          0.28,
+                        )!,
+                        theme.colorScheme.primary,
+                      ],
+                    ),
+                    boxShadow: isDark
+                        ? [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.35),
+                              blurRadius: 14,
+                              offset: const Offset(0, 6),
+                            ),
+                          ]
+                        : [
+                            BoxShadow(
+                              color: theme.colorScheme.primary
+                                  .withValues(alpha: 0.28),
+                              blurRadius: 16,
+                              offset: const Offset(0, 6),
+                            ),
+                          ],
+                  ),
+                  child: Material(
+                    color: Colors.transparent,
+                    borderRadius: BorderRadius.circular(23),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(23),
+                      onTap: () {
+                        HapticFeedback.lightImpact();
+                        _openNewProject(fabCtx);
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 18),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.add_rounded,
+                              size: 20,
+                              color: Colors.white,
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              l10n.projectsNewButton,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w800,
+                                fontSize: 13.5,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -213,6 +258,13 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 14, 16, 96),
                   sliver: SliverList(
                     delegate: SliverChildListDelegate([
+                      if (projects.isNotEmpty) ...[
+                        ProjectsOverviewHeader(
+                          projects: projects,
+                          onOpenTemplates: () => _openTemplates(context),
+                        ),
+                        const SizedBox(height: 16),
+                      ],
                       ProjectsGridView(
                         projects: projects,
                         onSelectProject: (p) => Navigator.push(
@@ -296,6 +348,8 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
       context,
       sourceContext: sourceContext,
       sourceColor: Theme.of(context).colorScheme.primaryContainer,
+      onOpenTemplates: () => _openTemplates(context),
+      onImportProject: () => ImportProjectSheet.open(context),
       onCreate: ({
         required projectName,
         description,
