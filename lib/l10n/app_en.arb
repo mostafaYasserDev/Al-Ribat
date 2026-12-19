@@ -1555,5 +1555,22 @@
   "aiGlobalSettingsHeader": "General Assistant Settings",
   "aiSmartTriageStatusTitle": "Smart Triage (Brain Dump)",
   "aiSmartTriageStatusReady": "Connected to: {engine}",
-  "aiSmartTriageStatusOff": "Not ready — finish Cloud or Local setup to enable Smart Triage."
+  "aiSmartTriageStatusOff": "Not ready — finish Cloud or Local setup to enable Smart Triage.",
+  "aiToolCompleteActivity": "Mark \"{title}\" done for today",
+  "aiToolStartFocus": "Start focus session: {title}",
+  "aiToolFocusDuration": "{minutes} min",
+  "aiToolAddReflection": "Save new reflection",
+  "aiToolToggleProjectHome": "Update \"{name}\" visibility on Home",
+  "aiToolUpdateTheme": "Switch theme to: {mode}",
+  "aiToolAdjustBtn": "Adjust",
+  "aiToolExecuteAllBtn": "Apply All ({count})",
+  "aiToolAdjustPrompt": "Adjust the suggestion \"{title}\" so that: ",
+  "aiQuickAddTaskChip": "+ Task",
+  "aiQuickNewProjectChip": "Project Plan",
+  "aiQuickFocusChip": "Focus Session",
+  "aiQuickReflectChip": "New Reflection",
+  "aiQuickAddTaskPrompt": "Add a new task that fits my schedule today",
+  "aiQuickNewProjectPrompt": "Suggest a complete project plan with clear tasks",
+  "aiQuickFocusPrompt": "Start a 25-minute focus session for me",
+  "aiQuickReflectPrompt": "Help me write a short reflection about my day"
 }

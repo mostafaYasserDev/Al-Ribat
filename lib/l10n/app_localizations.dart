@@ -9442,6 +9442,108 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'غير جاهز — أكمل إعداد السحابي أو المحلي لتفعيل الفرز الذكي.'**
   String get aiSmartTriageStatusOff;
+
+  /// No description provided for @aiToolCompleteActivity.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنجاز «{title}» لليوم'**
+  String aiToolCompleteActivity(String title);
+
+  /// No description provided for @aiToolStartFocus.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدء جلسة تركيز: {title}'**
+  String aiToolStartFocus(String title);
+
+  /// No description provided for @aiToolFocusDuration.
+  ///
+  /// In ar, this message translates to:
+  /// **'{minutes} دقيقة'**
+  String aiToolFocusDuration(int minutes);
+
+  /// No description provided for @aiToolAddReflection.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ تأمل جديد'**
+  String get aiToolAddReflection;
+
+  /// No description provided for @aiToolToggleProjectHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث ظهور «{name}» في الرئيسية'**
+  String aiToolToggleProjectHome(String name);
+
+  /// No description provided for @aiToolUpdateTheme.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير المظهر إلى: {mode}'**
+  String aiToolUpdateTheme(String mode);
+
+  /// No description provided for @aiToolAdjustBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل'**
+  String get aiToolAdjustBtn;
+
+  /// No description provided for @aiToolExecuteAllBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنفيذ الكل ({count})'**
+  String aiToolExecuteAllBtn(int count);
+
+  /// No description provided for @aiToolAdjustPrompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدّل اقتراح «{title}» بحيث يصبح: '**
+  String aiToolAdjustPrompt(String title);
+
+  /// No description provided for @aiQuickAddTaskChip.
+  ///
+  /// In ar, this message translates to:
+  /// **'+ مهمة'**
+  String get aiQuickAddTaskChip;
+
+  /// No description provided for @aiQuickNewProjectChip.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة مشروع'**
+  String get aiQuickNewProjectChip;
+
+  /// No description provided for @aiQuickFocusChip.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة تركيز'**
+  String get aiQuickFocusChip;
+
+  /// No description provided for @aiQuickReflectChip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأمل جديد'**
+  String get aiQuickReflectChip;
+
+  /// No description provided for @aiQuickAddTaskPrompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف لي مهمة جديدة مناسبة لوقتي اليوم'**
+  String get aiQuickAddTaskPrompt;
+
+  /// No description provided for @aiQuickNewProjectPrompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترح لي خطة مشروع متكاملة بمهام واضحة'**
+  String get aiQuickNewProjectPrompt;
+
+  /// No description provided for @aiQuickFocusPrompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ لي جلسة تركيز 25 دقيقة'**
+  String get aiQuickFocusPrompt;
+
+  /// No description provided for @aiQuickReflectPrompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعدني أكتب تأملاً قصيراً عن يومي'**
+  String get aiQuickReflectPrompt;
 }
 
 class _AppLocalizationsDelegate

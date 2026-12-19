@@ -34,6 +34,31 @@ sealed class AiToolCall {
                   .toList() ??
               const [],
         ),
+      'complete_activity' => CompleteActivityToolCall(
+          targetTitle: (json['targetTitle'] as String? ?? '').trim(),
+        ),
+      'start_focus_session' => StartFocusSessionToolCall(
+          title: (json['title'] as String? ?? '').trim(),
+          durationMinutes: (json['durationMinutes'] is int)
+              ? (json['durationMinutes'] as int).clamp(1, 240)
+              : 25,
+        ),
+      'add_reflection' => AddReflectionToolCall(
+          text: (json['text'] as String? ?? '').trim(),
+          title: (json['title'] as String?)?.trim(),
+          mood: (json['mood'] as String?)?.trim(),
+        ),
+      'toggle_project_home_visibility' => ToggleProjectHomeVisibilityToolCall(
+          projectName: (json['projectName'] as String? ?? '').trim(),
+          visible: json['visible'] is bool ? json['visible'] as bool : true,
+        ),
+      'update_theme_mode' => UpdateThemeModeToolCall(
+          mode: switch ((json['mode'] as String? ?? '').trim().toLowerCase()) {
+            'dark' => 'dark',
+            'light' => 'light',
+            _ => 'system',
+          },
+        ),
       _ => null,
     };
   }
@@ -120,6 +145,85 @@ class CreateProjectToolCall extends AiToolCall {
         'name': name,
         'description': description,
         'tasks': tasks,
+      };
+}
+
+class CompleteActivityToolCall extends AiToolCall {
+  const CompleteActivityToolCall({required this.targetTitle});
+
+  final String targetTitle;
+
+  @override
+  Map<String, dynamic> toJson() => {
+        'action': 'complete_activity',
+        'targetTitle': targetTitle,
+      };
+}
+
+class StartFocusSessionToolCall extends AiToolCall {
+  const StartFocusSessionToolCall({
+    required this.title,
+    this.durationMinutes = 25,
+  });
+
+  final String title;
+  final int durationMinutes;
+
+  @override
+  Map<String, dynamic> toJson() => {
+        'action': 'start_focus_session',
+        'title': title,
+        'durationMinutes': durationMinutes,
+      };
+}
+
+class AddReflectionToolCall extends AiToolCall {
+  const AddReflectionToolCall({
+    required this.text,
+    this.title,
+    this.mood,
+  });
+
+  final String text;
+  final String? title;
+  final String? mood;
+
+  @override
+  Map<String, dynamic> toJson() => {
+        'action': 'add_reflection',
+        'text': text,
+        'title': title,
+        'mood': mood,
+      };
+}
+
+class ToggleProjectHomeVisibilityToolCall extends AiToolCall {
+  const ToggleProjectHomeVisibilityToolCall({
+    required this.projectName,
+    required this.visible,
+  });
+
+  final String projectName;
+  final bool visible;
+
+  @override
+  Map<String, dynamic> toJson() => {
+        'action': 'toggle_project_home_visibility',
+        'projectName': projectName,
+        'visible': visible,
+      };
+}
+
+class UpdateThemeModeToolCall extends AiToolCall {
+  const UpdateThemeModeToolCall({required this.mode});
+
+  /// One of `'light'`, `'dark'`, or `'system'`.
+  final String mode;
+
+  @override
+  Map<String, dynamic> toJson() => {
+        'action': 'update_theme_mode',
+        'mode': mode,
       };
 }
 

@@ -70,5 +70,13 @@ class AiToolParser {
         EditActivityToolCall(:final targetTitle) => targetTitle.isNotEmpty,
         DeleteActivityToolCall(:final targetTitle) => targetTitle.isNotEmpty,
         CreateProjectToolCall(:final name) => name.isNotEmpty,
+        CompleteActivityToolCall(:final targetTitle) => targetTitle.isNotEmpty,
+        StartFocusSessionToolCall(:final durationMinutes) =>
+          durationMinutes >= 1 && durationMinutes <= 240,
+        AddReflectionToolCall(:final text) => text.isNotEmpty,
+        ToggleProjectHomeVisibilityToolCall(:final projectName) =>
+          projectName.isNotEmpty,
+        UpdateThemeModeToolCall(:final mode) =>
+          mode == 'light' || mode == 'dark' || mode == 'system',
       };
 }

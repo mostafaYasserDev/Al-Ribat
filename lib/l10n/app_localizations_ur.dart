@@ -5244,4 +5244,71 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get aiSmartTriageStatusOff =>
       'تیار نہیں — سمارٹ چھانٹی فعال کرنے کے لیے کلاؤڈ یا لوکل سیٹ اپ مکمل کریں۔';
+
+  @override
+  String aiToolCompleteActivity(String title) {
+    return '«$title» کو آج کے لیے مکمل نشان زد کریں';
+  }
+
+  @override
+  String aiToolStartFocus(String title) {
+    return 'فوکس سیشن شروع کریں: $title';
+  }
+
+  @override
+  String aiToolFocusDuration(int minutes) {
+    return '$minutes منٹ';
+  }
+
+  @override
+  String get aiToolAddReflection => 'نیا تأمل محفوظ کریں';
+
+  @override
+  String aiToolToggleProjectHome(String name) {
+    return 'ہوم اسکرین پر «$name» کی نمائش اپڈیٹ کریں';
+  }
+
+  @override
+  String aiToolUpdateTheme(String mode) {
+    return 'تھیم تبدیل کریں: $mode';
+  }
+
+  @override
+  String get aiToolAdjustBtn => 'تبدیل کریں';
+
+  @override
+  String aiToolExecuteAllBtn(int count) {
+    return 'سب لاگو کریں ($count)';
+  }
+
+  @override
+  String aiToolAdjustPrompt(String title) {
+    return 'تجویز «$title» میں یہ تبدیلی کریں: ';
+  }
+
+  @override
+  String get aiQuickAddTaskChip => '+ کام';
+
+  @override
+  String get aiQuickNewProjectChip => 'منصوبہ';
+
+  @override
+  String get aiQuickFocusChip => 'فوکس سیشن';
+
+  @override
+  String get aiQuickReflectChip => 'نیا تأمل';
+
+  @override
+  String get aiQuickAddTaskPrompt => 'آج کے شیڈول کے مطابق نیا کام شامل کریں';
+
+  @override
+  String get aiQuickNewProjectPrompt =>
+      'واضح کاموں کے ساتھ مکمل منصوبہ تجویز کریں';
+
+  @override
+  String get aiQuickFocusPrompt => 'میرے لیے 25 منٹ کا فوکس سیشن شروع کریں';
+
+  @override
+  String get aiQuickReflectPrompt =>
+      'آج کے دن پر ایک مختصر تأمل لکھنے میں مدد کریں';
 }

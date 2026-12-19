@@ -5,7 +5,9 @@ import '../../../application/providers.dart';
 import '../../../core/constants/prayer_phase.dart';
 import '../../../core/errors/app_failure.dart';
 import '../../activities/domain/activity_item.dart';
+import '../../focus/application/active_focus_notifier.dart';
 import '../../projects/data/project_metadata_service.dart';
+import '../../settings/domain/app_settings.dart';
 import '../domain/ai_tool_call.dart';
 
 class AiToolExecutor {
@@ -101,6 +103,59 @@ class AiToolExecutor {
               .read(activitiesProvider.notifier)
               .addMultipleActivities(items);
         }
+
+      case CompleteActivityToolCall():
+        final target = _findByTitle(ref, call.targetTitle, allowFuzzy: true);
+        final todayStr =
+            '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+        await ref
+            .read(activitiesProvider.notifier)
+            .toggleDone(target, todayStr);
+
+      case StartFocusSessionToolCall():
+        await ref.read(activeFocusProvider.notifier).startSession(
+              title: call.title.isNotEmpty
+                  ? call.title
+                  : ActiveL10n.current.aiQuickFocusChip,
+              plannedMinutes: call.durationMinutes.clamp(1, 240),
+            );
+
+      case AddReflectionToolCall():
+        if (call.text.trim().isNotEmpty) {
+          await ref.read(reflectionsProvider.notifier).add(
+                call.text,
+                title: call.title,
+                mood: call.mood,
+              );
+        }
+
+      case ToggleProjectHomeVisibilityToolCall():
+        final cur =
+            ref.read(settingsProvider).valueOrNull ?? AppSettings.defaults;
+        final next = Map<String, bool>.from(cur.projectHomeVisibility);
+        final key = call.projectName.trim();
+        if (key.isNotEmpty) {
+          if (call.visible == cur.showProjectTasksOnHome) {
+            next.remove(key);
+          } else {
+            next[key] = call.visible;
+          }
+          await ref
+              .read(settingsProvider.notifier)
+              .updateSettings(cur.copyWith(projectHomeVisibility: next));
+        }
+
+      case UpdateThemeModeToolCall():
+        final cur =
+            ref.read(settingsProvider).valueOrNull ?? AppSettings.defaults;
+        final mode = switch (call.mode) {
+          'dark' => AppThemeMode.dark,
+          'light' => AppThemeMode.light,
+          _ => AppThemeMode.system,
+        };
+        await ref
+            .read(settingsProvider.notifier)
+            .updateSettings(cur.copyWith(themeMode: mode));
     }
   }
 

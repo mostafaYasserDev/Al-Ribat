@@ -401,6 +401,19 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
     await repo.saveSessions(sessions);
   }
 
+  Future<void> executeAllPendingActions(String messageId) async {
+    final currentList = state.valueOrNull ?? const <AiMessage>[];
+    final targetMsg = currentList.where((m) => m.id == messageId).firstOrNull;
+    if (targetMsg == null) return;
+    final pendingIds = targetMsg.proposedActions
+        .where((a) => a.status == ToolActionStatus.pending)
+        .map((a) => a.id)
+        .toList();
+    for (final id in pendingIds) {
+      await executeProposedAction(messageId, id);
+    }
+  }
+
   Future<void> executeProposedAction(String messageId, String actionId) async {
     final currentList = state.valueOrNull ?? const <AiMessage>[];
     AiToolCall? targetCall;
@@ -633,6 +646,26 @@ ${snapshot.toPromptText()}
 أو لإنشاء مشروع:
 ```ribat_action
 {"action":"create_project","name":"اسم المشروع","description":"وصف قصير","tasks":["مهمة 1","مهمة 2"]}
+```
+أو لإنجاز نشاط لليوم:
+```ribat_action
+{"action":"complete_activity","targetTitle":"اسم النشاط"}
+```
+أو لبدء جلسة تركيز:
+```ribat_action
+{"action":"start_focus_session","title":"عنوان الجلسة","durationMinutes":25}
+```
+أو لحفظ تأمل أو خاطرة:
+```ribat_action
+{"action":"add_reflection","title":"عنوان اختياري","text":"نص التأمل","mood":"ممتن|هادئ|متحفز|متعب"}
+```
+أو لإظهار/إخفاء مشروع في الشاشة الرئيسية:
+```ribat_action
+{"action":"toggle_project_home_visibility","projectName":"اسم المشروع","visible":true}
+```
+أو لتغيير مظهر التطبيق:
+```ribat_action
+{"action":"update_theme_mode","mode":"light|dark|system"}
 ```
 
 خلفية المستخدم الصامتة (المصرح بها):

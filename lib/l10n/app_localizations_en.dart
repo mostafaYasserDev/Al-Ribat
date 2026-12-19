@@ -5254,4 +5254,72 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aiSmartTriageStatusOff =>
       'Not ready — finish Cloud or Local setup to enable Smart Triage.';
+
+  @override
+  String aiToolCompleteActivity(String title) {
+    return 'Mark \"$title\" done for today';
+  }
+
+  @override
+  String aiToolStartFocus(String title) {
+    return 'Start focus session: $title';
+  }
+
+  @override
+  String aiToolFocusDuration(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get aiToolAddReflection => 'Save new reflection';
+
+  @override
+  String aiToolToggleProjectHome(String name) {
+    return 'Update \"$name\" visibility on Home';
+  }
+
+  @override
+  String aiToolUpdateTheme(String mode) {
+    return 'Switch theme to: $mode';
+  }
+
+  @override
+  String get aiToolAdjustBtn => 'Adjust';
+
+  @override
+  String aiToolExecuteAllBtn(int count) {
+    return 'Apply All ($count)';
+  }
+
+  @override
+  String aiToolAdjustPrompt(String title) {
+    return 'Adjust the suggestion \"$title\" so that: ';
+  }
+
+  @override
+  String get aiQuickAddTaskChip => '+ Task';
+
+  @override
+  String get aiQuickNewProjectChip => 'Project Plan';
+
+  @override
+  String get aiQuickFocusChip => 'Focus Session';
+
+  @override
+  String get aiQuickReflectChip => 'New Reflection';
+
+  @override
+  String get aiQuickAddTaskPrompt =>
+      'Add a new task that fits my schedule today';
+
+  @override
+  String get aiQuickNewProjectPrompt =>
+      'Suggest a complete project plan with clear tasks';
+
+  @override
+  String get aiQuickFocusPrompt => 'Start a 25-minute focus session for me';
+
+  @override
+  String get aiQuickReflectPrompt =>
+      'Help me write a short reflection about my day';
 }

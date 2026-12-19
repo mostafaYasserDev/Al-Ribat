@@ -1,8 +1,11 @@
+import 'dart:ui';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:al_ribat/core/ui/design_system.dart';
 import '../../projects/presentation/widgets/anchored_popover.dart';
 import '../../reflections/presentation/widgets/apple_morph_route.dart';
 import '../../settings/presentation/widgets/settings_ui_components.dart';
@@ -10,7 +13,9 @@ import '../application/ai_providers.dart';
 import '../domain/ai_local_model_spec.dart';
 import '../domain/ai_message.dart';
 import '../domain/ai_provider_config.dart';
+import '../domain/ai_tool_call.dart';
 import 'ai_settings_page.dart';
+import 'widgets/ai_aurora_background.dart';
 import 'widgets/ai_setup_and_review.dart';
 
 import 'package:al_ribat/l10n/app_localizations.dart';
@@ -376,11 +381,25 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
     final isStreaming = ref.watch(aiIsStreamingProvider);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final isLocal = config.type == AiProviderType.localLlm;
+    final engineAccent =
+        isLocal ? const Color(0xFF00A86B) : const Color(0xFF5856D6);
 
     return Scaffold(
+      extendBodyBehindAppBar: true,
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         elevation: 0,
         scrolledUnderElevation: 0,
+        backgroundColor: Colors.transparent,
+        flexibleSpace: ClipRect(
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+            child: Container(
+              color: theme.scaffoldBackgroundColor.withValues(alpha: 0.65),
+            ),
+          ),
+        ),
         titleSpacing: 0,
         title: Builder(
           builder: (titleCtx) => PressableScale(
@@ -388,11 +407,32 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const SettingsIconBadge(
-                  icon: Icons.auto_awesome_rounded,
-                  color: Color(0xFF5856D6),
-                  size: 32,
-                  iconSize: 18,
+                Container(
+                  width: 34,
+                  height: 34,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        engineAccent,
+                        engineAccent.withValues(alpha: 0.72),
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(11),
+                    boxShadow: [
+                      BoxShadow(
+                        color: engineAccent.withValues(alpha: 0.28),
+                        blurRadius: 10,
+                        offset: const Offset(0, 3),
+                      ),
+                    ],
+                  ),
+                  child: const Icon(
+                    Icons.auto_awesome_rounded,
+                    color: Colors.white,
+                    size: 18,
+                  ),
                 ),
                 const SizedBox(width: 10),
                 Column(
@@ -411,7 +451,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
                           _activeModelSubtitle(l10n, config),
                           style: theme.textTheme.labelSmall?.copyWith(
                             color:
-                                colorScheme.onSurface.withValues(alpha: 0.65),
+                                colorScheme.onSurface.withValues(alpha: 0.68),
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -440,52 +480,91 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
           ),
         ],
       ),
-      body: !config.isConfigured
-          ? const AiSetupView()
-          : Column(
-              children: [
-                Expanded(
-                  child: chatAsync.when(
-                    loading: () =>
-                        const Center(child: CircularProgressIndicator()),
-                    error: (e, _) => Center(
-                      child: Text(l10n.aiLoadHistoryError),
-                    ),
-                    data: (messages) {
-                      if (messages.isEmpty) {
-                        return _buildEmptyState(l10n, theme, colorScheme);
-                      }
-                      return ListView.builder(
-                        controller: _scrollController,
-                        padding: const EdgeInsets.fromLTRB(14, 10, 14, 16),
-                        itemCount: messages.length,
-                        itemBuilder: (_, index) {
-                          final msg = messages[index];
-                          final isLast = index == messages.length - 1;
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              AiChatBubble(
-                                message: msg,
-                                isStreaming: isStreaming &&
-                                    isLast &&
-                                    msg.role == AiRole.assistant,
-                              ),
-                              for (final action in msg.proposedActions)
-                                ToolActionCard(
-                                  messageId: msg.id,
-                                  action: action,
-                                ),
-                            ],
+      body: AiAuroraBackground(
+        isLocal: isLocal,
+        isStreaming: isStreaming,
+        child: SafeArea(
+          bottom: false,
+          child: !config.isConfigured
+              ? const AiSetupView()
+              : Column(
+                  children: [
+                    Expanded(
+                      child: chatAsync.when(
+                        loading: () =>
+                            const Center(child: CircularProgressIndicator()),
+                        error: (e, _) => Center(
+                          child: Text(l10n.aiLoadHistoryError),
+                        ),
+                        data: (messages) {
+                          if (messages.isEmpty) {
+                            return _buildEmptyState(
+                              l10n,
+                              theme,
+                              colorScheme,
+                              engineAccent,
+                            );
+                          }
+                          return ListView.builder(
+                            controller: _scrollController,
+                            physics: const BouncingScrollPhysics(
+                              parent: AlwaysScrollableScrollPhysics(),
+                            ),
+                            padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                            itemCount: messages.length,
+                            itemBuilder: (_, index) {
+                              final msg = messages[index];
+                              final isLast = index == messages.length - 1;
+                              final pendingCount = msg.proposedActions
+                                  .where(
+                                    (a) => a.status == ToolActionStatus.pending,
+                                  )
+                                  .length;
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  AiChatBubble(
+                                    message: msg,
+                                    accent: engineAccent,
+                                    isStreaming: isStreaming &&
+                                        isLast &&
+                                        msg.role == AiRole.assistant,
+                                  ),
+                                  AiToolBatchBar(
+                                    messageId: msg.id,
+                                    pendingCount: pendingCount,
+                                    accent: engineAccent,
+                                  ),
+                                  for (final action in msg.proposedActions)
+                                    AiToolActionCard(
+                                      messageId: msg.id,
+                                      action: action,
+                                      onRequestAdjust: (draft) {
+                                        _inputController.text = draft;
+                                        _inputController.selection =
+                                            TextSelection.fromPosition(
+                                          TextPosition(offset: draft.length),
+                                        );
+                                      },
+                                    ),
+                                ],
+                              );
+                            },
                           );
                         },
-                      );
-                    },
-                  ),
+                      ),
+                    ),
+                    _buildInputBar(
+                      l10n,
+                      theme,
+                      colorScheme,
+                      isStreaming,
+                      engineAccent,
+                    ),
+                  ],
                 ),
-                _buildInputBar(l10n, theme, colorScheme, isStreaming),
-              ],
-            ),
+        ),
+      ),
     );
   }
 
@@ -493,50 +572,118 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
     AppLocalizations l10n,
     ThemeData theme,
     ColorScheme colorScheme,
+    Color accent,
   ) {
+    final isDark = theme.brightness == Brightness.dark;
+    final icons = [
+      (Icons.schedule_rounded, const Color(0xFF007AFF)),
+      (Icons.add_task_rounded, const Color(0xFF34C759)),
+      (Icons.auto_stories_rounded, const Color(0xFFAF52DE)),
+    ];
+    final prompts = _starterPrompts(l10n);
+
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 28, 16, 16),
+      physics: const BouncingScrollPhysics(
+        parent: AlwaysScrollableScrollPhysics(),
+      ),
+      padding: const EdgeInsets.fromLTRB(18, 36, 18, 18),
       children: [
         Center(
-          child: Text(
-            l10n.aiEmptyStateGreeting,
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w800,
+          child: Container(
+            width: 72,
+            height: 72,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  accent,
+                  accent.withValues(alpha: 0.62),
+                ],
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: accent.withValues(alpha: 0.35),
+                  blurRadius: 28,
+                  spreadRadius: 2,
+                ),
+              ],
+            ),
+            child: const Icon(
+              Icons.auto_awesome_rounded,
+              color: Colors.white,
+              size: 34,
             ),
           ),
         ),
-        const SizedBox(height: 14),
-        for (final prompt in _starterPrompts(l10n))
+        const SizedBox(height: 18),
+        Center(
+          child: Text(
+            l10n.aiEmptyStateGreeting,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.2,
+            ),
+          ),
+        ),
+        const SizedBox(height: 22),
+        for (var i = 0; i < prompts.length; i++)
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: PressableScale(
-              onTap: () => _handleSend(prompt),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 12,
-                ),
-                decoration: BoxDecoration(
-                  color: theme.cardColor,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: colorScheme.onSurface.withValues(alpha: 0.08),
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    const Icon(Icons.auto_awesome_outlined,
-                        size: 17, color: Color(0xFF5856D6)),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        prompt,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w600,
+            padding: const EdgeInsets.only(bottom: 10),
+            child: StaggeredEntrance(
+              index: i,
+              child: PressableScale(
+                onTap: () => _handleSend(prompts[i]),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(18),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 13,
+                      ),
+                      decoration: BoxDecoration(
+                        color: isDark
+                            ? const Color(0xFF131D30).withValues(alpha: 0.72)
+                            : Colors.white.withValues(alpha: 0.78),
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(
+                          color: isDark
+                              ? Colors.white.withValues(alpha: 0.10)
+                              : accent.withValues(alpha: 0.16),
+                          width: 0.8,
                         ),
                       ),
+                      child: Row(
+                        children: [
+                          SquircleIconBadge(
+                            icon: icons[i % icons.length].$1,
+                            color: icons[i % icons.length].$2,
+                            size: 36,
+                            iconSize: 18,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              prompts[i],
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          Icon(
+                            Icons.arrow_forward_ios_rounded,
+                            size: 13,
+                            color:
+                                colorScheme.onSurface.withValues(alpha: 0.35),
+                          ),
+                        ],
+                      ),
                     ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -550,67 +697,178 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
     ThemeData theme,
     ColorScheme colorScheme,
     bool isStreaming,
+    Color accent,
   ) {
+    final isDark = theme.brightness == Brightness.dark;
+    final quickActions = [
+      (
+        l10n.aiQuickAddTaskChip,
+        Icons.add_task_rounded,
+        l10n.aiQuickAddTaskPrompt,
+      ),
+      (
+        l10n.aiQuickNewProjectChip,
+        Icons.create_new_folder_outlined,
+        l10n.aiQuickNewProjectPrompt,
+      ),
+      (
+        l10n.aiQuickFocusChip,
+        Icons.timer_outlined,
+        l10n.aiQuickFocusPrompt,
+      ),
+      (
+        l10n.aiQuickReflectChip,
+        Icons.auto_stories_outlined,
+        l10n.aiQuickReflectPrompt,
+      ),
+    ];
+
     return SafeArea(
       top: false,
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
-        decoration: BoxDecoration(
-          color: theme.scaffoldBackgroundColor,
-          border: Border(
-            top: BorderSide(
-              color: colorScheme.onSurface.withValues(alpha: 0.08),
-            ),
-          ),
-        ),
-        child: Row(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(
-              child: TextField(
-                controller: _inputController,
-                minLines: 1,
-                maxLines: 4,
-                textDirection: Directionality.of(context),
-                textAlign: TextAlign.start,
-                textInputAction: TextInputAction.send,
-                onSubmitted: (_) => _handleSend(),
-                decoration: InputDecoration(
-                  hintText: l10n.aiInputHint,
-                  hintTextDirection: Directionality.of(context),
-                  filled: true,
-                  fillColor: theme.cardColor,
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 10,
-                  ),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(20),
-                    borderSide: BorderSide.none,
-                  ),
-                ),
+            // Quick-action shortcut pills
+            SizedBox(
+              height: 36,
+              child: EdgeFadeHorizontalList(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                children: [
+                  for (final qa in quickActions)
+                    SelectablePill(
+                      label: qa.$1,
+                      icon: qa.$2,
+                      selected: false,
+                      compact: true,
+                      color: accent,
+                      onTap: () {
+                        HapticFeedback.selectionClick();
+                        _handleSend(qa.$3);
+                      },
+                    ),
+                ],
               ),
             ),
-            const SizedBox(width: 8),
-            PressableScale(
-              onTap: isStreaming
-                  ? () {
-                      HapticFeedback.selectionClick();
-                      ref.read(aiChatProvider.notifier).stopGeneration();
-                    }
-                  : () => _handleSend(),
-              child: Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  color: isStreaming
-                      ? const Color(0xFFFF3B30)
-                      : colorScheme.primary,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  isStreaming ? Icons.stop_rounded : Icons.send_rounded,
-                  color: Colors.white,
-                  size: 19,
+            const SizedBox(height: 8),
+            // Floating frosted glass composer dock
+            ClipRRect(
+              borderRadius: BorderRadius.circular(26),
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
+                  decoration: BoxDecoration(
+                    color: isDark
+                        ? const Color(0xFF131D30).withValues(alpha: 0.84)
+                        : Colors.white.withValues(alpha: 0.88),
+                    borderRadius: BorderRadius.circular(26),
+                    border: Border.all(
+                      color: isStreaming
+                          ? accent.withValues(alpha: 0.45)
+                          : (isDark
+                              ? Colors.white.withValues(alpha: 0.12)
+                              : accent.withValues(alpha: 0.18)),
+                      width: 0.9,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: accent.withValues(alpha: isDark ? 0.14 : 0.10),
+                        blurRadius: 18,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: _inputController,
+                          minLines: 1,
+                          maxLines: 4,
+                          textDirection: Directionality.of(context),
+                          textAlign: TextAlign.start,
+                          textInputAction: TextInputAction.send,
+                          onSubmitted: (_) => _handleSend(),
+                          decoration: InputDecoration(
+                            hintText: l10n.aiInputHint,
+                            hintTextDirection: Directionality.of(context),
+                            filled: false,
+                            fillColor: Colors.transparent,
+                            hoverColor: Colors.transparent,
+                            focusColor: Colors.transparent,
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 4,
+                              vertical: 10,
+                            ),
+                            border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            focusedBorder: InputBorder.none,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      PressableScale(
+                        onTap: isStreaming
+                            ? () {
+                                HapticFeedback.selectionClick();
+                                ref
+                                    .read(aiChatProvider.notifier)
+                                    .stopGeneration();
+                              }
+                            : () => _handleSend(),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 220),
+                          width: 42,
+                          height: 42,
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: isStreaming
+                                  ? const [
+                                      Color(0xFFFF453A),
+                                      Color(0xFFFF3B30),
+                                    ]
+                                  : [
+                                      accent,
+                                      accent.withValues(alpha: 0.78),
+                                    ],
+                            ),
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              BoxShadow(
+                                color: (isStreaming
+                                        ? const Color(0xFFFF3B30)
+                                        : accent)
+                                    .withValues(alpha: 0.32),
+                                blurRadius: 10,
+                                offset: const Offset(0, 3),
+                              ),
+                            ],
+                          ),
+                          child: AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 180),
+                            transitionBuilder: (child, anim) => ScaleTransition(
+                              scale: anim,
+                              child: child,
+                            ),
+                            child: Icon(
+                              isStreaming
+                                  ? Icons.stop_rounded
+                                  : Icons.arrow_upward_rounded,
+                              key: ValueKey(isStreaming),
+                              color: Colors.white,
+                              size: 21,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

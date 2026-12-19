@@ -1555,5 +1555,22 @@
   "aiGlobalSettingsHeader": "Paramètres généraux de l'assistant",
   "aiSmartTriageStatusTitle": "Tri intelligent (Décharge mentale)",
   "aiSmartTriageStatusReady": "Connecté à : {engine}",
-  "aiSmartTriageStatusOff": "Non prêt — configurez le cloud ou le modèle local pour activer le tri intelligent."
+  "aiSmartTriageStatusOff": "Non prêt — configurez le cloud ou le modèle local pour activer le tri intelligent.",
+  "aiToolCompleteActivity": "Marquer « {title} » comme fait",
+  "aiToolStartFocus": "Démarrer une session : {title}",
+  "aiToolFocusDuration": "{minutes} min",
+  "aiToolAddReflection": "Enregistrer une réflexion",
+  "aiToolToggleProjectHome": "Mettre à jour la visibilité de « {name} »",
+  "aiToolUpdateTheme": "Changer le thème en : {mode}",
+  "aiToolAdjustBtn": "Ajuster",
+  "aiToolExecuteAllBtn": "Tout appliquer ({count})",
+  "aiToolAdjustPrompt": "Ajuste la suggestion « {title} » pour que : ",
+  "aiQuickAddTaskChip": "+ Tâche",
+  "aiQuickNewProjectChip": "Plan de projet",
+  "aiQuickFocusChip": "Session focus",
+  "aiQuickReflectChip": "Nouvelle réflexion",
+  "aiQuickAddTaskPrompt": "Ajoute une tâche adaptée à mon planning aujourd'hui",
+  "aiQuickNewProjectPrompt": "Propose un plan de projet complet avec des tâches claires",
+  "aiQuickFocusPrompt": "Lance une session de concentration de 25 minutes",
+  "aiQuickReflectPrompt": "Aide-moi à écrire une courte réflexion sur ma journée"
 }

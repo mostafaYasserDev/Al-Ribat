@@ -5274,4 +5274,72 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get aiSmartTriageStatusOff =>
       'Belum siap — selesaikan pengaturan Cloud atau Lokal untuk mengaktifkan Pemilahan Cerdas.';
+
+  @override
+  String aiToolCompleteActivity(String title) {
+    return 'Tandai \"$title\" selesai hari ini';
+  }
+
+  @override
+  String aiToolStartFocus(String title) {
+    return 'Mulai sesi fokus: $title';
+  }
+
+  @override
+  String aiToolFocusDuration(int minutes) {
+    return '$minutes menit';
+  }
+
+  @override
+  String get aiToolAddReflection => 'Simpan refleksi baru';
+
+  @override
+  String aiToolToggleProjectHome(String name) {
+    return 'Perbarui visibilitas \"$name\" di Beranda';
+  }
+
+  @override
+  String aiToolUpdateTheme(String mode) {
+    return 'Ubah tema ke: $mode';
+  }
+
+  @override
+  String get aiToolAdjustBtn => 'Ubah';
+
+  @override
+  String aiToolExecuteAllBtn(int count) {
+    return 'Terapkan Semua ($count)';
+  }
+
+  @override
+  String aiToolAdjustPrompt(String title) {
+    return 'Ubah saran \"$title\" agar menjadi: ';
+  }
+
+  @override
+  String get aiQuickAddTaskChip => '+ Tugas';
+
+  @override
+  String get aiQuickNewProjectChip => 'Rencana Proyek';
+
+  @override
+  String get aiQuickFocusChip => 'Sesi Fokus';
+
+  @override
+  String get aiQuickReflectChip => 'Refleksi Baru';
+
+  @override
+  String get aiQuickAddTaskPrompt =>
+      'Tambahkan tugas baru yang cocok dengan jadwal saya hari ini';
+
+  @override
+  String get aiQuickNewProjectPrompt =>
+      'Sarankan rencana proyek lengkap dengan tugas yang jelas';
+
+  @override
+  String get aiQuickFocusPrompt => 'Mulai sesi fokus 25 menit untuk saya';
+
+  @override
+  String get aiQuickReflectPrompt =>
+      'Bantu saya menulis refleksi singkat tentang hari saya';
 }

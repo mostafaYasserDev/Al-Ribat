@@ -285,27 +285,31 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 350));
 
     expect(find.text('مرحباً بك في RibatAI'), findsOneWidget);
     expect(find.text('ابدأ الإعداد (4 خطوات سريعة)'), findsOneWidget);
 
     await tester.tap(find.text('ابدأ الإعداد (4 خطوات سريعة)'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('اختر طريقة التشغيل المناسبة لك'), findsOneWidget);
 
     await tester.tap(find.text('التالي'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('أدخل مفتاح Groq المجاني'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), 'gsk_test_key');
-    await tester.pumpAndSettle();
+    await tester.pump();
     await tester.tap(find.text('التالي'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.text('حدّد صلاحيات النموذج السحابي'), findsOneWidget);
     await tester.tap(find.text('كافة الصلاحيات والإعدادات'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.text('المساعد الذكي'), findsOneWidget);
     expect(find.textContaining('صلاحيات الوصول للبيانات'), findsOneWidget);

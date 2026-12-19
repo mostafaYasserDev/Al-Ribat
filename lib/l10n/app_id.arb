@@ -1555,5 +1555,22 @@
   "aiGlobalSettingsHeader": "Pengaturan Umum Asisten",
   "aiSmartTriageStatusTitle": "Pemilahan Cerdas (Brain Dump)",
   "aiSmartTriageStatusReady": "Terhubung ke: {engine}",
-  "aiSmartTriageStatusOff": "Belum siap — selesaikan pengaturan Cloud atau Lokal untuk mengaktifkan Pemilahan Cerdas."
+  "aiSmartTriageStatusOff": "Belum siap — selesaikan pengaturan Cloud atau Lokal untuk mengaktifkan Pemilahan Cerdas.",
+  "aiToolCompleteActivity": "Tandai \"{title}\" selesai hari ini",
+  "aiToolStartFocus": "Mulai sesi fokus: {title}",
+  "aiToolFocusDuration": "{minutes} menit",
+  "aiToolAddReflection": "Simpan refleksi baru",
+  "aiToolToggleProjectHome": "Perbarui visibilitas \"{name}\" di Beranda",
+  "aiToolUpdateTheme": "Ubah tema ke: {mode}",
+  "aiToolAdjustBtn": "Ubah",
+  "aiToolExecuteAllBtn": "Terapkan Semua ({count})",
+  "aiToolAdjustPrompt": "Ubah saran \"{title}\" agar menjadi: ",
+  "aiQuickAddTaskChip": "+ Tugas",
+  "aiQuickNewProjectChip": "Rencana Proyek",
+  "aiQuickFocusChip": "Sesi Fokus",
+  "aiQuickReflectChip": "Refleksi Baru",
+  "aiQuickAddTaskPrompt": "Tambahkan tugas baru yang cocok dengan jadwal saya hari ini",
+  "aiQuickNewProjectPrompt": "Sarankan rencana proyek lengkap dengan tugas yang jelas",
+  "aiQuickFocusPrompt": "Mulai sesi fokus 25 menit untuk saya",
+  "aiQuickReflectPrompt": "Bantu saya menulis refleksi singkat tentang hari saya"
 }

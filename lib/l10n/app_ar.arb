@@ -2463,5 +2463,71 @@
       }
     }
   },
-  "aiSmartTriageStatusOff": "غير جاهز — أكمل إعداد السحابي أو المحلي لتفعيل الفرز الذكي."
+  "aiSmartTriageStatusOff": "غير جاهز — أكمل إعداد السحابي أو المحلي لتفعيل الفرز الذكي.",
+  "aiToolCompleteActivity": "إنجاز «{title}» لليوم",
+  "@aiToolCompleteActivity": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "aiToolStartFocus": "بدء جلسة تركيز: {title}",
+  "@aiToolStartFocus": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "aiToolFocusDuration": "{minutes} دقيقة",
+  "@aiToolFocusDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "aiToolAddReflection": "حفظ تأمل جديد",
+  "aiToolToggleProjectHome": "تحديث ظهور «{name}» في الرئيسية",
+  "@aiToolToggleProjectHome": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiToolUpdateTheme": "تغيير المظهر إلى: {mode}",
+  "@aiToolUpdateTheme": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "aiToolAdjustBtn": "تعديل",
+  "aiToolExecuteAllBtn": "تنفيذ الكل ({count})",
+  "@aiToolExecuteAllBtn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiToolAdjustPrompt": "عدّل اقتراح «{title}» بحيث يصبح: ",
+  "@aiToolAdjustPrompt": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "aiQuickAddTaskChip": "+ مهمة",
+  "aiQuickNewProjectChip": "خطة مشروع",
+  "aiQuickFocusChip": "جلسة تركيز",
+  "aiQuickReflectChip": "تأمل جديد",
+  "aiQuickAddTaskPrompt": "أضف لي مهمة جديدة مناسبة لوقتي اليوم",
+  "aiQuickNewProjectPrompt": "اقترح لي خطة مشروع متكاملة بمهام واضحة",
+  "aiQuickFocusPrompt": "ابدأ لي جلسة تركيز 25 دقيقة",
+  "aiQuickReflectPrompt": "ساعدني أكتب تأملاً قصيراً عن يومي"
 }

@@ -1555,5 +1555,22 @@
   "aiGlobalSettingsHeader": "اسسٹنٹ کی عمومی ترتیبات",
   "aiSmartTriageStatusTitle": "سمارٹ چھانٹی (برین ڈمپ)",
   "aiSmartTriageStatusReady": "اس انجن سے منسلک: {engine}",
-  "aiSmartTriageStatusOff": "تیار نہیں — سمارٹ چھانٹی فعال کرنے کے لیے کلاؤڈ یا لوکل سیٹ اپ مکمل کریں۔"
+  "aiSmartTriageStatusOff": "تیار نہیں — سمارٹ چھانٹی فعال کرنے کے لیے کلاؤڈ یا لوکل سیٹ اپ مکمل کریں۔",
+  "aiToolCompleteActivity": "«{title}» کو آج کے لیے مکمل نشان زد کریں",
+  "aiToolStartFocus": "فوکس سیشن شروع کریں: {title}",
+  "aiToolFocusDuration": "{minutes} منٹ",
+  "aiToolAddReflection": "نیا تأمل محفوظ کریں",
+  "aiToolToggleProjectHome": "ہوم اسکرین پر «{name}» کی نمائش اپڈیٹ کریں",
+  "aiToolUpdateTheme": "تھیم تبدیل کریں: {mode}",
+  "aiToolAdjustBtn": "تبدیل کریں",
+  "aiToolExecuteAllBtn": "سب لاگو کریں ({count})",
+  "aiToolAdjustPrompt": "تجویز «{title}» میں یہ تبدیلی کریں: ",
+  "aiQuickAddTaskChip": "+ کام",
+  "aiQuickNewProjectChip": "منصوبہ",
+  "aiQuickFocusChip": "فوکس سیشن",
+  "aiQuickReflectChip": "نیا تأمل",
+  "aiQuickAddTaskPrompt": "آج کے شیڈول کے مطابق نیا کام شامل کریں",
+  "aiQuickNewProjectPrompt": "واضح کاموں کے ساتھ مکمل منصوبہ تجویز کریں",
+  "aiQuickFocusPrompt": "میرے لیے 25 منٹ کا فوکس سیشن شروع کریں",
+  "aiQuickReflectPrompt": "آج کے دن پر ایک مختصر تأمل لکھنے میں مدد کریں"
 }

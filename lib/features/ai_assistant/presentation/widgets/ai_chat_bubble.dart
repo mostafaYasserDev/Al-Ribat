@@ -1,333 +1,278 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../settings/presentation/widgets/settings_ui_components.dart';
-import '../../application/ai_providers.dart';
-import '../../domain/ai_message.dart';
+import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
-import '../../domain/ai_tool_call.dart';
+import '../../domain/ai_message.dart';
+import 'ai_typing_indicator.dart';
+
+export 'ai_tool_action_card.dart';
 
 class AiChatBubble extends StatelessWidget {
   const AiChatBubble({
     super.key,
     required this.message,
     required this.isStreaming,
+    this.accent = const Color(0xFF5856D6),
   });
 
   final AiMessage message;
   final bool isStreaming;
+  final Color accent;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
     final isUser = message.role == AiRole.user;
 
-    final bgColor = message.isError
-        ? const Color(0xFFFF3B30).withValues(alpha: 0.11)
-        : (isUser ? colorScheme.primary : theme.cardColor);
+    final userGradient = LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [
+        colorScheme.primary,
+        HSLColor.fromColor(colorScheme.primary)
+            .withLightness(
+              (HSLColor.fromColor(colorScheme.primary).lightness - 0.08)
+                  .clamp(0.18, 0.6),
+            )
+            .toColor(),
+      ],
+    );
+
     final textColor = message.isError
         ? const Color(0xFFFF3B30)
-        : (isUser ? colorScheme.onPrimary : colorScheme.onSurface);
+        : (isUser ? Colors.white : colorScheme.onSurface);
 
-    return Align(
-      alignment: isUser
-          ? AlignmentDirectional.centerEnd
-          : AlignmentDirectional.centerStart,
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        constraints: BoxConstraints(
-          maxWidth: MediaQuery.of(context).size.width * 0.80,
-        ),
-        decoration: BoxDecoration(
-          color: bgColor,
-          borderRadius: BorderRadius.circular(18),
-          border: isUser || message.isError
-              ? null
-              : Border.all(
-                  color: colorScheme.onSurface.withValues(alpha: 0.08),
-                ),
-        ),
-        child: message.content.isEmpty && isStreaming
-            ? Text(
-                l10n.aiTyping,
+    final bubbleRadius = BorderRadiusDirectional.only(
+      topStart: const Radius.circular(20),
+      topEnd: const Radius.circular(20),
+      bottomStart: Radius.circular(isUser ? 20 : 6),
+      bottomEnd: Radius.circular(isUser ? 6 : 20),
+    );
+
+    final Widget contentWidget = message.content.isEmpty && isStreaming
+        ? Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+            child: AiTypingIndicator(accent: accent),
+          )
+        : isUser || message.isError
+            ? SelectableText(
+                message.content,
+                textDirection: Directionality.of(context),
                 style: theme.textTheme.bodyMedium?.copyWith(
-                  color: colorScheme.onSurface.withValues(alpha: 0.5),
+                  color: textColor,
+                  height: 1.5,
+                  fontWeight: isUser ? FontWeight.w500 : FontWeight.w400,
                 ),
               )
-            : isUser || message.isError
-                ? SelectableText(
-                    message.content,
-                    textDirection: Directionality.of(context),
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: textColor,
-                      height: 1.5,
+            : Directionality(
+                textDirection: Directionality.of(context),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    MarkdownBody(
+                      data: message.content,
+                      selectable: true,
+                      styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
+                        textAlign: WrapAlignment.start,
+                        unorderedListAlign: WrapAlignment.start,
+                        orderedListAlign: WrapAlignment.start,
+                        p: theme.textTheme.bodyMedium?.copyWith(
+                          color: textColor,
+                          height: 1.55,
+                        ),
+                        h1: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: textColor,
+                        ),
+                        h2: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: textColor,
+                        ),
+                        h3: theme.textTheme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: textColor,
+                        ),
+                        listBullet: theme.textTheme.bodyMedium?.copyWith(
+                          color: accent,
+                          fontWeight: FontWeight.w700,
+                        ),
+                        code: TextStyle(
+                          fontFamily: 'monospace',
+                          fontSize: 12.5,
+                          color: accent,
+                          backgroundColor: accent.withValues(alpha: 0.10),
+                        ),
+                      ),
                     ),
-                  )
-                : Directionality(
-                    textDirection: Directionality.of(context),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        MarkdownBody(
-                          data: message.content,
-                          selectable: true,
-                          styleSheet:
-                              MarkdownStyleSheet.fromTheme(theme).copyWith(
-                            textAlign: WrapAlignment.start,
-                            unorderedListAlign: WrapAlignment.start,
-                            orderedListAlign: WrapAlignment.start,
-                            p: theme.textTheme.bodyMedium?.copyWith(
-                              color: textColor,
-                              height: 1.55,
+                    if (!isStreaming) ...[
+                      const SizedBox(height: 6),
+                      Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(10),
+                          onTap: () {
+                            HapticFeedback.selectionClick();
+                            Clipboard.setData(
+                              ClipboardData(text: message.content),
+                            );
+                            appSnack(context, l10n.aiReplyCopied);
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 7,
+                              vertical: 3,
                             ),
-                            h1: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w800,
-                              color: textColor,
-                            ),
-                            h2: theme.textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w800,
-                              color: textColor,
-                            ),
-                            h3: theme.textTheme.bodyLarge?.copyWith(
-                              fontWeight: FontWeight.w800,
-                              color: textColor,
-                            ),
-                            listBullet: theme.textTheme.bodyMedium?.copyWith(
-                              color: textColor,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.copy_rounded,
+                                  size: 13,
+                                  color: colorScheme.onSurface
+                                      .withValues(alpha: 0.48),
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  l10n.aiCopyBtn,
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
+                                    color: colorScheme.onSurface
+                                        .withValues(alpha: 0.48),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
-                        if (!isStreaming) ...[
-                          const SizedBox(height: 6),
-                          Align(
-                            alignment: AlignmentDirectional.centerEnd,
-                            child: InkWell(
-                              borderRadius: BorderRadius.circular(8),
-                              onTap: () {
-                                HapticFeedback.selectionClick();
-                                Clipboard.setData(
-                                  ClipboardData(text: message.content),
-                                );
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(l10n.aiReplyCopied),
-                                    duration: const Duration(seconds: 1),
-                                  ),
-                                );
-                              },
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 6,
-                                  vertical: 2,
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(
-                                      Icons.copy_rounded,
-                                      size: 13,
-                                      color: colorScheme.onSurface
-                                          .withValues(alpha: 0.48),
-                                    ),
-                                    const SizedBox(width: 4),
-                                    Text(
-                                      l10n.aiCopyBtn,
-                                      style: TextStyle(
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w600,
-                                        color: colorScheme.onSurface
-                                            .withValues(alpha: 0.48),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
+                      ),
+                    ],
+                  ],
+                ),
+              );
+
+    return AiMessageEntrance(
+      fromUser: isUser,
+      child: Align(
+        alignment: isUser
+            ? AlignmentDirectional.centerEnd
+            : AlignmentDirectional.centerStart,
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              if (!isUser && !message.isError) ...[
+                Container(
+                  width: 26,
+                  height: 26,
+                  margin: const EdgeInsetsDirectional.only(end: 7, bottom: 2),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        accent,
+                        accent.withValues(alpha: 0.72),
                       ],
                     ),
+                    borderRadius: BorderRadius.circular(9),
+                    boxShadow: [
+                      BoxShadow(
+                        color: accent.withValues(alpha: 0.25),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
                   ),
-      ),
-    );
-  }
-}
-
-class ToolActionCard extends ConsumerWidget {
-  const ToolActionCard({
-    super.key,
-    required this.messageId,
-    required this.action,
-  });
-
-  final String messageId;
-  final ProposedToolAction action;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final call = action.call;
-
-    final (icon, color, title, subtitle) = switch (call) {
-      AddActivityToolCall() => (
-          Icons.add_task_rounded,
-          const Color(0xFF34C759),
-          l10n.aiToolAddActivity(call.title),
-          call.projectName != null
-              ? l10n.aiToolInProject(call.projectName!)
-              : l10n.aiToolSuggestedByAi,
-        ),
-      EditActivityToolCall() => (
-          Icons.edit_calendar_rounded,
-          const Color(0xFF007AFF),
-          l10n.aiToolEditActivity(call.targetTitle),
-          call.newTitle != null
-              ? l10n.aiToolNewName(call.newTitle!)
-              : l10n.aiToolUpdateSchedule,
-        ),
-      DeleteActivityToolCall() => (
-          Icons.delete_outline_rounded,
-          const Color(0xFFFF3B30),
-          l10n.aiToolDeleteActivity(call.targetTitle),
-          l10n.aiToolDeleteRequiresConfirm,
-        ),
-      CreateProjectToolCall() => (
-          Icons.create_new_folder_rounded,
-          const Color(0xFFFF9500),
-          l10n.aiToolCreateProject(call.name),
-          call.tasks.isEmpty
-              ? (call.description ?? l10n.aiToolNewProject)
-              : l10n.aiToolIncludesTasks(call.tasks.length),
-        ),
-    };
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: theme.cardColor,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: color.withValues(alpha: 0.30),
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              SettingsIconBadge(icon: icon, color: color),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    Text(
-                      subtitle,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurface.withValues(alpha: 0.62),
-                      ),
-                    ),
-                  ],
+                  child: const Icon(
+                    Icons.auto_awesome_rounded,
+                    color: Colors.white,
+                    size: 14,
+                  ),
+                ),
+              ],
+              Flexible(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: MediaQuery.of(context).size.width * 0.78,
+                  ),
+                  child: isUser
+                      ? Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 15,
+                            vertical: 11,
+                          ),
+                          decoration: BoxDecoration(
+                            gradient: userGradient,
+                            borderRadius: bubbleRadius,
+                            boxShadow: [
+                              BoxShadow(
+                                color:
+                                    colorScheme.primary.withValues(alpha: 0.24),
+                                blurRadius: 12,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          child: contentWidget,
+                        )
+                      : ClipRRect(
+                          borderRadius: bubbleRadius,
+                          child: BackdropFilter(
+                            filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 15,
+                                vertical: 11,
+                              ),
+                              decoration: BoxDecoration(
+                                color: message.isError
+                                    ? const Color(0xFFFF3B30)
+                                        .withValues(alpha: 0.14)
+                                    : (isDark
+                                        ? const Color(0xFF141E32)
+                                            .withValues(alpha: 0.78)
+                                        : Colors.white.withValues(alpha: 0.82)),
+                                borderRadius: bubbleRadius,
+                                border: Border.all(
+                                  color: message.isError
+                                      ? const Color(0xFFFF3B30)
+                                          .withValues(alpha: 0.28)
+                                      : (isDark
+                                          ? Colors.white.withValues(alpha: 0.10)
+                                          : accent.withValues(alpha: 0.14)),
+                                  width: 0.8,
+                                ),
+                                boxShadow: isDark
+                                    ? null
+                                    : [
+                                        BoxShadow(
+                                          color: Colors.black
+                                              .withValues(alpha: 0.03),
+                                          blurRadius: 12,
+                                          offset: const Offset(0, 3),
+                                        ),
+                                      ],
+                              ),
+                              child: contentWidget,
+                            ),
+                          ),
+                        ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 10),
-          switch (action.status) {
-            ToolActionStatus.pending => Row(
-                children: [
-                  Expanded(
-                    child: PressableScale(
-                      onTap: () => ref
-                          .read(aiChatProvider.notifier)
-                          .dismissProposedAction(messageId, action.id),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 9),
-                        decoration: BoxDecoration(
-                          color: colorScheme.onSurface.withValues(alpha: 0.08),
-                          borderRadius: BorderRadius.circular(11),
-                        ),
-                        child: Center(
-                          child: Text(
-                            l10n.aiToolIgnore,
-                            style: const TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    flex: 2,
-                    child: PressableScale(
-                      onTap: () {
-                        HapticFeedback.lightImpact();
-                        ref
-                            .read(aiChatProvider.notifier)
-                            .executeProposedAction(messageId, action.id);
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 9),
-                        decoration: BoxDecoration(
-                          color: color,
-                          borderRadius: BorderRadius.circular(11),
-                        ),
-                        child: Center(
-                          child: Text(
-                            l10n.aiToolConfirmAndAdd,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ToolActionStatus.executed => Row(
-                children: [
-                  Icon(Icons.check_circle_rounded, size: 16, color: color),
-                  const SizedBox(width: 6),
-                  Text(
-                    l10n.aiToolExecuted,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: color,
-                    ),
-                  ),
-                ],
-              ),
-            ToolActionStatus.dismissed => Text(
-                l10n.aiToolDismissed,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: colorScheme.onSurface.withValues(alpha: 0.5),
-                ),
-              ),
-          },
-        ],
+        ),
       ),
     );
   }

@@ -5206,4 +5206,70 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get aiSmartTriageStatusOff =>
       'غير جاهز — أكمل إعداد السحابي أو المحلي لتفعيل الفرز الذكي.';
+
+  @override
+  String aiToolCompleteActivity(String title) {
+    return 'إنجاز «$title» لليوم';
+  }
+
+  @override
+  String aiToolStartFocus(String title) {
+    return 'بدء جلسة تركيز: $title';
+  }
+
+  @override
+  String aiToolFocusDuration(int minutes) {
+    return '$minutes دقيقة';
+  }
+
+  @override
+  String get aiToolAddReflection => 'حفظ تأمل جديد';
+
+  @override
+  String aiToolToggleProjectHome(String name) {
+    return 'تحديث ظهور «$name» في الرئيسية';
+  }
+
+  @override
+  String aiToolUpdateTheme(String mode) {
+    return 'تغيير المظهر إلى: $mode';
+  }
+
+  @override
+  String get aiToolAdjustBtn => 'تعديل';
+
+  @override
+  String aiToolExecuteAllBtn(int count) {
+    return 'تنفيذ الكل ($count)';
+  }
+
+  @override
+  String aiToolAdjustPrompt(String title) {
+    return 'عدّل اقتراح «$title» بحيث يصبح: ';
+  }
+
+  @override
+  String get aiQuickAddTaskChip => '+ مهمة';
+
+  @override
+  String get aiQuickNewProjectChip => 'خطة مشروع';
+
+  @override
+  String get aiQuickFocusChip => 'جلسة تركيز';
+
+  @override
+  String get aiQuickReflectChip => 'تأمل جديد';
+
+  @override
+  String get aiQuickAddTaskPrompt => 'أضف لي مهمة جديدة مناسبة لوقتي اليوم';
+
+  @override
+  String get aiQuickNewProjectPrompt =>
+      'اقترح لي خطة مشروع متكاملة بمهام واضحة';
+
+  @override
+  String get aiQuickFocusPrompt => 'ابدأ لي جلسة تركيز 25 دقيقة';
+
+  @override
+  String get aiQuickReflectPrompt => 'ساعدني أكتب تأملاً قصيراً عن يومي';
 }

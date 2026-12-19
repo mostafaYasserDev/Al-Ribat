@@ -5258,4 +5258,73 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get aiSmartTriageStatusOff =>
       'Hazır değil — Akıllı Ayıklamayı etkinleştirmek için Bulut veya Yerel kurulumu tamamlayın.';
+
+  @override
+  String aiToolCompleteActivity(String title) {
+    return '\"$title\" bugün tamamlandı olarak işaretle';
+  }
+
+  @override
+  String aiToolStartFocus(String title) {
+    return 'Odak oturumu başlat: $title';
+  }
+
+  @override
+  String aiToolFocusDuration(int minutes) {
+    return '$minutes dk';
+  }
+
+  @override
+  String get aiToolAddReflection => 'Yeni tefekkür kaydet';
+
+  @override
+  String aiToolToggleProjectHome(String name) {
+    return '\"$name\" ana sayfa görünürlüğünü güncelle';
+  }
+
+  @override
+  String aiToolUpdateTheme(String mode) {
+    return 'Temayı değiştir: $mode';
+  }
+
+  @override
+  String get aiToolAdjustBtn => 'Düzenle';
+
+  @override
+  String aiToolExecuteAllBtn(int count) {
+    return 'Tümünü Uygula ($count)';
+  }
+
+  @override
+  String aiToolAdjustPrompt(String title) {
+    return '\"$title\" önerisini şöyle düzenle: ';
+  }
+
+  @override
+  String get aiQuickAddTaskChip => '+ Görev';
+
+  @override
+  String get aiQuickNewProjectChip => 'Proje Planı';
+
+  @override
+  String get aiQuickFocusChip => 'Odak Oturumu';
+
+  @override
+  String get aiQuickReflectChip => 'Yeni Tefekkür';
+
+  @override
+  String get aiQuickAddTaskPrompt =>
+      'Bugünkü programıma uygun yeni bir görev ekle';
+
+  @override
+  String get aiQuickNewProjectPrompt =>
+      'Net görevlerle eksiksiz bir proje planı öner';
+
+  @override
+  String get aiQuickFocusPrompt =>
+      'Benim için 25 dakikalık bir odak oturumu başlat';
+
+  @override
+  String get aiQuickReflectPrompt =>
+      'Günüm hakkında kısa bir tefekkür yazmama yardım et';
 }
