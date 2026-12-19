@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -750,8 +751,9 @@ class _PulseDotState extends State<_PulseDot>
   }
 }
 
-/// Clean continuous rounded capsule progress bar (6px) with a soft gradient
-/// fill and whisper-light shimmer contained inside the filled portion.
+/// Clean continuous capsule progress bar with a traveling organic elastic
+/// pulse that swells smoothly from start to tip and gently nudges the tip
+/// forward with damped recoil before resting calmly until the next beat.
 class _CleanProgressBar extends StatefulWidget {
   const _CleanProgressBar({
     required this.progress,
@@ -769,7 +771,7 @@ class _CleanProgressBar extends StatefulWidget {
 
 class _CleanProgressBarState extends State<_CleanProgressBar>
     with SingleTickerProviderStateMixin {
-  AnimationController? _shimmer;
+  AnimationController? _pulse;
 
   @override
   void initState() {
@@ -786,21 +788,21 @@ class _CleanProgressBarState extends State<_CleanProgressBar>
   void _sync({required bool listenDisabled}) {
     final disabled = listenDisabled && MediaQuery.disableAnimationsOf(context);
     if (!disabled) {
-      _shimmer ??= AnimationController(
+      _pulse ??= AnimationController(
         vsync: this,
-        duration: const Duration(milliseconds: 3600),
+        duration: const Duration(milliseconds: 3400),
       );
-      if (!_shimmer!.isAnimating) {
-        _shimmer!.repeat();
+      if (!_pulse!.isAnimating) {
+        _pulse!.repeat();
       }
     } else {
-      _shimmer?.stop();
+      _pulse?.stop();
     }
   }
 
   @override
   void dispose() {
-    _shimmer?.dispose();
+    _pulse?.dispose();
     super.dispose();
   }
 
@@ -814,32 +816,32 @@ class _CleanProgressBarState extends State<_CleanProgressBar>
         duration: const Duration(milliseconds: 650),
         curve: Curves.easeOutCubic,
         builder: (_, val, __) {
-          if (disabled || _shimmer == null) {
+          if (disabled || _pulse == null) {
             return SizedBox(
-              height: 6,
+              height: 16,
               width: double.infinity,
               child: CustomPaint(
                 painter: _CleanProgressPainter(
                   progress: val,
                   color: widget.color,
                   trackColor: widget.trackColor,
-                  shimmerPhase: -1.0,
+                  cyclePhase: -1.0,
                   isRtl: isRtl,
                 ),
               ),
             );
           }
           return AnimatedBuilder(
-            animation: _shimmer!,
+            animation: _pulse!,
             builder: (_, __) => SizedBox(
-              height: 6,
+              height: 16,
               width: double.infinity,
               child: CustomPaint(
                 painter: _CleanProgressPainter(
                   progress: val,
                   color: widget.color,
                   trackColor: widget.trackColor,
-                  shimmerPhase: _shimmer!.value,
+                  cyclePhase: _pulse!.value,
                   isRtl: isRtl,
                 ),
               ),
@@ -856,67 +858,152 @@ class _CleanProgressPainter extends CustomPainter {
     required this.progress,
     required this.color,
     required this.trackColor,
-    required this.shimmerPhase,
+    required this.cyclePhase,
     required this.isRtl,
   });
 
   final double progress;
   final Color color;
   final Color trackColor;
-  final double shimmerPhase;
+  final double cyclePhase;
   final bool isRtl;
 
   @override
   void paint(Canvas canvas, Size size) {
-    const barHeight = 6.0;
-    final top = (size.height - barHeight) / 2;
-    const radius = Radius.circular(barHeight / 2);
+    const baseHeight = 6.0;
+    const baseHalf = baseHeight / 2;
+    const maxBulge = 2.9; // swells symmetrically from 6.0 -> ~11.8px
+    final centerY = size.height / 2;
 
+    // 1. Calm recessed capsule track
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromLTWH(0, top, size.width, barHeight),
-        radius,
+        Rect.fromLTWH(0, centerY - baseHalf, size.width, baseHeight),
+        const Radius.circular(baseHalf),
       ),
       Paint()..color = trackColor,
     );
 
-    final fillW = (size.width * progress).clamp(0.0, size.width);
-    if (fillW <= 1.0) return;
+    final baseFillW = (size.width * progress).clamp(0.0, size.width);
+    if (baseFillW <= 1.0) return;
 
-    final startX = isRtl ? (size.width - fillW) : 0.0;
-    final fillRect = Rect.fromLTWH(startX, top, fillW, barHeight);
-    final fillRRect = RRect.fromRectAndRadius(fillRect, radius);
+    // Compute traveling pulse position & elastic tip nudge.
+    const travelEnd = 0.56;
+    const nudgeStart = 0.50;
+    const nudgeEnd = 0.80;
 
-    canvas.drawRRect(
-      fillRRect,
-      Paint()
-        ..shader = LinearGradient(
-          colors: isRtl
-              ? [color, color.withValues(alpha: 0.78)]
-              : [color.withValues(alpha: 0.78), color],
-        ).createShader(fillRect),
-    );
+    final hasPulse = cyclePhase >= 0.0 && baseFillW > 12.0;
+    double pulseU = -1.0; // normalized position along fill [0..1]
+    double pulseStrength = 0.0;
+    double tipPush = 0.0;
 
-    if (shimmerPhase >= 0.0 && fillW > 20) {
-      final sweepPos = isRtl
-          ? startX + fillW - (shimmerPhase * (fillW + 48)) + 24
-          : (shimmerPhase * (fillW + 48)) - 24;
-      final shimmerRect = Rect.fromLTWH(sweepPos - 24, top, 48, barHeight);
-      canvas.save();
-      canvas.clipRRect(fillRRect);
-      canvas.drawRect(
-        shimmerRect,
-        Paint()
-          ..shader = LinearGradient(
-            colors: [
-              Colors.white.withValues(alpha: 0.0),
-              Colors.white.withValues(alpha: 0.36),
-              Colors.white.withValues(alpha: 0.0),
-            ],
-          ).createShader(shimmerRect),
-      );
-      canvas.restore();
+    if (hasPulse) {
+      if (cyclePhase <= travelEnd) {
+        final rawT = (cyclePhase / travelEnd).clamp(0.0, 1.0);
+        pulseU = Curves.easeInOut.transform(rawT);
+        // Smooth fade-in at start and fade-out into the tip impact.
+        final envIn = (rawT / 0.14).clamp(0.0, 1.0);
+        final envOut = ((1.0 - rawT) / 0.18).clamp(0.0, 1.0);
+        pulseStrength = math.min(envIn, envOut);
+      }
+
+      if (cyclePhase >= nudgeStart && cyclePhase <= nudgeEnd) {
+        final p = (cyclePhase - nudgeStart) / (nudgeEnd - nudgeStart);
+        // Elastic push forward (+6.5px) followed by gentle damped recoil.
+        tipPush = 6.5 * math.sin(p * math.pi * 2.0) * math.exp(-p * 2.6);
+      }
     }
+
+    final fillW = (baseFillW + tipPush).clamp(0.0, size.width);
+    final edgeStartX = isRtl ? size.width : 0.0;
+    final dir = isRtl ? -1.0 : 1.0; // travel direction along X
+    final tipX = edgeStartX + (dir * fillW);
+
+    // 2. Soft halo directly under the organic bulge as it travels
+    final pulseDist = pulseU >= 0.0 ? (pulseU * fillW) : -1.0;
+    final luminousColor = Color.lerp(color, const Color(0xFF5CE1A8), 0.70)!;
+    if (hasPulse && pulseStrength > 0.05 && pulseDist >= 0.0) {
+      final bulgeX = edgeStartX + (dir * pulseDist);
+      canvas.drawCircle(
+        Offset(bulgeX, centerY),
+        8.5 * (0.6 + 0.4 * pulseStrength),
+        Paint()
+          ..color = luminousColor.withValues(alpha: 0.24 * pulseStrength)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
+      );
+    }
+
+    // 3. Build smooth elastic Gaussian-bulge capsule path
+    const samples = 56;
+    const sigma = 14.0;
+    double halfHeightAt(double s) {
+      if (!hasPulse || pulseStrength <= 0.01) return baseHalf;
+      final d = s - pulseDist;
+      final gaussian = math.exp(-(d * d) / (2 * sigma * sigma));
+      return baseHalf + (maxBulge * pulseStrength * gaussian);
+    }
+
+    final path = Path();
+    final startHalf = halfHeightAt(0.0);
+    final tipHalf = halfHeightAt(fillW);
+
+    // Start cap -> top edge -> tip cap -> bottom edge back to start
+    final firstX = edgeStartX + (dir * math.min(startHalf, fillW * 0.4));
+    path.moveTo(firstX, centerY - startHalf);
+
+    for (var i = 1; i < samples; i++) {
+      final s = (i / samples) * fillW;
+      final x = edgeStartX + (dir * s);
+      final h = halfHeightAt(s);
+      path.lineTo(x, centerY - h);
+    }
+
+    // Smooth rounded tip cap
+    final tipBodyX = edgeStartX + (dir * math.max(0.0, fillW - tipHalf));
+    path.lineTo(tipBodyX, centerY - tipHalf);
+    path.quadraticBezierTo(tipX, centerY - tipHalf, tipX, centerY);
+    path.quadraticBezierTo(
+        tipX, centerY + tipHalf, tipBodyX, centerY + tipHalf);
+
+    for (var i = samples - 1; i >= 1; i--) {
+      final s = (i / samples) * fillW;
+      final x = edgeStartX + (dir * s);
+      final h = halfHeightAt(s);
+      path.lineTo(x, centerY + h);
+    }
+
+    // Smooth rounded start cap
+    path.lineTo(firstX, centerY + startHalf);
+    path.quadraticBezierTo(
+        edgeStartX, centerY + startHalf, edgeStartX, centerY);
+    path.quadraticBezierTo(
+        edgeStartX, centerY - startHalf, firstX, centerY - startHalf);
+    path.close();
+
+    // 4. Fill with harmonious emerald gradient that brightens at the pulse peak
+    final fillBounds = isRtl
+        ? Rect.fromLTWH(tipX, centerY - 8, fillW, 16)
+        : Rect.fromLTWH(0, centerY - 8, fillW, 16);
+
+    final Shader fillShader;
+    if (hasPulse && pulseStrength > 0.05 && pulseU >= 0.0) {
+      final peakStop = (isRtl ? (1.0 - pulseU) : pulseU).clamp(0.05, 0.95);
+      final s0 = (peakStop - 0.16).clamp(0.0, 1.0);
+      final s2 = (peakStop + 0.16).clamp(0.0, 1.0);
+      final peakColor = Color.lerp(color, luminousColor, 0.72 * pulseStrength)!;
+      fillShader = LinearGradient(
+        colors: [color, color, peakColor, color, color],
+        stops: [0.0, s0, peakStop, s2, 1.0],
+      ).createShader(fillBounds);
+    } else {
+      fillShader = LinearGradient(
+        colors: isRtl
+            ? [color, color.withValues(alpha: 0.80)]
+            : [color.withValues(alpha: 0.80), color],
+      ).createShader(fillBounds);
+    }
+
+    canvas.drawPath(path, Paint()..shader = fillShader);
   }
 
   @override
@@ -924,7 +1011,7 @@ class _CleanProgressPainter extends CustomPainter {
     return oldDelegate.progress != progress ||
         oldDelegate.color != color ||
         oldDelegate.trackColor != trackColor ||
-        oldDelegate.shimmerPhase != shimmerPhase ||
+        oldDelegate.cyclePhase != cyclePhase ||
         oldDelegate.isRtl != isRtl;
   }
 }
