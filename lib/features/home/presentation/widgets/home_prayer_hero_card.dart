@@ -866,11 +866,11 @@ class _LivingProgressPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const barHeight = 5.0;
+    const barHeight = 6.0;
     final top = (size.height - barHeight) / 2;
     const radius = Radius.circular(barHeight / 2);
 
-    // Track
+    // Soft recessed capsule track
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromLTWH(0, top, size.width, barHeight),
@@ -880,10 +880,9 @@ class _LivingProgressPainter extends CustomPainter {
     );
 
     final fillW = (size.width * progress).clamp(0.0, size.width);
-    if (fillW <= 0.5) return;
+    if (fillW <= 1.0) return;
 
     final startX = isRtl ? (size.width - fillW) : 0.0;
-    final tipX = isRtl ? startX : fillW;
     final fillRect = Rect.fromLTWH(startX, top, fillW, barHeight);
     final fillRRect = RRect.fromRectAndRadius(fillRect, radius);
 
@@ -892,17 +891,17 @@ class _LivingProgressPainter extends CustomPainter {
       Paint()
         ..shader = LinearGradient(
           colors: isRtl
-              ? [color, color.withValues(alpha: 0.72)]
-              : [color.withValues(alpha: 0.72), color],
+              ? [color, color.withValues(alpha: 0.78)]
+              : [color.withValues(alpha: 0.78), color],
         ).createShader(fillRect),
     );
 
-    // Gentle shimmer sweep across the filled bar.
-    if (shimmerPhase >= 0.0 && fillW > 18) {
+    // Subtle shimmer sweep contained cleanly inside the capsule fill.
+    if (shimmerPhase >= 0.0 && fillW > 20) {
       final sweepPos = isRtl
-          ? startX + fillW - (shimmerPhase * (fillW + 44)) + 22
-          : (shimmerPhase * (fillW + 44)) - 22;
-      final shimmerRect = Rect.fromLTWH(sweepPos - 22, top, 44, barHeight);
+          ? startX + fillW - (shimmerPhase * (fillW + 48)) + 24
+          : (shimmerPhase * (fillW + 48)) - 24;
+      final shimmerRect = Rect.fromLTWH(sweepPos - 24, top, 48, barHeight);
       canvas.save();
       canvas.clipRRect(fillRRect);
       canvas.drawRect(
@@ -911,30 +910,13 @@ class _LivingProgressPainter extends CustomPainter {
           ..shader = LinearGradient(
             colors: [
               Colors.white.withValues(alpha: 0.0),
-              Colors.white.withValues(alpha: 0.42),
+              Colors.white.withValues(alpha: 0.36),
               Colors.white.withValues(alpha: 0.0),
             ],
           ).createShader(shimmerRect),
       );
       canvas.restore();
     }
-
-    // Glowing frontier tip at the leading edge.
-    final pulse = shimmerPhase < 0.0
-        ? 0.8
-        : (0.65 + 0.35 * (1.0 - (2.0 * (shimmerPhase - 0.5)).abs()));
-    canvas.drawCircle(
-      Offset(tipX, size.height / 2),
-      4.8,
-      Paint()
-        ..color = color.withValues(alpha: 0.28 * pulse)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
-    );
-    canvas.drawCircle(
-      Offset(tipX, size.height / 2),
-      3.1,
-      Paint()..color = color,
-    );
   }
 
   @override
