@@ -2175,6 +2175,306 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'ج'**
   String get weekdayFriShort;
+
+  /// No description provided for @focusStartRibatTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'رباط {context}'**
+  String focusStartRibatTitle(Object context);
+
+  /// No description provided for @focusStartUntilPrayerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرباط حتى {prayer}'**
+  String focusStartUntilPrayerTitle(Object prayer);
+
+  /// No description provided for @focusStartSessionDefault.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة تركيز'**
+  String get focusStartSessionDefault;
+
+  /// No description provided for @focusStartPomodoroPrefix.
+  ///
+  /// In ar, this message translates to:
+  /// **'بومودورو: {context}'**
+  String focusStartPomodoroPrefix(Object context);
+
+  /// No description provided for @focusStartPomodoroDefault.
+  ///
+  /// In ar, this message translates to:
+  /// **'بومودورو تركيز'**
+  String get focusStartPomodoroDefault;
+
+  /// No description provided for @focusStartOpenDefault.
+  ///
+  /// In ar, this message translates to:
+  /// **'تركيز مفتوح'**
+  String get focusStartOpenDefault;
+
+  /// No description provided for @focusStartButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ التركيز الآن'**
+  String get focusStartButton;
+
+  /// No description provided for @focusTodaySummaryEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تبدأ جلسة تركيز اليوم بعد'**
+  String get focusTodaySummaryEmpty;
+
+  /// No description provided for @focusTodaySummaryCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنجاز اليوم: {count} جلسات · {minutes} د تركيز'**
+  String focusTodaySummaryCount(Object count, Object minutes);
+
+  /// No description provided for @focusLinkButtonDefault.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربط الجلسة بمهمة أو مشروع'**
+  String get focusLinkButtonDefault;
+
+  /// No description provided for @focusLinkTasksTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهام اليوم ({count})'**
+  String focusLinkTasksTab(Object count);
+
+  /// No description provided for @focusLinkProjectsTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشاريع ({count})'**
+  String focusLinkProjectsTab(Object count);
+
+  /// No description provided for @focusLinkNoTasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مهام مسجلة لهذا اليوم'**
+  String get focusLinkNoTasks;
+
+  /// No description provided for @focusLinkNoProjects.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مشاريع مضافة بعد'**
+  String get focusLinkNoProjects;
+
+  /// No description provided for @focusLinkGoalPrefix.
+  ///
+  /// In ar, this message translates to:
+  /// **'هدف: {target} {unit}'**
+  String focusLinkGoalPrefix(Object target, Object unit);
+
+  /// No description provided for @focusLinkGoalTimeHint.
+  ///
+  /// In ar, this message translates to:
+  /// **' (تحديث زمني تلقائي)'**
+  String get focusLinkGoalTimeHint;
+
+  /// No description provided for @focusLinkGoalLogHint.
+  ///
+  /// In ar, this message translates to:
+  /// **' (توثيق في السجل)'**
+  String get focusLinkGoalLogHint;
+
+  /// No description provided for @focusLinkDailyTaskFallback.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهمة يومية'**
+  String get focusLinkDailyTaskFallback;
+
+  /// No description provided for @focusLinkProjectCountOne.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} نشاط مرتبط'**
+  String focusLinkProjectCountOne(Object count);
+
+  /// No description provided for @focusLinkProjectCountMany.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} أنشطة مرتبطة'**
+  String focusLinkProjectCountMany(Object count);
+
+  /// No description provided for @focusLinkedProjectLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشروع مرتبط'**
+  String get focusLinkedProjectLabel;
+
+  /// No description provided for @focusLinkedTaskLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهمة مرتبطة'**
+  String get focusLinkedTaskLabel;
+
+  /// No description provided for @focusUnlinkTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الربط'**
+  String get focusUnlinkTooltip;
+
+  /// No description provided for @focusPreset15m.
+  ///
+  /// In ar, this message translates to:
+  /// **'15د'**
+  String get focusPreset15m;
+
+  /// No description provided for @focusPreset25mPomo.
+  ///
+  /// In ar, this message translates to:
+  /// **'25د بومودورو'**
+  String get focusPreset25mPomo;
+
+  /// No description provided for @focusPreset45m.
+  ///
+  /// In ar, this message translates to:
+  /// **'45د'**
+  String get focusPreset45m;
+
+  /// No description provided for @focusPreset1h.
+  ///
+  /// In ar, this message translates to:
+  /// **'1س'**
+  String get focusPreset1h;
+
+  /// No description provided for @focusPreset1h30m.
+  ///
+  /// In ar, this message translates to:
+  /// **'1س 30د'**
+  String get focusPreset1h30m;
+
+  /// No description provided for @focusPreset2h.
+  ///
+  /// In ar, this message translates to:
+  /// **'2س'**
+  String get focusPreset2h;
+
+  /// No description provided for @focusCustomDurationTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد مدة الجلسة'**
+  String get focusCustomDurationTitle;
+
+  /// No description provided for @focusUnitHours.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعات'**
+  String get focusUnitHours;
+
+  /// No description provided for @focusUnitMinutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'دقائق'**
+  String get focusUnitMinutes;
+
+  /// No description provided for @focusUnitSeconds.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثوانٍ'**
+  String get focusUnitSeconds;
+
+  /// No description provided for @focusApplyDuration.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتماد المدة'**
+  String get focusApplyDuration;
+
+  /// No description provided for @focusCustomizeDurationBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخصيص الساعات والدقائق والثواني'**
+  String get focusCustomizeDurationBtn;
+
+  /// No description provided for @focusHeaderActiveDefault.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة تركيز جارية'**
+  String get focusHeaderActiveDefault;
+
+  /// No description provided for @focusHeaderUntilPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرباط حتى صلاة {prayer}'**
+  String focusHeaderUntilPrayer(Object prayer);
+
+  /// No description provided for @focusHeaderUntilAdhan.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرباط حتى الأذان'**
+  String get focusHeaderUntilAdhan;
+
+  /// No description provided for @focusHeaderOpenStopwatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعة إيقاف حرة'**
+  String get focusHeaderOpenStopwatch;
+
+  /// No description provided for @focusHeaderPomodoroSmart.
+  ///
+  /// In ar, this message translates to:
+  /// **'بومودورو ذكي (25د تركيز + 5د راحة)'**
+  String get focusHeaderPomodoroSmart;
+
+  /// No description provided for @focusHeaderCustomTimer.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤقت مخصص'**
+  String get focusHeaderCustomTimer;
+
+  /// No description provided for @focusSubOpenActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت مفتوح — استمر بالتركيز حتى تنهي المهمة'**
+  String get focusSubOpenActive;
+
+  /// No description provided for @focusSubPausedHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط استئناف للمتابعة'**
+  String get focusSubPausedHint;
+
+  /// No description provided for @focusSubActiveNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة نشطة الآن'**
+  String get focusSubActiveNow;
+
+  /// No description provided for @focusSubAdhanDuration.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأذان {time} · المدة: {duration}'**
+  String focusSubAdhanDuration(Object duration, Object time);
+
+  /// No description provided for @focusSubOpenIdle.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحسب الوقت المنقضي تصاعدياً بدون حد زمني'**
+  String get focusSubOpenIdle;
+
+  /// No description provided for @focusSubSelectedDuration.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدة المحددة: {duration}'**
+  String focusSubSelectedDuration(Object duration);
+
+  /// No description provided for @focusShortHour.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} س'**
+  String focusShortHour(Object n);
+
+  /// No description provided for @focusShortMinute.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} د'**
+  String focusShortMinute(Object n);
+
+  /// No description provided for @focusShortSecond.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} ث'**
+  String focusShortSecond(Object n);
 }
 
 class _AppLocalizationsDelegate

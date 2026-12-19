@@ -1150,4 +1150,186 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get weekdayFriShort => 'V';
+
+  @override
+  String focusStartRibatTitle(Object context) {
+    return 'Ribat : $context';
+  }
+
+  @override
+  String focusStartUntilPrayerTitle(Object prayer) {
+    return 'Focus jusqu\'à $prayer';
+  }
+
+  @override
+  String get focusStartSessionDefault => 'Session de focus';
+
+  @override
+  String focusStartPomodoroPrefix(Object context) {
+    return 'Pomodoro : $context';
+  }
+
+  @override
+  String get focusStartPomodoroDefault => 'Focus Pomodoro';
+
+  @override
+  String get focusStartOpenDefault => 'Focus libre';
+
+  @override
+  String get focusStartButton => 'Commencer maintenant';
+
+  @override
+  String get focusTodaySummaryEmpty => 'Aucune session de focus aujourd\'hui';
+
+  @override
+  String focusTodaySummaryCount(Object count, Object minutes) {
+    return 'Aujourd\'hui : $count sessions · $minutes min';
+  }
+
+  @override
+  String get focusLinkButtonDefault => 'Lier à une tâche ou un projet';
+
+  @override
+  String focusLinkTasksTab(Object count) {
+    return 'Aujourd\'hui ($count)';
+  }
+
+  @override
+  String focusLinkProjectsTab(Object count) {
+    return 'Projets ($count)';
+  }
+
+  @override
+  String get focusLinkNoTasks => 'Aucune tâche prévue aujourd\'hui';
+
+  @override
+  String get focusLinkNoProjects => 'Aucun projet ajouté';
+
+  @override
+  String focusLinkGoalPrefix(Object target, Object unit) {
+    return 'Objectif : $target $unit';
+  }
+
+  @override
+  String get focusLinkGoalTimeHint => ' (suivi auto du temps)';
+
+  @override
+  String get focusLinkGoalLogHint => ' (noté dans l\'historique)';
+
+  @override
+  String get focusLinkDailyTaskFallback => 'Tâche du jour';
+
+  @override
+  String focusLinkProjectCountOne(Object count) {
+    return '$count tâche liée';
+  }
+
+  @override
+  String focusLinkProjectCountMany(Object count) {
+    return '$count tâches liées';
+  }
+
+  @override
+  String get focusLinkedProjectLabel => 'Projet lié';
+
+  @override
+  String get focusLinkedTaskLabel => 'Tâche liée';
+
+  @override
+  String get focusUnlinkTooltip => 'Dissocier';
+
+  @override
+  String get focusPreset15m => '15m';
+
+  @override
+  String get focusPreset25mPomo => '25m Pomodoro';
+
+  @override
+  String get focusPreset45m => '45m';
+
+  @override
+  String get focusPreset1h => '1h';
+
+  @override
+  String get focusPreset1h30m => '1h 30m';
+
+  @override
+  String get focusPreset2h => '2h';
+
+  @override
+  String get focusCustomDurationTitle => 'Régler la durée';
+
+  @override
+  String get focusUnitHours => 'Heures';
+
+  @override
+  String get focusUnitMinutes => 'Minutes';
+
+  @override
+  String get focusUnitSeconds => 'Secondes';
+
+  @override
+  String get focusApplyDuration => 'Appliquer';
+
+  @override
+  String get focusCustomizeDurationBtn =>
+      'Personnaliser heures, minutes et secondes';
+
+  @override
+  String get focusHeaderActiveDefault => 'Session en cours';
+
+  @override
+  String focusHeaderUntilPrayer(Object prayer) {
+    return 'Focus jusqu\'à $prayer';
+  }
+
+  @override
+  String get focusHeaderUntilAdhan => 'Focus jusqu\'à l\'Adhan';
+
+  @override
+  String get focusHeaderOpenStopwatch => 'Chronomètre libre';
+
+  @override
+  String get focusHeaderPomodoroSmart => 'Pomodoro (25m focus + 5m pause)';
+
+  @override
+  String get focusHeaderCustomTimer => 'Minuteur personnalisé';
+
+  @override
+  String get focusSubOpenActive =>
+      'Temps libre — reste concentré jusqu\'à la fin';
+
+  @override
+  String get focusSubPausedHint => 'Appuie sur Reprendre pour continuer';
+
+  @override
+  String get focusSubActiveNow => 'Session active';
+
+  @override
+  String focusSubAdhanDuration(Object duration, Object time) {
+    return 'Adhan $time · Durée : $duration';
+  }
+
+  @override
+  String get focusSubOpenIdle => 'Compte le temps écoulé sans limite';
+
+  @override
+  String focusSubSelectedDuration(Object duration) {
+    return 'Durée choisie : $duration';
+  }
+
+  @override
+  String focusShortHour(Object n) {
+    return '${n}h';
+  }
+
+  @override
+  String focusShortMinute(Object n) {
+    return '${n}m';
+  }
+
+  @override
+  String focusShortSecond(Object n) {
+    return '${n}s';
+  }
 }

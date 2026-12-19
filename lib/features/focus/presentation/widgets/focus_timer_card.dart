@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 
 import 'package:al_ribat/features/projects/presentation/widgets/anchored_popover.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../domain/active_focus_state.dart';
 import '../../domain/focus_time_formatter.dart';
 
@@ -40,14 +41,17 @@ class FocusTimerCard extends StatelessWidget {
   final DateTime? nextPrayerTime;
   final int? remainingPrayerMinutes;
 
-  static const _presets = <({int minutes, String label, bool isPomodoro})>[
-    (minutes: 15, label: '15د', isPomodoro: false),
-    (minutes: 25, label: '25د بومودورو', isPomodoro: true),
-    (minutes: 45, label: '45د', isPomodoro: false),
-    (minutes: 60, label: '1س', isPomodoro: false),
-    (minutes: 90, label: '1س 30د', isPomodoro: false),
-    (minutes: 120, label: '2س', isPomodoro: false),
-  ];
+  List<({int minutes, String label, bool isPomodoro})> _presets(
+    AppLocalizations l10n,
+  ) =>
+      [
+        (minutes: 15, label: l10n.focusPreset15m, isPomodoro: false),
+        (minutes: 25, label: l10n.focusPreset25mPomo, isPomodoro: true),
+        (minutes: 45, label: l10n.focusPreset45m, isPomodoro: false),
+        (minutes: 60, label: l10n.focusPreset1h, isPomodoro: false),
+        (minutes: 90, label: l10n.focusPreset1h30m, isPomodoro: false),
+        (minutes: 120, label: l10n.focusPreset2h, isPomodoro: false),
+      ];
 
   void _openDurationPopover(BuildContext anchorContext) {
     HapticFeedback.lightImpact();
@@ -66,6 +70,7 @@ class FocusTimerCard extends StatelessWidget {
 
         return StatefulBuilder(
           builder: (ctx, setPopoverState) {
+            final l10n = AppLocalizations.of(ctx);
             final totalSec =
                 ((hours * 3600) + (minutes * 60) + seconds).clamp(1, 28800);
 
@@ -81,7 +86,7 @@ class FocusTimerCard extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            'تحديد مدة الجلسة',
+                            l10n.focusCustomDurationTitle,
                             overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.titleSmall?.copyWith(
                               fontWeight: FontWeight.w800,
@@ -141,7 +146,7 @@ class FocusTimerCard extends StatelessWidget {
                               children: [
                                 Expanded(
                                   child: _DraggableUnitWheel(
-                                    label: 'ساعات',
+                                    label: l10n.focusUnitHours,
                                     value: hours,
                                     min: 0,
                                     max: 8,
@@ -152,7 +157,7 @@ class FocusTimerCard extends StatelessWidget {
                                 _colonSeparator(theme, colorScheme),
                                 Expanded(
                                   child: _DraggableUnitWheel(
-                                    label: 'دقائق',
+                                    label: l10n.focusUnitMinutes,
                                     value: minutes,
                                     min: 0,
                                     max: 59,
@@ -163,7 +168,7 @@ class FocusTimerCard extends StatelessWidget {
                                 _colonSeparator(theme, colorScheme),
                                 Expanded(
                                   child: _DraggableUnitWheel(
-                                    label: 'ثوانٍ',
+                                    label: l10n.focusUnitSeconds,
                                     value: seconds,
                                     min: 0,
                                     max: 59,
@@ -190,9 +195,9 @@ class FocusTimerCard extends StatelessWidget {
                           onDurationSecondsChanged(totalSec);
                           Navigator.pop(ctx);
                         },
-                        child: const Text(
-                          'اعتماد المدة',
-                          style: TextStyle(fontWeight: FontWeight.w800),
+                        child: Text(
+                          l10n.focusApplyDuration,
+                          style: const TextStyle(fontWeight: FontWeight.w800),
                         ),
                       ),
                     ),
@@ -222,6 +227,7 @@ class FocusTimerCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
     final cardColor = theme.cardTheme.color ??
@@ -298,7 +304,7 @@ class FocusTimerCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    _buildSubtitle(),
+                    _buildSubtitle(context, l10n),
                     style: theme.textTheme.bodySmall?.copyWith(
                       fontSize: 12.5,
                       color: colorScheme.onSurface.withValues(alpha: 0.64),
@@ -342,7 +348,7 @@ class FocusTimerCard extends StatelessWidget {
                         spacing: 8,
                         runSpacing: 8,
                         alignment: WrapAlignment.center,
-                        children: _presets.map((preset) {
+                        children: _presets(l10n).map((preset) {
                           final isSelected =
                               selectedSeconds == preset.minutes * 60 &&
                                   isPomodoroPreset == preset.isPomodoro;
@@ -399,9 +405,9 @@ class FocusTimerCard extends StatelessWidget {
                           ),
                           onPressed: () => _openDurationPopover(anchorCtx),
                           icon: const Icon(Icons.tune_rounded, size: 17),
-                          label: const Text(
-                            'تخصيص الساعات والدقائق والثواني',
-                            style: TextStyle(
+                          label: Text(
+                            l10n.focusCustomizeDurationBtn,
+                            style: const TextStyle(
                               fontSize: 12.5,
                               fontWeight: FontWeight.w700,
                             ),
@@ -418,26 +424,29 @@ class FocusTimerCard extends StatelessWidget {
   }
 
   Widget _buildHeaderBadge(BuildContext context, Color accentColor) {
+    final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
     String text;
     IconData icon;
 
     if (isActive) {
-      text = isPaused ? 'موقوفة مؤقتاً' : (activeTitle ?? 'جلسة تركيز جارية');
+      text = isPaused
+          ? l10n.focusZenPaused
+          : (activeTitle ?? l10n.focusHeaderActiveDefault);
       icon = isPaused ? Icons.pause_circle_outline : Icons.bolt_rounded;
     } else if (selectedMode == FocusSessionMode.untilPrayer) {
       text = nextPrayerName != null
-          ? 'الرباط حتى صلاة ${nextPrayerName!}'
-          : 'الرباط حتى الأذان';
+          ? l10n.focusHeaderUntilPrayer(nextPrayerName!)
+          : l10n.focusHeaderUntilAdhan;
       icon = Icons.mosque_rounded;
     } else if (selectedMode == FocusSessionMode.openStopwatch) {
-      text = 'ساعة إيقاف حرة';
+      text = l10n.focusHeaderOpenStopwatch;
       icon = Icons.all_inclusive_rounded;
     } else if (isPomodoroPreset) {
-      text = 'بومودورو ذكي (25د تركيز + 5د راحة)';
+      text = l10n.focusHeaderPomodoroSmart;
       icon = Icons.local_cafe_outlined;
     } else {
-      text = 'مؤقت مخصص';
+      text = l10n.focusHeaderCustomTimer;
       icon = Icons.timer_outlined;
     }
 
@@ -468,37 +477,38 @@ class FocusTimerCard extends StatelessWidget {
     );
   }
 
-  String _buildSubtitle() {
+  String _buildSubtitle(BuildContext context, AppLocalizations l10n) {
+    final localeCode = Localizations.localeOf(context).languageCode;
     if (isActive) {
       if (selectedMode == FocusSessionMode.openStopwatch) {
-        return 'وقت مفتوح — استمر بالتركيز حتى تنهي المهمة';
+        return l10n.focusSubOpenActive;
       }
-      return isPaused ? 'اضغط استئناف للمتابعة' : 'جلسة نشطة الآن';
+      return isPaused ? l10n.focusSubPausedHint : l10n.focusSubActiveNow;
     }
 
     if (selectedMode == FocusSessionMode.untilPrayer) {
       if (nextPrayerTime != null && remainingPrayerMinutes != null) {
         final formattedAdhan =
-            DateFormat('hh:mm a', 'ar').format(nextPrayerTime!);
+            DateFormat('hh:mm a', localeCode).format(nextPrayerTime!);
         final readable =
             FocusTimeFormatter.formatDurationReadable(remainingPrayerMinutes!);
-        return 'الأذان $formattedAdhan · المدة: $readable';
+        return l10n.focusSubAdhanDuration(formattedAdhan, readable);
       }
-      return 'يضبط المؤقت تلقائياً حتى موعد الصلاة القادمة';
+      return l10n.focusModeUntilFallback;
     }
 
     if (selectedMode == FocusSessionMode.openStopwatch) {
-      return 'يحسب الوقت المنقضي تصاعدياً بدون حد زمني';
+      return l10n.focusSubOpenIdle;
     }
 
     final h = selectedSeconds ~/ 3600;
     final m = (selectedSeconds % 3600) ~/ 60;
     final s = selectedSeconds % 60;
     final parts = <String>[];
-    if (h > 0) parts.add('$h س');
-    if (m > 0) parts.add('$m د');
-    if (s > 0 || parts.isEmpty) parts.add('$s ث');
-    return 'المدة المحددة: ${parts.join(' ')}';
+    if (h > 0) parts.add(l10n.focusShortHour(h));
+    if (m > 0) parts.add(l10n.focusShortMinute(m));
+    if (s > 0 || parts.isEmpty) parts.add(l10n.focusShortSecond(s));
+    return l10n.focusSubSelectedDuration(parts.join(' '));
   }
 }
 

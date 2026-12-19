@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../domain/active_focus_state.dart';
 import '../../domain/focus_time_formatter.dart';
 
@@ -22,60 +23,68 @@ class FocusModeSelector extends StatelessWidget {
   final DateTime? nextPrayerTime;
   final int? remainingPrayerMinutes;
 
-  static const _modes = [
-    (
-      mode: FocusSessionMode.untilPrayer,
-      label: 'حتى الأذان',
-      icon: Icons.mosque_rounded,
-    ),
-    (
-      mode: FocusSessionMode.customTimer,
-      label: 'مؤقت',
-      icon: Icons.timer_outlined,
-    ),
-    (
-      mode: FocusSessionMode.openStopwatch,
-      label: 'مفتوح',
-      icon: Icons.all_inclusive_rounded,
-    ),
-  ];
+  List<({FocusSessionMode mode, String label, IconData icon})> _modes(
+    AppLocalizations l10n,
+  ) =>
+      [
+        (
+          mode: FocusSessionMode.untilPrayer,
+          label: l10n.focusModeUntilPrayer,
+          icon: Icons.mosque_rounded,
+        ),
+        (
+          mode: FocusSessionMode.customTimer,
+          label: l10n.focusModeTimer,
+          icon: Icons.timer_outlined,
+        ),
+        (
+          mode: FocusSessionMode.openStopwatch,
+          label: l10n.focusModeOpen,
+          icon: Icons.all_inclusive_rounded,
+        ),
+      ];
 
   FocusSessionMode get _effectiveMode =>
       selectedMode == FocusSessionMode.pomodoro
           ? FocusSessionMode.customTimer
           : selectedMode;
 
-  String _subtitle() {
+  String _subtitle(BuildContext context, AppLocalizations l10n) {
+    final localeCode = Localizations.localeOf(context).languageCode;
     switch (_effectiveMode) {
       case FocusSessionMode.untilPrayer:
         if (nextPrayerName != null &&
             nextPrayerTime != null &&
             remainingPrayerMinutes != null) {
-          final formatted = DateFormat('hh:mm a', 'ar').format(nextPrayerTime!);
+          final formatted =
+              DateFormat('hh:mm a', localeCode).format(nextPrayerTime!);
           final readable = FocusTimeFormatter.formatDurationReadable(
               remainingPrayerMinutes!);
-          return 'الرباط حتى $nextPrayerName ($formatted) · متبقي $readable';
+          return l10n.focusModeUntilDesc(nextPrayerName!, formatted, readable);
         }
-        return 'يضبط المؤقت تلقائياً حتى موعد الصلاة القادمة';
+        return l10n.focusModeUntilFallback;
       case FocusSessionMode.pomodoro:
       case FocusSessionMode.customTimer:
-        return 'اختر مدة جاهزة أو خصّص الساعات والدقائق';
+        return l10n.focusModeTimerDesc;
       case FocusSessionMode.openStopwatch:
-        return 'عدّ تصاعدي حر بدون حد زمني';
+        return l10n.focusModeOpenDesc;
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final modes = _modes(l10n);
+    final subtitle = _subtitle(context, l10n);
     final isDark = theme.brightness == Brightness.dark;
     final trackColor = isDark
         ? const Color(0xFF0A101D)
         : theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.72);
     final pillColor = isDark ? const Color(0xFF1D2C46) : Colors.white;
-    final selectedIndex = _modes
+    final selectedIndex = modes
         .indexWhere((m) => m.mode == _effectiveMode)
-        .clamp(0, _modes.length - 1);
+        .clamp(0, modes.length - 1);
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -91,7 +100,7 @@ class FocusModeSelector extends StatelessWidget {
             ),
             child: LayoutBuilder(
               builder: (context, constraints) {
-                final segmentWidth = constraints.maxWidth / _modes.length;
+                final segmentWidth = constraints.maxWidth / modes.length;
                 return Stack(
                   children: [
                     AnimatedPositionedDirectional(
@@ -118,7 +127,7 @@ class FocusModeSelector extends StatelessWidget {
                       ),
                     ),
                     Row(
-                      children: _modes.map((item) {
+                      children: modes.map((item) {
                         final isSelected = item.mode == _effectiveMode;
                         return Expanded(
                           child: GestureDetector(
@@ -175,8 +184,8 @@ class FocusModeSelector extends StatelessWidget {
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 180),
             child: Text(
-              _subtitle(),
-              key: ValueKey(_subtitle()),
+              subtitle,
+              key: ValueKey(subtitle),
               textAlign: TextAlign.center,
               style: theme.textTheme.bodySmall?.copyWith(
                 fontSize: 12,

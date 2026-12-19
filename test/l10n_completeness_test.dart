@@ -29,6 +29,16 @@ const List<String> _zeroHardcodedArabicFiles = [
   'lib/features/reflections/presentation/widgets/reflection_view_modes.dart',
   'lib/features/brain_dump/presentation/brain_dump_screen.dart',
   'lib/features/brain_dump/presentation/widgets/brain_dump_triage_card.dart',
+  'lib/features/reflections/presentation/widgets/reflection_card.dart',
+  'lib/features/projects/presentation/widgets/new_project_dialog.dart',
+  'lib/features/reflections/presentation/reflection_history_screen.dart',
+  'lib/features/reflections/presentation/widgets/reflection_view_modes.dart',
+  'lib/features/brain_dump/presentation/brain_dump_screen.dart',
+  'lib/features/brain_dump/presentation/widgets/brain_dump_triage_card.dart',
+  'lib/features/focus/presentation/focus_sessions_screen.dart',
+  'lib/features/focus/presentation/widgets/focus_mode_selector.dart',
+  'lib/features/focus/presentation/widgets/focus_linked_task_card.dart',
+  'lib/features/focus/presentation/widgets/focus_timer_card.dart',
 ];
 
 void main() {

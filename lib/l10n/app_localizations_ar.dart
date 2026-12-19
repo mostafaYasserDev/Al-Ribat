@@ -1141,4 +1141,184 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get weekdayFriShort => 'ج';
+
+  @override
+  String focusStartRibatTitle(Object context) {
+    return 'رباط $context';
+  }
+
+  @override
+  String focusStartUntilPrayerTitle(Object prayer) {
+    return 'الرباط حتى $prayer';
+  }
+
+  @override
+  String get focusStartSessionDefault => 'جلسة تركيز';
+
+  @override
+  String focusStartPomodoroPrefix(Object context) {
+    return 'بومودورو: $context';
+  }
+
+  @override
+  String get focusStartPomodoroDefault => 'بومودورو تركيز';
+
+  @override
+  String get focusStartOpenDefault => 'تركيز مفتوح';
+
+  @override
+  String get focusStartButton => 'ابدأ التركيز الآن';
+
+  @override
+  String get focusTodaySummaryEmpty => 'لم تبدأ جلسة تركيز اليوم بعد';
+
+  @override
+  String focusTodaySummaryCount(Object count, Object minutes) {
+    return 'إنجاز اليوم: $count جلسات · $minutes د تركيز';
+  }
+
+  @override
+  String get focusLinkButtonDefault => 'ربط الجلسة بمهمة أو مشروع';
+
+  @override
+  String focusLinkTasksTab(Object count) {
+    return 'مهام اليوم ($count)';
+  }
+
+  @override
+  String focusLinkProjectsTab(Object count) {
+    return 'المشاريع ($count)';
+  }
+
+  @override
+  String get focusLinkNoTasks => 'لا توجد مهام مسجلة لهذا اليوم';
+
+  @override
+  String get focusLinkNoProjects => 'لا توجد مشاريع مضافة بعد';
+
+  @override
+  String focusLinkGoalPrefix(Object target, Object unit) {
+    return 'هدف: $target $unit';
+  }
+
+  @override
+  String get focusLinkGoalTimeHint => ' (تحديث زمني تلقائي)';
+
+  @override
+  String get focusLinkGoalLogHint => ' (توثيق في السجل)';
+
+  @override
+  String get focusLinkDailyTaskFallback => 'مهمة يومية';
+
+  @override
+  String focusLinkProjectCountOne(Object count) {
+    return '$count نشاط مرتبط';
+  }
+
+  @override
+  String focusLinkProjectCountMany(Object count) {
+    return '$count أنشطة مرتبطة';
+  }
+
+  @override
+  String get focusLinkedProjectLabel => 'مشروع مرتبط';
+
+  @override
+  String get focusLinkedTaskLabel => 'مهمة مرتبطة';
+
+  @override
+  String get focusUnlinkTooltip => 'إلغاء الربط';
+
+  @override
+  String get focusPreset15m => '15د';
+
+  @override
+  String get focusPreset25mPomo => '25د بومودورو';
+
+  @override
+  String get focusPreset45m => '45د';
+
+  @override
+  String get focusPreset1h => '1س';
+
+  @override
+  String get focusPreset1h30m => '1س 30د';
+
+  @override
+  String get focusPreset2h => '2س';
+
+  @override
+  String get focusCustomDurationTitle => 'تحديد مدة الجلسة';
+
+  @override
+  String get focusUnitHours => 'ساعات';
+
+  @override
+  String get focusUnitMinutes => 'دقائق';
+
+  @override
+  String get focusUnitSeconds => 'ثوانٍ';
+
+  @override
+  String get focusApplyDuration => 'اعتماد المدة';
+
+  @override
+  String get focusCustomizeDurationBtn => 'تخصيص الساعات والدقائق والثواني';
+
+  @override
+  String get focusHeaderActiveDefault => 'جلسة تركيز جارية';
+
+  @override
+  String focusHeaderUntilPrayer(Object prayer) {
+    return 'الرباط حتى صلاة $prayer';
+  }
+
+  @override
+  String get focusHeaderUntilAdhan => 'الرباط حتى الأذان';
+
+  @override
+  String get focusHeaderOpenStopwatch => 'ساعة إيقاف حرة';
+
+  @override
+  String get focusHeaderPomodoroSmart => 'بومودورو ذكي (25د تركيز + 5د راحة)';
+
+  @override
+  String get focusHeaderCustomTimer => 'مؤقت مخصص';
+
+  @override
+  String get focusSubOpenActive => 'وقت مفتوح — استمر بالتركيز حتى تنهي المهمة';
+
+  @override
+  String get focusSubPausedHint => 'اضغط استئناف للمتابعة';
+
+  @override
+  String get focusSubActiveNow => 'جلسة نشطة الآن';
+
+  @override
+  String focusSubAdhanDuration(Object duration, Object time) {
+    return 'الأذان $time · المدة: $duration';
+  }
+
+  @override
+  String get focusSubOpenIdle => 'يحسب الوقت المنقضي تصاعدياً بدون حد زمني';
+
+  @override
+  String focusSubSelectedDuration(Object duration) {
+    return 'المدة المحددة: $duration';
+  }
+
+  @override
+  String focusShortHour(Object n) {
+    return '$n س';
+  }
+
+  @override
+  String focusShortMinute(Object n) {
+    return '$n د';
+  }
+
+  @override
+  String focusShortSecond(Object n) {
+    return '$n ث';
+  }
 }

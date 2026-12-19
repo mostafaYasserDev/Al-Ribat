@@ -1141,4 +1141,184 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get weekdayFriShort => 'ج';
+
+  @override
+  String focusStartRibatTitle(Object context) {
+    return 'رباط: $context';
+  }
+
+  @override
+  String focusStartUntilPrayerTitle(Object prayer) {
+    return '$prayer تک توجہ';
+  }
+
+  @override
+  String get focusStartSessionDefault => 'توجہ سیشن';
+
+  @override
+  String focusStartPomodoroPrefix(Object context) {
+    return 'پومودورو: $context';
+  }
+
+  @override
+  String get focusStartPomodoroDefault => 'پومودورو توجہ';
+
+  @override
+  String get focusStartOpenDefault => 'کھلی توجہ';
+
+  @override
+  String get focusStartButton => 'ابھی توجہ شروع کریں';
+
+  @override
+  String get focusTodaySummaryEmpty => 'آج ابھی تک کوئی توجہ سیشن نہیں ہوا';
+
+  @override
+  String focusTodaySummaryCount(Object count, Object minutes) {
+    return 'آج: $count سیشن · $minutes منٹ توجہ';
+  }
+
+  @override
+  String get focusLinkButtonDefault => 'سیشن کو کام یا منصوبے سے جوڑیں';
+
+  @override
+  String focusLinkTasksTab(Object count) {
+    return 'آج ($count)';
+  }
+
+  @override
+  String focusLinkProjectsTab(Object count) {
+    return 'منصوبے ($count)';
+  }
+
+  @override
+  String get focusLinkNoTasks => 'آج کے لیے کوئی کام درج نہیں';
+
+  @override
+  String get focusLinkNoProjects => 'ابھی کوئی منصوبہ شامل نہیں';
+
+  @override
+  String focusLinkGoalPrefix(Object target, Object unit) {
+    return 'ہدف: $target $unit';
+  }
+
+  @override
+  String get focusLinkGoalTimeHint => ' (خودکار وقت اندراج)';
+
+  @override
+  String get focusLinkGoalLogHint => ' (تاریخچہ میں محفوظ)';
+
+  @override
+  String get focusLinkDailyTaskFallback => 'یومیہ کام';
+
+  @override
+  String focusLinkProjectCountOne(Object count) {
+    return '$count منسلک کام';
+  }
+
+  @override
+  String focusLinkProjectCountMany(Object count) {
+    return '$count منسلک کام';
+  }
+
+  @override
+  String get focusLinkedProjectLabel => 'منسلک منصوبہ';
+
+  @override
+  String get focusLinkedTaskLabel => 'منسلک کام';
+
+  @override
+  String get focusUnlinkTooltip => 'ربط ختم کریں';
+
+  @override
+  String get focusPreset15m => '15م';
+
+  @override
+  String get focusPreset25mPomo => '25م پومودورو';
+
+  @override
+  String get focusPreset45m => '45م';
+
+  @override
+  String get focusPreset1h => '1گھ';
+
+  @override
+  String get focusPreset1h30m => '1گھ 30م';
+
+  @override
+  String get focusPreset2h => '2گھ';
+
+  @override
+  String get focusCustomDurationTitle => 'سیشن کی مدت مقرر کریں';
+
+  @override
+  String get focusUnitHours => 'گھنٹے';
+
+  @override
+  String get focusUnitMinutes => 'منٹ';
+
+  @override
+  String get focusUnitSeconds => 'سیکنڈ';
+
+  @override
+  String get focusApplyDuration => 'مدت لاگو کریں';
+
+  @override
+  String get focusCustomizeDurationBtn => 'گھنٹے، منٹ اور سیکنڈ منتخب کریں';
+
+  @override
+  String get focusHeaderActiveDefault => 'توجہ سیشن جاری ہے';
+
+  @override
+  String focusHeaderUntilPrayer(Object prayer) {
+    return 'نمازِ $prayer تک توجہ';
+  }
+
+  @override
+  String get focusHeaderUntilAdhan => 'اذان تک توجہ';
+
+  @override
+  String get focusHeaderOpenStopwatch => 'آزاد اسٹاپ واچ';
+
+  @override
+  String get focusHeaderPomodoroSmart => 'اسمارٹ پومودورو (25م توجہ + 5م وقفہ)';
+
+  @override
+  String get focusHeaderCustomTimer => 'مخصوص ٹائمر';
+
+  @override
+  String get focusSubOpenActive => 'کھلا وقت — کام مکمل ہونے تک توجہ رکھیں';
+
+  @override
+  String get focusSubPausedHint => 'جاری رکھنے کے لیے دوبارہ شروع دبائیں';
+
+  @override
+  String get focusSubActiveNow => 'سیشن ابھی جاری ہے';
+
+  @override
+  String focusSubAdhanDuration(Object duration, Object time) {
+    return 'اذان $time · مدت: $duration';
+  }
+
+  @override
+  String get focusSubOpenIdle => 'بغیر حد کے گزرا ہوا وقت گنتا ہے';
+
+  @override
+  String focusSubSelectedDuration(Object duration) {
+    return 'منتخب مدت: $duration';
+  }
+
+  @override
+  String focusShortHour(Object n) {
+    return '$n گھ';
+  }
+
+  @override
+  String focusShortMinute(Object n) {
+    return '$n م';
+  }
+
+  @override
+  String focusShortSecond(Object n) {
+    return '$n س';
+  }
 }

@@ -7,6 +7,7 @@ import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/activity_schedule.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/projects/presentation/widgets/anchored_popover.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../application/active_focus_notifier.dart';
 
 class FocusLinkedTaskCard extends ConsumerStatefulWidget {
@@ -18,7 +19,7 @@ class FocusLinkedTaskCard extends ConsumerStatefulWidget {
     this.selectedProjectName,
     this.onSelectProject,
     this.disabled = false,
-    this.buttonLabel = 'ربط الجلسة بمهمة أو مشروع',
+    this.buttonLabel,
   });
 
   final ActivityItem? selectedActivity;
@@ -27,7 +28,7 @@ class FocusLinkedTaskCard extends ConsumerStatefulWidget {
   final ValueChanged<String>? onSelectProject;
   final VoidCallback onClearActivity;
   final bool disabled;
-  final String buttonLabel;
+  final String? buttonLabel;
 
   @override
   ConsumerState<FocusLinkedTaskCard> createState() =>
@@ -74,6 +75,7 @@ class _FocusLinkedTaskCardState extends ConsumerState<FocusLinkedTaskCard> {
 
         return StatefulBuilder(
           builder: (ctx, setPopoverState) {
+            final l10n = AppLocalizations.of(ctx);
             return Directionality(
               textDirection: Directionality.of(context),
               child: Column(
@@ -95,7 +97,7 @@ class _FocusLinkedTaskCardState extends ConsumerState<FocusLinkedTaskCard> {
                         children: [
                           Expanded(
                             child: _PopoverSegmentTab(
-                              label: 'مهام اليوم (${activities.length})',
+                              label: l10n.focusLinkTasksTab(activities.length),
                               icon: Icons.check_circle_outline_rounded,
                               selected: !showProjectsTab,
                               onTap: () => setPopoverState(
@@ -104,7 +106,7 @@ class _FocusLinkedTaskCardState extends ConsumerState<FocusLinkedTaskCard> {
                           ),
                           Expanded(
                             child: _PopoverSegmentTab(
-                              label: 'المشاريع (${projects.length})',
+                              label: l10n.focusLinkProjectsTab(projects.length),
                               icon: Icons.folder_outlined,
                               selected: showProjectsTab,
                               onTap: () =>
@@ -140,11 +142,12 @@ class _FocusLinkedTaskCardState extends ConsumerState<FocusLinkedTaskCard> {
     List<ActivityItem> activities,
     String todayStr,
   ) {
+    final l10n = AppLocalizations.of(ctx);
     if (activities.isEmpty) {
-      return const Padding(
-        padding: EdgeInsets.all(22),
+      return Padding(
+        padding: const EdgeInsets.all(22),
         child: Center(
-          child: Text('لا توجد مهام مسجلة لهذا اليوم'),
+          child: Text(l10n.focusLinkNoTasks),
         ),
       );
     }
@@ -169,10 +172,15 @@ class _FocusLinkedTaskCardState extends ConsumerState<FocusLinkedTaskCard> {
           if (act.isMeasurable) {
             final isTime = ActiveFocusNotifier.isTimeMeasuredActivity(act);
             final unit = act.goalUnit ?? '';
-            subtitleText = 'هدف: ${act.targetGoal?.toInt() ?? 0} $unit'
-                '${isTime ? ' (تحديث زمني تلقائي)' : ' (توثيق في السجل)'}';
+            subtitleText = l10n.focusLinkGoalPrefix(
+                  act.targetGoal?.toInt() ?? 0,
+                  unit,
+                ) +
+                (isTime
+                    ? l10n.focusLinkGoalTimeHint
+                    : l10n.focusLinkGoalLogHint);
           } else {
-            subtitleText = act.projectName ?? 'مهمة يومية';
+            subtitleText = act.projectName ?? l10n.focusLinkDailyTaskFallback;
           }
 
           return ListTile(
@@ -216,11 +224,12 @@ class _FocusLinkedTaskCardState extends ConsumerState<FocusLinkedTaskCard> {
     List<String> projects,
     Map<String, int> projectCounts,
   ) {
+    final l10n = AppLocalizations.of(ctx);
     if (projects.isEmpty) {
-      return const Padding(
-        padding: EdgeInsets.all(22),
+      return Padding(
+        padding: const EdgeInsets.all(22),
         child: Center(
-          child: Text('لا توجد مشاريع مضافة بعد'),
+          child: Text(l10n.focusLinkNoProjects),
         ),
       );
     }
@@ -262,7 +271,9 @@ class _FocusLinkedTaskCardState extends ConsumerState<FocusLinkedTaskCard> {
               style: const TextStyle(fontWeight: FontWeight.w700),
             ),
             subtitle: Text(
-              '$count ${count == 1 ? 'نشاط مرتبط' : 'أنشطة مرتبطة'}',
+              count == 1
+                  ? l10n.focusLinkProjectCountOne(count)
+                  : l10n.focusLinkProjectCountMany(count),
               style: const TextStyle(fontSize: 11.5),
             ),
             trailing: isSelected
@@ -286,6 +297,7 @@ class _FocusLinkedTaskCardState extends ConsumerState<FocusLinkedTaskCard> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
     final cardColor = theme.cardTheme.color ??
@@ -295,7 +307,9 @@ class _FocusLinkedTaskCardState extends ConsumerState<FocusLinkedTaskCard> {
     final hasLink = selectedAct != null || selectedProj != null;
     final isProjectLink = selectedAct == null && selectedProj != null;
 
-    final linkLabel = isProjectLink ? 'مشروع مرتبط' : 'مهمة مرتبطة';
+    final linkLabel = isProjectLink
+        ? l10n.focusLinkedProjectLabel
+        : l10n.focusLinkedTaskLabel;
     final linkTitle = selectedAct?.title ?? selectedProj ?? '';
 
     return Padding(
@@ -382,7 +396,7 @@ class _FocusLinkedTaskCardState extends ConsumerState<FocusLinkedTaskCard> {
                               ],
                             )
                           : Text(
-                              widget.buttonLabel,
+                              widget.buttonLabel ?? l10n.focusLinkButtonDefault,
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 fontWeight: FontWeight.w600,
                                 color: colorScheme.onSurface
@@ -397,7 +411,7 @@ class _FocusLinkedTaskCardState extends ConsumerState<FocusLinkedTaskCard> {
                           HapticFeedback.selectionClick();
                           widget.onClearActivity();
                         },
-                        tooltip: 'إلغاء الربط',
+                        tooltip: l10n.focusUnlinkTooltip,
                         visualDensity: VisualDensity.compact,
                       )
                     else if (!widget.disabled)

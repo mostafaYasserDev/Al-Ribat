@@ -5,12 +5,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/features/home/presentation/widgets/home_prayer_hero_card.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
-import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
 import 'package:al_ribat/services/motivation_quotes.dart';
 import '../application/active_focus_notifier.dart';
 import '../domain/active_focus_state.dart';
@@ -73,6 +73,7 @@ class _FocusSessionsScreenState extends ConsumerState<FocusSessionsScreen> {
 
   void _onStartFocus(PrayerSchedule? schedule) {
     HapticFeedback.mediumImpact();
+    final l10n = AppLocalizations.of(context);
     final notifier = ref.read(activeFocusProvider.notifier);
     final taskTitle = _linkedActivity?.title;
     final projectTitle = _linkedProjectName;
@@ -82,10 +83,11 @@ class _FocusSessionsScreenState extends ConsumerState<FocusSessionsScreen> {
       case FocusSessionMode.untilPrayer:
         if (schedule != null) {
           final next = _nextPrayer(schedule);
+          final prayerName = localizedPrayerName(l10n, next.phase);
           notifier.startUntilPrayer(
             title: displayContext != null
-                ? 'رباط $displayContext'
-                : 'الرباط حتى ${next.phase.arabicName}',
+                ? l10n.focusStartRibatTitle(displayContext)
+                : l10n.focusStartUntilPrayerTitle(prayerName),
             nextPrayerTime: next.time,
             linkedActivityId: _linkedActivity?.id,
             linkedActivityTitle: taskTitle,
@@ -93,7 +95,7 @@ class _FocusSessionsScreenState extends ConsumerState<FocusSessionsScreen> {
           );
         } else {
           notifier.startSession(
-            title: displayContext ?? 'جلسة تركيز',
+            title: displayContext ?? l10n.focusStartSessionDefault,
             plannedMinutes: (_selectedSeconds / 60).ceil(),
             plannedSeconds: _selectedSeconds,
             mode: FocusSessionMode.customTimer,
@@ -107,8 +109,8 @@ class _FocusSessionsScreenState extends ConsumerState<FocusSessionsScreen> {
       case FocusSessionMode.pomodoro:
         notifier.startPomodoro(
           title: displayContext != null
-              ? 'بومودورو: $displayContext'
-              : 'بومودورو تركيز',
+              ? l10n.focusStartPomodoroPrefix(displayContext)
+              : l10n.focusStartPomodoroDefault,
           workMinutes: 25,
           linkedActivityId: _linkedActivity?.id,
           linkedActivityTitle: taskTitle,
@@ -120,8 +122,8 @@ class _FocusSessionsScreenState extends ConsumerState<FocusSessionsScreen> {
         if (_isPomodoroPreset) {
           notifier.startPomodoro(
             title: displayContext != null
-                ? 'بومودورو: $displayContext'
-                : 'بومودورو تركيز',
+                ? l10n.focusStartPomodoroPrefix(displayContext)
+                : l10n.focusStartPomodoroDefault,
             workMinutes: 25,
             linkedActivityId: _linkedActivity?.id,
             linkedActivityTitle: taskTitle,
@@ -129,7 +131,7 @@ class _FocusSessionsScreenState extends ConsumerState<FocusSessionsScreen> {
           );
         } else {
           notifier.startSession(
-            title: displayContext ?? 'جلسة تركيز',
+            title: displayContext ?? l10n.focusStartSessionDefault,
             plannedMinutes: (_selectedSeconds / 60).ceil(),
             plannedSeconds: _selectedSeconds,
             mode: FocusSessionMode.customTimer,
@@ -142,7 +144,7 @@ class _FocusSessionsScreenState extends ConsumerState<FocusSessionsScreen> {
 
       case FocusSessionMode.openStopwatch:
         notifier.startOpenStopwatch(
-          title: displayContext ?? 'تركيز مفتوح',
+          title: displayContext ?? l10n.focusStartOpenDefault,
           linkedActivityId: _linkedActivity?.id,
           linkedActivityTitle: taskTitle,
           projectName: projectTitle,
@@ -165,9 +167,12 @@ class _FocusSessionsScreenState extends ConsumerState<FocusSessionsScreen> {
         : null;
 
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
     final isSessionActive = activeSession != null;
+    final nextPrayerName =
+        nextPrayer != null ? localizedPrayerName(l10n, nextPrayer.phase) : null;
     final appSettings =
         ref.watch(settingsProvider).valueOrNull ?? AppSettings.defaults;
     final dailyQuote = MotivationQuotes.resolveForSettings(
@@ -277,7 +282,7 @@ class _FocusSessionsScreenState extends ConsumerState<FocusSessionsScreen> {
                             children: [
                               FocusModeSelector(
                                 selectedMode: _selectedMode,
-                                nextPrayerName: nextPrayer?.phase.arabicName,
+                                nextPrayerName: nextPrayerName,
                                 nextPrayerTime: nextPrayer?.time,
                                 remainingPrayerMinutes: remainingPrayerMin,
                                 onSelect: (mode) {
@@ -355,7 +360,7 @@ class _FocusSessionsScreenState extends ConsumerState<FocusSessionsScreen> {
                     isPaused: isPaused,
                     progress: progress,
                     activeTitle: activeSession?.title,
-                    nextPrayerName: nextPrayer?.phase.arabicName,
+                    nextPrayerName: nextPrayerName,
                     nextPrayerTime: nextPrayer?.time,
                     remainingPrayerMinutes: remainingPrayerMin,
                     onSelectPreset: (mins, {bool isPomodoro = false}) {
@@ -511,9 +516,9 @@ class _FocusStartPillButtonState extends State<_FocusStartPillButton> {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  const Text(
-                    'ابدأ التركيز الآن',
-                    style: TextStyle(
+                  Text(
+                    AppLocalizations.of(context).focusStartButton,
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 15.5,
                       fontWeight: FontWeight.w800,
@@ -548,6 +553,7 @@ class _TodayFocusMiniSummary extends ConsumerWidget {
     );
 
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
 
@@ -585,8 +591,11 @@ class _TodayFocusMiniSummary extends ConsumerWidget {
                 Expanded(
                   child: Text(
                     todaySessions.isEmpty
-                        ? 'لم تبدأ جلسة تركيز اليوم بعد'
-                        : 'إنجاز اليوم: ${todaySessions.length} جلسات · $totalMinutes د تركيز',
+                        ? l10n.focusTodaySummaryEmpty
+                        : l10n.focusTodaySummaryCount(
+                            todaySessions.length,
+                            totalMinutes,
+                          ),
                     style: theme.textTheme.bodySmall?.copyWith(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
@@ -595,7 +604,7 @@ class _TodayFocusMiniSummary extends ConsumerWidget {
                   ),
                 ),
                 Text(
-                  'السجل',
+                  l10n.reflectionHistoryButton,
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
@@ -604,7 +613,9 @@ class _TodayFocusMiniSummary extends ConsumerWidget {
                 ),
                 const SizedBox(width: 2),
                 Icon(
-                  Icons.chevron_left_rounded,
+                  Directionality.of(context) == TextDirection.rtl
+                      ? Icons.chevron_left_rounded
+                      : Icons.chevron_right_rounded,
                   size: 16,
                   color: colorScheme.primary,
                 ),
