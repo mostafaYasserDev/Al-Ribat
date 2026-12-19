@@ -504,12 +504,13 @@ class _ReflectionEditorScreenState
             duration: AppDesignTokens.normal,
             curve: AppDesignTokens.easeOut,
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: const Alignment(0, -0.15),
+              color: bgColor,
+              gradient: RadialGradient(
+                center: const Alignment(0.75, -0.92),
+                radius: 1.05,
                 colors: [
-                  ambientColor.withValues(alpha: isDark ? 0.16 : 0.09),
-                  bgColor,
+                  ambientColor.withValues(alpha: isDark ? 0.11 : 0.055),
+                  bgColor.withValues(alpha: 0.0),
                 ],
               ),
             ),
@@ -644,10 +645,10 @@ class _ReflectionEditorScreenState
                           ],
                           const SizedBox(height: 14),
                           Divider(
-                            height: 0.7,
-                            thickness: 0.7,
-                            color: colorScheme.outlineVariant
-                                .withValues(alpha: 0.28),
+                            height: 0.6,
+                            thickness: 0.6,
+                            color: colorScheme.onSurface
+                                .withValues(alpha: isDark ? 0.09 : 0.07),
                           ),
                           const SizedBox(height: 14),
                           TextField(
@@ -655,7 +656,7 @@ class _ReflectionEditorScreenState
                             focusNode: _bodyFocusNode,
                             autofocus: existing == null,
                             maxLines: null,
-                            minLines: 8,
+                            minLines: 4,
                             keyboardType: TextInputType.multiline,
                             style: theme.textTheme.bodyLarge?.copyWith(
                               height: 1.78,

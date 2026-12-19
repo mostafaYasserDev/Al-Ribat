@@ -122,6 +122,8 @@ class _ReflectionEntryCardState extends State<ReflectionEntryCard> {
         (isDark ? const Color(0xFF111B2E) : Colors.white);
     final hasTitle = entry.title != null && entry.title!.trim().isNotEmpty;
     final hasBody = entry.text.trim().isNotEmpty;
+    final moodTint =
+        entry.moods.isNotEmpty ? AppMoods.find(entry.moods.first)?.color : null;
 
     return RepaintBoundary(
       key: _cardKey,
@@ -132,21 +134,21 @@ class _ReflectionEntryCardState extends State<ReflectionEntryCard> {
         child: Container(
           decoration: BoxDecoration(
             color: bgColor,
-            borderRadius: BorderRadius.circular(17),
+            borderRadius: BorderRadius.circular(18),
             border: Border.all(
-              color: customBg != null
-                  ? colorScheme.onSurface.withValues(alpha: 0.09)
+              color: moodTint != null
+                  ? moodTint.withValues(alpha: isDark ? 0.26 : 0.20)
                   : colorScheme.onSurface
-                      .withValues(alpha: isDark ? 0.08 : 0.07),
-              width: 0.7,
+                      .withValues(alpha: isDark ? 0.09 : 0.07),
+              width: 0.8,
             ),
             boxShadow: isDark
                 ? null
                 : [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.025),
-                      blurRadius: 8,
-                      offset: const Offset(0, 2),
+                      color: Colors.black.withValues(alpha: 0.03),
+                      blurRadius: 10,
+                      offset: const Offset(0, 3),
                     ),
                   ],
           ),
@@ -250,19 +252,26 @@ class _ReflectionEntryCardState extends State<ReflectionEntryCard> {
                               .format(entry.createdAt),
                           style: theme.textTheme.labelSmall?.copyWith(
                             fontSize: 10.5,
-                            color: colorScheme.onSurfaceVariant,
+                            fontWeight: FontWeight.w500,
+                            color:
+                                colorScheme.onSurface.withValues(alpha: 0.48),
                           ),
                         ),
                         const Spacer(),
-                        GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: () => _showActionsSheet(context),
-                          child: Padding(
-                            padding: const EdgeInsets.all(4),
-                            child: Icon(
-                              Icons.more_horiz_rounded,
-                              size: 18,
-                              color: colorScheme.onSurfaceVariant,
+                        Material(
+                          color: Colors.transparent,
+                          borderRadius: BorderRadius.circular(8),
+                          clipBehavior: Clip.antiAlias,
+                          child: InkWell(
+                            onTap: () => _showActionsSheet(context),
+                            child: Padding(
+                              padding: const EdgeInsets.all(4),
+                              child: Icon(
+                                Icons.more_horiz_rounded,
+                                size: 17,
+                                color: colorScheme.onSurface
+                                    .withValues(alpha: 0.45),
+                              ),
                             ),
                           ),
                         ),
