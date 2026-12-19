@@ -5035,4 +5035,64 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get projImportPasteMessageHint =>
       'Telegram/WhatsApp mesajını veya RIBAT-1:... kodunu yapıştırın';
+
+  @override
+  String get projCloudSectionTitle => 'Bulut Kısa Kodu (En Temiz QR)';
+
+  @override
+  String get projCloudCreateBtn => 'Kısa Kod Oluştur (RBT-...)';
+
+  @override
+  String get projCloudUpdateBtn => 'Plan Güncellemesini Yayınla';
+
+  @override
+  String projCloudPublishedSnack(String code) {
+    return 'Bulut kodu yayınlandı: $code';
+  }
+
+  @override
+  String projCloudUpdatedSnack(int version) {
+    return 'Bulut planı güncellendi (sürüm $version)';
+  }
+
+  @override
+  String projCloudInstallCount(int count) {
+    return '$count kurulum';
+  }
+
+  @override
+  String projCloudVersionBadge(int version) {
+    return 's$version';
+  }
+
+  @override
+  String get projCloudShortCodeHint =>
+      'Yalnızca bu kodu paylaşın — QR kodunuz Telegram gibi çok temiz ve sade olur.';
+
+  @override
+  String get projCloudUnavailable =>
+      'Bu cihazda bulut paylaşımı kullanılamıyor — çevrimdışı paylaşım (dosya, kod, QR) çalışmaya devam eder.';
+
+  @override
+  String get projCloudSignInRequired =>
+      'Bulut kısa kodu oluşturmak için önce Ayarlar\'dan Google ile giriş yapın.';
+
+  @override
+  String get projCloudErrInvalidCode =>
+      'Geçersiz kısa kod biçimi (örnek: RBT-7X2K9M).';
+
+  @override
+  String get projCloudErrNotFound =>
+      'Bu kısa kod için paylaşılan proje bulunamadı.';
+
+  @override
+  String get projCloudErrPermission =>
+      'Bu bulut projesini düzenleme izniniz yok.';
+
+  @override
+  String get projCloudErrNetwork =>
+      'Şu anda buluta ulaşılamıyor. Bağlantınızı kontrol edip tekrar deneyin.';
+
+  @override
+  String get projCloudFetching => 'Proje buluttan alınıyor...';
 }

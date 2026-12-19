@@ -9076,6 +9076,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الصق رسالة المشاركة من تيليجرام/واتساب أو كود RIBAT-1:...'**
   String get projImportPasteMessageHint;
+
+  /// No description provided for @projCloudSectionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود سحابي قصير (QR أنظف)'**
+  String get projCloudSectionTitle;
+
+  /// No description provided for @projCloudCreateBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء كود قصير (RBT-...)'**
+  String get projCloudCreateBtn;
+
+  /// No description provided for @projCloudUpdateBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر تحديث للخطة'**
+  String get projCloudUpdateBtn;
+
+  /// No description provided for @projCloudPublishedSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نشر الكود السحابي: {code}'**
+  String projCloudPublishedSnack(String code);
+
+  /// No description provided for @projCloudUpdatedSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث الخطة السحابية (الإصدار {version})'**
+  String projCloudUpdatedSnack(int version);
+
+  /// No description provided for @projCloudInstallCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} تثبيت'**
+  String projCloudInstallCount(int count);
+
+  /// No description provided for @projCloudVersionBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'إصدار {version}'**
+  String projCloudVersionBadge(int version);
+
+  /// No description provided for @projCloudShortCodeHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'شارك هذا الكود فقط — وسيظهر رمز QR صغير وبسيط تماماً مثل تيليجرام.'**
+  String get projCloudShortCodeHint;
+
+  /// No description provided for @projCloudUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'النشر السحابي غير متاح على هذا الجهاز — يمكنك استخدام المشاركة الأوفلاين (الملف أو الكود أو QR).'**
+  String get projCloudUnavailable;
+
+  /// No description provided for @projCloudSignInRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل الدخول بحساب Google من الإعدادات أولاً لإنشاء كود سحابي قصير.'**
+  String get projCloudSignInRequired;
+
+  /// No description provided for @projCloudErrInvalidCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'صيغة الكود القصير غير صحيحة (مثال: RBT-7X2K9M).'**
+  String get projCloudErrInvalidCode;
+
+  /// No description provided for @projCloudErrNotFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُعثر على مشروع بهذا الكود القصير.'**
+  String get projCloudErrNotFound;
+
+  /// No description provided for @projCloudErrPermission.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس لديك صلاحية لتعديل هذا المشروع السحابي.'**
+  String get projCloudErrPermission;
+
+  /// No description provided for @projCloudErrNetwork.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الاتصال بالسحابة حالياً، تحقّق من الإنترنت وحاول مجدداً.'**
+  String get projCloudErrNetwork;
+
+  /// No description provided for @projCloudFetching.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاري جلب المشروع من السحابة...'**
+  String get projCloudFetching;
 }
 
 class _AppLocalizationsDelegate

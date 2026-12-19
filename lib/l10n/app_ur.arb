@@ -1494,5 +1494,20 @@
   "projShareMsgHeader": "الرباط میں «{name}» کا منصوبہ",
   "projShareMsgStats": "{tasks} کام • {groups} گروپس",
   "projShareMsgCta": "یہ پیغام کاپی کریں اور الرباط میں «منصوبہ درآمد کریں» میں چسپاں کریں:",
-  "projImportPasteMessageHint": "ٹیلیگرام/واٹس ایپ پیغام یا RIBAT-1:... کوڈ چسپاں کریں"
+  "projImportPasteMessageHint": "ٹیلیگرام/واٹس ایپ پیغام یا RIBAT-1:... کوڈ چسپاں کریں",
+  "projCloudSectionTitle": "کلاؤڈ شارٹ کوڈ (سب سے صاف QR)",
+  "projCloudCreateBtn": "شارٹ کوڈ بنائیں (RBT-...)",
+  "projCloudUpdateBtn": "منصوبے کی اپڈیٹ شائع کریں",
+  "projCloudPublishedSnack": "کلاؤڈ کوڈ شائع ہو گیا: {code}",
+  "projCloudUpdatedSnack": "کلاؤڈ منصوبہ اپڈیٹ ہو گیا (ورژن {version})",
+  "projCloudInstallCount": "{count} بار نصب",
+  "projCloudVersionBadge": "ورژن {version}",
+  "projCloudShortCodeHint": "صرف یہ کوڈ شیئر کریں — آپ کا QR ٹیلیگرام کی طرح بالکل صاف اور سادہ ہو جائے گا۔",
+  "projCloudUnavailable": "اس آلے پر کلاؤڈ پبلشنگ دستیاب نہیں — آف لائن شیئرنگ (فائل، کوڈ، QR) کام کرتی رہے گی۔",
+  "projCloudSignInRequired": "کلاؤڈ شارٹ کوڈ بنانے کے لیے پہلے ترتیبات سے Google کے ساتھ سائن ان کریں۔",
+  "projCloudErrInvalidCode": "شارٹ کوڈ کا فارمیٹ غلط ہے (مثال: RBT-7X2K9M)۔",
+  "projCloudErrNotFound": "اس شارٹ کوڈ کے لیے کوئی شیئر کردہ منصوبہ نہیں ملا۔",
+  "projCloudErrPermission": "آپ کو اس کلاؤڈ منصوبے میں تبدیلی کی اجازت نہیں ہے۔",
+  "projCloudErrNetwork": "اس وقت کلاؤڈ سے رابطہ نہیں ہو سکا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔",
+  "projCloudFetching": "کلاؤڈ سے منصوبہ لایا جا رہا ہے..."
 }

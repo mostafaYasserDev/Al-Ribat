@@ -2343,5 +2343,48 @@
     }
   },
   "projShareMsgCta": "انسخ الرسالة والصقها داخل «استيراد مشروع» في الرباط:",
-  "projImportPasteMessageHint": "الصق رسالة المشاركة من تيليجرام/واتساب أو كود RIBAT-1:..."
+  "projImportPasteMessageHint": "الصق رسالة المشاركة من تيليجرام/واتساب أو كود RIBAT-1:...",
+  "projCloudSectionTitle": "كود سحابي قصير (QR أنظف)",
+  "projCloudCreateBtn": "إنشاء كود قصير (RBT-...)",
+  "projCloudUpdateBtn": "نشر تحديث للخطة",
+  "projCloudPublishedSnack": "تم نشر الكود السحابي: {code}",
+  "@projCloudPublishedSnack": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "projCloudUpdatedSnack": "تم تحديث الخطة السحابية (الإصدار {version})",
+  "@projCloudUpdatedSnack": {
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "projCloudInstallCount": "{count} تثبيت",
+  "@projCloudInstallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projCloudVersionBadge": "إصدار {version}",
+  "@projCloudVersionBadge": {
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "projCloudShortCodeHint": "شارك هذا الكود فقط — وسيظهر رمز QR صغير وبسيط تماماً مثل تيليجرام.",
+  "projCloudUnavailable": "النشر السحابي غير متاح على هذا الجهاز — يمكنك استخدام المشاركة الأوفلاين (الملف أو الكود أو QR).",
+  "projCloudSignInRequired": "سجّل الدخول بحساب Google من الإعدادات أولاً لإنشاء كود سحابي قصير.",
+  "projCloudErrInvalidCode": "صيغة الكود القصير غير صحيحة (مثال: RBT-7X2K9M).",
+  "projCloudErrNotFound": "لم يُعثر على مشروع بهذا الكود القصير.",
+  "projCloudErrPermission": "ليس لديك صلاحية لتعديل هذا المشروع السحابي.",
+  "projCloudErrNetwork": "تعذّر الاتصال بالسحابة حالياً، تحقّق من الإنترنت وحاول مجدداً.",
+  "projCloudFetching": "جاري جلب المشروع من السحابة..."
 }

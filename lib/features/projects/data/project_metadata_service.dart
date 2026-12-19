@@ -3,9 +3,35 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 import '../domain/project_models.dart';
 
+class ProjectShareMeta {
+  const ProjectShareMeta({
+    required this.shortCode,
+    required this.isOwner,
+    required this.version,
+  });
+
+  final String shortCode;
+  final bool isOwner;
+  final int version;
+
+  Map<String, dynamic> toJson() => {
+        'shortCode': shortCode,
+        'isOwner': isOwner,
+        'version': version,
+      };
+
+  factory ProjectShareMeta.fromJson(Map<String, dynamic> json) =>
+      ProjectShareMeta(
+        shortCode: json['shortCode'] as String,
+        isOwner: json['isOwner'] as bool? ?? false,
+        version: json['version'] as int? ?? 1,
+      );
+}
+
 class ProjectGroupsService {
   static const _prefix = 'proj_groups_meta_';
   static const _infoPrefix = 'proj_info_';
+  static const _shareMetaPrefix = 'proj_share_meta_';
 
   static Box<String>? _getBox() {
     return Hive.isBoxOpen('meta_box') ? Hive.box<String>('meta_box') : null;
@@ -122,6 +148,30 @@ class ProjectGroupsService {
     if (box == null) return;
     await box.delete('$_prefix$projectName');
     await box.delete('$_infoPrefix$projectName');
+    await box.delete('$_shareMetaPrefix$projectName');
+  }
+
+  static ProjectShareMeta? getShareMeta(String projectName) {
+    final box = _getBox();
+    if (box == null) return null;
+    final raw = box.get('$_shareMetaPrefix$projectName');
+    if (raw == null) return null;
+    try {
+      return ProjectShareMeta.fromJson(
+        jsonDecode(raw) as Map<String, dynamic>,
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<void> saveShareMeta(
+    String projectName,
+    ProjectShareMeta meta,
+  ) async {
+    final box = _getBox();
+    if (box == null) return;
+    await box.put('$_shareMetaPrefix$projectName', jsonEncode(meta.toJson()));
   }
 
   static Future<void> renameProjectMeta(String oldName, String newName) async {

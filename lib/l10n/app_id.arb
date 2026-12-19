@@ -1494,5 +1494,20 @@
   "projShareMsgHeader": "Rencana \"{name}\" di Al-Ribat",
   "projShareMsgStats": "{tasks} tugas • {groups} grup",
   "projShareMsgCta": "Salin pesan ini dan tempelkan ke \"Impor Proyek\" di Al-Ribat:",
-  "projImportPasteMessageHint": "Tempel pesan Telegram/WhatsApp atau kode RIBAT-1:..."
+  "projImportPasteMessageHint": "Tempel pesan Telegram/WhatsApp atau kode RIBAT-1:...",
+  "projCloudSectionTitle": "Kode Pendek Cloud (QR Paling Bersih)",
+  "projCloudCreateBtn": "Buat Kode Pendek (RBT-...)",
+  "projCloudUpdateBtn": "Terbitkan Pembaruan Rencana",
+  "projCloudPublishedSnack": "Kode cloud diterbitkan: {code}",
+  "projCloudUpdatedSnack": "Rencana cloud diperbarui (v{version})",
+  "projCloudInstallCount": "{count} pemasangan",
+  "projCloudVersionBadge": "v{version}",
+  "projCloudShortCodeHint": "Bagikan kode ini saja — QR Anda menjadi sangat bersih dan sederhana seperti Telegram.",
+  "projCloudUnavailable": "Publikasi cloud tidak tersedia di perangkat ini — berbagi offline (file, kode, QR) tetap berfungsi.",
+  "projCloudSignInRequired": "Masuk dengan Google dari Pengaturan terlebih dahulu untuk membuat kode pendek cloud.",
+  "projCloudErrInvalidCode": "Format kode pendek tidak valid (contoh: RBT-7X2K9M).",
+  "projCloudErrNotFound": "Tidak ditemukan proyek bersama untuk kode pendek ini.",
+  "projCloudErrPermission": "Anda tidak memiliki izin untuk mengubah proyek cloud ini.",
+  "projCloudErrNetwork": "Tidak dapat menghubungi cloud saat ini. Periksa koneksi Anda dan coba lagi.",
+  "projCloudFetching": "Mengambil proyek dari cloud..."
 }

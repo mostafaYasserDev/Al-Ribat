@@ -1494,5 +1494,20 @@
   "projShareMsgHeader": "Al-Ribat'ta \"{name}\" planı",
   "projShareMsgStats": "{tasks} görev • {groups} grup",
   "projShareMsgCta": "Bu mesajı kopyalayıp Al-Ribat'ta \"Projeyi İçe Aktar\" bölümüne yapıştırın:",
-  "projImportPasteMessageHint": "Telegram/WhatsApp mesajını veya RIBAT-1:... kodunu yapıştırın"
+  "projImportPasteMessageHint": "Telegram/WhatsApp mesajını veya RIBAT-1:... kodunu yapıştırın",
+  "projCloudSectionTitle": "Bulut Kısa Kodu (En Temiz QR)",
+  "projCloudCreateBtn": "Kısa Kod Oluştur (RBT-...)",
+  "projCloudUpdateBtn": "Plan Güncellemesini Yayınla",
+  "projCloudPublishedSnack": "Bulut kodu yayınlandı: {code}",
+  "projCloudUpdatedSnack": "Bulut planı güncellendi (sürüm {version})",
+  "projCloudInstallCount": "{count} kurulum",
+  "projCloudVersionBadge": "s{version}",
+  "projCloudShortCodeHint": "Yalnızca bu kodu paylaşın — QR kodunuz Telegram gibi çok temiz ve sade olur.",
+  "projCloudUnavailable": "Bu cihazda bulut paylaşımı kullanılamıyor — çevrimdışı paylaşım (dosya, kod, QR) çalışmaya devam eder.",
+  "projCloudSignInRequired": "Bulut kısa kodu oluşturmak için önce Ayarlar'dan Google ile giriş yapın.",
+  "projCloudErrInvalidCode": "Geçersiz kısa kod biçimi (örnek: RBT-7X2K9M).",
+  "projCloudErrNotFound": "Bu kısa kod için paylaşılan proje bulunamadı.",
+  "projCloudErrPermission": "Bu bulut projesini düzenleme izniniz yok.",
+  "projCloudErrNetwork": "Şu anda buluta ulaşılamıyor. Bağlantınızı kontrol edip tekrar deneyin.",
+  "projCloudFetching": "Proje buluttan alınıyor..."
 }

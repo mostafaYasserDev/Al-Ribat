@@ -9,6 +9,7 @@ import 'package:al_ribat/core/ui/design_system.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
+import '../../data/cloud_project_share_service.dart';
 import '../../data/project_metadata_service.dart';
 import '../../data/project_share_service.dart';
 import '../../domain/project_aggregate.dart';
@@ -63,6 +64,9 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
   bool _compactQr = true;
   bool _sharingFile = false;
   bool _sharingQrImage = false;
+  bool _publishingCloud = false;
+  ProjectShareMeta? _cloudMeta;
+  int? _cloudInstallCount;
 
   Timer? _debounce;
   late ProjectSharePackage _package;
@@ -74,6 +78,7 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
     super.initState();
     final now = DateTime.now().toUtc();
     _stableExportDate = DateTime.utc(now.year, now.month, now.day);
+    _cloudMeta = ProjectGroupsService.getShareMeta(widget.project.name);
     _selectedGroups = {
       ...widget.groups.map((g) => g.name),
       ...widget.project.groups.keys,
@@ -115,9 +120,14 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
       exportedAt: _stableExportDate,
     );
     _compressedCode = ProjectShareCodec.encodeToCode(_package);
-    _qrCode = _compactQr
-        ? ProjectShareCodec.encodeCompactForQr(_package)
-        : _compressedCode;
+    final cloudCode = _cloudMeta?.shortCode;
+    if (cloudCode != null && ProjectShareCodec.isValidShortCode(cloudCode)) {
+      _qrCode = cloudCode;
+    } else {
+      _qrCode = _compactQr
+          ? ProjectShareCodec.encodeCompactForQr(_package)
+          : _compressedCode;
+    }
   }
 
   void _scheduleRecompute() {
@@ -128,10 +138,66 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
     });
   }
 
+  String get _activeMessageCode => (_cloudMeta?.shortCode != null &&
+          ProjectShareCodec.isValidShortCode(_cloudMeta!.shortCode))
+      ? _cloudMeta!.shortCode
+      : _compressedCode;
+
+  String _mapCloudError(AppLocalizations l10n, CloudShareException err) {
+    return switch (err.code) {
+      CloudShareErrorCode.unavailable => l10n.projCloudUnavailable,
+      CloudShareErrorCode.signInRequired => l10n.projCloudSignInRequired,
+      CloudShareErrorCode.invalidCode => l10n.projCloudErrInvalidCode,
+      CloudShareErrorCode.notFound => l10n.projCloudErrNotFound,
+      CloudShareErrorCode.permissionDenied => l10n.projCloudErrPermission,
+      CloudShareErrorCode.networkError => l10n.projCloudErrNetwork,
+    };
+  }
+
+  Future<void> _publishCloud() async {
+    final l10n = AppLocalizations.of(context);
+    _recomputePayload();
+    if (_package.tasks.isEmpty && _package.groups.isEmpty) {
+      appSnack(context, l10n.projShareNothingSelected);
+      return;
+    }
+    setState(() => _publishingCloud = true);
+    try {
+      final isUpdate = _cloudMeta != null && _cloudMeta!.isOwner;
+      final res = await CloudProjectShareService.publishOrUpdate(
+        _package,
+        existingShortCode: isUpdate ? _cloudMeta!.shortCode : null,
+      );
+      if (!mounted) return;
+      setState(() {
+        _cloudMeta = ProjectShareMeta(
+          shortCode: res.shortCode,
+          isOwner: true,
+          version: res.version,
+        );
+        _cloudInstallCount = res.installCount;
+        _recomputePayload();
+      });
+      HapticFeedback.lightImpact();
+      appSnack(
+        context,
+        isUpdate
+            ? l10n.projCloudUpdatedSnack(res.version)
+            : l10n.projCloudPublishedSnack(res.shortCode),
+      );
+    } on CloudShareException catch (e) {
+      if (mounted) appSnack(context, _mapCloudError(l10n, e));
+    } catch (_) {
+      if (mounted) appSnack(context, l10n.projCloudErrNetwork);
+    } finally {
+      if (mounted) setState(() => _publishingCloud = false);
+    }
+  }
+
   String _formattedMessage(AppLocalizations l10n) {
     return ProjectShareCodec.formatShareMessage(
       package: _package,
-      code: _compressedCode,
+      code: _activeMessageCode,
       headerLine: l10n.projShareMsgHeader(_package.projectName),
       authorLine: _package.authorName != null
           ? l10n.projImportByAuthor(_package.authorName!)
@@ -165,7 +231,7 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
       return;
     }
     _recomputePayload();
-    await Clipboard.setData(ClipboardData(text: _compressedCode));
+    await Clipboard.setData(ClipboardData(text: _activeMessageCode));
     HapticFeedback.selectionClick();
     if (mounted) {
       appSnack(context, l10n.projShareCodeCopied);
@@ -404,6 +470,124 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
                     ),
                   ],
 
+                  // Cloud Short Code Card (Firestore RBT-XXXXXX → ultra-clean QR)
+                  const SizedBox(height: 16),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      start: 4,
+                      bottom: 8,
+                    ),
+                    child: Text(
+                      l10n.projCloudSectionTitle,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: colorScheme.onSurface.withValues(alpha: 0.72),
+                      ),
+                    ),
+                  ),
+                  InsetGroupedCard(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (_cloudMeta != null) ...[
+                          Row(
+                            children: [
+                              SquircleIconBadge(
+                                icon: Icons.cloud_done_rounded,
+                                color: accent,
+                                size: 38,
+                                iconSize: 20,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    SelectableText(
+                                      _cloudMeta!.shortCode,
+                                      textDirection: TextDirection.ltr,
+                                      style: TextStyle(
+                                        fontFamily: 'monospace',
+                                        fontSize: 17,
+                                        fontWeight: FontWeight.w800,
+                                        letterSpacing: 1.0,
+                                        color: accent,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      [
+                                        l10n.projCloudVersionBadge(
+                                          _cloudMeta!.version,
+                                        ),
+                                        if (_cloudInstallCount != null)
+                                          l10n.projCloudInstallCount(
+                                            _cloudInstallCount!,
+                                          ),
+                                      ].join(' • '),
+                                      style:
+                                          theme.textTheme.bodySmall?.copyWith(
+                                        color: colorScheme.onSurface
+                                            .withValues(alpha: 0.62),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              IconButton(
+                                onPressed: _copyRawCode,
+                                icon: Icon(Icons.copy_rounded, color: accent),
+                                tooltip: l10n.projShareCopyRawCode,
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            l10n.projCloudShortCodeHint,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color:
+                                  colorScheme.onSurface.withValues(alpha: 0.65),
+                            ),
+                          ),
+                          if (_cloudMeta!.isOwner) ...[
+                            const SizedBox(height: 10),
+                            SoftActionButton(
+                              label: l10n.projCloudUpdateBtn,
+                              icon: Icons.cloud_upload_outlined,
+                              color: accent,
+                              filled: false,
+                              onTap: () {
+                                if (_publishingCloud) return;
+                                _publishCloud();
+                              },
+                            ),
+                          ],
+                        ] else ...[
+                          Text(
+                            l10n.projCloudShortCodeHint,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color:
+                                  colorScheme.onSurface.withValues(alpha: 0.68),
+                              height: 1.4,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          SoftActionButton(
+                            label: l10n.projCloudCreateBtn,
+                            icon: Icons.cloud_upload_rounded,
+                            color: accent,
+                            filled: false,
+                            onTap: () {
+                              if (_publishingCloud) return;
+                              _publishCloud();
+                            },
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+
                   // Telegram-style Aesthetic QR Card (capturable as PNG)
                   const SizedBox(height: 16),
                   Row(
@@ -421,7 +605,7 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
                           ),
                         ),
                       ),
-                      if (hasPersonalMeta)
+                      if (hasPersonalMeta && _cloudMeta == null)
                         SelectablePill(
                           label: l10n.projShareQrCompactToggle,
                           selected: _compactQr,
@@ -512,7 +696,7 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
                     ),
                     _MessagePreviewBubble(
                       package: _package,
-                      code: _compressedCode,
+                      code: _activeMessageCode,
                       headerLine: l10n.projShareMsgHeader(_package.projectName),
                       authorLine: _package.authorName != null
                           ? l10n.projImportByAuthor(_package.authorName!)

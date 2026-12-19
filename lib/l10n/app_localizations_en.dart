@@ -5033,4 +5033,64 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get projImportPasteMessageHint =>
       'Paste the Telegram/WhatsApp message or RIBAT-1:... code';
+
+  @override
+  String get projCloudSectionTitle => 'Cloud Short Code (Cleanest QR)';
+
+  @override
+  String get projCloudCreateBtn => 'Create Short Code (RBT-...)';
+
+  @override
+  String get projCloudUpdateBtn => 'Publish Plan Update';
+
+  @override
+  String projCloudPublishedSnack(String code) {
+    return 'Cloud code published: $code';
+  }
+
+  @override
+  String projCloudUpdatedSnack(int version) {
+    return 'Cloud plan updated (v$version)';
+  }
+
+  @override
+  String projCloudInstallCount(int count) {
+    return '$count installs';
+  }
+
+  @override
+  String projCloudVersionBadge(int version) {
+    return 'v$version';
+  }
+
+  @override
+  String get projCloudShortCodeHint =>
+      'Share just this code — your QR becomes super clean and simple like Telegram.';
+
+  @override
+  String get projCloudUnavailable =>
+      'Cloud publishing isn\'t available on this device — offline sharing (file, code, QR) still works.';
+
+  @override
+  String get projCloudSignInRequired =>
+      'Sign in with Google from Settings first to create a cloud short code.';
+
+  @override
+  String get projCloudErrInvalidCode =>
+      'Invalid short code format (example: RBT-7X2K9M).';
+
+  @override
+  String get projCloudErrNotFound =>
+      'No shared project was found for this short code.';
+
+  @override
+  String get projCloudErrPermission =>
+      'You don\'t have permission to modify this cloud project.';
+
+  @override
+  String get projCloudErrNetwork =>
+      'Could not reach the cloud right now. Check your connection and try again.';
+
+  @override
+  String get projCloudFetching => 'Fetching project from the cloud...';
 }

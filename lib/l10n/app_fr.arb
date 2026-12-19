@@ -1494,5 +1494,20 @@
   "projShareMsgHeader": "Plan « {name} » dans Al-Ribat",
   "projShareMsgStats": "{tasks} tâches • {groups} groupes",
   "projShareMsgCta": "Copiez ce message et collez-le dans « Importer un projet » dans Al-Ribat :",
-  "projImportPasteMessageHint": "Collez le message Telegram/WhatsApp ou le code RIBAT-1:..."
+  "projImportPasteMessageHint": "Collez le message Telegram/WhatsApp ou le code RIBAT-1:...",
+  "projCloudSectionTitle": "Code court cloud (QR le plus net)",
+  "projCloudCreateBtn": "Créer un code court (RBT-...)",
+  "projCloudUpdateBtn": "Publier une mise à jour",
+  "projCloudPublishedSnack": "Code cloud publié : {code}",
+  "projCloudUpdatedSnack": "Plan cloud mis à jour (v{version})",
+  "projCloudInstallCount": "{count} installations",
+  "projCloudVersionBadge": "v{version}",
+  "projCloudShortCodeHint": "Partagez juste ce code — votre QR devient ultra simple et net comme Telegram.",
+  "projCloudUnavailable": "La publication cloud n'est pas disponible sur cet appareil — le partage hors ligne reste actif.",
+  "projCloudSignInRequired": "Connectez-vous avec Google dans les Paramètres pour créer un code court cloud.",
+  "projCloudErrInvalidCode": "Format de code court invalide (ex. : RBT-7X2K9M).",
+  "projCloudErrNotFound": "Aucun projet partagé trouvé pour ce code court.",
+  "projCloudErrPermission": "Vous n'avez pas la permission de modifier ce projet cloud.",
+  "projCloudErrNetwork": "Impossible de joindre le cloud actuellement. Vérifiez votre connexion.",
+  "projCloudFetching": "Récupération du projet depuis le cloud..."
 }

@@ -436,6 +436,23 @@ class ProjectShareCodec {
   // Non-backtracking regex matching strictly allowed base64url chars after prefix.
   static final RegExp _embeddedCodeRegex = RegExp(r'RIBAT-1:[A-Za-z0-9\-_]+');
 
+  // Strict short code format: RBT-XXXXXX (excludes confusing 0/O/1/I chars).
+  static final RegExp _shortCodeRegex =
+      RegExp(r'\bRBT-[A-HJ-NP-Z2-9]{6}\b', caseSensitive: false);
+
+  /// Extracts a cloud short code (`RBT-XXXXXX`) from raw pasted text or a
+  /// Telegram/WhatsApp message. Returns normalized uppercase code or `null`.
+  static String? extractShortCode(String rawInput) {
+    final match = _shortCodeRegex.firstMatch(rawInput.trim());
+    return match?.group(0)?.toUpperCase();
+  }
+
+  /// Returns `true` when [code] strictly matches `RBT-XXXXXX`.
+  static bool isValidShortCode(String code) {
+    final upper = code.trim().toUpperCase();
+    return upper.length == 10 && _shortCodeRegex.stringMatch(upper) == upper;
+  }
+
   /// Extracts a `RIBAT-1:...` share code from raw text, including formatted
   /// Telegram / WhatsApp messages wrapped in triple backticks.
   static String? extractCodeFromMessage(String rawInput) {

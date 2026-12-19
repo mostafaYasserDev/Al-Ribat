@@ -5020,4 +5020,64 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get projImportPasteMessageHint =>
       'ٹیلیگرام/واٹس ایپ پیغام یا RIBAT-1:... کوڈ چسپاں کریں';
+
+  @override
+  String get projCloudSectionTitle => 'کلاؤڈ شارٹ کوڈ (سب سے صاف QR)';
+
+  @override
+  String get projCloudCreateBtn => 'شارٹ کوڈ بنائیں (RBT-...)';
+
+  @override
+  String get projCloudUpdateBtn => 'منصوبے کی اپڈیٹ شائع کریں';
+
+  @override
+  String projCloudPublishedSnack(String code) {
+    return 'کلاؤڈ کوڈ شائع ہو گیا: $code';
+  }
+
+  @override
+  String projCloudUpdatedSnack(int version) {
+    return 'کلاؤڈ منصوبہ اپڈیٹ ہو گیا (ورژن $version)';
+  }
+
+  @override
+  String projCloudInstallCount(int count) {
+    return '$count بار نصب';
+  }
+
+  @override
+  String projCloudVersionBadge(int version) {
+    return 'ورژن $version';
+  }
+
+  @override
+  String get projCloudShortCodeHint =>
+      'صرف یہ کوڈ شیئر کریں — آپ کا QR ٹیلیگرام کی طرح بالکل صاف اور سادہ ہو جائے گا۔';
+
+  @override
+  String get projCloudUnavailable =>
+      'اس آلے پر کلاؤڈ پبلشنگ دستیاب نہیں — آف لائن شیئرنگ (فائل، کوڈ، QR) کام کرتی رہے گی۔';
+
+  @override
+  String get projCloudSignInRequired =>
+      'کلاؤڈ شارٹ کوڈ بنانے کے لیے پہلے ترتیبات سے Google کے ساتھ سائن ان کریں۔';
+
+  @override
+  String get projCloudErrInvalidCode =>
+      'شارٹ کوڈ کا فارمیٹ غلط ہے (مثال: RBT-7X2K9M)۔';
+
+  @override
+  String get projCloudErrNotFound =>
+      'اس شارٹ کوڈ کے لیے کوئی شیئر کردہ منصوبہ نہیں ملا۔';
+
+  @override
+  String get projCloudErrPermission =>
+      'آپ کو اس کلاؤڈ منصوبے میں تبدیلی کی اجازت نہیں ہے۔';
+
+  @override
+  String get projCloudErrNetwork =>
+      'اس وقت کلاؤڈ سے رابطہ نہیں ہو سکا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String get projCloudFetching => 'کلاؤڈ سے منصوبہ لایا جا رہا ہے...';
 }

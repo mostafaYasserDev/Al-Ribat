@@ -1494,5 +1494,20 @@
   "projShareMsgHeader": "\"{name}\" plan in Al-Ribat",
   "projShareMsgStats": "{tasks} tasks • {groups} groups",
   "projShareMsgCta": "Copy this message and paste it into \"Import Project\" in Al-Ribat:",
-  "projImportPasteMessageHint": "Paste the Telegram/WhatsApp message or RIBAT-1:... code"
+  "projImportPasteMessageHint": "Paste the Telegram/WhatsApp message or RIBAT-1:... code",
+  "projCloudSectionTitle": "Cloud Short Code (Cleanest QR)",
+  "projCloudCreateBtn": "Create Short Code (RBT-...)",
+  "projCloudUpdateBtn": "Publish Plan Update",
+  "projCloudPublishedSnack": "Cloud code published: {code}",
+  "projCloudUpdatedSnack": "Cloud plan updated (v{version})",
+  "projCloudInstallCount": "{count} installs",
+  "projCloudVersionBadge": "v{version}",
+  "projCloudShortCodeHint": "Share just this code — your QR becomes super clean and simple like Telegram.",
+  "projCloudUnavailable": "Cloud publishing isn't available on this device — offline sharing (file, code, QR) still works.",
+  "projCloudSignInRequired": "Sign in with Google from Settings first to create a cloud short code.",
+  "projCloudErrInvalidCode": "Invalid short code format (example: RBT-7X2K9M).",
+  "projCloudErrNotFound": "No shared project was found for this short code.",
+  "projCloudErrPermission": "You don't have permission to modify this cloud project.",
+  "projCloudErrNetwork": "Could not reach the cloud right now. Check your connection and try again.",
+  "projCloudFetching": "Fetching project from the cloud..."
 }

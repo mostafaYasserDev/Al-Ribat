@@ -9,6 +9,7 @@ import 'package:al_ribat/core/ui/design_system.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
+import '../../data/cloud_project_share_service.dart';
 import '../../data/project_metadata_service.dart';
 import '../../data/project_share_service.dart';
 import '../../domain/project_share_package.dart';
@@ -39,6 +40,8 @@ class _ImportProjectSheetState extends ConsumerState<ImportProjectSheet> {
   final _nameCtrl = TextEditingController();
 
   ProjectSharePackage? _package;
+  String? _loadedCloudShortCode;
+  int _loadedCloudVersion = 1;
   Set<int> _selectedTaskIndices = {};
   ShareImportConflictMode _conflictMode = ShareImportConflictMode.createCopy;
   String? _errorMessage;
@@ -104,6 +107,17 @@ class _ImportProjectSheetState extends ConsumerState<ImportProjectSheet> {
     };
   }
 
+  String _mapCloudError(AppLocalizations l10n, CloudShareException err) {
+    return switch (err.code) {
+      CloudShareErrorCode.unavailable => l10n.projCloudUnavailable,
+      CloudShareErrorCode.signInRequired => l10n.projCloudSignInRequired,
+      CloudShareErrorCode.invalidCode => l10n.projCloudErrInvalidCode,
+      CloudShareErrorCode.notFound => l10n.projCloudErrNotFound,
+      CloudShareErrorCode.permissionDenied => l10n.projCloudErrPermission,
+      CloudShareErrorCode.networkError => l10n.projCloudErrNetwork,
+    };
+  }
+
   Future<void> _pickFile() async {
     final l10n = AppLocalizations.of(context);
     setState(() {
@@ -142,11 +156,30 @@ class _ImportProjectSheetState extends ConsumerState<ImportProjectSheet> {
     setState(() {
       _loading = true;
       _errorMessage = null;
+      _loadedCloudShortCode = null;
     });
     try {
-      final pkg = await ProjectShareCodec.decodeAny(_codeCtrl.text);
+      final raw = _codeCtrl.text;
+      final shortCode = ProjectShareCodec.extractShortCode(raw);
+      if (shortCode != null && !raw.contains(ProjectSharePackage.codePrefix)) {
+        final cloud =
+            await CloudProjectShareService.fetchByShortCode(shortCode);
+        if (!mounted) return;
+        setState(() {
+          _loadedCloudShortCode = cloud.shortCode;
+          _loadedCloudVersion = cloud.version;
+          _setLoadedPackage(cloud.package);
+        });
+        return;
+      }
+
+      final pkg = await ProjectShareCodec.decodeAny(raw);
       if (!mounted) return;
       setState(() => _setLoadedPackage(pkg));
+    } on CloudShareException catch (e) {
+      if (mounted) {
+        setState(() => _errorMessage = _mapCloudError(l10n, e));
+      }
     } on ShareValidationException catch (e) {
       if (mounted) {
         setState(() => _errorMessage = _mapError(l10n, e));
@@ -178,6 +211,20 @@ class _ImportProjectSheetState extends ConsumerState<ImportProjectSheet> {
         selectedTaskIndices: _selectedTaskIndices,
         conflictMode: _conflictMode,
       );
+
+      final cloudCode = _loadedCloudShortCode;
+      if (cloudCode != null) {
+        await ProjectGroupsService.saveShareMeta(
+          result.projectName,
+          ProjectShareMeta(
+            shortCode: cloudCode,
+            isOwner: false,
+            version: _loadedCloudVersion,
+          ),
+        );
+        // Best-effort anonymous install count increment.
+        CloudProjectShareService.incrementInstallCount(cloudCode);
+      }
 
       if (!mounted) return;
       final nav = Navigator.of(context);

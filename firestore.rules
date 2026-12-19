@@ -1,0 +1,55 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public shared project templates identified by RBT-XXXXXX short codes.
+    match /shared_projects/{shortCode} {
+      // Allow read only for strictly formatted RBT-XXXXXX codes.
+      allow read: if shortCode.matches('^RBT-[A-HJ-NP-Z2-9]{6}$');
+
+      // Authenticated owners can publish a new template with strict caps.
+      allow create: if request.auth != null
+        && shortCode.matches('^RBT-[A-HJ-NP-Z2-9]{6}$')
+        && request.resource.data.shortCode == shortCode
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.schemaVersion == 1
+        && request.resource.data.version == 1
+        && request.resource.data.installCount == 0
+        && request.resource.data.payload is string
+        && request.resource.data.payload.size() > 0
+        && request.resource.data.payload.size() <= 524288;
+
+      // Owners can publish updates; anyone else can ONLY increment installCount by +1.
+      allow update: if shortCode.matches('^RBT-[A-HJ-NP-Z2-9]{6}$') && (
+        (
+          request.auth != null
+          && resource.data.ownerUid == request.auth.uid
+          && request.resource.data.ownerUid == resource.data.ownerUid
+          && request.resource.data.shortCode == shortCode
+          && request.resource.data.payload is string
+          && request.resource.data.payload.size() > 0
+          && request.resource.data.payload.size() <= 524288
+        )
+        || (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['installCount'])
+          && request.resource.data.installCount is int
+          && request.resource.data.installCount == resource.data.installCount + 1
+        )
+      );
+
+      // Only the template owner can delete it.
+      allow delete: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // Legacy user backup docs remain owner-only.
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Deny everything else by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

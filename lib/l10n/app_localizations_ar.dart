@@ -4985,4 +4985,63 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get projImportPasteMessageHint =>
       'الصق رسالة المشاركة من تيليجرام/واتساب أو كود RIBAT-1:...';
+
+  @override
+  String get projCloudSectionTitle => 'كود سحابي قصير (QR أنظف)';
+
+  @override
+  String get projCloudCreateBtn => 'إنشاء كود قصير (RBT-...)';
+
+  @override
+  String get projCloudUpdateBtn => 'نشر تحديث للخطة';
+
+  @override
+  String projCloudPublishedSnack(String code) {
+    return 'تم نشر الكود السحابي: $code';
+  }
+
+  @override
+  String projCloudUpdatedSnack(int version) {
+    return 'تم تحديث الخطة السحابية (الإصدار $version)';
+  }
+
+  @override
+  String projCloudInstallCount(int count) {
+    return '$count تثبيت';
+  }
+
+  @override
+  String projCloudVersionBadge(int version) {
+    return 'إصدار $version';
+  }
+
+  @override
+  String get projCloudShortCodeHint =>
+      'شارك هذا الكود فقط — وسيظهر رمز QR صغير وبسيط تماماً مثل تيليجرام.';
+
+  @override
+  String get projCloudUnavailable =>
+      'النشر السحابي غير متاح على هذا الجهاز — يمكنك استخدام المشاركة الأوفلاين (الملف أو الكود أو QR).';
+
+  @override
+  String get projCloudSignInRequired =>
+      'سجّل الدخول بحساب Google من الإعدادات أولاً لإنشاء كود سحابي قصير.';
+
+  @override
+  String get projCloudErrInvalidCode =>
+      'صيغة الكود القصير غير صحيحة (مثال: RBT-7X2K9M).';
+
+  @override
+  String get projCloudErrNotFound => 'لم يُعثر على مشروع بهذا الكود القصير.';
+
+  @override
+  String get projCloudErrPermission =>
+      'ليس لديك صلاحية لتعديل هذا المشروع السحابي.';
+
+  @override
+  String get projCloudErrNetwork =>
+      'تعذّر الاتصال بالسحابة حالياً، تحقّق من الإنترنت وحاول مجدداً.';
+
+  @override
+  String get projCloudFetching => 'جاري جلب المشروع من السحابة...';
 }

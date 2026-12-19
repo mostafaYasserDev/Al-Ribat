@@ -5051,4 +5051,64 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get projImportPasteMessageHint =>
       'Tempel pesan Telegram/WhatsApp atau kode RIBAT-1:...';
+
+  @override
+  String get projCloudSectionTitle => 'Kode Pendek Cloud (QR Paling Bersih)';
+
+  @override
+  String get projCloudCreateBtn => 'Buat Kode Pendek (RBT-...)';
+
+  @override
+  String get projCloudUpdateBtn => 'Terbitkan Pembaruan Rencana';
+
+  @override
+  String projCloudPublishedSnack(String code) {
+    return 'Kode cloud diterbitkan: $code';
+  }
+
+  @override
+  String projCloudUpdatedSnack(int version) {
+    return 'Rencana cloud diperbarui (v$version)';
+  }
+
+  @override
+  String projCloudInstallCount(int count) {
+    return '$count pemasangan';
+  }
+
+  @override
+  String projCloudVersionBadge(int version) {
+    return 'v$version';
+  }
+
+  @override
+  String get projCloudShortCodeHint =>
+      'Bagikan kode ini saja — QR Anda menjadi sangat bersih dan sederhana seperti Telegram.';
+
+  @override
+  String get projCloudUnavailable =>
+      'Publikasi cloud tidak tersedia di perangkat ini — berbagi offline (file, kode, QR) tetap berfungsi.';
+
+  @override
+  String get projCloudSignInRequired =>
+      'Masuk dengan Google dari Pengaturan terlebih dahulu untuk membuat kode pendek cloud.';
+
+  @override
+  String get projCloudErrInvalidCode =>
+      'Format kode pendek tidak valid (contoh: RBT-7X2K9M).';
+
+  @override
+  String get projCloudErrNotFound =>
+      'Tidak ditemukan proyek bersama untuk kode pendek ini.';
+
+  @override
+  String get projCloudErrPermission =>
+      'Anda tidak memiliki izin untuk mengubah proyek cloud ini.';
+
+  @override
+  String get projCloudErrNetwork =>
+      'Tidak dapat menghubungi cloud saat ini. Periksa koneksi Anda dan coba lagi.';
+
+  @override
+  String get projCloudFetching => 'Mengambil proyek dari cloud...';
 }

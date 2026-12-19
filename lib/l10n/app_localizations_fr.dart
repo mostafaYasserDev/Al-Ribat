@@ -5066,4 +5066,64 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get projImportPasteMessageHint =>
       'Collez le message Telegram/WhatsApp ou le code RIBAT-1:...';
+
+  @override
+  String get projCloudSectionTitle => 'Code court cloud (QR le plus net)';
+
+  @override
+  String get projCloudCreateBtn => 'Créer un code court (RBT-...)';
+
+  @override
+  String get projCloudUpdateBtn => 'Publier une mise à jour';
+
+  @override
+  String projCloudPublishedSnack(String code) {
+    return 'Code cloud publié : $code';
+  }
+
+  @override
+  String projCloudUpdatedSnack(int version) {
+    return 'Plan cloud mis à jour (v$version)';
+  }
+
+  @override
+  String projCloudInstallCount(int count) {
+    return '$count installations';
+  }
+
+  @override
+  String projCloudVersionBadge(int version) {
+    return 'v$version';
+  }
+
+  @override
+  String get projCloudShortCodeHint =>
+      'Partagez juste ce code — votre QR devient ultra simple et net comme Telegram.';
+
+  @override
+  String get projCloudUnavailable =>
+      'La publication cloud n\'est pas disponible sur cet appareil — le partage hors ligne reste actif.';
+
+  @override
+  String get projCloudSignInRequired =>
+      'Connectez-vous avec Google dans les Paramètres pour créer un code court cloud.';
+
+  @override
+  String get projCloudErrInvalidCode =>
+      'Format de code court invalide (ex. : RBT-7X2K9M).';
+
+  @override
+  String get projCloudErrNotFound =>
+      'Aucun projet partagé trouvé pour ce code court.';
+
+  @override
+  String get projCloudErrPermission =>
+      'Vous n\'avez pas la permission de modifier ce projet cloud.';
+
+  @override
+  String get projCloudErrNetwork =>
+      'Impossible de joindre le cloud actuellement. Vérifiez votre connexion.';
+
+  @override
+  String get projCloudFetching => 'Récupération du projet depuis le cloud...';
 }

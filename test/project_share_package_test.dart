@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
+import 'package:al_ribat/features/projects/data/cloud_project_share_service.dart';
 import 'package:al_ribat/features/projects/domain/project_models.dart';
 import 'package:al_ribat/features/projects/domain/project_share_package.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -364,6 +365,24 @@ void main() {
       expect(decoded.tasks[0].linkedPrayer, PrayerPhase.fajr);
       expect(decoded.tasks[1].repetition, ActivityRepetition.daily);
       expect(decoded.tasks[1].type, ActivityType.independent);
+    });
+  });
+
+  group('Cloud short codes (Stage 2)', () {
+    test('generates valid cryptographically random RBT-XXXXXX codes', () {
+      for (var i = 0; i < 20; i++) {
+        final code = CloudProjectShareService.generateShortCode();
+        expect(ProjectShareCodec.isValidShortCode(code), isTrue);
+        expect(code.length, 10);
+      }
+    });
+
+    test('extracts normalized short code from Telegram/WhatsApp messages', () {
+      const msg = '📌 مشروع ختمة القرآن\n```\nrbt-7x2k9m\n```';
+      expect(ProjectShareCodec.extractShortCode(msg), 'RBT-7X2K9M');
+      expect(ProjectShareCodec.isValidShortCode('RBT-0O1I23'), isFalse);
+      expect(ProjectShareCodec.isValidShortCode('RBT-123'), isFalse);
+      expect(ProjectShareCodec.extractShortCode('no code here'), isNull);
     });
   });
 }
