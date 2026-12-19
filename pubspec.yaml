@@ -82,6 +82,8 @@ flutter:
   generate: true
   assets:
     - assets/app_icon.png
+  shaders:
+    - shaders/prayer_pulse_bar.frag
   fonts:
     - family: ThmanyahSans
       fonts:
