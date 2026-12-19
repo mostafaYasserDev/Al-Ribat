@@ -2534,4 +2534,314 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get syncFileLocationBtn => 'مكان الملف';
+
+  @override
+  String get aiStarterPrompt1 => 'قيّم توزيع مهامي بين الصلوات اليوم';
+
+  @override
+  String get aiStarterPrompt2 => 'هل لدي تعارض أو ضغط بين المغرب والعشاء؟';
+
+  @override
+  String get aiStarterPrompt3 =>
+      'اقترح لي خطة بسيطة لتحسين التزامي هذا الأسبوع';
+
+  @override
+  String aiModelCloudPrefix(String name) {
+    return 'سحابي · $name';
+  }
+
+  @override
+  String aiModelLocalPrefix(String name) {
+    return 'محلي · $name';
+  }
+
+  @override
+  String get aiModelLocalUnset => 'محلي · غير محدد';
+
+  @override
+  String get aiManageModelsAndSettings => 'إدارة النماذج والإعدادات';
+
+  @override
+  String get aiMenuNewChat => 'محادثة جديدة';
+
+  @override
+  String aiMenuPreviousChatsCount(int count) {
+    return 'المحادثات السابقة ($count)';
+  }
+
+  @override
+  String get aiMenuSettingsAndPermissions => 'الإعدادات والصلاحيات';
+
+  @override
+  String get aiMenuPreviewReflectionSummary => 'معاينة ملخص التأملات';
+
+  @override
+  String get aiMenuDeleteCurrentChat => 'حذف المحادثة الحالية';
+
+  @override
+  String get aiPreviousChatsTitle => 'المحادثات السابقة';
+
+  @override
+  String aiMessagesCount(int count) {
+    return '$count رسالة';
+  }
+
+  @override
+  String get aiOptionsTooltip => 'خيارات';
+
+  @override
+  String get aiLoadHistoryError => 'تعذر تحميل المحادثات السابقة.';
+
+  @override
+  String get aiEmptyStateGreeting => 'كيف أساعدك اليوم في تنظيم وقتك؟';
+
+  @override
+  String get aiInputHint => 'اكتب رسالتك للمساعد…';
+
+  @override
+  String get aiSettingsTitle => 'المساعد الذكي';
+
+  @override
+  String get aiProviderSectionTitle => 'مزوِّد الذكاء الاصطناعي';
+
+  @override
+  String get aiProviderCloudLabel => 'سحابي (Groq)';
+
+  @override
+  String get aiProviderLocalLabel => 'محلي (على الجهاز)';
+
+  @override
+  String get aiPermissionsSectionTitle => 'صلاحيات الوصول للبيانات';
+
+  @override
+  String get aiPermissionsCloudTab => 'صلاحيات السحابي';
+
+  @override
+  String get aiPermissionsLocalTab => 'صلاحيات المحلي';
+
+  @override
+  String get aiPermProactiveAlertsTitle => 'التنبيهات الاستباقية الذكية';
+
+  @override
+  String get aiPermProactiveAlertsSubtitle =>
+      'تحليل محلي لتنبيهك عند ازدحام الجدول أو تراجع الالتزام';
+
+  @override
+  String get aiPermActivitiesTitle => 'المهام والأنشطة';
+
+  @override
+  String get aiPermActivitiesSubtitle =>
+      'الاطلاع على مهامك وحالة إنجازها اليومي';
+
+  @override
+  String get aiPermPrayerTitle => 'أوقات الصلاة';
+
+  @override
+  String get aiPermPrayerSubtitle =>
+      'توزيع المهام حول الصلوات واكتشاف الفترات الضيقة';
+
+  @override
+  String get aiPermProjectsTitle => 'المشاريع';
+
+  @override
+  String get aiPermProjectsSubtitle => 'مشاركة أسماء المشاريع ونسب إنجازها';
+
+  @override
+  String get aiPermFocusTitle => 'جلسات التركيز';
+
+  @override
+  String get aiPermFocusSubtitle => 'مشاركة مدد جلسات التركيز الأسبوعية';
+
+  @override
+  String get aiPermReflectionsFullTitle => 'التأملات الكاملة (نص حرفي)';
+
+  @override
+  String get aiPermReflectionsFullSubtitle =>
+      'حساسة — مشاركة نصوص خواطرك مباشرة';
+
+  @override
+  String get aiPermReflectionSummaryTitle => 'ملخص التأملات المحلي';
+
+  @override
+  String get aiPermReflectionSummarySubtitle =>
+      'تلخيص محلي بدون نصوص حرفية، وتراجعه قبل المشاركة';
+
+  @override
+  String get aiPermissionsFooter =>
+      'لا يُرسَل أي نوع بيانات مغلق في الصلاحيات أعلاه إلى المساعد نهائياً.';
+
+  @override
+  String get aiGroqSectionTitle => 'إعداد مفتاح Groq المجاني';
+
+  @override
+  String get aiGroqApiKeyLabel => 'مفتاح Groq API';
+
+  @override
+  String get aiGetFreeKey => 'احصل على مفتاح مجاني';
+
+  @override
+  String get aiKeySaved => 'تم الحفظ';
+
+  @override
+  String get aiSaveKey => 'حفظ المفتاح';
+
+  @override
+  String get aiGroqStepsGuide =>
+      '1. افتح console.groq.com وسجّل بالبريد الإلكتروني.\n2. اختر API Keys ثم Create API Key (مجاني بدون بطاقة).\n3. انسخ المفتاح الذي يبدأ بـ gsk_ والصقه هنا.';
+
+  @override
+  String get aiGroqModelLabel => 'نموذج Groq المستخدم';
+
+  @override
+  String get aiGroqModelBest => 'Qwen 3.8 27B (ممتاز)';
+
+  @override
+  String get aiGroqModelFast => 'GPT-OSS 20B (أسرع)';
+
+  @override
+  String get aiLocalModelsSectionTitle => 'النماذج المحلية على الجهاز';
+
+  @override
+  String aiLocalModelSpecsLine(
+      int sizeMb, String ramGb, String quality, String speed) {
+    return 'الحجم: $sizeMb ميجابايت · الذاكرة: $ramGb جيجابايت · العربية: $quality · $speed';
+  }
+
+  @override
+  String get aiLocalModelActive => 'مفعّل حالياً ✓';
+
+  @override
+  String aiLocalModelDownloadingPct(int pct) {
+    return 'جاري التنزيل ($pct%)…';
+  }
+
+  @override
+  String get aiLocalModelActivate => 'تفعيل هذا النموذج';
+
+  @override
+  String aiLocalModelDownloadSize(int sizeMb) {
+    return 'تنزيل · $sizeMb ميجابايت';
+  }
+
+  @override
+  String get aiCloudBullet1 => '• مجاني بمفتاحك الشخصي بدون بطاقة ائتمان';
+
+  @override
+  String get aiCloudBullet2 => '• لا تُستخدم بياناتك لتدريب النماذج السحابية';
+
+  @override
+  String get aiCloudBullet3 => '• سرعة فائقة وجودة عالية جداً باللغة العربية';
+
+  @override
+  String get aiCloudBullet4 => '• يتطلب اتصالاً بالإنترنت';
+
+  @override
+  String get aiLocalBullet1 => '• خصوصية مطلقة: لا شيء يغادر جهازك نهائياً';
+
+  @override
+  String get aiLocalBullet2 => '• يعمل بدون إنترنت بعد تنزيل النموذج';
+
+  @override
+  String get aiLocalBullet3 =>
+      '• يستهلك مساحة تخزين وذاكرة عشوائية أعلى أثناء التشغيل';
+
+  @override
+  String get aiLocalBullet4 => '• يُشغَّل النموذج محلياً بالكامل داخل التطبيق';
+
+  @override
+  String get aiWelcomeTitle => 'مرحباً بك في RibatAI';
+
+  @override
+  String get aiWelcomeBody =>
+      'مساعدك الشخصي لتنظيم المهام حول الصلوات، اكتشاف تعارضات الوقت، واقتراح مشاريع ومهام جديدة بضغطة زر — مع تحكمك الكامل في الخصوصية.';
+
+  @override
+  String get aiStartSetupCta => 'ابدأ الإعداد (4 خطوات سريعة)';
+
+  @override
+  String get aiChooseProviderTitle => 'اختر طريقة التشغيل المناسبة لك';
+
+  @override
+  String get aiProviderCloudRecommended => 'سحابي (Groq) — موصى به حالياً';
+
+  @override
+  String get aiProviderLocalOffline => 'محلي على الجهاز (يعمل بدون إنترنت)';
+
+  @override
+  String get aiSetupCloudBullet1 => 'مجاني بمفتاح شخصي (بدون بطاقة ائتمان)';
+
+  @override
+  String get aiSetupCloudBullet2 => 'Groq لا يستخدم بياناتك لتدريب نماذجه';
+
+  @override
+  String get aiSetupCloudBullet3 =>
+      'يعمل بسرعة فائقة على أي جهاز متصل بالإنترنت';
+
+  @override
+  String get aiSetupLocalBullet1 => 'خصوصية مطلقة 100% — لا شيء يغادر هاتفك';
+
+  @override
+  String get aiSetupLocalBullet2 => 'يعمل بدون إنترنت بعد تنزيل النموذج';
+
+  @override
+  String get aiSetupLocalBullet3 => 'يحتاج مساحة تخزين وذاكرة RAM كافية';
+
+  @override
+  String get aiLocalModelsIntro =>
+      'النماذج المحلية المتاحة (تحقق من المساحة وRAM قبل التنزيل):';
+
+  @override
+  String aiSetupLocalSpecLine(int sizeMb, String ramGb, String quality) {
+    return 'الحجم: $sizeMb MB · RAM: $ramGb GB · العربية: $quality';
+  }
+
+  @override
+  String get aiDownloadBtn => 'تنزيل';
+
+  @override
+  String get aiUseGroqForNow => 'استخدم Groq حالياً';
+
+  @override
+  String get aiEnterGroqKeyTitle => 'أدخل مفتاح Groq المجاني';
+
+  @override
+  String get aiEnterGroqKeySteps =>
+      '1. افتح console.groq.com وسجّل بالبريد.\n2. أنشئ API Key مجاني وانسخه هنا.';
+
+  @override
+  String get aiOpenGroqConsole => 'فتح console.groq.com';
+
+  @override
+  String get aiSetLocalPermissionsTitle => 'حدّد صلاحيات النموذج المحلي';
+
+  @override
+  String get aiSetCloudPermissionsTitle => 'حدّد صلاحيات النموذج السحابي';
+
+  @override
+  String get aiPermReflectionSummaryShort => 'ملخص التأملات المحلي (بمراجعتك)';
+
+  @override
+  String get aiAllPermissionsAndSettings => 'كافة الصلاحيات والإعدادات';
+
+  @override
+  String get aiSaveKeyAndStart => 'حفظ المفتاح والبدء';
+
+  @override
+  String get aiStepNext => 'التالي';
+
+  @override
+  String get aiStepBack => 'السابق';
+
+  @override
+  String get aiReflectionReviewTitle => 'مراجعة ملخص التأملات قبل المشاركة';
+
+  @override
+  String get aiReflectionReviewBody =>
+      'تم تلخيص تأملاتك محلياً بدون إرسال أي نص حرفي. هذا هو النص الذي سيصل للمساعد:';
+
+  @override
+  String get aiDoNotShare => 'عدم المشاركة';
+
+  @override
+  String get aiApproveAndShare => 'موافقة ومشاركة';
 }

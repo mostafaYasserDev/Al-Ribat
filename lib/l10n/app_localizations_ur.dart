@@ -2535,4 +2535,329 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get syncFileLocationBtn => 'فائل کی جگہ';
+
+  @override
+  String get aiStarterPrompt1 =>
+      'آج کی نمازوں کے درمیان میرے کاموں کی تقسیم کا جائزہ لیں';
+
+  @override
+  String get aiStarterPrompt2 =>
+      'کیا مغرب اور عشاء کے درمیان میرے پاس کوئی ٹکراؤ یا دباؤ ہے؟';
+
+  @override
+  String get aiStarterPrompt3 =>
+      'اس ہفتے اپنی پابندی بہتر بنانے کے لیے ایک سادہ منصوبہ تجویز کریں';
+
+  @override
+  String aiModelCloudPrefix(String name) {
+    return 'کلاؤڈ · $name';
+  }
+
+  @override
+  String aiModelLocalPrefix(String name) {
+    return 'مقامی · $name';
+  }
+
+  @override
+  String get aiModelLocalUnset => 'مقامی · غیر منتخب';
+
+  @override
+  String get aiManageModelsAndSettings => 'ماڈلز اور ترتیبات کا انتظام';
+
+  @override
+  String get aiMenuNewChat => 'نئی گفتگو';
+
+  @override
+  String aiMenuPreviousChatsCount(int count) {
+    return 'سابقہ گفتگو ($count)';
+  }
+
+  @override
+  String get aiMenuSettingsAndPermissions => 'ترتیبات اور اجازتیں';
+
+  @override
+  String get aiMenuPreviewReflectionSummary => 'تأملات کا خلاصہ دیکھیں';
+
+  @override
+  String get aiMenuDeleteCurrentChat => 'موجودہ گفتگو حذف کریں';
+
+  @override
+  String get aiPreviousChatsTitle => 'سابقہ گفتگو';
+
+  @override
+  String aiMessagesCount(int count) {
+    return '$count پیغامات';
+  }
+
+  @override
+  String get aiOptionsTooltip => 'اختیارات';
+
+  @override
+  String get aiLoadHistoryError => 'سابقہ گفتگو لوڈ نہیں ہو سکی۔';
+
+  @override
+  String get aiEmptyStateGreeting =>
+      'آج آپ کا وقت منظم کرنے میں میں کیا مدد کر سکتا ہوں؟';
+
+  @override
+  String get aiInputHint => 'اسسٹنٹ کو پیغام لکھیں…';
+
+  @override
+  String get aiSettingsTitle => 'سمارٹ اسسٹنٹ';
+
+  @override
+  String get aiProviderSectionTitle => 'اے آئی فراہم کنندہ';
+
+  @override
+  String get aiProviderCloudLabel => 'کلاؤڈ (Groq)';
+
+  @override
+  String get aiProviderLocalLabel => 'مقامی (ڈیوائس پر)';
+
+  @override
+  String get aiPermissionsSectionTitle => 'ڈیٹا رسائی کی اجازتیں';
+
+  @override
+  String get aiPermissionsCloudTab => 'کلاؤڈ اجازتیں';
+
+  @override
+  String get aiPermissionsLocalTab => 'مقامی اجازتیں';
+
+  @override
+  String get aiPermProactiveAlertsTitle => 'سمارٹ پیشگی تنبیہات';
+
+  @override
+  String get aiPermProactiveAlertsSubtitle =>
+      'مصروف شیڈول یا کم ہوتی پابندی پر مقامی تجزیے سے تنبیہ';
+
+  @override
+  String get aiPermActivitiesTitle => 'کام اور سرگرمیاں';
+
+  @override
+  String get aiPermActivitiesSubtitle =>
+      'آپ کے کاموں اور روزانہ تکمیل کی کیفیت کا جائزہ';
+
+  @override
+  String get aiPermPrayerTitle => 'نماز کے اوقات';
+
+  @override
+  String get aiPermPrayerSubtitle =>
+      'نمازوں کے گرد کاموں کی تقسیم اور تنگ وقفوں کی نشاندہی';
+
+  @override
+  String get aiPermProjectsTitle => 'منصوبے';
+
+  @override
+  String get aiPermProjectsSubtitle =>
+      'منصوبوں کے نام اور ان کی پیشرفت شیئر کریں';
+
+  @override
+  String get aiPermFocusTitle => 'توجہ کے سیشنز';
+
+  @override
+  String get aiPermFocusSubtitle =>
+      'ہفتہ وار توجہ کے سیشنز کا دورانیہ شیئر کریں';
+
+  @override
+  String get aiPermReflectionsFullTitle => 'مکمل تأملات (اصل متن)';
+
+  @override
+  String get aiPermReflectionsFullSubtitle =>
+      'حساس — آپ کے تأملات کا اصل متن براہِ راست شیئر ہوتا ہے';
+
+  @override
+  String get aiPermReflectionSummaryTitle => 'تأملات کا مقامی خلاصہ';
+
+  @override
+  String get aiPermReflectionSummarySubtitle =>
+      'اصل متن کے بغیر ڈیوائس پر خلاصہ؛ شیئر کرنے سے پہلے آپ جائزہ لیتے ہیں';
+
+  @override
+  String get aiPermissionsFooter =>
+      'اوپر بند کی گئی کوئی بھی ڈیٹا قسم اسسٹنٹ کو کبھی نہیں بھیجی جاتی۔';
+
+  @override
+  String get aiGroqSectionTitle => 'مفت Groq کلید کی ترتیب';
+
+  @override
+  String get aiGroqApiKeyLabel => 'Groq API کلید';
+
+  @override
+  String get aiGetFreeKey => 'مفت کلید حاصل کریں';
+
+  @override
+  String get aiKeySaved => 'محفوظ ہو گئی';
+
+  @override
+  String get aiSaveKey => 'کلید محفوظ کریں';
+
+  @override
+  String get aiGroqStepsGuide =>
+      '1. console.groq.com کھولیں اور ای میل سے سائن ان کریں۔\n2. API Keys پھر Create API Key منتخب کریں (مفت، کارڈ کی ضرورت نہیں)۔\n3. gsk_ سے شروع ہونے والی کلید کاپی کر کے یہاں پیسٹ کریں۔';
+
+  @override
+  String get aiGroqModelLabel => 'منتخب Groq ماڈل';
+
+  @override
+  String get aiGroqModelBest => 'Qwen 3.8 27B (بہترین)';
+
+  @override
+  String get aiGroqModelFast => 'GPT-OSS 20B (تیز تر)';
+
+  @override
+  String get aiLocalModelsSectionTitle => 'ڈیوائس پر مقامی ماڈلز';
+
+  @override
+  String aiLocalModelSpecsLine(
+      int sizeMb, String ramGb, String quality, String speed) {
+    return 'سائز: $sizeMb MB · ریم: $ramGb GB · عربی: $quality · $speed';
+  }
+
+  @override
+  String get aiLocalModelActive => 'فعال ✓';
+
+  @override
+  String aiLocalModelDownloadingPct(int pct) {
+    return 'ڈاؤن لوڈ ہو رہا ہے ($pct%)…';
+  }
+
+  @override
+  String get aiLocalModelActivate => 'یہ ماڈل فعال کریں';
+
+  @override
+  String aiLocalModelDownloadSize(int sizeMb) {
+    return 'ڈاؤن لوڈ · $sizeMb MB';
+  }
+
+  @override
+  String get aiCloudBullet1 =>
+      '• ذاتی کلید کے ساتھ مفت، کریڈٹ کارڈ کی ضرورت نہیں';
+
+  @override
+  String get aiCloudBullet2 =>
+      '• آپ کا ڈیٹا کلاؤڈ ماڈلز کی تربیت کے لیے استعمال نہیں ہوتا';
+
+  @override
+  String get aiCloudBullet3 => '• نہایت تیز رفتار اور بہترین لسانی معیار';
+
+  @override
+  String get aiCloudBullet4 => '• انٹرنیٹ کنکشن درکار ہے';
+
+  @override
+  String get aiLocalBullet1 =>
+      '• مکمل رازداری: کچھ بھی آپ کی ڈیوائس سے باہر نہیں جاتا';
+
+  @override
+  String get aiLocalBullet2 =>
+      '• ماڈل ڈاؤن لوڈ ہونے کے بعد انٹرنیٹ کے بغیر چلتا ہے';
+
+  @override
+  String get aiLocalBullet3 =>
+      '• چلتے وقت زیادہ اسٹوریج اور ریم استعمال کرتا ہے';
+
+  @override
+  String get aiLocalBullet4 =>
+      '• ماڈل مکمل طور پر ایپ کے اندر مقامی طور پر چلتا ہے';
+
+  @override
+  String get aiWelcomeTitle => 'RibatAI میں خوش آمدید';
+
+  @override
+  String get aiWelcomeBody =>
+      'نمازوں کے گرد کاموں کو منظم کرنے، وقت کے ٹکراؤ کی نشاندہی اور نئے منصوبے تجویز کرنے والا آپ کا ذاتی ساتھی — مکمل رازداری کے ساتھ۔';
+
+  @override
+  String get aiStartSetupCta => 'ترتیب شروع کریں (4 آسان مراحل)';
+
+  @override
+  String get aiChooseProviderTitle => 'اپنے لیے مناسب طریقہ کار منتخب کریں';
+
+  @override
+  String get aiProviderCloudRecommended => 'کلاؤڈ (Groq) — تجویز کردہ';
+
+  @override
+  String get aiProviderLocalOffline => 'ڈیوائس پر مقامی (آف لائن)';
+
+  @override
+  String get aiSetupCloudBullet1 =>
+      'ذاتی کلید کے ساتھ مفت (کارڈ کی ضرورت نہیں)';
+
+  @override
+  String get aiSetupCloudBullet2 =>
+      'Groq آپ کے ڈیٹا سے اپنے ماڈلز کو تربیت نہیں دیتا';
+
+  @override
+  String get aiSetupCloudBullet3 =>
+      'انٹرنیٹ سے منسلک کسی بھی ڈیوائس پر تیز رفتار';
+
+  @override
+  String get aiSetupLocalBullet1 =>
+      '100% رازداری — کچھ بھی آپ کے فون سے باہر نہیں جاتا';
+
+  @override
+  String get aiSetupLocalBullet2 => 'ماڈل ڈاؤن لوڈ ہونے کے بعد آف لائن چلتا ہے';
+
+  @override
+  String get aiSetupLocalBullet3 => 'مناسب اسٹوریج اور ریم درکار ہے';
+
+  @override
+  String get aiLocalModelsIntro =>
+      'دستیاب مقامی ماڈلز (ڈاؤن لوڈ سے پہلے اسٹوریج اور ریم چیک کریں):';
+
+  @override
+  String aiSetupLocalSpecLine(int sizeMb, String ramGb, String quality) {
+    return 'سائز: $sizeMb MB · RAM: $ramGb GB · عربی: $quality';
+  }
+
+  @override
+  String get aiDownloadBtn => 'ڈاؤن لوڈ';
+
+  @override
+  String get aiUseGroqForNow => 'فی الحال Groq استعمال کریں';
+
+  @override
+  String get aiEnterGroqKeyTitle => 'اپنی مفت Groq کلید درج کریں';
+
+  @override
+  String get aiEnterGroqKeySteps =>
+      '1. console.groq.com کھولیں اور ای میل سے سائن ان کریں۔\n2. ایک مفت API کلید بنائیں اور یہاں پیسٹ کریں۔';
+
+  @override
+  String get aiOpenGroqConsole => 'console.groq.com کھولیں';
+
+  @override
+  String get aiSetLocalPermissionsTitle => 'مقامی ماڈل کی اجازتیں طے کریں';
+
+  @override
+  String get aiSetCloudPermissionsTitle => 'کلاؤڈ ماڈل کی اجازتیں طے کریں';
+
+  @override
+  String get aiPermReflectionSummaryShort =>
+      'تأملات کا مقامی خلاصہ (آپ کے جائزے کے ساتھ)';
+
+  @override
+  String get aiAllPermissionsAndSettings => 'تمام اجازتیں اور ترتیبات';
+
+  @override
+  String get aiSaveKeyAndStart => 'کلید محفوظ کر کے شروع کریں';
+
+  @override
+  String get aiStepNext => 'اگلا';
+
+  @override
+  String get aiStepBack => 'واپس';
+
+  @override
+  String get aiReflectionReviewTitle =>
+      'شیئر کرنے سے پہلے تأملات کے خلاصے کا جائزہ لیں';
+
+  @override
+  String get aiReflectionReviewBody =>
+      'آپ کے تأملات اصل متن کے بغیر ڈیوائس پر خلاصہ کیے گئے ہیں۔ اسسٹنٹ کو یہی متن ملے گا:';
+
+  @override
+  String get aiDoNotShare => 'شیئر نہ کریں';
+
+  @override
+  String get aiApproveAndShare => 'منظور کر کے شیئر کریں';
 }

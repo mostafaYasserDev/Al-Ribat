@@ -2555,4 +2555,327 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get syncFileLocationBtn => 'Lokasi berkas';
+
+  @override
+  String get aiStarterPrompt1 =>
+      'Evaluasi pembagian tugasku di antara waktu salat hari ini';
+
+  @override
+  String get aiStarterPrompt2 =>
+      'Apakah ada jadwal bentrok atau padat antara Magrib dan Isya?';
+
+  @override
+  String get aiStarterPrompt3 =>
+      'Sarankan rencana sederhana untuk meningkatkan konsistensiku pekan ini';
+
+  @override
+  String aiModelCloudPrefix(String name) {
+    return 'Cloud · $name';
+  }
+
+  @override
+  String aiModelLocalPrefix(String name) {
+    return 'Lokal · $name';
+  }
+
+  @override
+  String get aiModelLocalUnset => 'Lokal · Belum dipilih';
+
+  @override
+  String get aiManageModelsAndSettings => 'Kelola model & pengaturan';
+
+  @override
+  String get aiMenuNewChat => 'Obrolan baru';
+
+  @override
+  String aiMenuPreviousChatsCount(int count) {
+    return 'Obrolan sebelumnya ($count)';
+  }
+
+  @override
+  String get aiMenuSettingsAndPermissions => 'Pengaturan & izin';
+
+  @override
+  String get aiMenuPreviewReflectionSummary => 'Pratinjau ringkasan refleksi';
+
+  @override
+  String get aiMenuDeleteCurrentChat => 'Hapus obrolan ini';
+
+  @override
+  String get aiPreviousChatsTitle => 'Obrolan sebelumnya';
+
+  @override
+  String aiMessagesCount(int count) {
+    return '$count pesan';
+  }
+
+  @override
+  String get aiOptionsTooltip => 'Opsi';
+
+  @override
+  String get aiLoadHistoryError => 'Tidak dapat memuat obrolan sebelumnya.';
+
+  @override
+  String get aiEmptyStateGreeting =>
+      'Bagaimana saya bisa membantu menata waktumu hari ini?';
+
+  @override
+  String get aiInputHint => 'Tulis pesan untuk asisten…';
+
+  @override
+  String get aiSettingsTitle => 'Asisten AI';
+
+  @override
+  String get aiProviderSectionTitle => 'Penyedia AI';
+
+  @override
+  String get aiProviderCloudLabel => 'Cloud (Groq)';
+
+  @override
+  String get aiProviderLocalLabel => 'Lokal (Di perangkat)';
+
+  @override
+  String get aiPermissionsSectionTitle => 'Izin Akses Data';
+
+  @override
+  String get aiPermissionsCloudTab => 'Izin Cloud';
+
+  @override
+  String get aiPermissionsLocalTab => 'Izin Lokal';
+
+  @override
+  String get aiPermProactiveAlertsTitle => 'Pengingat proaktif cerdas';
+
+  @override
+  String get aiPermProactiveAlertsSubtitle =>
+      'Analisis lokal untuk mengingatkan jadwal padat atau konsistensi yang menurun';
+
+  @override
+  String get aiPermActivitiesTitle => 'Tugas & aktivitas';
+
+  @override
+  String get aiPermActivitiesSubtitle =>
+      'Lihat tugas dan status penyelesaian harianmu';
+
+  @override
+  String get aiPermPrayerTitle => 'Waktu salat';
+
+  @override
+  String get aiPermPrayerSubtitle =>
+      'Atur tugas di sekitar waktu salat dan deteksi jeda yang sempit';
+
+  @override
+  String get aiPermProjectsTitle => 'Proyek';
+
+  @override
+  String get aiPermProjectsSubtitle =>
+      'Bagikan nama proyek dan progres penyelesaiannya';
+
+  @override
+  String get aiPermFocusTitle => 'Sesi fokus';
+
+  @override
+  String get aiPermFocusSubtitle => 'Bagikan durasi sesi fokus mingguan';
+
+  @override
+  String get aiPermReflectionsFullTitle => 'Refleksi lengkap (teks asli)';
+
+  @override
+  String get aiPermReflectionsFullSubtitle =>
+      'Sensitif — membagikan teks catatanmu secara langsung';
+
+  @override
+  String get aiPermReflectionSummaryTitle => 'Ringkasan refleksi lokal';
+
+  @override
+  String get aiPermReflectionSummarySubtitle =>
+      'Dirangkum di perangkat tanpa teks asli; kamu tinjau sebelum dibagikan';
+
+  @override
+  String get aiPermissionsFooter =>
+      'Kategori data yang dimatikan di atas tidak pernah dikirim ke asisten.';
+
+  @override
+  String get aiGroqSectionTitle => 'Pengaturan Kunci Groq Gratis';
+
+  @override
+  String get aiGroqApiKeyLabel => 'Kunci API Groq';
+
+  @override
+  String get aiGetFreeKey => 'Dapatkan kunci gratis';
+
+  @override
+  String get aiKeySaved => 'Tersimpan';
+
+  @override
+  String get aiSaveKey => 'Simpan kunci';
+
+  @override
+  String get aiGroqStepsGuide =>
+      '1. Buka console.groq.com dan masuk dengan email.\n2. Pilih API Keys lalu Create API Key (gratis tanpa kartu).\n3. Salin kunci berawalan gsk_ dan tempel di sini.';
+
+  @override
+  String get aiGroqModelLabel => 'Model Groq yang digunakan';
+
+  @override
+  String get aiGroqModelBest => 'Qwen 3.8 27B (Terbaik)';
+
+  @override
+  String get aiGroqModelFast => 'GPT-OSS 20B (Lebih cepat)';
+
+  @override
+  String get aiLocalModelsSectionTitle => 'Model Lokal di Perangkat';
+
+  @override
+  String aiLocalModelSpecsLine(
+      int sizeMb, String ramGb, String quality, String speed) {
+    return 'Ukuran: $sizeMb MB · RAM: $ramGb GB · Arab: $quality · $speed';
+  }
+
+  @override
+  String get aiLocalModelActive => 'Aktif ✓';
+
+  @override
+  String aiLocalModelDownloadingPct(int pct) {
+    return 'Mengunduh ($pct%)…';
+  }
+
+  @override
+  String get aiLocalModelActivate => 'Aktifkan model ini';
+
+  @override
+  String aiLocalModelDownloadSize(int sizeMb) {
+    return 'Unduh · $sizeMb MB';
+  }
+
+  @override
+  String get aiCloudBullet1 =>
+      '• Gratis dengan kunci pribadimu tanpa kartu kredit';
+
+  @override
+  String get aiCloudBullet2 =>
+      '• Datamu tidak digunakan untuk melatih model cloud';
+
+  @override
+  String get aiCloudBullet3 =>
+      '• Sangat cepat dengan kualitas bahasa yang tinggi';
+
+  @override
+  String get aiCloudBullet4 => '• Memerlukan koneksi internet';
+
+  @override
+  String get aiLocalBullet1 =>
+      '• Privasi penuh: tidak ada data yang keluar dari perangkat';
+
+  @override
+  String get aiLocalBullet2 => '• Berfungsi offline setelah model diunduh';
+
+  @override
+  String get aiLocalBullet3 =>
+      '• Memakai lebih banyak penyimpanan dan RAM saat berjalan';
+
+  @override
+  String get aiLocalBullet4 =>
+      '• Model dijalankan sepenuhnya di dalam aplikasi';
+
+  @override
+  String get aiWelcomeTitle => 'Selamat datang di RibatAI';
+
+  @override
+  String get aiWelcomeBody =>
+      'Asisten pribadimu untuk menata tugas di sekitar waktu salat, mendeteksi jadwal bentrok, dan mengusulkan proyek baru — dengan kendali privasi penuh.';
+
+  @override
+  String get aiStartSetupCta => 'Mulai pengaturan (4 langkah cepat)';
+
+  @override
+  String get aiChooseProviderTitle => 'Pilih cara menjalankan asisten';
+
+  @override
+  String get aiProviderCloudRecommended => 'Cloud (Groq) — direkomendasikan';
+
+  @override
+  String get aiProviderLocalOffline => 'Lokal di perangkat (offline)';
+
+  @override
+  String get aiSetupCloudBullet1 => 'Gratis dengan kunci pribadi (tanpa kartu)';
+
+  @override
+  String get aiSetupCloudBullet2 => 'Groq tidak melatih model dengan datamu';
+
+  @override
+  String get aiSetupCloudBullet3 =>
+      'Sangat cepat di perangkat mana pun yang terhubung';
+
+  @override
+  String get aiSetupLocalBullet1 =>
+      'Privasi 100% — tidak ada yang keluar dari ponselmu';
+
+  @override
+  String get aiSetupLocalBullet2 => 'Berfungsi offline setelah mengunduh model';
+
+  @override
+  String get aiSetupLocalBullet3 =>
+      'Memerlukan ruang simpan dan RAM yang cukup';
+
+  @override
+  String get aiLocalModelsIntro =>
+      'Model lokal yang tersedia (cek penyimpanan & RAM sebelum mengunduh):';
+
+  @override
+  String aiSetupLocalSpecLine(int sizeMb, String ramGb, String quality) {
+    return 'Ukuran: $sizeMb MB · RAM: $ramGb GB · Arab: $quality';
+  }
+
+  @override
+  String get aiDownloadBtn => 'Unduh';
+
+  @override
+  String get aiUseGroqForNow => 'Gunakan Groq dulu';
+
+  @override
+  String get aiEnterGroqKeyTitle => 'Masukkan kunci Groq gratismu';
+
+  @override
+  String get aiEnterGroqKeySteps =>
+      '1. Buka console.groq.com dan masuk dengan email.\n2. Buat API Key gratis lalu tempel di sini.';
+
+  @override
+  String get aiOpenGroqConsole => 'Buka console.groq.com';
+
+  @override
+  String get aiSetLocalPermissionsTitle => 'Atur izin model lokal';
+
+  @override
+  String get aiSetCloudPermissionsTitle => 'Atur izin model cloud';
+
+  @override
+  String get aiPermReflectionSummaryShort =>
+      'Ringkasan refleksi lokal (ditinjau olehmu)';
+
+  @override
+  String get aiAllPermissionsAndSettings => 'Semua izin & pengaturan';
+
+  @override
+  String get aiSaveKeyAndStart => 'Simpan kunci & mulai';
+
+  @override
+  String get aiStepNext => 'Lanjut';
+
+  @override
+  String get aiStepBack => 'Kembali';
+
+  @override
+  String get aiReflectionReviewTitle =>
+      'Tinjau ringkasan refleksi sebelum dibagikan';
+
+  @override
+  String get aiReflectionReviewBody =>
+      'Refleksimu dirangkum di perangkat tanpa teks asli. Inilah teks yang akan diterima asisten:';
+
+  @override
+  String get aiDoNotShare => 'Jangan bagikan';
+
+  @override
+  String get aiApproveAndShare => 'Setuju & bagikan';
 }

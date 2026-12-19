@@ -2552,4 +2552,327 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get syncFileLocationBtn => 'Konum';
+
+  @override
+  String get aiStarterPrompt1 =>
+      'Bugün görevlerimin namaz vakitlerine dağılımını değerlendir';
+
+  @override
+  String get aiStarterPrompt2 =>
+      'Akşam ile yatsı arasında çakışma veya yoğunluk var mı?';
+
+  @override
+  String get aiStarterPrompt3 =>
+      'Bu hafta düzenimi güçlendirecek sade bir plan öner';
+
+  @override
+  String aiModelCloudPrefix(String name) {
+    return 'Bulut · $name';
+  }
+
+  @override
+  String aiModelLocalPrefix(String name) {
+    return 'Yerel · $name';
+  }
+
+  @override
+  String get aiModelLocalUnset => 'Yerel · Seçilmedi';
+
+  @override
+  String get aiManageModelsAndSettings => 'Modelleri ve ayarları yönet';
+
+  @override
+  String get aiMenuNewChat => 'Yeni sohbet';
+
+  @override
+  String aiMenuPreviousChatsCount(int count) {
+    return 'Önceki sohbetler ($count)';
+  }
+
+  @override
+  String get aiMenuSettingsAndPermissions => 'Ayarlar ve izinler';
+
+  @override
+  String get aiMenuPreviewReflectionSummary => 'Tefekkür özetini önizle';
+
+  @override
+  String get aiMenuDeleteCurrentChat => 'Mevcut sohbeti sil';
+
+  @override
+  String get aiPreviousChatsTitle => 'Önceki sohbetler';
+
+  @override
+  String aiMessagesCount(int count) {
+    return '$count mesaj';
+  }
+
+  @override
+  String get aiOptionsTooltip => 'Seçenekler';
+
+  @override
+  String get aiLoadHistoryError => 'Önceki sohbetler yüklenemedi.';
+
+  @override
+  String get aiEmptyStateGreeting =>
+      'Bugün vaktini düzenlemende nasıl yardımcı olabilirim?';
+
+  @override
+  String get aiInputHint => 'Asistanına bir mesaj yaz…';
+
+  @override
+  String get aiSettingsTitle => 'Yapay Zeka Asistanı';
+
+  @override
+  String get aiProviderSectionTitle => 'Yapay Zeka Sağlayıcısı';
+
+  @override
+  String get aiProviderCloudLabel => 'Bulut (Groq)';
+
+  @override
+  String get aiProviderLocalLabel => 'Yerel (Cihazda)';
+
+  @override
+  String get aiPermissionsSectionTitle => 'Veri Erişim İzinleri';
+
+  @override
+  String get aiPermissionsCloudTab => 'Bulut izinleri';
+
+  @override
+  String get aiPermissionsLocalTab => 'Yerel izinler';
+
+  @override
+  String get aiPermProactiveAlertsTitle => 'Akıllı proaktif uyarılar';
+
+  @override
+  String get aiPermProactiveAlertsSubtitle =>
+      'Yoğun programı veya düşen düzeni cihazda analiz ederek uyarır';
+
+  @override
+  String get aiPermActivitiesTitle => 'Görevler ve etkinlikler';
+
+  @override
+  String get aiPermActivitiesSubtitle =>
+      'Görevlerini ve günlük tamamlanma durumlarını görür';
+
+  @override
+  String get aiPermPrayerTitle => 'Namaz vakitleri';
+
+  @override
+  String get aiPermPrayerSubtitle =>
+      'Görevleri namazların etrafına dengeler ve dar aralıkları fark eder';
+
+  @override
+  String get aiPermProjectsTitle => 'Projeler';
+
+  @override
+  String get aiPermProjectsSubtitle =>
+      'Proje adlarını ve tamamlanma oranlarını paylaşır';
+
+  @override
+  String get aiPermFocusTitle => 'Odaklanma oturumları';
+
+  @override
+  String get aiPermFocusSubtitle => 'Haftalık odaklanma sürelerini paylaşır';
+
+  @override
+  String get aiPermReflectionsFullTitle => 'Tam tefekkürler (ham metin)';
+
+  @override
+  String get aiPermReflectionsFullSubtitle =>
+      'Hassas — günlük notlarını doğrudan paylaşır';
+
+  @override
+  String get aiPermReflectionSummaryTitle => 'Yerel tefekkür özeti';
+
+  @override
+  String get aiPermReflectionSummarySubtitle =>
+      'Ham metin olmadan cihazda özetlenir; paylaşmadan önce onaylarsın';
+
+  @override
+  String get aiPermissionsFooter =>
+      'Yukarıda kapatılan hiçbir veri türü asistana gönderilmez.';
+
+  @override
+  String get aiGroqSectionTitle => 'Ücretsiz Groq Anahtarı Kurulumu';
+
+  @override
+  String get aiGroqApiKeyLabel => 'Groq API anahtarı';
+
+  @override
+  String get aiGetFreeKey => 'Ücretsiz anahtar al';
+
+  @override
+  String get aiKeySaved => 'Kaydedildi';
+
+  @override
+  String get aiSaveKey => 'Anahtarı kaydet';
+
+  @override
+  String get aiGroqStepsGuide =>
+      '1. console.groq.com adresini açıp e-posta ile giriş yap.\n2. API Keys → Create API Key seç (ücretsiz, kart gerekmez).\n3. gsk_ ile başlayan anahtarı kopyalayıp buraya yapıştır.';
+
+  @override
+  String get aiGroqModelLabel => 'Kullanılan Groq modeli';
+
+  @override
+  String get aiGroqModelBest => 'Qwen 3.8 27B (En iyi)';
+
+  @override
+  String get aiGroqModelFast => 'GPT-OSS 20B (Daha hızlı)';
+
+  @override
+  String get aiLocalModelsSectionTitle => 'Cihaz Üzerindeki Yerel Modeller';
+
+  @override
+  String aiLocalModelSpecsLine(
+      int sizeMb, String ramGb, String quality, String speed) {
+    return 'Boyut: $sizeMb MB · RAM: $ramGb GB · Arapça: $quality · $speed';
+  }
+
+  @override
+  String get aiLocalModelActive => 'Etkin ✓';
+
+  @override
+  String aiLocalModelDownloadingPct(int pct) {
+    return 'İndiriliyor (%$pct)…';
+  }
+
+  @override
+  String get aiLocalModelActivate => 'Bu modeli kullan';
+
+  @override
+  String aiLocalModelDownloadSize(int sizeMb) {
+    return 'İndir · $sizeMb MB';
+  }
+
+  @override
+  String get aiCloudBullet1 =>
+      '• Kişisel anahtarınla ücretsiz, kredi kartı gerekmez';
+
+  @override
+  String get aiCloudBullet2 =>
+      '• Verilerin bulut modellerini eğitmek için kullanılmaz';
+
+  @override
+  String get aiCloudBullet3 => '• Çok hızlı ve yüksek dil kalitesi';
+
+  @override
+  String get aiCloudBullet4 => '• İnternet bağlantısı gerektirir';
+
+  @override
+  String get aiLocalBullet1 => '• Tam gizlilik: hiçbir veri cihazından çıkmaz';
+
+  @override
+  String get aiLocalBullet2 => '• Model indirildikten sonra çevrimdışı çalışır';
+
+  @override
+  String get aiLocalBullet3 =>
+      '• Çalışırken daha fazla depolama ve RAM kullanır';
+
+  @override
+  String get aiLocalBullet4 =>
+      '• Model tamamen uygulama içinde yerel olarak çalışır';
+
+  @override
+  String get aiWelcomeTitle => 'RibatAI\'ye Hoş Geldin';
+
+  @override
+  String get aiWelcomeBody =>
+      'Görevlerini namazlara göre düzenleyen, çakışmaları yakalayan ve tek dokunuşla projeler öneren kişisel asistanın — tam gizlilik kontrolüyle.';
+
+  @override
+  String get aiStartSetupCta => 'Kuruluma başla (4 hızlı adım)';
+
+  @override
+  String get aiChooseProviderTitle => 'Sana uygun çalışma biçimini seç';
+
+  @override
+  String get aiProviderCloudRecommended => 'Bulut (Groq) — önerilen';
+
+  @override
+  String get aiProviderLocalOffline => 'Cihazda yerel (çevrimdışı)';
+
+  @override
+  String get aiSetupCloudBullet1 =>
+      'Kişisel anahtarla ücretsiz (kart gerekmez)';
+
+  @override
+  String get aiSetupCloudBullet2 =>
+      'Groq verilerini model eğitiminde kullanmaz';
+
+  @override
+  String get aiSetupCloudBullet3 =>
+      'İnternete bağlı her cihazda çok hızlı çalışır';
+
+  @override
+  String get aiSetupLocalBullet1 =>
+      '%100 gizli — hiçbir şey telefonundan çıkmaz';
+
+  @override
+  String get aiSetupLocalBullet2 =>
+      'Model indirildikten sonra çevrimdışı çalışır';
+
+  @override
+  String get aiSetupLocalBullet3 => 'Yeterli depolama ve RAM gerektirir';
+
+  @override
+  String get aiLocalModelsIntro =>
+      'Kullanılabilir yerel modeller (indirmeden önce depolama ve RAM\'i kontrol et):';
+
+  @override
+  String aiSetupLocalSpecLine(int sizeMb, String ramGb, String quality) {
+    return 'Boyut: $sizeMb MB · RAM: $ramGb GB · Arapça: $quality';
+  }
+
+  @override
+  String get aiDownloadBtn => 'İndir';
+
+  @override
+  String get aiUseGroqForNow => 'Şimdilik Groq kullan';
+
+  @override
+  String get aiEnterGroqKeyTitle => 'Ücretsiz Groq anahtarını gir';
+
+  @override
+  String get aiEnterGroqKeySteps =>
+      '1. console.groq.com adresini aç ve e-posta ile giriş yap.\n2. Ücretsiz bir API anahtarı oluşturup buraya yapıştır.';
+
+  @override
+  String get aiOpenGroqConsole => 'console.groq.com\'u aç';
+
+  @override
+  String get aiSetLocalPermissionsTitle => 'Yerel model izinlerini belirle';
+
+  @override
+  String get aiSetCloudPermissionsTitle => 'Bulut model izinlerini belirle';
+
+  @override
+  String get aiPermReflectionSummaryShort =>
+      'Yerel tefekkür özeti (senin onayınla)';
+
+  @override
+  String get aiAllPermissionsAndSettings => 'Tüm izinler ve ayarlar';
+
+  @override
+  String get aiSaveKeyAndStart => 'Anahtarı kaydet ve başla';
+
+  @override
+  String get aiStepNext => 'İleri';
+
+  @override
+  String get aiStepBack => 'Geri';
+
+  @override
+  String get aiReflectionReviewTitle =>
+      'Paylaşmadan önce tefekkür özetini incele';
+
+  @override
+  String get aiReflectionReviewBody =>
+      'Tefekkürlerin ham metin olmadan cihazda özetlendi. Asistanın alacağı metin tam olarak şudur:';
+
+  @override
+  String get aiDoNotShare => 'Paylaşma';
+
+  @override
+  String get aiApproveAndShare => 'Onayla ve paylaş';
 }

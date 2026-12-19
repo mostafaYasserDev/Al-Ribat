@@ -7,6 +7,7 @@ import '../../settings/presentation/widgets/settings_ui_components.dart';
 import '../application/ai_providers.dart';
 import '../domain/ai_local_model_spec.dart';
 import '../domain/ai_provider_config.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'widgets/ai_model_download_sheet.dart';
 
 class AiSettingsPage extends ConsumerStatefulWidget {
@@ -74,6 +75,7 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
               .updatePermissions(next);
     }
 
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
@@ -83,29 +85,29 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
           parent: AlwaysScrollableScrollPhysics(),
         ),
         slivers: [
-          const FrostedSettingsSliverAppBar(
-            title: 'المساعد الذكي',
+          FrostedSettingsSliverAppBar(
+            title: l10n.aiSettingsTitle,
           ),
           SliverToBoxAdapter(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SettingsSectionHeader(title: 'مزوِّد الذكاء الاصطناعي'),
+                SettingsSectionHeader(title: l10n.aiProviderSectionTitle),
                 SettingsGroupCard(
                   dividerIndent: 16,
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(12),
                       child: AnimatedSegmentedControl<AiProviderType>(
-                        options: const [
+                        options: [
                           SegmentOption(
                             value: AiProviderType.groqCloud,
-                            label: 'سحابي (Groq)',
+                            label: l10n.aiProviderCloudLabel,
                             icon: Icons.cloud_outlined,
                           ),
                           SegmentOption(
                             value: AiProviderType.localLlm,
-                            label: 'محلي (على الجهاز)',
+                            label: l10n.aiProviderLocalLabel,
                             icon: Icons.smartphone_rounded,
                           ),
                         ],
@@ -126,24 +128,29 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                 AnimatedSwitcher(
                   duration: const Duration(milliseconds: 240),
                   child: config.type == AiProviderType.groqCloud
-                      ? _buildGroqSection(theme, colorScheme, config)
-                      : _buildLocalModelsPreview(theme, colorScheme, config),
+                      ? _buildGroqSection(l10n, theme, colorScheme, config)
+                      : _buildLocalModelsPreview(
+                          l10n,
+                          theme,
+                          colorScheme,
+                          config,
+                        ),
                 ),
-                const SettingsSectionHeader(title: 'صلاحيات الوصول للبيانات'),
+                SettingsSectionHeader(title: l10n.aiPermissionsSectionTitle),
                 SettingsGroupCard(
                   children: [
                     Padding(
                       padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
                       child: AnimatedSegmentedControl<AiProviderType>(
-                        options: const [
+                        options: [
                           SegmentOption(
                             value: AiProviderType.groqCloud,
-                            label: 'صلاحيات السحابي',
+                            label: l10n.aiPermissionsCloudTab,
                             icon: Icons.cloud_outlined,
                           ),
                           SegmentOption(
                             value: AiProviderType.localLlm,
-                            label: 'صلاحيات المحلي',
+                            label: l10n.aiPermissionsLocalTab,
                             icon: Icons.smartphone_rounded,
                           ),
                         ],
@@ -154,9 +161,8 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                     SettingsSwitchTile(
                       icon: Icons.notifications_active_outlined,
                       iconColor: const Color(0xFFFF9500),
-                      title: 'التنبيهات الاستباقية الذكية',
-                      subtitle:
-                          'تحليل محلي لتنبيهك عند ازدحام الجدول أو تراجع الالتزام',
+                      title: l10n.aiPermProactiveAlertsTitle,
+                      subtitle: l10n.aiPermProactiveAlertsSubtitle,
                       value: config.proactiveAlertsEnabled,
                       onChanged: (v) =>
                           ref.read(aiConfigProvider.notifier).updateConfig(
@@ -166,8 +172,8 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                     SettingsSwitchTile(
                       icon: Icons.task_alt_rounded,
                       iconColor: const Color(0xFF34C759),
-                      title: 'المهام والأنشطة',
-                      subtitle: 'الاطلاع على مهامك وحالة إنجازها اليومي',
+                      title: l10n.aiPermActivitiesTitle,
+                      subtitle: l10n.aiPermActivitiesSubtitle,
                       value: perms.allowActivities,
                       onChanged: (v) =>
                           savePerms(perms.copyWith(allowActivities: v)),
@@ -175,9 +181,8 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                     SettingsSwitchTile(
                       icon: Icons.mosque_rounded,
                       iconColor: const Color(0xFF1F6F4A),
-                      title: 'أوقات الصلاة',
-                      subtitle:
-                          'توزيع المهام حول الصلوات واكتشاف الفترات الضيقة',
+                      title: l10n.aiPermPrayerTitle,
+                      subtitle: l10n.aiPermPrayerSubtitle,
                       value: perms.allowPrayer,
                       onChanged: (v) =>
                           savePerms(perms.copyWith(allowPrayer: v)),
@@ -185,8 +190,8 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                     SettingsSwitchTile(
                       icon: Icons.folder_rounded,
                       iconColor: const Color(0xFFFF9500),
-                      title: 'المشاريع',
-                      subtitle: 'مشاركة أسماء المشاريع ونسب إنجازها',
+                      title: l10n.aiPermProjectsTitle,
+                      subtitle: l10n.aiPermProjectsSubtitle,
                       value: perms.allowProjects,
                       onChanged: (v) =>
                           savePerms(perms.copyWith(allowProjects: v)),
@@ -194,8 +199,8 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                     SettingsSwitchTile(
                       icon: Icons.timer_rounded,
                       iconColor: const Color(0xFF5856D6),
-                      title: 'جلسات التركيز',
-                      subtitle: 'مشاركة مدد جلسات التركيز الأسبوعية',
+                      title: l10n.aiPermFocusTitle,
+                      subtitle: l10n.aiPermFocusSubtitle,
                       value: perms.allowWorkSessions,
                       onChanged: (v) =>
                           savePerms(perms.copyWith(allowWorkSessions: v)),
@@ -203,8 +208,8 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                     SettingsSwitchTile(
                       icon: Icons.menu_book_rounded,
                       iconColor: const Color(0xFFFF3B30),
-                      title: 'التأملات الكاملة (نص حرفي)',
-                      subtitle: 'حساسة — مشاركة نصوص خواطرك مباشرة',
+                      title: l10n.aiPermReflectionsFullTitle,
+                      subtitle: l10n.aiPermReflectionsFullSubtitle,
                       value: perms.allowReflections,
                       onChanged: (v) =>
                           savePerms(perms.copyWith(allowReflections: v)),
@@ -216,9 +221,8 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                           : SettingsSwitchTile(
                               icon: Icons.shield_outlined,
                               iconColor: const Color(0xFF007AFF),
-                              title: 'ملخص التأملات المحلي',
-                              subtitle:
-                                  'تلخيص محلي بدون نصوص حرفية، وتراجعه قبل المشاركة',
+                              title: l10n.aiPermReflectionSummaryTitle,
+                              subtitle: l10n.aiPermReflectionSummarySubtitle,
                               value: perms.allowReflectionSummary,
                               onChanged: (v) {
                                 ref
@@ -232,9 +236,8 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                     ),
                   ],
                 ),
-                const SettingsSectionFooter(
-                  text:
-                      'لا يُرسَل أي نوع بيانات مغلق في الصلاحيات أعلاه إلى المساعد نهائياً.',
+                SettingsSectionFooter(
+                  text: l10n.aiPermissionsFooter,
                 ),
                 const SizedBox(height: 36),
               ],
@@ -246,6 +249,7 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
   }
 
   Widget _buildGroqSection(
+    AppLocalizations l10n,
     ThemeData theme,
     ColorScheme colorScheme,
     AiProviderConfig config,
@@ -254,7 +258,7 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
       key: const ValueKey('groq_section'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SettingsSectionHeader(title: 'إعداد مفتاح Groq المجاني'),
+        SettingsSectionHeader(title: l10n.aiGroqSectionTitle),
         SettingsGroupCard(
           dividerIndent: 16,
           children: [
@@ -268,7 +272,7 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                     obscureText: _obscureKey,
                     textDirection: TextDirection.ltr,
                     decoration: InputDecoration(
-                      labelText: 'مفتاح Groq API',
+                      labelText: l10n.aiGroqApiKeyLabel,
                       hintText: 'gsk_...',
                       prefixIcon: const Icon(Icons.key_rounded, size: 19),
                       suffixIcon: IconButton(
@@ -303,7 +307,7 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                                     size: 16, color: colorScheme.primary),
                                 const SizedBox(width: 6),
                                 Text(
-                                  'احصل على مفتاح مجاني',
+                                  l10n.aiGetFreeKey,
                                   style: TextStyle(
                                     fontSize: 12.5,
                                     fontWeight: FontWeight.w700,
@@ -339,7 +343,9 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                                 ),
                                 const SizedBox(width: 6),
                                 Text(
-                                  _savedFeedback ? 'تم الحفظ' : 'حفظ المفتاح',
+                                  _savedFeedback
+                                      ? l10n.aiKeySaved
+                                      : l10n.aiSaveKey,
                                   style: const TextStyle(
                                     fontSize: 12.5,
                                     fontWeight: FontWeight.w700,
@@ -355,9 +361,7 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    '1. افتح console.groq.com وسجّل بالبريد الإلكتروني.\n'
-                    '2. اختر API Keys ثم Create API Key (مجاني بدون بطاقة).\n'
-                    '3. انسخ المفتاح الذي يبدأ بـ gsk_ والصقه هنا.',
+                    l10n.aiGroqStepsGuide,
                     style: theme.textTheme.bodySmall?.copyWith(
                       height: 1.5,
                       color: colorScheme.onSurface.withValues(alpha: 0.65),
@@ -372,7 +376,7 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'نموذج Groq المستخدم',
+                    l10n.aiGroqModelLabel,
                     style: theme.textTheme.bodySmall?.copyWith(
                       fontWeight: FontWeight.w700,
                       color: colorScheme.onSurface.withValues(alpha: 0.72),
@@ -380,14 +384,14 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                   ),
                   const SizedBox(height: 8),
                   AnimatedSegmentedControl<String>(
-                    options: const [
+                    options: [
                       SegmentOption(
                         value: AiProviderConfig.defaultGroqModel,
-                        label: 'Qwen 3.8 27B (ممتاز)',
+                        label: l10n.aiGroqModelBest,
                       ),
                       SegmentOption(
                         value: AiProviderConfig.fastGroqModel,
-                        label: 'GPT-OSS 20B (أسرع)',
+                        label: l10n.aiGroqModelFast,
                       ),
                     ],
                     selected: config.groqModel == AiProviderConfig.fastGroqModel
@@ -407,6 +411,7 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
   }
 
   Widget _buildLocalModelsPreview(
+    AppLocalizations l10n,
     ThemeData theme,
     ColorScheme colorScheme,
     AiProviderConfig config,
@@ -419,7 +424,7 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
       key: const ValueKey('local_section'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SettingsSectionHeader(title: 'النماذج المحلية على الجهاز'),
+        SettingsSectionHeader(title: l10n.aiLocalModelsSectionTitle),
         SettingsGroupCard(
           dividerIndent: 16,
           children: [
@@ -494,7 +499,13 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
-                                    'الحجم: ${spec.sizeMb} ميجابايت · الذاكرة: ${(spec.requiredRamMb / 1000).toStringAsFixed(1)} جيجابايت · العربية: ${spec.arabicQualityLabel} · ${spec.speedNote}',
+                                    l10n.aiLocalModelSpecsLine(
+                                      spec.sizeMb,
+                                      (spec.requiredRamMb / 1000)
+                                          .toStringAsFixed(1),
+                                      spec.arabicQualityLabel,
+                                      spec.speedNote,
+                                    ),
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w600,
@@ -543,12 +554,17 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                                   child: Center(
                                     child: Text(
                                       isSelected
-                                          ? 'مفعّل حالياً ✓'
+                                          ? l10n.aiLocalModelActive
                                           : isThisDownloading
-                                              ? 'جاري التنزيل ($dlPct%)…'
+                                              ? l10n.aiLocalModelDownloadingPct(
+                                                  dlPct,
+                                                )
                                               : (isDownloaded
-                                                  ? 'تفعيل هذا النموذج'
-                                                  : 'تنزيل · ${spec.sizeMb} ميجابايت'),
+                                                  ? l10n.aiLocalModelActivate
+                                                  : l10n
+                                                      .aiLocalModelDownloadSize(
+                                                      spec.sizeMb,
+                                                    )),
                                       style: TextStyle(
                                         fontSize: 12.5,
                                         fontWeight: FontWeight.w700,
@@ -591,9 +607,9 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                                         .withValues(alpha: 0.11),
                                     borderRadius: BorderRadius.circular(11),
                                   ),
-                                  child: const Text(
-                                    'حذف',
-                                    style: TextStyle(
+                                  child: Text(
+                                    l10n.actionDelete,
+                                    style: const TextStyle(
                                       fontSize: 12.5,
                                       fontWeight: FontWeight.w700,
                                       color: Color(0xFFFF3B30),
@@ -623,21 +639,22 @@ class _ProviderComparisonBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final isCloud = type == AiProviderType.groqCloud;
     final tint = isCloud ? const Color(0xFF007AFF) : const Color(0xFF5856D6);
     final lines = isCloud
-        ? const [
-            '• مجاني بمفتاحك الشخصي بدون بطاقة ائتمان',
-            '• لا تُستخدم بياناتك لتدريب النماذج السحابية',
-            '• سرعة فائقة وجودة عالية جداً باللغة العربية',
-            '• يتطلب اتصالاً بالإنترنت',
+        ? [
+            l10n.aiCloudBullet1,
+            l10n.aiCloudBullet2,
+            l10n.aiCloudBullet3,
+            l10n.aiCloudBullet4,
           ]
-        : const [
-            '• خصوصية مطلقة: لا شيء يغادر جهازك نهائياً',
-            '• يعمل بدون إنترنت بعد تنزيل النموذج',
-            '• يستهلك مساحة تخزين وذاكرة عشوائية أعلى أثناء التشغيل',
-            '• يُشغَّل النموذج محلياً بالكامل داخل التطبيق',
+        : [
+            l10n.aiLocalBullet1,
+            l10n.aiLocalBullet2,
+            l10n.aiLocalBullet3,
+            l10n.aiLocalBullet4,
           ];
 
     return Container(

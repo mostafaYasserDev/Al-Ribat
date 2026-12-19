@@ -2556,4 +2556,319 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncFileLocationBtn => 'Location';
+
+  @override
+  String get aiStarterPrompt1 =>
+      'Review how my tasks are balanced across today\'s prayers';
+
+  @override
+  String get aiStarterPrompt2 =>
+      'Do I have any overlap or rush between Maghrib and Isha?';
+
+  @override
+  String get aiStarterPrompt3 =>
+      'Suggest a simple plan to strengthen my consistency this week';
+
+  @override
+  String aiModelCloudPrefix(String name) {
+    return 'Cloud · $name';
+  }
+
+  @override
+  String aiModelLocalPrefix(String name) {
+    return 'Local · $name';
+  }
+
+  @override
+  String get aiModelLocalUnset => 'Local · Not set';
+
+  @override
+  String get aiManageModelsAndSettings => 'Manage models & settings';
+
+  @override
+  String get aiMenuNewChat => 'New chat';
+
+  @override
+  String aiMenuPreviousChatsCount(int count) {
+    return 'Previous chats ($count)';
+  }
+
+  @override
+  String get aiMenuSettingsAndPermissions => 'Settings & permissions';
+
+  @override
+  String get aiMenuPreviewReflectionSummary => 'Preview reflection summary';
+
+  @override
+  String get aiMenuDeleteCurrentChat => 'Delete current chat';
+
+  @override
+  String get aiPreviousChatsTitle => 'Previous chats';
+
+  @override
+  String aiMessagesCount(int count) {
+    return '$count messages';
+  }
+
+  @override
+  String get aiOptionsTooltip => 'Options';
+
+  @override
+  String get aiLoadHistoryError => 'Couldn\'t load previous chats.';
+
+  @override
+  String get aiEmptyStateGreeting => 'How can I help organize your day?';
+
+  @override
+  String get aiInputHint => 'Message your assistant…';
+
+  @override
+  String get aiSettingsTitle => 'AI Assistant';
+
+  @override
+  String get aiProviderSectionTitle => 'AI Provider';
+
+  @override
+  String get aiProviderCloudLabel => 'Cloud (Groq)';
+
+  @override
+  String get aiProviderLocalLabel => 'Local (On-device)';
+
+  @override
+  String get aiPermissionsSectionTitle => 'Data Access Permissions';
+
+  @override
+  String get aiPermissionsCloudTab => 'Cloud permissions';
+
+  @override
+  String get aiPermissionsLocalTab => 'Local permissions';
+
+  @override
+  String get aiPermProactiveAlertsTitle => 'Smart proactive nudges';
+
+  @override
+  String get aiPermProactiveAlertsSubtitle =>
+      'On-device check to alert you on packed schedules or slipping habits';
+
+  @override
+  String get aiPermActivitiesTitle => 'Tasks & activities';
+
+  @override
+  String get aiPermActivitiesSubtitle =>
+      'View your tasks and daily completion status';
+
+  @override
+  String get aiPermPrayerTitle => 'Prayer times';
+
+  @override
+  String get aiPermPrayerSubtitle =>
+      'Balance tasks around prayers and spot tight windows';
+
+  @override
+  String get aiPermProjectsTitle => 'Projects';
+
+  @override
+  String get aiPermProjectsSubtitle =>
+      'Share project titles and completion progress';
+
+  @override
+  String get aiPermFocusTitle => 'Focus sessions';
+
+  @override
+  String get aiPermFocusSubtitle => 'Share weekly focus session durations';
+
+  @override
+  String get aiPermReflectionsFullTitle => 'Full reflections (raw text)';
+
+  @override
+  String get aiPermReflectionsFullSubtitle =>
+      'Sensitive — shares your journal entries verbatim';
+
+  @override
+  String get aiPermReflectionSummaryTitle => 'Local reflection summary';
+
+  @override
+  String get aiPermReflectionSummarySubtitle =>
+      'Summarized on-device without raw text; you review before sharing';
+
+  @override
+  String get aiPermissionsFooter =>
+      'Any data category turned off above is never sent to the assistant.';
+
+  @override
+  String get aiGroqSectionTitle => 'Free Groq Key Setup';
+
+  @override
+  String get aiGroqApiKeyLabel => 'Groq API key';
+
+  @override
+  String get aiGetFreeKey => 'Get a free key';
+
+  @override
+  String get aiKeySaved => 'Saved';
+
+  @override
+  String get aiSaveKey => 'Save key';
+
+  @override
+  String get aiGroqStepsGuide =>
+      '1. Open console.groq.com and sign in with email.\n2. Go to API Keys → Create API Key (free, no card needed).\n3. Copy the key starting with gsk_ and paste it here.';
+
+  @override
+  String get aiGroqModelLabel => 'Groq model';
+
+  @override
+  String get aiGroqModelBest => 'Qwen 3.8 27B (Best)';
+
+  @override
+  String get aiGroqModelFast => 'GPT-OSS 20B (Faster)';
+
+  @override
+  String get aiLocalModelsSectionTitle => 'On-device Local Models';
+
+  @override
+  String aiLocalModelSpecsLine(
+      int sizeMb, String ramGb, String quality, String speed) {
+    return 'Size: $sizeMb MB · RAM: $ramGb GB · Arabic: $quality · $speed';
+  }
+
+  @override
+  String get aiLocalModelActive => 'Active ✓';
+
+  @override
+  String aiLocalModelDownloadingPct(int pct) {
+    return 'Downloading ($pct%)…';
+  }
+
+  @override
+  String get aiLocalModelActivate => 'Use this model';
+
+  @override
+  String aiLocalModelDownloadSize(int sizeMb) {
+    return 'Download · $sizeMb MB';
+  }
+
+  @override
+  String get aiCloudBullet1 =>
+      '• Free with your personal API key, no credit card needed';
+
+  @override
+  String get aiCloudBullet2 => '• Your data isn\'t used to train cloud models';
+
+  @override
+  String get aiCloudBullet3 => '• Blazing fast with very high language quality';
+
+  @override
+  String get aiCloudBullet4 => '• Requires an internet connection';
+
+  @override
+  String get aiLocalBullet1 =>
+      '• Total privacy: nothing ever leaves your device';
+
+  @override
+  String get aiLocalBullet2 => '• Works offline once the model is downloaded';
+
+  @override
+  String get aiLocalBullet3 => '• Uses more storage and RAM while running';
+
+  @override
+  String get aiLocalBullet4 => '• Runs entirely on-device inside the app';
+
+  @override
+  String get aiWelcomeTitle => 'Welcome to RibatAI';
+
+  @override
+  String get aiWelcomeBody =>
+      'Your personal companion to anchor tasks around prayers, catch schedule conflicts, and suggest projects in one tap — with full privacy control.';
+
+  @override
+  String get aiStartSetupCta => 'Start setup (4 quick steps)';
+
+  @override
+  String get aiChooseProviderTitle => 'Choose how you\'d like to run it';
+
+  @override
+  String get aiProviderCloudRecommended => 'Cloud (Groq) — recommended';
+
+  @override
+  String get aiProviderLocalOffline => 'On-device local (works offline)';
+
+  @override
+  String get aiSetupCloudBullet1 => 'Free with a personal key (no card needed)';
+
+  @override
+  String get aiSetupCloudBullet2 => 'Groq doesn\'t train models on your data';
+
+  @override
+  String get aiSetupCloudBullet3 => 'Runs ultra-fast on any connected device';
+
+  @override
+  String get aiSetupLocalBullet1 => '100% private — nothing leaves your phone';
+
+  @override
+  String get aiSetupLocalBullet2 => 'Works offline after downloading a model';
+
+  @override
+  String get aiSetupLocalBullet3 => 'Needs enough storage and RAM';
+
+  @override
+  String get aiLocalModelsIntro =>
+      'Available local models (check storage & RAM before downloading):';
+
+  @override
+  String aiSetupLocalSpecLine(int sizeMb, String ramGb, String quality) {
+    return 'Size: $sizeMb MB · RAM: $ramGb GB · Arabic: $quality';
+  }
+
+  @override
+  String get aiDownloadBtn => 'Download';
+
+  @override
+  String get aiUseGroqForNow => 'Use Groq for now';
+
+  @override
+  String get aiEnterGroqKeyTitle => 'Enter your free Groq key';
+
+  @override
+  String get aiEnterGroqKeySteps =>
+      '1. Open console.groq.com and sign in with email.\n2. Create a free API key and paste it here.';
+
+  @override
+  String get aiOpenGroqConsole => 'Open console.groq.com';
+
+  @override
+  String get aiSetLocalPermissionsTitle => 'Set local model permissions';
+
+  @override
+  String get aiSetCloudPermissionsTitle => 'Set cloud model permissions';
+
+  @override
+  String get aiPermReflectionSummaryShort =>
+      'Local reflection summary (reviewed by you)';
+
+  @override
+  String get aiAllPermissionsAndSettings => 'All permissions & settings';
+
+  @override
+  String get aiSaveKeyAndStart => 'Save key & start';
+
+  @override
+  String get aiStepNext => 'Next';
+
+  @override
+  String get aiStepBack => 'Back';
+
+  @override
+  String get aiReflectionReviewTitle =>
+      'Review reflection summary before sharing';
+
+  @override
+  String get aiReflectionReviewBody =>
+      'Your reflections were summarized on-device without any raw text. Here is exactly what the assistant will receive:';
+
+  @override
+  String get aiDoNotShare => 'Don\'t share';
+
+  @override
+  String get aiApproveAndShare => 'Approve & share';
 }

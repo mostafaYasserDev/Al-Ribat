@@ -4641,6 +4641,565 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مكان الملف'**
   String get syncFileLocationBtn;
+
+  /// No description provided for @aiStarterPrompt1.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيّم توزيع مهامي بين الصلوات اليوم'**
+  String get aiStarterPrompt1;
+
+  /// No description provided for @aiStarterPrompt2.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل لدي تعارض أو ضغط بين المغرب والعشاء؟'**
+  String get aiStarterPrompt2;
+
+  /// No description provided for @aiStarterPrompt3.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترح لي خطة بسيطة لتحسين التزامي هذا الأسبوع'**
+  String get aiStarterPrompt3;
+
+  /// No description provided for @aiModelCloudPrefix.
+  ///
+  /// In ar, this message translates to:
+  /// **'سحابي · {name}'**
+  String aiModelCloudPrefix(String name);
+
+  /// No description provided for @aiModelLocalPrefix.
+  ///
+  /// In ar, this message translates to:
+  /// **'محلي · {name}'**
+  String aiModelLocalPrefix(String name);
+
+  /// No description provided for @aiModelLocalUnset.
+  ///
+  /// In ar, this message translates to:
+  /// **'محلي · غير محدد'**
+  String get aiModelLocalUnset;
+
+  /// No description provided for @aiManageModelsAndSettings.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة النماذج والإعدادات'**
+  String get aiManageModelsAndSettings;
+
+  /// No description provided for @aiMenuNewChat.
+  ///
+  /// In ar, this message translates to:
+  /// **'محادثة جديدة'**
+  String get aiMenuNewChat;
+
+  /// No description provided for @aiMenuPreviousChatsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحادثات السابقة ({count})'**
+  String aiMenuPreviousChatsCount(int count);
+
+  /// No description provided for @aiMenuSettingsAndPermissions.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعدادات والصلاحيات'**
+  String get aiMenuSettingsAndPermissions;
+
+  /// No description provided for @aiMenuPreviewReflectionSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة ملخص التأملات'**
+  String get aiMenuPreviewReflectionSummary;
+
+  /// No description provided for @aiMenuDeleteCurrentChat.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المحادثة الحالية'**
+  String get aiMenuDeleteCurrentChat;
+
+  /// No description provided for @aiPreviousChatsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحادثات السابقة'**
+  String get aiPreviousChatsTitle;
+
+  /// No description provided for @aiMessagesCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} رسالة'**
+  String aiMessagesCount(int count);
+
+  /// No description provided for @aiOptionsTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'خيارات'**
+  String get aiOptionsTooltip;
+
+  /// No description provided for @aiLoadHistoryError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تحميل المحادثات السابقة.'**
+  String get aiLoadHistoryError;
+
+  /// No description provided for @aiEmptyStateGreeting.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف أساعدك اليوم في تنظيم وقتك؟'**
+  String get aiEmptyStateGreeting;
+
+  /// No description provided for @aiInputHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب رسالتك للمساعد…'**
+  String get aiInputHint;
+
+  /// No description provided for @aiSettingsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعد الذكي'**
+  String get aiSettingsTitle;
+
+  /// No description provided for @aiProviderSectionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مزوِّد الذكاء الاصطناعي'**
+  String get aiProviderSectionTitle;
+
+  /// No description provided for @aiProviderCloudLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'سحابي (Groq)'**
+  String get aiProviderCloudLabel;
+
+  /// No description provided for @aiProviderLocalLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'محلي (على الجهاز)'**
+  String get aiProviderLocalLabel;
+
+  /// No description provided for @aiPermissionsSectionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلاحيات الوصول للبيانات'**
+  String get aiPermissionsSectionTitle;
+
+  /// No description provided for @aiPermissionsCloudTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلاحيات السحابي'**
+  String get aiPermissionsCloudTab;
+
+  /// No description provided for @aiPermissionsLocalTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلاحيات المحلي'**
+  String get aiPermissionsLocalTab;
+
+  /// No description provided for @aiPermProactiveAlertsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنبيهات الاستباقية الذكية'**
+  String get aiPermProactiveAlertsTitle;
+
+  /// No description provided for @aiPermProactiveAlertsSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحليل محلي لتنبيهك عند ازدحام الجدول أو تراجع الالتزام'**
+  String get aiPermProactiveAlertsSubtitle;
+
+  /// No description provided for @aiPermActivitiesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهام والأنشطة'**
+  String get aiPermActivitiesTitle;
+
+  /// No description provided for @aiPermActivitiesSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاطلاع على مهامك وحالة إنجازها اليومي'**
+  String get aiPermActivitiesSubtitle;
+
+  /// No description provided for @aiPermPrayerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوقات الصلاة'**
+  String get aiPermPrayerTitle;
+
+  /// No description provided for @aiPermPrayerSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'توزيع المهام حول الصلوات واكتشاف الفترات الضيقة'**
+  String get aiPermPrayerSubtitle;
+
+  /// No description provided for @aiPermProjectsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشاريع'**
+  String get aiPermProjectsTitle;
+
+  /// No description provided for @aiPermProjectsSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة أسماء المشاريع ونسب إنجازها'**
+  String get aiPermProjectsSubtitle;
+
+  /// No description provided for @aiPermFocusTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسات التركيز'**
+  String get aiPermFocusTitle;
+
+  /// No description provided for @aiPermFocusSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة مدد جلسات التركيز الأسبوعية'**
+  String get aiPermFocusSubtitle;
+
+  /// No description provided for @aiPermReflectionsFullTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التأملات الكاملة (نص حرفي)'**
+  String get aiPermReflectionsFullTitle;
+
+  /// No description provided for @aiPermReflectionsFullSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساسة — مشاركة نصوص خواطرك مباشرة'**
+  String get aiPermReflectionsFullSubtitle;
+
+  /// No description provided for @aiPermReflectionSummaryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص التأملات المحلي'**
+  String get aiPermReflectionSummaryTitle;
+
+  /// No description provided for @aiPermReflectionSummarySubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلخيص محلي بدون نصوص حرفية، وتراجعه قبل المشاركة'**
+  String get aiPermReflectionSummarySubtitle;
+
+  /// No description provided for @aiPermissionsFooter.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يُرسَل أي نوع بيانات مغلق في الصلاحيات أعلاه إلى المساعد نهائياً.'**
+  String get aiPermissionsFooter;
+
+  /// No description provided for @aiGroqSectionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعداد مفتاح Groq المجاني'**
+  String get aiGroqSectionTitle;
+
+  /// No description provided for @aiGroqApiKeyLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتاح Groq API'**
+  String get aiGroqApiKeyLabel;
+
+  /// No description provided for @aiGetFreeKey.
+  ///
+  /// In ar, this message translates to:
+  /// **'احصل على مفتاح مجاني'**
+  String get aiGetFreeKey;
+
+  /// No description provided for @aiKeySaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحفظ'**
+  String get aiKeySaved;
+
+  /// No description provided for @aiSaveKey.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ المفتاح'**
+  String get aiSaveKey;
+
+  /// No description provided for @aiGroqStepsGuide.
+  ///
+  /// In ar, this message translates to:
+  /// **'1. افتح console.groq.com وسجّل بالبريد الإلكتروني.\n2. اختر API Keys ثم Create API Key (مجاني بدون بطاقة).\n3. انسخ المفتاح الذي يبدأ بـ gsk_ والصقه هنا.'**
+  String get aiGroqStepsGuide;
+
+  /// No description provided for @aiGroqModelLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'نموذج Groq المستخدم'**
+  String get aiGroqModelLabel;
+
+  /// No description provided for @aiGroqModelBest.
+  ///
+  /// In ar, this message translates to:
+  /// **'Qwen 3.8 27B (ممتاز)'**
+  String get aiGroqModelBest;
+
+  /// No description provided for @aiGroqModelFast.
+  ///
+  /// In ar, this message translates to:
+  /// **'GPT-OSS 20B (أسرع)'**
+  String get aiGroqModelFast;
+
+  /// No description provided for @aiLocalModelsSectionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'النماذج المحلية على الجهاز'**
+  String get aiLocalModelsSectionTitle;
+
+  /// No description provided for @aiLocalModelSpecsLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحجم: {sizeMb} ميجابايت · الذاكرة: {ramGb} جيجابايت · العربية: {quality} · {speed}'**
+  String aiLocalModelSpecsLine(
+      int sizeMb, String ramGb, String quality, String speed);
+
+  /// No description provided for @aiLocalModelActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفعّل حالياً ✓'**
+  String get aiLocalModelActive;
+
+  /// No description provided for @aiLocalModelDownloadingPct.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاري التنزيل ({pct}%)…'**
+  String aiLocalModelDownloadingPct(int pct);
+
+  /// No description provided for @aiLocalModelActivate.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفعيل هذا النموذج'**
+  String get aiLocalModelActivate;
+
+  /// No description provided for @aiLocalModelDownloadSize.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنزيل · {sizeMb} ميجابايت'**
+  String aiLocalModelDownloadSize(int sizeMb);
+
+  /// No description provided for @aiCloudBullet1.
+  ///
+  /// In ar, this message translates to:
+  /// **'• مجاني بمفتاحك الشخصي بدون بطاقة ائتمان'**
+  String get aiCloudBullet1;
+
+  /// No description provided for @aiCloudBullet2.
+  ///
+  /// In ar, this message translates to:
+  /// **'• لا تُستخدم بياناتك لتدريب النماذج السحابية'**
+  String get aiCloudBullet2;
+
+  /// No description provided for @aiCloudBullet3.
+  ///
+  /// In ar, this message translates to:
+  /// **'• سرعة فائقة وجودة عالية جداً باللغة العربية'**
+  String get aiCloudBullet3;
+
+  /// No description provided for @aiCloudBullet4.
+  ///
+  /// In ar, this message translates to:
+  /// **'• يتطلب اتصالاً بالإنترنت'**
+  String get aiCloudBullet4;
+
+  /// No description provided for @aiLocalBullet1.
+  ///
+  /// In ar, this message translates to:
+  /// **'• خصوصية مطلقة: لا شيء يغادر جهازك نهائياً'**
+  String get aiLocalBullet1;
+
+  /// No description provided for @aiLocalBullet2.
+  ///
+  /// In ar, this message translates to:
+  /// **'• يعمل بدون إنترنت بعد تنزيل النموذج'**
+  String get aiLocalBullet2;
+
+  /// No description provided for @aiLocalBullet3.
+  ///
+  /// In ar, this message translates to:
+  /// **'• يستهلك مساحة تخزين وذاكرة عشوائية أعلى أثناء التشغيل'**
+  String get aiLocalBullet3;
+
+  /// No description provided for @aiLocalBullet4.
+  ///
+  /// In ar, this message translates to:
+  /// **'• يُشغَّل النموذج محلياً بالكامل داخل التطبيق'**
+  String get aiLocalBullet4;
+
+  /// No description provided for @aiWelcomeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرحباً بك في RibatAI'**
+  String get aiWelcomeTitle;
+
+  /// No description provided for @aiWelcomeBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'مساعدك الشخصي لتنظيم المهام حول الصلوات، اكتشاف تعارضات الوقت، واقتراح مشاريع ومهام جديدة بضغطة زر — مع تحكمك الكامل في الخصوصية.'**
+  String get aiWelcomeBody;
+
+  /// No description provided for @aiStartSetupCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ الإعداد (4 خطوات سريعة)'**
+  String get aiStartSetupCta;
+
+  /// No description provided for @aiChooseProviderTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر طريقة التشغيل المناسبة لك'**
+  String get aiChooseProviderTitle;
+
+  /// No description provided for @aiProviderCloudRecommended.
+  ///
+  /// In ar, this message translates to:
+  /// **'سحابي (Groq) — موصى به حالياً'**
+  String get aiProviderCloudRecommended;
+
+  /// No description provided for @aiProviderLocalOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'محلي على الجهاز (يعمل بدون إنترنت)'**
+  String get aiProviderLocalOffline;
+
+  /// No description provided for @aiSetupCloudBullet1.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجاني بمفتاح شخصي (بدون بطاقة ائتمان)'**
+  String get aiSetupCloudBullet1;
+
+  /// No description provided for @aiSetupCloudBullet2.
+  ///
+  /// In ar, this message translates to:
+  /// **'Groq لا يستخدم بياناتك لتدريب نماذجه'**
+  String get aiSetupCloudBullet2;
+
+  /// No description provided for @aiSetupCloudBullet3.
+  ///
+  /// In ar, this message translates to:
+  /// **'يعمل بسرعة فائقة على أي جهاز متصل بالإنترنت'**
+  String get aiSetupCloudBullet3;
+
+  /// No description provided for @aiSetupLocalBullet1.
+  ///
+  /// In ar, this message translates to:
+  /// **'خصوصية مطلقة 100% — لا شيء يغادر هاتفك'**
+  String get aiSetupLocalBullet1;
+
+  /// No description provided for @aiSetupLocalBullet2.
+  ///
+  /// In ar, this message translates to:
+  /// **'يعمل بدون إنترنت بعد تنزيل النموذج'**
+  String get aiSetupLocalBullet2;
+
+  /// No description provided for @aiSetupLocalBullet3.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتاج مساحة تخزين وذاكرة RAM كافية'**
+  String get aiSetupLocalBullet3;
+
+  /// No description provided for @aiLocalModelsIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'النماذج المحلية المتاحة (تحقق من المساحة وRAM قبل التنزيل):'**
+  String get aiLocalModelsIntro;
+
+  /// No description provided for @aiSetupLocalSpecLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحجم: {sizeMb} MB · RAM: {ramGb} GB · العربية: {quality}'**
+  String aiSetupLocalSpecLine(int sizeMb, String ramGb, String quality);
+
+  /// No description provided for @aiDownloadBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنزيل'**
+  String get aiDownloadBtn;
+
+  /// No description provided for @aiUseGroqForNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'استخدم Groq حالياً'**
+  String get aiUseGroqForNow;
+
+  /// No description provided for @aiEnterGroqKeyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل مفتاح Groq المجاني'**
+  String get aiEnterGroqKeyTitle;
+
+  /// No description provided for @aiEnterGroqKeySteps.
+  ///
+  /// In ar, this message translates to:
+  /// **'1. افتح console.groq.com وسجّل بالبريد.\n2. أنشئ API Key مجاني وانسخه هنا.'**
+  String get aiEnterGroqKeySteps;
+
+  /// No description provided for @aiOpenGroqConsole.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح console.groq.com'**
+  String get aiOpenGroqConsole;
+
+  /// No description provided for @aiSetLocalPermissionsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّد صلاحيات النموذج المحلي'**
+  String get aiSetLocalPermissionsTitle;
+
+  /// No description provided for @aiSetCloudPermissionsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّد صلاحيات النموذج السحابي'**
+  String get aiSetCloudPermissionsTitle;
+
+  /// No description provided for @aiPermReflectionSummaryShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص التأملات المحلي (بمراجعتك)'**
+  String get aiPermReflectionSummaryShort;
+
+  /// No description provided for @aiAllPermissionsAndSettings.
+  ///
+  /// In ar, this message translates to:
+  /// **'كافة الصلاحيات والإعدادات'**
+  String get aiAllPermissionsAndSettings;
+
+  /// No description provided for @aiSaveKeyAndStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ المفتاح والبدء'**
+  String get aiSaveKeyAndStart;
+
+  /// No description provided for @aiStepNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get aiStepNext;
+
+  /// No description provided for @aiStepBack.
+  ///
+  /// In ar, this message translates to:
+  /// **'السابق'**
+  String get aiStepBack;
+
+  /// No description provided for @aiReflectionReviewTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة ملخص التأملات قبل المشاركة'**
+  String get aiReflectionReviewTitle;
+
+  /// No description provided for @aiReflectionReviewBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تلخيص تأملاتك محلياً بدون إرسال أي نص حرفي. هذا هو النص الذي سيصل للمساعد:'**
+  String get aiReflectionReviewBody;
+
+  /// No description provided for @aiDoNotShare.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدم المشاركة'**
+  String get aiDoNotShare;
+
+  /// No description provided for @aiApproveAndShare.
+  ///
+  /// In ar, this message translates to:
+  /// **'موافقة ومشاركة'**
+  String get aiApproveAndShare;
 }
 
 class _AppLocalizationsDelegate

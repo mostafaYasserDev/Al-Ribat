@@ -13,6 +13,7 @@ import '../domain/ai_provider_config.dart';
 import 'ai_settings_page.dart';
 import 'widgets/ai_setup_and_review.dart';
 
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'widgets/ai_chat_bubble.dart';
 
 class AiChatScreen extends ConsumerStatefulWidget {
@@ -62,11 +63,11 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
     }
   }
 
-  static const _starterPrompts = [
-    'قيّم توزيع مهامي بين الصلوات اليوم',
-    'هل لدي تعارض أو ضغط بين المغرب والعشاء؟',
-    'اقترح لي خطة بسيطة لتحسين التزامي هذا الأسبوع',
-  ];
+  List<String> _starterPrompts(AppLocalizations l10n) => [
+        l10n.aiStarterPrompt1,
+        l10n.aiStarterPrompt2,
+        l10n.aiStarterPrompt3,
+      ];
 
   @override
   void dispose() {
@@ -114,20 +115,23 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
     _scrollToBottom();
   }
 
-  String _activeModelSubtitle(AiProviderConfig config) {
+  String _activeModelSubtitle(AppLocalizations l10n, AiProviderConfig config) {
     if (config.type == AiProviderType.groqCloud) {
       return config.groqModel == AiProviderConfig.fastGroqModel
-          ? 'سحابي · GPT-OSS 20B'
-          : 'سحابي · Qwen 3.8 27B';
+          ? l10n.aiModelCloudPrefix('GPT-OSS 20B')
+          : l10n.aiModelCloudPrefix('Qwen 3.8 27B');
     }
     final spec = LocalModelSpec.catalog
         .where((m) => m.id == config.localModelId)
         .firstOrNull;
-    return spec != null ? 'محلي · ${spec.displayName}' : 'محلي · غير محدد';
+    return spec != null
+        ? l10n.aiModelLocalPrefix(spec.displayName)
+        : l10n.aiModelLocalUnset;
   }
 
   void _openModelSwitcher(BuildContext anchorContext) {
     HapticFeedback.selectionClick();
+    final l10n = AppLocalizations.of(context);
     final config = ref.read(aiConfigProvider);
     final downloaded =
         ref.read(downloadedModelsProvider).valueOrNull ?? const {};
@@ -148,7 +152,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
                   ? Icons.check_circle_rounded
                   : Icons.cloud_outlined,
               color: const Color(0xFF007AFF),
-              label: 'سحابي · Qwen 3.8 27B',
+              label: l10n.aiModelCloudPrefix('Qwen 3.8 27B'),
               onTap: () {
                 Navigator.of(popCtx).pop();
                 ref.read(aiConfigProvider.notifier).updateConfig(
@@ -165,7 +169,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
                   ? Icons.check_circle_rounded
                   : Icons.cloud_outlined,
               color: const Color(0xFF007AFF),
-              label: 'سحابي · GPT-OSS 20B',
+              label: l10n.aiModelCloudPrefix('GPT-OSS 20B'),
               onTap: () {
                 Navigator.of(popCtx).pop();
                 ref.read(aiConfigProvider.notifier).updateConfig(
@@ -185,7 +189,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
                     ? Icons.check_circle_rounded
                     : Icons.smartphone_rounded,
                 color: const Color(0xFF5856D6),
-                label: 'محلي · ${spec.displayName}',
+                label: l10n.aiModelLocalPrefix(spec.displayName),
                 onTap: () {
                   Navigator.of(popCtx).pop();
                   ref.read(aiConfigProvider.notifier).updateConfig(
@@ -200,7 +204,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
           PopoverActionRow(
             icon: Icons.tune_rounded,
             color: const Color(0xFF34C759),
-            label: 'إدارة النماذج والإعدادات',
+            label: l10n.aiManageModelsAndSettings,
             onTap: () {
               Navigator.of(popCtx).pop();
               Navigator.of(context).push(
@@ -217,6 +221,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
 
   void _openMenu(BuildContext anchorContext) {
     HapticFeedback.selectionClick();
+    final l10n = AppLocalizations.of(context);
     final sessions = ref.read(aiSessionsProvider);
     final activeId = ref.read(aiActiveSessionIdProvider);
     showAnchoredPopover<void>(
@@ -229,7 +234,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
           PopoverActionRow(
             icon: Icons.add_comment_outlined,
             color: const Color(0xFF5856D6),
-            label: 'محادثة جديدة',
+            label: l10n.aiMenuNewChat,
             onTap: () {
               Navigator.of(popCtx).pop();
               ref.read(aiChatProvider.notifier).startNewSession();
@@ -239,7 +244,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
             PopoverActionRow(
               icon: Icons.history_rounded,
               color: const Color(0xFFFF9500),
-              label: 'المحادثات السابقة (${sessions.length})',
+              label: l10n.aiMenuPreviousChatsCount(sessions.length),
               onTap: () {
                 Navigator.of(popCtx).pop();
                 _showSessionsSheet(sessions, activeId);
@@ -248,7 +253,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
           PopoverActionRow(
             icon: Icons.tune_rounded,
             color: const Color(0xFF007AFF),
-            label: 'الإعدادات والصلاحيات',
+            label: l10n.aiMenuSettingsAndPermissions,
             onTap: () {
               Navigator.of(popCtx).pop();
               Navigator.of(context).push(
@@ -261,7 +266,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
           PopoverActionRow(
             icon: Icons.shield_outlined,
             color: const Color(0xFF34C759),
-            label: 'معاينة ملخص التأملات',
+            label: l10n.aiMenuPreviewReflectionSummary,
             onTap: () async {
               Navigator.of(popCtx).pop();
               final summary =
@@ -277,7 +282,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
           PopoverActionRow(
             icon: Icons.delete_outline_rounded,
             color: const Color(0xFFFF3B30),
-            label: 'حذف المحادثة الحالية',
+            label: l10n.aiMenuDeleteCurrentChat,
             isDestructive: true,
             onTap: () {
               Navigator.of(popCtx).pop();
@@ -290,6 +295,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
   }
 
   void _showSessionsSheet(List<dynamic> sessions, String? activeId) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     showModalBottomSheet<void>(
@@ -309,7 +315,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'المحادثات السابقة',
+                l10n.aiPreviousChatsTitle,
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
@@ -346,7 +352,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
                               isActive ? FontWeight.w800 : FontWeight.w600,
                         ),
                       ),
-                      subtitle: Text('${s.messages.length} رسالة'),
+                      subtitle: Text(l10n.aiMessagesCount(s.messages.length)),
                       onTap: () {
                         Navigator.of(ctx).pop();
                         ref.read(aiChatProvider.notifier).switchSession(s.id);
@@ -364,6 +370,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final config = ref.watch(aiConfigProvider);
     final chatAsync = ref.watch(aiChatProvider);
     final isStreaming = ref.watch(aiIsStreamingProvider);
@@ -401,7 +408,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          _activeModelSubtitle(config),
+                          _activeModelSubtitle(l10n, config),
                           style: theme.textTheme.labelSmall?.copyWith(
                             color:
                                 colorScheme.onSurface.withValues(alpha: 0.65),
@@ -428,7 +435,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
             builder: (btnCtx) => IconButton(
               onPressed: () => _openMenu(btnCtx),
               icon: const Icon(Icons.more_horiz_rounded),
-              tooltip: 'خيارات',
+              tooltip: l10n.aiOptionsTooltip,
             ),
           ),
         ],
@@ -441,12 +448,12 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
                   child: chatAsync.when(
                     loading: () =>
                         const Center(child: CircularProgressIndicator()),
-                    error: (e, _) => const Center(
-                      child: Text('تعذر تحميل المحادثات السابقة.'),
+                    error: (e, _) => Center(
+                      child: Text(l10n.aiLoadHistoryError),
                     ),
                     data: (messages) {
                       if (messages.isEmpty) {
-                        return _buildEmptyState(theme, colorScheme);
+                        return _buildEmptyState(l10n, theme, colorScheme);
                       }
                       return ListView.builder(
                         controller: _scrollController,
@@ -476,26 +483,30 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
                     },
                   ),
                 ),
-                _buildInputBar(theme, colorScheme, isStreaming),
+                _buildInputBar(l10n, theme, colorScheme, isStreaming),
               ],
             ),
     );
   }
 
-  Widget _buildEmptyState(ThemeData theme, ColorScheme colorScheme) {
+  Widget _buildEmptyState(
+    AppLocalizations l10n,
+    ThemeData theme,
+    ColorScheme colorScheme,
+  ) {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 28, 16, 16),
       children: [
         Center(
           child: Text(
-            'كيف أساعدك اليوم في تنظيم وقتك؟',
+            l10n.aiEmptyStateGreeting,
             style: theme.textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.w800,
             ),
           ),
         ),
         const SizedBox(height: 14),
-        for (final prompt in _starterPrompts)
+        for (final prompt in _starterPrompts(l10n))
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: PressableScale(
@@ -535,6 +546,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
   }
 
   Widget _buildInputBar(
+    AppLocalizations l10n,
     ThemeData theme,
     ColorScheme colorScheme,
     bool isStreaming,
@@ -563,8 +575,8 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
                 textInputAction: TextInputAction.send,
                 onSubmitted: (_) => _handleSend(),
                 decoration: InputDecoration(
-                  hintText: 'اكتب رسالتك للمساعد…',
-                  hintTextDirection: TextDirection.rtl,
+                  hintText: l10n.aiInputHint,
+                  hintTextDirection: Directionality.of(context),
                   filled: true,
                   fillColor: theme.cardColor,
                   contentPadding: const EdgeInsets.symmetric(

@@ -944,5 +944,169 @@
   "syncSaveNowBtn": "حفظ الآن",
   "syncSavedNowOk": "تم تحديث الملف المحلي الآن.",
   "syncShareBtn": "مشاركة",
-  "syncFileLocationBtn": "مكان الملف"
+  "syncFileLocationBtn": "مكان الملف",
+  "aiStarterPrompt1": "قيّم توزيع مهامي بين الصلوات اليوم",
+  "aiStarterPrompt2": "هل لدي تعارض أو ضغط بين المغرب والعشاء؟",
+  "aiStarterPrompt3": "اقترح لي خطة بسيطة لتحسين التزامي هذا الأسبوع",
+  "aiModelCloudPrefix": "سحابي · {name}",
+  "@aiModelCloudPrefix": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiModelLocalPrefix": "محلي · {name}",
+  "@aiModelLocalPrefix": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiModelLocalUnset": "محلي · غير محدد",
+  "aiManageModelsAndSettings": "إدارة النماذج والإعدادات",
+  "aiMenuNewChat": "محادثة جديدة",
+  "aiMenuPreviousChatsCount": "المحادثات السابقة ({count})",
+  "@aiMenuPreviousChatsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiMenuSettingsAndPermissions": "الإعدادات والصلاحيات",
+  "aiMenuPreviewReflectionSummary": "معاينة ملخص التأملات",
+  "aiMenuDeleteCurrentChat": "حذف المحادثة الحالية",
+  "aiPreviousChatsTitle": "المحادثات السابقة",
+  "aiMessagesCount": "{count} رسالة",
+  "@aiMessagesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiOptionsTooltip": "خيارات",
+  "aiLoadHistoryError": "تعذر تحميل المحادثات السابقة.",
+  "aiEmptyStateGreeting": "كيف أساعدك اليوم في تنظيم وقتك؟",
+  "aiInputHint": "اكتب رسالتك للمساعد…",
+  "aiSettingsTitle": "المساعد الذكي",
+  "aiProviderSectionTitle": "مزوِّد الذكاء الاصطناعي",
+  "aiProviderCloudLabel": "سحابي (Groq)",
+  "aiProviderLocalLabel": "محلي (على الجهاز)",
+  "aiPermissionsSectionTitle": "صلاحيات الوصول للبيانات",
+  "aiPermissionsCloudTab": "صلاحيات السحابي",
+  "aiPermissionsLocalTab": "صلاحيات المحلي",
+  "aiPermProactiveAlertsTitle": "التنبيهات الاستباقية الذكية",
+  "aiPermProactiveAlertsSubtitle": "تحليل محلي لتنبيهك عند ازدحام الجدول أو تراجع الالتزام",
+  "aiPermActivitiesTitle": "المهام والأنشطة",
+  "aiPermActivitiesSubtitle": "الاطلاع على مهامك وحالة إنجازها اليومي",
+  "aiPermPrayerTitle": "أوقات الصلاة",
+  "aiPermPrayerSubtitle": "توزيع المهام حول الصلوات واكتشاف الفترات الضيقة",
+  "aiPermProjectsTitle": "المشاريع",
+  "aiPermProjectsSubtitle": "مشاركة أسماء المشاريع ونسب إنجازها",
+  "aiPermFocusTitle": "جلسات التركيز",
+  "aiPermFocusSubtitle": "مشاركة مدد جلسات التركيز الأسبوعية",
+  "aiPermReflectionsFullTitle": "التأملات الكاملة (نص حرفي)",
+  "aiPermReflectionsFullSubtitle": "حساسة — مشاركة نصوص خواطرك مباشرة",
+  "aiPermReflectionSummaryTitle": "ملخص التأملات المحلي",
+  "aiPermReflectionSummarySubtitle": "تلخيص محلي بدون نصوص حرفية، وتراجعه قبل المشاركة",
+  "aiPermissionsFooter": "لا يُرسَل أي نوع بيانات مغلق في الصلاحيات أعلاه إلى المساعد نهائياً.",
+  "aiGroqSectionTitle": "إعداد مفتاح Groq المجاني",
+  "aiGroqApiKeyLabel": "مفتاح Groq API",
+  "aiGetFreeKey": "احصل على مفتاح مجاني",
+  "aiKeySaved": "تم الحفظ",
+  "aiSaveKey": "حفظ المفتاح",
+  "aiGroqStepsGuide": "1. افتح console.groq.com وسجّل بالبريد الإلكتروني.\n2. اختر API Keys ثم Create API Key (مجاني بدون بطاقة).\n3. انسخ المفتاح الذي يبدأ بـ gsk_ والصقه هنا.",
+  "aiGroqModelLabel": "نموذج Groq المستخدم",
+  "aiGroqModelBest": "Qwen 3.8 27B (ممتاز)",
+  "aiGroqModelFast": "GPT-OSS 20B (أسرع)",
+  "aiLocalModelsSectionTitle": "النماذج المحلية على الجهاز",
+  "aiLocalModelSpecsLine": "الحجم: {sizeMb} ميجابايت · الذاكرة: {ramGb} جيجابايت · العربية: {quality} · {speed}",
+  "@aiLocalModelSpecsLine": {
+    "placeholders": {
+      "sizeMb": {
+        "type": "int"
+      },
+      "ramGb": {
+        "type": "String"
+      },
+      "quality": {
+        "type": "String"
+      },
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "aiLocalModelActive": "مفعّل حالياً ✓",
+  "aiLocalModelDownloadingPct": "جاري التنزيل ({pct}%)…",
+  "@aiLocalModelDownloadingPct": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "aiLocalModelActivate": "تفعيل هذا النموذج",
+  "aiLocalModelDownloadSize": "تنزيل · {sizeMb} ميجابايت",
+  "@aiLocalModelDownloadSize": {
+    "placeholders": {
+      "sizeMb": {
+        "type": "int"
+      }
+    }
+  },
+  "aiCloudBullet1": "• مجاني بمفتاحك الشخصي بدون بطاقة ائتمان",
+  "aiCloudBullet2": "• لا تُستخدم بياناتك لتدريب النماذج السحابية",
+  "aiCloudBullet3": "• سرعة فائقة وجودة عالية جداً باللغة العربية",
+  "aiCloudBullet4": "• يتطلب اتصالاً بالإنترنت",
+  "aiLocalBullet1": "• خصوصية مطلقة: لا شيء يغادر جهازك نهائياً",
+  "aiLocalBullet2": "• يعمل بدون إنترنت بعد تنزيل النموذج",
+  "aiLocalBullet3": "• يستهلك مساحة تخزين وذاكرة عشوائية أعلى أثناء التشغيل",
+  "aiLocalBullet4": "• يُشغَّل النموذج محلياً بالكامل داخل التطبيق",
+  "aiWelcomeTitle": "مرحباً بك في RibatAI",
+  "aiWelcomeBody": "مساعدك الشخصي لتنظيم المهام حول الصلوات، اكتشاف تعارضات الوقت، واقتراح مشاريع ومهام جديدة بضغطة زر — مع تحكمك الكامل في الخصوصية.",
+  "aiStartSetupCta": "ابدأ الإعداد (4 خطوات سريعة)",
+  "aiChooseProviderTitle": "اختر طريقة التشغيل المناسبة لك",
+  "aiProviderCloudRecommended": "سحابي (Groq) — موصى به حالياً",
+  "aiProviderLocalOffline": "محلي على الجهاز (يعمل بدون إنترنت)",
+  "aiSetupCloudBullet1": "مجاني بمفتاح شخصي (بدون بطاقة ائتمان)",
+  "aiSetupCloudBullet2": "Groq لا يستخدم بياناتك لتدريب نماذجه",
+  "aiSetupCloudBullet3": "يعمل بسرعة فائقة على أي جهاز متصل بالإنترنت",
+  "aiSetupLocalBullet1": "خصوصية مطلقة 100% — لا شيء يغادر هاتفك",
+  "aiSetupLocalBullet2": "يعمل بدون إنترنت بعد تنزيل النموذج",
+  "aiSetupLocalBullet3": "يحتاج مساحة تخزين وذاكرة RAM كافية",
+  "aiLocalModelsIntro": "النماذج المحلية المتاحة (تحقق من المساحة وRAM قبل التنزيل):",
+  "aiSetupLocalSpecLine": "الحجم: {sizeMb} MB · RAM: {ramGb} GB · العربية: {quality}",
+  "@aiSetupLocalSpecLine": {
+    "placeholders": {
+      "sizeMb": {
+        "type": "int"
+      },
+      "ramGb": {
+        "type": "String"
+      },
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "aiDownloadBtn": "تنزيل",
+  "aiUseGroqForNow": "استخدم Groq حالياً",
+  "aiEnterGroqKeyTitle": "أدخل مفتاح Groq المجاني",
+  "aiEnterGroqKeySteps": "1. افتح console.groq.com وسجّل بالبريد.\n2. أنشئ API Key مجاني وانسخه هنا.",
+  "aiOpenGroqConsole": "فتح console.groq.com",
+  "aiSetLocalPermissionsTitle": "حدّد صلاحيات النموذج المحلي",
+  "aiSetCloudPermissionsTitle": "حدّد صلاحيات النموذج السحابي",
+  "aiPermReflectionSummaryShort": "ملخص التأملات المحلي (بمراجعتك)",
+  "aiAllPermissionsAndSettings": "كافة الصلاحيات والإعدادات",
+  "aiSaveKeyAndStart": "حفظ المفتاح والبدء",
+  "aiStepNext": "التالي",
+  "aiStepBack": "السابق",
+  "aiReflectionReviewTitle": "مراجعة ملخص التأملات قبل المشاركة",
+  "aiReflectionReviewBody": "تم تلخيص تأملاتك محلياً بدون إرسال أي نص حرفي. هذا هو النص الذي سيصل للمساعد:",
+  "aiDoNotShare": "عدم المشاركة",
+  "aiApproveAndShare": "موافقة ومشاركة"
 }

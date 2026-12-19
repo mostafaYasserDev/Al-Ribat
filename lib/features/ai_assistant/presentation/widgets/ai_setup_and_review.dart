@@ -9,6 +9,7 @@ import '../../domain/ai_context_snapshot.dart';
 import '../../domain/ai_local_model_spec.dart';
 import '../../domain/ai_provider_config.dart';
 import '../ai_settings_page.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'ai_model_download_sheet.dart';
 
 class AiSetupView extends ConsumerStatefulWidget {
@@ -46,6 +47,7 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
@@ -59,10 +61,10 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 240),
             child: switch (_step) {
-              0 => _buildStepWelcome(theme, colorScheme),
-              1 => _buildStepChooseProvider(theme, colorScheme),
-              2 => _buildStepConfigureProvider(theme, colorScheme),
-              _ => _buildStepPermissions(theme, colorScheme),
+              0 => _buildStepWelcome(l10n, theme, colorScheme),
+              1 => _buildStepChooseProvider(l10n, theme, colorScheme),
+              2 => _buildStepConfigureProvider(l10n, theme, colorScheme),
+              _ => _buildStepPermissions(l10n, theme, colorScheme),
             },
           ),
         ],
@@ -70,7 +72,11 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
     );
   }
 
-  Widget _buildStepWelcome(ThemeData theme, ColorScheme colorScheme) {
+  Widget _buildStepWelcome(
+    AppLocalizations l10n,
+    ThemeData theme,
+    ColorScheme colorScheme,
+  ) {
     return Column(
       key: const ValueKey('step_0'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -94,14 +100,14 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
               ),
               const SizedBox(height: 12),
               Text(
-                'مرحباً بك في RibatAI',
+                l10n.aiWelcomeTitle,
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
-                'مساعدك الشخصي لتنظيم المهام حول الصلوات، اكتشاف تعارضات الوقت، واقتراح مشاريع ومهام جديدة بضغطة زر — مع تحكمك الكامل في الخصوصية.',
+                l10n.aiWelcomeBody,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodySmall?.copyWith(
                   height: 1.55,
@@ -113,20 +119,24 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
         ),
         const SizedBox(height: 14),
         _PrimaryOnboardingButton(
-          label: 'ابدأ الإعداد (4 خطوات سريعة)',
+          label: l10n.aiStartSetupCta,
           onTap: () => setState(() => _step = 1),
         ),
       ],
     );
   }
 
-  Widget _buildStepChooseProvider(ThemeData theme, ColorScheme colorScheme) {
+  Widget _buildStepChooseProvider(
+    AppLocalizations l10n,
+    ThemeData theme,
+    ColorScheme colorScheme,
+  ) {
     return Column(
       key: const ValueKey('step_1'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'اختر طريقة التشغيل المناسبة لك',
+          l10n.aiChooseProviderTitle,
           style: theme.textTheme.titleSmall?.copyWith(
             fontWeight: FontWeight.w800,
           ),
@@ -136,11 +146,11 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
           selected: _selectedType == AiProviderType.groqCloud,
           icon: Icons.cloud_outlined,
           color: const Color(0xFF007AFF),
-          title: 'سحابي (Groq) — موصى به حالياً',
-          bullets: const [
-            'مجاني بمفتاح شخصي (بدون بطاقة ائتمان)',
-            'Groq لا يستخدم بياناتك لتدريب نماذجه',
-            'يعمل بسرعة فائقة على أي جهاز متصل بالإنترنت',
+          title: l10n.aiProviderCloudRecommended,
+          bullets: [
+            l10n.aiSetupCloudBullet1,
+            l10n.aiSetupCloudBullet2,
+            l10n.aiSetupCloudBullet3,
           ],
           onTap: () => setState(() => _selectedType = AiProviderType.groqCloud),
         ),
@@ -149,11 +159,11 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
           selected: _selectedType == AiProviderType.localLlm,
           icon: Icons.smartphone_rounded,
           color: const Color(0xFF5856D6),
-          title: 'محلي على الجهاز (يعمل بدون إنترنت)',
-          bullets: const [
-            'خصوصية مطلقة 100% — لا شيء يغادر هاتفك',
-            'يعمل بدون إنترنت بعد تنزيل النموذج',
-            'يحتاج مساحة تخزين وذاكرة RAM كافية',
+          title: l10n.aiProviderLocalOffline,
+          bullets: [
+            l10n.aiSetupLocalBullet1,
+            l10n.aiSetupLocalBullet2,
+            l10n.aiSetupLocalBullet3,
           ],
           onTap: () => setState(() => _selectedType = AiProviderType.localLlm),
         ),
@@ -166,7 +176,11 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
     );
   }
 
-  Widget _buildStepConfigureProvider(ThemeData theme, ColorScheme colorScheme) {
+  Widget _buildStepConfigureProvider(
+    AppLocalizations l10n,
+    ThemeData theme,
+    ColorScheme colorScheme,
+  ) {
     if (_selectedType == AiProviderType.localLlm) {
       return Column(
         key: const ValueKey('step_2_local'),
@@ -178,7 +192,7 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
               Padding(
                 padding: const EdgeInsets.all(14),
                 child: Text(
-                  'النماذج المحلية الثلاثة المتاحة في المرحلة 4 (تذكير بالمساحة وRAM قبل التنزيل):',
+                  l10n.aiLocalModelsIntro,
                   style: theme.textTheme.bodySmall?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
@@ -201,7 +215,11 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              'الحجم: ${spec.sizeMb} MB · RAM: ${(spec.requiredRamMb / 1000).toStringAsFixed(1)} GB · العربية: ${spec.arabicQualityLabel}',
+                              l10n.aiSetupLocalSpecLine(
+                                spec.sizeMb,
+                                (spec.requiredRamMb / 1000).toStringAsFixed(1),
+                                spec.arabicQualityLabel,
+                              ),
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: colorScheme.onSurface
                                     .withValues(alpha: 0.62),
@@ -223,7 +241,7 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Text(
-                            'تنزيل',
+                            l10n.aiDownloadBtn,
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -240,7 +258,7 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
           const SizedBox(height: 12),
           _StepNavRow(
             onBack: () => setState(() => _step = 1),
-            nextLabel: 'استخدم Groq حالياً',
+            nextLabel: l10n.aiUseGroqForNow,
             onNext: () => setState(() {
               _selectedType = AiProviderType.groqCloud;
             }),
@@ -262,15 +280,14 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'أدخل مفتاح Groq المجاني',
+                    l10n.aiEnterGroqKeyTitle,
                     style: theme.textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w800,
                     ),
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    '1. افتح console.groq.com وسجّل بالبريد.\n'
-                    '2. أنشئ API Key مجاني وانسخه هنا.',
+                    l10n.aiEnterGroqKeySteps,
                     style: theme.textTheme.bodySmall?.copyWith(
                       height: 1.5,
                       color: colorScheme.onSurface.withValues(alpha: 0.65),
@@ -283,7 +300,7 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
                     textDirection: TextDirection.ltr,
                     onChanged: (_) => setState(() {}),
                     decoration: InputDecoration(
-                      labelText: 'مفتاح Groq API',
+                      labelText: l10n.aiGroqApiKeyLabel,
                       hintText: 'gsk_...',
                       prefixIcon: const Icon(Icons.key_rounded, size: 19),
                       suffixIcon: IconButton(
@@ -316,7 +333,7 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
                               size: 16, color: colorScheme.primary),
                           const SizedBox(width: 6),
                           Text(
-                            'فتح console.groq.com',
+                            l10n.aiOpenGroqConsole,
                             style: TextStyle(
                               fontSize: 12.5,
                               fontWeight: FontWeight.w700,
@@ -343,7 +360,11 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
     );
   }
 
-  Widget _buildStepPermissions(ThemeData theme, ColorScheme colorScheme) {
+  Widget _buildStepPermissions(
+    AppLocalizations l10n,
+    ThemeData theme,
+    ColorScheme colorScheme,
+  ) {
     final isLocal = _selectedType == AiProviderType.localLlm;
     final perms = isLocal
         ? ref.watch(aiLocalPermissionsProvider)
@@ -364,8 +385,8 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
       children: [
         Text(
           isLocal
-              ? 'حدّد صلاحيات النموذج المحلي'
-              : 'حدّد صلاحيات النموذج السحابي',
+              ? l10n.aiSetLocalPermissionsTitle
+              : l10n.aiSetCloudPermissionsTitle,
           style: theme.textTheme.titleSmall?.copyWith(
             fontWeight: FontWeight.w800,
           ),
@@ -376,28 +397,28 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
             SettingsSwitchTile(
               icon: Icons.task_alt_rounded,
               iconColor: const Color(0xFF34C759),
-              title: 'المهام والأنشطة',
+              title: l10n.aiPermActivitiesTitle,
               value: perms.allowActivities,
               onChanged: (v) => savePerms(perms.copyWith(allowActivities: v)),
             ),
             SettingsSwitchTile(
               icon: Icons.mosque_rounded,
               iconColor: const Color(0xFF1F6F4A),
-              title: 'أوقات الصلاة',
+              title: l10n.aiPermPrayerTitle,
               value: perms.allowPrayer,
               onChanged: (v) => savePerms(perms.copyWith(allowPrayer: v)),
             ),
             SettingsSwitchTile(
               icon: Icons.folder_rounded,
               iconColor: const Color(0xFFFF9500),
-              title: 'المشاريع',
+              title: l10n.aiPermProjectsTitle,
               value: perms.allowProjects,
               onChanged: (v) => savePerms(perms.copyWith(allowProjects: v)),
             ),
             SettingsSwitchTile(
               icon: Icons.shield_outlined,
               iconColor: const Color(0xFF007AFF),
-              title: 'ملخص التأملات المحلي (بمراجعتك)',
+              title: l10n.aiPermReflectionSummaryShort,
               value: perms.allowReflectionSummary,
               onChanged: (v) =>
                   savePerms(perms.copyWith(allowReflectionSummary: v)),
@@ -405,7 +426,7 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
             SettingsNavTile(
               icon: Icons.tune_rounded,
               iconColor: const Color(0xFF5856D6),
-              title: 'كافة الصلاحيات والإعدادات',
+              title: l10n.aiAllPermissionsAndSettings,
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => const AiSettingsPage(),
@@ -417,7 +438,7 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
         const SizedBox(height: 14),
         _StepNavRow(
           onBack: () => setState(() => _step = 2),
-          nextLabel: 'حفظ المفتاح والبدء',
+          nextLabel: l10n.aiSaveKeyAndStart,
           onNext: _finishOnboarding,
         ),
       ],
@@ -572,15 +593,16 @@ class _StepNavRow extends StatelessWidget {
   const _StepNavRow({
     required this.onBack,
     required this.onNext,
-    this.nextLabel = 'التالي',
+    this.nextLabel,
   });
 
   final VoidCallback onBack;
   final VoidCallback? onNext;
-  final String nextLabel;
+  final String? nextLabel;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
     return Row(
       children: [
@@ -593,10 +615,10 @@ class _StepNavRow extends StatelessWidget {
                 color: colorScheme.onSurface.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: const Center(
+              child: Center(
                 child: Text(
-                  'السابق',
-                  style: TextStyle(fontWeight: FontWeight.w700),
+                  l10n.aiStepBack,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
             ),
@@ -605,7 +627,10 @@ class _StepNavRow extends StatelessWidget {
         const SizedBox(width: 8),
         Expanded(
           flex: 2,
-          child: _PrimaryOnboardingButton(label: nextLabel, onTap: onNext),
+          child: _PrimaryOnboardingButton(
+            label: nextLabel ?? l10n.aiStepNext,
+            onTap: onNext,
+          ),
         ),
       ],
     );
@@ -616,6 +641,7 @@ Future<bool?> showReflectionSummaryReviewSheet(
   BuildContext context,
   ReflectionSummary summary,
 ) {
+  final l10n = AppLocalizations.of(context);
   final theme = Theme.of(context);
   final colorScheme = theme.colorScheme;
   return showModalBottomSheet<bool>(
@@ -644,7 +670,7 @@ Future<bool?> showReflectionSummaryReviewSheet(
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'مراجعة ملخص التأملات قبل المشاركة',
+                    l10n.aiReflectionReviewTitle,
                     style: theme.textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w800,
                     ),
@@ -654,7 +680,7 @@ Future<bool?> showReflectionSummaryReviewSheet(
             ),
             const SizedBox(height: 10),
             Text(
-              'تم تلخيص تأملاتك محلياً بدون إرسال أي نص حرفي. هذا هو النص الذي سيصل للمساعد:',
+              l10n.aiReflectionReviewBody,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurface.withValues(alpha: 0.68),
               ),
@@ -683,10 +709,10 @@ Future<bool?> showReflectionSummaryReviewSheet(
                         color: colorScheme.onSurface.withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(13),
                       ),
-                      child: const Center(
+                      child: Center(
                         child: Text(
-                          'عدم المشاركة',
-                          style: TextStyle(fontWeight: FontWeight.w700),
+                          l10n.aiDoNotShare,
+                          style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
                       ),
                     ),
@@ -705,10 +731,10 @@ Future<bool?> showReflectionSummaryReviewSheet(
                         color: colorScheme.primary,
                         borderRadius: BorderRadius.circular(13),
                       ),
-                      child: const Center(
+                      child: Center(
                         child: Text(
-                          'موافقة ومشاركة',
-                          style: TextStyle(
+                          l10n.aiApproveAndShare,
+                          style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w800,
                           ),
