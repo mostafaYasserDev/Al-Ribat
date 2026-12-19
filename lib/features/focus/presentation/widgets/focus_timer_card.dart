@@ -8,6 +8,7 @@ import 'package:al_ribat/features/projects/presentation/widgets/anchored_popover
 import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../domain/active_focus_state.dart';
 import '../../domain/focus_time_formatter.dart';
+import 'animated_timer_digits.dart';
 
 class FocusTimerCard extends StatelessWidget {
   const FocusTimerCard({
@@ -286,19 +287,38 @@ class FocusTimerCard extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  Directionality(
-                    textDirection: TextDirection.ltr,
-                    child: Text(
-                      displayTime,
-                      style: theme.textTheme.displayLarge?.copyWith(
-                        fontSize: 56,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 2.2,
-                        height: 1.05,
-                        color: isPaused
-                            ? const Color(0xFFFF9500)
-                            : (isActive ? accentColor : colorScheme.onSurface),
-                        fontFeatures: const [FontFeature.tabularFigures()],
+                  Builder(
+                    builder: (digitCtx) => GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: showCustomControls
+                          ? () => _openDurationPopover(digitCtx)
+                          : null,
+                      child: AnimatedTimerDigits(
+                        displayTime: displayTime,
+                        isActive: isActive,
+                        isPaused: isPaused,
+                        countUp: selectedMode == FocusSessionMode.openStopwatch,
+                        style: theme.textTheme.displayLarge?.copyWith(
+                              fontSize: 54,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1.4,
+                              height: 1.05,
+                              color: isPaused
+                                  ? const Color(0xFFFF9500)
+                                  : (isActive
+                                      ? accentColor
+                                      : colorScheme.onSurface),
+                            ) ??
+                            TextStyle(
+                              fontSize: 54,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1.4,
+                              color: isPaused
+                                  ? const Color(0xFFFF9500)
+                                  : (isActive
+                                      ? accentColor
+                                      : colorScheme.onSurface),
+                            ),
                       ),
                     ),
                   ),
@@ -313,24 +333,19 @@ class FocusTimerCard extends StatelessWidget {
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 16),
-                  SizedBox(
-                    height: 24,
-                    width: double.infinity,
-                    child: CustomPaint(
-                      painter: _FocusHorizonPainter(
-                        progress: isActive
-                            ? (selectedMode == FocusSessionMode.openStopwatch
-                                ? 1.0
-                                : progress)
-                            : 0.0,
-                        isActive: isActive,
-                        isOpenStopwatch:
-                            selectedMode == FocusSessionMode.openStopwatch,
-                        accentColor: accentColor,
-                        inactiveColor: colorScheme.onSurface
-                            .withValues(alpha: isDark ? 0.16 : 0.12),
-                      ),
-                    ),
+                  _AnimatedHorizonBar(
+                    progress: isActive
+                        ? (selectedMode == FocusSessionMode.openStopwatch
+                            ? 1.0
+                            : progress)
+                        : 0.0,
+                    isActive: isActive,
+                    isPaused: isPaused,
+                    isOpenStopwatch:
+                        selectedMode == FocusSessionMode.openStopwatch,
+                    accentColor: accentColor,
+                    inactiveColor: colorScheme.onSurface
+                        .withValues(alpha: isDark ? 0.16 : 0.12),
                   ),
                 ],
               ),
@@ -492,7 +507,7 @@ class FocusTimerCard extends StatelessWidget {
             DateFormat('hh:mm a', localeCode).format(nextPrayerTime!);
         final readable =
             FocusTimeFormatter.formatDurationReadable(remainingPrayerMinutes!);
-        return l10n.focusSubAdhanDuration(formattedAdhan, readable);
+        return l10n.focusSubAdhanDuration(readable, formattedAdhan);
       }
       return l10n.focusModeUntilFallback;
     }
@@ -512,11 +527,11 @@ class FocusTimerCard extends StatelessWidget {
   }
 }
 
-/// Precision 29-tick chronometer horizon bar replacing generic circular rings.
-class _FocusHorizonPainter extends CustomPainter {
-  const _FocusHorizonPainter({
+class _AnimatedHorizonBar extends StatefulWidget {
+  const _AnimatedHorizonBar({
     required this.progress,
     required this.isActive,
+    required this.isPaused,
     required this.isOpenStopwatch,
     required this.accentColor,
     required this.inactiveColor,
@@ -524,9 +539,121 @@ class _FocusHorizonPainter extends CustomPainter {
 
   final double progress;
   final bool isActive;
+  final bool isPaused;
   final bool isOpenStopwatch;
   final Color accentColor;
   final Color inactiveColor;
+
+  @override
+  State<_AnimatedHorizonBar> createState() => _AnimatedHorizonBarState();
+}
+
+class _AnimatedHorizonBarState extends State<_AnimatedHorizonBar>
+    with SingleTickerProviderStateMixin {
+  AnimationController? _controller;
+
+  bool get _shouldAnimate => widget.isActive && !widget.isPaused;
+
+  @override
+  void initState() {
+    super.initState();
+    _sync(listenDisabled: false);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _sync(listenDisabled: true);
+  }
+
+  @override
+  void didUpdateWidget(covariant _AnimatedHorizonBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.isActive != widget.isActive ||
+        oldWidget.isPaused != widget.isPaused) {
+      _sync(listenDisabled: true);
+    }
+  }
+
+  void _sync({required bool listenDisabled}) {
+    final disabled = listenDisabled && MediaQuery.disableAnimationsOf(context);
+    if (_shouldAnimate && !disabled) {
+      _controller ??= AnimationController(
+        vsync: this,
+        duration: const Duration(milliseconds: 2200),
+      );
+      if (!_controller!.isAnimating) {
+        _controller!.repeat();
+      }
+    } else {
+      _controller?.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final disabled = MediaQuery.disableAnimationsOf(context);
+    if (!_shouldAnimate || disabled || _controller == null) {
+      return SizedBox(
+        height: 24,
+        width: double.infinity,
+        child: CustomPaint(
+          painter: _FocusHorizonPainter(
+            progress: widget.progress,
+            isActive: widget.isActive,
+            isOpenStopwatch: widget.isOpenStopwatch,
+            accentColor: widget.accentColor,
+            inactiveColor: widget.inactiveColor,
+            wavePhase: 0.0,
+          ),
+        ),
+      );
+    }
+
+    return AnimatedBuilder(
+      animation: _controller!,
+      builder: (_, __) => SizedBox(
+        height: 24,
+        width: double.infinity,
+        child: CustomPaint(
+          painter: _FocusHorizonPainter(
+            progress: widget.progress,
+            isActive: widget.isActive,
+            isOpenStopwatch: widget.isOpenStopwatch,
+            accentColor: widget.accentColor,
+            inactiveColor: widget.inactiveColor,
+            wavePhase: _controller!.value,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Precision 29-tick chronometer horizon bar with animated frontier glow
+/// and subtle wave motion while running.
+class _FocusHorizonPainter extends CustomPainter {
+  const _FocusHorizonPainter({
+    required this.progress,
+    required this.isActive,
+    required this.isOpenStopwatch,
+    required this.accentColor,
+    required this.inactiveColor,
+    required this.wavePhase,
+  });
+
+  final double progress;
+  final bool isActive;
+  final bool isOpenStopwatch;
+  final Color accentColor;
+  final Color inactiveColor;
+  final double wavePhase;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -537,15 +664,22 @@ class _FocusHorizonPainter extends CustomPainter {
             ? tickCount - 1
             : (progress * (tickCount - 1)).round())
         : -1;
+    final waveCenter = wavePhase * (tickCount - 1);
 
     for (var i = 0; i < tickCount; i++) {
       final isMajor = i % 7 == 0;
       final isFrontier = isActive && !isOpenStopwatch && i == activeCutoff;
       final isFilled = isActive && i <= activeCutoff;
+      final waveDistance = (i - waveCenter).abs();
+      final waveBoost = (isActive && isOpenStopwatch && waveDistance < 4.5)
+          ? (1.0 - (waveDistance / 4.5))
+          : 0.0;
 
-      final tickHeight = isFrontier
+      final baseHeight = isFrontier
           ? size.height
           : (isMajor ? size.height * 0.78 : size.height * 0.48);
+      final tickHeight =
+          (baseHeight + (waveBoost * 5.0)).clamp(4.0, size.height);
       final top = (size.height - tickHeight) / 2;
       final x = i * step;
 
@@ -553,16 +687,17 @@ class _FocusHorizonPainter extends CustomPainter {
       if (isFrontier) {
         color = accentColor;
       } else if (isFilled) {
-        color = accentColor.withValues(alpha: 0.72);
+        color = accentColor.withValues(alpha: 0.68 + (0.28 * waveBoost));
       } else if (!isActive && isMajor) {
         color = accentColor.withValues(alpha: 0.38);
       } else {
         color = inactiveColor;
       }
 
-      if (isFrontier) {
+      if (isFrontier || waveBoost > 0.65) {
+        final glowAlpha = isFrontier ? 0.30 : (0.18 * waveBoost);
         final glowPaint = Paint()
-          ..color = accentColor.withValues(alpha: 0.28)
+          ..color = accentColor.withValues(alpha: glowAlpha)
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5);
         canvas.drawRRect(
           RRect.fromRectAndRadius(
@@ -590,7 +725,8 @@ class _FocusHorizonPainter extends CustomPainter {
         oldDelegate.isActive != isActive ||
         oldDelegate.isOpenStopwatch != isOpenStopwatch ||
         oldDelegate.accentColor != accentColor ||
-        oldDelegate.inactiveColor != inactiveColor;
+        oldDelegate.inactiveColor != inactiveColor ||
+        oldDelegate.wavePhase != wavePhase;
   }
 }
 

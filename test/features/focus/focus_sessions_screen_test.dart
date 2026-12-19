@@ -114,11 +114,11 @@ void main() {
     expect(find.text('إيقاف مؤقت'), findsOneWidget);
 
     await tester.tap(find.text('إنهاء'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('حفظ واكتمال'), findsOneWidget);
     expect(find.text('متابعة التركيز'), findsOneWidget);
     await tester.tap(find.text('إلغاء دون حفظ'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 400));
   });
 
   testWidgets('Opens FocusHistorySheet with grouped layout', (tester) async {

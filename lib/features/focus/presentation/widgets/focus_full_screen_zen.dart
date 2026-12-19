@@ -9,6 +9,7 @@ import 'package:al_ribat/services/motivation_quotes.dart';
 import '../../application/active_focus_notifier.dart';
 import '../../domain/active_focus_state.dart';
 import '../../domain/focus_time_formatter.dart';
+import 'animated_timer_digits.dart';
 import 'focus_session_controls.dart';
 
 class FocusFullScreenZen extends ConsumerStatefulWidget {
@@ -244,21 +245,25 @@ class _FocusFullScreenZenState extends ConsumerState<FocusFullScreenZen> {
                             RepaintBoundary(
                               child: Column(
                                 children: [
-                                  Directionality(
-                                    textDirection: TextDirection.ltr,
-                                    child: Text(
-                                      displayTime,
-                                      style: theme.textTheme.displayLarge
-                                          ?.copyWith(
-                                        fontSize: 68,
-                                        fontWeight: FontWeight.w800,
-                                        letterSpacing: 3,
-                                        color: accentColor,
-                                        fontFeatures: const [
-                                          FontFeature.tabularFigures(),
-                                        ],
-                                      ),
-                                    ),
+                                  AnimatedTimerDigits(
+                                    displayTime: displayTime,
+                                    isActive: true,
+                                    isPaused: active.isPaused,
+                                    countUp: active.mode ==
+                                        FocusSessionMode.openStopwatch,
+                                    style:
+                                        theme.textTheme.displayLarge?.copyWith(
+                                              fontSize: 68,
+                                              fontWeight: FontWeight.w800,
+                                              letterSpacing: 1.8,
+                                              color: accentColor,
+                                            ) ??
+                                            TextStyle(
+                                              fontSize: 68,
+                                              fontWeight: FontWeight.w800,
+                                              letterSpacing: 1.8,
+                                              color: accentColor,
+                                            ),
                                   ),
                                   const SizedBox(height: 20),
                                   ClipRRect(
