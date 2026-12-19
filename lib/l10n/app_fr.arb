@@ -1483,5 +1483,16 @@
   "projImportErrVersion": "Cette version de fichier de partage n'est pas prise en charge.",
   "projImportErrChecksum": "La vérification d'intégrité a échoué — le fichier semble modifié ou tronqué.",
   "projImportErrTooMany": "Ce projet dépasse la limite de sécurité de groupes ou de tâches.",
-  "projImportNoTasksSelected": "Sélectionnez au moins une tâche à installer"
+  "projImportNoTasksSelected": "Sélectionnez au moins une tâche à installer",
+  "projShareCopyMessage": "Copier le message (Telegram / WhatsApp)",
+  "projShareMessageCopied": "Message de partage formaté copié",
+  "projShareCopyRawCode": "Copier le code brut uniquement",
+  "projShareQrShareImage": "Partager la carte QR en image",
+  "projShareQrImageError": "Impossible d'enregistrer l'image de la carte QR, réessayez",
+  "projShareQrCompactToggle": "QR compact (sans note)",
+  "projShareMessagePreviewTitle": "Aperçu du message",
+  "projShareMsgHeader": "Plan « {name} » dans Al-Ribat",
+  "projShareMsgStats": "{tasks} tâches • {groups} groupes",
+  "projShareMsgCta": "Copiez ce message et collez-le dans « Importer un projet » dans Al-Ribat :",
+  "projImportPasteMessageHint": "Collez le message Telegram/WhatsApp ou le code RIBAT-1:..."
 }

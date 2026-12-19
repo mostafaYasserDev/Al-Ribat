@@ -1483,5 +1483,16 @@
   "projImportErrVersion": "This share file version is not supported by this app version.",
   "projImportErrChecksum": "File integrity check failed — it appears modified or truncated.",
   "projImportErrTooMany": "This project exceeds the safe limit of groups or tasks.",
-  "projImportNoTasksSelected": "Select at least one task to install"
+  "projImportNoTasksSelected": "Select at least one task to install",
+  "projShareCopyMessage": "Copy Share Message (Telegram / WhatsApp)",
+  "projShareMessageCopied": "Formatted share message copied",
+  "projShareCopyRawCode": "Copy raw code only",
+  "projShareQrShareImage": "Share QR Card as Image",
+  "projShareQrImageError": "Could not save the QR card image, please try again",
+  "projShareQrCompactToggle": "Compact QR (no note)",
+  "projShareMessagePreviewTitle": "Message Preview",
+  "projShareMsgHeader": "\"{name}\" plan in Al-Ribat",
+  "projShareMsgStats": "{tasks} tasks • {groups} groups",
+  "projShareMsgCta": "Copy this message and paste it into \"Import Project\" in Al-Ribat:",
+  "projImportPasteMessageHint": "Paste the Telegram/WhatsApp message or RIBAT-1:... code"
 }

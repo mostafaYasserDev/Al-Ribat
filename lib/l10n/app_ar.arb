@@ -2315,5 +2315,33 @@
   "projImportErrVersion": "إصدار ملف المشاركة غير مدعوم في هذه النسخة من التطبيق.",
   "projImportErrChecksum": "فشل التحقق من سلامة الملف — يبدو أنه عُدّل أو بُتر.",
   "projImportErrTooMany": "يحتوي المشروع على عدد مجموعات أو مهام يتجاوز الحد الآمن.",
-  "projImportNoTasksSelected": "اختر مهمة واحدة على الأقل للتثبيت"
+  "projImportNoTasksSelected": "اختر مهمة واحدة على الأقل للتثبيت",
+  "projShareCopyMessage": "نسخ رسالة المشاركة (تيليجرام / واتساب)",
+  "projShareMessageCopied": "تم نسخ رسالة المشاركة المنسّقة",
+  "projShareCopyRawCode": "نسخ الكود الخام فقط",
+  "projShareQrShareImage": "مشاركة بطاقة QR كصورة",
+  "projShareQrImageError": "تعذّر حفظ صورة بطاقة QR، حاول مجدداً",
+  "projShareQrCompactToggle": "QR مضغوط (بدون ملاحظة)",
+  "projShareMessagePreviewTitle": "معاينة الرسالة",
+  "projShareMsgHeader": "مشروع «{name}» في تطبيق الرباط",
+  "@projShareMsgHeader": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projShareMsgStats": "{tasks} مهام • {groups} مجموعات",
+  "@projShareMsgStats": {
+    "placeholders": {
+      "tasks": {
+        "type": "int"
+      },
+      "groups": {
+        "type": "int"
+      }
+    }
+  },
+  "projShareMsgCta": "انسخ الرسالة والصقها داخل «استيراد مشروع» في الرباط:",
+  "projImportPasteMessageHint": "الصق رسالة المشاركة من تيليجرام/واتساب أو كود RIBAT-1:..."
 }

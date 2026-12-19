@@ -1483,5 +1483,16 @@
   "projImportErrVersion": "Bu paylaşım dosyası sürümü bu uygulama sürümünde desteklenmiyor.",
   "projImportErrChecksum": "Dosya bütünlük doğrulaması başarısız oldu — değiştirilmiş veya kesilmiş görünüyor.",
   "projImportErrTooMany": "Proje güvenli grup veya görev sınırını aşıyor.",
-  "projImportNoTasksSelected": "Kurmak için en az bir görev seçin"
+  "projImportNoTasksSelected": "Kurmak için en az bir görev seçin",
+  "projShareCopyMessage": "Paylaşım Mesajını Kopyala (Telegram / WhatsApp)",
+  "projShareMessageCopied": "Biçimlendirilmiş paylaşım mesajı kopyalandı",
+  "projShareCopyRawCode": "Yalnızca ham kodu kopyala",
+  "projShareQrShareImage": "QR Kartını Görsel Olarak Paylaş",
+  "projShareQrImageError": "QR kartı görseli kaydedilemedi, lütfen tekrar deneyin",
+  "projShareQrCompactToggle": "Kompakt QR (notsuz)",
+  "projShareMessagePreviewTitle": "Mesaj Önizlemesi",
+  "projShareMsgHeader": "Al-Ribat'ta \"{name}\" planı",
+  "projShareMsgStats": "{tasks} görev • {groups} grup",
+  "projShareMsgCta": "Bu mesajı kopyalayıp Al-Ribat'ta \"Projeyi İçe Aktar\" bölümüne yapıştırın:",
+  "projImportPasteMessageHint": "Telegram/WhatsApp mesajını veya RIBAT-1:... kodunu yapıştırın"
 }

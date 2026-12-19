@@ -4993,4 +4993,46 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get projImportNoTasksSelected => 'Kurmak için en az bir görev seçin';
+
+  @override
+  String get projShareCopyMessage =>
+      'Paylaşım Mesajını Kopyala (Telegram / WhatsApp)';
+
+  @override
+  String get projShareMessageCopied =>
+      'Biçimlendirilmiş paylaşım mesajı kopyalandı';
+
+  @override
+  String get projShareCopyRawCode => 'Yalnızca ham kodu kopyala';
+
+  @override
+  String get projShareQrShareImage => 'QR Kartını Görsel Olarak Paylaş';
+
+  @override
+  String get projShareQrImageError =>
+      'QR kartı görseli kaydedilemedi, lütfen tekrar deneyin';
+
+  @override
+  String get projShareQrCompactToggle => 'Kompakt QR (notsuz)';
+
+  @override
+  String get projShareMessagePreviewTitle => 'Mesaj Önizlemesi';
+
+  @override
+  String projShareMsgHeader(String name) {
+    return 'Al-Ribat\'ta \"$name\" planı';
+  }
+
+  @override
+  String projShareMsgStats(int tasks, int groups) {
+    return '$tasks görev • $groups grup';
+  }
+
+  @override
+  String get projShareMsgCta =>
+      'Bu mesajı kopyalayıp Al-Ribat\'ta \"Projeyi İçe Aktar\" bölümüne yapıştırın:';
+
+  @override
+  String get projImportPasteMessageHint =>
+      'Telegram/WhatsApp mesajını veya RIBAT-1:... kodunu yapıştırın';
 }

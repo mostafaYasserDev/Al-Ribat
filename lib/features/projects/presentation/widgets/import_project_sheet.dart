@@ -299,18 +299,34 @@ class _ImportProjectSheetState extends ConsumerState<ImportProjectSheet> {
                         ],
                       ),
                       const SizedBox(height: 10),
-                      TextField(
-                        controller: _codeCtrl,
-                        maxLines: 4,
-                        minLines: 3,
-                        textDirection: TextDirection.ltr,
-                        style: const TextStyle(
-                          fontFamily: 'monospace',
-                          fontSize: 12.5,
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
                         ),
-                        decoration: InputDecoration(
-                          hintText: l10n.projImportPasteHint,
-                          border: const OutlineInputBorder(),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context)
+                              .colorScheme
+                              .surfaceContainerHighest
+                              .withValues(alpha: 0.45),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: TextField(
+                          controller: _codeCtrl,
+                          maxLines: 4,
+                          minLines: 3,
+                          textDirection: TextDirection.ltr,
+                          style: const TextStyle(
+                            fontFamily: 'monospace',
+                            fontSize: 12.5,
+                          ),
+                          decoration: InputDecoration(
+                            hintText: l10n.projImportPasteMessageHint,
+                            border: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            focusedBorder: InputBorder.none,
+                            isDense: true,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 12),

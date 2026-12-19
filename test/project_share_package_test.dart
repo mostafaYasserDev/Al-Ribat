@@ -265,5 +265,64 @@ void main() {
         'خطة جديدة',
       );
     });
+
+    test('formats Telegram/WhatsApp message and extracts code safely on paste',
+        () async {
+      final stableDate = DateTime.utc(2026, 12, 19);
+      final pkg = ProjectSharePackage.fromProject(
+        projectName: 'تحدي الفجر',
+        groups: const [ProjectGroupInfo(name: 'الصباح')],
+        tasks: [sampleTaskDaily],
+        authorName: 'عمر أمين',
+        note: 'ابدأ بخطوة صغيرة كل يوم',
+        exportedAt: stableDate,
+      );
+
+      final code = ProjectShareCodec.encodeToCode(pkg);
+      final message = ProjectShareCodec.formatShareMessage(
+        package: pkg,
+        code: code,
+        headerLine: 'مشروع «تحدي الفجر» في تطبيق الرباط',
+        authorLine: 'من إعداد: عمر أمين',
+        statsLine: '1 مهام • 1 مجموعات',
+        ctaLine: 'انسخ الرسالة والصقها داخل «استيراد مشروع»:',
+      );
+
+      expect(message.contains('```\n$code\n```'), isTrue);
+
+      final decoded = await ProjectShareCodec.decodeAny(message);
+      expect(decoded.projectName, 'تحدي الفجر');
+      expect(decoded.authorName, 'عمر أمين');
+      expect(decoded.tasks.single.title, sampleTaskDaily.title);
+    });
+
+    test('compact QR payload stays deterministic and smaller without meta', () {
+      final stableDate = DateTime.utc(2026, 12, 19);
+      final pkgShort = ProjectSharePackage.fromProject(
+        projectName: 'تحدي الفجر',
+        groups: const [ProjectGroupInfo(name: 'الصباح')],
+        tasks: [sampleTaskDaily],
+        authorName: 'عمر',
+        note: 'ملاحظة قصيرة',
+        exportedAt: stableDate,
+      );
+      final pkgLong = ProjectSharePackage.fromProject(
+        projectName: 'تحدي الفجر',
+        groups: const [ProjectGroupInfo(name: 'الصباح')],
+        tasks: [sampleTaskDaily],
+        authorName: 'عمر أمين',
+        note: 'ملاحظة طويلة جداً جداً ' * 10,
+        exportedAt: stableDate,
+      );
+
+      final qrShort =
+          ProjectShareCodec.encodeToCode(pkgShort.withoutPersonalMeta());
+      final qrLong =
+          ProjectShareCodec.encodeToCode(pkgLong.withoutPersonalMeta());
+      final fullLong = ProjectShareCodec.encodeToCode(pkgLong);
+
+      expect(qrShort, equals(qrLong));
+      expect(qrLong.length, lessThan(fullLong.length));
+    });
   });
 }

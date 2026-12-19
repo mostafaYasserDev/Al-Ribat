@@ -166,7 +166,8 @@ class ProjectSharePackage {
   // Defense-in-depth security caps
   static const int maxRawJsonBytes = 512 * 1024; // 512 KB
   static const int maxCompressedCodeChars = 64 * 1024; // 64 KB
-  static const int maxQrPayloadChars = 2400; // Fits reliably in scannable QR
+  static const int maxQrPayloadChars =
+      950; // Crisp, scannable Telegram-style QR
   static const int maxGroups = 50;
   static const int maxTasks = 200;
   static const int maxNameLength = 100;
@@ -327,6 +328,23 @@ class ProjectSharePackage {
     return sha256.convert(utf8.encode(canonical)).toString();
   }
 
+  /// Returns a compact copy omitting optional `authorName` and `note` so QR
+  /// codes stay small, clean, and easy to scan even with long notes.
+  ProjectSharePackage withoutPersonalMeta() => ProjectSharePackage(
+        schemaVersion: schemaVersion,
+        exportedAt: DateTime.utc(
+          exportedAt.year,
+          exportedAt.month,
+          exportedAt.day,
+        ),
+        projectName: projectName,
+        projectDescription: projectDescription,
+        iconName: iconName,
+        colorHex: colorHex,
+        groups: groups,
+        tasks: tasks,
+      );
+
   Map<String, dynamic> toJson() => {
         'schemaVersion': schemaVersion,
         'exportedAt': exportedAt.toUtc().toIso8601String(),
@@ -372,6 +390,44 @@ class ProjectShareCodec {
     for (final v in PrayerPhase.values) v.name: v,
   };
 
+  // Non-backtracking regex matching strictly allowed base64url chars after prefix.
+  static final RegExp _embeddedCodeRegex = RegExp(r'RIBAT-1:[A-Za-z0-9\-_]+');
+
+  /// Extracts a `RIBAT-1:...` share code from raw text, including formatted
+  /// Telegram / WhatsApp messages wrapped in triple backticks.
+  static String? extractCodeFromMessage(String rawInput) {
+    final match = _embeddedCodeRegex.firstMatch(rawInput);
+    return match?.group(0);
+  }
+
+  /// Formats a shareable message optimized for Telegram & WhatsApp using
+  /// standalone triple-backtick code fences (tap-to-copy on Telegram,
+  /// monospace block on WhatsApp).
+  static String formatShareMessage({
+    required ProjectSharePackage package,
+    required String code,
+    required String headerLine,
+    required String statsLine,
+    required String ctaLine,
+    String? authorLine,
+  }) {
+    final buffer = StringBuffer()..writeln('📌 $headerLine');
+    if (authorLine != null && authorLine.trim().isNotEmpty) {
+      buffer.writeln('👤 $authorLine');
+    }
+    if (package.note != null && package.note!.trim().isNotEmpty) {
+      buffer.writeln('📝 ${package.note!.trim()}');
+    }
+    buffer
+      ..writeln('📦 $statsLine')
+      ..writeln()
+      ..writeln(ctaLine)
+      ..writeln('```')
+      ..writeln(code)
+      ..write('```');
+    return buffer.toString();
+  }
+
   /// Encodes [package] into a compact `RIBAT-1:<base64url(gzip(json))>` string.
   static String encodeToCode(ProjectSharePackage package) {
     final rawBytes = utf8.encode(package.toJsonString(pretty: false));
@@ -380,7 +436,8 @@ class ProjectShareCodec {
     return '${ProjectSharePackage.codePrefix}$b64';
   }
 
-  /// Decodes either a raw `.ribat.json` string or a `RIBAT-1:...` compressed code.
+  /// Decodes either a raw `.ribat.json` string, a `RIBAT-1:...` code, or a
+  /// formatted Telegram/WhatsApp message containing an embedded code.
   static Future<ProjectSharePackage> decodeAny(String rawInput) async {
     final trimmed = rawInput.trim();
     if (trimmed.isEmpty) {
@@ -388,6 +445,13 @@ class ProjectShareCodec {
     }
     if (trimmed.startsWith(ProjectSharePackage.codePrefix)) {
       return decodeFromCode(trimmed);
+    }
+    if (trimmed.startsWith('{')) {
+      return decodeFromJsonString(trimmed);
+    }
+    final embedded = extractCodeFromMessage(trimmed);
+    if (embedded != null) {
+      return decodeFromCode(embedded);
     }
     return decodeFromJsonString(trimmed);
   }

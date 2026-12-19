@@ -5010,4 +5010,45 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get projImportNoTasksSelected =>
       'Pilih setidaknya satu tugas untuk dipasang';
+
+  @override
+  String get projShareCopyMessage =>
+      'Salin Pesan Berbagi (Telegram / WhatsApp)';
+
+  @override
+  String get projShareMessageCopied => 'Pesan berbagi terformat disalin';
+
+  @override
+  String get projShareCopyRawCode => 'Salin kode mentah saja';
+
+  @override
+  String get projShareQrShareImage => 'Bagikan Kartu QR sebagai Gambar';
+
+  @override
+  String get projShareQrImageError =>
+      'Gagal menyimpan gambar kartu QR, silakan coba lagi';
+
+  @override
+  String get projShareQrCompactToggle => 'QR ringkas (tanpa catatan)';
+
+  @override
+  String get projShareMessagePreviewTitle => 'Pratinjau Pesan';
+
+  @override
+  String projShareMsgHeader(String name) {
+    return 'Rencana \"$name\" di Al-Ribat';
+  }
+
+  @override
+  String projShareMsgStats(int tasks, int groups) {
+    return '$tasks tugas • $groups grup';
+  }
+
+  @override
+  String get projShareMsgCta =>
+      'Salin pesan ini dan tempelkan ke \"Impor Proyek\" di Al-Ribat:';
+
+  @override
+  String get projImportPasteMessageHint =>
+      'Tempel pesan Telegram/WhatsApp atau kode RIBAT-1:...';
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -51,22 +53,38 @@ class ShareProjectSheet extends StatefulWidget {
 class _ShareProjectSheetState extends State<ShareProjectSheet> {
   final _authorCtrl = TextEditingController();
   final _noteCtrl = TextEditingController();
+  final _qrCardKey = GlobalKey();
+
+  /// Pinned once per sheet open (date-only UTC) so the QR code & share code
+  /// NEVER scramble on unrelated rebuilds, taps, or focus changes.
+  late final DateTime _stableExportDate;
   late final Set<String> _selectedGroups;
   late bool _includeGeneral;
+  bool _compactQr = true;
   bool _sharingFile = false;
+  bool _sharingQrImage = false;
+
+  Timer? _debounce;
+  late ProjectSharePackage _package;
+  late String _compressedCode;
+  late String _qrCode;
 
   @override
   void initState() {
     super.initState();
+    final now = DateTime.now().toUtc();
+    _stableExportDate = DateTime.utc(now.year, now.month, now.day);
     _selectedGroups = {
       ...widget.groups.map((g) => g.name),
       ...widget.project.groups.keys,
     };
     _includeGeneral = widget.project.generalTasks.isNotEmpty;
+    _recomputePayload();
   }
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _authorCtrl.dispose();
     _noteCtrl.dispose();
     super.dispose();
@@ -77,7 +95,7 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
         ...widget.project.generalTasks,
       ];
 
-  ProjectSharePackage _buildPackage() {
+  void _recomputePayload() {
     final allGroups = <ProjectGroupInfo>[
       ...widget.groups,
       for (final gName in widget.project.groups.keys)
@@ -85,7 +103,7 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
           ProjectGroupInfo(name: gName),
     ];
 
-    return ProjectSharePackage.fromProject(
+    _package = ProjectSharePackage.fromProject(
       projectName: widget.project.name,
       projectInfo: widget.projectInfo,
       groups: allGroups,
@@ -94,18 +112,75 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
       includeGeneralTasks: _includeGeneral,
       authorName: _authorCtrl.text,
       note: _noteCtrl.text,
+      exportedAt: _stableExportDate,
+    );
+    _compressedCode = ProjectShareCodec.encodeToCode(_package);
+    final qrPkg = _compactQr ? _package.withoutPersonalMeta() : _package;
+    _qrCode = ProjectShareCodec.encodeToCode(qrPkg);
+  }
+
+  void _scheduleRecompute() {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 250), () {
+      if (!mounted) return;
+      setState(_recomputePayload);
+    });
+  }
+
+  String _formattedMessage(AppLocalizations l10n) {
+    return ProjectShareCodec.formatShareMessage(
+      package: _package,
+      code: _compressedCode,
+      headerLine: l10n.projShareMsgHeader(_package.projectName),
+      authorLine: _package.authorName != null
+          ? l10n.projImportByAuthor(_package.authorName!)
+          : null,
+      statsLine: l10n.projShareMsgStats(
+        _package.tasks.length,
+        _package.groups.length,
+      ),
+      ctaLine: l10n.projShareMsgCta,
     );
   }
 
-  Future<void> _shareFile(ProjectSharePackage pkg) async {
+  Future<void> _copyMessage() async {
     final l10n = AppLocalizations.of(context);
-    if (pkg.tasks.isEmpty && pkg.groups.isEmpty) {
+    if (_package.tasks.isEmpty && _package.groups.isEmpty) {
+      appSnack(context, l10n.projShareNothingSelected);
+      return;
+    }
+    _recomputePayload();
+    await Clipboard.setData(ClipboardData(text: _formattedMessage(l10n)));
+    HapticFeedback.lightImpact();
+    if (mounted) {
+      appSnack(context, l10n.projShareMessageCopied);
+    }
+  }
+
+  Future<void> _copyRawCode() async {
+    final l10n = AppLocalizations.of(context);
+    if (_package.tasks.isEmpty && _package.groups.isEmpty) {
+      appSnack(context, l10n.projShareNothingSelected);
+      return;
+    }
+    _recomputePayload();
+    await Clipboard.setData(ClipboardData(text: _compressedCode));
+    HapticFeedback.selectionClick();
+    if (mounted) {
+      appSnack(context, l10n.projShareCodeCopied);
+    }
+  }
+
+  Future<void> _shareFile() async {
+    final l10n = AppLocalizations.of(context);
+    _recomputePayload();
+    if (_package.tasks.isEmpty && _package.groups.isEmpty) {
       appSnack(context, l10n.projShareNothingSelected);
       return;
     }
     setState(() => _sharingFile = true);
     try {
-      await ProjectShareService.shareAsFile(pkg);
+      await ProjectShareService.shareAsFile(_package);
     } catch (_) {
       if (mounted) {
         appSnack(context, l10n.projShareFileError);
@@ -115,12 +190,20 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
     }
   }
 
-  Future<void> _copyCode(String code) async {
+  Future<void> _shareQrImage() async {
     final l10n = AppLocalizations.of(context);
-    await Clipboard.setData(ClipboardData(text: code));
-    HapticFeedback.lightImpact();
-    if (mounted) {
-      appSnack(context, l10n.projShareCodeCopied);
+    setState(() => _sharingQrImage = true);
+    try {
+      await ProjectShareService.shareQrCardAsImage(
+        boundaryKey: _qrCardKey,
+        projectName: _package.projectName,
+      );
+    } catch (_) {
+      if (mounted) {
+        appSnack(context, l10n.projShareQrImageError);
+      }
+    } finally {
+      if (mounted) setState(() => _sharingQrImage = false);
     }
   }
 
@@ -131,20 +214,20 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
     final colorScheme = theme.colorScheme;
     final accent = widget.project.color;
     final isDark = theme.brightness == Brightness.dark;
-    final pkg = _buildPackage();
-    final compressedCode = ProjectShareCodec.encodeToCode(pkg);
-    final canRenderQr = pkg.tasks.isNotEmpty &&
-        compressedCode.length <= ProjectSharePackage.maxQrPayloadChars;
+    final canRenderQr = _package.tasks.isNotEmpty &&
+        _qrCode.length <= ProjectSharePackage.maxQrPayloadChars;
     final allGroupNames = {
       ...widget.groups.map((g) => g.name),
       ...widget.project.groups.keys,
     }.toList();
+    final hasPersonalMeta = (_package.authorName?.isNotEmpty ?? false) ||
+        (_package.note?.isNotEmpty ?? false);
 
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
 
     return Container(
       constraints: BoxConstraints(
-        maxHeight: MediaQuery.of(context).size.height * 0.90,
+        maxHeight: MediaQuery.of(context).size.height * 0.92,
       ),
       padding: EdgeInsets.only(bottom: bottomInset),
       decoration: BoxDecoration(
@@ -153,14 +236,18 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
           top: Radius.circular(AppDesignTokens.radiusSheet),
         ),
       ),
+      clipBehavior: Clip.antiAlias,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          AppSheetHeader(
-            title: l10n.projShareSheetTitle,
-            subtitle: l10n.projShareSheetSubtitle(widget.project.name),
-            icon: Icons.share_rounded,
-            color: accent,
+          Container(
+            color: theme.scaffoldBackgroundColor,
+            child: AppSheetHeader(
+              title: l10n.projShareSheetTitle,
+              subtitle: l10n.projShareSheetSubtitle(widget.project.name),
+              icon: Icons.share_rounded,
+              color: accent,
+            ),
           ),
           Flexible(
             child: SingleChildScrollView(
@@ -187,8 +274,8 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
                         Expanded(
                           child: Text(
                             l10n.projSharePrivacyNotice(
-                              pkg.tasks.length,
-                              pkg.groups.length,
+                              _package.tasks.length,
+                              _package.groups.length,
                             ),
                             style: theme.textTheme.bodySmall?.copyWith(
                               fontWeight: FontWeight.w600,
@@ -203,37 +290,36 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
                   ),
                   const SizedBox(height: 14),
 
-                  // Optional author & note
+                  // Borderless iOS/Telegram grouped inputs for author & note
                   InsetGroupedCard(
-                    padding: const EdgeInsets.all(14),
+                    padding: EdgeInsets.zero,
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        TextField(
+                        _GroupedTextFieldRow(
                           controller: _authorCtrl,
+                          icon: Icons.person_outline_rounded,
+                          accent: accent,
+                          label: l10n.projShareAuthorLabel,
+                          hint: l10n.projShareAuthorHint,
                           maxLength: ProjectSharePackage.maxAuthorLength,
-                          onChanged: (_) => setState(() {}),
-                          decoration: InputDecoration(
-                            labelText: l10n.projShareAuthorLabel,
-                            hintText: l10n.projShareAuthorHint,
-                            counterText: '',
-                            isDense: true,
-                            border: const OutlineInputBorder(),
-                          ),
+                          maxLines: 1,
+                          onChanged: (_) => _scheduleRecompute(),
                         ),
-                        const SizedBox(height: 12),
-                        TextField(
+                        Divider(
+                          height: 0.6,
+                          thickness: 0.6,
+                          indent: 56,
+                          color: AppDesignTokens.hairlineColor(context),
+                        ),
+                        _GroupedTextFieldRow(
                           controller: _noteCtrl,
+                          icon: Icons.notes_rounded,
+                          accent: accent,
+                          label: l10n.projShareNoteLabel,
+                          hint: l10n.projShareNoteHint,
                           maxLength: ProjectSharePackage.maxNoteLength,
-                          maxLines: 2,
-                          onChanged: (_) => setState(() {}),
-                          decoration: InputDecoration(
-                            labelText: l10n.projShareNoteLabel,
-                            hintText: l10n.projShareNoteHint,
-                            counterText: '',
-                            isDense: true,
-                            border: const OutlineInputBorder(),
-                          ),
+                          maxLines: 3,
+                          onChanged: (_) => _scheduleRecompute(),
                         ),
                       ],
                     ),
@@ -285,6 +371,7 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
                                   } else {
                                     _selectedGroups.add(allGroupNames[i]);
                                   }
+                                  _recomputePayload();
                                 });
                               },
                             ),
@@ -304,9 +391,10 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
                               color: accent,
                               onTap: () {
                                 HapticFeedback.selectionClick();
-                                setState(
-                                  () => _includeGeneral = !_includeGeneral,
-                                );
+                                setState(() {
+                                  _includeGeneral = !_includeGeneral;
+                                  _recomputePayload();
+                                });
                               },
                             ),
                           ],
@@ -315,108 +403,526 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
                     ),
                   ],
 
-                  // QR Code preview
-                  const SizedBox(height: 14),
-                  InsetGroupedCard(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.qr_code_2_rounded,
-                              size: 18,
-                              color: accent,
+                  // Telegram-style Aesthetic QR Card (capturable as PNG)
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsetsDirectional.only(start: 4),
+                          child: Text(
+                            l10n.projShareQrTitle,
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color:
+                                  colorScheme.onSurface.withValues(alpha: 0.72),
                             ),
-                            const SizedBox(width: 6),
-                            Text(
-                              l10n.projShareQrTitle,
-                              style: theme.textTheme.labelLarge?.copyWith(
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
-                        const SizedBox(height: 12),
-                        if (canRenderQr)
-                          Container(
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(18),
-                              border: Border.all(
-                                color: Colors.black.withValues(alpha: 0.08),
-                              ),
-                            ),
-                            child: QrImageView(
-                              data: compressedCode,
-                              version: QrVersions.auto,
-                              size: 190,
-                              backgroundColor: Colors.white,
-                              errorCorrectionLevel: QrErrorCorrectLevel.L,
-                            ),
-                          )
-                        else
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                              vertical: 12,
-                              horizontal: 8,
-                            ),
+                      ),
+                      if (hasPersonalMeta)
+                        SelectablePill(
+                          label: l10n.projShareQrCompactToggle,
+                          selected: _compactQr,
+                          compact: true,
+                          color: accent,
+                          onTap: () {
+                            HapticFeedback.selectionClick();
+                            setState(() {
+                              _compactQr = !_compactQr;
+                              _recomputePayload();
+                            });
+                          },
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  if (canRenderQr) ...[
+                    RepaintBoundary(
+                      key: _qrCardKey,
+                      child: _TelegramStyleQrCard(
+                        qrData: _qrCode,
+                        projectName: _package.projectName,
+                        statsText: l10n.projShareMsgStats(
+                          _package.tasks.length,
+                          _package.groups.length,
+                        ),
+                        projectIcon: widget.project.icon,
+                        accent: accent,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    SoftActionButton(
+                      label: l10n.projShareQrShareImage,
+                      icon: Icons.image_outlined,
+                      color: accent,
+                      filled: false,
+                      onTap: () {
+                        if (_sharingQrImage) return;
+                        _shareQrImage();
+                      },
+                    ),
+                  ] else
+                    InsetGroupedCard(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 16,
+                        horizontal: 14,
+                      ),
+                      child: Row(
+                        children: [
+                          SquircleIconBadge(
+                            icon: Icons.qr_code_2_rounded,
+                            color: accent,
+                            size: 40,
+                            iconSize: 22,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
                             child: Text(
-                              pkg.tasks.isEmpty
+                              _package.tasks.isEmpty
                                   ? l10n.projShareNothingSelected
                                   : l10n.projShareQrTooLarge,
-                              textAlign: TextAlign.center,
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: colorScheme.onSurface
-                                    .withValues(alpha: 0.65),
+                                    .withValues(alpha: 0.72),
                                 height: 1.4,
                               ),
                             ),
                           ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
+
+                  // Live Telegram / WhatsApp message preview bubble
+                  if (_package.tasks.isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(
+                        start: 4,
+                        bottom: 8,
+                      ),
+                      child: Text(
+                        l10n.projShareMessagePreviewTitle,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: colorScheme.onSurface.withValues(alpha: 0.72),
+                        ),
+                      ),
+                    ),
+                    _MessagePreviewBubble(
+                      package: _package,
+                      code: _compressedCode,
+                      headerLine: l10n.projShareMsgHeader(_package.projectName),
+                      authorLine: _package.authorName != null
+                          ? l10n.projImportByAuthor(_package.authorName!)
+                          : null,
+                      statsLine: l10n.projShareMsgStats(
+                        _package.tasks.length,
+                        _package.groups.length,
+                      ),
+                      ctaLine: l10n.projShareMsgCta,
+                      accent: accent,
+                    ),
+                  ],
                 ],
               ),
             ),
           ),
 
           // Sticky bottom actions
-          SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SoftActionButton(
-                    label: l10n.projShareAsFile,
-                    icon: Icons.upload_file_rounded,
-                    color: accent,
-                    filled: true,
-                    onTap: () {
-                      if (_sharingFile) return;
-                      _shareFile(pkg);
-                    },
-                  ),
-                  const SizedBox(height: 8),
-                  SoftActionButton(
-                    label: l10n.projShareCopyCode,
-                    icon: Icons.copy_rounded,
-                    color: accent,
-                    filled: false,
-                    onTap: () {
-                      if (pkg.tasks.isEmpty && pkg.groups.isEmpty) {
-                        appSnack(context, l10n.projShareNothingSelected);
-                        return;
-                      }
-                      _copyCode(compressedCode);
-                    },
-                  ),
-                ],
+          Container(
+            decoration: BoxDecoration(
+              color: theme.scaffoldBackgroundColor,
+              border: Border(
+                top: BorderSide(
+                  color: AppDesignTokens.hairlineColor(context),
+                  width: AppDesignTokens.hairline,
+                ),
               ),
+            ),
+            child: SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SoftActionButton(
+                      label: l10n.projShareCopyMessage,
+                      icon: Icons.send_rounded,
+                      color: accent,
+                      filled: true,
+                      onTap: _copyMessage,
+                    ),
+                    const SizedBox(height: 8),
+                    SoftActionButton(
+                      label: l10n.projShareAsFile,
+                      icon: Icons.upload_file_rounded,
+                      color: accent,
+                      filled: false,
+                      onTap: () {
+                        if (_sharingFile) return;
+                        _shareFile();
+                      },
+                    ),
+                    Center(
+                      child: TextButton(
+                        onPressed: _copyRawCode,
+                        style: TextButton.styleFrom(
+                          foregroundColor:
+                              colorScheme.onSurface.withValues(alpha: 0.62),
+                          visualDensity: VisualDensity.compact,
+                        ),
+                        child: Text(
+                          l10n.projShareCopyRawCode,
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _GroupedTextFieldRow extends StatelessWidget {
+  const _GroupedTextFieldRow({
+    required this.controller,
+    required this.icon,
+    required this.accent,
+    required this.label,
+    required this.hint,
+    required this.maxLength,
+    required this.maxLines,
+    required this.onChanged,
+  });
+
+  final TextEditingController controller;
+  final IconData icon;
+  final Color accent;
+  final String label;
+  final String hint;
+  final int maxLength;
+  final int maxLines;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      child: Row(
+        crossAxisAlignment:
+            maxLines > 1 ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+        children: [
+          Padding(
+            padding: EdgeInsets.only(top: maxLines > 1 ? 6 : 0),
+            child: SquircleIconBadge(
+              icon: icon,
+              color: accent,
+              size: 32,
+              iconSize: 17,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: colorScheme.onSurface.withValues(alpha: 0.56),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                TextField(
+                  controller: controller,
+                  maxLength: maxLength,
+                  maxLines: maxLines,
+                  minLines: 1,
+                  onChanged: onChanged,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                  decoration: InputDecoration(
+                    hintText: hint,
+                    hintStyle: theme.textTheme.bodyMedium?.copyWith(
+                      color: colorScheme.onSurface.withValues(alpha: 0.36),
+                      fontWeight: FontWeight.w400,
+                    ),
+                    counterText: '',
+                    isDense: true,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 4),
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TelegramStyleQrCard extends StatelessWidget {
+  const _TelegramStyleQrCard({
+    required this.qrData,
+    required this.projectName,
+    required this.statsText,
+    required this.projectIcon,
+    required this.accent,
+  });
+
+  final String qrData;
+  final String projectName;
+  final String statsText;
+  final IconData projectIcon;
+  final Color accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final darker = HSLColor.fromColor(accent)
+        .withLightness(
+          (HSLColor.fromColor(accent).lightness - 0.14).clamp(0.18, 0.55),
+        )
+        .toColor();
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 22, 20, 18),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            accent.withValues(alpha: 0.14),
+            darker.withValues(alpha: 0.22),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(26),
+        border: Border.all(
+          color: accent.withValues(alpha: 0.22),
+          width: 0.8,
+        ),
+      ),
+      child: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(24),
+              boxShadow: [
+                BoxShadow(
+                  color: accent.withValues(alpha: 0.18),
+                  blurRadius: 20,
+                  offset: const Offset(0, 8),
+                ),
+              ],
+            ),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                QrImageView(
+                  data: qrData,
+                  version: QrVersions.auto,
+                  size: 200,
+                  backgroundColor: Colors.white,
+                  errorCorrectionLevel: QrErrorCorrectLevel.M,
+                  eyeStyle: QrEyeStyle(
+                    eyeShape: QrEyeShape.circle,
+                    color: darker,
+                  ),
+                  dataModuleStyle: QrDataModuleStyle(
+                    dataModuleShape: QrDataModuleShape.circle,
+                    color: accent,
+                  ),
+                ),
+                // Centered project icon badge (Telegram QR aesthetic)
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.10),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  padding: const EdgeInsets.all(3),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: accent,
+                      shape: BoxShape.circle,
+                    ),
+                    alignment: Alignment.center,
+                    child: Icon(
+                      projectIcon,
+                      color: Colors.white,
+                      size: 22,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          Text(
+            projectName,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w800,
+              color: darker,
+              letterSpacing: -0.2,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: 4),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.72),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Text(
+              statsText,
+              style: TextStyle(
+                fontSize: 11.5,
+                fontWeight: FontWeight.w700,
+                color: darker,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MessagePreviewBubble extends StatelessWidget {
+  const _MessagePreviewBubble({
+    required this.package,
+    required this.code,
+    required this.headerLine,
+    required this.authorLine,
+    required this.statsLine,
+    required this.ctaLine,
+    required this.accent,
+  });
+
+  final ProjectSharePackage package;
+  final String code;
+  final String headerLine;
+  final String? authorLine;
+  final String statsLine;
+  final String ctaLine;
+  final Color accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final previewCode = code.length > 52
+        ? '${code.substring(0, 40)}…${code.substring(code.length - 8)}'
+        : code;
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color:
+            isDark ? const Color(0xFF1A2938) : accent.withValues(alpha: 0.07),
+        borderRadius: const BorderRadiusDirectional.only(
+          topStart: Radius.circular(18),
+          topEnd: Radius.circular(18),
+          bottomEnd: Radius.circular(18),
+          bottomStart: Radius.circular(6),
+        ),
+        border: Border.all(
+          color: accent.withValues(alpha: isDark ? 0.25 : 0.16),
+          width: 0.7,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '📌 $headerLine',
+            style: theme.textTheme.bodySmall?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          if (authorLine != null) ...[
+            const SizedBox(height: 2),
+            Text(
+              '👤 $authorLine',
+              style: theme.textTheme.bodySmall,
+            ),
+          ],
+          if (package.note != null && package.note!.isNotEmpty) ...[
+            const SizedBox(height: 2),
+            Text(
+              '📝 ${package.note!}',
+              style: theme.textTheme.bodySmall,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+          const SizedBox(height: 2),
+          Text(
+            '📦 $statsLine',
+            style: theme.textTheme.bodySmall,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            ctaLine,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(
+              color: isDark
+                  ? Colors.black.withValues(alpha: 0.35)
+                  : Colors.white.withValues(alpha: 0.85),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(
+                color: accent.withValues(alpha: 0.18),
+                width: 0.6,
+              ),
+            ),
+            child: Text(
+              previewCode,
+              textDirection: TextDirection.ltr,
+              style: TextStyle(
+                fontFamily: 'monospace',
+                fontSize: 11,
+                color: accent,
+                fontWeight: FontWeight.w600,
+              ),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
         ],

@@ -1,8 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -49,6 +52,41 @@ class ProjectShareService {
     final m = date.month.toString().padLeft(2, '0');
     final d = date.day.toString().padLeft(2, '0');
     return '$y-$m-$d';
+  }
+
+  /// Captures the widget under [boundaryKey] as a crisp PNG QR card and opens
+  /// the OS share sheet so users can send it on Telegram/WhatsApp or print it.
+  static Future<void> shareQrCardAsImage({
+    required GlobalKey boundaryKey,
+    required String projectName,
+  }) async {
+    final renderObject = boundaryKey.currentContext?.findRenderObject();
+    if (renderObject is! RenderRepaintBoundary) {
+      throw const ShareValidationException(
+        ShareValidationErrorCode.invalidFormat,
+      );
+    }
+
+    final ui.Image image = await renderObject.toImage(pixelRatio: 3.0);
+    final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+    image.dispose();
+    if (byteData == null) {
+      throw const ShareValidationException(
+        ShareValidationErrorCode.invalidEncoding,
+      );
+    }
+
+    final dir = await getTemporaryDirectory();
+    final safeBase = ProjectShareCodec.sanitizeFileName(projectName)
+        .replaceAll('.${ProjectSharePackage.fileExtension}', '');
+    final file = File('${dir.path}/${safeBase}_qr.png');
+    await file.writeAsBytes(byteData.buffer.asUint8List(), flush: true);
+
+    await Share.shareXFiles(
+      [XFile(file.path, mimeType: 'image/png')],
+      subject: projectName,
+      text: projectName,
+    );
   }
 
   /// Writes [package] to a sanitized temporary `.ribat.json` file and opens

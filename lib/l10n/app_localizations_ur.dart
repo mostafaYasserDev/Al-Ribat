@@ -4979,4 +4979,45 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get projImportNoTasksSelected =>
       'نصب کرنے کے لیے کم از کم ایک کام منتخب کریں';
+
+  @override
+  String get projShareCopyMessage =>
+      'شیئر پیغام کاپی کریں (ٹیلیگرام / واٹس ایپ)';
+
+  @override
+  String get projShareMessageCopied => 'فارمیٹ شدہ شیئر پیغام کاپی ہو گیا';
+
+  @override
+  String get projShareCopyRawCode => 'صرف خام کوڈ کاپی کریں';
+
+  @override
+  String get projShareQrShareImage => 'QR کارڈ تصویر کے طور پر شیئر کریں';
+
+  @override
+  String get projShareQrImageError =>
+      'QR کارڈ کی تصویر محفوظ نہیں ہو سکی، دوبارہ کوشش کریں';
+
+  @override
+  String get projShareQrCompactToggle => 'مختصر QR (بغیر نوٹ)';
+
+  @override
+  String get projShareMessagePreviewTitle => 'پیغام کا پیش نظارہ';
+
+  @override
+  String projShareMsgHeader(String name) {
+    return 'الرباط میں «$name» کا منصوبہ';
+  }
+
+  @override
+  String projShareMsgStats(int tasks, int groups) {
+    return '$tasks کام • $groups گروپس';
+  }
+
+  @override
+  String get projShareMsgCta =>
+      'یہ پیغام کاپی کریں اور الرباط میں «منصوبہ درآمد کریں» میں چسپاں کریں:';
+
+  @override
+  String get projImportPasteMessageHint =>
+      'ٹیلیگرام/واٹس ایپ پیغام یا RIBAT-1:... کوڈ چسپاں کریں';
 }

@@ -9010,6 +9010,72 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اختر مهمة واحدة على الأقل للتثبيت'**
   String get projImportNoTasksSelected;
+
+  /// No description provided for @projShareCopyMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ رسالة المشاركة (تيليجرام / واتساب)'**
+  String get projShareCopyMessage;
+
+  /// No description provided for @projShareMessageCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ رسالة المشاركة المنسّقة'**
+  String get projShareMessageCopied;
+
+  /// No description provided for @projShareCopyRawCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ الكود الخام فقط'**
+  String get projShareCopyRawCode;
+
+  /// No description provided for @projShareQrShareImage.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة بطاقة QR كصورة'**
+  String get projShareQrShareImage;
+
+  /// No description provided for @projShareQrImageError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر حفظ صورة بطاقة QR، حاول مجدداً'**
+  String get projShareQrImageError;
+
+  /// No description provided for @projShareQrCompactToggle.
+  ///
+  /// In ar, this message translates to:
+  /// **'QR مضغوط (بدون ملاحظة)'**
+  String get projShareQrCompactToggle;
+
+  /// No description provided for @projShareMessagePreviewTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة الرسالة'**
+  String get projShareMessagePreviewTitle;
+
+  /// No description provided for @projShareMsgHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشروع «{name}» في تطبيق الرباط'**
+  String projShareMsgHeader(String name);
+
+  /// No description provided for @projShareMsgStats.
+  ///
+  /// In ar, this message translates to:
+  /// **'{tasks} مهام • {groups} مجموعات'**
+  String projShareMsgStats(int tasks, int groups);
+
+  /// No description provided for @projShareMsgCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'انسخ الرسالة والصقها داخل «استيراد مشروع» في الرباط:'**
+  String get projShareMsgCta;
+
+  /// No description provided for @projImportPasteMessageHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصق رسالة المشاركة من تيليجرام/واتساب أو كود RIBAT-1:...'**
+  String get projImportPasteMessageHint;
 }
 
 class _AppLocalizationsDelegate

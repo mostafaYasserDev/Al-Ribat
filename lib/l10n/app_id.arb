@@ -1483,5 +1483,16 @@
   "projImportErrVersion": "Versi file berbagi ini tidak didukung oleh versi aplikasi ini.",
   "projImportErrChecksum": "Pemeriksaan integritas file gagal — tampaknya telah diubah atau terpotong.",
   "projImportErrTooMany": "Proyek ini melebihi batas aman jumlah grup atau tugas.",
-  "projImportNoTasksSelected": "Pilih setidaknya satu tugas untuk dipasang"
+  "projImportNoTasksSelected": "Pilih setidaknya satu tugas untuk dipasang",
+  "projShareCopyMessage": "Salin Pesan Berbagi (Telegram / WhatsApp)",
+  "projShareMessageCopied": "Pesan berbagi terformat disalin",
+  "projShareCopyRawCode": "Salin kode mentah saja",
+  "projShareQrShareImage": "Bagikan Kartu QR sebagai Gambar",
+  "projShareQrImageError": "Gagal menyimpan gambar kartu QR, silakan coba lagi",
+  "projShareQrCompactToggle": "QR ringkas (tanpa catatan)",
+  "projShareMessagePreviewTitle": "Pratinjau Pesan",
+  "projShareMsgHeader": "Rencana \"{name}\" di Al-Ribat",
+  "projShareMsgStats": "{tasks} tugas • {groups} grup",
+  "projShareMsgCta": "Salin pesan ini dan tempelkan ke \"Impor Proyek\" di Al-Ribat:",
+  "projImportPasteMessageHint": "Tempel pesan Telegram/WhatsApp atau kode RIBAT-1:..."
 }

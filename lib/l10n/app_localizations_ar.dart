@@ -4946,4 +4946,43 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get projImportNoTasksSelected => 'اختر مهمة واحدة على الأقل للتثبيت';
+
+  @override
+  String get projShareCopyMessage => 'نسخ رسالة المشاركة (تيليجرام / واتساب)';
+
+  @override
+  String get projShareMessageCopied => 'تم نسخ رسالة المشاركة المنسّقة';
+
+  @override
+  String get projShareCopyRawCode => 'نسخ الكود الخام فقط';
+
+  @override
+  String get projShareQrShareImage => 'مشاركة بطاقة QR كصورة';
+
+  @override
+  String get projShareQrImageError => 'تعذّر حفظ صورة بطاقة QR، حاول مجدداً';
+
+  @override
+  String get projShareQrCompactToggle => 'QR مضغوط (بدون ملاحظة)';
+
+  @override
+  String get projShareMessagePreviewTitle => 'معاينة الرسالة';
+
+  @override
+  String projShareMsgHeader(String name) {
+    return 'مشروع «$name» في تطبيق الرباط';
+  }
+
+  @override
+  String projShareMsgStats(int tasks, int groups) {
+    return '$tasks مهام • $groups مجموعات';
+  }
+
+  @override
+  String get projShareMsgCta =>
+      'انسخ الرسالة والصقها داخل «استيراد مشروع» في الرباط:';
+
+  @override
+  String get projImportPasteMessageHint =>
+      'الصق رسالة المشاركة من تيليجرام/واتساب أو كود RIBAT-1:...';
 }

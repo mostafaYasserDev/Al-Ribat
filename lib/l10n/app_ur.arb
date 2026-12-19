@@ -1483,5 +1483,16 @@
   "projImportErrVersion": "شیئر فائل کا یہ ورژن اس ایپ میں تعاون یافتہ نہیں ہے۔",
   "projImportErrChecksum": "فائل کی سلامتی کی جانچ ناکام ہو گئی — لگتا ہے اس میں تبدیلی ہوئی ہے یا یہ نامکمل ہے۔",
   "projImportErrTooMany": "اس منصوبے میں گروپس یا کاموں کی تعداد محفوظ حد سے زیادہ ہے۔",
-  "projImportNoTasksSelected": "نصب کرنے کے لیے کم از کم ایک کام منتخب کریں"
+  "projImportNoTasksSelected": "نصب کرنے کے لیے کم از کم ایک کام منتخب کریں",
+  "projShareCopyMessage": "شیئر پیغام کاپی کریں (ٹیلیگرام / واٹس ایپ)",
+  "projShareMessageCopied": "فارمیٹ شدہ شیئر پیغام کاپی ہو گیا",
+  "projShareCopyRawCode": "صرف خام کوڈ کاپی کریں",
+  "projShareQrShareImage": "QR کارڈ تصویر کے طور پر شیئر کریں",
+  "projShareQrImageError": "QR کارڈ کی تصویر محفوظ نہیں ہو سکی، دوبارہ کوشش کریں",
+  "projShareQrCompactToggle": "مختصر QR (بغیر نوٹ)",
+  "projShareMessagePreviewTitle": "پیغام کا پیش نظارہ",
+  "projShareMsgHeader": "الرباط میں «{name}» کا منصوبہ",
+  "projShareMsgStats": "{tasks} کام • {groups} گروپس",
+  "projShareMsgCta": "یہ پیغام کاپی کریں اور الرباط میں «منصوبہ درآمد کریں» میں چسپاں کریں:",
+  "projImportPasteMessageHint": "ٹیلیگرام/واٹس ایپ پیغام یا RIBAT-1:... کوڈ چسپاں کریں"
 }
