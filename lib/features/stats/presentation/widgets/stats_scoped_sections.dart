@@ -7,6 +7,7 @@ import 'package:al_ribat/core/theme/app_icons.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/projects/domain/project_aggregate.dart';
 import 'package:al_ribat/features/projects/presentation/project_aggregate_ui.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'stats_overview_cards.dart';
 
 class StatsScopeBar extends StatelessWidget {
@@ -19,11 +20,15 @@ class StatsScopeBar extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onChanged;
 
-  static const _labels = ['الكل', 'المشاريع', 'الأنشطة'];
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final labels = [
+      l10n.reflectionHistoryFilterAll,
+      l10n.statsScopeProjects,
+      l10n.statsScopeActivities,
+    ];
     final isDark = theme.brightness == Brightness.dark;
     final trackColor = isDark
         ? const Color(0xFF0A101D)
@@ -39,7 +44,7 @@ class StatsScopeBar extends StatelessWidget {
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final w = constraints.maxWidth / _labels.length;
+          final w = constraints.maxWidth / labels.length;
           return Stack(
             children: [
               AnimatedPositionedDirectional(
@@ -64,7 +69,7 @@ class StatsScopeBar extends StatelessWidget {
                 ),
               ),
               Row(
-                children: List.generate(_labels.length, (i) {
+                children: List.generate(labels.length, (i) {
                   final isSel = i == selectedIndex;
                   return Expanded(
                     child: GestureDetector(
@@ -72,7 +77,7 @@ class StatsScopeBar extends StatelessWidget {
                       onTap: () => onChanged(i),
                       child: Center(
                         child: Text(
-                          _labels[i],
+                          labels[i],
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight:
@@ -113,6 +118,7 @@ class StatsProjectSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final colorScheme = theme.colorScheme;
     final activities =
         ref.watch(activitiesProvider).valueOrNull ?? const <ActivityItem>[];
@@ -122,8 +128,8 @@ class StatsProjectSection extends ConsumerWidget {
     if (projects.isEmpty) {
       return _EmptyScopedCard(
         icon: Icons.folder_off_rounded,
-        title: 'لا توجد مشاريع بعد',
-        subtitle: 'أنشئ مشروعاً أو اربط أنشطتك بمشاريع لتظهر إحصائياتها هنا.',
+        title: l10n.statsNoProjectsTitle,
+        subtitle: l10n.statsNoProjectsSub,
         cardColor: cardColor,
         dividerColor: dividerColor,
       );
@@ -234,14 +240,18 @@ class StatsProjectSection extends ConsumerWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${snap.totalActivities} مهام • أنجزت ${snap.totalDoneThisWeek} من ${snap.totalDueThisWeek} هذا الأسبوع',
+                      l10n.statsProjectWeeklySummary(
+                        snap.totalActivities,
+                        snap.totalDoneThisWeek,
+                        snap.totalDueThisWeek,
+                      ),
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurface.withValues(alpha: 0.68),
                       ),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'إجمالي الشهر: ${snap.monthlyCompleted} إنجاز',
+                      l10n.statsProjectMonthlyTotal(snap.monthlyCompleted),
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -279,7 +289,7 @@ class StatsProjectSection extends ConsumerWidget {
                   ),
                   const SizedBox(width: 10),
                   Text(
-                    'توزيع الإنجاز حسب الجوانب',
+                    l10n.statsProjectGroupsDistribution,
                     style: theme.textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w800,
                     ),
@@ -365,6 +375,7 @@ class StatsActivitySection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final colorScheme = theme.colorScheme;
     final allActivities =
         ref.watch(activitiesProvider).valueOrNull ?? const <ActivityItem>[];
@@ -372,8 +383,8 @@ class StatsActivitySection extends ConsumerWidget {
     if (allActivities.isEmpty) {
       return _EmptyScopedCard(
         icon: Icons.task_alt_rounded,
-        title: 'لا توجد أنشطة بعد',
-        subtitle: 'أضف نشاطاً أو عادة يومية لمتابعة إحصائياتها التفصيلية هنا.',
+        title: l10n.statsNoActivitiesTitle,
+        subtitle: l10n.statsNoActivitiesSub,
         cardColor: cardColor,
         dividerColor: dividerColor,
       );
@@ -397,7 +408,7 @@ class StatsActivitySection extends ConsumerWidget {
                 controller: searchController,
                 textInputAction: TextInputAction.search,
                 decoration: InputDecoration(
-                  hintText: 'ابحث باسم النشاط...',
+                  hintText: l10n.statsSearchActivityHint,
                   prefixIcon: const Icon(Icons.search_rounded, size: 18),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 12),
                   filled: true,
@@ -414,8 +425,8 @@ class StatsActivitySection extends ConsumerWidget {
           ],
           _EmptyScopedCard(
             icon: Icons.search_off_rounded,
-            title: 'لا توجد أنشطة مطابقة للبحث',
-            subtitle: 'جرّب كلمات بحث مختلفة أو امسح مربع البحث.',
+            title: l10n.statsNoMatchingActivitiesTitle,
+            subtitle: l10n.statsNoMatchingActivitiesSub,
             cardColor: cardColor,
             dividerColor: dividerColor,
           ),
@@ -443,7 +454,7 @@ class StatsActivitySection extends ConsumerWidget {
               onChanged: (_) => onSearchChanged(),
               style: const TextStyle(fontSize: 13),
               decoration: InputDecoration(
-                hintText: 'ابحث عن نشاط…',
+                hintText: l10n.statsSearchActivityShortHint,
                 hintStyle: TextStyle(
                   fontSize: 12.5,
                   color: colorScheme.onSurface.withValues(alpha: 0.36),
@@ -552,7 +563,10 @@ class StatsActivitySection extends ConsumerWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'أنجزت ${snap.totalDoneThisWeek} من ${snap.totalDueThisWeek} هذا الأسبوع',
+                      l10n.statsActivityWeeklyDone(
+                        snap.totalDoneThisWeek,
+                        snap.totalDueThisWeek,
+                      ),
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurface.withValues(alpha: 0.68),
                       ),
@@ -563,7 +577,9 @@ class StatsActivitySection extends ConsumerWidget {
                       runSpacing: 4,
                       children: [
                         Text(
-                          'إجمالي الإنجاز: ${snap.totalCompletedAllTime}',
+                          l10n.statsTotalCompletedAllTime(
+                            snap.totalCompletedAllTime,
+                          ),
                           style: TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w700,
@@ -572,7 +588,9 @@ class StatsActivitySection extends ConsumerWidget {
                         ),
                         if (snap.totalSkippedAllTime > 0)
                           Text(
-                            'التخطي: ${snap.totalSkippedAllTime}',
+                            l10n.statsTotalSkippedAllTime(
+                              snap.totalSkippedAllTime,
+                            ),
                             style: const TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
@@ -605,7 +623,7 @@ class StatsActivitySection extends ConsumerWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'التقدم الرقمي هذا الأسبوع',
+                    l10n.statsWeeklyNumericProgress,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),

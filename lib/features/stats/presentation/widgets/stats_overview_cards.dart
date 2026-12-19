@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:al_ribat/core/constants/prayer_phase.dart';
 import 'package:al_ribat/features/home/presentation/widgets/home_prayer_hero_card.dart';
 import 'package:al_ribat/features/stats/domain/stats_snapshot.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 
 class StatsHeroCard extends StatelessWidget {
   const StatsHeroCard({
@@ -23,6 +24,7 @@ class StatsHeroCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final colorScheme = theme.colorScheme;
     final rate = stats.completionRateThisWeek.clamp(0.0, 1.0);
 
@@ -63,7 +65,7 @@ class StatsHeroCard extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          'التزامك',
+                          l10n.statsYourConsistency,
                           style: TextStyle(
                             fontSize: 10.5,
                             fontWeight: FontWeight.w600,
@@ -84,7 +86,7 @@ class StatsHeroCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'معدل الالتزام الأسبوعي',
+                  l10n.statsWeeklyConsistencyTitle,
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
@@ -92,8 +94,11 @@ class StatsHeroCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   stats.totalDueThisWeek == 0
-                      ? 'لا توجد مهام مجدولة هذا الأسبوع بعد'
-                      : 'أنجزت ${stats.totalDoneThisWeek} من أصل ${stats.totalDueThisWeek} مهمة مستحقة',
+                      ? l10n.statsNoDueThisWeek
+                      : l10n.statsDoneOfDue(
+                          stats.totalDoneThisWeek,
+                          stats.totalDueThisWeek,
+                        ),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: colorScheme.onSurface.withValues(alpha: 0.65),
                     height: 1.35,
@@ -119,7 +124,7 @@ class StatsHeroCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 5),
                       Text(
-                        'سلسلة الثبات: $streak يوم',
+                        l10n.statsStreakDays(streak),
                         style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
@@ -200,6 +205,7 @@ class StatsSmartInsightsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final colorScheme = theme.colorScheme;
 
     return Container(
@@ -220,7 +226,7 @@ class StatsSmartInsightsCard extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Text(
-                'نظرة ذكية',
+                l10n.statsSmartInsightsTitle,
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w800,
                   color: colorScheme.primary,
@@ -252,7 +258,9 @@ class StatsSmartInsightsCard extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'أكثر الأوقات بركة وإنتاجية: ${stats.mostProductivePhase!.arabicName}',
+                        l10n.statsMostProductiveTime(
+                          localizedPrayerName(l10n, stats.mostProductivePhase!),
+                        ),
                         style: theme.textTheme.bodySmall?.copyWith(
                           fontWeight: FontWeight.w600,
                         ),
@@ -275,7 +283,7 @@ class StatsSmartInsightsCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'الأكثر تخطياً: «${stats.mostSkippedActivity}» — جرّب تقليص هدفه أو تغيير وقته',
+                    l10n.statsMostSkippedHint(stats.mostSkippedActivity!),
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: const Color(0xFFFF3B30),
                       fontWeight: FontWeight.w600,
@@ -303,11 +311,21 @@ class StatsWeeklyPulseCard extends StatelessWidget {
   final Color cardColor;
   final Color dividerColor;
 
-  static const _dayLabels = ['س', 'ح', 'ن', 'ث', 'ر', 'خ', 'ج'];
+  List<String> _dayLabels(AppLocalizations l10n) => [
+        l10n.weekdaySatShort,
+        l10n.weekdaySunShort,
+        l10n.weekdayMonShort,
+        l10n.weekdayTueShort,
+        l10n.weekdayWedShort,
+        l10n.weekdayThuShort,
+        l10n.weekdayFriShort,
+      ];
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final dayLabels = _dayLabels(l10n);
     final colorScheme = theme.colorScheme;
     final now = DateTime.now();
     // Saturday = 0 .. Friday = 6
@@ -332,7 +350,7 @@ class StatsWeeklyPulseCard extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Text(
-                'نبض الأسبوع',
+                l10n.statsWeeklyPulseTitle,
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
@@ -385,7 +403,7 @@ class StatsWeeklyPulseCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        _dayLabels[i],
+                        dayLabels[i],
                         style: TextStyle(
                           fontSize: 11.5,
                           fontWeight:
@@ -421,6 +439,7 @@ class StatsPillarsGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Column(
       children: [
         Row(
@@ -429,9 +448,9 @@ class StatsPillarsGrid extends StatelessWidget {
               child: _PillarTile(
                 icon: Icons.task_alt_rounded,
                 color: const Color(0xFF1F6F4A),
-                title: 'أنشطة الأسبوع',
+                title: l10n.statsWeeklyActivitiesTitle,
                 value: stats.weeklyCompleted,
-                subtitle: 'الشهر: ${stats.monthlyCompleted}',
+                subtitle: l10n.statsMonthPrefix(stats.monthlyCompleted),
                 cardColor: cardColor,
                 dividerColor: dividerColor,
               ),
@@ -441,9 +460,10 @@ class StatsPillarsGrid extends StatelessWidget {
               child: _PillarTile(
                 icon: Icons.timer_rounded,
                 color: const Color(0xFF007AFF),
-                title: 'دقائق التركيز',
+                title: l10n.statsFocusMinutesTitle,
                 value: stats.focusMinutesThisWeek,
-                subtitle: '${stats.workSessionsThisWeek} جلسات مكتملة',
+                subtitle:
+                    l10n.statsSessionsCompleted(stats.workSessionsThisWeek),
                 cardColor: cardColor,
                 dividerColor: dividerColor,
               ),
@@ -457,9 +477,9 @@ class StatsPillarsGrid extends StatelessWidget {
               child: _PillarTile(
                 icon: Icons.auto_stories_rounded,
                 color: const Color(0xFF7C3AED),
-                title: 'تأملات الشهر',
+                title: l10n.statsMonthlyReflectionsTitle,
                 value: stats.reflectionsThisMonth,
-                subtitle: 'تدوين ومراجعة',
+                subtitle: l10n.statsMonthlyReflectionsSub,
                 cardColor: cardColor,
                 dividerColor: dividerColor,
               ),
@@ -469,9 +489,9 @@ class StatsPillarsGrid extends StatelessWidget {
               child: _PillarTile(
                 icon: Icons.bolt_rounded,
                 color: const Color(0xFFFF9500),
-                title: 'الأنشطة الحرة',
+                title: l10n.statsIndependentTitle,
                 value: stats.independentCompleted,
-                subtitle: 'مهام خارج الصلوات',
+                subtitle: l10n.statsIndependentSub,
                 cardColor: cardColor,
                 dividerColor: dividerColor,
               ),
@@ -580,6 +600,7 @@ class StatsPrayerDistributionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final colorScheme = theme.colorScheme;
     final total = byPhase.values.fold<int>(0, (a, b) => a + b);
 
@@ -601,7 +622,7 @@ class StatsPrayerDistributionCard extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Text(
-                'توزيع الإنجاز حسب الصلوات',
+                l10n.statsPrayerDistributionTitle,
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
@@ -625,7 +646,7 @@ class StatsPrayerDistributionCard extends StatelessWidget {
                       const SizedBox(width: 7),
                       Expanded(
                         child: Text(
-                          phase.arabicName,
+                          localizedPrayerName(l10n, phase),
                           style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,

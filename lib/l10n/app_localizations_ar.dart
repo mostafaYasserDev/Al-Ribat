@@ -1321,4 +1321,134 @@ class AppLocalizationsAr extends AppLocalizations {
   String focusShortSecond(Object n) {
     return '$n ث';
   }
+
+  @override
+  String get statsYourConsistency => 'التزامك';
+
+  @override
+  String get statsWeeklyConsistencyTitle => 'معدل الالتزام الأسبوعي';
+
+  @override
+  String get statsNoDueThisWeek => 'لا توجد مهام مجدولة هذا الأسبوع بعد';
+
+  @override
+  String statsDoneOfDue(Object done, Object due) {
+    return 'أنجزت $done من أصل $due مهمة مستحقة';
+  }
+
+  @override
+  String statsStreakDays(Object count) {
+    return 'سلسلة الثبات: $count يوم';
+  }
+
+  @override
+  String get statsSmartInsightsTitle => 'نظرة ذكية';
+
+  @override
+  String statsMostProductiveTime(Object phase) {
+    return 'أكثر الأوقات بركة وإنتاجية: $phase';
+  }
+
+  @override
+  String statsMostSkippedHint(Object title) {
+    return 'الأكثر تخطياً: «$title» — جرّب تقليص هدفه أو تغيير وقته';
+  }
+
+  @override
+  String get statsWeeklyPulseTitle => 'نبض الأسبوع';
+
+  @override
+  String get statsWeeklyActivitiesTitle => 'أنشطة الأسبوع';
+
+  @override
+  String statsMonthPrefix(Object count) {
+    return 'الشهر: $count';
+  }
+
+  @override
+  String get statsFocusMinutesTitle => 'دقائق التركيز';
+
+  @override
+  String statsSessionsCompleted(Object count) {
+    return '$count جلسات مكتملة';
+  }
+
+  @override
+  String get statsMonthlyReflectionsTitle => 'تأملات الشهر';
+
+  @override
+  String get statsMonthlyReflectionsSub => 'تدوين ومراجعة';
+
+  @override
+  String get statsIndependentTitle => 'الأنشطة الحرة';
+
+  @override
+  String get statsIndependentSub => 'مهام خارج الصلوات';
+
+  @override
+  String get statsPrayerDistributionTitle => 'توزيع الإنجاز حسب الصلوات';
+
+  @override
+  String get statsScopeProjects => 'المشاريع';
+
+  @override
+  String get statsScopeActivities => 'الأنشطة';
+
+  @override
+  String get statsNoProjectsTitle => 'لا توجد مشاريع بعد';
+
+  @override
+  String get statsNoProjectsSub =>
+      'أنشئ مشروعاً أو اربط أنشطتك بمشاريع لتظهر إحصائياتها هنا.';
+
+  @override
+  String statsProjectWeeklySummary(Object done, Object due, Object total) {
+    return '$total مهام • أنجزت $done من $due هذا الأسبوع';
+  }
+
+  @override
+  String statsProjectMonthlyTotal(Object count) {
+    return 'إجمالي الشهر: $count إنجاز';
+  }
+
+  @override
+  String get statsProjectGroupsDistribution => 'توزيع الإنجاز حسب الجوانب';
+
+  @override
+  String get statsNoActivitiesTitle => 'لا توجد أنشطة بعد';
+
+  @override
+  String get statsNoActivitiesSub =>
+      'أضف نشاطاً أو عادة يومية لمتابعة إحصائياتها التفصيلية هنا.';
+
+  @override
+  String get statsSearchActivityHint => 'ابحث باسم النشاط...';
+
+  @override
+  String get statsSearchActivityShortHint => 'ابحث عن نشاط…';
+
+  @override
+  String get statsNoMatchingActivitiesTitle => 'لا توجد أنشطة مطابقة للبحث';
+
+  @override
+  String get statsNoMatchingActivitiesSub =>
+      'جرّب كلمات بحث مختلفة أو امسح مربع البحث.';
+
+  @override
+  String statsActivityWeeklyDone(Object done, Object due) {
+    return 'أنجزت $done من $due هذا الأسبوع';
+  }
+
+  @override
+  String statsTotalCompletedAllTime(Object count) {
+    return 'إجمالي الإنجاز: $count';
+  }
+
+  @override
+  String statsTotalSkippedAllTime(Object count) {
+    return 'التخطي: $count';
+  }
+
+  @override
+  String get statsWeeklyNumericProgress => 'التقدم الرقمي هذا الأسبوع';
 }

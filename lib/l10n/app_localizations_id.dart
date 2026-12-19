@@ -1332,4 +1332,134 @@ class AppLocalizationsId extends AppLocalizations {
   String focusShortSecond(Object n) {
     return '${n}d';
   }
+
+  @override
+  String get statsYourConsistency => 'Konsistensi';
+
+  @override
+  String get statsWeeklyConsistencyTitle => 'Konsistensi mingguan';
+
+  @override
+  String get statsNoDueThisWeek => 'Belum ada tugas terjadwal minggu ini';
+
+  @override
+  String statsDoneOfDue(Object done, Object due) {
+    return 'Selesai $done dari $due tugas';
+  }
+
+  @override
+  String statsStreakDays(Object count) {
+    return 'Rangkaian: $count hari';
+  }
+
+  @override
+  String get statsSmartInsightsTitle => 'Wawasan cerdas';
+
+  @override
+  String statsMostProductiveTime(Object phase) {
+    return 'Waktu paling produktif & berkah: $phase';
+  }
+
+  @override
+  String statsMostSkippedHint(Object title) {
+    return 'Paling sering dilewati: «$title» — coba perkecil target atau ubah waktunya';
+  }
+
+  @override
+  String get statsWeeklyPulseTitle => 'Detak minggu ini';
+
+  @override
+  String get statsWeeklyActivitiesTitle => 'Aktivitas minggu ini';
+
+  @override
+  String statsMonthPrefix(Object count) {
+    return 'Bulan ini: $count';
+  }
+
+  @override
+  String get statsFocusMinutesTitle => 'Menit fokus';
+
+  @override
+  String statsSessionsCompleted(Object count) {
+    return '$count sesi selesai';
+  }
+
+  @override
+  String get statsMonthlyReflectionsTitle => 'Refleksi bulan ini';
+
+  @override
+  String get statsMonthlyReflectionsSub => 'Catatan & evaluasi';
+
+  @override
+  String get statsIndependentTitle => 'Aktivitas bebas';
+
+  @override
+  String get statsIndependentSub => 'Di luar waktu salat';
+
+  @override
+  String get statsPrayerDistributionTitle => 'Distribusi per waktu salat';
+
+  @override
+  String get statsScopeProjects => 'Proyek';
+
+  @override
+  String get statsScopeActivities => 'Aktivitas';
+
+  @override
+  String get statsNoProjectsTitle => 'Belum ada proyek';
+
+  @override
+  String get statsNoProjectsSub =>
+      'Buat proyek atau tautkan aktivitas untuk melihat statistiknya.';
+
+  @override
+  String statsProjectWeeklySummary(Object done, Object due, Object total) {
+    return '$total tugas • Selesai $done dari $due minggu ini';
+  }
+
+  @override
+  String statsProjectMonthlyTotal(Object count) {
+    return 'Total bulan ini: $count selesai';
+  }
+
+  @override
+  String get statsProjectGroupsDistribution => 'Distribusi per kelompok';
+
+  @override
+  String get statsNoActivitiesTitle => 'Belum ada aktivitas';
+
+  @override
+  String get statsNoActivitiesSub =>
+      'Tambahkan aktivitas atau kebiasaan harian untuk melihat detailnya.';
+
+  @override
+  String get statsSearchActivityHint => 'Cari nama aktivitas...';
+
+  @override
+  String get statsSearchActivityShortHint => 'Cari aktivitas…';
+
+  @override
+  String get statsNoMatchingActivitiesTitle => 'Tidak ada aktivitas yang cocok';
+
+  @override
+  String get statsNoMatchingActivitiesSub =>
+      'Coba kata lain atau bersihkan pencarian.';
+
+  @override
+  String statsActivityWeeklyDone(Object done, Object due) {
+    return 'Selesai $done dari $due minggu ini';
+  }
+
+  @override
+  String statsTotalCompletedAllTime(Object count) {
+    return 'Total selesai: $count';
+  }
+
+  @override
+  String statsTotalSkippedAllTime(Object count) {
+    return 'Dilewati: $count';
+  }
+
+  @override
+  String get statsWeeklyNumericProgress => 'Progres angka minggu ini';
 }

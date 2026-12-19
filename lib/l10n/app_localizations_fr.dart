@@ -1332,4 +1332,134 @@ class AppLocalizationsFr extends AppLocalizations {
   String focusShortSecond(Object n) {
     return '${n}s';
   }
+
+  @override
+  String get statsYourConsistency => 'Constance';
+
+  @override
+  String get statsWeeklyConsistencyTitle => 'Constance hebdomadaire';
+
+  @override
+  String get statsNoDueThisWeek => 'Aucune tâche prévue cette semaine';
+
+  @override
+  String statsDoneOfDue(Object done, Object due) {
+    return '$done sur $due tâches accomplies';
+  }
+
+  @override
+  String statsStreakDays(Object count) {
+    return 'Série : $count jours';
+  }
+
+  @override
+  String get statsSmartInsightsTitle => 'Aperçu intelligent';
+
+  @override
+  String statsMostProductiveTime(Object phase) {
+    return 'Moment le plus béni et productif : $phase';
+  }
+
+  @override
+  String statsMostSkippedHint(Object title) {
+    return 'Plus souvent passée : « $title » — essaie de réduire l\'objectif ou changer l\'horaire';
+  }
+
+  @override
+  String get statsWeeklyPulseTitle => 'Rythme de la semaine';
+
+  @override
+  String get statsWeeklyActivitiesTitle => 'Activités de la semaine';
+
+  @override
+  String statsMonthPrefix(Object count) {
+    return 'Mois : $count';
+  }
+
+  @override
+  String get statsFocusMinutesTitle => 'Minutes de focus';
+
+  @override
+  String statsSessionsCompleted(Object count) {
+    return '$count sessions terminées';
+  }
+
+  @override
+  String get statsMonthlyReflectionsTitle => 'Réflexions du mois';
+
+  @override
+  String get statsMonthlyReflectionsSub => 'Écriture et bilan';
+
+  @override
+  String get statsIndependentTitle => 'Tâches libres';
+
+  @override
+  String get statsIndependentSub => 'Hors des prières';
+
+  @override
+  String get statsPrayerDistributionTitle => 'Répartition par prière';
+
+  @override
+  String get statsScopeProjects => 'Projets';
+
+  @override
+  String get statsScopeActivities => 'Activités';
+
+  @override
+  String get statsNoProjectsTitle => 'Aucun projet pour l\'instant';
+
+  @override
+  String get statsNoProjectsSub =>
+      'Crée un projet ou lie des activités pour voir les statistiques.';
+
+  @override
+  String statsProjectWeeklySummary(Object done, Object due, Object total) {
+    return '$total tâches • $done sur $due cette semaine';
+  }
+
+  @override
+  String statsProjectMonthlyTotal(Object count) {
+    return 'Total du mois : $count';
+  }
+
+  @override
+  String get statsProjectGroupsDistribution => 'Répartition par groupe';
+
+  @override
+  String get statsNoActivitiesTitle => 'Aucune activité pour l\'instant';
+
+  @override
+  String get statsNoActivitiesSub =>
+      'Ajoute une activité ou habitude pour suivre ses statistiques.';
+
+  @override
+  String get statsSearchActivityHint => 'Rechercher par nom...';
+
+  @override
+  String get statsSearchActivityShortHint => 'Rechercher…';
+
+  @override
+  String get statsNoMatchingActivitiesTitle => 'Aucune activité trouvée';
+
+  @override
+  String get statsNoMatchingActivitiesSub =>
+      'Essaie d\'autres mots ou efface la recherche.';
+
+  @override
+  String statsActivityWeeklyDone(Object done, Object due) {
+    return '$done sur $due cette semaine';
+  }
+
+  @override
+  String statsTotalCompletedAllTime(Object count) {
+    return 'Total accompli : $count';
+  }
+
+  @override
+  String statsTotalSkippedAllTime(Object count) {
+    return 'Passées : $count';
+  }
+
+  @override
+  String get statsWeeklyNumericProgress => 'Progrès chiffré cette semaine';
 }

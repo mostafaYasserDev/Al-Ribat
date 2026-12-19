@@ -1321,4 +1321,135 @@ class AppLocalizationsUr extends AppLocalizations {
   String focusShortSecond(Object n) {
     return '$n س';
   }
+
+  @override
+  String get statsYourConsistency => 'پابندی';
+
+  @override
+  String get statsWeeklyConsistencyTitle => 'ہفتہ وار پابندی کی شرح';
+
+  @override
+  String get statsNoDueThisWeek => 'اس ہفتے ابھی کوئی کام مقرر نہیں';
+
+  @override
+  String statsDoneOfDue(Object done, Object due) {
+    return '$due میں سے $done کام مکمل';
+  }
+
+  @override
+  String statsStreakDays(Object count) {
+    return 'تسلسل: $count دن';
+  }
+
+  @override
+  String get statsSmartInsightsTitle => 'ذہین جائزہ';
+
+  @override
+  String statsMostProductiveTime(Object phase) {
+    return 'سب سے بابرکت اور فعال وقت: $phase';
+  }
+
+  @override
+  String statsMostSkippedHint(Object title) {
+    return 'سب سے زیادہ چھوڑا گیا: «$title» — ہدف کم کریں یا وقت بدلیں';
+  }
+
+  @override
+  String get statsWeeklyPulseTitle => 'ہفتے کی رفتار';
+
+  @override
+  String get statsWeeklyActivitiesTitle => 'ہفتے کی سرگرمیاں';
+
+  @override
+  String statsMonthPrefix(Object count) {
+    return 'مہینہ: $count';
+  }
+
+  @override
+  String get statsFocusMinutesTitle => 'توجہ کے منٹ';
+
+  @override
+  String statsSessionsCompleted(Object count) {
+    return '$count سیشن مکمل';
+  }
+
+  @override
+  String get statsMonthlyReflectionsTitle => 'ماہانہ غور و فکر';
+
+  @override
+  String get statsMonthlyReflectionsSub => 'تحریر و جائزہ';
+
+  @override
+  String get statsIndependentTitle => 'آزاد کام';
+
+  @override
+  String get statsIndependentSub => 'اوقاتِ نماز سے باہر';
+
+  @override
+  String get statsPrayerDistributionTitle => 'اوقاتِ نماز کے مطابق تقسیم';
+
+  @override
+  String get statsScopeProjects => 'منصوبے';
+
+  @override
+  String get statsScopeActivities => 'سرگرمیاں';
+
+  @override
+  String get statsNoProjectsTitle => 'ابھی کوئی منصوبہ نہیں';
+
+  @override
+  String get statsNoProjectsSub =>
+      'اعداد و شمار دیکھنے کے لیے منصوبہ بنائیں یا سرگرمیاں جوڑیں۔';
+
+  @override
+  String statsProjectWeeklySummary(Object done, Object due, Object total) {
+    return '$total کام • اس ہفتے $due میں سے $done';
+  }
+
+  @override
+  String statsProjectMonthlyTotal(Object count) {
+    return 'ماہانہ کل: $count مکمل';
+  }
+
+  @override
+  String get statsProjectGroupsDistribution => 'گروپ کے لحاظ سے تقسیم';
+
+  @override
+  String get statsNoActivitiesTitle => 'ابھی کوئی سرگرمی نہیں';
+
+  @override
+  String get statsNoActivitiesSub =>
+      'تفصیلی اعداد و شمار کے لیے کوئی کام یا عادت شامل کریں۔';
+
+  @override
+  String get statsSearchActivityHint => 'سرگرمی کے نام سے تلاش کریں...';
+
+  @override
+  String get statsSearchActivityShortHint => 'سرگرمی تلاش کریں…';
+
+  @override
+  String get statsNoMatchingActivitiesTitle =>
+      'کوئی مطابقت رکھنے والی سرگرمی نہیں';
+
+  @override
+  String get statsNoMatchingActivitiesSub =>
+      'مختلف الفاظ آزمائیں یا تلاش صاف کریں۔';
+
+  @override
+  String statsActivityWeeklyDone(Object done, Object due) {
+    return 'اس ہفتے $due میں سے $done مکمل';
+  }
+
+  @override
+  String statsTotalCompletedAllTime(Object count) {
+    return 'کل تکمیل: $count';
+  }
+
+  @override
+  String statsTotalSkippedAllTime(Object count) {
+    return 'چھوڑے گئے: $count';
+  }
+
+  @override
+  String get statsWeeklyNumericProgress => 'اس ہفتے کی عددی پیش رفت';
 }

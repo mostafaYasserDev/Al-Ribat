@@ -1330,4 +1330,134 @@ class AppLocalizationsTr extends AppLocalizations {
   String focusShortSecond(Object n) {
     return '$n sn';
   }
+
+  @override
+  String get statsYourConsistency => 'İstikrar';
+
+  @override
+  String get statsWeeklyConsistencyTitle => 'Haftalık istikrar oranı';
+
+  @override
+  String get statsNoDueThisWeek => 'Bu hafta planlanmış görev yok';
+
+  @override
+  String statsDoneOfDue(Object done, Object due) {
+    return '$due görevden $done tanesi tamamlandı';
+  }
+
+  @override
+  String statsStreakDays(Object count) {
+    return 'Seri: $count gün';
+  }
+
+  @override
+  String get statsSmartInsightsTitle => 'Akıllı özet';
+
+  @override
+  String statsMostProductiveTime(Object phase) {
+    return 'En bereketli ve verimli vakit: $phase';
+  }
+
+  @override
+  String statsMostSkippedHint(Object title) {
+    return 'En çok atlanan: «$title» — hedefi küçültmeyi veya vaktini değiştirmeyi dene';
+  }
+
+  @override
+  String get statsWeeklyPulseTitle => 'Haftanın nabzı';
+
+  @override
+  String get statsWeeklyActivitiesTitle => 'Haftalık etkinlikler';
+
+  @override
+  String statsMonthPrefix(Object count) {
+    return 'Bu ay: $count';
+  }
+
+  @override
+  String get statsFocusMinutesTitle => 'Odak dakikaları';
+
+  @override
+  String statsSessionsCompleted(Object count) {
+    return '$count oturum tamamlandı';
+  }
+
+  @override
+  String get statsMonthlyReflectionsTitle => 'Aylık tefekkürler';
+
+  @override
+  String get statsMonthlyReflectionsSub => 'Yazım ve değerlendirme';
+
+  @override
+  String get statsIndependentTitle => 'Serbest görevler';
+
+  @override
+  String get statsIndependentSub => 'Namaz vakti dışında';
+
+  @override
+  String get statsPrayerDistributionTitle => 'Namaz vakitlerine göre dağılım';
+
+  @override
+  String get statsScopeProjects => 'Projeler';
+
+  @override
+  String get statsScopeActivities => 'Etkinlikler';
+
+  @override
+  String get statsNoProjectsTitle => 'Henüz proje yok';
+
+  @override
+  String get statsNoProjectsSub =>
+      'İstatistikleri görmek için proje oluştur veya görev bağla.';
+
+  @override
+  String statsProjectWeeklySummary(Object done, Object due, Object total) {
+    return '$total görev • Bu hafta $done/$due';
+  }
+
+  @override
+  String statsProjectMonthlyTotal(Object count) {
+    return 'Aylık toplam: $count tamamlama';
+  }
+
+  @override
+  String get statsProjectGroupsDistribution => 'Gruplara göre dağılım';
+
+  @override
+  String get statsNoActivitiesTitle => 'Henüz etkinlik yok';
+
+  @override
+  String get statsNoActivitiesSub =>
+      'Detaylı istatistikler için bir etkinlik veya alışkanlık ekle.';
+
+  @override
+  String get statsSearchActivityHint => 'Etkinlik adıyla ara...';
+
+  @override
+  String get statsSearchActivityShortHint => 'Etkinlik ara…';
+
+  @override
+  String get statsNoMatchingActivitiesTitle => 'Eşleşen etkinlik bulunamadı';
+
+  @override
+  String get statsNoMatchingActivitiesSub =>
+      'Farklı kelimeler dene veya aramayı temizle.';
+
+  @override
+  String statsActivityWeeklyDone(Object done, Object due) {
+    return 'Bu hafta $done/$due tamamlandı';
+  }
+
+  @override
+  String statsTotalCompletedAllTime(Object count) {
+    return 'Toplam tamamlama: $count';
+  }
+
+  @override
+  String statsTotalSkippedAllTime(Object count) {
+    return 'Atlanan: $count';
+  }
+
+  @override
+  String get statsWeeklyNumericProgress => 'Bu haftaki sayısal ilerleme';
 }

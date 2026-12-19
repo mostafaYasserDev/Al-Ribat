@@ -2475,6 +2475,216 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{n} ث'**
   String focusShortSecond(Object n);
+
+  /// No description provided for @statsYourConsistency.
+  ///
+  /// In ar, this message translates to:
+  /// **'التزامك'**
+  String get statsYourConsistency;
+
+  /// No description provided for @statsWeeklyConsistencyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'معدل الالتزام الأسبوعي'**
+  String get statsWeeklyConsistencyTitle;
+
+  /// No description provided for @statsNoDueThisWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مهام مجدولة هذا الأسبوع بعد'**
+  String get statsNoDueThisWeek;
+
+  /// No description provided for @statsDoneOfDue.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنجزت {done} من أصل {due} مهمة مستحقة'**
+  String statsDoneOfDue(Object done, Object due);
+
+  /// No description provided for @statsStreakDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلسلة الثبات: {count} يوم'**
+  String statsStreakDays(Object count);
+
+  /// No description provided for @statsSmartInsightsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نظرة ذكية'**
+  String get statsSmartInsightsTitle;
+
+  /// No description provided for @statsMostProductiveTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكثر الأوقات بركة وإنتاجية: {phase}'**
+  String statsMostProductiveTime(Object phase);
+
+  /// No description provided for @statsMostSkippedHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأكثر تخطياً: «{title}» — جرّب تقليص هدفه أو تغيير وقته'**
+  String statsMostSkippedHint(Object title);
+
+  /// No description provided for @statsWeeklyPulseTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نبض الأسبوع'**
+  String get statsWeeklyPulseTitle;
+
+  /// No description provided for @statsWeeklyActivitiesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشطة الأسبوع'**
+  String get statsWeeklyActivitiesTitle;
+
+  /// No description provided for @statsMonthPrefix.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشهر: {count}'**
+  String statsMonthPrefix(Object count);
+
+  /// No description provided for @statsFocusMinutesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'دقائق التركيز'**
+  String get statsFocusMinutesTitle;
+
+  /// No description provided for @statsSessionsCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} جلسات مكتملة'**
+  String statsSessionsCompleted(Object count);
+
+  /// No description provided for @statsMonthlyReflectionsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأملات الشهر'**
+  String get statsMonthlyReflectionsTitle;
+
+  /// No description provided for @statsMonthlyReflectionsSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'تدوين ومراجعة'**
+  String get statsMonthlyReflectionsSub;
+
+  /// No description provided for @statsIndependentTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأنشطة الحرة'**
+  String get statsIndependentTitle;
+
+  /// No description provided for @statsIndependentSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهام خارج الصلوات'**
+  String get statsIndependentSub;
+
+  /// No description provided for @statsPrayerDistributionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'توزيع الإنجاز حسب الصلوات'**
+  String get statsPrayerDistributionTitle;
+
+  /// No description provided for @statsScopeProjects.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشاريع'**
+  String get statsScopeProjects;
+
+  /// No description provided for @statsScopeActivities.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأنشطة'**
+  String get statsScopeActivities;
+
+  /// No description provided for @statsNoProjectsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مشاريع بعد'**
+  String get statsNoProjectsTitle;
+
+  /// No description provided for @statsNoProjectsSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشئ مشروعاً أو اربط أنشطتك بمشاريع لتظهر إحصائياتها هنا.'**
+  String get statsNoProjectsSub;
+
+  /// No description provided for @statsProjectWeeklySummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'{total} مهام • أنجزت {done} من {due} هذا الأسبوع'**
+  String statsProjectWeeklySummary(Object done, Object due, Object total);
+
+  /// No description provided for @statsProjectMonthlyTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجمالي الشهر: {count} إنجاز'**
+  String statsProjectMonthlyTotal(Object count);
+
+  /// No description provided for @statsProjectGroupsDistribution.
+  ///
+  /// In ar, this message translates to:
+  /// **'توزيع الإنجاز حسب الجوانب'**
+  String get statsProjectGroupsDistribution;
+
+  /// No description provided for @statsNoActivitiesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أنشطة بعد'**
+  String get statsNoActivitiesTitle;
+
+  /// No description provided for @statsNoActivitiesSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف نشاطاً أو عادة يومية لمتابعة إحصائياتها التفصيلية هنا.'**
+  String get statsNoActivitiesSub;
+
+  /// No description provided for @statsSearchActivityHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث باسم النشاط...'**
+  String get statsSearchActivityHint;
+
+  /// No description provided for @statsSearchActivityShortHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن نشاط…'**
+  String get statsSearchActivityShortHint;
+
+  /// No description provided for @statsNoMatchingActivitiesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أنشطة مطابقة للبحث'**
+  String get statsNoMatchingActivitiesTitle;
+
+  /// No description provided for @statsNoMatchingActivitiesSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'جرّب كلمات بحث مختلفة أو امسح مربع البحث.'**
+  String get statsNoMatchingActivitiesSub;
+
+  /// No description provided for @statsActivityWeeklyDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنجزت {done} من {due} هذا الأسبوع'**
+  String statsActivityWeeklyDone(Object done, Object due);
+
+  /// No description provided for @statsTotalCompletedAllTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجمالي الإنجاز: {count}'**
+  String statsTotalCompletedAllTime(Object count);
+
+  /// No description provided for @statsTotalSkippedAllTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'التخطي: {count}'**
+  String statsTotalSkippedAllTime(Object count);
+
+  /// No description provided for @statsWeeklyNumericProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقدم الرقمي هذا الأسبوع'**
+  String get statsWeeklyNumericProgress;
 }
 
 class _AppLocalizationsDelegate
