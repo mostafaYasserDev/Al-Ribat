@@ -639,4 +639,70 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get reflectionQuickHint => 'Şimdi bir düşünce veya tefekkür yaz…';
+
+  @override
+  String get reflectionCardTodayTitle => 'Bugünkü tefekkürün';
+
+  @override
+  String get reflectionCardNoNotes => 'Metin notu eklenmedi.';
+
+  @override
+  String get reflectionCardEdit => 'Düzenle';
+
+  @override
+  String get reflectionCardEndOfDayTitle => 'Gün sonu tefekkürü';
+
+  @override
+  String reflectionCardStreak(int count) {
+    return 'Seri: $count';
+  }
+
+  @override
+  String get reflectionCardMoodPrompt => 'Bugün nasıl hissediyorsun?';
+
+  @override
+  String get reflectionCardNotesPrompt =>
+      'Bugün neler başardın veya fark ettin?';
+
+  @override
+  String get reflectionCardNotesHint =>
+      'Başarılarını, şükür anlarını veya öğrendiklerini yaz...';
+
+  @override
+  String get reflectionCardSave => 'Kaydet';
+
+  @override
+  String get reflectionMoodPickerTitle => 'Duygu seç';
+
+  @override
+  String get reflectionMoodPickerHint => 'Bir veya daha fazla seç';
+
+  @override
+  String reflectionMoodPickerCount(int selected, int total) {
+    return '$total içinden $selected seçildi';
+  }
+
+  @override
+  String get reflectionMoodPickerClear => 'Temizle';
+
+  @override
+  String get reflectionProjectLinkTitle => 'Notu projeye bağla';
+
+  @override
+  String get reflectionProjectUnlink => 'Proje bağlantısını kaldır';
+
+  @override
+  String get reflectionProjectLinkedBadge => 'Şu an bağlı ✓';
+
+  @override
+  String get projectCreateAction => 'Oluştur';
+
+  @override
+  String get projectNameHint => 'Proje adı (örn. Kur\'an Hedefi)…';
+
+  @override
+  String get projectDescHint => 'Açıklama veya hedef (isteğe bağlı)';
+
+  @override
+  String get projectIconColorLabel => 'Simge ve Renk';
 }

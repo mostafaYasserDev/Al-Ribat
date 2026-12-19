@@ -637,4 +637,71 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reflectionQuickHint => 'Écrivez une pensée ou réflexion…';
+
+  @override
+  String get reflectionCardTodayTitle => 'Votre réflexion du jour';
+
+  @override
+  String get reflectionCardNoNotes => 'Aucune note ajoutée.';
+
+  @override
+  String get reflectionCardEdit => 'Modifier';
+
+  @override
+  String get reflectionCardEndOfDayTitle => 'Bilan de fin de journée';
+
+  @override
+  String reflectionCardStreak(int count) {
+    return 'Série : $count';
+  }
+
+  @override
+  String get reflectionCardMoodPrompt =>
+      'Comment vous sentez-vous aujourd\'hui ?';
+
+  @override
+  String get reflectionCardNotesPrompt =>
+      'Qu\'avez-vous accompli ou retenu aujourd\'hui ?';
+
+  @override
+  String get reflectionCardNotesHint =>
+      'Écrivez vos réussites, gratitudes ou leçons...';
+
+  @override
+  String get reflectionCardSave => 'Enregistrer';
+
+  @override
+  String get reflectionMoodPickerTitle => 'Choisir vos humeurs';
+
+  @override
+  String get reflectionMoodPickerHint => 'Sélectionnez une ou plusieurs';
+
+  @override
+  String reflectionMoodPickerCount(int selected, int total) {
+    return '$selected sur $total sélectionnées';
+  }
+
+  @override
+  String get reflectionMoodPickerClear => 'Effacer';
+
+  @override
+  String get reflectionProjectLinkTitle => 'Lier au projet';
+
+  @override
+  String get reflectionProjectUnlink => 'Retirer le projet';
+
+  @override
+  String get reflectionProjectLinkedBadge => 'Actuellement lié ✓';
+
+  @override
+  String get projectCreateAction => 'Créer';
+
+  @override
+  String get projectNameHint => 'Nom du projet (ex. Coran)…';
+
+  @override
+  String get projectDescHint => 'Description ou objectif (optionnel)';
+
+  @override
+  String get projectIconColorLabel => 'Icône et couleur';
 }

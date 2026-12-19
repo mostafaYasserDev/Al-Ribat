@@ -638,4 +638,70 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get reflectionQuickHint => 'Tulis renungan atau ide sekarang…';
+
+  @override
+  String get reflectionCardTodayTitle => 'Renungan hari ini';
+
+  @override
+  String get reflectionCardNoNotes => 'Belum ada catatan teks.';
+
+  @override
+  String get reflectionCardEdit => 'Ubah renungan';
+
+  @override
+  String get reflectionCardEndOfDayTitle => 'Renungan akhir hari';
+
+  @override
+  String reflectionCardStreak(int count) {
+    return 'Seri: $count';
+  }
+
+  @override
+  String get reflectionCardMoodPrompt => 'Bagaimana perasaanmu hari ini?';
+
+  @override
+  String get reflectionCardNotesPrompt =>
+      'Apa pencapaian atau pelajaran hari ini?';
+
+  @override
+  String get reflectionCardNotesHint =>
+      'Tulis syukur, capaian, atau pelajaran hari ini...';
+
+  @override
+  String get reflectionCardSave => 'Simpan renungan';
+
+  @override
+  String get reflectionMoodPickerTitle => 'Pilih suasana hati';
+
+  @override
+  String get reflectionMoodPickerHint => 'Pilih satu atau lebih';
+
+  @override
+  String reflectionMoodPickerCount(int selected, int total) {
+    return '$selected dari $total dipilih';
+  }
+
+  @override
+  String get reflectionMoodPickerClear => 'Hapus';
+
+  @override
+  String get reflectionProjectLinkTitle => 'Tautkan ke proyek';
+
+  @override
+  String get reflectionProjectUnlink => 'Lepas tautan proyek';
+
+  @override
+  String get reflectionProjectLinkedBadge => 'Tertaut saat ini ✓';
+
+  @override
+  String get projectCreateAction => 'Buat';
+
+  @override
+  String get projectNameHint => 'Nama proyek (mis. Target Al-Qur\'an)…';
+
+  @override
+  String get projectDescHint => 'Deskripsi atau tujuan (opsional)';
+
+  @override
+  String get projectIconColorLabel => 'Ikon & Warna';
 }

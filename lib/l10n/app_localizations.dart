@@ -1251,6 +1251,126 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'دوّن خاطرة أو تأملاً الآن…'**
   String get reflectionQuickHint;
+
+  /// No description provided for @reflectionCardTodayTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأملك المسجل لليوم'**
+  String get reflectionCardTodayTitle;
+
+  /// No description provided for @reflectionCardNoNotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُضف ملاحظات نصية.'**
+  String get reflectionCardNoNotes;
+
+  /// No description provided for @reflectionCardEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل التأمل'**
+  String get reflectionCardEdit;
+
+  /// No description provided for @reflectionCardEndOfDayTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأمل نهاية اليوم'**
+  String get reflectionCardEndOfDayTitle;
+
+  /// No description provided for @reflectionCardStreak.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلسلة: {count}'**
+  String reflectionCardStreak(int count);
+
+  /// No description provided for @reflectionCardMoodPrompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف تشعر اليوم؟'**
+  String get reflectionCardMoodPrompt;
+
+  /// No description provided for @reflectionCardNotesPrompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا أنجزت أو ما هي ملاحظاتك اليوم؟'**
+  String get reflectionCardNotesPrompt;
+
+  /// No description provided for @reflectionCardNotesHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب إنجازاتك، لحظات شكرك، أو ما تعلمته اليوم...'**
+  String get reflectionCardNotesHint;
+
+  /// No description provided for @reflectionCardSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ التأمل'**
+  String get reflectionCardSave;
+
+  /// No description provided for @reflectionMoodPickerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر مشاعرك'**
+  String get reflectionMoodPickerTitle;
+
+  /// No description provided for @reflectionMoodPickerHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر شعوراً أو أكثر'**
+  String get reflectionMoodPickerHint;
+
+  /// No description provided for @reflectionMoodPickerCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم اختيار {selected} من {total}'**
+  String reflectionMoodPickerCount(int selected, int total);
+
+  /// No description provided for @reflectionMoodPickerClear.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح'**
+  String get reflectionMoodPickerClear;
+
+  /// No description provided for @reflectionProjectLinkTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربط الخاطرة بمشروع'**
+  String get reflectionProjectLinkTitle;
+
+  /// No description provided for @reflectionProjectUnlink.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الربط بالمشروع'**
+  String get reflectionProjectUnlink;
+
+  /// No description provided for @reflectionProjectLinkedBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتبط حالياً ✓'**
+  String get reflectionProjectLinkedBadge;
+
+  /// No description provided for @projectCreateAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء'**
+  String get projectCreateAction;
+
+  /// No description provided for @projectNameHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المشروع (مثال: ختم القرآن)…'**
+  String get projectNameHint;
+
+  /// No description provided for @projectDescHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصف المشروع أو هدفه العام (اختياري)'**
+  String get projectDescHint;
+
+  /// No description provided for @projectIconColorLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيقونة واللون'**
+  String get projectIconColorLabel;
 }
 
 class _AppLocalizationsDelegate

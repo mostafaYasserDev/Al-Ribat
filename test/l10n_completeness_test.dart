@@ -23,6 +23,8 @@ const List<String> _zeroHardcodedArabicFiles = [
   'lib/features/focus/presentation/widgets/focus_session_tile.dart',
   'lib/features/focus/presentation/widgets/focus_completion_sheet.dart',
   'lib/features/reflections/presentation/widgets/reflection_dialogs.dart',
+  'lib/features/reflections/presentation/widgets/reflection_card.dart',
+  'lib/features/projects/presentation/widgets/new_project_dialog.dart',
 ];
 
 void main() {

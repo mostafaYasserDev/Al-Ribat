@@ -639,4 +639,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reflectionQuickHint => 'Write a thought or reflection…';
+
+  @override
+  String get reflectionCardTodayTitle => 'Today\'s reflection';
+
+  @override
+  String get reflectionCardNoNotes => 'No text notes added.';
+
+  @override
+  String get reflectionCardEdit => 'Edit reflection';
+
+  @override
+  String get reflectionCardEndOfDayTitle => 'End-of-day reflection';
+
+  @override
+  String reflectionCardStreak(int count) {
+    return 'Streak: $count';
+  }
+
+  @override
+  String get reflectionCardMoodPrompt => 'How are you feeling today?';
+
+  @override
+  String get reflectionCardNotesPrompt => 'What stood out or went well today?';
+
+  @override
+  String get reflectionCardNotesHint =>
+      'Write your wins, gratitude, or what you learned...';
+
+  @override
+  String get reflectionCardSave => 'Save reflection';
+
+  @override
+  String get reflectionMoodPickerTitle => 'Choose moods';
+
+  @override
+  String get reflectionMoodPickerHint => 'Select one or more';
+
+  @override
+  String reflectionMoodPickerCount(int selected, int total) {
+    return '$selected of $total selected';
+  }
+
+  @override
+  String get reflectionMoodPickerClear => 'Clear';
+
+  @override
+  String get reflectionProjectLinkTitle => 'Link note to project';
+
+  @override
+  String get reflectionProjectUnlink => 'Unlink project';
+
+  @override
+  String get reflectionProjectLinkedBadge => 'Currently linked ✓';
+
+  @override
+  String get projectCreateAction => 'Create';
+
+  @override
+  String get projectNameHint => 'Project name (e.g. Quran Goal)…';
+
+  @override
+  String get projectDescHint => 'Description or main goal (optional)';
+
+  @override
+  String get projectIconColorLabel => 'Icon & Color';
 }

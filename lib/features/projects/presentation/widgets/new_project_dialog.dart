@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:al_ribat/core/theme/app_icons.dart';
 import 'package:al_ribat/core/widgets/icon_color_picker.dart';
 import 'package:al_ribat/features/reflections/presentation/widgets/apple_morph_route.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 
 class NewProjectDialog extends StatefulWidget {
   const NewProjectDialog({super.key, required this.onCreate});
@@ -128,11 +129,11 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
           scrolledUnderElevation: 0,
           leading: IconButton(
             icon: const Icon(Icons.close_rounded),
-            tooltip: 'إلغاء',
+            tooltip: AppLocalizations.of(context).actionCancel,
             onPressed: () => Navigator.pop(context),
           ),
           title: Text(
-            'مشروع جديد',
+            AppLocalizations.of(context).projectsNewButton,
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w800,
             ),
@@ -155,9 +156,9 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
                         height: 14,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Text(
-                        'إنشاء',
-                        style: TextStyle(fontWeight: FontWeight.w700),
+                    : Text(
+                        AppLocalizations.of(context).projectCreateAction,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
               ),
             ),
@@ -212,7 +213,8 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
                               fontWeight: FontWeight.w700,
                             ),
                             decoration: InputDecoration(
-                              hintText: 'اسم المشروع (مثال: ختم القرآن)…',
+                              hintText:
+                                  AppLocalizations.of(context).projectNameHint,
                               hintStyle: theme.textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.w500,
                                 color: colorScheme.onSurface
@@ -237,7 +239,7 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
                       maxLines: 2,
                       minLines: 1,
                       decoration: InputDecoration(
-                        hintText: 'وصف المشروع أو هدفه العام (اختياري)',
+                        hintText: AppLocalizations.of(context).projectDescHint,
                         hintStyle: theme.textTheme.bodySmall?.copyWith(
                           color: colorScheme.onSurface.withValues(alpha: 0.45),
                         ),
@@ -255,7 +257,7 @@ class _NewProjectDialogState extends State<NewProjectDialog> {
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(6, 18, 6, 8),
               child: Text(
-                'الأيقونة واللون',
+                AppLocalizations.of(context).projectIconColorLabel,
                 style: theme.textTheme.bodySmall?.copyWith(
                   fontWeight: FontWeight.w700,
                   color: colorScheme.onSurface.withValues(alpha: 0.56),

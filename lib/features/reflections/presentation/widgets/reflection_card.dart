@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:al_ribat/core/theme/app_moods.dart';
 import '../../domain/reflection_entry.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 
 class ReflectionCard extends StatefulWidget {
   const ReflectionCard({
@@ -71,7 +72,7 @@ class _ReflectionCardState extends State<ReflectionCard> {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      'تأملك المسجل لليوم',
+                      AppLocalizations.of(context).reflectionCardTodayTitle,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.w700,
                             color: primary,
@@ -85,7 +86,9 @@ class _ReflectionCardState extends State<ReflectionCard> {
             ),
             const SizedBox(height: 10),
             Text(
-              entry.text.isEmpty ? 'لم تُضف ملاحظات نصية.' : entry.text,
+              entry.text.isEmpty
+                  ? AppLocalizations.of(context).reflectionCardNoNotes
+                  : entry.text,
               style:
                   Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.5),
             ),
@@ -97,14 +100,17 @@ class _ReflectionCardState extends State<ReflectionCard> {
                   TextButton.icon(
                     onPressed: widget.onViewHistory,
                     icon: const Icon(Icons.history, size: 16),
-                    label: const Text('السجل'),
+                    label: Text(
+                      AppLocalizations.of(context).reflectionHistoryButton,
+                    ),
                   ),
                 if (widget.onEdit != null) ...[
                   const SizedBox(width: 8),
                   FilledButton.tonalIcon(
                     onPressed: widget.onEdit,
                     icon: const Icon(Icons.edit_outlined, size: 16),
-                    label: const Text('تعديل التأمل'),
+                    label:
+                        Text(AppLocalizations.of(context).reflectionCardEdit),
                   ),
                 ],
               ],
@@ -145,7 +151,7 @@ class _ReflectionCardState extends State<ReflectionCard> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          'تأمل نهاية اليوم',
+          AppLocalizations.of(context).reflectionCardEndOfDayTitle,
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w700,
               ),
@@ -163,7 +169,8 @@ class _ReflectionCardState extends State<ReflectionCard> {
                   size: 16, color: Colors.amber),
               const SizedBox(width: 4),
               Text(
-                'سلسلة: ${widget.streakCount}',
+                AppLocalizations.of(context)
+                    .reflectionCardStreak(widget.streakCount),
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
@@ -180,7 +187,7 @@ class _ReflectionCardState extends State<ReflectionCard> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'كيف تشعر اليوم؟',
+          AppLocalizations.of(context).reflectionCardMoodPrompt,
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
@@ -211,7 +218,7 @@ class _ReflectionCardState extends State<ReflectionCard> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'ماذا أنجزت أو ما هي ملاحظاتك اليوم؟',
+          AppLocalizations.of(context).reflectionCardNotesPrompt,
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
@@ -221,8 +228,8 @@ class _ReflectionCardState extends State<ReflectionCard> {
           controller: _controller,
           maxLines: 3,
           textDirection: Directionality.of(context),
-          decoration: const InputDecoration(
-            hintText: 'اكتب إنجازاتك، لحظات شكرك، أو ما تعلمته اليوم...',
+          decoration: InputDecoration(
+            hintText: AppLocalizations.of(context).reflectionCardNotesHint,
           ),
         ),
       ],
@@ -252,7 +259,7 @@ class _ReflectionCardState extends State<ReflectionCard> {
                 child: CircularProgressIndicator(strokeWidth: 2),
               )
             : const Icon(Icons.check, size: 18),
-        label: const Text('حفظ التأمل'),
+        label: Text(AppLocalizations.of(context).reflectionCardSave),
       ),
     );
   }

@@ -633,4 +633,69 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get reflectionQuickHint => 'ابھی کوئی خیال یا تأمل لکھیں…';
+
+  @override
+  String get reflectionCardTodayTitle => 'آج کا محفوظ تأمل';
+
+  @override
+  String get reflectionCardNoNotes => 'کوئی تحریری نوٹ نہیں۔';
+
+  @override
+  String get reflectionCardEdit => 'ترمیم کریں';
+
+  @override
+  String get reflectionCardEndOfDayTitle => 'دن کے اختتام کا تأمل';
+
+  @override
+  String reflectionCardStreak(int count) {
+    return 'تسلسل: $count';
+  }
+
+  @override
+  String get reflectionCardMoodPrompt => 'آج کیسا محسوس ہو رہا ہے؟';
+
+  @override
+  String get reflectionCardNotesPrompt => 'آج کیا مکمل کیا یا سیکھا؟';
+
+  @override
+  String get reflectionCardNotesHint =>
+      'اپنی کامیابیاں، شکر گزاری یا سیکھے ہوئے نکات لکھیں...';
+
+  @override
+  String get reflectionCardSave => 'محفوظ کریں';
+
+  @override
+  String get reflectionMoodPickerTitle => 'جذبات منتخب کریں';
+
+  @override
+  String get reflectionMoodPickerHint => 'ایک یا زیادہ منتخب کریں';
+
+  @override
+  String reflectionMoodPickerCount(int selected, int total) {
+    return '$total میں سے $selected منتخب';
+  }
+
+  @override
+  String get reflectionMoodPickerClear => 'صاف کریں';
+
+  @override
+  String get reflectionProjectLinkTitle => 'تأمل کو منصوبے سے جوڑیں';
+
+  @override
+  String get reflectionProjectUnlink => 'منصوبے کا ربط ختم کریں';
+
+  @override
+  String get reflectionProjectLinkedBadge => 'ابھی منسلک ہے ✓';
+
+  @override
+  String get projectCreateAction => 'بنائیں';
+
+  @override
+  String get projectNameHint => 'منصوبے کا نام (مثلاً: قرآن)…';
+
+  @override
+  String get projectDescHint => 'تفصیل یا مقصد (اختیاری)';
+
+  @override
+  String get projectIconColorLabel => 'آئیکن اور رنگ';
 }
