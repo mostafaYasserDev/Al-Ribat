@@ -115,8 +115,9 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
       exportedAt: _stableExportDate,
     );
     _compressedCode = ProjectShareCodec.encodeToCode(_package);
-    final qrPkg = _compactQr ? _package.withoutPersonalMeta() : _package;
-    _qrCode = ProjectShareCodec.encodeToCode(qrPkg);
+    _qrCode = _compactQr
+        ? ProjectShareCodec.encodeCompactForQr(_package)
+        : _compressedCode;
   }
 
   void _scheduleRecompute() {
@@ -661,6 +662,10 @@ class _GroupedTextFieldRow extends StatelessWidget {
                       color: colorScheme.onSurface.withValues(alpha: 0.36),
                       fontWeight: FontWeight.w400,
                     ),
+                    filled: false,
+                    fillColor: Colors.transparent,
+                    hoverColor: Colors.transparent,
+                    focusColor: Colors.transparent,
                     counterText: '',
                     isDense: true,
                     contentPadding: const EdgeInsets.symmetric(vertical: 4),
@@ -678,7 +683,7 @@ class _GroupedTextFieldRow extends StatelessWidget {
   }
 }
 
-class _TelegramStyleQrCard extends StatelessWidget {
+class _TelegramStyleQrCard extends StatefulWidget {
   const _TelegramStyleQrCard({
     required this.qrData,
     required this.projectName,
@@ -694,98 +699,193 @@ class _TelegramStyleQrCard extends StatelessWidget {
   final Color accent;
 
   @override
-  Widget build(BuildContext context) {
-    final darker = HSLColor.fromColor(accent)
-        .withLightness(
-          (HSLColor.fromColor(accent).lightness - 0.14).clamp(0.18, 0.55),
-        )
-        .toColor();
+  State<_TelegramStyleQrCard> createState() => _TelegramStyleQrCardState();
+}
 
-    return Container(
-      padding: const EdgeInsets.fromLTRB(20, 22, 20, 18),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            accent.withValues(alpha: 0.14),
-            darker.withValues(alpha: 0.22),
-          ],
-        ),
-        borderRadius: BorderRadius.circular(26),
-        border: Border.all(
-          color: accent.withValues(alpha: 0.22),
-          width: 0.8,
-        ),
-      ),
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(24),
-              boxShadow: [
-                BoxShadow(
-                  color: accent.withValues(alpha: 0.18),
-                  blurRadius: 20,
-                  offset: const Offset(0, 8),
-                ),
+class _TelegramStyleQrCardState extends State<_TelegramStyleQrCard>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _auraCtrl;
+  bool _animationsDisabled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _auraCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 6),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final disabled = MediaQuery.disableAnimationsOf(context);
+    if (disabled != _animationsDisabled) {
+      _animationsDisabled = disabled;
+      if (disabled) {
+        _auraCtrl.stop();
+        _auraCtrl.value = 0.5;
+      } else if (!_auraCtrl.isAnimating) {
+        _auraCtrl.repeat(reverse: true);
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _auraCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = widget.accent;
+    final hsl = HSLColor.fromColor(accent);
+    final darker =
+        hsl.withLightness((hsl.lightness - 0.14).clamp(0.18, 0.50)).toColor();
+    final warmer =
+        hsl.withHue((hsl.hue + 18) % 360).withLightness(0.58).toColor();
+
+    return AnimatedBuilder(
+      animation: _auraCtrl,
+      builder: (context, child) {
+        final t = Curves.easeInOutSine.transform(_auraCtrl.value);
+        final pulse = 0.96 + (t * 0.08);
+        return Container(
+          padding: const EdgeInsets.fromLTRB(20, 22, 20, 18),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment(-1.0 + t * 0.8, -1.0),
+              end: Alignment(1.0 - t * 0.6, 1.0),
+              colors: [
+                Color.lerp(
+                  accent.withValues(alpha: 0.14),
+                  warmer.withValues(alpha: 0.22),
+                  t,
+                )!,
+                Color.lerp(
+                  darker.withValues(alpha: 0.22),
+                  accent.withValues(alpha: 0.14),
+                  t,
+                )!,
               ],
             ),
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                QrImageView(
-                  data: qrData,
-                  version: QrVersions.auto,
-                  size: 200,
-                  backgroundColor: Colors.white,
-                  errorCorrectionLevel: QrErrorCorrectLevel.M,
-                  eyeStyle: QrEyeStyle(
-                    eyeShape: QrEyeShape.circle,
-                    color: darker,
-                  ),
-                  dataModuleStyle: QrDataModuleStyle(
-                    dataModuleShape: QrDataModuleShape.circle,
-                    color: accent,
-                  ),
+            borderRadius: BorderRadius.circular(26),
+            border: Border.all(
+              color: accent.withValues(alpha: 0.18 + t * 0.14),
+              width: 0.9,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: accent.withValues(alpha: 0.08 + t * 0.08),
+                blurRadius: 18 + t * 10,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
+          child: Column(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(24),
+                  boxShadow: [
+                    BoxShadow(
+                      color: accent.withValues(alpha: 0.14 + t * 0.06),
+                      blurRadius: 20,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
                 ),
-                // Centered project icon badge (Telegram QR aesthetic)
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.10),
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
+                // Fixed dimensions so updating tasks/groups never causes the
+                // card height or QR frame size to jump around.
+                child: SizedBox(
+                  width: 200,
+                  height: 200,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 260),
+                        switchInCurve: Curves.easeOutCubic,
+                        switchOutCurve: Curves.easeInCubic,
+                        transitionBuilder: (child, anim) => FadeTransition(
+                          opacity: anim,
+                          child: ScaleTransition(
+                            scale: Tween<double>(begin: 0.95, end: 1.0)
+                                .animate(anim),
+                            child: child,
+                          ),
+                        ),
+                        child: QrImageView(
+                          key: ValueKey(widget.qrData),
+                          data: widget.qrData,
+                          version: QrVersions.auto,
+                          size: 200,
+                          gapless: false,
+                          backgroundColor: Colors.white,
+                          errorCorrectionLevel: QrErrorCorrectLevel.L,
+                          eyeStyle: QrEyeStyle(
+                            eyeShape: QrEyeShape.circle,
+                            color: darker,
+                          ),
+                          dataModuleStyle: QrDataModuleStyle(
+                            dataModuleShape: QrDataModuleShape.circle,
+                            color: accent,
+                          ),
+                        ),
+                      ),
+                      // Softly breathing centered project icon badge
+                      Transform.scale(
+                        scale: _animationsDisabled ? 1.0 : pulse,
+                        child: Container(
+                          width: 38,
+                          height: 38,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              BoxShadow(
+                                color: accent.withValues(alpha: 0.22),
+                                blurRadius: 8 + t * 4,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                          padding: const EdgeInsets.all(3),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                                colors: [accent, darker],
+                              ),
+                              shape: BoxShape.circle,
+                            ),
+                            alignment: Alignment.center,
+                            child: Icon(
+                              widget.projectIcon,
+                              color: Colors.white,
+                              size: 19,
+                            ),
+                          ),
+                        ),
                       ),
                     ],
                   ),
-                  padding: const EdgeInsets.all(3),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: accent,
-                      shape: BoxShape.circle,
-                    ),
-                    alignment: Alignment.center,
-                    child: Icon(
-                      projectIcon,
-                      color: Colors.white,
-                      size: 22,
-                    ),
-                  ),
                 ),
-              ],
-            ),
+              ),
+              child!,
+            ],
           ),
+        );
+      },
+      child: Column(
+        children: [
           const SizedBox(height: 14),
           Text(
-            projectName,
+            widget.projectName,
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 16,
@@ -800,11 +900,11 @@ class _TelegramStyleQrCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.72),
+              color: Colors.white.withValues(alpha: 0.78),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
-              statsText,
+              widget.statsText,
               style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w700,

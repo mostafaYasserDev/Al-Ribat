@@ -324,5 +324,46 @@ void main() {
       expect(qrShort, equals(qrLong));
       expect(qrLong.length, lessThan(fullLong.length));
     });
+
+    test('encodeCompactForQr produces smaller payload and decodes cleanly',
+        () async {
+      final stableDate = DateTime.utc(2026, 12, 19);
+      final pkg = ProjectSharePackage.fromProject(
+        projectName: 'مشروع القراءة',
+        projectInfo: const ProjectDetailsInfo(
+          description: 'خطة شهرية للقراءة والتلخيص',
+          iconName: 'menu_book',
+          colorHex: '#E65100',
+        ),
+        groups: const [ProjectGroupInfo(name: 'القراءة')],
+        tasks: [
+          sampleTaskDaily,
+          ActivityItem(
+            id: 't2',
+            title: 'قراءة 20 صفحة',
+            projectName: 'مشروع القراءة',
+            groupName: 'القراءة',
+            repetition: ActivityRepetition.daily,
+            type: ActivityType.independent,
+            orderIndex: 1,
+            createdAt: stableDate,
+          ),
+        ],
+        authorName: 'أحمد',
+        note: 'بالتوفيق في هذه الخطة المباركة',
+        exportedAt: stableDate,
+      );
+
+      final fullCode = ProjectShareCodec.encodeToCode(pkg);
+      final compactQr = ProjectShareCodec.encodeCompactForQr(pkg);
+      expect(compactQr.length, lessThan(fullCode.length));
+
+      final decoded = await ProjectShareCodec.decodeAny(compactQr);
+      expect(decoded.projectName, 'مشروع القراءة');
+      expect(decoded.tasks.length, 2);
+      expect(decoded.tasks[0].linkedPrayer, PrayerPhase.fajr);
+      expect(decoded.tasks[1].repetition, ActivityRepetition.daily);
+      expect(decoded.tasks[1].type, ActivityType.independent);
+    });
   });
 }

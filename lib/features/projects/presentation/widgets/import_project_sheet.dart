@@ -322,6 +322,10 @@ class _ImportProjectSheetState extends ConsumerState<ImportProjectSheet> {
                           ),
                           decoration: InputDecoration(
                             hintText: l10n.projImportPasteMessageHint,
+                            filled: false,
+                            fillColor: Colors.transparent,
+                            hoverColor: Colors.transparent,
+                            focusColor: Colors.transparent,
                             border: InputBorder.none,
                             enabledBorder: InputBorder.none,
                             focusedBorder: InputBorder.none,

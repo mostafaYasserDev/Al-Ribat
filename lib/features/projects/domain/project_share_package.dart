@@ -328,6 +328,49 @@ class ProjectSharePackage {
     return sha256.convert(utf8.encode(canonical)).toString();
   }
 
+  /// Ultra-compact JSON representation specifically for QR codes: omits
+  /// `author`, `note`, `exportedAt`, `checksum`, and default task fields
+  /// (`repetition == daily`, `type == independent`, `orderIndex == i`).
+  /// Remains 100% compatible with [ProjectShareCodec.decodeFromJsonString].
+  String toCompactQrJsonString() {
+    final compactTasks = <Map<String, dynamic>>[];
+    for (var i = 0; i < tasks.length; i++) {
+      final t = tasks[i];
+      compactTasks.add({
+        'title': t.title,
+        if (t.description != null && t.description!.isNotEmpty)
+          'description': t.description,
+        if (t.groupName != null && t.groupName!.isNotEmpty)
+          'groupName': t.groupName,
+        if (t.repetition != ActivityRepetition.daily)
+          'repetition': t.repetition.name,
+        if (t.repeatDays.isNotEmpty) 'repeatDays': t.repeatDays,
+        if (t.type != ActivityType.independent) 'type': t.type.name,
+        if (t.linkedPrayer != null) 'linkedPrayer': t.linkedPrayer!.name,
+        if (t.isMeasurable) 'isMeasurable': true,
+        if (t.isMeasurable && t.targetGoal != null) 'targetGoal': t.targetGoal,
+        if (t.isMeasurable && t.goalUnit != null && t.goalUnit!.isNotEmpty)
+          'goalUnit': t.goalUnit,
+        if (t.orderIndex != i) 'orderIndex': t.orderIndex,
+        if (t.colorHex != null) 'colorHex': t.colorHex,
+        if (t.iconName != null) 'iconName': t.iconName,
+      });
+    }
+
+    return jsonEncode({
+      'schemaVersion': schemaVersion,
+      'project': {
+        'name': projectName,
+        if (projectDescription != null && projectDescription!.isNotEmpty)
+          'description': projectDescription,
+        if (iconName != null) 'iconName': iconName,
+        if (colorHex != null) 'colorHex': colorHex,
+        'groups': groups.map((g) => g.toJson()).toList(),
+      },
+      'tasks': compactTasks,
+    });
+  }
+
   /// Returns a compact copy omitting optional `authorName` and `note` so QR
   /// codes stay small, clean, and easy to scan even with long notes.
   ProjectSharePackage withoutPersonalMeta() => ProjectSharePackage(
@@ -426,6 +469,15 @@ class ProjectShareCodec {
       ..writeln(code)
       ..write('```');
     return buffer.toString();
+  }
+
+  /// Encodes [package] into an ultra-compact `RIBAT-1:...` string ideal for
+  /// crisp, low-density QR codes (omits optional meta and default values).
+  static String encodeCompactForQr(ProjectSharePackage package) {
+    final rawBytes = utf8.encode(package.toCompactQrJsonString());
+    final compressed = gzip.encode(rawBytes);
+    final b64 = base64UrlEncode(compressed).replaceAll('=', '');
+    return '${ProjectSharePackage.codePrefix}$b64';
   }
 
   /// Encodes [package] into a compact `RIBAT-1:<base64url(gzip(json))>` string.
