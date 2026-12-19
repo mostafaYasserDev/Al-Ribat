@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:intl/intl.dart';
@@ -52,6 +55,8 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
       final isDone = a.isDoneOn(todayStr);
       return '${isDone ? "[x]" : "[ ]"} ${a.title}';
     }).join('\n');
+
+    if (kIsWeb || (!Platform.isAndroid && !Platform.isIOS)) return;
 
     try {
       await HomeWidget.saveWidgetData<int>('totalHabits', totalHabits);

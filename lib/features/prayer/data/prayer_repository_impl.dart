@@ -99,6 +99,9 @@ class PrayerRepositoryImpl implements PrayerRepository {
         Hive.isBoxOpen('meta_box') ? Hive.box<String>('meta_box') : null;
     final cached = _getCachedPrayerCoordinates(box);
     final isMobile = !kIsWeb && (Platform.isAndroid || Platform.isIOS);
+    if (!isMobile) {
+      return await _desktopIpFallback(box, cached);
+    }
 
     try {
       final serviceEnabled = await Geolocator.isLocationServiceEnabled();
