@@ -831,7 +831,10 @@ class _CleanProgressBarState extends State<_CleanProgressBar>
   Widget build(BuildContext context) {
     final disabled = MediaQuery.disableAnimationsOf(context);
     final isRtl = Directionality.of(context) == TextDirection.rtl;
-    final peakColor = Color.lerp(widget.color, const Color(0xFF47B887), 0.55)!;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final peakColor = isDark
+        ? const Color(0xFF34D399)
+        : Color.lerp(widget.color, const Color(0xFF10B981), 0.72)!;
 
     return RepaintBoundary(
       child: TweenAnimationBuilder<double>(
@@ -842,7 +845,7 @@ class _CleanProgressBarState extends State<_CleanProgressBar>
           final useShader = _program != null;
           Widget paintWith(double phase) {
             return SizedBox(
-              height: 18,
+              height: 28,
               width: double.infinity,
               child: CustomPaint(
                 painter: useShader
