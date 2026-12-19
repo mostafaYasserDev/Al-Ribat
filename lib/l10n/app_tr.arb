@@ -1635,5 +1635,14 @@
   "reflectionShareImageErr": "Bu cihazda kart görseli oluşturulamadı.",
   "reflectionSharePreviewSection": "Canlı önizleme",
   "reflectionShareTemplateSection": "Şablon ve boyut",
-  "reflectionSharePrivacySection": "Paylaşımda göster"
+  "reflectionSharePrivacySection": "Paylaşımda göster",
+  "syncDriveMeta": "Son yedek: {date} • {size}",
+  "syncDriveNoBackupYet": "Drive üzerinde henüz yedek yok",
+  "syncGcalAutoSwitchTitle": "Google Takvim ile otomatik eşitle",
+  "syncGcalLastSync": "Son eşitleme: {date}",
+  "syncIcsRangeTitle": "Dışa aktarma aralığı (.ics)",
+  "syncIcsRangeToday": "Yalnızca bugün",
+  "syncIcsRangeWeek": "7 gün (tekrarlı)",
+  "syncIcsRangeMonth": "30 gün (tekrarlı)",
+  "syncImportPreviewSubtitle": "{activities} etkinlik • {reflections} tefekkür • {projects} proje"
 }

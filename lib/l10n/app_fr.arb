@@ -1635,5 +1635,14 @@
   "reflectionShareImageErr": "Impossible de générer l'image sur cet appareil.",
   "reflectionSharePreviewSection": "Aperçu en direct",
   "reflectionShareTemplateSection": "Modèle et format",
-  "reflectionSharePrivacySection": "Afficher dans le partage"
+  "reflectionSharePrivacySection": "Afficher dans le partage",
+  "syncDriveMeta": "Dernière sauvegarde : {date} • {size}",
+  "syncDriveNoBackupYet": "Aucune sauvegarde sur Drive pour le moment",
+  "syncGcalAutoSwitchTitle": "Synchronisation auto avec Google Calendar",
+  "syncGcalLastSync": "Dernière synchronisation : {date}",
+  "syncIcsRangeTitle": "Plage d’exportation (.ics)",
+  "syncIcsRangeToday": "Aujourd’hui seulement",
+  "syncIcsRangeWeek": "7 jours (avec récurrence)",
+  "syncIcsRangeMonth": "30 jours (avec récurrence)",
+  "syncImportPreviewSubtitle": "{activities} activités • {reflections} réflexions • {projects} projets"
 }

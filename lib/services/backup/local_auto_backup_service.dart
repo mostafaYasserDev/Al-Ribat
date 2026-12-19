@@ -122,7 +122,10 @@ abstract final class LocalAutoBackupService {
     );
     if (settings.autoLocalBackupEnabled) {
       _startWatching();
-      await writeNow();
+      final targetExists = await File(path).exists();
+      if (!targetExists || statusNotifier.value.lastSavedAt == null) {
+        await writeNow();
+      }
     } else {
       await _stopWatching();
     }
@@ -138,7 +141,10 @@ abstract final class LocalAutoBackupService {
     );
     if (settings.autoLocalBackupEnabled) {
       _startWatching();
-      await writeNow();
+      final targetExists = await File(path).exists();
+      if (!targetExists || statusNotifier.value.lastSavedAt == null) {
+        await writeNow();
+      }
     } else {
       await _stopWatching();
     }
@@ -161,7 +167,11 @@ abstract final class LocalAutoBackupService {
             final k = event.key?.toString() ?? '';
             if (k == _lastSavedMetaKey ||
                 k == 'cached_gps_lat' ||
-                k == 'cached_gps_lng') {
+                k == 'cached_gps_lng' ||
+                k == 'google_calendar_sync_map' ||
+                k == 'google_calendar_id' ||
+                k == 'google_calendar_last_sync_at' ||
+                k == 'ai_dismissed_alerts_v1') {
               return;
             }
           }

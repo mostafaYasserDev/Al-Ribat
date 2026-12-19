@@ -5514,4 +5514,39 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get aiToolBtnSavePreference => 'ترجیح محفوظ کریں';
+
+  @override
+  String syncDriveMeta(String date, String size) {
+    return 'آخری بیک اپ: $date • $size';
+  }
+
+  @override
+  String get syncDriveNoBackupYet => 'ابھی Drive پر کوئی بیک اپ محفوظ نہیں';
+
+  @override
+  String syncImportPreviewSubtitle(
+      int activities, int projects, int reflections) {
+    return '$activities سرگرمیاں • $reflections تأملات • $projects منصوبے';
+  }
+
+  @override
+  String get syncIcsRangeTitle => 'برآمد کی مدت (.ics)';
+
+  @override
+  String get syncIcsRangeToday => 'صرف آج';
+
+  @override
+  String get syncIcsRangeWeek => '7 دن (تکرار کے ساتھ)';
+
+  @override
+  String get syncIcsRangeMonth => '30 دن (تکرار کے ساتھ)';
+
+  @override
+  String get syncGcalAutoSwitchTitle =>
+      'Google Calendar کے ساتھ خودکار ہم آہنگی';
+
+  @override
+  String syncGcalLastSync(String date) {
+    return 'آخری ہم آہنگی: $date';
+  }
 }

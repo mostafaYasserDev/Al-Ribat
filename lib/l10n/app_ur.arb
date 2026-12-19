@@ -1635,5 +1635,14 @@
   "reflectionShareImageErr": "اس آلے پر کارڈ کی تصویر تیار نہیں ہو سکی۔",
   "reflectionSharePreviewSection": "لائیو پیش نظارہ",
   "reflectionShareTemplateSection": "ٹیمپلیٹ اور سائز",
-  "reflectionSharePrivacySection": "شیئر میں دکھائیں"
+  "reflectionSharePrivacySection": "شیئر میں دکھائیں",
+  "syncDriveMeta": "آخری بیک اپ: {date} • {size}",
+  "syncDriveNoBackupYet": "ابھی Drive پر کوئی بیک اپ محفوظ نہیں",
+  "syncGcalAutoSwitchTitle": "Google Calendar کے ساتھ خودکار ہم آہنگی",
+  "syncGcalLastSync": "آخری ہم آہنگی: {date}",
+  "syncIcsRangeTitle": "برآمد کی مدت (.ics)",
+  "syncIcsRangeToday": "صرف آج",
+  "syncIcsRangeWeek": "7 دن (تکرار کے ساتھ)",
+  "syncIcsRangeMonth": "30 دن (تکرار کے ساتھ)",
+  "syncImportPreviewSubtitle": "{activities} سرگرمیاں • {reflections} تأملات • {projects} منصوبے"
 }

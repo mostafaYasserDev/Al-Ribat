@@ -5533,4 +5533,38 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aiToolBtnSavePreference => 'Tercihi Kaydet';
+
+  @override
+  String syncDriveMeta(String date, String size) {
+    return 'Son yedek: $date • $size';
+  }
+
+  @override
+  String get syncDriveNoBackupYet => 'Drive üzerinde henüz yedek yok';
+
+  @override
+  String syncImportPreviewSubtitle(
+      int activities, int projects, int reflections) {
+    return '$activities etkinlik • $reflections tefekkür • $projects proje';
+  }
+
+  @override
+  String get syncIcsRangeTitle => 'Dışa aktarma aralığı (.ics)';
+
+  @override
+  String get syncIcsRangeToday => 'Yalnızca bugün';
+
+  @override
+  String get syncIcsRangeWeek => '7 gün (tekrarlı)';
+
+  @override
+  String get syncIcsRangeMonth => '30 gün (tekrarlı)';
+
+  @override
+  String get syncGcalAutoSwitchTitle => 'Google Takvim ile otomatik eşitle';
+
+  @override
+  String syncGcalLastSync(String date) {
+    return 'Son eşitleme: $date';
+  }
 }

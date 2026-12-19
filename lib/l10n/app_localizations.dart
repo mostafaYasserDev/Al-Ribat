@@ -9922,6 +9922,61 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'حفظ التفضيل'**
   String get aiToolBtnSavePreference;
+
+  /// No description provided for @syncDriveMeta.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر نسخة: {date} • {size}'**
+  String syncDriveMeta(String date, String size);
+
+  /// No description provided for @syncDriveNoBackupYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نسخة محفوظة على Drive بعد'**
+  String get syncDriveNoBackupYet;
+
+  /// No description provided for @syncImportPreviewSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{activities} نشاط • {reflections} تأمل • {projects} مشروع'**
+  String syncImportPreviewSubtitle(
+      int activities, int projects, int reflections);
+
+  /// No description provided for @syncIcsRangeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نطاق التصدير (.ics)'**
+  String get syncIcsRangeTitle;
+
+  /// No description provided for @syncIcsRangeToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم فقط'**
+  String get syncIcsRangeToday;
+
+  /// No description provided for @syncIcsRangeWeek.
+  ///
+  /// In ar, this message translates to:
+  /// **'7 أيام (مع التكرار)'**
+  String get syncIcsRangeWeek;
+
+  /// No description provided for @syncIcsRangeMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'30 يوماً (مع التكرار)'**
+  String get syncIcsRangeMonth;
+
+  /// No description provided for @syncGcalAutoSwitchTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مزامنة تلقائية مع Google Calendar'**
+  String get syncGcalAutoSwitchTitle;
+
+  /// No description provided for @syncGcalLastSync.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر مزامنة: {date}'**
+  String syncGcalLastSync(String date);
 }
 
 class _AppLocalizationsDelegate

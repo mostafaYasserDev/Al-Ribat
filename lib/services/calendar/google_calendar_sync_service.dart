@@ -1,6 +1,7 @@
 import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:timezone/timezone.dart' as tz;
 
@@ -14,15 +15,55 @@ import 'ics_export_service.dart';
 /// Syncs prayer blocks and scheduled activities into a dedicated secondary
 /// Google Calendar (`الرباط — أوقات الصلاة`) using incremental OAuth scopes.
 abstract final class GoogleCalendarSyncService {
-  static const _scope = 'https://www.googleapis.com/auth/calendar';
+  /// Least-privilege scope: only creates and manages calendars owned by Al-Ribat.
+  static const _scope = 'https://www.googleapis.com/auth/calendar.app.created';
+  static const _calendarMarker = '[alribat-calendar-v1]';
   static String get _calendarTitle => ActiveL10n.current.gcalTitle;
-  static const _calendarIdKey = 'google_calendar_id';
-  static const _syncMapKey = 'google_calendar_sync_map';
+  static const calendarIdKey = 'google_calendar_id';
+  static const syncMapKey = 'google_calendar_sync_map';
+  static const lastSyncAtKey = 'google_calendar_last_sync_at';
+  static const autoSyncEnabledKey = 'google_calendar_auto_sync';
+
+  static DateTime? get lastSyncedAt {
+    if (!Hive.isBoxOpen('meta_box')) return null;
+    final raw = Hive.box<String>('meta_box').get(lastSyncAtKey);
+    return raw == null ? null : DateTime.tryParse(raw);
+  }
+
+  static bool get isAutoSyncEnabled {
+    if (!Hive.isBoxOpen('meta_box')) return false;
+    return Hive.box<String>('meta_box').get(autoSyncEnabledKey) == 'true';
+  }
+
+  static Future<void> setAutoSyncEnabled(bool enabled) async {
+    if (!Hive.isBoxOpen('meta_box')) return;
+    await Hive.box<String>('meta_box')
+        .put(autoSyncEnabledKey, enabled ? 'true' : 'false');
+  }
+
+  @visibleForTesting
+  static String formatDayKey(DateTime dt) =>
+      '${dt.year.toString().padLeft(4, '0')}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}';
+
+  @visibleForTesting
+  static List<String> findStaleUids({
+    required Iterable<String> trackedUids,
+    required Set<String> activeUids,
+    required List<DateTime> syncedDates,
+  }) {
+    final prefixes =
+        syncedDates.map((d) => 'alribat-act-${formatDayKey(d)}-').toList();
+    return trackedUids
+        .where(
+          (uid) => prefixes.any(uid.startsWith) && !activeUids.contains(uid),
+        )
+        .toList();
+  }
 
   static Future<String> ensureAlRibatCalendar() async {
     final box =
         Hive.isBoxOpen('meta_box') ? Hive.box<String>('meta_box') : null;
-    final cachedId = box?.get(_calendarIdKey);
+    final cachedId = box?.get(calendarIdKey);
     if (cachedId != null && cachedId.isNotEmpty) {
       final check = await GoogleAccountService.authorizedRequest(
         method: 'GET',
@@ -37,7 +78,8 @@ abstract final class GoogleCalendarSyncService {
       }
     }
 
-    // Look for an existing Al-Ribat calendar before creating a new one.
+    // Look for an existing Al-Ribat calendar before creating a new one
+    // (match by language-independent marker first, then summary).
     final listResp = await GoogleAccountService.authorizedRequest(
       method: 'GET',
       uri:
@@ -49,11 +91,15 @@ abstract final class GoogleCalendarSyncService {
       final items = decoded is Map ? decoded['items'] : null;
       if (items is List) {
         for (final item in items) {
-          if (item is Map && item['summary'] == _calendarTitle) {
-            final id = item['id']?.toString();
-            if (id != null && id.isNotEmpty) {
-              await box?.put(_calendarIdKey, id);
-              return id;
+          if (item is Map) {
+            final desc = item['description']?.toString() ?? '';
+            final summary = item['summary']?.toString() ?? '';
+            if (desc.contains(_calendarMarker) || summary == _calendarTitle) {
+              final id = item['id']?.toString();
+              if (id != null && id.isNotEmpty) {
+                await box?.put(calendarIdKey, id);
+                return id;
+              }
             }
           }
         }
@@ -68,7 +114,7 @@ abstract final class GoogleCalendarSyncService {
       bodyBytes: utf8.encode(
         jsonEncode({
           'summary': _calendarTitle,
-          'description': ActiveL10n.current.gcalDesc,
+          'description': '${ActiveL10n.current.gcalDesc}\n$_calendarMarker',
           'timeZone': tz.local.name,
         }),
       ),
@@ -83,7 +129,7 @@ abstract final class GoogleCalendarSyncService {
     if (newId.isEmpty) {
       throw Exception(ActiveL10n.current.gcalMissingId);
     }
-    await box?.put(_calendarIdKey, newId);
+    await box?.put(calendarIdKey, newId);
     return newId;
   }
 
@@ -97,11 +143,24 @@ abstract final class GoogleCalendarSyncService {
         Hive.isBoxOpen('meta_box') ? Hive.box<String>('meta_box') : null;
     final syncMap = _loadSyncMap(box);
 
-    final events = IcsExportService.buildEventsForSchedule(
-      schedule: schedule,
-      activities: activities,
-      settings: settings,
-    );
+    final now = DateTime.now();
+    final tomorrow = DateTime(now.year, now.month, now.day + 1);
+    final events = <CalendarEventSpec>[
+      ...IcsExportService.buildEventsForSchedule(
+        schedule: schedule,
+        activities: activities,
+        settings: settings,
+        date: now,
+        includeTomorrowPrayers: true,
+      ),
+      ...IcsExportService.buildEventsForSchedule(
+        schedule: schedule,
+        activities: activities,
+        settings: settings,
+        date: tomorrow,
+        includeTomorrowPrayers: false,
+      ).where((e) => e.uid.startsWith('alribat-act-')),
+    ];
 
     var synced = 0;
     final activeUids = <String>{for (final ev in events) ev.uid};
@@ -164,14 +223,13 @@ abstract final class GoogleCalendarSyncService {
       }
     }
 
-    // Delete orphaned events from today that were deleted or skipped in Al-Ribat.
-    final now = DateTime.now();
-    final todayPrefix =
-        'alribat-act-${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}-';
-    final staleUids = syncMap.keys
-        .where(
-            (uid) => uid.startsWith(todayPrefix) && !activeUids.contains(uid))
-        .toList();
+    // Delete orphaned events from synced days that were deleted or skipped in Al-Ribat.
+    final syncedDates = <DateTime>[now, tomorrow];
+    final staleUids = findStaleUids(
+      trackedUids: syncMap.keys,
+      activeUids: activeUids,
+      syncedDates: syncedDates,
+    );
     for (final uid in staleUids) {
       final staleId = syncMap[uid];
       if (staleId != null && staleId.isNotEmpty) {
@@ -189,17 +247,18 @@ abstract final class GoogleCalendarSyncService {
       syncMap.remove(uid);
     }
 
-    await box?.put(_syncMapKey, jsonEncode(syncMap));
+    await box?.put(syncMapKey, jsonEncode(syncMap));
     if (events.isNotEmpty && synced == 0) {
       throw ValidationFailure(
         ActiveL10n.current.gcalSyncFailed,
       );
     }
+    await box?.put(lastSyncAtKey, DateTime.now().toIso8601String());
     return (syncedEvents: synced);
   }
 
   static Map<String, String> _loadSyncMap(Box<String>? box) {
-    final raw = box?.get(_syncMapKey);
+    final raw = box?.get(syncMapKey);
     if (raw == null || raw.isEmpty) return {};
     try {
       final decoded = jsonDecode(raw) as Map<String, dynamic>;

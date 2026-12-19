@@ -5564,4 +5564,40 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get aiToolBtnSavePreference => 'Enregistrer';
+
+  @override
+  String syncDriveMeta(String date, String size) {
+    return 'Dernière sauvegarde : $date • $size';
+  }
+
+  @override
+  String get syncDriveNoBackupYet =>
+      'Aucune sauvegarde sur Drive pour le moment';
+
+  @override
+  String syncImportPreviewSubtitle(
+      int activities, int projects, int reflections) {
+    return '$activities activités • $reflections réflexions • $projects projets';
+  }
+
+  @override
+  String get syncIcsRangeTitle => 'Plage d’exportation (.ics)';
+
+  @override
+  String get syncIcsRangeToday => 'Aujourd’hui seulement';
+
+  @override
+  String get syncIcsRangeWeek => '7 jours (avec récurrence)';
+
+  @override
+  String get syncIcsRangeMonth => '30 jours (avec récurrence)';
+
+  @override
+  String get syncGcalAutoSwitchTitle =>
+      'Synchronisation auto avec Google Calendar';
+
+  @override
+  String syncGcalLastSync(String date) {
+    return 'Dernière synchronisation : $date';
+  }
 }

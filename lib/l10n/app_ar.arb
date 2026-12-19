@@ -2606,5 +2606,44 @@
   "aiMemoryResetBtn": "مسح الذاكرة الأسلوبية",
   "aiMemoryResetSnack": "تم مسح الذاكرة الأسلوبية بنجاح",
   "aiToolUpdateUserStyle": "تحديث أسلوب التواصل",
-  "aiToolBtnSavePreference": "حفظ التفضيل"
+  "aiToolBtnSavePreference": "حفظ التفضيل",
+  "syncDriveMeta": "آخر نسخة: {date} • {size}",
+  "@syncDriveMeta": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "syncDriveNoBackupYet": "لا توجد نسخة محفوظة على Drive بعد",
+  "syncImportPreviewSubtitle": "{activities} نشاط • {reflections} تأمل • {projects} مشروع",
+  "@syncImportPreviewSubtitle": {
+    "placeholders": {
+      "activities": {
+        "type": "int"
+      },
+      "projects": {
+        "type": "int"
+      },
+      "reflections": {
+        "type": "int"
+      }
+    }
+  },
+  "syncIcsRangeTitle": "نطاق التصدير (.ics)",
+  "syncIcsRangeToday": "اليوم فقط",
+  "syncIcsRangeWeek": "7 أيام (مع التكرار)",
+  "syncIcsRangeMonth": "30 يوماً (مع التكرار)",
+  "syncGcalAutoSwitchTitle": "مزامنة تلقائية مع Google Calendar",
+  "syncGcalLastSync": "آخر مزامنة: {date}",
+  "@syncGcalLastSync": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

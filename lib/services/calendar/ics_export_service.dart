@@ -20,6 +20,7 @@ class CalendarEventSpec {
     required this.description,
     required this.start,
     required this.end,
+    this.rrule,
   });
 
   final String uid;
@@ -27,31 +28,52 @@ class CalendarEventSpec {
   final String description;
   final DateTime start;
   final DateTime end;
+  final String? rrule;
 }
 
 /// Generates standard RFC 5545 `.ics` calendar files for prayer times and
 /// scheduled activities (works with Apple Calendar, Google Calendar, Outlook).
 abstract final class IcsExportService {
+  static String _localizedPrayerName(PrayerPhase phase) {
+    final l10n = ActiveL10n.current;
+    return switch (phase) {
+      PrayerPhase.fajr => l10n.prayerFajr,
+      PrayerPhase.dhuhr => l10n.prayerDhuhr,
+      PrayerPhase.asr => l10n.prayerAsr,
+      PrayerPhase.maghrib => l10n.prayerMaghrib,
+      PrayerPhase.isha => l10n.prayerIsha,
+    };
+  }
+
   static List<CalendarEventSpec> buildEventsForSchedule({
     required PrayerSchedule schedule,
     required List<ActivityItem> activities,
     required AppSettings settings,
     DateTime? date,
+    bool includeTomorrowPrayers = false,
   }) {
     final targetDate = date ?? DateTime.now();
     final events = <CalendarEventSpec>[];
     final slotDuration = Duration(minutes: settings.prayerSlotDurationMinutes);
 
-    for (final p in schedule.today) {
-      events.add(
-        CalendarEventSpec(
-          uid: 'alribat-prayer-${_dateKey(p.time)}-${p.phase.name}@alribat.app',
-          summary: ActiveL10n.current.icsPrayerSummary(p.phase.arabicName),
-          description: ActiveL10n.current.icsPrayerDesc(p.phase.arabicName),
-          start: p.time,
-          end: p.time.add(slotDuration),
-        ),
-      );
+    final prayerDays = <List<PrayerTime>>[
+      schedule.today,
+      if (includeTomorrowPrayers) [schedule.tomorrowFajr],
+    ];
+    for (final prayers in prayerDays) {
+      for (final p in prayers) {
+        final name = _localizedPrayerName(p.phase);
+        events.add(
+          CalendarEventSpec(
+            uid:
+                'alribat-prayer-${_dateKey(p.time)}-${p.phase.name}@alribat.app',
+            summary: ActiveL10n.current.icsPrayerSummary(name),
+            description: ActiveL10n.current.icsPrayerDesc(name),
+            start: p.time,
+            end: p.time.add(slotDuration),
+          ),
+        );
+      }
     }
 
     final dayKey = _dateKey(targetDate);
@@ -73,6 +95,82 @@ abstract final class IcsExportService {
       );
     }
 
+    return events;
+  }
+
+  /// Builds events across [days] (1, 7, or 30), using RFC 5545 `RRULE` for
+  /// daily/weekly recurring activities and prayer times for today (+ tomorrow
+  /// when available in [schedule]).
+  static List<CalendarEventSpec> buildEventsForIcs({
+    required PrayerSchedule schedule,
+    required List<ActivityItem> activities,
+    required AppSettings settings,
+    int days = 7,
+    DateTime? startDate,
+  }) {
+    final safeDays = days.clamp(1, 30);
+    final baseDate = startDate ?? DateTime.now();
+    final events = <CalendarEventSpec>[];
+    final slotDuration = Duration(minutes: settings.prayerSlotDurationMinutes);
+
+    final prayerDays = <List<PrayerTime>>[
+      schedule.today,
+      if (safeDays >= 2) [schedule.tomorrowFajr],
+    ];
+    final repeatPrayers = safeDays > 2 ? 'FREQ=DAILY;COUNT=$safeDays' : null;
+    for (var i = 0; i < prayerDays.length; i++) {
+      // If repeating daily from today, only emit today's prayer block once.
+      if (repeatPrayers != null && i > 0) break;
+      for (final p in prayerDays[i]) {
+        final name = _localizedPrayerName(p.phase);
+        events.add(
+          CalendarEventSpec(
+            uid:
+                'alribat-prayer-${_dateKey(p.time)}-${p.phase.name}@alribat.app',
+            summary: ActiveL10n.current.icsPrayerSummary(name),
+            description: ActiveL10n.current.icsPrayerDesc(name),
+            start: p.time,
+            end: p.time.add(slotDuration),
+            rrule: repeatPrayers,
+          ),
+        );
+      }
+    }
+
+    final emittedRecurringIds = <String>{};
+    for (var offset = 0; offset < safeDays; offset++) {
+      final d = DateTime(baseDate.year, baseDate.month, baseDate.day + offset);
+      final dayKey = _dateKey(d);
+      final dayPrayers = offset == 1 ? [schedule.tomorrowFajr] : schedule.today;
+      for (final act in activities) {
+        if (!activityVisibleOnDate(act, d) || act.isSkippedOn(dayKey)) {
+          continue;
+        }
+        if (emittedRecurringIds.contains(act.id)) continue;
+        final start = _resolveActivityTime(act, dayPrayers, d, settings);
+        if (start == null) continue;
+        String? rrule;
+        if (safeDays > 1 && act.repetition == ActivityRepetition.daily) {
+          rrule = 'FREQ=DAILY;COUNT=$safeDays';
+          emittedRecurringIds.add(act.id);
+        } else if (safeDays >= 7 &&
+            act.repetition == ActivityRepetition.weekly) {
+          final count = (safeDays / 7).ceil();
+          rrule = 'FREQ=WEEKLY;COUNT=$count';
+          emittedRecurringIds.add(act.id);
+        }
+        events.add(
+          CalendarEventSpec(
+            uid: 'alribat-act-${_dateKey(d)}-${act.id}@alribat.app',
+            summary: act.title,
+            description: act.description ?? ActiveL10n.current.icsActivityDesc,
+            start: start,
+            end: start.add(const Duration(minutes: 30)),
+            rrule: rrule,
+          ),
+        );
+      }
+    }
     return events;
   }
 
@@ -126,8 +224,11 @@ abstract final class IcsExportService {
         ..writeln('DTSTART:${_formatUtc(e.start.toUtc())}')
         ..writeln('DTEND:${_formatUtc(e.end.toUtc())}')
         ..writeln('SUMMARY:${_escape(e.summary)}')
-        ..writeln('DESCRIPTION:${_escape(e.description)}')
-        ..writeln('END:VEVENT');
+        ..writeln('DESCRIPTION:${_escape(e.description)}');
+      if (e.rrule != null && e.rrule!.isNotEmpty) {
+        buf.writeln('RRULE:${e.rrule}');
+      }
+      buf.writeln('END:VEVENT');
     }
     buf.writeln('END:VCALENDAR');
     return buf.toString();
@@ -137,11 +238,13 @@ abstract final class IcsExportService {
     required PrayerSchedule schedule,
     required List<ActivityItem> activities,
     required AppSettings settings,
+    int days = 7,
   }) async {
-    final events = buildEventsForSchedule(
+    final events = buildEventsForIcs(
       schedule: schedule,
       activities: activities,
       settings: settings,
+      days: days,
     );
     final ics = buildIcsContent(events);
     const fileName = 'al_ribat_schedule.ics';

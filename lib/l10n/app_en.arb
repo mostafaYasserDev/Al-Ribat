@@ -1635,5 +1635,14 @@
   "reflectionShareImageErr": "Could not generate the card image on this device.",
   "reflectionSharePreviewSection": "Live preview",
   "reflectionShareTemplateSection": "Template & size",
-  "reflectionSharePrivacySection": "Show in share"
+  "reflectionSharePrivacySection": "Show in share",
+  "syncDriveMeta": "Last backup: {date} • {size}",
+  "syncDriveNoBackupYet": "No backup saved on Drive yet",
+  "syncGcalAutoSwitchTitle": "Auto-sync with Google Calendar",
+  "syncGcalLastSync": "Last sync: {date}",
+  "syncIcsRangeTitle": "Export range (.ics)",
+  "syncIcsRangeToday": "Today only",
+  "syncIcsRangeWeek": "7 days (with recurrence)",
+  "syncIcsRangeMonth": "30 days (with recurrence)",
+  "syncImportPreviewSubtitle": "{activities} activities • {reflections} reflections • {projects} projects"
 }

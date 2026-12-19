@@ -1635,5 +1635,14 @@
   "reflectionShareImageErr": "Gagal membuat gambar kartu di perangkat ini.",
   "reflectionSharePreviewSection": "Pratinjau langsung",
   "reflectionShareTemplateSection": "Templat & ukuran",
-  "reflectionSharePrivacySection": "Tampilkan saat berbagi"
+  "reflectionSharePrivacySection": "Tampilkan saat berbagi",
+  "syncDriveMeta": "Cadangan terakhir: {date} • {size}",
+  "syncDriveNoBackupYet": "Belum ada cadangan di Drive",
+  "syncGcalAutoSwitchTitle": "Sinkronisasi otomatis Google Calendar",
+  "syncGcalLastSync": "Sinkronisasi terakhir: {date}",
+  "syncIcsRangeTitle": "Rentang ekspor (.ics)",
+  "syncIcsRangeToday": "Hari ini saja",
+  "syncIcsRangeWeek": "7 hari (dengan pengulangan)",
+  "syncIcsRangeMonth": "30 hari (dengan pengulangan)",
+  "syncImportPreviewSubtitle": "{activities} aktivitas • {reflections} refleksi • {projects} proyek"
 }

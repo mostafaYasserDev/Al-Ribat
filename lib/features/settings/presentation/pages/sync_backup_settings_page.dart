@@ -26,6 +26,7 @@ import '../../../../services/calendar/google_calendar_sync_service.dart';
 import '../../../../services/calendar/ics_export_service.dart';
 import '../../../../services/cloud_sync_service.dart';
 import '../../../../services/focus_foreground_service.dart';
+import '../../../../services/google/google_drive_backup_service.dart';
 import '../widgets/settings_action_sheet.dart';
 import '../widgets/settings_ui_components.dart';
 
@@ -40,10 +41,46 @@ class SyncBackupSettingsPage extends ConsumerStatefulWidget {
 class _SyncBackupSettingsPageState
     extends ConsumerState<SyncBackupSettingsPage> {
   bool _busy = false;
+  DriveBackupMetadata? _driveMeta;
+  bool _driveMetaLoaded = false;
+  bool _gcalAutoSync = false;
   final _importTileKey = GlobalKey();
+  final _icsTileKey = GlobalKey();
   final _locationBtnKey = GlobalKey();
   final _cloudRestoreBtnKey = GlobalKey();
   final _resetTileKey = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    _gcalAutoSync = GoogleCalendarSyncService.isAutoSyncEnabled;
+    if (CloudSyncService.currentUser != null) {
+      _refreshDriveMeta();
+    }
+  }
+
+  Future<void> _refreshDriveMeta() async {
+    try {
+      final meta = await GoogleDriveBackupService.findLatestBackup();
+      if (mounted) {
+        setState(() {
+          _driveMeta = meta;
+          _driveMetaLoaded = true;
+        });
+      }
+    } catch (_) {
+      if (mounted) setState(() => _driveMetaLoaded = true);
+    }
+  }
+
+  String _formatBytes(int? bytes) {
+    if (bytes == null || bytes <= 0) return '';
+    if (bytes < 1024) return '$bytes B';
+    if (bytes < 1024 * 1024) {
+      return '${(bytes / 1024).toStringAsFixed(1)} KB';
+    }
+    return '${(bytes / (1024 * 1024)).toStringAsFixed(2)} MB';
+  }
 
   Future<void> _run(Future<void> Function() action, String successMsg) async {
     setState(() => _busy = true);
@@ -78,13 +115,14 @@ class _SyncBackupSettingsPageState
   Future<BackupRestoreMode?> _askRestoreMode({
     required GlobalKey anchorKey,
     required String title,
+    String? subtitle,
   }) {
     final l10n = AppLocalizations.of(context);
     return showAnchoredSettingsMenu<BackupRestoreMode>(
       context: context,
       anchorKey: anchorKey,
       title: title,
-      subtitle: l10n.syncRestoreModeSub,
+      subtitle: subtitle ?? l10n.syncRestoreModeSub,
       options: [
         AnchoredMenuOption(
           value: BackupRestoreMode.merge,
@@ -111,6 +149,7 @@ class _SyncBackupSettingsPageState
       final cred = await CloudSyncService.signInWithGoogle();
       if (cred != null && mounted) {
         appSnack(context, l10n.syncSignInOk);
+        _refreshDriveMeta();
       }
     } catch (e) {
       if (mounted) appError(context, e);
@@ -160,6 +199,32 @@ class _SyncBackupSettingsPageState
 
   Future<void> _exportIcsSchedule(AppSettings settings) async {
     final l10n = AppLocalizations.of(context);
+    final days = await showAnchoredSettingsMenu<int>(
+      context: context,
+      anchorKey: _icsTileKey,
+      title: l10n.syncIcsRangeTitle,
+      options: [
+        AnchoredMenuOption(
+          value: 1,
+          title: l10n.syncIcsRangeToday,
+          icon: Icons.today_rounded,
+          color: const Color(0xFF007AFF),
+        ),
+        AnchoredMenuOption(
+          value: 7,
+          title: l10n.syncIcsRangeWeek,
+          icon: Icons.date_range_rounded,
+          color: const Color(0xFF5856D6),
+        ),
+        AnchoredMenuOption(
+          value: 30,
+          title: l10n.syncIcsRangeMonth,
+          icon: Icons.calendar_month_rounded,
+          color: const Color(0xFF34C759),
+        ),
+      ],
+    );
+    if (days == null || !mounted) return;
     setState(() => _busy = true);
     try {
       final schedule = await ref.read(todayPrayerScheduleProvider.future);
@@ -168,6 +233,7 @@ class _SyncBackupSettingsPageState
         schedule: schedule,
         activities: activities,
         settings: settings,
+        days: days,
       );
       if (exported && mounted) {
         appSnack(context, l10n.syncIcsOk);
@@ -183,15 +249,36 @@ class _SyncBackupSettingsPageState
 
   Future<void> _confirmAndImport() async {
     final l10n = AppLocalizations.of(context);
+    setState(() => _busy = true);
+    String? raw;
+    BackupSummary? summary;
+    try {
+      raw = await BackupExportService.pickBackupJson();
+      if (raw == null || !mounted) return;
+      summary = BackupExportService.inspectJsonString(raw);
+    } catch (e) {
+      if (mounted) {
+        appError(context, e, fallback: l10n.syncImportErr);
+      }
+      return;
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+    if (!mounted) return;
+    final previewText = l10n.syncImportPreviewSubtitle(
+      summary.activitiesCount,
+      summary.projectsCount,
+      summary.reflectionsCount,
+    );
     final mode = await _askRestoreMode(
       anchorKey: _importTileKey,
       title: l10n.syncImportTitle,
+      subtitle: '$previewText\n${l10n.syncRestoreModeSub}',
     );
     if (mode == null || !mounted) return;
     setState(() => _busy = true);
     try {
-      final imported = await BackupExportService.importInteractive(mode: mode);
-      if (!imported) return;
+      await BackupExportService.restoreFromJsonString(raw, mode: mode);
       _invalidateAll();
       if (mounted) {
         appSnack(
@@ -431,9 +518,15 @@ class _SyncBackupSettingsPageState
               k.startsWith('proj_info_') ||
               k.startsWith('ai_chat_') ||
               k == 'ai_active_session_id_v1' ||
-              k.startsWith('gcal_sync_map_');
+              k == 'ai_user_style_profile_v1' ||
+              k == 'ai_dismissed_alerts_v1' ||
+              k == GoogleCalendarSyncService.syncMapKey ||
+              k == GoogleCalendarSyncService.calendarIdKey ||
+              k == GoogleCalendarSyncService.lastSyncAtKey ||
+              k == GoogleCalendarSyncService.autoSyncEnabledKey;
         }).toList();
         await meta.deleteAll(keysToDelete);
+        if (mounted) setState(() => _gcalAutoSync = false);
       }
       _invalidateAll();
     }, isFactory ? l10n.syncResetFactoryDone : l10n.syncResetDataDone);
@@ -459,10 +552,34 @@ class _SyncBackupSettingsPageState
             ),
             SliverToBoxAdapter(
               child: StreamBuilder<User?>(
+                initialData: CloudSyncService.currentUser,
                 stream: CloudSyncService.authStateChanges,
                 builder: (context, snapshot) {
                   final user = snapshot.data;
                   final signedIn = user != null;
+                  final localeCode =
+                      Localizations.localeOf(context).languageCode;
+                  final driveMetaText = !signedIn || !_driveMetaLoaded
+                      ? null
+                      : (_driveMeta == null
+                          ? l10n.syncDriveNoBackupYet
+                          : l10n.syncDriveMeta(
+                              _driveMeta!.modifiedTime == null
+                                  ? l10n.syncNeverSaved
+                                  : DateFormat('yyyy/MM/dd – HH:mm', localeCode)
+                                      .format(
+                                          _driveMeta!.modifiedTime!.toLocal()),
+                              _formatBytes(_driveMeta!.sizeBytes),
+                            ));
+                  final lastGcalSync = GoogleCalendarSyncService.lastSyncedAt;
+                  final gcalSubtitle = !signedIn
+                      ? l10n.syncGcalTileSubSignedOut
+                      : (lastGcalSync == null
+                          ? l10n.syncGcalTileSubSignedIn
+                          : l10n.syncGcalLastSync(
+                              DateFormat('yyyy/MM/dd – HH:mm', localeCode)
+                                  .format(lastGcalSync.toLocal()),
+                            ));
 
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -543,6 +660,44 @@ class _SyncBackupSettingsPageState
                                     ),
                                   ),
                                 ],
+                                if (driveMetaText != null) ...[
+                                  const SizedBox(height: 10),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 10,
+                                      vertical: 7,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: theme
+                                          .colorScheme.surfaceContainerHighest
+                                          .withValues(alpha: 0.5),
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Icon(
+                                          _driveMeta == null
+                                              ? Icons.info_outline_rounded
+                                              : Icons.history_rounded,
+                                          size: 15,
+                                          color: theme.colorScheme.onSurface
+                                              .withValues(alpha: 0.65),
+                                        ),
+                                        const SizedBox(width: 6),
+                                        Expanded(
+                                          child: Text(
+                                            driveMetaText,
+                                            style: theme.textTheme.bodySmall
+                                                ?.copyWith(
+                                              fontSize: 11.5,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
                                 if (_busy) ...[
                                   const SizedBox(height: 12),
                                   const ClipRRect(
@@ -578,6 +733,7 @@ class _SyncBackupSettingsPageState
                                               : () => _run(() async {
                                                     await CloudSyncService
                                                         .uploadBackup();
+                                                    await _refreshDriveMeta();
                                                   }, l10n.syncUploadedOk),
                                           icon: const Icon(
                                             Icons.cloud_upload_outlined,
@@ -644,13 +800,35 @@ class _SyncBackupSettingsPageState
                       SettingsSectionHeader(title: l10n.syncCalendarHeader),
                       SettingsGroupCard(
                         children: [
+                          SettingsSwitchTile(
+                            icon: Icons.sync_rounded,
+                            iconColor: const Color(0xFF34C759),
+                            title: l10n.syncGcalAutoSwitchTitle,
+                            subtitle: gcalSubtitle,
+                            value: _gcalAutoSync && signedIn,
+                            onChanged: _busy
+                                ? (_) {}
+                                : (value) async {
+                                    if (!signedIn) {
+                                      appSnack(
+                                          context, l10n.syncGcalSignInFirst);
+                                      return;
+                                    }
+                                    await GoogleCalendarSyncService
+                                        .setAutoSyncEnabled(value);
+                                    if (mounted) {
+                                      setState(() => _gcalAutoSync = value);
+                                    }
+                                    if (value && mounted) {
+                                      await _syncGoogleCalendar(settings);
+                                    }
+                                  },
+                          ),
                           SettingsNavTile(
                             icon: Icons.event_available_rounded,
                             iconColor: const Color(0xFF007AFF),
                             title: l10n.syncGcalTileTitle,
-                            subtitle: signedIn
-                                ? l10n.syncGcalTileSubSignedIn
-                                : l10n.syncGcalTileSubSignedOut,
+                            subtitle: gcalSubtitle,
                             onTap: _busy
                                 ? null
                                 : () {
@@ -662,14 +840,17 @@ class _SyncBackupSettingsPageState
                                     _syncGoogleCalendar(settings);
                                   },
                           ),
-                          SettingsNavTile(
-                            icon: Icons.calendar_month_rounded,
-                            iconColor: const Color(0xFF5856D6),
-                            title: l10n.syncIcsTileTitle,
-                            subtitle: l10n.syncIcsTileSub,
-                            onTap: _busy
-                                ? null
-                                : () => _exportIcsSchedule(settings),
+                          KeyedSubtree(
+                            key: _icsTileKey,
+                            child: SettingsNavTile(
+                              icon: Icons.calendar_month_rounded,
+                              iconColor: const Color(0xFF5856D6),
+                              title: l10n.syncIcsTileTitle,
+                              subtitle: l10n.syncIcsTileSub,
+                              onTap: _busy
+                                  ? null
+                                  : () => _exportIcsSchedule(settings),
+                            ),
                           ),
                         ],
                       ),

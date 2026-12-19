@@ -17,10 +17,38 @@ import 'package:share_plus/share_plus.dart';
 
 enum BackupRestoreMode { replace, merge }
 
+class BackupSummary {
+  const BackupSummary({
+    required this.version,
+    required this.activitiesCount,
+    required this.reflectionsCount,
+    required this.workSessionsCount,
+    required this.projectsCount,
+    this.exportedAt,
+  });
+
+  final int version;
+  final DateTime? exportedAt;
+  final int activitiesCount;
+  final int reflectionsCount;
+  final int workSessionsCount;
+  final int projectsCount;
+}
+
 class BackupExportService {
+  /// Maximum accepted backup file size (25 MiB) to guard against OOM payloads.
+  static const int maxBackupBytes = 25 * 1024 * 1024;
+
+  /// Maximum accepted items per backup collection.
+  static const int maxItemsPerCollection = 50000;
+
   static Future<String> buildJsonString() => _buildBackupJson();
 
   static Future<bool> exportInteractive() => _exportBackupInteractive();
+
+  static Future<String?> pickBackupJson() => _pickBackupJson();
+
+  static BackupSummary inspectJsonString(String raw) => _inspectBackupJson(raw);
 
   static Future<bool> importInteractive({
     BackupRestoreMode mode = BackupRestoreMode.replace,
@@ -82,6 +110,10 @@ Future<String> _buildBackupJson() async {
       'aiCloudPermissions': meta.get('ai_permissions_cloud_v1'),
     if (meta.get('ai_permissions_local_v1') != null)
       'aiLocalPermissions': meta.get('ai_permissions_local_v1'),
+    if (meta.get('ai_user_style_profile_v1') != null)
+      'aiUserStyleProfile': meta.get('ai_user_style_profile_v1'),
+    if (meta.get('ai_active_session_id_v1') != null)
+      'aiActiveSessionId': meta.get('ai_active_session_id_v1'),
     if (aiSessions.isNotEmpty) 'aiSessions': aiSessions,
     if (meta.get('brain_dump_v1') != null)
       'brainDump': meta.get('brain_dump_v1'),
@@ -131,9 +163,7 @@ Future<bool> _exportBackupInteractive() async {
   }
 }
 
-Future<bool> _importBackupInteractive({
-  BackupRestoreMode mode = BackupRestoreMode.replace,
-}) async {
+Future<String?> _pickBackupJson() async {
   final picked = await FilePicker.platform.pickFiles(
     dialogTitle: ActiveL10n.current.backupPickDialog,
     type: FileType.custom,
@@ -141,17 +171,80 @@ Future<bool> _importBackupInteractive({
     withData: true,
   );
   if (picked == null || picked.files.isEmpty) {
-    return false;
+    return null;
   }
   final file = picked.files.single;
+  if (file.size > BackupExportService.maxBackupBytes) {
+    throw FormatException(ActiveL10n.current.backupInvalidSchema);
+  }
   String? raw = file.bytes == null ? null : utf8.decode(file.bytes!);
   final path = file.path;
   if ((raw == null || raw.trim().isEmpty) && path != null) {
-    raw = await File(path).readAsString();
+    final ioFile = File(path);
+    if (await ioFile.length() > BackupExportService.maxBackupBytes) {
+      throw FormatException(ActiveL10n.current.backupInvalidSchema);
+    }
+    raw = await ioFile.readAsString();
   }
   if (raw == null || raw.trim().isEmpty) {
     throw FormatException(ActiveL10n.current.backupEmptyFile);
   }
+  return raw;
+}
+
+BackupSummary _inspectBackupJson(String raw) {
+  if (raw.length > BackupExportService.maxBackupBytes ||
+      utf8.encode(raw).length > BackupExportService.maxBackupBytes) {
+    throw FormatException(ActiveL10n.current.backupInvalidSchema);
+  }
+  final decoded = jsonDecode(raw);
+  if (decoded is! Map<String, dynamic>) {
+    throw FormatException(ActiveL10n.current.backupInvalidSchema);
+  }
+  final v = decoded['version'];
+  if (v != 1 && v != 2) {
+    throw FormatException(ActiveL10n.current.backupUnsupportedVersion);
+  }
+  final exportedAt = decoded['exportedAt'] is String
+      ? DateTime.tryParse(decoded['exportedAt'] as String)
+      : null;
+
+  int activitiesCount = 0;
+  if (v == 1) {
+    final tasks = decoded['tasks'];
+    final habits = decoded['habits'];
+    activitiesCount = (tasks is List ? tasks.length : 0) +
+        (habits is List ? habits.length : 0);
+  } else {
+    final activities = decoded['activities'];
+    activitiesCount = activities is List ? activities.length : 0;
+  }
+
+  final reflections = decoded['reflections'];
+  final workSessions = decoded['workSessions'];
+  final projectMeta = decoded['projectMeta'];
+  final projectKeys = projectMeta is Map
+      ? projectMeta.keys
+          .map((k) => k.toString())
+          .where((k) => k.startsWith('proj_info_'))
+          .length
+      : 0;
+
+  return BackupSummary(
+    version: v as int,
+    exportedAt: exportedAt,
+    activitiesCount: activitiesCount,
+    reflectionsCount: reflections is List ? reflections.length : 0,
+    workSessionsCount: workSessions is List ? workSessions.length : 0,
+    projectsCount: projectKeys,
+  );
+}
+
+Future<bool> _importBackupInteractive({
+  BackupRestoreMode mode = BackupRestoreMode.replace,
+}) async {
+  final raw = await _pickBackupJson();
+  if (raw == null) return false;
   await BackupExportService.restoreFromJsonString(raw, mode: mode);
   return true;
 }
@@ -160,6 +253,10 @@ Future<void> _restoreBackupFromJson(
   String raw, {
   BackupRestoreMode mode = BackupRestoreMode.replace,
 }) async {
+  if (raw.length > BackupExportService.maxBackupBytes ||
+      utf8.encode(raw).length > BackupExportService.maxBackupBytes) {
+    throw FormatException(ActiveL10n.current.backupInvalidSchema);
+  }
   final decoded = jsonDecode(raw);
   if (decoded is! Map<String, dynamic>) {
     throw FormatException(ActiveL10n.current.backupInvalidSchema);
@@ -198,9 +295,22 @@ Future<void> _restoreBackupFromMap(
 
   // Pre-parse settings and AI sessions BEFORE mutating any Hive box so invalid
   // payloads fail cleanly without wiping existing user data.
-  final restoredSettings = settingsRaw != null
+  var restoredSettings = settingsRaw != null
       ? AppSettingsModel.fromJson(settingsRaw)
       : AppSettings.defaults;
+  // Clear customFontPath if the referenced file does not exist on this device.
+  String? sanitizedSettingsRaw = settingsRaw;
+  if (restoredSettings.customFontPath != null &&
+      restoredSettings.customFontPath!.isNotEmpty &&
+      !kIsWeb &&
+      !File(restoredSettings.customFontPath!).existsSync()) {
+    restoredSettings = restoredSettings.copyWith(
+      fontFamily: AppFontFamily.thmanyah,
+      clearCustomFont: true,
+    );
+    sanitizedSettingsRaw =
+        AppSettingsModel.fromEntity(restoredSettings).toJson();
+  }
   final aiSessionsRaw = decoded['aiSessions'];
   final parsedAiSessions = aiSessionsRaw is List
       ? aiSessionsRaw
@@ -312,10 +422,10 @@ Future<void> _restoreBackupFromMap(
       }
 
       if (mode == BackupRestoreMode.replace) {
-        if (settingsRaw == null) {
+        if (sanitizedSettingsRaw == null) {
           await meta.delete('settings');
         } else {
-          await meta.put('settings', settingsRaw);
+          await meta.put('settings', sanitizedSettingsRaw);
         }
 
         final streakCount = decoded['streakCount'];
@@ -344,13 +454,37 @@ Future<void> _restoreBackupFromMap(
         if (aiLocalPerms is String && aiLocalPerms.isNotEmpty) {
           await meta.put('ai_permissions_local_v1', aiLocalPerms);
         }
+        final aiStyleProfile = decoded['aiUserStyleProfile'];
+        if (aiStyleProfile is String && aiStyleProfile.isNotEmpty) {
+          await meta.put('ai_user_style_profile_v1', aiStyleProfile);
+        } else {
+          await meta.delete('ai_user_style_profile_v1');
+        }
+        final aiActiveSessionId = decoded['aiActiveSessionId'];
+        if (aiActiveSessionId is String && aiActiveSessionId.isNotEmpty) {
+          await meta.put('ai_active_session_id_v1', aiActiveSessionId);
+        } else {
+          await meta.delete('ai_active_session_id_v1');
+        }
         if (parsedAiSessions != null) {
           await AiConversationHiveRepo(meta).saveSessions(parsedAiSessions);
         }
       } else {
         // Merge mode: preserve existing settings if present; keep highest streak.
-        if (meta.get('settings') == null && settingsRaw != null) {
-          await meta.put('settings', settingsRaw);
+        if (meta.get('settings') == null && sanitizedSettingsRaw != null) {
+          await meta.put('settings', sanitizedSettingsRaw);
+        }
+        final aiStyleProfile = decoded['aiUserStyleProfile'];
+        if (meta.get('ai_user_style_profile_v1') == null &&
+            aiStyleProfile is String &&
+            aiStyleProfile.isNotEmpty) {
+          await meta.put('ai_user_style_profile_v1', aiStyleProfile);
+        }
+        final aiActiveSessionId = decoded['aiActiveSessionId'];
+        if (meta.get('ai_active_session_id_v1') == null &&
+            aiActiveSessionId is String &&
+            aiActiveSessionId.isNotEmpty) {
+          await meta.put('ai_active_session_id_v1', aiActiveSessionId);
         }
         if (parsedAiSessions != null) {
           final repo = AiConversationHiveRepo(meta);
@@ -534,6 +668,9 @@ Map<String, String> _indexByEntityId(List<String> items) {
 List<String> _asBackupStringList(Object? source, {required String key}) {
   if (source is! List) {
     throw FormatException('$key must be a JSON list.');
+  }
+  if (source.length > BackupExportService.maxItemsPerCollection) {
+    throw FormatException('$key exceeds maximum allowed item count.');
   }
   final out = <String>[];
   for (final item in source) {

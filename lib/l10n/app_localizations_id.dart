@@ -5548,4 +5548,38 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get aiToolBtnSavePreference => 'Simpan Preferensi';
+
+  @override
+  String syncDriveMeta(String date, String size) {
+    return 'Cadangan terakhir: $date • $size';
+  }
+
+  @override
+  String get syncDriveNoBackupYet => 'Belum ada cadangan di Drive';
+
+  @override
+  String syncImportPreviewSubtitle(
+      int activities, int projects, int reflections) {
+    return '$activities aktivitas • $reflections refleksi • $projects proyek';
+  }
+
+  @override
+  String get syncIcsRangeTitle => 'Rentang ekspor (.ics)';
+
+  @override
+  String get syncIcsRangeToday => 'Hari ini saja';
+
+  @override
+  String get syncIcsRangeWeek => '7 hari (dengan pengulangan)';
+
+  @override
+  String get syncIcsRangeMonth => '30 hari (dengan pengulangan)';
+
+  @override
+  String get syncGcalAutoSwitchTitle => 'Sinkronisasi otomatis Google Calendar';
+
+  @override
+  String syncGcalLastSync(String date) {
+    return 'Sinkronisasi terakhir: $date';
+  }
 }
