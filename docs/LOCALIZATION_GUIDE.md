@@ -55,9 +55,11 @@
    - `BorderRadiusDirectional` عند الزوايا غير المتماثلة.
 2. **لا تركّب الجمل بالجمع النصي (`'$count مهام'`):**
    - استخدم صيغة **ICU Plurals** داخل ARB:
+     {% raw %}
      ```json
      "tasksCount": "{count, plural, =0{لا مهام} =1{مهمة واحدة} =2{مهمتان} few{{count} مهام} other{{count} مهمة}}"
      ```
+     {% endraw %}
 3. **التنسيق المحلي للأرقام والتواريخ:**
    - استفد من `NumeralFormatter` (`lib/core/utils/numeral_formatter.dart`) الذي يحترم اختيار المستخدم (`123` أو `١٢٣`) بغض النظر عن لغة الواجهة.
    - استفد من `HijriDate` (`lib/core/utils/hijri_date.dart`) لعرض التاريخ الهجري بجانب الميلادي.
