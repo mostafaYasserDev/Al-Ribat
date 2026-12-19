@@ -294,22 +294,40 @@ class _AiSetupViewState extends ConsumerState<AiSetupView> {
                     ),
                   ),
                   const SizedBox(height: 10),
-                  TextField(
-                    controller: _keyController,
-                    obscureText: _obscure,
-                    textDirection: TextDirection.ltr,
-                    onChanged: (_) => setState(() {}),
-                    decoration: InputDecoration(
-                      labelText: l10n.aiGroqApiKeyLabel,
-                      hintText: 'gsk_...',
-                      prefixIcon: const Icon(Icons.key_rounded, size: 19),
-                      suffixIcon: IconButton(
-                        onPressed: () => setState(() => _obscure = !_obscure),
-                        icon: Icon(
-                          _obscure
-                              ? Icons.visibility_outlined
-                              : Icons.visibility_off_outlined,
-                          size: 19,
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colorScheme.surfaceContainerHighest
+                          .withValues(alpha: 0.45),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: TextField(
+                      controller: _keyController,
+                      obscureText: _obscure,
+                      textDirection: TextDirection.ltr,
+                      onChanged: (_) => setState(() {}),
+                      decoration: InputDecoration(
+                        labelText: l10n.aiGroqApiKeyLabel,
+                        hintText: 'gsk_...',
+                        filled: false,
+                        fillColor: Colors.transparent,
+                        hoverColor: Colors.transparent,
+                        focusColor: Colors.transparent,
+                        border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        prefixIcon: const Icon(Icons.key_rounded, size: 19),
+                        suffixIcon: IconButton(
+                          onPressed: () => setState(() => _obscure = !_obscure),
+                          icon: Icon(
+                            _obscure
+                                ? Icons.visibility_outlined
+                                : Icons.visibility_off_outlined,
+                            size: 19,
+                          ),
                         ),
                       ),
                     ),

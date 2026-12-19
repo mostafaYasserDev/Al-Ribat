@@ -1542,5 +1542,18 @@
   "projectShowOnHomeLabel": "ہوم اسکرین پر دکھائیں",
   "projectHideFromHomeLabel": "ہوم اسکرین سے چھپائیں",
   "projectShownOnHomeSnack": "«{name}» اب ہوم اسکرین پر نظر آئے گا",
-  "projectHiddenFromHomeSnack": "«{name}» اب ہوم اسکرین سے چھپا دیا گیا ہے"
+  "projectHiddenFromHomeSnack": "«{name}» اب ہوم اسکرین سے چھپا دیا گیا ہے",
+  "brainDumpAiRequiredMsg": "سمارٹ چھانٹی کے لیے AI درکار ہے۔ پہلے کلاؤڈ یا لوکل ماڈل سیٹ اپ کریں۔",
+  "brainDumpAiSetupAction": "AI سیٹ اپ",
+  "brainDumpAiFailedMsg": "AI کے ذریعے سمارٹ چھانٹی ناکام رہی۔ کنکشن یا AI ترتیبات چیک کریں۔",
+  "brainDumpAiEmptyMsg": "AI نے کوئی واضح تجاویز نہیں دیں۔ اپنا متن مزید واضح لکھ کر کوشش کریں۔",
+  "brainDumpTriagedByCloud": "کلاؤڈ (Groq) کے ذریعے چھانٹا گیا",
+  "brainDumpTriagedByLocal": "لوکل ماڈل کے ذریعے چھانٹا گیا",
+  "aiStatusReady": "استعمال کے لیے تیار",
+  "aiStatusNeedsSetup": "سیٹ اپ درکار ہے",
+  "aiActiveEngineLabel": "فعال انجن",
+  "aiGlobalSettingsHeader": "اسسٹنٹ کی عمومی ترتیبات",
+  "aiSmartTriageStatusTitle": "سمارٹ چھانٹی (برین ڈمپ)",
+  "aiSmartTriageStatusReady": "اس انجن سے منسلک: {engine}",
+  "aiSmartTriageStatusOff": "تیار نہیں — سمارٹ چھانٹی فعال کرنے کے لیے کلاؤڈ یا لوکل سیٹ اپ مکمل کریں۔"
 }

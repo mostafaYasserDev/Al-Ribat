@@ -8,6 +8,8 @@ import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/ai_assistant/application/ai_providers.dart';
+import 'package:al_ribat/features/ai_assistant/domain/ai_provider_config.dart';
+import 'package:al_ribat/features/ai_assistant/presentation/ai_settings_page.dart';
 import 'package:al_ribat/features/projects/data/project_metadata_service.dart';
 import 'package:al_ribat/features/reflections/presentation/widgets/apple_morph_route.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
@@ -54,7 +56,7 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
   bool _analyzing = false;
   bool _applying = false;
   bool _usedAi = false;
-  bool _fellBackToOffline = false;
+  AiProviderType? _triagedProviderType;
 
   List<(IconData, String, String, Color)> _quickPrompts(
           AppLocalizations l10n) =>
@@ -139,7 +141,6 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
     String raw, {
     String? dumpId,
     bool bulkInbox = false,
-    bool forceOffline = false,
   }) async {
     final l10n = AppLocalizations.of(context);
     final clean = raw.trim();
@@ -159,11 +160,10 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
         groqClient: ref.read(groqClientProvider),
         localClient: ref.read(localLlmClientProvider),
         knownProjects: _knownProjectNames(),
-        forceOffline: forceOffline,
       );
       if (!mounted) return;
       if (result.suggestions.isEmpty) {
-        appSnack(context, l10n.brainDumpTriageUnclearWarning);
+        appSnack(context, l10n.brainDumpAiEmptyMsg);
         return;
       }
       HapticFeedback.selectionClick();
@@ -172,8 +172,42 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
         _activeDumpId = dumpId;
         _bulkInboxMode = bulkInbox;
         _usedAi = result.usedAi;
-        _fellBackToOffline = result.fellBackToOffline;
+        _triagedProviderType = result.providerType;
       });
+    } on SmartTriageException catch (e) {
+      if (!mounted) return;
+      switch (e.code) {
+        case SmartTriageErrorCode.notConfigured:
+          appSnack(
+            context,
+            l10n.brainDumpAiRequiredMsg,
+            actionLabel: l10n.brainDumpAiSetupAction,
+            onAction: () {
+              if (!mounted) return;
+              Navigator.of(context).push(
+                CupertinoPageRoute<void>(
+                  builder: (_) => const AiSettingsPage(),
+                ),
+              );
+            },
+          );
+        case SmartTriageErrorCode.emptyResponse:
+          appSnack(context, l10n.brainDumpAiEmptyMsg);
+        case SmartTriageErrorCode.requestFailed:
+          appSnack(
+            context,
+            l10n.brainDumpAiFailedMsg,
+            actionLabel: l10n.brainDumpAiSetupAction,
+            onAction: () {
+              if (!mounted) return;
+              Navigator.of(context).push(
+                CupertinoPageRoute<void>(
+                  builder: (_) => const AiSettingsPage(),
+                ),
+              );
+            },
+          );
+      }
     } finally {
       if (mounted) setState(() => _analyzing = false);
     }
@@ -601,10 +635,11 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
                             ),
                             child: Text(
                               _usedAi
-                                  ? l10n.brainDumpSourceAi
-                                  : (_fellBackToOffline
-                                      ? l10n.brainDumpSourceFallback
-                                      : l10n.brainDumpSourceLocal),
+                                  ? (_triagedProviderType ==
+                                          AiProviderType.localLlm
+                                      ? l10n.brainDumpTriagedByLocal
+                                      : l10n.brainDumpTriagedByCloud)
+                                  : l10n.brainDumpSourceAi,
                               style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
@@ -744,22 +779,21 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
             relativeTime: _relativeTime(context, inbox[i].createdAt),
             onApprove: () async {
               final item = inbox[i];
-              final suggestions = SmartTriageService.analyzeOffline(
-                item.rawText,
-                knownProjects: _knownProjectNames(),
+              final cleanTitle = item.rawText.trim();
+              if (cleanTitle.isEmpty) return;
+              final suggestion = TriageSuggestion(
+                title: cleanTitle,
+                kind: BrainDumpKind.task,
               );
-              if (suggestions.isEmpty) return;
               await ref.read(brainDumpProvider.notifier).applySuggestions(
-                    suggestions,
-                    removeDumpId: item.id,
-                  );
+                [suggestion],
+                removeDumpId: item.id,
+              );
               HapticFeedback.mediumImpact();
               if (!context.mounted) return;
               appSnack(
                 context,
-                suggestions.length == 1
-                    ? l10n.brainDumpApprovedSingle(suggestions.first.title)
-                    : l10n.brainDumpApprovedCount(suggestions.length),
+                l10n.brainDumpApprovedSingle(suggestion.title),
               );
             },
             onTriage: () => _runSmartTriage(

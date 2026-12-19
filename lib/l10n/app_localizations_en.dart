@@ -5209,4 +5209,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String projectHiddenFromHomeSnack(String name) {
     return '\"$name\" is now hidden from Home';
   }
+
+  @override
+  String get brainDumpAiRequiredMsg =>
+      'Smart Triage requires AI. Set up a Cloud or Local model first.';
+
+  @override
+  String get brainDumpAiSetupAction => 'Set Up AI';
+
+  @override
+  String get brainDumpAiFailedMsg =>
+      'Smart Triage failed via AI. Check your connection or AI settings.';
+
+  @override
+  String get brainDumpAiEmptyMsg =>
+      'AI returned no clear suggestions. Try phrasing your text more clearly.';
+
+  @override
+  String get brainDumpTriagedByCloud => 'Triaged via Cloud (Groq)';
+
+  @override
+  String get brainDumpTriagedByLocal => 'Triaged via Local Model';
+
+  @override
+  String get aiStatusReady => 'Ready to use';
+
+  @override
+  String get aiStatusNeedsSetup => 'Needs setup';
+
+  @override
+  String get aiActiveEngineLabel => 'Active Engine';
+
+  @override
+  String get aiGlobalSettingsHeader => 'General Assistant Settings';
+
+  @override
+  String get aiSmartTriageStatusTitle => 'Smart Triage (Brain Dump)';
+
+  @override
+  String aiSmartTriageStatusReady(String engine) {
+    return 'Connected to: $engine';
+  }
+
+  @override
+  String get aiSmartTriageStatusOff =>
+      'Not ready — finish Cloud or Local setup to enable Smart Triage.';
 }

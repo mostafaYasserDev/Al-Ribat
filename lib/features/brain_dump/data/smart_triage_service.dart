@@ -9,11 +9,25 @@ import 'package:al_ribat/features/ai_assistant/domain/ai_message.dart';
 import 'package:al_ribat/features/ai_assistant/domain/ai_provider_config.dart';
 import '../domain/brain_dump_item.dart';
 
-/// Result of smart triage indicating whether AI succeeded or fell back to offline.
+enum SmartTriageErrorCode {
+  notConfigured,
+  requestFailed,
+  emptyResponse,
+}
+
+class SmartTriageException implements Exception {
+  const SmartTriageException(this.code);
+  final SmartTriageErrorCode code;
+
+  @override
+  String toString() => 'SmartTriageException(${code.name})';
+}
+
+/// Result of AI-only smart triage.
 typedef TriageResult = ({
   List<TriageSuggestion> suggestions,
   bool usedAi,
-  bool fellBackToOffline,
+  AiProviderType providerType,
 });
 
 /// Fast offline Arabic analyzer + optional RibatAI deep triage that turns messy
@@ -223,22 +237,19 @@ abstract final class SmartTriageService {
         .toList();
   }
 
-  /// Automatically uses AI when configured (with an 8-second timeout) and
-  /// transparently falls back to offline analysis on error, timeout, or offline mode.
+  /// Runs smart triage strictly using the configured AI provider (Cloud Groq
+  /// or on-device local LLM). Throws [SmartTriageException] when AI is not
+  /// configured, fails, times out, or returns an empty response — never falls
+  /// back silently to heuristic offline guessing.
   static Future<TriageResult> analyzeSmart({
     required String rawText,
     required AiProviderConfig config,
     required GroqClient groqClient,
     required LocalLlmClient localClient,
     List<String> knownProjects = const [],
-    bool forceOffline = false,
   }) async {
-    if (forceOffline || !config.isConfigured) {
-      return (
-        suggestions: analyzeOffline(rawText, knownProjects: knownProjects),
-        usedAi: false,
-        fellBackToOffline: false,
-      );
+    if (!config.isConfigured) {
+      throw const SmartTriageException(SmartTriageErrorCode.notConfigured);
     }
 
     try {
@@ -248,24 +259,23 @@ abstract final class SmartTriageService {
         groqClient: groqClient,
         localClient: localClient,
         knownProjects: knownProjects,
-      ).timeout(const Duration(seconds: 8));
+      ).timeout(const Duration(seconds: 20));
 
-      if (aiSuggestions.isNotEmpty) {
-        return (
-          suggestions: aiSuggestions,
-          usedAi: true,
-          fellBackToOffline: false,
-        );
+      if (aiSuggestions.isEmpty) {
+        throw const SmartTriageException(SmartTriageErrorCode.emptyResponse);
       }
-    } catch (e, st) {
-      reportError('SmartTriageService.analyzeSmart.fallback', e, st);
-    }
 
-    return (
-      suggestions: analyzeOffline(rawText, knownProjects: knownProjects),
-      usedAi: false,
-      fellBackToOffline: true,
-    );
+      return (
+        suggestions: aiSuggestions,
+        usedAi: true,
+        providerType: config.type,
+      );
+    } on SmartTriageException {
+      rethrow;
+    } catch (e, st) {
+      reportError('SmartTriageService.analyzeSmart.failed', e, st);
+      throw const SmartTriageException(SmartTriageErrorCode.requestFailed);
+    }
   }
 
   static Future<List<TriageSuggestion>> _tryAnalyzeWithAi({

@@ -2443,5 +2443,25 @@
         "type": "String"
       }
     }
-  }
+  },
+  "brainDumpAiRequiredMsg": "الفرز الذكي يعمل بالذكاء الاصطناعي فقط. أعدّ نموذجاً سحابياً أو محلياً أولاً.",
+  "brainDumpAiSetupAction": "إعداد الذكاء",
+  "brainDumpAiFailedMsg": "تعذّر إتمام الفرز الذكي عبر الذكاء الاصطناعي، تحقق من الاتصال أو الإعدادات.",
+  "brainDumpAiEmptyMsg": "لم يُرجع الذكاء الاصطناعي اقتراحات واضحة. حاول صياغة النص بشكل أوضح.",
+  "brainDumpTriagedByCloud": "تم الفرز عبر السحابي (Groq)",
+  "brainDumpTriagedByLocal": "تم الفرز عبر النموذج المحلي",
+  "aiStatusReady": "جاهز للاستخدام",
+  "aiStatusNeedsSetup": "يحتاج إعداداً",
+  "aiActiveEngineLabel": "المحرك النشط حالياً",
+  "aiGlobalSettingsHeader": "إعدادات عامة للمساعد",
+  "aiSmartTriageStatusTitle": "الفرز الذكي (التفريغ الذهني)",
+  "aiSmartTriageStatusReady": "مربوط الآن بالمحرك: {engine}",
+  "@aiSmartTriageStatusReady": {
+    "placeholders": {
+      "engine": {
+        "type": "String"
+      }
+    }
+  },
+  "aiSmartTriageStatusOff": "غير جاهز — أكمل إعداد السحابي أو المحلي لتفعيل الفرز الذكي."
 }

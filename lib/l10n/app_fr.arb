@@ -1542,5 +1542,18 @@
   "projectShowOnHomeLabel": "Afficher sur l'accueil",
   "projectHideFromHomeLabel": "Masquer de l'accueil",
   "projectShownOnHomeSnack": "« {name} » apparaîtra désormais sur l'accueil",
-  "projectHiddenFromHomeSnack": "« {name} » est désormais masqué de l'accueil"
+  "projectHiddenFromHomeSnack": "« {name} » est désormais masqué de l'accueil",
+  "brainDumpAiRequiredMsg": "Le tri intelligent nécessite l'IA. Configurez d'abord un modèle cloud ou local.",
+  "brainDumpAiSetupAction": "Configurer l'IA",
+  "brainDumpAiFailedMsg": "Le tri intelligent via l'IA a échoué. Vérifiez votre connexion ou les paramètres IA.",
+  "brainDumpAiEmptyMsg": "L'IA n'a renvoyé aucune suggestion claire. Essayez de reformuler votre texte.",
+  "brainDumpTriagedByCloud": "Trié via le cloud (Groq)",
+  "brainDumpTriagedByLocal": "Trié via le modèle local",
+  "aiStatusReady": "Prêt à l'emploi",
+  "aiStatusNeedsSetup": "Configuration requise",
+  "aiActiveEngineLabel": "Moteur actif",
+  "aiGlobalSettingsHeader": "Paramètres généraux de l'assistant",
+  "aiSmartTriageStatusTitle": "Tri intelligent (Décharge mentale)",
+  "aiSmartTriageStatusReady": "Connecté à : {engine}",
+  "aiSmartTriageStatusOff": "Non prêt — configurez le cloud ou le modèle local pour activer le tri intelligent."
 }

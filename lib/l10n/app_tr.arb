@@ -1542,5 +1542,18 @@
   "projectShowOnHomeLabel": "Ana Sayfada Göster",
   "projectHideFromHomeLabel": "Ana Sayfadan Gizle",
   "projectShownOnHomeSnack": "\"{name}\" artık ana sayfada görünecek",
-  "projectHiddenFromHomeSnack": "\"{name}\" artık ana sayfadan gizlendi"
+  "projectHiddenFromHomeSnack": "\"{name}\" artık ana sayfadan gizlendi",
+  "brainDumpAiRequiredMsg": "Akıllı Ayıklama yapay zeka gerektirir. Önce bir Bulut veya Yerel model kurun.",
+  "brainDumpAiSetupAction": "AI Kur",
+  "brainDumpAiFailedMsg": "AI üzerinden Akıllı Ayıklama başarısız oldu. Bağlantınızı veya AI ayarlarını kontrol edin.",
+  "brainDumpAiEmptyMsg": "AI net bir öneri döndürmedi. Metninizi daha açık ifade etmeyi deneyin.",
+  "brainDumpTriagedByCloud": "Bulut (Groq) ile ayıklandı",
+  "brainDumpTriagedByLocal": "Yerel Model ile ayıklandı",
+  "aiStatusReady": "Kullanıma hazır",
+  "aiStatusNeedsSetup": "Kurulum gerekli",
+  "aiActiveEngineLabel": "Etkin Motor",
+  "aiGlobalSettingsHeader": "Genel Asistan Ayarları",
+  "aiSmartTriageStatusTitle": "Akıllı Ayıklama (Zihin Dökümü)",
+  "aiSmartTriageStatusReady": "Bağlı motor: {engine}",
+  "aiSmartTriageStatusOff": "Hazır değil — Akıllı Ayıklamayı etkinleştirmek için Bulut veya Yerel kurulumu tamamlayın."
 }

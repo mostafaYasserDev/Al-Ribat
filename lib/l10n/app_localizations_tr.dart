@@ -5213,4 +5213,49 @@ class AppLocalizationsTr extends AppLocalizations {
   String projectHiddenFromHomeSnack(String name) {
     return '\"$name\" artık ana sayfadan gizlendi';
   }
+
+  @override
+  String get brainDumpAiRequiredMsg =>
+      'Akıllı Ayıklama yapay zeka gerektirir. Önce bir Bulut veya Yerel model kurun.';
+
+  @override
+  String get brainDumpAiSetupAction => 'AI Kur';
+
+  @override
+  String get brainDumpAiFailedMsg =>
+      'AI üzerinden Akıllı Ayıklama başarısız oldu. Bağlantınızı veya AI ayarlarını kontrol edin.';
+
+  @override
+  String get brainDumpAiEmptyMsg =>
+      'AI net bir öneri döndürmedi. Metninizi daha açık ifade etmeyi deneyin.';
+
+  @override
+  String get brainDumpTriagedByCloud => 'Bulut (Groq) ile ayıklandı';
+
+  @override
+  String get brainDumpTriagedByLocal => 'Yerel Model ile ayıklandı';
+
+  @override
+  String get aiStatusReady => 'Kullanıma hazır';
+
+  @override
+  String get aiStatusNeedsSetup => 'Kurulum gerekli';
+
+  @override
+  String get aiActiveEngineLabel => 'Etkin Motor';
+
+  @override
+  String get aiGlobalSettingsHeader => 'Genel Asistan Ayarları';
+
+  @override
+  String get aiSmartTriageStatusTitle => 'Akıllı Ayıklama (Zihin Dökümü)';
+
+  @override
+  String aiSmartTriageStatusReady(String engine) {
+    return 'Bağlı motor: $engine';
+  }
+
+  @override
+  String get aiSmartTriageStatusOff =>
+      'Hazır değil — Akıllı Ayıklamayı etkinleştirmek için Bulut veya Yerel kurulumu tamamlayın.';
 }

@@ -1542,5 +1542,18 @@
   "projectShowOnHomeLabel": "Show on Home",
   "projectHideFromHomeLabel": "Hide from Home",
   "projectShownOnHomeSnack": "\"{name}\" will now appear on Home",
-  "projectHiddenFromHomeSnack": "\"{name}\" is now hidden from Home"
+  "projectHiddenFromHomeSnack": "\"{name}\" is now hidden from Home",
+  "brainDumpAiRequiredMsg": "Smart Triage requires AI. Set up a Cloud or Local model first.",
+  "brainDumpAiSetupAction": "Set Up AI",
+  "brainDumpAiFailedMsg": "Smart Triage failed via AI. Check your connection or AI settings.",
+  "brainDumpAiEmptyMsg": "AI returned no clear suggestions. Try phrasing your text more clearly.",
+  "brainDumpTriagedByCloud": "Triaged via Cloud (Groq)",
+  "brainDumpTriagedByLocal": "Triaged via Local Model",
+  "aiStatusReady": "Ready to use",
+  "aiStatusNeedsSetup": "Needs setup",
+  "aiActiveEngineLabel": "Active Engine",
+  "aiGlobalSettingsHeader": "General Assistant Settings",
+  "aiSmartTriageStatusTitle": "Smart Triage (Brain Dump)",
+  "aiSmartTriageStatusReady": "Connected to: {engine}",
+  "aiSmartTriageStatusOff": "Not ready — finish Cloud or Local setup to enable Smart Triage."
 }

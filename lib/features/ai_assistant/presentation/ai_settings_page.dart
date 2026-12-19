@@ -19,7 +19,6 @@ class AiSettingsPage extends ConsumerStatefulWidget {
 
 class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
   late final TextEditingController _keyController;
-  late AiProviderType _permissionTab;
   bool _obscureKey = true;
   bool _savedFeedback = false;
 
@@ -28,7 +27,6 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
     super.initState();
     final config = ref.read(aiConfigProvider);
     _keyController = TextEditingController(text: config.groqApiKey ?? '');
-    _permissionTab = config.type;
   }
 
   @override
@@ -62,11 +60,14 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
   @override
   Widget build(BuildContext context) {
     final config = ref.watch(aiConfigProvider);
-    final perms = _permissionTab == AiProviderType.localLlm
+    final isLocal = config.type == AiProviderType.localLlm;
+    final engineAccent =
+        isLocal ? const Color(0xFF00A86B) : const Color(0xFF007AFF);
+    final perms = isLocal
         ? ref.watch(aiLocalPermissionsProvider)
         : ref.watch(aiCloudPermissionsProvider);
     Future<void> savePerms(dynamic next) {
-      return _permissionTab == AiProviderType.localLlm
+      return isLocal
           ? ref
               .read(aiLocalPermissionsProvider.notifier)
               .updatePermissions(next)
@@ -78,6 +79,8 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final activeEngineName =
+        isLocal ? l10n.aiProviderLocalLabel : l10n.aiProviderCloudLabel;
 
     return Scaffold(
       body: CustomScrollView(
@@ -92,6 +95,60 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                const SizedBox(height: 8),
+                // Active engine status card
+                SettingsGroupCard(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Row(
+                        children: [
+                          SettingsIconBadge(
+                            icon: isLocal
+                                ? Icons.smartphone_rounded
+                                : Icons.cloud_rounded,
+                            color: engineAccent,
+                            size: 42,
+                            iconSize: 22,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  l10n.aiActiveEngineLabel,
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: colorScheme.onSurface
+                                        .withValues(alpha: 0.56),
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  activeEngineName,
+                                  style: theme.textTheme.titleSmall?.copyWith(
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          SettingsStatusPill(
+                            label: config.isConfigured
+                                ? l10n.aiStatusReady
+                                : l10n.aiStatusNeedsSetup,
+                            color: config.isConfigured
+                                ? const Color(0xFF34C759)
+                                : const Color(0xFFFF9500),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+
+                // Single unified engine switcher (controls both setup & permissions)
                 SettingsSectionHeader(title: l10n.aiProviderSectionTitle),
                 SettingsGroupCard(
                   dividerIndent: 16,
@@ -125,6 +182,8 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                     ),
                   ],
                 ),
+
+                // Engine-specific setup section (completely separated!)
                 AnimatedSwitcher(
                   duration: const Duration(milliseconds: 240),
                   child: config.type == AiProviderType.groqCloud
@@ -136,39 +195,15 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                           config,
                         ),
                 ),
-                SettingsSectionHeader(title: l10n.aiPermissionsSectionTitle),
+
+                // Engine-specific permissions (NO duplicate segmented control!)
+                SettingsSectionHeader(
+                  title: isLocal
+                      ? '${l10n.aiPermissionsSectionTitle} — ${l10n.aiPermissionsLocalTab}'
+                      : '${l10n.aiPermissionsSectionTitle} — ${l10n.aiPermissionsCloudTab}',
+                ),
                 SettingsGroupCard(
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
-                      child: AnimatedSegmentedControl<AiProviderType>(
-                        options: [
-                          SegmentOption(
-                            value: AiProviderType.groqCloud,
-                            label: l10n.aiPermissionsCloudTab,
-                            icon: Icons.cloud_outlined,
-                          ),
-                          SegmentOption(
-                            value: AiProviderType.localLlm,
-                            label: l10n.aiPermissionsLocalTab,
-                            icon: Icons.smartphone_rounded,
-                          ),
-                        ],
-                        selected: _permissionTab,
-                        onChanged: (t) => setState(() => _permissionTab = t),
-                      ),
-                    ),
-                    SettingsSwitchTile(
-                      icon: Icons.notifications_active_outlined,
-                      iconColor: const Color(0xFFFF9500),
-                      title: l10n.aiPermProactiveAlertsTitle,
-                      subtitle: l10n.aiPermProactiveAlertsSubtitle,
-                      value: config.proactiveAlertsEnabled,
-                      onChanged: (v) =>
-                          ref.read(aiConfigProvider.notifier).updateConfig(
-                                config.copyWith(proactiveAlertsEnabled: v),
-                              ),
-                    ),
                     SettingsSwitchTile(
                       icon: Icons.task_alt_rounded,
                       iconColor: const Color(0xFF34C759),
@@ -239,6 +274,69 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                 SettingsSectionFooter(
                   text: l10n.aiPermissionsFooter,
                 ),
+
+                // Dedicated Global Assistant Settings section
+                SettingsSectionHeader(title: l10n.aiGlobalSettingsHeader),
+                SettingsGroupCard(
+                  children: [
+                    SettingsSwitchTile(
+                      icon: Icons.notifications_active_outlined,
+                      iconColor: const Color(0xFFFF9500),
+                      title: l10n.aiPermProactiveAlertsTitle,
+                      subtitle: l10n.aiPermProactiveAlertsSubtitle,
+                      value: config.proactiveAlertsEnabled,
+                      onChanged: (v) =>
+                          ref.read(aiConfigProvider.notifier).updateConfig(
+                                config.copyWith(proactiveAlertsEnabled: v),
+                              ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 12,
+                      ),
+                      child: Row(
+                        children: [
+                          SettingsIconBadge(
+                            icon: Icons.auto_awesome_rounded,
+                            color: config.isConfigured
+                                ? engineAccent
+                                : const Color(0xFFFF9500),
+                            size: 36,
+                            iconSize: 19,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  l10n.aiSmartTriageStatusTitle,
+                                  style: theme.textTheme.bodyMedium?.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  config.isConfigured
+                                      ? l10n.aiSmartTriageStatusReady(
+                                          activeEngineName,
+                                        )
+                                      : l10n.aiSmartTriageStatusOff,
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: colorScheme.onSurface
+                                        .withValues(alpha: 0.62),
+                                    height: 1.35,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 36),
               ],
             ),
@@ -267,22 +365,40 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  TextField(
-                    controller: _keyController,
-                    obscureText: _obscureKey,
-                    textDirection: TextDirection.ltr,
-                    decoration: InputDecoration(
-                      labelText: l10n.aiGroqApiKeyLabel,
-                      hintText: 'gsk_...',
-                      prefixIcon: const Icon(Icons.key_rounded, size: 19),
-                      suffixIcon: IconButton(
-                        onPressed: () =>
-                            setState(() => _obscureKey = !_obscureKey),
-                        icon: Icon(
-                          _obscureKey
-                              ? Icons.visibility_outlined
-                              : Icons.visibility_off_outlined,
-                          size: 19,
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colorScheme.surfaceContainerHighest
+                          .withValues(alpha: 0.45),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: TextField(
+                      controller: _keyController,
+                      obscureText: _obscureKey,
+                      textDirection: TextDirection.ltr,
+                      decoration: InputDecoration(
+                        labelText: l10n.aiGroqApiKeyLabel,
+                        hintText: 'gsk_...',
+                        filled: false,
+                        fillColor: Colors.transparent,
+                        hoverColor: Colors.transparent,
+                        focusColor: Colors.transparent,
+                        border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        prefixIcon: const Icon(Icons.key_rounded, size: 19),
+                        suffixIcon: IconButton(
+                          onPressed: () =>
+                              setState(() => _obscureKey = !_obscureKey),
+                          icon: Icon(
+                            _obscureKey
+                                ? Icons.visibility_outlined
+                                : Icons.visibility_off_outlined,
+                            size: 19,
+                          ),
                         ),
                       ),
                     ),

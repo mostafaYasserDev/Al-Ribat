@@ -5243,4 +5243,49 @@ class AppLocalizationsFr extends AppLocalizations {
   String projectHiddenFromHomeSnack(String name) {
     return '« $name » est désormais masqué de l\'accueil';
   }
+
+  @override
+  String get brainDumpAiRequiredMsg =>
+      'Le tri intelligent nécessite l\'IA. Configurez d\'abord un modèle cloud ou local.';
+
+  @override
+  String get brainDumpAiSetupAction => 'Configurer l\'IA';
+
+  @override
+  String get brainDumpAiFailedMsg =>
+      'Le tri intelligent via l\'IA a échoué. Vérifiez votre connexion ou les paramètres IA.';
+
+  @override
+  String get brainDumpAiEmptyMsg =>
+      'L\'IA n\'a renvoyé aucune suggestion claire. Essayez de reformuler votre texte.';
+
+  @override
+  String get brainDumpTriagedByCloud => 'Trié via le cloud (Groq)';
+
+  @override
+  String get brainDumpTriagedByLocal => 'Trié via le modèle local';
+
+  @override
+  String get aiStatusReady => 'Prêt à l\'emploi';
+
+  @override
+  String get aiStatusNeedsSetup => 'Configuration requise';
+
+  @override
+  String get aiActiveEngineLabel => 'Moteur actif';
+
+  @override
+  String get aiGlobalSettingsHeader => 'Paramètres généraux de l\'assistant';
+
+  @override
+  String get aiSmartTriageStatusTitle => 'Tri intelligent (Décharge mentale)';
+
+  @override
+  String aiSmartTriageStatusReady(String engine) {
+    return 'Connecté à : $engine';
+  }
+
+  @override
+  String get aiSmartTriageStatusOff =>
+      'Non prêt — configurez le cloud ou le modèle local pour activer le tri intelligent.';
 }

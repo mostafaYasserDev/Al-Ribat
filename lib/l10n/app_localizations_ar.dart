@@ -5161,4 +5161,49 @@ class AppLocalizationsAr extends AppLocalizations {
   String projectHiddenFromHomeSnack(String name) {
     return 'تم إخفاء المشروع «$name» من الشاشة الرئيسية';
   }
+
+  @override
+  String get brainDumpAiRequiredMsg =>
+      'الفرز الذكي يعمل بالذكاء الاصطناعي فقط. أعدّ نموذجاً سحابياً أو محلياً أولاً.';
+
+  @override
+  String get brainDumpAiSetupAction => 'إعداد الذكاء';
+
+  @override
+  String get brainDumpAiFailedMsg =>
+      'تعذّر إتمام الفرز الذكي عبر الذكاء الاصطناعي، تحقق من الاتصال أو الإعدادات.';
+
+  @override
+  String get brainDumpAiEmptyMsg =>
+      'لم يُرجع الذكاء الاصطناعي اقتراحات واضحة. حاول صياغة النص بشكل أوضح.';
+
+  @override
+  String get brainDumpTriagedByCloud => 'تم الفرز عبر السحابي (Groq)';
+
+  @override
+  String get brainDumpTriagedByLocal => 'تم الفرز عبر النموذج المحلي';
+
+  @override
+  String get aiStatusReady => 'جاهز للاستخدام';
+
+  @override
+  String get aiStatusNeedsSetup => 'يحتاج إعداداً';
+
+  @override
+  String get aiActiveEngineLabel => 'المحرك النشط حالياً';
+
+  @override
+  String get aiGlobalSettingsHeader => 'إعدادات عامة للمساعد';
+
+  @override
+  String get aiSmartTriageStatusTitle => 'الفرز الذكي (التفريغ الذهني)';
+
+  @override
+  String aiSmartTriageStatusReady(String engine) {
+    return 'مربوط الآن بالمحرك: $engine';
+  }
+
+  @override
+  String get aiSmartTriageStatusOff =>
+      'غير جاهز — أكمل إعداد السحابي أو المحلي لتفعيل الفرز الذكي.';
 }

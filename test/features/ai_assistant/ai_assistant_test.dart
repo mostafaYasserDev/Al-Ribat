@@ -308,7 +308,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('المساعد الذكي'), findsOneWidget);
-    expect(find.text('صلاحيات الوصول للبيانات'), findsOneWidget);
+    expect(find.textContaining('صلاحيات الوصول للبيانات'), findsOneWidget);
     expect(find.byType(AiSettingsPage), findsOneWidget);
   });
 

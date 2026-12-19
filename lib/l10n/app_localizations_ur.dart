@@ -5199,4 +5199,49 @@ class AppLocalizationsUr extends AppLocalizations {
   String projectHiddenFromHomeSnack(String name) {
     return '«$name» اب ہوم اسکرین سے چھپا دیا گیا ہے';
   }
+
+  @override
+  String get brainDumpAiRequiredMsg =>
+      'سمارٹ چھانٹی کے لیے AI درکار ہے۔ پہلے کلاؤڈ یا لوکل ماڈل سیٹ اپ کریں۔';
+
+  @override
+  String get brainDumpAiSetupAction => 'AI سیٹ اپ';
+
+  @override
+  String get brainDumpAiFailedMsg =>
+      'AI کے ذریعے سمارٹ چھانٹی ناکام رہی۔ کنکشن یا AI ترتیبات چیک کریں۔';
+
+  @override
+  String get brainDumpAiEmptyMsg =>
+      'AI نے کوئی واضح تجاویز نہیں دیں۔ اپنا متن مزید واضح لکھ کر کوشش کریں۔';
+
+  @override
+  String get brainDumpTriagedByCloud => 'کلاؤڈ (Groq) کے ذریعے چھانٹا گیا';
+
+  @override
+  String get brainDumpTriagedByLocal => 'لوکل ماڈل کے ذریعے چھانٹا گیا';
+
+  @override
+  String get aiStatusReady => 'استعمال کے لیے تیار';
+
+  @override
+  String get aiStatusNeedsSetup => 'سیٹ اپ درکار ہے';
+
+  @override
+  String get aiActiveEngineLabel => 'فعال انجن';
+
+  @override
+  String get aiGlobalSettingsHeader => 'اسسٹنٹ کی عمومی ترتیبات';
+
+  @override
+  String get aiSmartTriageStatusTitle => 'سمارٹ چھانٹی (برین ڈمپ)';
+
+  @override
+  String aiSmartTriageStatusReady(String engine) {
+    return 'اس انجن سے منسلک: $engine';
+  }
+
+  @override
+  String get aiSmartTriageStatusOff =>
+      'تیار نہیں — سمارٹ چھانٹی فعال کرنے کے لیے کلاؤڈ یا لوکل سیٹ اپ مکمل کریں۔';
 }

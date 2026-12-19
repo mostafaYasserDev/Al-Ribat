@@ -5229,4 +5229,49 @@ class AppLocalizationsId extends AppLocalizations {
   String projectHiddenFromHomeSnack(String name) {
     return '\"$name\" sekarang disembunyikan dari Beranda';
   }
+
+  @override
+  String get brainDumpAiRequiredMsg =>
+      'Pemilahan Cerdas memerlukan AI. Siapkan model Cloud atau Lokal terlebih dahulu.';
+
+  @override
+  String get brainDumpAiSetupAction => 'Atur AI';
+
+  @override
+  String get brainDumpAiFailedMsg =>
+      'Pemilahan Cerdas melalui AI gagal. Periksa koneksi atau pengaturan AI Anda.';
+
+  @override
+  String get brainDumpAiEmptyMsg =>
+      'AI tidak mengembalikan saran yang jelas. Coba rumuskan teks lebih jelas.';
+
+  @override
+  String get brainDumpTriagedByCloud => 'Dipilah via Cloud (Groq)';
+
+  @override
+  String get brainDumpTriagedByLocal => 'Dipilah via Model Lokal';
+
+  @override
+  String get aiStatusReady => 'Siap digunakan';
+
+  @override
+  String get aiStatusNeedsSetup => 'Perlu pengaturan';
+
+  @override
+  String get aiActiveEngineLabel => 'Mesin Aktif';
+
+  @override
+  String get aiGlobalSettingsHeader => 'Pengaturan Umum Asisten';
+
+  @override
+  String get aiSmartTriageStatusTitle => 'Pemilahan Cerdas (Brain Dump)';
+
+  @override
+  String aiSmartTriageStatusReady(String engine) {
+    return 'Terhubung ke: $engine';
+  }
+
+  @override
+  String get aiSmartTriageStatusOff =>
+      'Belum siap — selesaikan pengaturan Cloud atau Lokal untuk mengaktifkan Pemilahan Cerdas.';
 }

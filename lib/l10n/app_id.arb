@@ -1542,5 +1542,18 @@
   "projectShowOnHomeLabel": "Tampilkan di Beranda",
   "projectHideFromHomeLabel": "Sembunyikan dari Beranda",
   "projectShownOnHomeSnack": "\"{name}\" sekarang akan tampil di Beranda",
-  "projectHiddenFromHomeSnack": "\"{name}\" sekarang disembunyikan dari Beranda"
+  "projectHiddenFromHomeSnack": "\"{name}\" sekarang disembunyikan dari Beranda",
+  "brainDumpAiRequiredMsg": "Pemilahan Cerdas memerlukan AI. Siapkan model Cloud atau Lokal terlebih dahulu.",
+  "brainDumpAiSetupAction": "Atur AI",
+  "brainDumpAiFailedMsg": "Pemilahan Cerdas melalui AI gagal. Periksa koneksi atau pengaturan AI Anda.",
+  "brainDumpAiEmptyMsg": "AI tidak mengembalikan saran yang jelas. Coba rumuskan teks lebih jelas.",
+  "brainDumpTriagedByCloud": "Dipilah via Cloud (Groq)",
+  "brainDumpTriagedByLocal": "Dipilah via Model Lokal",
+  "aiStatusReady": "Siap digunakan",
+  "aiStatusNeedsSetup": "Perlu pengaturan",
+  "aiActiveEngineLabel": "Mesin Aktif",
+  "aiGlobalSettingsHeader": "Pengaturan Umum Asisten",
+  "aiSmartTriageStatusTitle": "Pemilahan Cerdas (Brain Dump)",
+  "aiSmartTriageStatusReady": "Terhubung ke: {engine}",
+  "aiSmartTriageStatusOff": "Belum siap — selesaikan pengaturan Cloud atau Lokal untuk mengaktifkan Pemilahan Cerdas."
 }

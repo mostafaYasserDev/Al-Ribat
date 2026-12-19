@@ -9364,6 +9364,84 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم إخفاء المشروع «{name}» من الشاشة الرئيسية'**
   String projectHiddenFromHomeSnack(String name);
+
+  /// No description provided for @brainDumpAiRequiredMsg.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفرز الذكي يعمل بالذكاء الاصطناعي فقط. أعدّ نموذجاً سحابياً أو محلياً أولاً.'**
+  String get brainDumpAiRequiredMsg;
+
+  /// No description provided for @brainDumpAiSetupAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعداد الذكاء'**
+  String get brainDumpAiSetupAction;
+
+  /// No description provided for @brainDumpAiFailedMsg.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر إتمام الفرز الذكي عبر الذكاء الاصطناعي، تحقق من الاتصال أو الإعدادات.'**
+  String get brainDumpAiFailedMsg;
+
+  /// No description provided for @brainDumpAiEmptyMsg.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُرجع الذكاء الاصطناعي اقتراحات واضحة. حاول صياغة النص بشكل أوضح.'**
+  String get brainDumpAiEmptyMsg;
+
+  /// No description provided for @brainDumpTriagedByCloud.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الفرز عبر السحابي (Groq)'**
+  String get brainDumpTriagedByCloud;
+
+  /// No description provided for @brainDumpTriagedByLocal.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الفرز عبر النموذج المحلي'**
+  String get brainDumpTriagedByLocal;
+
+  /// No description provided for @aiStatusReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاهز للاستخدام'**
+  String get aiStatusReady;
+
+  /// No description provided for @aiStatusNeedsSetup.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتاج إعداداً'**
+  String get aiStatusNeedsSetup;
+
+  /// No description provided for @aiActiveEngineLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحرك النشط حالياً'**
+  String get aiActiveEngineLabel;
+
+  /// No description provided for @aiGlobalSettingsHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات عامة للمساعد'**
+  String get aiGlobalSettingsHeader;
+
+  /// No description provided for @aiSmartTriageStatusTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفرز الذكي (التفريغ الذهني)'**
+  String get aiSmartTriageStatusTitle;
+
+  /// No description provided for @aiSmartTriageStatusReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'مربوط الآن بالمحرك: {engine}'**
+  String aiSmartTriageStatusReady(String engine);
+
+  /// No description provided for @aiSmartTriageStatusOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير جاهز — أكمل إعداد السحابي أو المحلي لتفعيل الفرز الذكي.'**
+  String get aiSmartTriageStatusOff;
 }
 
 class _AppLocalizationsDelegate
