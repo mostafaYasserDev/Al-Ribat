@@ -15,7 +15,6 @@ import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
-import 'hourly_ribat_capsules.dart';
 
 String localizedPrayerName(AppLocalizations l10n, PrayerPhase phase) =>
     switch (phase) {
@@ -246,11 +245,12 @@ class HomePrayerHeroCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-            HourlyRibatCapsules(
-              totalDuration: nextPrayer.time.difference(currentPrayer.time),
+            _CleanProgressBar(
               progress: progress,
-              accentColor: light ? colorScheme.primary : colorScheme.secondary,
-              light: light,
+              color: light ? colorScheme.primary : colorScheme.secondary,
+              trackColor: light
+                  ? colorScheme.primary.withValues(alpha: 0.12)
+                  : Colors.white24,
             ),
             const SizedBox(height: 12),
             _SlidingPrayerDock(
@@ -747,5 +747,184 @@ class _PulseDotState extends State<_PulseDot>
       },
       child: dot,
     );
+  }
+}
+
+/// Clean continuous rounded capsule progress bar (6px) with a soft gradient
+/// fill and whisper-light shimmer contained inside the filled portion.
+class _CleanProgressBar extends StatefulWidget {
+  const _CleanProgressBar({
+    required this.progress,
+    required this.color,
+    required this.trackColor,
+  });
+
+  final double progress;
+  final Color color;
+  final Color trackColor;
+
+  @override
+  State<_CleanProgressBar> createState() => _CleanProgressBarState();
+}
+
+class _CleanProgressBarState extends State<_CleanProgressBar>
+    with SingleTickerProviderStateMixin {
+  AnimationController? _shimmer;
+
+  @override
+  void initState() {
+    super.initState();
+    _sync(listenDisabled: false);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _sync(listenDisabled: true);
+  }
+
+  void _sync({required bool listenDisabled}) {
+    final disabled = listenDisabled && MediaQuery.disableAnimationsOf(context);
+    if (!disabled) {
+      _shimmer ??= AnimationController(
+        vsync: this,
+        duration: const Duration(milliseconds: 3600),
+      );
+      if (!_shimmer!.isAnimating) {
+        _shimmer!.repeat();
+      }
+    } else {
+      _shimmer?.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _shimmer?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final disabled = MediaQuery.disableAnimationsOf(context);
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    return RepaintBoundary(
+      child: TweenAnimationBuilder<double>(
+        tween: Tween<double>(begin: 0.0, end: widget.progress.clamp(0.0, 1.0)),
+        duration: const Duration(milliseconds: 650),
+        curve: Curves.easeOutCubic,
+        builder: (_, val, __) {
+          if (disabled || _shimmer == null) {
+            return SizedBox(
+              height: 6,
+              width: double.infinity,
+              child: CustomPaint(
+                painter: _CleanProgressPainter(
+                  progress: val,
+                  color: widget.color,
+                  trackColor: widget.trackColor,
+                  shimmerPhase: -1.0,
+                  isRtl: isRtl,
+                ),
+              ),
+            );
+          }
+          return AnimatedBuilder(
+            animation: _shimmer!,
+            builder: (_, __) => SizedBox(
+              height: 6,
+              width: double.infinity,
+              child: CustomPaint(
+                painter: _CleanProgressPainter(
+                  progress: val,
+                  color: widget.color,
+                  trackColor: widget.trackColor,
+                  shimmerPhase: _shimmer!.value,
+                  isRtl: isRtl,
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _CleanProgressPainter extends CustomPainter {
+  const _CleanProgressPainter({
+    required this.progress,
+    required this.color,
+    required this.trackColor,
+    required this.shimmerPhase,
+    required this.isRtl,
+  });
+
+  final double progress;
+  final Color color;
+  final Color trackColor;
+  final double shimmerPhase;
+  final bool isRtl;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const barHeight = 6.0;
+    final top = (size.height - barHeight) / 2;
+    const radius = Radius.circular(barHeight / 2);
+
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(0, top, size.width, barHeight),
+        radius,
+      ),
+      Paint()..color = trackColor,
+    );
+
+    final fillW = (size.width * progress).clamp(0.0, size.width);
+    if (fillW <= 1.0) return;
+
+    final startX = isRtl ? (size.width - fillW) : 0.0;
+    final fillRect = Rect.fromLTWH(startX, top, fillW, barHeight);
+    final fillRRect = RRect.fromRectAndRadius(fillRect, radius);
+
+    canvas.drawRRect(
+      fillRRect,
+      Paint()
+        ..shader = LinearGradient(
+          colors: isRtl
+              ? [color, color.withValues(alpha: 0.78)]
+              : [color.withValues(alpha: 0.78), color],
+        ).createShader(fillRect),
+    );
+
+    if (shimmerPhase >= 0.0 && fillW > 20) {
+      final sweepPos = isRtl
+          ? startX + fillW - (shimmerPhase * (fillW + 48)) + 24
+          : (shimmerPhase * (fillW + 48)) - 24;
+      final shimmerRect = Rect.fromLTWH(sweepPos - 24, top, 48, barHeight);
+      canvas.save();
+      canvas.clipRRect(fillRRect);
+      canvas.drawRect(
+        shimmerRect,
+        Paint()
+          ..shader = LinearGradient(
+            colors: [
+              Colors.white.withValues(alpha: 0.0),
+              Colors.white.withValues(alpha: 0.36),
+              Colors.white.withValues(alpha: 0.0),
+            ],
+          ).createShader(shimmerRect),
+      );
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _CleanProgressPainter oldDelegate) {
+    return oldDelegate.progress != progress ||
+        oldDelegate.color != color ||
+        oldDelegate.trackColor != trackColor ||
+        oldDelegate.shimmerPhase != shimmerPhase ||
+        oldDelegate.isRtl != isRtl;
   }
 }
