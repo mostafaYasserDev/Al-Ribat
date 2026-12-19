@@ -1,3 +1,4 @@
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -151,7 +152,7 @@ class ModelDownloadManager {
           status: ModelDownloadStatus.error,
           receivedBytes: existingBytes,
           totalBytes: defaultTotal,
-          errorMessage: 'تعذر تنزيل النموذج (رمز ${activeRes.statusCode}).',
+          errorMessage: ActiveL10n.current.aiErrDlStatus(activeRes.statusCode),
         );
         return;
       }
@@ -224,17 +225,16 @@ class ModelDownloadManager {
           status: ModelDownloadStatus.paused,
           receivedBytes: received,
           totalBytes: total,
-          errorMessage: 'توقف التنزيل قبل اكتمال الملف. يمكنك الإكمال لاحقاً.',
+          errorMessage: ActiveL10n.current.aiErrDlInterrupted,
         );
         return;
       }
 
       if (!await isValidGgufFile(partFile, spec)) {
         if (await partFile.exists()) await partFile.delete();
-        yield const ModelDownloadProgress(
+        yield ModelDownloadProgress(
           status: ModelDownloadStatus.error,
-          errorMessage:
-              'الملف المنزّل تالف أو غير مكتمل (صيغة GGUF غير صالحة).',
+          errorMessage: ActiveL10n.current.aiErrDlCorrupt,
         );
         return;
       }
@@ -251,9 +251,9 @@ class ModelDownloadManager {
         filePath: targetFile.path,
       );
     } on SocketException {
-      yield const ModelDownloadProgress(
+      yield ModelDownloadProgress(
         status: ModelDownloadStatus.error,
-        errorMessage: 'لا يوجد اتصال بالإنترنت لإكمال التنزيل.',
+        errorMessage: ActiveL10n.current.aiErrDlNoInternet,
       );
     } catch (e) {
       final failure = AppFailure.from(e);

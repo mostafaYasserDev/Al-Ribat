@@ -1,3 +1,4 @@
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -45,7 +46,7 @@ class GroqClient {
   }) async* {
     final trimmedKey = apiKey.trim();
     if (trimmedKey.isEmpty) {
-      throw const ValidationFailure('يرجى إدخال مفتاح Groq API أولاً.');
+      throw ValidationFailure(ActiveL10n.current.aiErrMissingGroqKey);
     }
 
     final client = _httpClient ?? HttpClient();
@@ -72,23 +73,23 @@ class GroqClient {
       final res = await req.close();
 
       if (res.statusCode == 401 || res.statusCode == 403) {
-        throw const ValidationFailure(
-          'مفتاح Groq غير صالح أو منتهي الصلاحية. تحقق منه في الإعدادات.',
+        throw ValidationFailure(
+          ActiveL10n.current.aiErrInvalidGroqKey,
         );
       }
       if (res.statusCode == 429) {
-        throw const ValidationFailure(
-          'تم تجاوز حد الطلبات المؤقت على Groq. انتظر قليلاً ثم أعد المحاولة.',
+        throw ValidationFailure(
+          ActiveL10n.current.aiErrGroqRateLimit,
         );
       }
       if (res.statusCode == 404) {
-        throw const ValidationFailure(
-          'النموذج المختار غير متاح حالياً على Groq (404). جرّب نموذجاً آخر من الإعدادات.',
+        throw ValidationFailure(
+          ActiveL10n.current.aiErrGroqModelUnavailable,
         );
       }
       if (res.statusCode < 200 || res.statusCode >= 300) {
         throw UnknownFailure(
-          fallback: 'تعذر الاتصال بخدمة Groq (رمز ${res.statusCode}).',
+          fallback: ActiveL10n.current.aiErrGroqStatus(res.statusCode),
         );
       }
 
@@ -119,11 +120,11 @@ class GroqClient {
       rethrow;
     } on SocketException {
       throw UnknownFailure(
-        fallback: 'لا يوجد اتصال بالإنترنت. تحقق من الشبكة ثم أعد المحاولة.',
+        fallback: ActiveL10n.current.aiErrNoInternetRetry,
       );
     } on TimeoutException {
       throw UnknownFailure(
-        fallback: 'انتهت مهلة الاتصال بخدمة Groq. حاول مجدداً.',
+        fallback: ActiveL10n.current.aiErrGroqTimeout,
       );
     } catch (e) {
       throw AppFailure.from(e);

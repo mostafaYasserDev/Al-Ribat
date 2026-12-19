@@ -56,11 +56,18 @@ lib/
 
 After creating or modifying code, verify with:
 ```bash
+python3 tool/l10n_audit.py --strict
 dart format lib test
 flutter analyze --no-pub
 flutter test --no-pub
 ```
 Zero analyzer errors or warnings allowed. All tests must pass before completing any task.
+
+### Localization Workflow (Single Source of Truth = `app_ar.arb`)
+- Never hardcode user-facing Arabic strings in `lib/`.
+- When adding or changing UI copy, add the key to `lib/l10n/app_ar.arb` first, then run `python3 tool/l10n_sync.py --export-missing /tmp/missing.json`, translate naturally across all 5 target locales (`en`, `id`, `tr`, `fr`, `ur`) respecting Islamic terminology (never literal machine translation), and import via `python3 tool/l10n_sync.py --import-json /tmp/translated.json` (which runs `flutter gen-l10n`).
+- For code without `BuildContext` (services, notifications, `AppFailure`), use `ActiveL10n.current`.
+- Verify `python3 tool/l10n_audit.py` reports `ARB parity: OK (6 locales synchronized)` before committing.
 
 ---
 

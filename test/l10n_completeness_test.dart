@@ -81,6 +81,15 @@ const List<String> _zeroHardcodedArabicFiles = [
   'lib/services/notification_service.dart',
   'lib/features/stats/application/stats_helpers.dart',
   'lib/features/stats/application/scoped_stats.dart',
+  'lib/core/utils/hijri_date.dart',
+  'lib/services/motivation_quotes.dart',
+  'lib/features/ai_assistant/domain/ai_local_model_spec.dart',
+  'lib/features/ai_assistant/application/ai_proactive_engine.dart',
+  'lib/features/ai_assistant/data/groq_client.dart',
+  'lib/features/ai_assistant/data/local_llm_client.dart',
+  'lib/features/ai_assistant/data/model_download_manager.dart',
+  'lib/features/focus/domain/focus_time_formatter.dart',
+  'lib/features/focus/domain/active_focus_state.dart',
 ];
 
 void main() {

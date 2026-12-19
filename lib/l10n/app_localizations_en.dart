@@ -500,7 +500,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get focusModeTimer => 'Timer';
 
   @override
-  String get focusModeOpen => 'Open';
+  String get focusModeOpen => 'Open focus';
 
   @override
   String focusModeUntilDesc(String prayer, String time, String remaining) {
@@ -3611,4 +3611,1166 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifFocusEndedChannel => 'Focus Session End';
+
+  @override
+  String get hijriMonth1 => 'Muharram';
+
+  @override
+  String get hijriMonth2 => 'Safar';
+
+  @override
+  String get hijriMonth3 => 'Rabi\' al-Awwal';
+
+  @override
+  String get hijriMonth4 => 'Rabi\' al-Thani';
+
+  @override
+  String get hijriMonth5 => 'Jumada al-Ula';
+
+  @override
+  String get hijriMonth6 => 'Jumada al-Akhirah';
+
+  @override
+  String get hijriMonth7 => 'Rajab';
+
+  @override
+  String get hijriMonth8 => 'Sha\'ban';
+
+  @override
+  String get hijriMonth9 => 'Ramadan';
+
+  @override
+  String get hijriMonth10 => 'Shawwal';
+
+  @override
+  String get hijriMonth11 => 'Dhu al-Qi\'dah';
+
+  @override
+  String get hijriMonth12 => 'Dhu al-Hijjah';
+
+  @override
+  String get hijriYearSuffix => 'AH';
+
+  @override
+  String get quoteActive01 => 'A small step today builds tomorrow\'s habit.';
+
+  @override
+  String get quoteActive02 =>
+      'Steadiness matters more than speed; keep going calmly.';
+
+  @override
+  String get quoteActive03 => 'A sincere intention makes every task lighter.';
+
+  @override
+  String get quoteActive04 =>
+      'Don\'t delay what nourishes your soul even a minute.';
+
+  @override
+  String get quoteActive05 => 'What you steadily sow, you will surely reap.';
+
+  @override
+  String get quoteActive06 => 'May your time be blessed; start now.';
+
+  @override
+  String get quoteActive07 => 'A good habit is a daily gift to yourself.';
+
+  @override
+  String get quoteActive08 =>
+      'Who relies on Allah and puts in the effort never loses.';
+
+  @override
+  String get quoteActive09 => 'Small and consistent beats much and sporadic.';
+
+  @override
+  String get quoteActive10 => 'Consistency creates quiet miracles.';
+
+  @override
+  String get quoteActive11 => 'Act while this moment is still yours.';
+
+  @override
+  String get quoteIdle01 =>
+      'This moment is precious — invest it in something meaningful.';
+
+  @override
+  String get quoteIdle02 =>
+      'Quiet gaps are the best chance to plant a new habit.';
+
+  @override
+  String get quoteIdle03 =>
+      'Don\'t let the day pass unmarked — add a small task now.';
+
+  @override
+  String get quoteIdle04 => 'How about adding one tiny habit to lift your day?';
+
+  @override
+  String get quoteIdle05 => 'Use this calm moment to set one simple goal.';
+
+  @override
+  String get quoteIdle06 => 'Today is a blank page — you decide what fills it.';
+
+  @override
+  String get quoteIdle07 => 'Rest is welcome — just make what follows count.';
+
+  @override
+  String get aiQualityAcceptable => 'Acceptable';
+
+  @override
+  String get aiQualityGood => 'Good';
+
+  @override
+  String get aiQualityExcellent => 'Excellent';
+
+  @override
+  String get aiModelBadgeLight => 'Light';
+
+  @override
+  String get aiModelDescLight =>
+      'Fastest lightweight model, suitable for most phones.';
+
+  @override
+  String get aiModelBadgeBalanced => 'Balanced';
+
+  @override
+  String get aiModelDescBalanced =>
+      'Great balance between speed and language quality.';
+
+  @override
+  String get aiModelBadgeSmart => 'Smart';
+
+  @override
+  String get aiModelDescSmart =>
+      'Deeper reasoning for planning & discussion; needs more RAM.';
+
+  @override
+  String get aiModelSpeedFast => 'Fast';
+
+  @override
+  String get aiModelSpeedMedium => 'Medium';
+
+  @override
+  String aiAlertBusyTitle(String label) {
+    return 'Packed schedule $label';
+  }
+
+  @override
+  String aiAlertBusyBody(int count, int minutes) {
+    return 'You have $count tasks in ~$minutes minutes. Want to rebalance them?';
+  }
+
+  @override
+  String aiAlertBusyPrompt(
+      int count, String label, int minutes, String titles) {
+    return 'I have $count tasks $label ($minutes min only): $titles. Suggest a calmer balance across the other prayers.';
+  }
+
+  @override
+  String aiAlertFullDayTitle(int count) {
+    return 'Busy day ahead ($count tasks)';
+  }
+
+  @override
+  String get aiAlertFullDayBody =>
+      'No tasks completed yet as evening nears. Want to prioritize the essentials?';
+
+  @override
+  String aiAlertFullDayPrompt(int count) {
+    return 'I have $count tasks left today and haven\'t started. Help me prioritize a realistic plan before sleep.';
+  }
+
+  @override
+  String get aiErrMissingGroqKey => 'Please enter your Groq API key first.';
+
+  @override
+  String get aiErrInvalidGroqKey =>
+      'Invalid or expired Groq key. Check it in Settings.';
+
+  @override
+  String get aiErrGroqRateLimit =>
+      'Groq rate limit reached. Wait a moment and try again.';
+
+  @override
+  String get aiErrGroqModelUnavailable =>
+      'Selected Groq model is unavailable (404). Try another model in Settings.';
+
+  @override
+  String aiErrGroqStatus(int code) {
+    return 'Couldn\'t reach Groq ($code).';
+  }
+
+  @override
+  String get aiErrNoInternetRetry =>
+      'No internet connection. Check your network and retry.';
+
+  @override
+  String get aiErrGroqTimeout => 'Groq request timed out. Please try again.';
+
+  @override
+  String get aiErrLocalModelMissing =>
+      'Local model file is missing. Re-download it from Settings.';
+
+  @override
+  String get aiErrLocalModelRun =>
+      'Couldn\'t run the local model on this device. Try a lighter model or Cloud.';
+
+  @override
+  String get aiErrLocalModelUnexpected =>
+      'An error occurred while running the local model.';
+
+  @override
+  String aiErrDlStatus(int code) {
+    return 'Model download failed ($code).';
+  }
+
+  @override
+  String get aiErrDlInterrupted =>
+      'Download paused before completion. You can resume later.';
+
+  @override
+  String get aiErrDlCorrupt =>
+      'Downloaded file is incomplete or corrupt (invalid GGUF).';
+
+  @override
+  String get aiErrDlNoInternet =>
+      'No internet connection to finish downloading.';
+
+  @override
+  String get unitHourShort => 'h';
+
+  @override
+  String get unitMinShort => 'm';
+
+  @override
+  String get unitSecShort => 's';
+
+  @override
+  String get focusModeRibat => 'Until next prayer';
+
+  @override
+  String get focusModePomodoro => 'Smart Pomodoro';
+
+  @override
+  String get focusModeCustom => 'Custom timer';
+
+  @override
+  String get focusBreakOverTitle => 'Break\'s over ☕';
+
+  @override
+  String get focusBreakOverBody => 'Ready for the next focus round?';
+
+  @override
+  String get focusShortBreakTitle => 'Short break ☕';
+
+  @override
+  String get focusShortBreakBody =>
+      'Focus block done! Take a 5-minute breather.';
+
+  @override
+  String get projTplCatAll => 'All';
+
+  @override
+  String get projTplCatFaith => 'Faith & Knowledge';
+
+  @override
+  String get projTplCatTech => 'Tech & Work';
+
+  @override
+  String get projTplCatLife => 'Life & Wellness';
+
+  @override
+  String get projTplSheetTitle => 'Starter Project Templates';
+
+  @override
+  String get projTplSheetSubtitle =>
+      'Pick a template, preview milestones, or customize it';
+
+  @override
+  String get projTplSearchHint => 'Search: Quran, app, language, finance...';
+
+  @override
+  String get projTplEmpty => 'No matching project templates';
+
+  @override
+  String projTplGroupsBadge(int count) {
+    return '$count sections';
+  }
+
+  @override
+  String projTplTasksBadge(int count) {
+    return '$count tasks';
+  }
+
+  @override
+  String get projTplNameLabel => 'Project name';
+
+  @override
+  String get projTplNameHint => 'Enter project name...';
+
+  @override
+  String get projTplIncludeGroups => 'Include starter sections & tasks';
+
+  @override
+  String get projTplPickBelow => 'Select the tasks you want below';
+
+  @override
+  String get projTplEmptyNotice =>
+      'Creates an empty project with name & icon only';
+
+  @override
+  String get projTplDeselectAll => 'Clear all';
+
+  @override
+  String get projTplSelectAll => 'Select all';
+
+  @override
+  String projTplCreateSelected(int count) {
+    return 'Create with selected ($count)';
+  }
+
+  @override
+  String get projTplCreateEmpty => 'Create empty project';
+
+  @override
+  String get pt1Title => 'Quran Memorization & Reflection';
+
+  @override
+  String get pt1Desc =>
+      'Milestones to memorize, review, and reflect on the Quran';
+
+  @override
+  String get pt1G1 => 'Memorization & Review';
+
+  @override
+  String get pt1G1T1 => 'Memorize first 5 juz solidly';
+
+  @override
+  String get pt1G1T2 => 'Daily revision of memorized portions';
+
+  @override
+  String get pt1G1T3 => 'Recite one quarter hizb from memory daily';
+
+  @override
+  String get pt1G2 => 'Tafsir & Reflection';
+
+  @override
+  String get pt1G2T1 => 'Read tafsir for planned surahs';
+
+  @override
+  String get pt1G2T2 => 'Write weekly insights & reflections';
+
+  @override
+  String get pt1G3 => 'Daily Wird';
+
+  @override
+  String get pt1G3T1 => 'Recite 1 juz daily calmly';
+
+  @override
+  String get pt1G3T2 => 'Listen to a master reciter to refine tajwid';
+
+  @override
+  String get pt2Title => 'Build & Launch an App';
+
+  @override
+  String get pt2Desc => 'From planning and design to testing and launch';
+
+  @override
+  String get pt2G1 => 'Planning & Architecture';
+
+  @override
+  String get pt2G1T1 => 'Define requirements & data schema';
+
+  @override
+  String get pt2G1T2 => 'Break features into milestones';
+
+  @override
+  String get pt2G2 => 'Design & UX';
+
+  @override
+  String get pt2G2T1 => 'Design visual identity & app icon';
+
+  @override
+  String get pt2G2T2 => 'Wireframe core user flows';
+
+  @override
+  String get pt2G3 => 'Development & Testing';
+
+  @override
+  String get pt2G3T1 => 'Build UI screens';
+
+  @override
+  String get pt2G3T2 => 'Connect business logic & database';
+
+  @override
+  String get pt2G3T3 => 'Write tests & fix bugs';
+
+  @override
+  String get pt2G4 => 'Launch & Marketing';
+
+  @override
+  String get pt2G4T1 => 'Prepare store screenshots & listing';
+
+  @override
+  String get pt2G4T2 => 'Ship v1 & gather user feedback';
+
+  @override
+  String get pt3Title => 'Reading & Learning Plan';
+
+  @override
+  String get pt3Desc =>
+      'A practical plan to read, summarize, and apply great books';
+
+  @override
+  String get pt3G1 => 'Reading List';
+
+  @override
+  String get pt3G1T1 => 'Pick 3 books (Seerah, thought, leadership)';
+
+  @override
+  String get pt3G1T2 => 'Read 15 pages daily';
+
+  @override
+  String get pt3G2 => 'Read & Summarize';
+
+  @override
+  String get pt3G2T1 => 'Summarize top 10 ideas per book';
+
+  @override
+  String get pt3G2T2 => 'Save favorite quotes in Reflections';
+
+  @override
+  String get pt3G3 => 'Real-world Action';
+
+  @override
+  String get pt3G3T1 => 'Apply one takeaway habit every week';
+
+  @override
+  String get pt4Title => 'Master a New Language';
+
+  @override
+  String get pt4Desc =>
+      'Balanced track for vocab, listening, grammar & speaking';
+
+  @override
+  String get pt4G1 => 'Vocabulary & Listening';
+
+  @override
+  String get pt4G1T1 => 'Learn 15 new words daily in context';
+
+  @override
+  String get pt4G1T2 => 'Listen to a 20-min learning podcast';
+
+  @override
+  String get pt4G2 => 'Grammar & Practice';
+
+  @override
+  String get pt4G2T1 => 'Finish one grammar lesson & examples';
+
+  @override
+  String get pt4G2T2 => 'Write one short paragraph daily';
+
+  @override
+  String get pt4G3 => 'Speaking & Reading';
+
+  @override
+  String get pt4G3T1 => 'Read a simple article weekly';
+
+  @override
+  String get pt4G3T2 => 'Practice speaking aloud for 10 min';
+
+  @override
+  String get pt5Title => 'Launch a Store or Business';
+
+  @override
+  String get pt5Desc => 'Steps from market research to your first sales';
+
+  @override
+  String get pt5G1 => 'Market & Product Research';
+
+  @override
+  String get pt5G1T1 => 'Define target audience & pain point';
+
+  @override
+  String get pt5G1T2 => 'Select suppliers & set pricing';
+
+  @override
+  String get pt5G2 => 'Branding & Setup';
+
+  @override
+  String get pt5G2T1 => 'Design logo & build online store';
+
+  @override
+  String get pt5G2T2 => 'Set up payments & shipping';
+
+  @override
+  String get pt5G3 => 'Marketing & Sales';
+
+  @override
+  String get pt5G3T1 => 'Plan launch content & campaign';
+
+  @override
+  String get pt5G3T2 => 'Follow up first 10 customers';
+
+  @override
+  String get pt6Title => 'Ramadan & Season of Worship';
+
+  @override
+  String get pt6Desc => 'A calm plan for heart, Quran, night prayers & charity';
+
+  @override
+  String get pt6G1 => 'Heart & Daily Wird';
+
+  @override
+  String get pt6G1T1 => 'Set target Quran completions';
+
+  @override
+  String get pt6G1T2 => 'Anchor morning/evening adhkar & sunnahs';
+
+  @override
+  String get pt6G2 => 'Fasting & Night Prayer';
+
+  @override
+  String get pt6G2T1 => 'Fast Mondays & Thursdays to prepare';
+
+  @override
+  String get pt6G2T2 => 'Dedicate a steady night prayer routine';
+
+  @override
+  String get pt6G3 => 'Charity & Family';
+
+  @override
+  String get pt6G3T1 => 'Budget for charity & iftar meals';
+
+  @override
+  String get pt6G3T2 => 'Weekly family reflection circle';
+
+  @override
+  String get pt7Title => 'Fitness & Strength Journey';
+
+  @override
+  String get pt7Desc => 'Balanced program for training, nutrition & sleep';
+
+  @override
+  String get pt7G1 => 'Workout Plan';
+
+  @override
+  String get pt7G1T1 => 'Complete 4 workouts per week';
+
+  @override
+  String get pt7G1T2 => 'Hit 8,000 steps daily';
+
+  @override
+  String get pt7G2 => 'Nutrition & Hydration';
+
+  @override
+  String get pt7G2T1 => 'Drink 8 glasses of water daily';
+
+  @override
+  String get pt7G2T2 => 'Prep balanced meals & cut sugar';
+
+  @override
+  String get pt7G3 => 'Sleep & Recovery';
+
+  @override
+  String get pt7G3T1 => 'Sleep 7 hours early each night';
+
+  @override
+  String get pt7G3T2 => '10-minute stretching after workouts';
+
+  @override
+  String get pt8Title => 'Exam Prep & Study Excellence';
+
+  @override
+  String get pt8Desc => 'Organize resources, study blocks & practice tests';
+
+  @override
+  String get pt8G1 => 'Gather Resources';
+
+  @override
+  String get pt8G1T1 => 'List syllabus & trusted summaries';
+
+  @override
+  String get pt8G1T2 => 'Identify strong & weak subjects';
+
+  @override
+  String get pt8G2 => 'Study Schedule';
+
+  @override
+  String get pt8G2T1 => 'Daily 45-min focused study blocks';
+
+  @override
+  String get pt8G2T2 => 'Mind-map each chapter';
+
+  @override
+  String get pt8G3 => 'Review & Mock Exams';
+
+  @override
+  String get pt8G3T1 => 'Solve 3 past exam papers';
+
+  @override
+  String get pt8G3T2 => 'Review common mistakes before exam';
+
+  @override
+  String get pt9Title => 'Personal Finance & Savings';
+
+  @override
+  String get pt9Desc => 'Budgeting, obligations & building an emergency fund';
+
+  @override
+  String get pt9G1 => 'Track Expenses';
+
+  @override
+  String get pt9G1T1 => 'Log income & fixed bills';
+
+  @override
+  String get pt9G1T2 => 'Cancel unused subscriptions';
+
+  @override
+  String get pt9G2 => 'Budget & Save';
+
+  @override
+  String get pt9G2T1 => 'Set a fixed monthly saving rate';
+
+  @override
+  String get pt9G2T2 => 'Build a 3-month emergency fund';
+
+  @override
+  String get pt9G3 => 'Charity & Income Growth';
+
+  @override
+  String get pt9G3T1 => 'Set aside regular monthly charity';
+
+  @override
+  String get pt9G3T2 => 'Develop a skill or side income';
+
+  @override
+  String get pt10Title => 'Declutter & Refresh Home';
+
+  @override
+  String get pt10Desc =>
+      'A practical plan to declutter and organize every room';
+
+  @override
+  String get pt10G1 => 'Sort & Declutter';
+
+  @override
+  String get pt10G1T1 => 'Sort clothes & donate unused items';
+
+  @override
+  String get pt10G1T2 => 'Recycle old papers & broken tools';
+
+  @override
+  String get pt10G2 => 'Organize & Store';
+
+  @override
+  String get pt10G2T1 => 'Tidy desk & workspace';
+
+  @override
+  String get pt10G2T2 => 'Organize closets & kitchen with bins';
+
+  @override
+  String get pt10G3 => 'Maintenance & Refresh';
+
+  @override
+  String get pt10G3T1 => 'Fix small home repairs';
+
+  @override
+  String get pt10G3T2 => 'Add cozy lighting & calm touches';
+
+  @override
+  String get at001 => 'Morning Adhkar';
+
+  @override
+  String get at002 => 'Daily fortress of remembrance from Fajr until sunrise';
+
+  @override
+  String get at003 => 'Evening Adhkar';
+
+  @override
+  String get at004 => 'Daily remembrance from Asr until Maghrib';
+
+  @override
+  String get at005 => 'Sleep Adhkar & Surah Al-Mulk';
+
+  @override
+  String get at006 => 'Wudu, Surah Al-Mulk & bedtime remembrance';
+
+  @override
+  String get at007 => 'Duha Prayer';
+
+  @override
+  String get at008 =>
+      'Voluntary morning prayer from sunrise until before Dhuhr';
+
+  @override
+  String get at009 => 'rak\'ah';
+
+  @override
+  String get at010 => 'Rawatib Sunnah Prayers (12 rak\'ah)';
+
+  @override
+  String get at011 => 'Consistent pre/post obligatory prayer sunnahs';
+
+  @override
+  String get at012 => 'Witr Prayer';
+
+  @override
+  String get at013 => 'Seal the night prayer, even with a single rak\'ah';
+
+  @override
+  String get at015 => 'Surah Al-Kahf';
+
+  @override
+  String get at016 => 'A light between two Fridays';
+
+  @override
+  String get at017 => 'surah';
+
+  @override
+  String get at018 => 'Daily Quran Recitation';
+
+  @override
+  String get at019 => 'Read steady pages daily with calm reflection';
+
+  @override
+  String get at020 => 'page';
+
+  @override
+  String get at021 => 'Memorize a new Quran page';
+
+  @override
+  String get at022 => 'Memorize and anchor one fresh page after Fajr';
+
+  @override
+  String get at023 => 'Review Memorized Quran';
+
+  @override
+  String get at024 => 'Keep prior memorization firm and fresh';
+
+  @override
+  String get at025 => 'Night Prayer (Qiyam)';
+
+  @override
+  String get at026 => 'Quiet intimate prayer in the stillness of the night';
+
+  @override
+  String get at027 => 'Istighfar 100 times';
+
+  @override
+  String get at028 => 'Daily relief of worries and renewal of repentance';
+
+  @override
+  String get at029 => 'times';
+
+  @override
+  String get at030 => 'Send Salawat upon the Prophet ﷺ';
+
+  @override
+  String get at031 => 'Increase blessings upon the beloved Prophet ﷺ';
+
+  @override
+  String get at032 => 'Monday & Thursday Fast';
+
+  @override
+  String get at033 => 'Revive the weekly prophetic fasting sunnah';
+
+  @override
+  String get at034 => 'White Days Fast (13–15)';
+
+  @override
+  String get at035 => 'Fasting the 13th, 14th, and 15th of each Hijri month';
+
+  @override
+  String get at036 => 'days';
+
+  @override
+  String get at037 => 'Deep Work Session';
+
+  @override
+  String get at038 => '45 min of distraction-free focus on your #1 priority';
+
+  @override
+  String get at039 => 'min';
+
+  @override
+  String get at040 => 'Plan tomorrow evening before sleep';
+
+  @override
+  String get at041 => 'Write top 3 priorities before bed for a clear start';
+
+  @override
+  String get at042 => 'Read a beneficial book';
+
+  @override
+  String get at043 => 'Read 10 focused pages and note one takeaway';
+
+  @override
+  String get at044 => 'Practice a new language';
+
+  @override
+  String get at045 => '15 minutes of listening and vocabulary daily';
+
+  @override
+  String get at046 => 'Daily journaling & reflection';
+
+  @override
+  String get at047 => 'Clear thoughts and record blessings & lessons';
+
+  @override
+  String get at048 => 'Listen to a podcast or lesson';
+
+  @override
+  String get at049 => 'Turn commutes or walks into calm learning';
+
+  @override
+  String get at050 => 'Learn a work or tech skill';
+
+  @override
+  String get at051 => 'Hands-on practice of one lesson in your craft';
+
+  @override
+  String get at052 => 'lesson';
+
+  @override
+  String get at053 => 'Weekly progress review';
+
+  @override
+  String get at054 => 'Review this week\'s wins and adjust next week';
+
+  @override
+  String get at056 => 'Review goals';
+
+  @override
+  String get at057 => 'Plan the next day';
+
+  @override
+  String get at058 => 'Watch a learning video';
+
+  @override
+  String get at059 => 'video';
+
+  @override
+  String get at060 => 'Brain puzzles';
+
+  @override
+  String get at061 => 'Creative brainstorming';
+
+  @override
+  String get at062 => '8,000 steps daily';
+
+  @override
+  String get at063 => 'Daily walk for energy and a clear mind';
+
+  @override
+  String get at064 => 'step';
+
+  @override
+  String get at065 => 'Go to the gym';
+
+  @override
+  String get at066 => 'Strength & conditioning workout';
+
+  @override
+  String get at067 => 'Walk 30 minutes';
+
+  @override
+  String get at068 => 'Steady outdoor walk';
+
+  @override
+  String get at069 => 'Stretching & mobility';
+
+  @override
+  String get at070 => 'Release back & neck tension after long sitting';
+
+  @override
+  String get at071 => 'Run 15 minutes';
+
+  @override
+  String get at072 => 'Boost cardio endurance';
+
+  @override
+  String get at073 => 'Home bodyweight workout';
+
+  @override
+  String get at074 => 'Push-ups, pull-ups & core at home';
+
+  @override
+  String get at076 => 'Cycling';
+
+  @override
+  String get at077 => 'Swimming';
+
+  @override
+  String get at078 => 'Relaxation exercises';
+
+  @override
+  String get at079 => 'Breathing exercises';
+
+  @override
+  String get at080 => 'Take the stairs';
+
+  @override
+  String get at081 => 'floor';
+
+  @override
+  String get at082 => 'Drink 8 glasses of water';
+
+  @override
+  String get at083 => 'cup';
+
+  @override
+  String get at084 => 'Eat a serving of vegetables';
+
+  @override
+  String get at085 => 'serving';
+
+  @override
+  String get at086 => 'Eat a serving of fruit';
+
+  @override
+  String get at087 => 'Avoid added sugar';
+
+  @override
+  String get at088 => 'Skip fast food';
+
+  @override
+  String get at090 => 'Eat a healthy breakfast';
+
+  @override
+  String get at091 => 'Intermittent fasting (16h)';
+
+  @override
+  String get at092 => 'hour';
+
+  @override
+  String get at093 => 'Drink green tea';
+
+  @override
+  String get at094 => 'Eat raw nuts';
+
+  @override
+  String get at095 => 'handful';
+
+  @override
+  String get at096 => 'Cook at home';
+
+  @override
+  String get at097 => 'Check in on parents';
+
+  @override
+  String get at098 => 'Message a friend';
+
+  @override
+  String get at099 => 'Maintain family ties';
+
+  @override
+  String get at100 => 'Quality time with family';
+
+  @override
+  String get at101 => 'Help someone today';
+
+  @override
+  String get at103 => 'Play with the kids';
+
+  @override
+  String get at104 => 'Give a small gift';
+
+  @override
+  String get at105 => 'Speak a kind word';
+
+  @override
+  String get at106 => 'Listen attentively';
+
+  @override
+  String get at107 => 'Visit the sick';
+
+  @override
+  String get at108 => 'Sleep 7 hours';
+
+  @override
+  String get at109 => 'Brush teeth';
+
+  @override
+  String get at110 => 'Skincare routine';
+
+  @override
+  String get at111 => 'Take a shower';
+
+  @override
+  String get at112 => 'Rest eyes from screens';
+
+  @override
+  String get at114 => 'Good posture check';
+
+  @override
+  String get at115 => 'Routine health checkup';
+
+  @override
+  String get at116 => 'Floss teeth';
+
+  @override
+  String get at117 => 'Wash hands thoroughly';
+
+  @override
+  String get at118 => 'Get morning sunlight';
+
+  @override
+  String get at119 => 'Smoke-free day';
+
+  @override
+  String get at120 => 'Cut back caffeine';
+
+  @override
+  String get at121 => 'No phone before bed';
+
+  @override
+  String get at122 => 'Avoid backbiting';
+
+  @override
+  String get at123 => 'No staying up late';
+
+  @override
+  String get at125 => 'Limit social media';
+
+  @override
+  String get at126 => 'Hold back anger';
+
+  @override
+  String get at127 => 'No nail biting';
+
+  @override
+  String get at128 => 'No impulse buying';
+
+  @override
+  String get at129 => 'Avoid complaining';
+
+  @override
+  String get at130 => 'Make the bed';
+
+  @override
+  String get at131 => 'Wash dishes';
+
+  @override
+  String get at132 => 'Tidy room 10 min';
+
+  @override
+  String get at133 => 'Take out trash';
+
+  @override
+  String get at134 => 'Water plants';
+
+  @override
+  String get at136 => 'Air out the home';
+
+  @override
+  String get at137 => 'Prep tomorrow\'s clothes';
+
+  @override
+  String get at138 => 'Organize desk';
+
+  @override
+  String get at139 => 'Pay bills';
+
+  @override
+  String get at140 => 'Buy groceries';
+
+  @override
+  String get at141 => 'Wake up early';
+
+  @override
+  String get at142 => 'List 3 gratitudes';
+
+  @override
+  String get at143 => 'Consume mindfully';
+
+  @override
+  String get at144 => 'Learn from a mistake';
+
+  @override
+  String get at145 => 'Time for a hobby';
+
+  @override
+  String get at147 => 'Skip negative news';
+
+  @override
+  String get at148 => 'Track spending';
+
+  @override
+  String get at149 => 'Walk in nature';
+
+  @override
+  String get at150 => 'Donate unused item';
+
+  @override
+  String get at151 => 'Smile warmly';
+
+  @override
+  String get at152 => 'Small daily charity';
+
+  @override
+  String get at153 => 'Even a tiny gift or ongoing charity';
+
+  @override
+  String get at154 => 'Log daily expenses';
+
+  @override
+  String get at155 => 'Record every spend for financial clarity';
+
+  @override
+  String get at156 => 'No-spend luxury day';
+
+  @override
+  String get at157 => 'Stick to essentials and skip impulse buys';
+
+  @override
+  String get at158 => 'Weekly savings transfer';
+
+  @override
+  String get at159 => 'Set aside a fixed sum for savings';
+
+  @override
+  String get at160 => 'Monthly budget review';
+
+  @override
+  String get at161 => 'Review income, bills, savings & charity';
+
+  @override
+  String get at162 => 'Learn a halal finance skill';
+
+  @override
+  String get at163 => 'Read one article on halal money management';
+
+  @override
+  String get at165 => 'Scroll-free morning';
+
+  @override
+  String get at166 => 'No social media for the first 45 min awake';
+
+  @override
+  String get at167 => 'Screen-free wind-down';
+
+  @override
+  String get at168 => 'Keep phone away 30 min before sleep';
+
+  @override
+  String get at169 => 'Sunnah Midday Nap (Qaylulah)';
+
+  @override
+  String get at170 => 'Light 20-min midday rest to recharge';
+
+  @override
+  String get at171 => 'Consistent early bedtime';
+
+  @override
+  String get at172 => 'Wind down before 11 PM to wake refreshed for Fajr';
+
+  @override
+  String get at173 => 'Declutter apps & notifications';
+
+  @override
+  String get at174 => 'Mute noisy alerts & unfollow distractions';
+
+  @override
+  String get at175 => 'Weekly offline retreat';
+
+  @override
+  String get at176 => '2 hours for nature, family, or print reading';
 }

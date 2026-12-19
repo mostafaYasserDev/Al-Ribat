@@ -1,3 +1,4 @@
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'numeral_formatter.dart';
 
@@ -17,20 +18,23 @@ class HijriDate {
   final int month;
   final int day;
 
-  static const List<String> arabicMonthNames = [
-    'محرّم',
-    'صفر',
-    'ربيع الأول',
-    'ربيع الآخر',
-    'جمادى الأولى',
-    'جمادى الآخرة',
-    'رجب',
-    'شعبان',
-    'رمضان',
-    'شوّال',
-    'ذو القعدة',
-    'ذو الحجة',
-  ];
+  static List<String> get arabicMonthNames {
+    final l10n = ActiveL10n.current;
+    return [
+      l10n.hijriMonth1,
+      l10n.hijriMonth2,
+      l10n.hijriMonth3,
+      l10n.hijriMonth4,
+      l10n.hijriMonth5,
+      l10n.hijriMonth6,
+      l10n.hijriMonth7,
+      l10n.hijriMonth8,
+      l10n.hijriMonth9,
+      l10n.hijriMonth10,
+      l10n.hijriMonth11,
+      l10n.hijriMonth12,
+    ];
+  }
 
   factory HijriDate.fromGregorian(DateTime date) {
     final day = date.day;
@@ -110,7 +114,9 @@ class HijriDate {
     AppNumeralSystem numerals = AppNumeralSystem.western,
     bool includeYear = true,
   }) {
-    final base = includeYear ? '$day $monthName $year هـ' : '$day $monthName';
+    final base = includeYear
+        ? '$day $monthName $year ${ActiveL10n.current.hijriYearSuffix}'
+        : '$day $monthName';
     return NumeralFormatter.format(base, numerals);
   }
 }

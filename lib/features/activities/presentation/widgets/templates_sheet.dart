@@ -8,6 +8,7 @@ import 'package:al_ribat/features/home/presentation/widgets/home_prayer_hero_car
 import 'package:al_ribat/l10n/app_localizations.dart';
 
 import 'activity_templates_catalog.dart';
+import 'activity_templates_l10n.dart';
 export 'activity_templates_catalog.dart' show ActivityTemplate;
 
 class TemplatesSheet extends StatefulWidget {
@@ -153,13 +154,21 @@ class _TemplatesSheetState extends State<TemplatesSheet> {
     if (query.isNotEmpty) {
       final results = <ActivityTemplate>[];
       for (final cat in TemplatesSheet._categories) {
-        final catName = (cat['name'] as String).toLowerCase();
+        final rawCat = cat['name'] as String;
+        final catName = rawCat.toLowerCase();
         final list = cat['templates'] as List<ActivityTemplate>;
         for (final t in list) {
-          final matchTitle = t.title.toLowerCase().contains(query);
+          final l10n = AppLocalizations.of(context);
+          final lt = localizeActivityTemplate(l10n, t);
+          final matchTitle = t.title.toLowerCase().contains(query) ||
+              lt.title.toLowerCase().contains(query);
           final matchDesc =
-              t.description?.toLowerCase().contains(query) ?? false;
-          final matchCat = catName.contains(query);
+              (t.description?.toLowerCase().contains(query) ?? false) ||
+                  (lt.description?.toLowerCase().contains(query) ?? false);
+          final matchCat = catName.contains(query) ||
+              _localizedCategoryName(l10n, rawCat)
+                  .toLowerCase()
+                  .contains(query);
           if ((matchTitle || matchDesc || matchCat) && _matchesFilter(t)) {
             results.add(t);
           }
@@ -576,7 +585,10 @@ class _TemplatesSheetState extends State<TemplatesSheet> {
                         ),
                         itemCount: templates.length,
                         itemBuilder: (context, index) {
-                          final t = templates[index];
+                          final t = localizeActivityTemplate(
+                            l10n,
+                            templates[index],
+                          );
                           final iconColor = _getColor(t.colorHex);
                           final cardBg = theme.cardTheme.color ??
                               (isDark ? const Color(0xFF111B2E) : Colors.white);

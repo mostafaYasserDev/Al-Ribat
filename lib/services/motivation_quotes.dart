@@ -1,3 +1,4 @@
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'dart:math';
 
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
@@ -5,29 +6,35 @@ import 'package:al_ribat/features/settings/domain/app_settings.dart';
 /// Short Arabic lines for habit reminders (deterministic pick by [seed]).
 class MotivationQuotes {
   static List<String> get builtInLines => _lines;
-  static const _lines = <String>[
-    'خطوة صغيرة اليوم تبني عادة الغد.',
-    'ثباتك أثمن من اندفاعك؛ واصل بهدوء.',
-    'النية الصافية تجعل العمل أخف.',
-    'لا تؤجل ما يقوّي روحك دقيقة واحدة.',
-    'من جدّ وجد، ومن زرع حصد.',
-    'بارك الله في وقتك؛ ابدأ الآن.',
-    'العادة الحسنة صدقة على نفسك كل يوم.',
-    'ما خاب من استعان بالله ثم بسعيه.',
-    'قليل دائم خير من كثير منقطع.',
-    'الاستمرارية تصنع المعجزات.',
-    'بادر قبل أن تغادر.',
-  ];
+  static List<String> get _lines {
+    final l10n = ActiveL10n.current;
+    return [
+      l10n.quoteActive01,
+      l10n.quoteActive02,
+      l10n.quoteActive03,
+      l10n.quoteActive04,
+      l10n.quoteActive05,
+      l10n.quoteActive06,
+      l10n.quoteActive07,
+      l10n.quoteActive08,
+      l10n.quoteActive09,
+      l10n.quoteActive10,
+      l10n.quoteActive11,
+    ];
+  }
 
-  static const _emptyLines = <String>[
-    'وقتك الآن ثمين، استثمره في إضافة نشاط ينفعك.',
-    'لحظات الفراغ فرصة لزرع عادة جديدة مفيدة.',
-    'لا تترك يومك يمر دون إنجاز، أضف نشاطاً الآن!',
-    'ما رأيك في إضافة عادة صغيرة تغير مسار يومك؟',
-    'استثمر هدوء هذه اللحظة في تحديد هدف بسيط.',
-    'الصفحة بيضاء، أنت من يقرر ما سيكتب فيها اليوم.',
-    'لا بأس بوقت مستقطع، لكن اجعل ما بعده إضافة مثمرة.',
-  ];
+  static List<String> get _emptyLines {
+    final l10n = ActiveL10n.current;
+    return [
+      l10n.quoteIdle01,
+      l10n.quoteIdle02,
+      l10n.quoteIdle03,
+      l10n.quoteIdle04,
+      l10n.quoteIdle05,
+      l10n.quoteIdle06,
+      l10n.quoteIdle07,
+    ];
+  }
 
   static String pickFor(String seed) {
     final hash = seed.hashCode.abs();

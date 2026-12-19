@@ -1,3 +1,4 @@
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -30,11 +31,14 @@ class AiProactiveEngine {
           return AiProactiveAlert(
             id: 'slot_${slot.label}',
             type: ProactiveAlertType.schedulingConflict,
-            title: 'جدولة مزدحمة ${slot.label}',
-            body:
-                'لديك ${slot.taskCount} مهام في فترة ~${slot.durationMinutes} دقيقة فقط. هل نعيد توزيعها لتخفيف الضغط؟',
-            suggestedPrompt:
-                'لدي ${slot.taskCount} مهام ${slot.label} (${slot.durationMinutes} دقيقة فقط): ${slot.taskTitles.join("، ")}. اقترح لي إعادة توزيع مناسبة على بقية الصلوات.',
+            title: ActiveL10n.current.aiAlertBusyTitle(slot.label),
+            body: ActiveL10n.current
+                .aiAlertBusyBody(slot.taskCount, slot.durationMinutes),
+            suggestedPrompt: ActiveL10n.current.aiAlertBusyPrompt(
+                slot.taskCount,
+                slot.label,
+                slot.durationMinutes,
+                slot.taskTitles.join(', ')),
           );
         }
       }
@@ -48,11 +52,10 @@ class AiProactiveEngine {
       return AiProactiveAlert(
         id: 'nudge_late_day',
         type: ProactiveAlertType.commitmentNudge,
-        title: 'يوم حافل بالمهام (${snapshot.dueToday} مهام)',
-        body:
-            'لم يُنجز أي نشاط بعد مع اقتراب المساء. هل نرتب الأولويات لتنجز أهمها اليوم؟',
+        title: ActiveL10n.current.aiAlertFullDayTitle(snapshot.dueToday),
+        body: ActiveL10n.current.aiAlertFullDayBody,
         suggestedPrompt:
-            'لدي ${snapshot.dueToday} مهام متبقية اليوم ولم أبدأ بعد. رتب لي أولوياتها بخطة واقعية قبل النوم.',
+            ActiveL10n.current.aiAlertFullDayPrompt(snapshot.dueToday),
       );
     }
 

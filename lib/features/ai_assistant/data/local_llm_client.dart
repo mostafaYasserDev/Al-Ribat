@@ -1,3 +1,4 @@
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -18,8 +19,8 @@ class LocalLlmClient {
   }) async* {
     final file = File(modelPath);
     if (!await file.exists()) {
-      throw const ValidationFailure(
-        'ملف النموذج المحلي غير موجود. أعد تنزيله من الإعدادات.',
+      throw ValidationFailure(
+        ActiveL10n.current.aiErrLocalModelMissing,
       );
     }
 
@@ -81,14 +82,13 @@ class LocalLlmClient {
       }
     } on LlamaException catch (e) {
       throw UnknownFailure(
-        fallback:
-            'تعذر تشغيل النموذج المحلي على هذا الجهاز. جرّب نموذجاً أخف أو استخدم السحابي.',
+        fallback: ActiveL10n.current.aiErrLocalModelRun,
         debugMessage: e.toString(),
       );
     } catch (e) {
       throw AppFailure.from(
         e,
-        fallback: 'حدث خطأ أثناء التشغيل المحلي للنموذج.',
+        fallback: ActiveL10n.current.aiErrLocalModelUnexpected,
       );
     }
   }

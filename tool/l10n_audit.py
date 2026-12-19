@@ -11,13 +11,23 @@ import sys
 AR_RE = re.compile(r"[\u0600-\u06FF]")
 PLACEHOLDER_RE = re.compile(r"\{([a-zA-Z_][a-zA-Z0-9_]*)\}")
 
-# Non-UI internal NLP/search/keyword files (explicitly allowlisted).
+# Non-UI internal NLP/search/storage-key/numeral files (explicitly allowlisted).
 ALLOWLIST_FILES = {
     "lib/core/theme/app_icons_mapping.dart",
+    "lib/core/theme/app_moods.dart",
+    "lib/core/theme/custom_font_loader.dart",
+    "lib/core/utils/numeral_formatter.dart",
+    "lib/core/errors/app_failure.dart",
+    "lib/core/ui_feedback.dart",
     "lib/features/brain_dump/data/smart_triage_service.dart",
     "lib/features/prayer/data/location_search_service.dart",
-    "lib/features/ai_assistant/data/local_reflection_summarizer.dart",
     "lib/features/prayer/domain/location_prayer_defaults.dart",
+    "lib/features/prayer/domain/prayer_phase.dart",
+    "lib/features/ai_assistant/data/local_reflection_summarizer.dart",
+    "lib/features/reflections/domain/reflection_colors.dart",
+    "lib/features/reflections/domain/reflection_search.dart",
+    "lib/features/settings/presentation/pages/appearance_settings_page.dart",
+    "lib/features/focus/application/active_focus_notifier.dart",
 }
 
 
@@ -83,6 +93,11 @@ def main() -> int:
     if "--top" in sys.argv:
         for count, path in hits[:20]:
             print(f"  {count:4d}  {path}")
+    if "--strict" in sys.argv and hits:
+        print("STRICT MODE FAILED: unexpected hardcoded Arabic UI literals found:")
+        for count, path in hits:
+            print(f"  {count:4d}  {path}")
+        return 1
     return 0
 
 

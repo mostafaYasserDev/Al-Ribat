@@ -500,7 +500,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get focusModeTimer => 'Zamanlayıcı';
 
   @override
-  String get focusModeOpen => 'Açık';
+  String get focusModeOpen => 'Serbest odak';
 
   @override
   String focusModeUntilDesc(String prayer, String time, String remaining) {
@@ -3615,4 +3615,1164 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get notifFocusEndedChannel => 'Odaklanma Bitişi';
+
+  @override
+  String get hijriMonth1 => 'Muharrem';
+
+  @override
+  String get hijriMonth2 => 'Safer';
+
+  @override
+  String get hijriMonth3 => 'Rebiülevvel';
+
+  @override
+  String get hijriMonth4 => 'Rebiülahir';
+
+  @override
+  String get hijriMonth5 => 'Cemaziyelevvel';
+
+  @override
+  String get hijriMonth6 => 'Cemaziyelahir';
+
+  @override
+  String get hijriMonth7 => 'Recep';
+
+  @override
+  String get hijriMonth8 => 'Şaban';
+
+  @override
+  String get hijriMonth9 => 'Ramazan';
+
+  @override
+  String get hijriMonth10 => 'Şevval';
+
+  @override
+  String get hijriMonth11 => 'Zilkade';
+
+  @override
+  String get hijriMonth12 => 'Zilhicce';
+
+  @override
+  String get hijriYearSuffix => 'H';
+
+  @override
+  String get quoteActive01 =>
+      'Bugünkü küçük bir adım yarının alışkanlığını kurar.';
+
+  @override
+  String get quoteActive02 =>
+      'İstikrar hızdan değerlidir; sakinlikle devam et.';
+
+  @override
+  String get quoteActive03 => 'Halîs bir niyet her işi hafifletir.';
+
+  @override
+  String get quoteActive04 => 'Ruhunu besleyen şeyi bir dakika bile erteleme.';
+
+  @override
+  String get quoteActive05 => 'Emek veren bulur; eken biçer.';
+
+  @override
+  String get quoteActive06 => 'Allah vaktini bereketli kılsın; şimdi başla.';
+
+  @override
+  String get quoteActive07 =>
+      'Güzel bir alışkanlık her gün kendine verdiğin bir iyiliktir.';
+
+  @override
+  String get quoteActive08 => 'Allah\'a güvenip gayret gösteren kaybetmez.';
+
+  @override
+  String get quoteActive09 =>
+      'Az ama sürekli olan, çok ama kesintili olandan hayırlıdır.';
+
+  @override
+  String get quoteActive10 => 'Süreklilik mucizeler doğurur.';
+
+  @override
+  String get quoteActive11 => 'Fırsat elindeyken harekete geç.';
+
+  @override
+  String get quoteIdle01 => 'Bu an değerli; faydalı bir etkinlik ekle.';
+
+  @override
+  String get quoteIdle02 =>
+      'Boş anlar yeni bir alışkanlık ekmek için fırsattır.';
+
+  @override
+  String get quoteIdle03 => 'Gününü boş geçirme, şimdi bir görev ekle!';
+
+  @override
+  String get quoteIdle04 =>
+      'Gününü güzelleştirecek küçük bir alışkanlık eklemeye ne dersin?';
+
+  @override
+  String get quoteIdle05 =>
+      'Bu sakin anı basit bir hedef belirlemek için kullan.';
+
+  @override
+  String get quoteIdle06 =>
+      'Bugün beyaz bir sayfa; ne yazacağına sen karar ver.';
+
+  @override
+  String get quoteIdle07 => 'Mola vermek doğal; sonrasını verimli kıl.';
+
+  @override
+  String get aiQualityAcceptable => 'Yeterli';
+
+  @override
+  String get aiQualityGood => 'İyi';
+
+  @override
+  String get aiQualityExcellent => 'Mükemmel';
+
+  @override
+  String get aiModelBadgeLight => 'Hafif';
+
+  @override
+  String get aiModelDescLight =>
+      'Çoğu telefon için uygun en hızlı hafif model.';
+
+  @override
+  String get aiModelBadgeBalanced => 'Dengeli';
+
+  @override
+  String get aiModelDescBalanced =>
+      'Hız ve dil kalitesi arasında mükemmel denge.';
+
+  @override
+  String get aiModelBadgeSmart => 'Zeki';
+
+  @override
+  String get aiModelDescSmart =>
+      'Planlama ve sohbet için daha derin anlama; daha fazla RAM ister.';
+
+  @override
+  String get aiModelSpeedFast => 'Hızlı';
+
+  @override
+  String get aiModelSpeedMedium => 'Orta';
+
+  @override
+  String aiAlertBusyTitle(String label) {
+    return 'Yoğun program $label';
+  }
+
+  @override
+  String aiAlertBusyBody(int count, int minutes) {
+    return 'Yaklaşık $minutes dakikada $count görevin var. Yeniden dağıtalım mı?';
+  }
+
+  @override
+  String aiAlertBusyPrompt(
+      int count, String label, int minutes, String titles) {
+    return '$label ($minutes dk) içinde $count görevim var: $titles. Diğer vakitlere dengeli dağılım öner.';
+  }
+
+  @override
+  String aiAlertFullDayTitle(int count) {
+    return 'Yoğun bir gün ($count görev)';
+  }
+
+  @override
+  String get aiAlertFullDayBody =>
+      'Akşam yaklaşırken henüz görev tamamlanmadı. Öncelikleri sıralayalım mı?';
+
+  @override
+  String aiAlertFullDayPrompt(int count) {
+    return 'Bugün kalan $count görevim var ve başlamadım. Yatmadan önce gerçekçi bir plan yap.';
+  }
+
+  @override
+  String get aiErrMissingGroqKey => 'Lütfen önce Groq API anahtarını gir.';
+
+  @override
+  String get aiErrInvalidGroqKey =>
+      'Groq anahtarı geçersiz veya süresi dolmuş. Ayarlardan kontrol et.';
+
+  @override
+  String get aiErrGroqRateLimit =>
+      'Groq istek sınırına ulaşıldı. Biraz bekleyip tekrar dene.';
+
+  @override
+  String get aiErrGroqModelUnavailable =>
+      'Seçili Groq modeli kullanılamıyor (404). Ayarlardan başka model dene.';
+
+  @override
+  String aiErrGroqStatus(int code) {
+    return 'Groq\'a bağlanılamadı (kod $code).';
+  }
+
+  @override
+  String get aiErrNoInternetRetry =>
+      'İnternet bağlantısı yok. Ağını kontrol edip tekrar dene.';
+
+  @override
+  String get aiErrGroqTimeout => 'Groq bağlantı süresi doldu. Tekrar dene.';
+
+  @override
+  String get aiErrLocalModelMissing =>
+      'Yerel model dosyası bulunamadı. Ayarlardan yeniden indir.';
+
+  @override
+  String get aiErrLocalModelRun =>
+      'Yerel model bu cihazda çalıştırılamadı. Daha hafif model veya Bulut dene.';
+
+  @override
+  String get aiErrLocalModelUnexpected =>
+      'Yerel model çalışırken bir hata oluştu.';
+
+  @override
+  String aiErrDlStatus(int code) {
+    return 'Model indirilemedi (kod $code).';
+  }
+
+  @override
+  String get aiErrDlInterrupted =>
+      'İndirme tamamlanmadan durdu. Sonra devam edebilirsin.';
+
+  @override
+  String get aiErrDlCorrupt =>
+      'İndirilen dosya bozuk veya eksik (geçersiz GGUF).';
+
+  @override
+  String get aiErrDlNoInternet =>
+      'İndirmeyi tamamlamak için internet bağlantısı yok.';
+
+  @override
+  String get unitHourShort => 'sa';
+
+  @override
+  String get unitMinShort => 'dk';
+
+  @override
+  String get unitSecShort => 'sn';
+
+  @override
+  String get focusModeRibat => 'Ezana kadar';
+
+  @override
+  String get focusModePomodoro => 'Akıllı Pomodoro';
+
+  @override
+  String get focusModeCustom => 'Özel sayaç';
+
+  @override
+  String get focusBreakOverTitle => 'Mola bitti ☕';
+
+  @override
+  String get focusBreakOverBody => 'Yeni bir odaklanma turuna hazır mısın?';
+
+  @override
+  String get focusShortBreakTitle => 'Kısa mola ☕';
+
+  @override
+  String get focusShortBreakBody => 'Odak süresi doldu! 5 dakika nefes al.';
+
+  @override
+  String get projTplCatAll => 'Tümü';
+
+  @override
+  String get projTplCatFaith => 'İman ve İlim';
+
+  @override
+  String get projTplCatTech => 'Teknoloji ve İş';
+
+  @override
+  String get projTplCatLife => 'Yaşam ve Sağlık';
+
+  @override
+  String get projTplSheetTitle => 'İlham Veren Proje Şablonları';
+
+  @override
+  String get projTplSheetSubtitle =>
+      'Bir şablon seç, adımları incele veya özelleştir';
+
+  @override
+  String get projTplSearchHint => 'Ara: Kur\'an, uygulama, dil, finans...';
+
+  @override
+  String get projTplEmpty => 'Eşleşen proje şablonu yok';
+
+  @override
+  String projTplGroupsBadge(int count) {
+    return '$count bölüm';
+  }
+
+  @override
+  String projTplTasksBadge(int count) {
+    return '$count görev';
+  }
+
+  @override
+  String get projTplNameLabel => 'Proje adı';
+
+  @override
+  String get projTplNameHint => 'Proje adını yaz...';
+
+  @override
+  String get projTplIncludeGroups => 'Hazır bölümleri ve görevleri ekle';
+
+  @override
+  String get projTplPickBelow => 'Aşağıdan sana uygun görevleri seç';
+
+  @override
+  String get projTplEmptyNotice =>
+      'Proje yalnızca ad ve simge ile boş oluşturulur';
+
+  @override
+  String get projTplDeselectAll => 'Tümünü kaldır';
+
+  @override
+  String get projTplSelectAll => 'Tümünü seç';
+
+  @override
+  String projTplCreateSelected(int count) {
+    return 'Seçilenlerle oluştur ($count)';
+  }
+
+  @override
+  String get projTplCreateEmpty => 'Boş proje oluştur';
+
+  @override
+  String get pt1Title => 'Kur\'an Hatmi ve Tefekkürü';
+
+  @override
+  String get pt1Desc => 'Kur\'an ezberi, tekrarı ve tefekkürü için adımlar';
+
+  @override
+  String get pt1G1 => 'Ezber ve Tekrar';
+
+  @override
+  String get pt1G1T1 => 'İlk 5 cüzü sağlam ezberle';
+
+  @override
+  String get pt1G1T2 => 'Ezberlenenleri her gün tekrar et';
+
+  @override
+  String get pt1G1T3 => 'Her gün çeyrek hizip dinlet';
+
+  @override
+  String get pt1G2 => 'Tefsir ve Tefekkür';
+
+  @override
+  String get pt1G2T1 => 'Planlı surelerin tefsirini oku';
+
+  @override
+  String get pt1G2T2 => 'Haftalık dersler ve tefekkürler not et';
+
+  @override
+  String get pt1G3 => 'Günlük Vird';
+
+  @override
+  String get pt1G3T1 => 'Her gün tertil ile 1 cüz oku';
+
+  @override
+  String get pt1G3T2 => 'Tecvidi düzeltmek için usta bir karî dinle';
+
+  @override
+  String get pt2Title => 'Uygulama Geliştirme ve Yayın';
+
+  @override
+  String get pt2Desc =>
+      'Planlamadan tasarıma ve yayına kadar uygulama adımları';
+
+  @override
+  String get pt2G1 => 'Planlama ve Mimari';
+
+  @override
+  String get pt2G1T1 => 'Gereksinimleri ve veri yapısını belirle';
+
+  @override
+  String get pt2G1T2 => 'Görevleri aşamalı sürümlere böl';
+
+  @override
+  String get pt2G2 => 'Tasarım ve UX';
+
+  @override
+  String get pt2G2T1 => 'Uygulama kimliğini ve simgesini tasarla';
+
+  @override
+  String get pt2G2T2 => 'Temel ekran akışlarını çiz';
+
+  @override
+  String get pt2G3 => 'Geliştirme ve Test';
+
+  @override
+  String get pt2G3T1 => 'Arayüz ekranlarını oluştur';
+
+  @override
+  String get pt2G3T2 => 'Mantığı ve veritabanını bağla';
+
+  @override
+  String get pt2G3T3 => 'Testleri yaz ve hataları gider';
+
+  @override
+  String get pt2G4 => 'Yayın ve Pazarlama';
+
+  @override
+  String get pt2G4T1 => 'Mağaza görsellerini ve açıklamasını hazırla';
+
+  @override
+  String get pt2G4T2 => 'İlk sürümü yayınla ve geri bildirim topla';
+
+  @override
+  String get pt3Title => 'Okuma ve Kültür Projesi';
+
+  @override
+  String get pt3Desc => 'Faydalı kitapları okuma, özetleme ve uygulama planı';
+
+  @override
+  String get pt3G1 => 'Kitap Listesi';
+
+  @override
+  String get pt3G1T1 => 'Siyer, düşünce ve yönetimden 3 kitap seç';
+
+  @override
+  String get pt3G1T2 => 'Günlük 15 sayfa okuma hedefi koy';
+
+  @override
+  String get pt3G2 => 'Okuma ve Özet';
+
+  @override
+  String get pt3G2T1 => 'Her kitaptan en önemli 10 fikri özetle';
+
+  @override
+  String get pt3G2T2 => 'Özel alıntıları Tefekkürlere kaydet';
+
+  @override
+  String get pt3G3 => 'Uygulama';
+
+  @override
+  String get pt3G3T1 => 'Her hafta öğrendiğin bir alışkanlığı uygula';
+
+  @override
+  String get pt4Title => 'Yeni Bir Dil Öğrenme';
+
+  @override
+  String get pt4Desc =>
+      'Kelime, dinleme, dilbilgisi ve konuşma için dengeli yol';
+
+  @override
+  String get pt4G1 => 'Kelime ve Dinleme';
+
+  @override
+  String get pt4G1T1 => 'Bağlamında günlük 15 yeni kelime öğren';
+
+  @override
+  String get pt4G1T2 => '20 dk eğitici podcast dinle';
+
+  @override
+  String get pt4G2 => 'Dilbilgisi ve Pratik';
+
+  @override
+  String get pt4G2T1 => 'Bir dilbilgisi dersi tamamla ve uygula';
+
+  @override
+  String get pt4G2T2 => 'Her gün kısa bir paragraf yaz';
+
+  @override
+  String get pt4G3 => 'Konuşma ve Okuma';
+
+  @override
+  String get pt4G3T1 => 'Haftada bir kolay makale oku';
+
+  @override
+  String get pt4G3T2 => '10 dakika sesli konuşma pratiği yap';
+
+  @override
+  String get pt5Title => 'Mağaza veya İş Kurma';
+
+  @override
+  String get pt5Desc => 'Pazar araştırmasından ilk satışa iş kurma adımları';
+
+  @override
+  String get pt5G1 => 'Pazar ve Ürün Araştırması';
+
+  @override
+  String get pt5G1T1 => 'Hedef kitleyi ve sorunu tanımla';
+
+  @override
+  String get pt5G1T2 => 'Tedarikçi seç ve fiyatlandır';
+
+  @override
+  String get pt5G2 => 'Marka ve Hazırlık';
+
+  @override
+  String get pt5G2T1 => 'Logo tasarla ve mağazayı kur';
+
+  @override
+  String get pt5G2T2 => 'Ödeme ve kargo ayarlarını yap';
+
+  @override
+  String get pt5G3 => 'Pazarlama ve Satış';
+
+  @override
+  String get pt5G3T1 => 'İçerik ve ilk lansman planını hazırla';
+
+  @override
+  String get pt5G3T2 => 'İlk 10 müşteriyle ilgilenip geliştir';
+
+  @override
+  String get pt6Title => 'Ramazan ve İbadet Mevsimi Hazırlığı';
+
+  @override
+  String get pt6Desc => 'Kalp, Kur\'an, kıyam ve sadaka için kapsamlı plan';
+
+  @override
+  String get pt6G1 => 'Kalp Hazırlığı ve Vird';
+
+  @override
+  String get pt6G1T1 => 'Hedeflenen hatim sayısını belirle';
+
+  @override
+  String get pt6G1T2 => 'Sabah-akşam zikir ve sünnetleri düzenle';
+
+  @override
+  String get pt6G2 => 'Oruç ve Kıyam';
+
+  @override
+  String get pt6G2T1 => 'Hazırlık için Pazartesi-Perşembe orucu';
+
+  @override
+  String get pt6G2T2 => 'Gece namazı için sabit bir düzen kur';
+
+  @override
+  String get pt6G3 => 'Sadaka ve Aile';
+
+  @override
+  String get pt6G3T1 => 'Sadaka ve iftar bütçesi ayır';
+
+  @override
+  String get pt6G3T2 => 'Haftalık aile tefekkür oturumu';
+
+  @override
+  String get pt7Title => 'Fitness ve Sağlık Yolculuğu';
+
+  @override
+  String get pt7Desc => 'Egzersiz, beslenme ve uyku için bütünsel program';
+
+  @override
+  String get pt7G1 => 'Egzersiz Planı';
+
+  @override
+  String get pt7G1T1 => 'Haftada 4 antrenman yap';
+
+  @override
+  String get pt7G1T2 => 'Günde 8.000 adım at';
+
+  @override
+  String get pt7G2 => 'Beslenme ve Su';
+
+  @override
+  String get pt7G2T1 => 'Günde 8 bardak su iç';
+
+  @override
+  String get pt7G2T2 => 'Dengeli öğün hazırla, şekeri azalt';
+
+  @override
+  String get pt7G3 => 'Uyku ve Dinlenme';
+
+  @override
+  String get pt7G3T1 => 'Her gece erken yatıp 7 saat uyu';
+
+  @override
+  String get pt7G3T2 => 'Antrenman sonrası 10 dk esneme';
+
+  @override
+  String get pt8Title => 'Sınav Hazırlığı ve Başarı';
+
+  @override
+  String get pt8Desc => 'Kaynak, çalışma programı ve deneme sınavı düzeni';
+
+  @override
+  String get pt8G1 => 'Kaynak Toplama';
+
+  @override
+  String get pt8G1T1 => 'Müfredatı ve özetleri çıkar';
+
+  @override
+  String get pt8G1T2 => 'Güçlü ve zayıf konuları belirle';
+
+  @override
+  String get pt8G2 => 'Çalışma Takvimi';
+
+  @override
+  String get pt8G2T1 => 'Günlük 45 dk odak çalışma';
+
+  @override
+  String get pt8G2T2 => 'Her bölümü zihin haritasıyla özetle';
+
+  @override
+  String get pt8G3 => 'Tekrar ve Denemeler';
+
+  @override
+  String get pt8G3T1 => '3 çıkmış sınav sorusu çöz';
+
+  @override
+  String get pt8G3T2 => 'Sınav öncesi sık hataları gözden geçir';
+
+  @override
+  String get pt9Title => 'Finans ve Birikim Düzeni';
+
+  @override
+  String get pt9Desc => 'Bütçe, borç yönetimi ve acil durum fonu';
+
+  @override
+  String get pt9G1 => 'Gider Tespiti';
+
+  @override
+  String get pt9G1T1 => 'Gelir ve sabit giderleri kaydet';
+
+  @override
+  String get pt9G1T2 => 'Gereksiz abonelikleri iptal et';
+
+  @override
+  String get pt9G2 => 'Bütçe ve Birikim';
+
+  @override
+  String get pt9G2T1 => 'Aylık sabit birikim oranı belirle';
+
+  @override
+  String get pt9G2T2 => '3 aylık acil durum fonu oluştur';
+
+  @override
+  String get pt9G3 => 'Sadaka ve Gelir Artışı';
+
+  @override
+  String get pt9G3T1 => 'Düzenli aylık sadaka ayır';
+
+  @override
+  String get pt9G3T2 => 'Ek gelir veya yeni beceri geliştir';
+
+  @override
+  String get pt10Title => 'Ev Düzeni ve Yenileme';
+
+  @override
+  String get pt10Desc => 'Ayıklama, sadeleşme ve oda düzeni planı';
+
+  @override
+  String get pt10G1 => 'Ayıklama';
+
+  @override
+  String get pt10G1T1 => 'Kıyafetleri ayır, fazlaları bağışla';
+
+  @override
+  String get pt10G1T2 => 'Eski kağıt ve bozuk eşyaları çıkar';
+
+  @override
+  String get pt10G2 => 'Düzen ve Depolama';
+
+  @override
+  String get pt10G2T1 => 'Çalışma masasını düzenle';
+
+  @override
+  String get pt10G2T2 => 'Dolap ve mutfağı kutularla düzenle';
+
+  @override
+  String get pt10G3 => 'Bakım ve İyileştirme';
+
+  @override
+  String get pt10G3T1 => 'Evdeki küçük arızaları onar';
+
+  @override
+  String get pt10G3T2 => 'Rahat ışık ve sade dokunuşlar ekle';
+
+  @override
+  String get at001 => 'Sabah Zikirleri';
+
+  @override
+  String get at002 => 'Sabah namazından doğuşa kadar günlük zikirler';
+
+  @override
+  String get at003 => 'Akşam Zikirleri';
+
+  @override
+  String get at004 => 'İkindiden akşama kadar günlük zikirler';
+
+  @override
+  String get at005 => 'Uyku Zikirleri ve Mülk Suresi';
+
+  @override
+  String get at006 => 'Abdest, Mülk Suresi ve uyku zikirleri';
+
+  @override
+  String get at007 => 'Kuşluk Namazı';
+
+  @override
+  String get at008 => 'Güneş yükseldikten öğleye kadar nafile namaz';
+
+  @override
+  String get at009 => 'rekat';
+
+  @override
+  String get at010 => 'Sünnet-i Müekkede (12 rekat)';
+
+  @override
+  String get at011 => 'Farz öncesi ve sonrası sünnetlere devam';
+
+  @override
+  String get at012 => 'Vitir Namazı';
+
+  @override
+  String get at013 => 'Gece namazının kapanışı, tek rekat bile olsa';
+
+  @override
+  String get at015 => 'Kehf Suresi';
+
+  @override
+  String get at016 => 'İki cuma arasında nur';
+
+  @override
+  String get at017 => 'sure';
+
+  @override
+  String get at018 => 'Günlük Kur\'an Tilaveti';
+
+  @override
+  String get at019 => 'Her gün tefekkürle sabit sayfa oku';
+
+  @override
+  String get at020 => 'sayfa';
+
+  @override
+  String get at021 => 'Kur\'an\'dan yeni bir sayfa ezberle';
+
+  @override
+  String get at022 => 'Sabah namazı sonrası yeni sayfa ezberle';
+
+  @override
+  String get at023 => 'Kur\'an Ezber Tekrarı';
+
+  @override
+  String get at024 => 'Eski ezberleri sağlam tutmak için tekrar';
+
+  @override
+  String get at025 => 'Teheccüd / Gece Namazı';
+
+  @override
+  String get at026 => 'Gece yarısında huzurlu münacat';
+
+  @override
+  String get at027 => '100 kez İstiğfar';
+
+  @override
+  String get at028 => 'Sıkıntıları hafifletmek ve tövbeyi tazelemek';
+
+  @override
+  String get at029 => 'kez';
+
+  @override
+  String get at030 => 'Salavat-ı Şerife ﷺ';
+
+  @override
+  String get at031 => 'Peygamber Efendimiz\'e ﷺ çokça salavat';
+
+  @override
+  String get at032 => 'Pazartesi ve Perşembe Orucu';
+
+  @override
+  String get at033 => 'Haftalık oruç sünnetini ihya et';
+
+  @override
+  String get at034 => 'Eyyâm-ı Bîd Orucu (13–15)';
+
+  @override
+  String get at035 => 'Her hicri ayın 13, 14 ve 15\'inde oruç';
+
+  @override
+  String get at036 => 'gün';
+
+  @override
+  String get at037 => 'Derin Çalışma Oturumu';
+
+  @override
+  String get at038 => 'En önemli hedefte 45 dk dikkatsiz odak';
+
+  @override
+  String get at039 => 'dk';
+
+  @override
+  String get at040 => 'Yarının görevlerini akşamdan planla';
+
+  @override
+  String get at041 => 'Net başlamak için yatmadan önce 3 öncelik yaz';
+
+  @override
+  String get at042 => 'Faydalı bir kitap oku';
+
+  @override
+  String get at043 => '10 sayfa dikkatle oku, bir ders not et';
+
+  @override
+  String get at044 => 'Yeni bir dil öğren';
+
+  @override
+  String get at045 => 'Günlük 15 dk dinleme ve kelime pratiği';
+
+  @override
+  String get at046 => 'Günlük ve tefekkür yazısı';
+
+  @override
+  String get at047 => 'Düşünceleri boşalt, nimet ve dersleri yaz';
+
+  @override
+  String get at048 => 'Podcast veya ders dinle';
+
+  @override
+  String get at049 => 'Yolculuk veya yürüyüşü faydalı dinlemeye çevir';
+
+  @override
+  String get at050 => 'Mesleki veya teknik beceri geliştir';
+
+  @override
+  String get at051 => 'Alanında bir dersi uygulamalı çalış';
+
+  @override
+  String get at052 => 'ders';
+
+  @override
+  String get at053 => 'Haftalık değerlendirme';
+
+  @override
+  String get at054 => 'Bu haftayı değerlendir, gelecek haftayı ayarla';
+
+  @override
+  String get at056 => 'Hedefleri gözden geçir';
+
+  @override
+  String get at057 => 'Ertesi günü planla';
+
+  @override
+  String get at058 => 'Eğitici video izle';
+
+  @override
+  String get at059 => 'video';
+
+  @override
+  String get at060 => 'Zeka bulmacaları çöz';
+
+  @override
+  String get at061 => 'Yaratıcı düşünme oturumu';
+
+  @override
+  String get at062 => 'Günde 8.000 adım';
+
+  @override
+  String get at063 => 'Zihin açıklığı ve enerji için günlük yürüyüş';
+
+  @override
+  String get at064 => 'adım';
+
+  @override
+  String get at065 => 'Spor salonuna git';
+
+  @override
+  String get at066 => 'Güç ve kondisyon antrenmanı';
+
+  @override
+  String get at067 => '30 dk yürüyüş';
+
+  @override
+  String get at068 => 'Açık havada düzenli yürüyüş';
+
+  @override
+  String get at069 => 'Esneme hareketleri';
+
+  @override
+  String get at070 => 'Uzun oturma sonrası sırt ve boynu rahatlat';
+
+  @override
+  String get at071 => '15 dk koşu';
+
+  @override
+  String get at072 => 'Kalp ve nefes kondisyonunu artır';
+
+  @override
+  String get at073 => 'Evde vücut ağırlığı antrenmanı';
+
+  @override
+  String get at074 => 'Şınav, barfiks ve karın egzersizleri';
+
+  @override
+  String get at076 => 'Bisiklet sürme';
+
+  @override
+  String get at077 => 'Yüzme';
+
+  @override
+  String get at078 => 'Rahatlama egzersizleri';
+
+  @override
+  String get at079 => 'Nefes egzersizleri';
+
+  @override
+  String get at080 => 'Merdiven çık';
+
+  @override
+  String get at081 => 'kat';
+
+  @override
+  String get at082 => '8 bardak su iç';
+
+  @override
+  String get at083 => 'bardak';
+
+  @override
+  String get at084 => 'Bir porsiyon sebze ye';
+
+  @override
+  String get at085 => 'porsiyon';
+
+  @override
+  String get at086 => 'Bir porsiyon meyve ye';
+
+  @override
+  String get at087 => 'İlave şekerden kaçın';
+
+  @override
+  String get at088 => 'Hazır yemekten uzak dur';
+
+  @override
+  String get at090 => 'Sağlıklı kahvaltı yap';
+
+  @override
+  String get at091 => 'Aralıklı oruç (16 saat)';
+
+  @override
+  String get at092 => 'saat';
+
+  @override
+  String get at093 => 'Yeşil çay iç';
+
+  @override
+  String get at094 => 'Çiğ kuruyemiş ye';
+
+  @override
+  String get at095 => 'avuç';
+
+  @override
+  String get at096 => 'Evde yemek yap';
+
+  @override
+  String get at097 => 'Anne babanın hatırını sor';
+
+  @override
+  String get at098 => 'Bir arkadaşla iletişime geç';
+
+  @override
+  String get at099 => 'Sıla-i rahim yap';
+
+  @override
+  String get at100 => 'Aileyle kaliteli vakit';
+
+  @override
+  String get at101 => 'Birine yardım et';
+
+  @override
+  String get at103 => 'Çocuklarla oyna';
+
+  @override
+  String get at104 => 'Küçük bir hediye ver';
+
+  @override
+  String get at105 => 'Güzel bir söz söyle';
+
+  @override
+  String get at106 => 'Dikkatle dinle';
+
+  @override
+  String get at107 => 'Hasta ziyareti yap';
+
+  @override
+  String get at108 => '7 saat uyu';
+
+  @override
+  String get at109 => 'Diş fırçala';
+
+  @override
+  String get at110 => 'Cilt bakımı';
+
+  @override
+  String get at111 => 'Duş al';
+
+  @override
+  String get at112 => 'Gözleri ekrandan dinlendir';
+
+  @override
+  String get at114 => 'Dik oturuş kontrolü';
+
+  @override
+  String get at115 => 'Düzenli sağlık kontrolü';
+
+  @override
+  String get at116 => 'Diş ipi kullan';
+
+  @override
+  String get at117 => 'Elleri iyice yıka';
+
+  @override
+  String get at118 => 'Gün ışığından faydalan';
+
+  @override
+  String get at119 => 'Sigarasız gün';
+
+  @override
+  String get at120 => 'Kafeini azalt';
+
+  @override
+  String get at121 => 'Yatmadan önce telefonsuz kal';
+
+  @override
+  String get at122 => 'Gıybetten kaçın';
+
+  @override
+  String get at123 => 'Geç yatma';
+
+  @override
+  String get at125 => 'Sosyal medyayı sınırla';
+
+  @override
+  String get at126 => 'Öfkeden kaçın';
+
+  @override
+  String get at127 => 'Tırnak yeme';
+
+  @override
+  String get at128 => 'Plansız alışveriş yapma';
+
+  @override
+  String get at129 => 'Şikayet etmekten kaçın';
+
+  @override
+  String get at130 => 'Yatağı topla';
+
+  @override
+  String get at131 => 'Bulaşıkları yıka';
+
+  @override
+  String get at132 => 'Odayı 10 dk topla';
+
+  @override
+  String get at133 => 'Çöpü çıkar';
+
+  @override
+  String get at134 => 'Çiçekleri sula';
+
+  @override
+  String get at136 => 'Evi havalandır';
+
+  @override
+  String get at137 => 'Yarının kıyafetini hazırla';
+
+  @override
+  String get at138 => 'Masayı düzenle';
+
+  @override
+  String get at139 => 'Faturaları öde';
+
+  @override
+  String get at140 => 'Ev alışverişi yap';
+
+  @override
+  String get at141 => 'Erken uyan';
+
+  @override
+  String get at142 => '3 nimet için şükret';
+
+  @override
+  String get at143 => 'Tüketimi azalt';
+
+  @override
+  String get at144 => 'Hatadan ders çıkar';
+
+  @override
+  String get at145 => 'Hobiye vakit ayır';
+
+  @override
+  String get at147 => 'Olumsuz haberlerden uzak dur';
+
+  @override
+  String get at148 => 'Harcamaları takip et';
+
+  @override
+  String get at149 => 'Doğada yürüyüş yap';
+
+  @override
+  String get at150 => 'İhtiyacın olmayanı bağışla';
+
+  @override
+  String get at151 => 'Gülümse';
+
+  @override
+  String get at152 => 'Günlük küçük sadaka';
+
+  @override
+  String get at153 => 'Az da olsa sürekli sadaka veya iyilik';
+
+  @override
+  String get at154 => 'Günlük harcamaları yaz';
+
+  @override
+  String get at155 => 'Mali farkındalık için her gideri kaydet';
+
+  @override
+  String get at156 => 'Gereksiz harcamasız gün';
+
+  @override
+  String get at157 => 'Sadece zorunlu ihtiyaçlara odaklan';
+
+  @override
+  String get at158 => 'Haftalık düzenli birikim';
+
+  @override
+  String get at159 => 'Acil durum veya yatırım için sabit tutar ayır';
+
+  @override
+  String get at160 => 'Aylık bütçe kontrolü';
+
+  @override
+  String get at161 => 'Gelir, gider, borç ve sadakayı gözden geçir';
+
+  @override
+  String get at162 => 'Helal finans becerisi öğren';
+
+  @override
+  String get at163 => 'Helal finans üzerine bir yazı oku';
+
+  @override
+  String get at165 => 'Sabah telefonsuz başla';
+
+  @override
+  String get at166 => 'Uyanınca ilk 45 dk sosyal medya yok';
+
+  @override
+  String get at167 => 'Uykudan önce ekranı bırak';
+
+  @override
+  String get at168 => 'Derin uyku için 30 dk önce telefonu bırak';
+
+  @override
+  String get at169 => 'Kaylule (Öğle Uykusu)';
+
+  @override
+  String get at170 => 'Öğleden sonra 20 dk dinlenme';
+
+  @override
+  String get at171 => 'Düzenli erken uyku';
+
+  @override
+  String get at172 => 'Sabaha dinç kalkmak için 23:00 öncesi uyu';
+
+  @override
+  String get at173 => 'Bildirimleri ve uygulamaları temizle';
+
+  @override
+  String get at174 => 'Dikkat dağıtan bildirimleri kapat';
+
+  @override
+  String get at175 => 'Haftalık internetsiz mola';
+
+  @override
+  String get at176 => 'Doğa, aile veya kitap için 2 saat';
 }

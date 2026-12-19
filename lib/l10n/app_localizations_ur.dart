@@ -497,7 +497,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get focusModeTimer => 'ٹائمر';
 
   @override
-  String get focusModeOpen => 'آزاد';
+  String get focusModeOpen => 'کھلی توجہ';
 
   @override
   String focusModeUntilDesc(String prayer, String time, String remaining) {
@@ -3603,4 +3603,1162 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get notifFocusEndedChannel => 'توجہ کے سیشن کا اختتام';
+
+  @override
+  String get hijriMonth1 => 'محرم';
+
+  @override
+  String get hijriMonth2 => 'صفر';
+
+  @override
+  String get hijriMonth3 => 'ربیع الاول';
+
+  @override
+  String get hijriMonth4 => 'ربیع الثانی';
+
+  @override
+  String get hijriMonth5 => 'جمادی الاول';
+
+  @override
+  String get hijriMonth6 => 'جمادی الثانی';
+
+  @override
+  String get hijriMonth7 => 'رجب';
+
+  @override
+  String get hijriMonth8 => 'شعبان';
+
+  @override
+  String get hijriMonth9 => 'رمضان';
+
+  @override
+  String get hijriMonth10 => 'شوال';
+
+  @override
+  String get hijriMonth11 => 'ذوالقعدہ';
+
+  @override
+  String get hijriMonth12 => 'ذوالحجہ';
+
+  @override
+  String get hijriYearSuffix => 'ھ';
+
+  @override
+  String get quoteActive01 => 'آج کا چھوٹا قدم کل کی عادت بنتا ہے۔';
+
+  @override
+  String get quoteActive02 =>
+      'ثابت قدمی جلد بازی سے قیمتی ہے؛ سکون سے جاری رکھیں۔';
+
+  @override
+  String get quoteActive03 => 'خالص نیت ہر عمل کو آسان بنا دیتی ہے۔';
+
+  @override
+  String get quoteActive04 =>
+      'جو آپ کی روح کو مضبوط کرے اسے ایک لمحہ بھی نہ ٹالیں۔';
+
+  @override
+  String get quoteActive05 =>
+      'جو محنت کرے گا وہ پائے گا، جو بوئے گا وہ کاٹے گا۔';
+
+  @override
+  String get quoteActive06 => 'اللہ آپ کے وقت میں برکت دے؛ ابھی آغاز کریں۔';
+
+  @override
+  String get quoteActive07 => 'اچھی عادت ہر روز اپنے آپ پر صدقہ ہے۔';
+
+  @override
+  String get quoteActive08 =>
+      'جس نے اللہ پر توکل کر کے کوشش کی وہ کبھی ناکام نہ ہوا۔';
+
+  @override
+  String get quoteActive09 =>
+      'تھوڑا اور مسلسل عمل زیادہ اور منقطع عمل سے بہتر ہے۔';
+
+  @override
+  String get quoteActive10 => 'تسلسل معجزے پیدا کرتا ہے۔';
+
+  @override
+  String get quoteActive11 => 'وقت گزرنے سے پہلے قدم بڑھائیں۔';
+
+  @override
+  String get quoteIdle01 => 'یہ لمحہ قیمتی ہے، اسے کسی مفید کام میں لگائیں۔';
+
+  @override
+  String get quoteIdle02 => 'فارغ لمحات نئی مفید عادت بونے کا بہترین موقع ہیں۔';
+
+  @override
+  String get quoteIdle03 =>
+      'اپنے دن کو بے عمل نہ گزرنے دیں، ابھی کوئی سرگرمی شامل کریں!';
+
+  @override
+  String get quoteIdle04 =>
+      'کیا خیال ہے آج کوئی چھوٹی عادت شامل کریں جو دن بدل دے؟';
+
+  @override
+  String get quoteIdle05 => 'اس پرسکون لمحے میں ایک سادہ ہدف طے کریں۔';
+
+  @override
+  String get quoteIdle06 =>
+      'آج کا صفحہ سفید ہے، آپ طے کریں کہ اس پر کیا لکھنا ہے۔';
+
+  @override
+  String get quoteIdle07 =>
+      'تھوڑا آرام ٹھیک ہے، مگر اس کے بعد کا قدم بارآور بنائیں۔';
+
+  @override
+  String get aiQualityAcceptable => 'مناسب';
+
+  @override
+  String get aiQualityGood => 'اچھی';
+
+  @override
+  String get aiQualityExcellent => 'بہترین';
+
+  @override
+  String get aiModelBadgeLight => 'ہلکا';
+
+  @override
+  String get aiModelDescLight =>
+      'تیز ترین اور ہلکا ماڈل، بیشتر فونز کے لیے موزوں۔';
+
+  @override
+  String get aiModelBadgeBalanced => 'متوازن';
+
+  @override
+  String get aiModelDescBalanced => 'رفتار اور معیار کے درمیان بہترین توازن۔';
+
+  @override
+  String get aiModelBadgeSmart => 'ذہین';
+
+  @override
+  String get aiModelDescSmart =>
+      'منصوبہ بندی اور گفتگو کے لیے گہری سمجھ؛ زیادہ ریم درکار ہے۔';
+
+  @override
+  String get aiModelSpeedFast => 'تیز';
+
+  @override
+  String get aiModelSpeedMedium => 'متوسط';
+
+  @override
+  String aiAlertBusyTitle(String label) {
+    return 'مصروف شیڈول $label';
+  }
+
+  @override
+  String aiAlertBusyBody(int count, int minutes) {
+    return 'تقریباً $minutes منٹ میں $count کام ہیں۔ کیا انہیں دوبارہ تقسیم کریں؟';
+  }
+
+  @override
+  String aiAlertBusyPrompt(
+      int count, String label, int minutes, String titles) {
+    return 'میرے پاس $label ($minutes منٹ) میں $count کام ہیں: $titles۔ باقی نمازوں پر متوازن تقسیم تجویز کریں۔';
+  }
+
+  @override
+  String aiAlertFullDayTitle(int count) {
+    return 'مصروف دن ($count کام)';
+  }
+
+  @override
+  String get aiAlertFullDayBody =>
+      'شام قریب ہے اور ابھی کوئی کام مکمل نہیں ہوا۔ کیا اہم ترجیحات طے کریں؟';
+
+  @override
+  String aiAlertFullDayPrompt(int count) {
+    return 'آج $count کام باقی ہیں اور میں نے ابھی شروع نہیں کیا۔ سونے سے پہلے عملی ترجیحات ترتیب دیں۔';
+  }
+
+  @override
+  String get aiErrMissingGroqKey => 'براہِ کرم پہلے Groq API کلید درج کریں۔';
+
+  @override
+  String get aiErrInvalidGroqKey =>
+      'Groq کلید غلط یا زائد المیعاد ہے۔ ترتیبات میں چیک کریں۔';
+
+  @override
+  String get aiErrGroqRateLimit =>
+      'Groq کی حد پوری ہو گئی۔ تھوڑا انتظار کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String get aiErrGroqModelUnavailable =>
+      'منتخب Groq ماڈل دستیاب نہیں (404)۔ ترتیبات سے دوسرا ماڈل چنیں۔';
+
+  @override
+  String aiErrGroqStatus(int code) {
+    return 'Groq سے رابطہ نہیں ہو سکا (کوڈ $code)۔';
+  }
+
+  @override
+  String get aiErrNoInternetRetry =>
+      'انٹرنیٹ کنکشن نہیں ہے۔ نیٹ ورک چیک کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String get aiErrGroqTimeout =>
+      'Groq کنکشن کا وقت ختم ہو گیا۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get aiErrLocalModelMissing =>
+      'مقامی ماڈل کی فائل موجود نہیں۔ ترتیبات سے دوبارہ ڈاؤن لوڈ کریں۔';
+
+  @override
+  String get aiErrLocalModelRun =>
+      'اس ڈیوائس پر مقامی ماڈل نہیں چل سکا۔ ہلکا ماڈل یا کلاؤڈ آزمائیں۔';
+
+  @override
+  String get aiErrLocalModelUnexpected => 'مقامی ماڈل چلاتے وقت خرابی پیش آئی۔';
+
+  @override
+  String aiErrDlStatus(int code) {
+    return 'ماڈل ڈاؤن لوڈ نہیں ہو سکا (کوڈ $code)۔';
+  }
+
+  @override
+  String get aiErrDlInterrupted =>
+      'ڈاؤن لوڈ مکمل ہونے سے پہلے رک گیا۔ آپ بعد میں جاری رکھ سکتے ہیں۔';
+
+  @override
+  String get aiErrDlCorrupt =>
+      'ڈاؤن لوڈ فائل نامکمل یا خراب ہے (غلط GGUF فارمیٹ)۔';
+
+  @override
+  String get aiErrDlNoInternet =>
+      'ڈاؤن لوڈ مکمل کرنے کے لیے انٹرنیٹ کنکشن نہیں ہے۔';
+
+  @override
+  String get unitHourShort => 'گھ';
+
+  @override
+  String get unitMinShort => 'م';
+
+  @override
+  String get unitSecShort => 'س';
+
+  @override
+  String get focusModeRibat => 'اذان تک رباط';
+
+  @override
+  String get focusModePomodoro => 'سمارٹ پومودورو';
+
+  @override
+  String get focusModeCustom => 'مخصوص ٹائمر';
+
+  @override
+  String get focusBreakOverTitle => 'وقفہ ختم ☕';
+
+  @override
+  String get focusBreakOverBody => 'کیا آپ اگلے سیشن کے لیے تیار ہیں؟';
+
+  @override
+  String get focusShortBreakTitle => 'مختصر وقفہ ☕';
+
+  @override
+  String get focusShortBreakBody => 'توجہ کا وقت مکمل! 5 منٹ آرام کریں۔';
+
+  @override
+  String get projTplCatAll => 'سب';
+
+  @override
+  String get projTplCatFaith => 'ایمان و علم';
+
+  @override
+  String get projTplCatTech => 'ٹیک اور کام';
+
+  @override
+  String get projTplCatLife => 'زندگی اور صحت';
+
+  @override
+  String get projTplSheetTitle => 'معاون منصوبہ ٹیمپلیٹس';
+
+  @override
+  String get projTplSheetSubtitle =>
+      'ٹیمپلیٹ منتخب کریں، مراحل دیکھیں یا اپنی مرضی کے مطابق بنائیں';
+
+  @override
+  String get projTplSearchHint => 'تلاش کریں: قرآن، ایپ، زبان، مالیات...';
+
+  @override
+  String get projTplEmpty => 'کوئی مماثل ٹیمپلیٹ نہیں ملا';
+
+  @override
+  String projTplGroupsBadge(int count) {
+    return '$count حصے';
+  }
+
+  @override
+  String projTplTasksBadge(int count) {
+    return '$count کام';
+  }
+
+  @override
+  String get projTplNameLabel => 'منصوبے کا نام';
+
+  @override
+  String get projTplNameHint => 'منصوبے کا نام لکھیں...';
+
+  @override
+  String get projTplIncludeGroups => 'تیار حصے اور کام شامل کریں';
+
+  @override
+  String get projTplPickBelow => 'نیچے سے موزوں کام منتخب کریں';
+
+  @override
+  String get projTplEmptyNotice =>
+      'منصوبہ صرف نام اور آئیکن کے ساتھ خالی بنے گا';
+
+  @override
+  String get projTplDeselectAll => 'سب ہٹائیں';
+
+  @override
+  String get projTplSelectAll => 'سب منتخب کریں';
+
+  @override
+  String projTplCreateSelected(int count) {
+    return 'منتخب کاموں کے ساتھ بنائیں ($count)';
+  }
+
+  @override
+  String get projTplCreateEmpty => 'خالی منصوبہ بنائیں';
+
+  @override
+  String get pt1Title => 'ختم اور تدبرِ قرآن';
+
+  @override
+  String get pt1Desc => 'قرآن کریم کے حفظ، دہرائی اور تدبر کے مراحل';
+
+  @override
+  String get pt1G1 => 'حفظ اور دہرائی';
+
+  @override
+  String get pt1G1T1 => 'پہلے 5 پارے پختگی سے حفظ کریں';
+
+  @override
+  String get pt1G1T2 => 'روزانہ محفوظ شدہ حصے کی دہرائی';
+
+  @override
+  String get pt1G1T3 => 'روزانہ چوتھائی حزب سنائیں';
+
+  @override
+  String get pt1G2 => 'تفسیر اور تدبر';
+
+  @override
+  String get pt1G2T1 => 'مقررہ سورتوں کی تفسیر پڑھیں';
+
+  @override
+  String get pt1G2T2 => 'ہفتہ وار فوائد اور تأملات لکھیں';
+
+  @override
+  String get pt1G3 => 'روزانہ ورد';
+
+  @override
+  String get pt1G3T1 => 'روزانہ ایک پارہ ترتیل سے پڑھیں';
+
+  @override
+  String get pt1G3T2 => 'تصحیح کے لیے ماہر قاری کو سنیں';
+
+  @override
+  String get pt2Title => 'ایپ تیار اور لانچ کریں';
+
+  @override
+  String get pt2Desc => 'منصوبہ بندی اور ڈیزائن سے لانچ تک کے مراحل';
+
+  @override
+  String get pt2G1 => 'منصوبہ بندی اور ڈھانچہ';
+
+  @override
+  String get pt2G1T1 => 'ضروریات اور ڈیٹا ڈھانچہ طے کریں';
+
+  @override
+  String get pt2G1T2 => 'کاموں کو مرحلہ وار ریلیز میں بانٹیں';
+
+  @override
+  String get pt2G2 => 'ڈیزائن اور صارف تجربہ';
+
+  @override
+  String get pt2G2T1 => 'ایپ کی پہچان اور آئیکن ڈیزائن کریں';
+
+  @override
+  String get pt2G2T2 => 'بنیادی اسکرینوں کا خاکہ بنائیں';
+
+  @override
+  String get pt2G3 => 'ترقی اور جانچ';
+
+  @override
+  String get pt2G3T1 => 'یوزر انٹرفیس اسکرینیں بنائیں';
+
+  @override
+  String get pt2G3T2 => 'لاجک اور ڈیٹا بیس منسلک کریں';
+
+  @override
+  String get pt2G3T3 => 'ٹیسٹ لکھیں اور خامیاں دور کریں';
+
+  @override
+  String get pt2G4 => 'لانچ اور تشہیر';
+
+  @override
+  String get pt2G4T1 => 'اسکرین شاٹس اور اسٹور تفصیل تیار کریں';
+
+  @override
+  String get pt2G4T2 => 'پہلا ورژن شائع کریں اور آراء لیں';
+
+  @override
+  String get pt3Title => 'مطالعہ اور آگہی کا منصوبہ';
+
+  @override
+  String get pt3Desc => 'مفید کتابیں پڑھنے، خلاصہ بنانے اور عمل کرنے کا منصوبہ';
+
+  @override
+  String get pt3G1 => 'کتابوں کی فہرست';
+
+  @override
+  String get pt3G1T1 => 'سیرت، فکر اور انتظام پر 3 کتابیں چنیں';
+
+  @override
+  String get pt3G1T2 => 'روزانہ 15 صفحات کا مطالعہ طے کریں';
+
+  @override
+  String get pt3G2 => 'مطالعہ اور خلاصہ';
+
+  @override
+  String get pt3G2T1 => 'ہر کتاب کے 10 اہم نکات لکھیں';
+
+  @override
+  String get pt3G2T2 => 'پسندیدہ اقتباسات تأملات میں محفوظ کریں';
+
+  @override
+  String get pt3G3 => 'عملی نفاذ';
+
+  @override
+  String get pt3G3T1 => 'ہر ہفتے سیکھی ہوئی ایک عادت اپنائیں';
+
+  @override
+  String get pt4Title => 'نئی زبان پر عبور';
+
+  @override
+  String get pt4Desc => 'الفاظ، سماعت، قواعد اور گفتگو کا متوازن راستہ';
+
+  @override
+  String get pt4G1 => 'ذخیرہ الفاظ اور سماعت';
+
+  @override
+  String get pt4G1T1 => 'روزانہ سیاق کے ساتھ 15 نئے الفاظ سیکھیں';
+
+  @override
+  String get pt4G1T2 => '20 منٹ تعلیمی پوڈکاسٹ سنیں';
+
+  @override
+  String get pt4G2 => 'قواعد اور مشق';
+
+  @override
+  String get pt4G2T1 => 'ایک قواعد کا سبق مکمل کر کے مشق کریں';
+
+  @override
+  String get pt4G2T2 => 'روزانہ اس زبان میں ایک مختصر پیراگراف لکھیں';
+
+  @override
+  String get pt4G3 => 'گفتگو اور مطالعہ';
+
+  @override
+  String get pt4G3T1 => 'ہفتہ وار ایک آسان مضمون پڑھیں';
+
+  @override
+  String get pt4G3T2 => '10 منٹ بلند آواز میں بولنے کی مشق کریں';
+
+  @override
+  String get pt5Title => 'اسٹور یا کاروبار کا آغاز';
+
+  @override
+  String get pt5Desc => 'مارکیٹ تحقیق سے پہلی فروخت تک کے مراحل';
+
+  @override
+  String get pt5G1 => 'مارکیٹ اور پروڈکٹ ریسرچ';
+
+  @override
+  String get pt5G1T1 => 'ہدف گاہک اور مسئلہ واضح کریں';
+
+  @override
+  String get pt5G1T2 => 'سپلائرز کا انتخاب اور قیمتوں کا تعین';
+
+  @override
+  String get pt5G2 => 'پہچان اور تیاری';
+
+  @override
+  String get pt5G2T1 => 'لوگو ڈیزائن اور آن لائن اسٹور کی تیاری';
+
+  @override
+  String get pt5G2T2 => 'ادائیگی اور ترسیل کے طریقے ترتیب دیں';
+
+  @override
+  String get pt5G3 => 'مارکیٹنگ اور فروخت';
+
+  @override
+  String get pt5G3T1 => 'مواد اور پہلی لانچ کا منصوبہ';
+
+  @override
+  String get pt5G3T2 => 'پہلے 10 صارفین سے رابطہ اور بہتری';
+
+  @override
+  String get pt6Title => 'رمضان / عبادت کے موسم کی تیاری';
+
+  @override
+  String get pt6Desc => 'دل کی تیاری، قرآن، قیام اور صدقات کا جامع منصوبہ';
+
+  @override
+  String get pt6G1 => 'دل کی تیاری اور ورد';
+
+  @override
+  String get pt6G1T1 => 'ختمِ قرآن کا ہدف طے کریں';
+
+  @override
+  String get pt6G1T2 => 'صبح و شام کے اذکار اور سنتوں کی ترتیب';
+
+  @override
+  String get pt6G2 => 'روزہ اور قیام';
+
+  @override
+  String get pt6G2T1 => 'تیاری کے لیے پیر اور جمعرات کا روزہ';
+
+  @override
+  String get pt6G2T2 => 'قیام اللیل کا مستقل معمول مقرر کریں';
+
+  @override
+  String get pt6G3 => 'صدقہ اور خاندان';
+
+  @override
+  String get pt6G3T1 => 'صدقہ اور افطار کا بجٹ مقرر کریں';
+
+  @override
+  String get pt6G3T2 => 'خاندان کے ساتھ ہفتہ وار تدبر نشست';
+
+  @override
+  String get pt7Title => 'فٹنس اور جسمانی صحت کا سفر';
+
+  @override
+  String get pt7Desc => 'ورزش، خوراک اور پرسکون نیند کا متوازن پروگرام';
+
+  @override
+  String get pt7G1 => 'ورزش کا منصوبہ';
+
+  @override
+  String get pt7G1T1 => 'ہفتے میں 4 بار ورزش کریں';
+
+  @override
+  String get pt7G1T2 => 'روزانہ 8000 قدم چلیں';
+
+  @override
+  String get pt7G2 => 'خوراک اور پانی';
+
+  @override
+  String get pt7G2T1 => 'روزانہ 8 گلاس پانی پئیں';
+
+  @override
+  String get pt7G2T2 => 'متوازن کھانا اور چینی میں کمی';
+
+  @override
+  String get pt7G3 => 'نیند اور آرام';
+
+  @override
+  String get pt7G3T1 => 'روزانہ جلدی سو کر 7 گھنٹے نیند لیں';
+
+  @override
+  String get pt7G3T2 => 'ورزش کے بعد 10 منٹ اسٹریچنگ';
+
+  @override
+  String get pt8Title => 'امتحان کی تیاری اور کامیابی';
+
+  @override
+  String get pt8Desc => 'ذرائع، مطالعے کا شیڈول اور پرچوں کی مشق';
+
+  @override
+  String get pt8G1 => 'ذرائع اکٹھا کرنا';
+
+  @override
+  String get pt8G1T1 => 'نصاب اور مستند خلاصے اکٹھا کریں';
+
+  @override
+  String get pt8G1T2 => 'مضبوط اور کمزور مضامین کی نشاندہی';
+
+  @override
+  String get pt8G2 => 'مطالعے کا شیڈول';
+
+  @override
+  String get pt8G2T1 => 'روزانہ 45 منٹ توجہ سے مطالعہ';
+
+  @override
+  String get pt8G2T2 => 'ہر باب کا ذہنی نقشہ بنائیں';
+
+  @override
+  String get pt8G3 => 'دہرائی اور نمونہ پرچے';
+
+  @override
+  String get pt8G3T1 => '3 سابقہ امتحانی پرچے حل کریں';
+
+  @override
+  String get pt8G3T2 => 'امتحان سے پہلے عام غلطیوں کی دہرائی';
+
+  @override
+  String get pt9Title => 'مالی معاملات اور بچت کا نظام';
+
+  @override
+  String get pt9Desc => 'بجٹ، واجبات اور ہنگامی فنڈ کی تشکیل';
+
+  @override
+  String get pt9G1 => 'اخراجات کا جائزہ';
+
+  @override
+  String get pt9G1T1 => 'آمدنی اور مستقل اخراجات درج کریں';
+
+  @override
+  String get pt9G1T2 => 'غیر ضروری سبسکرپشنز بند کریں';
+
+  @override
+  String get pt9G2 => 'بجٹ اور بچت';
+
+  @override
+  String get pt9G2T1 => 'ماہانہ بچت کی مستقل شرح مقرر کریں';
+
+  @override
+  String get pt9G2T2 => '3 ماہ کا ہنگامی فنڈ بنائیں';
+
+  @override
+  String get pt9G3 => 'صدقہ اور آمدنی میں اضافہ';
+
+  @override
+  String get pt9G3T1 => 'باقاعدہ ماہانہ صدقہ مقرر کریں';
+
+  @override
+  String get pt9G3T2 => 'اضافی آمدنی یا نئی مہارت پر کام';
+
+  @override
+  String get pt10Title => 'گھر کی ترتیب اور تازگی';
+
+  @override
+  String get pt10Desc => 'چھانٹنے، سادگی اور کمروں کو منظم کرنے کا منصوبہ';
+
+  @override
+  String get pt10G1 => 'چھانٹی اور صفائی';
+
+  @override
+  String get pt10G1T1 => 'کپڑے چھانٹیں اور اضافی عطیہ کریں';
+
+  @override
+  String get pt10G1T2 => 'پرانے کاغذات اور خراب اشیاء ہٹائیں';
+
+  @override
+  String get pt10G2 => 'ترتیب اور ذخیرہ';
+
+  @override
+  String get pt10G2T1 => 'مطالعے اور کام کی میز منظم کریں';
+
+  @override
+  String get pt10G2T2 => 'الماریوں اور کچن کو صاف ڈبوں سے ترتیب دیں';
+
+  @override
+  String get pt10G3 => 'مرمت اور بہتری';
+
+  @override
+  String get pt10G3T1 => 'گھر کی چھوٹی خرابیاں درست کریں';
+
+  @override
+  String get pt10G3T2 => 'خوبصورت اور پرسکون روشنی شامل کریں';
+
+  @override
+  String get at001 => 'صبح کے اذکار';
+
+  @override
+  String get at002 => 'فجر کے بعد طلوعِ آفتاب تک حصن المسلم کے اذکار';
+
+  @override
+  String get at003 => 'شام کے اذکار';
+
+  @override
+  String get at004 => 'عصر کے بعد مغرب تک حصن المسلم کے اذکار';
+
+  @override
+  String get at005 => 'سونے کے اذکار اور سورہ ملک';
+
+  @override
+  String get at006 => 'وضو، سورہ ملک کی تلاوت اور سونے کے اذکار';
+
+  @override
+  String get at007 => 'نمازِ چاشت (ضحیٰ)';
+
+  @override
+  String get at008 => 'سورج بلند ہونے سے ظہر سے پہلے تک نمازِ اوابین';
+
+  @override
+  String get at009 => 'رکعت';
+
+  @override
+  String get at010 => 'سنن رواتب (12 رکعت)';
+
+  @override
+  String get at011 => 'فرض نمازوں سے پہلے اور بعد کی سنتوں کی پابندی';
+
+  @override
+  String get at012 => 'نمازِ وتر';
+
+  @override
+  String get at013 => 'رات کی نماز کا اختتام اگرچہ ایک رکعت ہی سے';
+
+  @override
+  String get at015 => 'سورہ کہف';
+
+  @override
+  String get at016 => 'دو جمعوں کے درمیان نور';
+
+  @override
+  String get at017 => 'سورہ';
+
+  @override
+  String get at018 => 'روزانہ تلاوتِ قرآن';
+
+  @override
+  String get at019 => 'روزانہ تدبر کے ساتھ مقررہ صفحات یا پارے کی تلاوت';
+
+  @override
+  String get at020 => 'صفحہ';
+
+  @override
+  String get at021 => 'قرآن کا ایک نیا صفحہ حفظ کریں';
+
+  @override
+  String get at022 => 'فجر کے بعد نیا صفحہ یاد کر کے پختہ کریں';
+
+  @override
+  String get at023 => 'محفوظ شدہ قرآن کی دہرائی';
+
+  @override
+  String get at024 => 'سابقہ حفظ کو پختہ رکھنے کے لیے دہرائی';
+
+  @override
+  String get at025 => 'قیام اللیل / تہجد';
+
+  @override
+  String get at026 => 'رات کی خاموشی میں مناجات';
+
+  @override
+  String get at027 => 'استغفار 100 بار';
+
+  @override
+  String get at028 => 'غموں سے نجات اور روزانہ توبہ کی تجدید';
+
+  @override
+  String get at029 => 'بار';
+
+  @override
+  String get at030 => 'درود شریف ﷺ';
+
+  @override
+  String get at031 => 'حضور ﷺ پر کثرت سے درود بھیجیں';
+
+  @override
+  String get at032 => 'پیر اور جمعرات کا روزہ';
+
+  @override
+  String get at033 => 'ہفتہ وار سنت روزے کا احیاء';
+
+  @override
+  String get at034 => 'ایامِ بیض کے روزے (13، 14، 15)';
+
+  @override
+  String get at035 => 'ہر ہجری ماہ کی 13، 14 اور 15 تاریخ کا روزہ';
+
+  @override
+  String get at036 => 'دن';
+
+  @override
+  String get at037 => 'گہرے کام کا سیشن';
+
+  @override
+  String get at038 => 'اہم ترین ہدف پر بغیر خلل کے 45 منٹ توجہ';
+
+  @override
+  String get at039 => 'منٹ';
+
+  @override
+  String get at040 => 'کل کے کام رات کو منصوبہ بند کریں';
+
+  @override
+  String get at041 => 'صبح واضح آغاز کے لیے سونے سے پہلے 3 ترجیحات لکھیں';
+
+  @override
+  String get at042 => 'مفید کتاب کا مطالعہ';
+
+  @override
+  String get at043 => '10 صفحات توجہ سے پڑھیں اور ایک فائدہ لکھیں';
+
+  @override
+  String get at044 => 'نئی زبان سیکھیں';
+
+  @override
+  String get at045 => 'روزانہ 15 منٹ سماعت اور الفاظ کی مشق';
+
+  @override
+  String get at046 => 'روزنامچہ اور تأمل';
+
+  @override
+  String get at047 => 'خیالات لکھیں اور نعمتوں و اسباق کو محفوظ کریں';
+
+  @override
+  String get at048 => 'پوڈکاسٹ یا علمی درس سنیں';
+
+  @override
+  String get at049 => 'سفر یا چہل قدمی کے وقت کو مفید علم میں لگائیں';
+
+  @override
+  String get at050 => 'فنی یا پیشہ ورانہ مہارت سیکھیں';
+
+  @override
+  String get at051 => 'اپنے شعبے کے ایک سبق کی عملی مشق';
+
+  @override
+  String get at052 => 'سبق';
+
+  @override
+  String get at053 => 'ہفتہ وار پیشرفت کا جائزہ';
+
+  @override
+  String get at054 => 'اس ہفتے کی کارکردگی کا جائزہ اور اگلا منصوبہ';
+
+  @override
+  String get at056 => 'اہداف کا جائزہ';
+
+  @override
+  String get at057 => 'اگلے دن کی منصوبہ بندی';
+
+  @override
+  String get at058 => 'تعلیمی ویڈیو دیکھیں';
+
+  @override
+  String get at059 => 'ویڈیو';
+
+  @override
+  String get at060 => 'ذہنی پہیلیاں حل کریں';
+
+  @override
+  String get at061 => 'تخلیقی سوچ کا سیشن';
+
+  @override
+  String get at062 => 'روزانہ 8000 قدم';
+
+  @override
+  String get at063 => 'چستی اور ذہنی سکون کے لیے روزانہ چہل قدمی';
+
+  @override
+  String get at064 => 'قدم';
+
+  @override
+  String get at065 => 'جم جائیں';
+
+  @override
+  String get at066 => 'طاقت اور فٹنس کی ورزش';
+
+  @override
+  String get at067 => '30 منٹ چہل قدمی';
+
+  @override
+  String get at068 => 'کھلی فضا میں باقاعدہ چہل قدمی';
+
+  @override
+  String get at069 => 'اسٹریچنگ اور لچک';
+
+  @override
+  String get at070 => 'دیر تک بیٹھنے کے بعد کمر اور گردن کی اکڑن دور کریں';
+
+  @override
+  String get at071 => '15 منٹ دوڑ';
+
+  @override
+  String get at072 => 'دل اور سانس کی فٹنس میں اضافہ';
+
+  @override
+  String get at073 => 'گھر پر جسمانی ورزش';
+
+  @override
+  String get at074 => 'پش اپس، پل اپس اور کور ورزشیں';
+
+  @override
+  String get at076 => 'سائیکلنگ';
+
+  @override
+  String get at077 => 'تیراکی';
+
+  @override
+  String get at078 => 'سکون بخش ورزشیں';
+
+  @override
+  String get at079 => 'سانس کی ورزشیں';
+
+  @override
+  String get at080 => 'سیڑھیاں چڑھیں';
+
+  @override
+  String get at081 => 'منزل';
+
+  @override
+  String get at082 => '8 گلاس پانی پئیں';
+
+  @override
+  String get at083 => 'گلاس';
+
+  @override
+  String get at084 => 'سبزیوں کی ایک خوراک لیں';
+
+  @override
+  String get at085 => 'حصہ';
+
+  @override
+  String get at086 => 'پھل کی ایک خوراک لیں';
+
+  @override
+  String get at087 => 'اضافی چینی سے پرہیز';
+
+  @override
+  String get at088 => 'فاسٹ فوڈ سے پرہیز';
+
+  @override
+  String get at090 => 'صحت مند ناشتہ کریں';
+
+  @override
+  String get at091 => 'وقفاتی روزہ (16 گھنٹے)';
+
+  @override
+  String get at092 => 'گھنٹہ';
+
+  @override
+  String get at093 => 'سبز چائے پئیں';
+
+  @override
+  String get at094 => 'خشک میوہ جات کھائیں';
+
+  @override
+  String get at095 => 'مٹھی بھر';
+
+  @override
+  String get at096 => 'گھر پر کھانا پکائیں';
+
+  @override
+  String get at097 => 'والدین کی خیریت دریافت کریں';
+
+  @override
+  String get at098 => 'کسی دوست سے رابطہ کریں';
+
+  @override
+  String get at099 => 'صلہ رحمی';
+
+  @override
+  String get at100 => 'خاندان کے ساتھ معیاری وقت';
+
+  @override
+  String get at101 => 'کسی کی مدد کریں';
+
+  @override
+  String get at103 => 'بچوں کے ساتھ کھیلیں';
+
+  @override
+  String get at104 => 'چھوٹا تحفہ دیں';
+
+  @override
+  String get at105 => 'اچھی اور میٹھی بات کہیں';
+
+  @override
+  String get at106 => 'توجہ سے سنیں';
+
+  @override
+  String get at107 => 'مریض کی عیادت';
+
+  @override
+  String get at108 => '7 گھنٹے نیند لیں';
+
+  @override
+  String get at109 => 'دانت صاف کریں';
+
+  @override
+  String get at110 => 'جلد کی دیکھ بھال';
+
+  @override
+  String get at111 => 'غسل کریں';
+
+  @override
+  String get at112 => 'اسکرین سے آنکھوں کو آرام دیں';
+
+  @override
+  String get at114 => 'درست انداز میں بیٹھیں';
+
+  @override
+  String get at115 => 'باقاعدہ طبی معائنہ';
+
+  @override
+  String get at116 => 'ڈینٹل فلاس کا استعمال';
+
+  @override
+  String get at117 => 'ہاتھ اچھی طرح دھوئیں';
+
+  @override
+  String get at118 => 'دھوپ میں وقت گزاریں';
+
+  @override
+  String get at119 => 'تمباکو نوشی کے بغیر دن';
+
+  @override
+  String get at120 => 'کیفین کم کریں';
+
+  @override
+  String get at121 => 'سونے سے پہلے فون استعمال نہ کریں';
+
+  @override
+  String get at122 => 'غیبت سے بچیں';
+
+  @override
+  String get at123 => 'دیر تک نہ جاگیں';
+
+  @override
+  String get at125 => 'سوشل میڈیا محدود کریں';
+
+  @override
+  String get at126 => 'غصے سے پرہیز';
+
+  @override
+  String get at127 => 'ناخن نہ کاٹیں';
+
+  @override
+  String get at128 => 'بے سوچے خریداری سے پرہیز';
+
+  @override
+  String get at129 => 'شکایت سے پرہیز';
+
+  @override
+  String get at130 => 'بستر ترتیب دیں';
+
+  @override
+  String get at131 => 'برتن دھوئیں';
+
+  @override
+  String get at132 => '10 منٹ کمرہ صاف کریں';
+
+  @override
+  String get at133 => 'کوڑا باہر نکالیں';
+
+  @override
+  String get at134 => 'پودوں کو پانی دیں';
+
+  @override
+  String get at136 => 'گھر کو ہوادار بنائیں';
+
+  @override
+  String get at137 => 'کل کے کپڑے تیار کریں';
+
+  @override
+  String get at138 => 'میز ترتیب دیں';
+
+  @override
+  String get at139 => 'بل ادا کریں';
+
+  @override
+  String get at140 => 'گھر کا سودا سلف لائیں';
+
+  @override
+  String get at141 => 'جلدی جاگیں';
+
+  @override
+  String get at142 => 'تین نعمتوں پر شکر ادا کریں';
+
+  @override
+  String get at143 => 'خرچ میں اعتدال';
+
+  @override
+  String get at144 => 'غلطی سے سبق سیکھیں';
+
+  @override
+  String get at145 => 'مشغلے کے لیے وقت نکالیں';
+
+  @override
+  String get at147 => 'منفی خبروں سے دوری';
+
+  @override
+  String get at148 => 'اخراجات پر نظر رکھیں';
+
+  @override
+  String get at149 => 'فطرت میں چہل قدمی';
+
+  @override
+  String get at150 => 'اضافی چیز عطیہ کریں';
+
+  @override
+  String get at151 => 'مسکرائیں';
+
+  @override
+  String get at152 => 'روزانہ معمولی صدقہ';
+
+  @override
+  String get at153 => 'اگرچہ کھجور کے ایک ٹکڑے یا صدقہ جاریہ کی صورت میں';
+
+  @override
+  String get at154 => 'روزانہ اخراجات درج کریں';
+
+  @override
+  String get at155 => 'مالی آگہی کے لیے ہر خرچ کا اندراج';
+
+  @override
+  String get at156 => 'بغیر غیر ضروری خرچ کا دن';
+
+  @override
+  String get at157 => 'صرف ضروریات تک محدود رہیں';
+
+  @override
+  String get at158 => 'ہفتہ وار منظم بچت';
+
+  @override
+  String get at159 => 'ہنگامی حالات یا سرمایہ کاری کے لیے رقم الگ رکھیں';
+
+  @override
+  String get at160 => 'ماہانہ بجٹ کا جائزہ';
+
+  @override
+  String get at161 => 'آمدنی، اخراجات، واجبات اور صدقات کا جائزہ';
+
+  @override
+  String get at162 => 'حلال مالیات یا سرمایہ کاری کی مہارت';
+
+  @override
+  String get at163 => 'حلال مالی انتظام پر ایک مضمون پڑھیں';
+
+  @override
+  String get at165 => 'صبح بغیر سوشل میڈیا اسکرولنگ';
+
+  @override
+  String get at166 => 'جاگنے کے بعد پہلے 45 منٹ سوشل میڈیا سے دوری';
+
+  @override
+  String get at167 => 'سونے سے پہلے اسکرین سے دوری';
+
+  @override
+  String get at168 => 'گہری نیند کے لیے سونے سے 30 منٹ پہلے فون دور رکھیں';
+
+  @override
+  String get at169 => 'سنت قیلولہ';
+
+  @override
+  String get at170 => 'دوپہر کے بعد 20 منٹ کا ہلکا آرام';
+
+  @override
+  String get at171 => 'باقاعدہ جلدی سونا';
+
+  @override
+  String get at172 => 'فجر کے لیے تازہ دم اٹھنے کو 11 بجے سے پہلے سوئیں';
+
+  @override
+  String get at173 => 'اطلاعات اور ایپس کی صفائی';
+
+  @override
+  String get at174 => 'خلال ڈالنے والی اطلاعات بند کریں';
+
+  @override
+  String get at175 => 'ہفتہ وار آف لائن وقفہ';
+
+  @override
+  String get at176 => 'فطرت، خاندان یا کتاب پڑھنے کے لیے دو گھنٹے';
 }

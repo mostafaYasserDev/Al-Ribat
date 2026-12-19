@@ -1,3 +1,5 @@
+import 'package:al_ribat/core/l10n/active_l10n.dart';
+
 /// Pure Dart utilities for formatting focus durations and countdowns
 /// consistently across the timer card, mini-player, mode selector, and history.
 abstract final class FocusTimeFormatter {
@@ -27,12 +29,12 @@ abstract final class FocusTimeFormatter {
     final minutes = clamped % 60;
 
     if (hours > 0 && minutes > 0) {
-      return '$hoursس $minutesد';
+      return '$hours${ActiveL10n.current.unitHourShort} $minutes${ActiveL10n.current.unitMinShort}';
     }
     if (hours > 0) {
-      return '$hoursس';
+      return '$hours${ActiveL10n.current.unitHourShort}';
     }
-    return '$minutesد';
+    return '$minutes${ActiveL10n.current.unitMinShort}';
   }
 
   /// Formats [totalSeconds] into a readable Arabic duration string
@@ -40,19 +42,21 @@ abstract final class FocusTimeFormatter {
   static String formatSecondsReadable(int totalSeconds) {
     final clamped = totalSeconds < 0 ? 0 : totalSeconds;
     if (clamped < 60) {
-      return '$clampedث';
+      return '$clamped${ActiveL10n.current.unitSecShort}';
     }
     final hours = clamped ~/ 3600;
     final minutes = (clamped % 3600) ~/ 60;
     final seconds = clamped % 60;
 
     if (hours > 0) {
-      return minutes > 0 ? '$hoursس $minutesد' : '$hoursس';
+      return minutes > 0
+          ? '$hours${ActiveL10n.current.unitHourShort} $minutes${ActiveL10n.current.unitMinShort}'
+          : '$hours${ActiveL10n.current.unitHourShort}';
     }
     if (seconds > 0 && minutes < 10) {
-      return '$minutesد $secondsث';
+      return '$minutes${ActiveL10n.current.unitMinShort} $seconds${ActiveL10n.current.unitSecShort}';
     }
-    return '$minutesد';
+    return '$minutes${ActiveL10n.current.unitMinShort}';
   }
 
   /// Rounds [totalSeconds] to the nearest minute using a 30-second threshold

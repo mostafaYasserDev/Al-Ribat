@@ -500,7 +500,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get focusModeTimer => 'Timer';
 
   @override
-  String get focusModeOpen => 'Bebas';
+  String get focusModeOpen => 'Fokus bebas';
 
   @override
   String focusModeUntilDesc(String prayer, String time, String remaining) {
@@ -3619,4 +3619,1176 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get notifFocusEndedChannel => 'Akhir Sesi Fokus';
+
+  @override
+  String get hijriMonth1 => 'Muharram';
+
+  @override
+  String get hijriMonth2 => 'Safar';
+
+  @override
+  String get hijriMonth3 => 'Rabiul Awal';
+
+  @override
+  String get hijriMonth4 => 'Rabiul Akhir';
+
+  @override
+  String get hijriMonth5 => 'Jumadil Awal';
+
+  @override
+  String get hijriMonth6 => 'Jumadil Akhir';
+
+  @override
+  String get hijriMonth7 => 'Rajab';
+
+  @override
+  String get hijriMonth8 => 'Syakban';
+
+  @override
+  String get hijriMonth9 => 'Ramadan';
+
+  @override
+  String get hijriMonth10 => 'Syawal';
+
+  @override
+  String get hijriMonth11 => 'Zulkaidah';
+
+  @override
+  String get hijriMonth12 => 'Zulhijah';
+
+  @override
+  String get hijriYearSuffix => 'H';
+
+  @override
+  String get quoteActive01 =>
+      'Langkah kecil hari ini membangun kebiasaan esok.';
+
+  @override
+  String get quoteActive02 =>
+      'Konsistensi lebih berharga dari tergesa; lanjutkan dengan tenang.';
+
+  @override
+  String get quoteActive03 =>
+      'Niat yang tulus membuat amal terasa lebih ringan.';
+
+  @override
+  String get quoteActive04 =>
+      'Jangan tunda hal yang menguatkan jiwamu meski semenit.';
+
+  @override
+  String get quoteActive05 =>
+      'Siapa bersungguh-sungguh akan berhasil; yang menanam akan menuai.';
+
+  @override
+  String get quoteActive06 =>
+      'Semoga Allah memberkahi waktumu; mulai sekarang.';
+
+  @override
+  String get quoteActive07 =>
+      'Kebiasaan baik adalah sedekah harian untuk dirimu.';
+
+  @override
+  String get quoteActive08 =>
+      'Tak akan kecewa orang yang berserah pada Allah lalu berusaha.';
+
+  @override
+  String get quoteActive09 =>
+      'Sedikit namun istiqamah lebih baik dari banyak namun terputus.';
+
+  @override
+  String get quoteActive10 => 'Konsistensi melahirkan keajaiban.';
+
+  @override
+  String get quoteActive11 => 'Bersegeralah selagi waktu masih ada.';
+
+  @override
+  String get quoteIdle01 =>
+      'Waktumu berharga, investasikan pada aktivitas yang bermanfaat.';
+
+  @override
+  String get quoteIdle02 =>
+      'Waktu luang adalah peluang menanam kebiasaan baru.';
+
+  @override
+  String get quoteIdle03 =>
+      'Jangan biarkan hari berlalu tanpa amal, tambah aktivitas sekarang!';
+
+  @override
+  String get quoteIdle04 =>
+      'Bagaimana jika menambah satu kebiasaan kecil hari ini?';
+
+  @override
+  String get quoteIdle05 =>
+      'Manfaatkan ketenangan ini untuk menetapkan satu target ringan.';
+
+  @override
+  String get quoteIdle06 =>
+      'Hari ini lembaran putih; kamu yang menentukan isinya.';
+
+  @override
+  String get quoteIdle07 =>
+      'Istirahat itu perlu, namun jadikan langkah setelahnya bermakna.';
+
+  @override
+  String get aiQualityAcceptable => 'Cukup';
+
+  @override
+  String get aiQualityGood => 'Baik';
+
+  @override
+  String get aiQualityExcellent => 'Sangat baik';
+
+  @override
+  String get aiModelBadgeLight => 'Ringan';
+
+  @override
+  String get aiModelDescLight =>
+      'Model tercepat dan ringan, cocok untuk sebagian besar ponsel.';
+
+  @override
+  String get aiModelBadgeBalanced => 'Seimbang';
+
+  @override
+  String get aiModelDescBalanced =>
+      'Keseimbangan terbaik antara kecepatan dan kualitas bahasa.';
+
+  @override
+  String get aiModelBadgeSmart => 'Cerdas';
+
+  @override
+  String get aiModelDescSmart =>
+      'Pemahaman lebih dalam untuk perencanaan; butuh RAM lebih besar.';
+
+  @override
+  String get aiModelSpeedFast => 'Cepat';
+
+  @override
+  String get aiModelSpeedMedium => 'Sedang';
+
+  @override
+  String aiAlertBusyTitle(String label) {
+    return 'Jadwal padat $label';
+  }
+
+  @override
+  String aiAlertBusyBody(int count, int minutes) {
+    return 'Ada $count tugas dalam ~$minutes menit. Mau ditata ulang?';
+  }
+
+  @override
+  String aiAlertBusyPrompt(
+      int count, String label, int minutes, String titles) {
+    return 'Saya punya $count tugas $label ($minutes menit): $titles. Sarankan pembagian yang lebih lega.';
+  }
+
+  @override
+  String aiAlertFullDayTitle(int count) {
+    return 'Hari padat ($count tugas)';
+  }
+
+  @override
+  String get aiAlertFullDayBody =>
+      'Belum ada tugas selesai menjelang sore. Mau susun prioritas utama?';
+
+  @override
+  String aiAlertFullDayPrompt(int count) {
+    return 'Ada $count tugas tersisa hari ini. Bantu urutkan prioritas realistis sebelum tidur.';
+  }
+
+  @override
+  String get aiErrMissingGroqKey => 'Masukkan kunci API Groq terlebih dahulu.';
+
+  @override
+  String get aiErrInvalidGroqKey =>
+      'Kunci Groq tidak valid atau kedaluwarsa. Periksa di Pengaturan.';
+
+  @override
+  String get aiErrGroqRateLimit =>
+      'Batas permintaan Groq tercapai. Tunggu sebentar lalu coba lagi.';
+
+  @override
+  String get aiErrGroqModelUnavailable =>
+      'Model Groq tidak tersedia (404). Coba model lain di Pengaturan.';
+
+  @override
+  String aiErrGroqStatus(int code) {
+    return 'Gagal terhubung ke Groq (kode $code).';
+  }
+
+  @override
+  String get aiErrNoInternetRetry =>
+      'Tidak ada koneksi internet. Cek jaringan lalu coba lagi.';
+
+  @override
+  String get aiErrGroqTimeout => 'Waktu koneksi Groq habis. Silakan coba lagi.';
+
+  @override
+  String get aiErrLocalModelMissing =>
+      'File model lokal tidak ditemukan. Unduh ulang di Pengaturan.';
+
+  @override
+  String get aiErrLocalModelRun =>
+      'Gagal menjalankan model lokal. Coba model lebih ringan atau Cloud.';
+
+  @override
+  String get aiErrLocalModelUnexpected =>
+      'Terjadi kesalahan saat menjalankan model lokal.';
+
+  @override
+  String aiErrDlStatus(int code) {
+    return 'Gagal mengunduh model (kode $code).';
+  }
+
+  @override
+  String get aiErrDlInterrupted =>
+      'Unduhan terhenti. Kamu dapat melanjutkan nanti.';
+
+  @override
+  String get aiErrDlCorrupt =>
+      'File unduhan rusak atau tidak lengkap (format GGUF tidak valid).';
+
+  @override
+  String get aiErrDlNoInternet =>
+      'Tidak ada koneksi internet untuk menyelesaikan unduhan.';
+
+  @override
+  String get unitHourShort => 'j';
+
+  @override
+  String get unitMinShort => 'm';
+
+  @override
+  String get unitSecShort => 'd';
+
+  @override
+  String get focusModeRibat => 'Hingga azan';
+
+  @override
+  String get focusModePomodoro => 'Pomodoro cerdas';
+
+  @override
+  String get focusModeCustom => 'Timer khusus';
+
+  @override
+  String get focusBreakOverTitle => 'Istirahat selesai ☕';
+
+  @override
+  String get focusBreakOverBody => 'Siap untuk sesi fokus berikutnya?';
+
+  @override
+  String get focusShortBreakTitle => 'Istirahat singkat ☕';
+
+  @override
+  String get focusShortBreakBody => 'Sesi fokus selesai! Istirahat 5 menit.';
+
+  @override
+  String get projTplCatAll => 'Semua';
+
+  @override
+  String get projTplCatFaith => 'Iman & Ilmu';
+
+  @override
+  String get projTplCatTech => 'Teknologi & Kerja';
+
+  @override
+  String get projTplCatLife => 'Hidup & Sehat';
+
+  @override
+  String get projTplSheetTitle => 'Templat Proyek Pilihan';
+
+  @override
+  String get projTplSheetSubtitle =>
+      'Pilih templat, tinjau tahapnya, atau sesuaikan';
+
+  @override
+  String get projTplSearchHint => 'Cari: Quran, aplikasi, bahasa, keuangan...';
+
+  @override
+  String get projTplEmpty => 'Tidak ada templat proyek yang cocok';
+
+  @override
+  String projTplGroupsBadge(int count) {
+    return '$count bagian';
+  }
+
+  @override
+  String projTplTasksBadge(int count) {
+    return '$count tugas';
+  }
+
+  @override
+  String get projTplNameLabel => 'Nama proyek';
+
+  @override
+  String get projTplNameHint => 'Tulis nama proyek...';
+
+  @override
+  String get projTplIncludeGroups => 'Sertakan bagian & tugas bawaan';
+
+  @override
+  String get projTplPickBelow => 'Pilih tugas yang sesuai di bawah';
+
+  @override
+  String get projTplEmptyNotice =>
+      'Proyek dibuat kosong hanya dengan nama & ikon';
+
+  @override
+  String get projTplDeselectAll => 'Hapus semua';
+
+  @override
+  String get projTplSelectAll => 'Pilih semua';
+
+  @override
+  String projTplCreateSelected(int count) {
+    return 'Buat dengan pilihan ($count)';
+  }
+
+  @override
+  String get projTplCreateEmpty => 'Buat proyek kosong';
+
+  @override
+  String get pt1Title => 'Khatam & Tadabur Al-Qur\'an';
+
+  @override
+  String get pt1Desc => 'Tahapan menghafal, murojaah, dan tadabur Al-Qur\'an';
+
+  @override
+  String get pt1G1 => 'Hafalan & Murojaah';
+
+  @override
+  String get pt1G1T1 => 'Hafal 5 juz pertama dengan mutqin';
+
+  @override
+  String get pt1G1T2 => 'Murojaah hafalan setiap hari';
+
+  @override
+  String get pt1G1T3 => 'Setoran seperempat hizb setiap hari';
+
+  @override
+  String get pt1G2 => 'Tafsir & Tadabur';
+
+  @override
+  String get pt1G2T1 => 'Baca tafsir surah yang ditentukan';
+
+  @override
+  String get pt1G2T2 => 'Catat faedah dan tadabur mingguan';
+
+  @override
+  String get pt1G3 => 'Tilawah Harian';
+
+  @override
+  String get pt1G3T1 => 'Tilawah 1 juz setiap hari dengan tartil';
+
+  @override
+  String get pt1G3T2 => 'Simak qari tepercaya untuk perbaiki bacaan';
+
+  @override
+  String get pt2Title => 'Bangun & Rilis Aplikasi';
+
+  @override
+  String get pt2Desc => 'Tahapan membangun aplikasi dari rencana hingga rilis';
+
+  @override
+  String get pt2G1 => 'Perencanaan & Struktur';
+
+  @override
+  String get pt2G1T1 => 'Tentukan kebutuhan dan skema data';
+
+  @override
+  String get pt2G1T2 => 'Bagi tugas ke beberapa rilis bertahap';
+
+  @override
+  String get pt2G2 => 'Desain & UX';
+
+  @override
+  String get pt2G2T1 => 'Rancang identitas visual & ikon aplikasi';
+
+  @override
+  String get pt2G2T2 => 'Gambar alur layar utama';
+
+  @override
+  String get pt2G3 => 'Pengembangan & Pengujian';
+
+  @override
+  String get pt2G3T1 => 'Bangun tampilan layar';
+
+  @override
+  String get pt2G3T2 => 'Hubungkan logika & basis data';
+
+  @override
+  String get pt2G3T3 => 'Tulis pengujian & perbaiki bug';
+
+  @override
+  String get pt2G4 => 'Rilis & Pemasaran';
+
+  @override
+  String get pt2G4T1 => 'Siapkan tangkapan layar & deskripsi toko';
+
+  @override
+  String get pt2G4T2 => 'Rilis versi pertama & kumpulkan masukan';
+
+  @override
+  String get pt3Title => 'Proyek Membaca & Wawasan';
+
+  @override
+  String get pt3Desc =>
+      'Rencana praktis membaca, merangkum, dan mengamalkan buku';
+
+  @override
+  String get pt3G1 => 'Daftar Buku';
+
+  @override
+  String get pt3G1T1 => 'Pilih 3 buku sirah, pemikiran & manajemen';
+
+  @override
+  String get pt3G1T2 => 'Target baca 15 halaman per hari';
+
+  @override
+  String get pt3G2 => 'Baca & Rangkum';
+
+  @override
+  String get pt3G2T1 => 'Rangkum 10 ide utama dari tiap buku';
+
+  @override
+  String get pt3G2T2 => 'Simpan kutipan pilihan di Refleksi';
+
+  @override
+  String get pt3G3 => 'Praktik Nyata';
+
+  @override
+  String get pt3G3T1 => 'Terapkan satu kebiasaan bermanfaat tiap pekan';
+
+  @override
+  String get pt4Title => 'Kuasai Bahasa Baru';
+
+  @override
+  String get pt4Desc =>
+      'Jalur seimbang kosakata, menyimak, tata bahasa & bicara';
+
+  @override
+  String get pt4G1 => 'Kosakata & Menyimak';
+
+  @override
+  String get pt4G1T1 => 'Hafal 15 kata baru harian dalam konteks';
+
+  @override
+  String get pt4G1T2 => 'Dengar podcast belajar 20 menit';
+
+  @override
+  String get pt4G2 => 'Tata Bahasa & Latihan';
+
+  @override
+  String get pt4G2T1 => 'Selesaikan satu pelajaran tata bahasa';
+
+  @override
+  String get pt4G2T2 => 'Tulis satu paragraf singkat tiap hari';
+
+  @override
+  String get pt4G3 => 'Bicara & Membaca';
+
+  @override
+  String get pt4G3T1 => 'Baca satu artikel ringan per pekan';
+
+  @override
+  String get pt4G3T2 => 'Latihan bicara lantang 10 menit';
+
+  @override
+  String get pt5Title => 'Luncurkan Toko atau Usaha';
+
+  @override
+  String get pt5Desc =>
+      'Langkah memulai usaha dari riset pasar hingga penjualan';
+
+  @override
+  String get pt5G1 => 'Riset Pasar & Produk';
+
+  @override
+  String get pt5G1T1 => 'Tentukan target pasar dan masalah';
+
+  @override
+  String get pt5G1T2 => 'Pilih pemasok dan tetapkan harga';
+
+  @override
+  String get pt5G2 => 'Identitas & Persiapan';
+
+  @override
+  String get pt5G2T1 => 'Rancang logo & siapkan toko daring';
+
+  @override
+  String get pt5G2T2 => 'Atur metode pembayaran & pengiriman';
+
+  @override
+  String get pt5G3 => 'Pemasaran & Penjualan';
+
+  @override
+  String get pt5G3T1 => 'Susun rencana konten & peluncuran';
+
+  @override
+  String get pt5G3T2 => 'Tindak lanjuti 10 pelanggan pertama';
+
+  @override
+  String get pt6Title => 'Persiapan Ramadan & Musim Taat';
+
+  @override
+  String get pt6Desc => 'Rencana menata hati, Qur\'an, qiyam & sedekah';
+
+  @override
+  String get pt6G1 => 'Persiapan Hati & Wirid';
+
+  @override
+  String get pt6G1T1 => 'Tentukan target khatam Al-Qur\'an';
+
+  @override
+  String get pt6G1T2 => 'Rapikan zikir pagi/petang & sunah';
+
+  @override
+  String get pt6G2 => 'Puasa & Qiyam';
+
+  @override
+  String get pt6G2T1 => 'Puasa Senin-Kamis sebagai latihan';
+
+  @override
+  String get pt6G2T2 => 'Tetapkan jadwal rutin qiyamul lail';
+
+  @override
+  String get pt6G3 => 'Sedekah & Keluarga';
+
+  @override
+  String get pt6G3T1 => 'Siapkan anggaran sedekah & iftar';
+
+  @override
+  String get pt6G3T2 => 'Kajian keluarga mingguan bersama';
+
+  @override
+  String get pt7Title => 'Perjalanan Kebugaran';
+
+  @override
+  String get pt7Desc => 'Program terpadu latihan, nutrisi & tidur sehat';
+
+  @override
+  String get pt7G1 => 'Rencana Latihan';
+
+  @override
+  String get pt7G1T1 => 'Lakukan 4 sesi latihan per pekan';
+
+  @override
+  String get pt7G1T2 => 'Capai 8.000 langkah tiap hari';
+
+  @override
+  String get pt7G2 => 'Nutrisi & Air';
+
+  @override
+  String get pt7G2T1 => 'Minum 8 gelas air per hari';
+
+  @override
+  String get pt7G2T2 => 'Siapkan makan seimbang & kurangi gula';
+
+  @override
+  String get pt7G3 => 'Tidur & Pemulihan';
+
+  @override
+  String get pt7G3T1 => 'Tidur 7 jam lebih awal tiap malam';
+
+  @override
+  String get pt7G3T2 => 'Peregangan 10 menit usai latihan';
+
+  @override
+  String get pt8Title => 'Sukses Belajar & Ujian';
+
+  @override
+  String get pt8Desc => 'Atur materi, jadwal belajar & latihan soal';
+
+  @override
+  String get pt8G1 => 'Kumpulkan Materi';
+
+  @override
+  String get pt8G1T1 => 'Data silabus & ringkasan utama';
+
+  @override
+  String get pt8G1T2 => 'Petakan kekuatan & kelemahan materi';
+
+  @override
+  String get pt8G2 => 'Jadwal Belajar';
+
+  @override
+  String get pt8G2T1 => 'Sesi fokus belajar 45 menit harian';
+
+  @override
+  String get pt8G2T2 => 'Buat peta konsep tiap bab';
+
+  @override
+  String get pt8G3 => 'Ulasan & Latihan';
+
+  @override
+  String get pt8G3T1 => 'Kerjakan 3 paket soal tahun lalu';
+
+  @override
+  String get pt8G3T2 => 'Tinjau kesalahan umum sebelum ujian';
+
+  @override
+  String get pt9Title => 'Atur Keuangan & Tabungan';
+
+  @override
+  String get pt9Desc => 'Atur anggaran, kewajiban & dana darurat';
+
+  @override
+  String get pt9G1 => 'Data Kewajiban';
+
+  @override
+  String get pt9G1T1 => 'Catat pemasukan & tagihan tetap';
+
+  @override
+  String get pt9G1T2 => 'Hentikan langganan tak terpakai';
+
+  @override
+  String get pt9G2 => 'Anggaran & Tabungan';
+
+  @override
+  String get pt9G2T1 => 'Tetapkan porsi tabungan bulanan';
+
+  @override
+  String get pt9G2T2 => 'Bangun dana darurat 3 bulan';
+
+  @override
+  String get pt9G3 => 'Sedekah & Tambah Income';
+
+  @override
+  String get pt9G3T1 => 'Sisihkan sedekah rutin bulanan';
+
+  @override
+  String get pt9G3T2 => 'Kembangkan keahlian atau income tambahan';
+
+  @override
+  String get pt10Title => 'Rapikan & Segarkan Rumah';
+
+  @override
+  String get pt10Desc => 'Rencana praktis memilah & menata ruangan';
+
+  @override
+  String get pt10G1 => 'Pilah & Kurangi';
+
+  @override
+  String get pt10G1T1 => 'Pilah baju & donasikan yang tak terpakai';
+
+  @override
+  String get pt10G1T2 => 'Buang kertas & barang rusak';
+
+  @override
+  String get pt10G2 => 'Tata & Simpan';
+
+  @override
+  String get pt10G2T1 => 'Rapikan meja kerja & belajar';
+
+  @override
+  String get pt10G2T2 => 'Atur lemari & dapur dengan kotak rapi';
+
+  @override
+  String get pt10G3 => 'Perawatan & Sentuhan';
+
+  @override
+  String get pt10G3T1 => 'Perbaiki kerusakan kecil di rumah';
+
+  @override
+  String get pt10G3T2 => 'Tambah sentuhan hangat & pencahayaan nyaman';
+
+  @override
+  String get at001 => 'Zikir Pagi';
+
+  @override
+  String get at002 => 'Benteng zikir selepas Subuh hingga terbit matahari';
+
+  @override
+  String get at003 => 'Zikir Petang';
+
+  @override
+  String get at004 => 'Benteng zikir selepas Asar hingga Magrib';
+
+  @override
+  String get at005 => 'Zikir Tidur & Surah Al-Mulk';
+
+  @override
+  String get at006 => 'Wudu, membaca Surah Al-Mulk & zikir sebelum tidur';
+
+  @override
+  String get at007 => 'Salat Duha';
+
+  @override
+  String get at008 =>
+      'Salat sunah pagi sejak matahari meninggi hingga jelang Zuhur';
+
+  @override
+  String get at009 => 'rakaat';
+
+  @override
+  String get at010 => 'Salat Sunah Rawatib (12 rakaat)';
+
+  @override
+  String get at011 => 'Istiqamah menjaga salat sunah sebelum dan sesudah fardu';
+
+  @override
+  String get at012 => 'Salat Witir';
+
+  @override
+  String get at013 => 'Penutup salat malam walau hanya satu rakaat';
+
+  @override
+  String get at015 => 'Surah Al-Kahfi';
+
+  @override
+  String get at016 => 'Cahaya di antara dua Jumat';
+
+  @override
+  String get at017 => 'surah';
+
+  @override
+  String get at018 => 'Tilawah Al-Qur\'an Harian';
+
+  @override
+  String get at019 => 'Baca satu juz atau beberapa halaman rutin setiap hari';
+
+  @override
+  String get at020 => 'halaman';
+
+  @override
+  String get at021 => 'Hafal 1 halaman baru Al-Qur\'an';
+
+  @override
+  String get at022 => 'Hafal dan kuatkan satu halaman baru selepas Subuh';
+
+  @override
+  String get at023 => 'Murojaah Hafalan Al-Qur\'an';
+
+  @override
+  String get at024 => 'Jaga hafalan lama agar tetap kuat';
+
+  @override
+  String get at025 => 'Qiyamul Lail';
+
+  @override
+  String get at026 => 'Kemuliaan mukmin dan munajat di sepertiga malam';
+
+  @override
+  String get at027 => 'Istigfar 100 kali';
+
+  @override
+  String get at028 => 'Melapangkan hati dan memperbarui tobat setiap hari';
+
+  @override
+  String get at029 => 'kali';
+
+  @override
+  String get at030 => 'Selawat kepada Nabi ﷺ';
+
+  @override
+  String get at031 => 'Perbanyak selawat atas Baginda Nabi ﷺ';
+
+  @override
+  String get at032 => 'Puasa Senin & Kamis';
+
+  @override
+  String get at033 => 'Menghidupkan sunah puasa mingguan';
+
+  @override
+  String get at034 => 'Puasa Ayyamul Bidh';
+
+  @override
+  String get at035 => 'Puasa tanggal 13, 14, dan 15 setiap bulan Hijriah';
+
+  @override
+  String get at036 => 'hari';
+
+  @override
+  String get at037 => 'Sesi Fokus Mendalam (Deep Work)';
+
+  @override
+  String get at038 => '45 menit fokus penuh tanpa gangguan pada target utama';
+
+  @override
+  String get at039 => 'menit';
+
+  @override
+  String get at040 => 'Rencanakan tugas esok malam ini';
+
+  @override
+  String get at041 =>
+      'Tulis 3 prioritas utama sebelum tidur agar pagi lebih terarah';
+
+  @override
+  String get at042 => 'Baca buku bermanfaat';
+
+  @override
+  String get at043 => 'Baca 10 halaman fokus dan catat satu pelajaran';
+
+  @override
+  String get at044 => 'Belajar bahasa baru';
+
+  @override
+  String get at045 => 'Latihan menyimak & kosakata 15 menit harian';
+
+  @override
+  String get at046 => 'Menulis jurnal & refleksi';
+
+  @override
+  String get at047 => 'Tuangkan pikiran dan catat nikmat serta hikmah';
+
+  @override
+  String get at048 => 'Dengar podcast atau kajian';
+
+  @override
+  String get at049 => 'Manfaatkan perjalanan atau jalan kaki untuk belajar';
+
+  @override
+  String get at050 => 'Asah keahlian kerja/teknis';
+
+  @override
+  String get at051 => 'Praktikkan satu materi sesuai bidangmu';
+
+  @override
+  String get at052 => 'pelajaran';
+
+  @override
+  String get at053 => 'Evaluasi pekanan';
+
+  @override
+  String get at054 => 'Tinjau capaian pekan ini dan rapikan rencana depan';
+
+  @override
+  String get at056 => 'Tinjau target';
+
+  @override
+  String get at057 => 'Rencanakan hari esok';
+
+  @override
+  String get at058 => 'Tonton video edukasi';
+
+  @override
+  String get at059 => 'video';
+
+  @override
+  String get at060 => 'Latihan teka-teki otak';
+
+  @override
+  String get at061 => 'Sesi ide kreatif';
+
+  @override
+  String get at062 => '8.000 langkah harian';
+
+  @override
+  String get at063 =>
+      'Jalan santai harian untuk kebugaran dan kejernihan pikiran';
+
+  @override
+  String get at064 => 'langkah';
+
+  @override
+  String get at065 => 'Pergi ke gym';
+
+  @override
+  String get at066 => 'Latihan kekuatan dan kebugaran tubuh';
+
+  @override
+  String get at067 => 'Jalan kaki 30 menit';
+
+  @override
+  String get at068 => 'Jalan santai rutin di luar ruangan';
+
+  @override
+  String get at069 => 'Latihan peregangan';
+
+  @override
+  String get at070 => 'Kurangi kaku punggung & leher usai duduk lama';
+
+  @override
+  String get at071 => 'Lari 15 menit';
+
+  @override
+  String get at072 => 'Tingkatkan kebugaran jantung & napas';
+
+  @override
+  String get at073 => 'Latihan beban tubuh di rumah';
+
+  @override
+  String get at074 => 'Push-up, pull-up & latihan inti di rumah';
+
+  @override
+  String get at076 => 'Bersepeda';
+
+  @override
+  String get at077 => 'Berenang';
+
+  @override
+  String get at078 => 'Latihan relaksasi';
+
+  @override
+  String get at079 => 'Latihan pernapasan';
+
+  @override
+  String get at080 => 'Naik tangga';
+
+  @override
+  String get at081 => 'lantai';
+
+  @override
+  String get at082 => 'Minum 8 gelas air';
+
+  @override
+  String get at083 => 'gelas';
+
+  @override
+  String get at084 => 'Makan satu porsi sayur';
+
+  @override
+  String get at085 => 'porsi';
+
+  @override
+  String get at086 => 'Makan satu porsi buah';
+
+  @override
+  String get at087 => 'Hindari gula tambahan';
+
+  @override
+  String get at088 => 'Hindari makanan cepat saji';
+
+  @override
+  String get at090 => 'Sarapan sehat';
+
+  @override
+  String get at091 => 'Puasa intermiten (16 jam)';
+
+  @override
+  String get at092 => 'jam';
+
+  @override
+  String get at093 => 'Minum teh hijau';
+
+  @override
+  String get at094 => 'Makan kacang mentah';
+
+  @override
+  String get at095 => 'genggam';
+
+  @override
+  String get at096 => 'Masak di rumah';
+
+  @override
+  String get at097 => 'Kabari & doakan orang tua';
+
+  @override
+  String get at098 => 'Sapa seorang teman';
+
+  @override
+  String get at099 => 'Menyambung silaturahmi';
+
+  @override
+  String get at100 => 'Waktu berkualitas bersama keluarga';
+
+  @override
+  String get at101 => 'Bantu seseorang';
+
+  @override
+  String get at103 => 'Bermain bersama anak';
+
+  @override
+  String get at104 => 'Berikan hadiah kecil';
+
+  @override
+  String get at105 => 'Ucapkan kata yang baik';
+
+  @override
+  String get at106 => 'Dengarkan dengan penuh perhatian';
+
+  @override
+  String get at107 => 'Menjenguk orang sakit';
+
+  @override
+  String get at108 => 'Tidur 7 jam';
+
+  @override
+  String get at109 => 'Sikat gigi';
+
+  @override
+  String get at110 => 'Perawatan kulit';
+
+  @override
+  String get at111 => 'Mandi segar';
+
+  @override
+  String get at112 => 'Istirahatkan mata dari layar';
+
+  @override
+  String get at114 => 'Duduk dengan postur benar';
+
+  @override
+  String get at115 => 'Cek kesehatan rutin';
+
+  @override
+  String get at116 => 'Pakai benang gigi';
+
+  @override
+  String get at117 => 'Cuci tangan dengan bersih';
+
+  @override
+  String get at118 => 'Berjemur sinar matahari pagi';
+
+  @override
+  String get at119 => 'Sehari tanpa merokok';
+
+  @override
+  String get at120 => 'Kurangi kafein';
+
+  @override
+  String get at121 => 'Hindari ponsel sebelum tidur';
+
+  @override
+  String get at122 => 'Hindari ghibah';
+
+  @override
+  String get at123 => 'Jangan begadang';
+
+  @override
+  String get at125 => 'Batasi media sosial';
+
+  @override
+  String get at126 => 'Tahan amarah';
+
+  @override
+  String get at127 => 'Hentikan menggigit kuku';
+
+  @override
+  String get at128 => 'Hindari belanja impulsif';
+
+  @override
+  String get at129 => 'Kurangi mengeluh';
+
+  @override
+  String get at130 => 'Rapikan tempat tidur';
+
+  @override
+  String get at131 => 'Cuci piring';
+
+  @override
+  String get at132 => 'Rapikan kamar 10 menit';
+
+  @override
+  String get at133 => 'Buang sampah';
+
+  @override
+  String get at134 => 'Siram tanaman';
+
+  @override
+  String get at136 => 'Buka ventilasi rumah';
+
+  @override
+  String get at137 => 'Siapkan pakaian esok';
+
+  @override
+  String get at138 => 'Rapikan meja kerja';
+
+  @override
+  String get at139 => 'Bayar tagihan';
+
+  @override
+  String get at140 => 'Belanja kebutuhan rumah';
+
+  @override
+  String get at141 => 'Bangun pagi';
+
+  @override
+  String get at142 => 'Syukuri tiga hal';
+
+  @override
+  String get at143 => 'Hemat konsumsi';
+
+  @override
+  String get at144 => 'Belajar dari kesalahan';
+
+  @override
+  String get at145 => 'Luangkan waktu hobi';
+
+  @override
+  String get at147 => 'Hindari berita negatif';
+
+  @override
+  String get at148 => 'Pantau pengeluaran';
+
+  @override
+  String get at149 => 'Nikmati alam terbuka';
+
+  @override
+  String get at150 => 'Donasikan barang tak terpakai';
+
+  @override
+  String get at151 => 'Tebar senyuman';
+
+  @override
+  String get at152 => 'Sedekah ringan harian';
+
+  @override
+  String get at153 => 'Walau sedikit atau transfer kecil untuk amal jariyah';
+
+  @override
+  String get at154 => 'Catat pengeluaran harian';
+
+  @override
+  String get at155 => 'Catat tiap pengeluaran demi kesadaran finansial';
+
+  @override
+  String get at156 => 'Sehari tanpa belanja tersier';
+
+  @override
+  String get at157 => 'Cukup kebutuhan pokok, hindari belanja impulsif';
+
+  @override
+  String get at158 => 'Menabung rutin pekanan';
+
+  @override
+  String get at159 => 'Sisihkan dana tetap untuk darurat atau investasi';
+
+  @override
+  String get at160 => 'Evaluasi anggaran bulanan';
+
+  @override
+  String get at161 => 'Tinjau pemasukan, pengeluaran, kewajiban & sedekah';
+
+  @override
+  String get at162 => 'Belajar literasi keuangan halal';
+
+  @override
+  String get at163 => 'Baca satu materi tentang pengelolaan harta halal';
+
+  @override
+  String get at165 => 'Pagi tanpa scroll acak';
+
+  @override
+  String get at166 => 'Jangan buka medsos 45 menit pertama bangun tidur';
+
+  @override
+  String get at167 => 'Lepas layar sebelum tidur';
+
+  @override
+  String get at168 => 'Jauhkan ponsel 30 menit sebelum tidur';
+
+  @override
+  String get at169 => 'Qailulah (Tidur Siang Sunah)';
+
+  @override
+  String get at170 => 'Istirahat ringan 20 menit selepas Zuhur';
+
+  @override
+  String get at171 => 'Tidur awal secara rutin';
+
+  @override
+  String get at172 => 'Bersiap tidur sebelum jam 11 malam demi Subuh segar';
+
+  @override
+  String get at173 => 'Rapikan notifikasi & aplikasi';
+
+  @override
+  String get at174 => 'Matikan notifikasi pengganggu & sisakan yang bermanfaat';
+
+  @override
+  String get at175 => 'Rehat offline mingguan';
+
+  @override
+  String get at176 => 'Dua jam untuk alam, keluarga, atau membaca buku cetak';
 }

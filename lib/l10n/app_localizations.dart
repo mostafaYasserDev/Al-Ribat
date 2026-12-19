@@ -1021,7 +1021,7 @@ abstract class AppLocalizations {
   /// No description provided for @focusModeOpen.
   ///
   /// In ar, this message translates to:
-  /// **'مفتوح'**
+  /// **'تركيز مفتوح'**
   String get focusModeOpen;
 
   /// No description provided for @focusModeUntilDesc.
@@ -6424,6 +6424,2232 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'انتهاء جلسة التركيز'**
   String get notifFocusEndedChannel;
+
+  /// No description provided for @hijriMonth1.
+  ///
+  /// In ar, this message translates to:
+  /// **'محرّم'**
+  String get hijriMonth1;
+
+  /// No description provided for @hijriMonth2.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفر'**
+  String get hijriMonth2;
+
+  /// No description provided for @hijriMonth3.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربيع الأول'**
+  String get hijriMonth3;
+
+  /// No description provided for @hijriMonth4.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربيع الآخر'**
+  String get hijriMonth4;
+
+  /// No description provided for @hijriMonth5.
+  ///
+  /// In ar, this message translates to:
+  /// **'جمادى الأولى'**
+  String get hijriMonth5;
+
+  /// No description provided for @hijriMonth6.
+  ///
+  /// In ar, this message translates to:
+  /// **'جمادى الآخرة'**
+  String get hijriMonth6;
+
+  /// No description provided for @hijriMonth7.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجب'**
+  String get hijriMonth7;
+
+  /// No description provided for @hijriMonth8.
+  ///
+  /// In ar, this message translates to:
+  /// **'شعبان'**
+  String get hijriMonth8;
+
+  /// No description provided for @hijriMonth9.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمضان'**
+  String get hijriMonth9;
+
+  /// No description provided for @hijriMonth10.
+  ///
+  /// In ar, this message translates to:
+  /// **'شوّال'**
+  String get hijriMonth10;
+
+  /// No description provided for @hijriMonth11.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذو القعدة'**
+  String get hijriMonth11;
+
+  /// No description provided for @hijriMonth12.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذو الحجة'**
+  String get hijriMonth12;
+
+  /// No description provided for @hijriYearSuffix.
+  ///
+  /// In ar, this message translates to:
+  /// **'هـ'**
+  String get hijriYearSuffix;
+
+  /// No description provided for @quoteActive01.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطوة صغيرة اليوم تبني عادة الغد.'**
+  String get quoteActive01;
+
+  /// No description provided for @quoteActive02.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثباتك أثمن من اندفاعك؛ واصل بهدوء.'**
+  String get quoteActive02;
+
+  /// No description provided for @quoteActive03.
+  ///
+  /// In ar, this message translates to:
+  /// **'النية الصافية تجعل العمل أخف.'**
+  String get quoteActive03;
+
+  /// No description provided for @quoteActive04.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تؤجل ما يقوّي روحك دقيقة واحدة.'**
+  String get quoteActive04;
+
+  /// No description provided for @quoteActive05.
+  ///
+  /// In ar, this message translates to:
+  /// **'من جدّ وجد، ومن زرع حصد.'**
+  String get quoteActive05;
+
+  /// No description provided for @quoteActive06.
+  ///
+  /// In ar, this message translates to:
+  /// **'بارك الله في وقتك؛ ابدأ الآن.'**
+  String get quoteActive06;
+
+  /// No description provided for @quoteActive07.
+  ///
+  /// In ar, this message translates to:
+  /// **'العادة الحسنة صدقة على نفسك كل يوم.'**
+  String get quoteActive07;
+
+  /// No description provided for @quoteActive08.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما خاب من استعان بالله ثم بسعيه.'**
+  String get quoteActive08;
+
+  /// No description provided for @quoteActive09.
+  ///
+  /// In ar, this message translates to:
+  /// **'قليل دائم خير من كثير منقطع.'**
+  String get quoteActive09;
+
+  /// No description provided for @quoteActive10.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستمرارية تصنع المعجزات.'**
+  String get quoteActive10;
+
+  /// No description provided for @quoteActive11.
+  ///
+  /// In ar, this message translates to:
+  /// **'بادر قبل أن تغادر.'**
+  String get quoteActive11;
+
+  /// No description provided for @quoteIdle01.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقتك الآن ثمين، استثمره في إضافة نشاط ينفعك.'**
+  String get quoteIdle01;
+
+  /// No description provided for @quoteIdle02.
+  ///
+  /// In ar, this message translates to:
+  /// **'لحظات الفراغ فرصة لزرع عادة جديدة مفيدة.'**
+  String get quoteIdle02;
+
+  /// No description provided for @quoteIdle03.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تترك يومك يمر دون إنجاز، أضف نشاطاً الآن!'**
+  String get quoteIdle03;
+
+  /// No description provided for @quoteIdle04.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما رأيك في إضافة عادة صغيرة تغير مسار يومك؟'**
+  String get quoteIdle04;
+
+  /// No description provided for @quoteIdle05.
+  ///
+  /// In ar, this message translates to:
+  /// **'استثمر هدوء هذه اللحظة في تحديد هدف بسيط.'**
+  String get quoteIdle05;
+
+  /// No description provided for @quoteIdle06.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفحة بيضاء، أنت من يقرر ما سيكتب فيها اليوم.'**
+  String get quoteIdle06;
+
+  /// No description provided for @quoteIdle07.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا بأس بوقت مستقطع، لكن اجعل ما بعده إضافة مثمرة.'**
+  String get quoteIdle07;
+
+  /// No description provided for @aiQualityAcceptable.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقبولة'**
+  String get aiQualityAcceptable;
+
+  /// No description provided for @aiQualityGood.
+  ///
+  /// In ar, this message translates to:
+  /// **'جيدة'**
+  String get aiQualityGood;
+
+  /// No description provided for @aiQualityExcellent.
+  ///
+  /// In ar, this message translates to:
+  /// **'ممتازة'**
+  String get aiQualityExcellent;
+
+  /// No description provided for @aiModelBadgeLight.
+  ///
+  /// In ar, this message translates to:
+  /// **'خفيف'**
+  String get aiModelBadgeLight;
+
+  /// No description provided for @aiModelDescLight.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسرع نموذج يدعم العربية بوضوح ومناسب لمعظم الهواتف.'**
+  String get aiModelDescLight;
+
+  /// No description provided for @aiModelBadgeBalanced.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوازن'**
+  String get aiModelBadgeBalanced;
+
+  /// No description provided for @aiModelDescBalanced.
+  ///
+  /// In ar, this message translates to:
+  /// **'توازن ممتاز بين السرعة وجودة العربية لمعظم الهواتف.'**
+  String get aiModelDescBalanced;
+
+  /// No description provided for @aiModelBadgeSmart.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذكي'**
+  String get aiModelBadgeSmart;
+
+  /// No description provided for @aiModelDescSmart.
+  ///
+  /// In ar, this message translates to:
+  /// **'فهم أعمق وجودة عالية في التخطيط والنقاش، يحتاج جهازاً بذاكرة أكبر.'**
+  String get aiModelDescSmart;
+
+  /// No description provided for @aiModelSpeedFast.
+  ///
+  /// In ar, this message translates to:
+  /// **'سريع'**
+  String get aiModelSpeedFast;
+
+  /// No description provided for @aiModelSpeedMedium.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط'**
+  String get aiModelSpeedMedium;
+
+  /// No description provided for @aiAlertBusyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جدولة مزدحمة {label}'**
+  String aiAlertBusyTitle(String label);
+
+  /// No description provided for @aiAlertBusyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديك {count} مهام في فترة ~{minutes} دقيقة فقط. هل نعيد توزيعها لتخفيف الضغط؟'**
+  String aiAlertBusyBody(int count, int minutes);
+
+  /// No description provided for @aiAlertBusyPrompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'لدي {count} مهام {label} ({minutes} دقيقة فقط): {titles}. اقترح لي إعادة توزيع مناسبة على بقية الصلوات.'**
+  String aiAlertBusyPrompt(int count, String label, int minutes, String titles);
+
+  /// No description provided for @aiAlertFullDayTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم حافل بالمهام ({count} مهام)'**
+  String aiAlertFullDayTitle(int count);
+
+  /// No description provided for @aiAlertFullDayBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُنجز أي نشاط بعد مع اقتراب المساء. هل نرتب الأولويات لتنجز أهمها اليوم؟'**
+  String get aiAlertFullDayBody;
+
+  /// No description provided for @aiAlertFullDayPrompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'لدي {count} مهام متبقية اليوم ولم أبدأ بعد. رتب لي أولوياتها بخطة واقعية قبل النوم.'**
+  String aiAlertFullDayPrompt(int count);
+
+  /// No description provided for @aiErrMissingGroqKey.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى إدخال مفتاح Groq API أولاً.'**
+  String get aiErrMissingGroqKey;
+
+  /// No description provided for @aiErrInvalidGroqKey.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتاح Groq غير صالح أو منتهي الصلاحية. تحقق منه في الإعدادات.'**
+  String get aiErrInvalidGroqKey;
+
+  /// No description provided for @aiErrGroqRateLimit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تجاوز حد الطلبات المؤقت على Groq. انتظر قليلاً ثم أعد المحاولة.'**
+  String get aiErrGroqRateLimit;
+
+  /// No description provided for @aiErrGroqModelUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'النموذج المختار غير متاح حالياً على Groq (404). جرّب نموذجاً آخر من الإعدادات.'**
+  String get aiErrGroqModelUnavailable;
+
+  /// No description provided for @aiErrGroqStatus.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر الاتصال بخدمة Groq (رمز {code}).'**
+  String aiErrGroqStatus(int code);
+
+  /// No description provided for @aiErrNoInternetRetry.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال بالإنترنت. تحقق من الشبكة ثم أعد المحاولة.'**
+  String get aiErrNoInternetRetry;
+
+  /// No description provided for @aiErrGroqTimeout.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت مهلة الاتصال بخدمة Groq. حاول مجدداً.'**
+  String get aiErrGroqTimeout;
+
+  /// No description provided for @aiErrLocalModelMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف النموذج المحلي غير موجود. أعد تنزيله من الإعدادات.'**
+  String get aiErrLocalModelMissing;
+
+  /// No description provided for @aiErrLocalModelRun.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تشغيل النموذج المحلي على هذا الجهاز. جرّب نموذجاً أخف أو استخدم السحابي.'**
+  String get aiErrLocalModelRun;
+
+  /// No description provided for @aiErrLocalModelUnexpected.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدث خطأ أثناء التشغيل المحلي للنموذج.'**
+  String get aiErrLocalModelUnexpected;
+
+  /// No description provided for @aiErrDlStatus.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تنزيل النموذج (رمز {code}).'**
+  String aiErrDlStatus(int code);
+
+  /// No description provided for @aiErrDlInterrupted.
+  ///
+  /// In ar, this message translates to:
+  /// **'توقف التنزيل قبل اكتمال الملف. يمكنك الإكمال لاحقاً.'**
+  String get aiErrDlInterrupted;
+
+  /// No description provided for @aiErrDlCorrupt.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف المنزّل تالف أو غير مكتمل (صيغة GGUF غير صالحة).'**
+  String get aiErrDlCorrupt;
+
+  /// No description provided for @aiErrDlNoInternet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال بالإنترنت لإكمال التنزيل.'**
+  String get aiErrDlNoInternet;
+
+  /// No description provided for @unitHourShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'س'**
+  String get unitHourShort;
+
+  /// No description provided for @unitMinShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'د'**
+  String get unitMinShort;
+
+  /// No description provided for @unitSecShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'ث'**
+  String get unitSecShort;
+
+  /// No description provided for @focusModeRibat.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرباط حتى الأذان'**
+  String get focusModeRibat;
+
+  /// No description provided for @focusModePomodoro.
+  ///
+  /// In ar, this message translates to:
+  /// **'بومودورو ذكي'**
+  String get focusModePomodoro;
+
+  /// No description provided for @focusModeCustom.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤقت مخصص'**
+  String get focusModeCustom;
+
+  /// No description provided for @focusBreakOverTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت الاستراحة ☕'**
+  String get focusBreakOverTitle;
+
+  /// No description provided for @focusBreakOverBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل أنت مستعد لجولة تركيز جديدة؟'**
+  String get focusBreakOverBody;
+
+  /// No description provided for @focusShortBreakTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'استراحة قصيرة ☕'**
+  String get focusShortBreakTitle;
+
+  /// No description provided for @focusShortBreakBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهى وقت التركيز! خذ استراحة 5 دقائق.'**
+  String get focusShortBreakBody;
+
+  /// No description provided for @projTplCatAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get projTplCatAll;
+
+  /// No description provided for @projTplCatFaith.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيماني وعلمي'**
+  String get projTplCatFaith;
+
+  /// No description provided for @projTplCatTech.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقني ومهني'**
+  String get projTplCatTech;
+
+  /// No description provided for @projTplCatLife.
+  ///
+  /// In ar, this message translates to:
+  /// **'حياة وعافية'**
+  String get projTplCatLife;
+
+  /// No description provided for @projTplSheetTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قوالب مشاريع ملهمة'**
+  String get projTplSheetTitle;
+
+  /// No description provided for @projTplSheetSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر قالباً، عاين محطاته، أو أنشئه فارغاً أو معدّلاً'**
+  String get projTplSheetSubtitle;
+
+  /// No description provided for @projTplSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن مشروع: قرآن، تطبيق، لغة، مالية...'**
+  String get projTplSearchHint;
+
+  /// No description provided for @projTplEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد قوالب مشاريع مطابقة'**
+  String get projTplEmpty;
+
+  /// No description provided for @projTplGroupsBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} مجموعات'**
+  String projTplGroupsBadge(int count);
+
+  /// No description provided for @projTplTasksBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} مهام'**
+  String projTplTasksBadge(int count);
+
+  /// No description provided for @projTplNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المشروع'**
+  String get projTplNameLabel;
+
+  /// No description provided for @projTplNameHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب اسم المشروع...'**
+  String get projTplNameHint;
+
+  /// No description provided for @projTplIncludeGroups.
+  ///
+  /// In ar, this message translates to:
+  /// **'تضمين المجموعات والمهام الجاهزة'**
+  String get projTplIncludeGroups;
+
+  /// No description provided for @projTplPickBelow.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر المهام التي تناسبك من الأسفل'**
+  String get projTplPickBelow;
+
+  /// No description provided for @projTplEmptyNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيُنشأ المشروع فارغاً بالاسم والأيقونة فقط'**
+  String get projTplEmptyNotice;
+
+  /// No description provided for @projTplDeselectAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الكل'**
+  String get projTplDeselectAll;
+
+  /// No description provided for @projTplSelectAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد الكل'**
+  String get projTplSelectAll;
+
+  /// No description provided for @projTplCreateSelected.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء المشروع بالمحدد ({count})'**
+  String projTplCreateSelected(int count);
+
+  /// No description provided for @projTplCreateEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء مشروع فارغ'**
+  String get projTplCreateEmpty;
+
+  /// No description provided for @pt1Title.
+  ///
+  /// In ar, this message translates to:
+  /// **'ختمة وتدبر القرآن'**
+  String get pt1Title;
+
+  /// No description provided for @pt1Desc.
+  ///
+  /// In ar, this message translates to:
+  /// **'محطات إنجاز لحفظ ومراجعة وتدبر أجزاء من القرآن الكريم'**
+  String get pt1Desc;
+
+  /// No description provided for @pt1G1.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحفظ والمراجعة'**
+  String get pt1G1;
+
+  /// No description provided for @pt1G1T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ أول 5 أجزاء بإتقان'**
+  String get pt1G1T1;
+
+  /// No description provided for @pt1G1T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة وتثبيت المحفوظ يومياً'**
+  String get pt1G1T2;
+
+  /// No description provided for @pt1G1T3.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسميع ربع حزب يومياً'**
+  String get pt1G1T3;
+
+  /// No description provided for @pt1G2.
+  ///
+  /// In ar, this message translates to:
+  /// **'التفسير والتدبر'**
+  String get pt1G2;
+
+  /// No description provided for @pt1G2T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة تفسير السور المقررة'**
+  String get pt1G2T1;
+
+  /// No description provided for @pt1G2T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'تدوين فوائد وتأملات أسبوعية'**
+  String get pt1G2T2;
+
+  /// No description provided for @pt1G3.
+  ///
+  /// In ar, this message translates to:
+  /// **'الورد اليومي'**
+  String get pt1G3;
+
+  /// No description provided for @pt1G3T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلاوة جزء يومياً بترتيل'**
+  String get pt1G3T1;
+
+  /// No description provided for @pt1G3T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستماع لقارئ متقن لتصحيح التلاوة'**
+  String get pt1G3T2;
+
+  /// No description provided for @pt2Title.
+  ///
+  /// In ar, this message translates to:
+  /// **'بناء وتطوير تطبيق'**
+  String get pt2Title;
+
+  /// No description provided for @pt2Desc.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراحل بناء التطبيق من التخطيط والتصميم حتى الإطلاق'**
+  String get pt2Desc;
+
+  /// No description provided for @pt2G1.
+  ///
+  /// In ar, this message translates to:
+  /// **'التخطيط والهيكلة'**
+  String get pt2G1;
+
+  /// No description provided for @pt2G1T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد المتطلبات وهيكل البيانات'**
+  String get pt2G1T1;
+
+  /// No description provided for @pt2G1T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقسيم المهام إلى إصدارات مرحلية'**
+  String get pt2G1T2;
+
+  /// No description provided for @pt2G2.
+  ///
+  /// In ar, this message translates to:
+  /// **'التصميم وتجربة المستخدم'**
+  String get pt2G2;
+
+  /// No description provided for @pt2G2T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصميم هوية التطبيق والأيقونة'**
+  String get pt2G2T1;
+
+  /// No description provided for @pt2G2T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسم مسارات الشاشات الأساسية'**
+  String get pt2G2T2;
+
+  /// No description provided for @pt2G3.
+  ///
+  /// In ar, this message translates to:
+  /// **'التطوير والاختبار'**
+  String get pt2G3;
+
+  /// No description provided for @pt2G3T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'بناء شاشات واجهة المستخدم'**
+  String get pt2G3T1;
+
+  /// No description provided for @pt2G3T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربط المنطق البرمجي وقاعدة البيانات'**
+  String get pt2G3T2;
+
+  /// No description provided for @pt2G3T3.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتابة الاختبارات ومعالجة الأخطاء'**
+  String get pt2G3T3;
+
+  /// No description provided for @pt2G4.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإطلاق والتسويق'**
+  String get pt2G4;
+
+  /// No description provided for @pt2G4T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجهيز لقطات الشاشة ووصف المتجر'**
+  String get pt2G4T1;
+
+  /// No description provided for @pt2G4T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر النسخة الأولى وجمع الملاحظات'**
+  String get pt2G4T2;
+
+  /// No description provided for @pt3Title.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشروع القراءة والثقافة'**
+  String get pt3Title;
+
+  /// No description provided for @pt3Desc.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة عملية لقراءة كتب نافعة وتلخيصها وتطبيق فوائدها'**
+  String get pt3Desc;
+
+  /// No description provided for @pt3G1.
+  ///
+  /// In ar, this message translates to:
+  /// **'قائمة الكتب'**
+  String get pt3G1;
+
+  /// No description provided for @pt3G1T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار 3 كتب في السيرة والفكر والإدارة'**
+  String get pt3G1T1;
+
+  /// No description provided for @pt3G1T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد ورد قراءة 15 صفحة يومياً'**
+  String get pt3G1T2;
+
+  /// No description provided for @pt3G2.
+  ///
+  /// In ar, this message translates to:
+  /// **'القراءة والتلخيص'**
+  String get pt3G2;
+
+  /// No description provided for @pt3G2T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلخيص أهم 10 أفكار من كل كتاب'**
+  String get pt3G2T1;
+
+  /// No description provided for @pt3G2T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ الاقتباسات المميزة في التأملات'**
+  String get pt3G2T2;
+
+  /// No description provided for @pt3G3.
+  ///
+  /// In ar, this message translates to:
+  /// **'التطبيق العملي'**
+  String get pt3G3;
+
+  /// No description provided for @pt3G3T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'تطبيق عادة واحدة مستفادة كل أسبوع'**
+  String get pt3G3T1;
+
+  /// No description provided for @pt4Title.
+  ///
+  /// In ar, this message translates to:
+  /// **'إتقان لغة جديدة'**
+  String get pt4Title;
+
+  /// No description provided for @pt4Desc.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسار متوازن للمفردات والاستماع والقواعد والمحادثة'**
+  String get pt4Desc;
+
+  /// No description provided for @pt4G1.
+  ///
+  /// In ar, this message translates to:
+  /// **'المفردات والاستماع'**
+  String get pt4G1;
+
+  /// No description provided for @pt4G1T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ 15 كلمة جديدة يومياً مع السياق'**
+  String get pt4G1T1;
+
+  /// No description provided for @pt4G1T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستماع لبودكاست تعليمي 20 دقيقة'**
+  String get pt4G1T2;
+
+  /// No description provided for @pt4G2.
+  ///
+  /// In ar, this message translates to:
+  /// **'القواعد والممارسة'**
+  String get pt4G2;
+
+  /// No description provided for @pt4G2T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'إتمام درس قواعد وتطبيق أمثلته'**
+  String get pt4G2T1;
+
+  /// No description provided for @pt4G2T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتابة فقرة قصيرة يومياً باللغة'**
+  String get pt4G2T2;
+
+  /// No description provided for @pt4G3.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحادثة والقراءة'**
+  String get pt4G3;
+
+  /// No description provided for @pt4G3T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة مقال مبسط أسبوعياً'**
+  String get pt4G3T1;
+
+  /// No description provided for @pt4G3T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'ممارسة التحدث بصوت مرتفع 10 دقائق'**
+  String get pt4G3T2;
+
+  /// No description provided for @pt5Title.
+  ///
+  /// In ar, this message translates to:
+  /// **'إطلاق متجر أو مشروع تجاري'**
+  String get pt5Title;
+
+  /// No description provided for @pt5Desc.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطوات تأسيس مشروع تجاري من دراسة السوق حتى أول مبيعات'**
+  String get pt5Desc;
+
+  /// No description provided for @pt5G1.
+  ///
+  /// In ar, this message translates to:
+  /// **'دراسة السوق والمنتج'**
+  String get pt5G1;
+
+  /// No description provided for @pt5G1T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد الفئة المستهدفة والمشكلة'**
+  String get pt5G1T1;
+
+  /// No description provided for @pt5G1T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار الموردين وتسعير المنتجات'**
+  String get pt5G1T2;
+
+  /// No description provided for @pt5G2.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهوية والتجهيز'**
+  String get pt5G2;
+
+  /// No description provided for @pt5G2T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصميم الشعار وتجهيز المتجر الإلكتروني'**
+  String get pt5G2T1;
+
+  /// No description provided for @pt5G2T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعداد طرق الدفع والشحن'**
+  String get pt5G2T2;
+
+  /// No description provided for @pt5G3.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسويق والمبيعات'**
+  String get pt5G3;
+
+  /// No description provided for @pt5G3T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة المحتوى والإطلاق الأول'**
+  String get pt5G3T1;
+
+  /// No description provided for @pt5G3T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة أول 10 عملاء وتحسين التجربة'**
+  String get pt5G3T2;
+
+  /// No description provided for @pt6Title.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستعداد لموسم طاعة / رمضان'**
+  String get pt6Title;
+
+  /// No description provided for @pt6Desc.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة شاملة لتهيئة القلب والقرآن والقيام والصدقات'**
+  String get pt6Desc;
+
+  /// No description provided for @pt6G1.
+  ///
+  /// In ar, this message translates to:
+  /// **'تهيئة القلب والورد'**
+  String get pt6G1;
+
+  /// No description provided for @pt6G1T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد عدد الختمات المستهدفة'**
+  String get pt6G1T1;
+
+  /// No description provided for @pt6G1T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترتيب أذكار الصباح والمساء والسنن'**
+  String get pt6G1T2;
+
+  /// No description provided for @pt6G2.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصيام والقيام'**
+  String get pt6G2;
+
+  /// No description provided for @pt6G2T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'صيام الإثنين والخميس للتهيئة'**
+  String get pt6G2T1;
+
+  /// No description provided for @pt6G2T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخصيص ورد ثابت لقيام الليل'**
+  String get pt6G2T2;
+
+  /// No description provided for @pt6G3.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصدقة والأسرة'**
+  String get pt6G3;
+
+  /// No description provided for @pt6G3T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخصيص ميزانية الصدقات وإفطار الصائمين'**
+  String get pt6G3T1;
+
+  /// No description provided for @pt6G3T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة أسرية أسبوعية للتدبر'**
+  String get pt6G3T2;
+
+  /// No description provided for @pt7Title.
+  ///
+  /// In ar, this message translates to:
+  /// **'رحلة اللياقة وبناء الجسم'**
+  String get pt7Title;
+
+  /// No description provided for @pt7Desc.
+  ///
+  /// In ar, this message translates to:
+  /// **'برنامج متكامل للتمارين والتغذية والنوم الصحي'**
+  String get pt7Desc;
+
+  /// No description provided for @pt7G1.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة التمارين'**
+  String get pt7G1;
+
+  /// No description provided for @pt7G1T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'أداء 4 حصص تمرين أسبوعياً'**
+  String get pt7G1T1;
+
+  /// No description provided for @pt7G1T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحقيق 8000 خطوة يومياً'**
+  String get pt7G1T2;
+
+  /// No description provided for @pt7G2.
+  ///
+  /// In ar, this message translates to:
+  /// **'التغذية والماء'**
+  String get pt7G2;
+
+  /// No description provided for @pt7G2T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'شرب 8 أكواب ماء يومياً'**
+  String get pt7G2T1;
+
+  /// No description provided for @pt7G2T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجهيز وجبات متوازنة وتقليل السكر'**
+  String get pt7G2T2;
+
+  /// No description provided for @pt7G3.
+  ///
+  /// In ar, this message translates to:
+  /// **'النوم والاستشفاء'**
+  String get pt7G3;
+
+  /// No description provided for @pt7G3T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'النوم 7 ساعات مبكراً يومياً'**
+  String get pt7G3T1;
+
+  /// No description provided for @pt7G3T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمارين إطالة 10 دقائق بعد التمرين'**
+  String get pt7G3T2;
+
+  /// No description provided for @pt8Title.
+  ///
+  /// In ar, this message translates to:
+  /// **'التفوق الدراسي واجتياز اختبار'**
+  String get pt8Title;
+
+  /// No description provided for @pt8Desc.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنظيم المصادر وجدول المذاكرة وحل النماذج بتركيز'**
+  String get pt8Desc;
+
+  /// No description provided for @pt8G1.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجميع المصادر'**
+  String get pt8G1;
+
+  /// No description provided for @pt8G1T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'حصر المنهج والملخصات المعتمدة'**
+  String get pt8G1T1;
+
+  /// No description provided for @pt8G1T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد نقاط القوة والضعف في المواد'**
+  String get pt8G1T2;
+
+  /// No description provided for @pt8G2.
+  ///
+  /// In ar, this message translates to:
+  /// **'جدول المذاكرة'**
+  String get pt8G2;
+
+  /// No description provided for @pt8G2T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسات تركيز 45 دقيقة يومياً'**
+  String get pt8G2T1;
+
+  /// No description provided for @pt8G2T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلخيص كل فصل بخريطة ذهنية'**
+  String get pt8G2T2;
+
+  /// No description provided for @pt8G3.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة والنماذج'**
+  String get pt8G3;
+
+  /// No description provided for @pt8G3T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'حل 3 نماذج اختبارات سابقة'**
+  String get pt8G3T1;
+
+  /// No description provided for @pt8G3T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة الأخطاء الشائعة قبل الاختبار'**
+  String get pt8G3T2;
+
+  /// No description provided for @pt9Title.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنظيم الشؤون المالية والادخار'**
+  String get pt9Title;
+
+  /// No description provided for @pt9Desc.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضبط الميزانية وسداد الالتزامات وبناء صندوق الطوارئ'**
+  String get pt9Desc;
+
+  /// No description provided for @pt9G1.
+  ///
+  /// In ar, this message translates to:
+  /// **'حصر الالتزامات'**
+  String get pt9G1;
+
+  /// No description provided for @pt9G1T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخل والمصروفات الثابتة'**
+  String get pt9G1T1;
+
+  /// No description provided for @pt9G1T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الاشتراكات غير الضرورية'**
+  String get pt9G1T2;
+
+  /// No description provided for @pt9G2.
+  ///
+  /// In ar, this message translates to:
+  /// **'الميزانية والادخار'**
+  String get pt9G2;
+
+  /// No description provided for @pt9G2T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخصيص نسبة ادخار شهرية ثابتة'**
+  String get pt9G2T1;
+
+  /// No description provided for @pt9G2T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'بناء صندوق طوارئ يكفي 3 أشهر'**
+  String get pt9G2T2;
+
+  /// No description provided for @pt9G3.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصدقة وتنمية الدخل'**
+  String get pt9G3;
+
+  /// No description provided for @pt9G3T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخصيص صدقة شهرية منتظمة'**
+  String get pt9G3T1;
+
+  /// No description provided for @pt9G3T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'تطوير مصدر دخل إضافي أو مهارة'**
+  String get pt9G3T2;
+
+  /// No description provided for @pt10Title.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترتيب وتجديد المنزل'**
+  String get pt10Title;
+
+  /// No description provided for @pt10Desc.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة عملية للفرز والتخلص من الزوائد وتنظيم الغرف'**
+  String get pt10Desc;
+
+  /// No description provided for @pt10G1.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفرز والتخفيف'**
+  String get pt10G1;
+
+  /// No description provided for @pt10G1T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'فرز الملابس والتبرع بما لا يُستخدم'**
+  String get pt10G1T1;
+
+  /// No description provided for @pt10G1T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'التخلص من الأوراق والأدوات التالفة'**
+  String get pt10G1T2;
+
+  /// No description provided for @pt10G2.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنظيم والتخزين'**
+  String get pt10G2;
+
+  /// No description provided for @pt10G2T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترتيب المكتب ومكان العمل والدراسة'**
+  String get pt10G2T1;
+
+  /// No description provided for @pt10G2T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنظيم الخزائن والمطبخ بصناديق واضحة'**
+  String get pt10G2T2;
+
+  /// No description provided for @pt10G3.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصيانة والتحسين'**
+  String get pt10G3;
+
+  /// No description provided for @pt10G3T1.
+  ///
+  /// In ar, this message translates to:
+  /// **'إصلاح الأعطال البسيطة في المنزل'**
+  String get pt10G3T1;
+
+  /// No description provided for @pt10G3T2.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة لمسة جمالية وإضاءة مريحة'**
+  String get pt10G3T2;
+
+  /// No description provided for @at001.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار الصباح'**
+  String get at001;
+
+  /// No description provided for @at002.
+  ///
+  /// In ar, this message translates to:
+  /// **'حصن المسلم بعد صلاة الفجر حتى الشروق'**
+  String get at002;
+
+  /// No description provided for @at003.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار المساء'**
+  String get at003;
+
+  /// No description provided for @at004.
+  ///
+  /// In ar, this message translates to:
+  /// **'حصن المسلم بعد صلاة العصر حتى المغرب'**
+  String get at004;
+
+  /// No description provided for @at005.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار النوم وسورة الملك'**
+  String get at005;
+
+  /// No description provided for @at006.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوضوء وقراءة سورة الملك وأذكار النوم'**
+  String get at006;
+
+  /// No description provided for @at007.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلاة الضحى'**
+  String get at007;
+
+  /// No description provided for @at008.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلاة الأوابين من ارتفاع الشمس حتى قبل الظهر'**
+  String get at008;
+
+  /// No description provided for @at009.
+  ///
+  /// In ar, this message translates to:
+  /// **'ركعة'**
+  String get at009;
+
+  /// No description provided for @at010.
+  ///
+  /// In ar, this message translates to:
+  /// **'السنن الرواتب (12 ركعة)'**
+  String get at010;
+
+  /// No description provided for @at011.
+  ///
+  /// In ar, this message translates to:
+  /// **'بناء بيت في الجنة بالمحافظة على السنن القبلية والبعدية'**
+  String get at011;
+
+  /// No description provided for @at012.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلاة الوتر'**
+  String get at012;
+
+  /// No description provided for @at013.
+  ///
+  /// In ar, this message translates to:
+  /// **'ختام صلاة الليل ولو بركعة واحدة'**
+  String get at013;
+
+  /// No description provided for @at015.
+  ///
+  /// In ar, this message translates to:
+  /// **'سورة الكهف'**
+  String get at015;
+
+  /// No description provided for @at016.
+  ///
+  /// In ar, this message translates to:
+  /// **'نور ما بين الجمعتين'**
+  String get at016;
+
+  /// No description provided for @at017.
+  ///
+  /// In ar, this message translates to:
+  /// **'سورة'**
+  String get at017;
+
+  /// No description provided for @at018.
+  ///
+  /// In ar, this message translates to:
+  /// **'ورد القرآن (تلاوة)'**
+  String get at018;
+
+  /// No description provided for @at019.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة جزء أو صفحات ثابتة بتدبر يومياً'**
+  String get at019;
+
+  /// No description provided for @at020.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحة'**
+  String get at020;
+
+  /// No description provided for @at021.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ وجه جديد من القرآن'**
+  String get at021;
+
+  /// No description provided for @at022.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ صفحة جديدة وتثبيتها بعد الفجر'**
+  String get at022;
+
+  /// No description provided for @at023.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة المحفوظ من القرآن'**
+  String get at023;
+
+  /// No description provided for @at024.
+  ///
+  /// In ar, this message translates to:
+  /// **'تثبيت الحفظ السابق لتجنب التفلت'**
+  String get at024;
+
+  /// No description provided for @at025.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلاة قيام الليل'**
+  String get at025;
+
+  /// No description provided for @at026.
+  ///
+  /// In ar, this message translates to:
+  /// **'شرف المؤمن ومناجاة في جوف الليل'**
+  String get at026;
+
+  /// No description provided for @at027.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستغفار 100 مرة'**
+  String get at027;
+
+  /// No description provided for @at028.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفريج الهموم وتجديد التوبة يومياً'**
+  String get at028;
+
+  /// No description provided for @at029.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرة'**
+  String get at029;
+
+  /// No description provided for @at030.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاة على النبي ﷺ'**
+  String get at030;
+
+  /// No description provided for @at031.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإكثار من الصلاة على الحبيب المصطفى'**
+  String get at031;
+
+  /// No description provided for @at032.
+  ///
+  /// In ar, this message translates to:
+  /// **'صيام الإثنين والخميس'**
+  String get at032;
+
+  /// No description provided for @at033.
+  ///
+  /// In ar, this message translates to:
+  /// **'إحياء سنة الصيام الأسبوعية'**
+  String get at033;
+
+  /// No description provided for @at034.
+  ///
+  /// In ar, this message translates to:
+  /// **'صيام الأيام البيض'**
+  String get at034;
+
+  /// No description provided for @at035.
+  ///
+  /// In ar, this message translates to:
+  /// **'صيام 13 و14 و15 من كل شهر هجري'**
+  String get at035;
+
+  /// No description provided for @at036.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام'**
+  String get at036;
+
+  /// No description provided for @at037.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة عمل عميق (Deep Work)'**
+  String get at037;
+
+  /// No description provided for @at038.
+  ///
+  /// In ar, this message translates to:
+  /// **'45 دقيقة تركيز خالص بدون أي مشتتات على أهم هدف'**
+  String get at038;
+
+  /// No description provided for @at039.
+  ///
+  /// In ar, this message translates to:
+  /// **'دقيقة'**
+  String get at039;
+
+  /// No description provided for @at040.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخطيط مهام الغد مساءً'**
+  String get at040;
+
+  /// No description provided for @at041.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتابة أهم 3 أولويات قبل النوم لتبدأ يومك بوضوح'**
+  String get at041;
+
+  /// No description provided for @at042.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة كتاب نافع'**
+  String get at042;
+
+  /// No description provided for @at043.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة 10 صفحات مركّزة مع تدوين فائدة واحدة'**
+  String get at043;
+
+  /// No description provided for @at044.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعلم لغة جديدة'**
+  String get at044;
+
+  /// No description provided for @at045.
+  ///
+  /// In ar, this message translates to:
+  /// **'ممارسة الاستماع والمفردات 15 دقيقة يومياً'**
+  String get at045;
+
+  /// No description provided for @at046.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتابة اليوميات والتأمل'**
+  String get at046;
+
+  /// No description provided for @at047.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفريغ الأفكار وتوثيق النعم والدروس المستفادة'**
+  String get at047;
+
+  /// No description provided for @at048.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستماع لبودكاست أو درس علمي'**
+  String get at048;
+
+  /// No description provided for @at049.
+  ///
+  /// In ar, this message translates to:
+  /// **'استثمار وقت المواصلات أو المشي في محتوى مثمر'**
+  String get at049;
+
+  /// No description provided for @at050.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعلم مهارة تقنية أو مهنية'**
+  String get at050;
+
+  /// No description provided for @at051.
+  ///
+  /// In ar, this message translates to:
+  /// **'تطبيق عملي لدرس واحد في مجال تخصصك'**
+  String get at051;
+
+  /// No description provided for @at052.
+  ///
+  /// In ar, this message translates to:
+  /// **'درس'**
+  String get at052;
+
+  /// No description provided for @at053.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة الإنجاز الأسبوعية'**
+  String get at053;
+
+  /// No description provided for @at054.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييم ما أُنجز هذا الأسبوع وتعديل الخطة القادمة'**
+  String get at054;
+
+  /// No description provided for @at056.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة الأهداف'**
+  String get at056;
+
+  /// No description provided for @at057.
+  ///
+  /// In ar, this message translates to:
+  /// **'التخطيط لليوم التالي'**
+  String get at057;
+
+  /// No description provided for @at058.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاهدة فيديو تعليمي'**
+  String get at058;
+
+  /// No description provided for @at059.
+  ///
+  /// In ar, this message translates to:
+  /// **'فيديو'**
+  String get at059;
+
+  /// No description provided for @at060.
+  ///
+  /// In ar, this message translates to:
+  /// **'حل ألغاز ذهنية'**
+  String get at060;
+
+  /// No description provided for @at061.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة تفكير إبداعي'**
+  String get at061;
+
+  /// No description provided for @at062.
+  ///
+  /// In ar, this message translates to:
+  /// **'8000 خطوة يومياً'**
+  String get at062;
+
+  /// No description provided for @at063.
+  ///
+  /// In ar, this message translates to:
+  /// **'نزهة مشي يومية لتنشيط الدورة الدموية وصفاء الذهن'**
+  String get at063;
+
+  /// No description provided for @at064.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطوة'**
+  String get at064;
+
+  /// No description provided for @at065.
+  ///
+  /// In ar, this message translates to:
+  /// **'الذهاب للصالة الرياضية'**
+  String get at065;
+
+  /// No description provided for @at066.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمرين مقاومة ولياقة لبناء القوة البدنية'**
+  String get at066;
+
+  /// No description provided for @at067.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشي 30 دقيقة'**
+  String get at067;
+
+  /// No description provided for @at068.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشي منتظم في الهواء الطلق'**
+  String get at068;
+
+  /// No description provided for @at069.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمارين الإطالة والمرونة'**
+  String get at069;
+
+  /// No description provided for @at070.
+  ///
+  /// In ar, this message translates to:
+  /// **'فك تيبس الظهر والرقبة بعد الجلوس الطويل'**
+  String get at070;
+
+  /// No description provided for @at071.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجري 15 دقيقة'**
+  String get at071;
+
+  /// No description provided for @at072.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفع اللياقة القلبية والتنفسية'**
+  String get at072;
+
+  /// No description provided for @at073.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمارين منزلية بوزن الجسم'**
+  String get at073;
+
+  /// No description provided for @at074.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضغط وعقلة وتمارين وسط في المنزل'**
+  String get at074;
+
+  /// No description provided for @at076.
+  ///
+  /// In ar, this message translates to:
+  /// **'ركوب الدراجة'**
+  String get at076;
+
+  /// No description provided for @at077.
+  ///
+  /// In ar, this message translates to:
+  /// **'السباحة'**
+  String get at077;
+
+  /// No description provided for @at078.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمارين استرخاء'**
+  String get at078;
+
+  /// No description provided for @at079.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمارين التنفس'**
+  String get at079;
+
+  /// No description provided for @at080.
+  ///
+  /// In ar, this message translates to:
+  /// **'صعود السلم'**
+  String get at080;
+
+  /// No description provided for @at081.
+  ///
+  /// In ar, this message translates to:
+  /// **'طابق'**
+  String get at081;
+
+  /// No description provided for @at082.
+  ///
+  /// In ar, this message translates to:
+  /// **'شرب 8 أكواب ماء'**
+  String get at082;
+
+  /// No description provided for @at083.
+  ///
+  /// In ar, this message translates to:
+  /// **'كوب'**
+  String get at083;
+
+  /// No description provided for @at084.
+  ///
+  /// In ar, this message translates to:
+  /// **'تناول حصة خضروات'**
+  String get at084;
+
+  /// No description provided for @at085.
+  ///
+  /// In ar, this message translates to:
+  /// **'حصة'**
+  String get at085;
+
+  /// No description provided for @at086.
+  ///
+  /// In ar, this message translates to:
+  /// **'تناول حصة فواكه'**
+  String get at086;
+
+  /// No description provided for @at087.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجنب السكر المضاف'**
+  String get at087;
+
+  /// No description provided for @at088.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجنب الوجبات السريعة'**
+  String get at088;
+
+  /// No description provided for @at090.
+  ///
+  /// In ar, this message translates to:
+  /// **'تناول وجبة إفطار صحية'**
+  String get at090;
+
+  /// No description provided for @at091.
+  ///
+  /// In ar, this message translates to:
+  /// **'صيام متقطع (16 ساعة)'**
+  String get at091;
+
+  /// No description provided for @at092.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعة'**
+  String get at092;
+
+  /// No description provided for @at093.
+  ///
+  /// In ar, this message translates to:
+  /// **'شرب شاي أخضر'**
+  String get at093;
+
+  /// No description provided for @at094.
+  ///
+  /// In ar, this message translates to:
+  /// **'تناول مكسرات نيئة'**
+  String get at094;
+
+  /// No description provided for @at095.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفنة'**
+  String get at095;
+
+  /// No description provided for @at096.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطبخ في المنزل'**
+  String get at096;
+
+  /// No description provided for @at097.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاطمئنان على الوالدين'**
+  String get at097;
+
+  /// No description provided for @at098.
+  ///
+  /// In ar, this message translates to:
+  /// **'التواصل مع صديق'**
+  String get at098;
+
+  /// No description provided for @at099.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلة الرحم'**
+  String get at099;
+
+  /// No description provided for @at100.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت جودة مع العائلة'**
+  String get at100;
+
+  /// No description provided for @at101.
+  ///
+  /// In ar, this message translates to:
+  /// **'مساعدة شخص'**
+  String get at101;
+
+  /// No description provided for @at103.
+  ///
+  /// In ar, this message translates to:
+  /// **'لعب مع الأطفال'**
+  String get at103;
+
+  /// No description provided for @at104.
+  ///
+  /// In ar, this message translates to:
+  /// **'هدية بسيطة'**
+  String get at104;
+
+  /// No description provided for @at105.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكلمة الطيبة'**
+  String get at105;
+
+  /// No description provided for @at106.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستماع بإنصات'**
+  String get at106;
+
+  /// No description provided for @at107.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيارة مريض'**
+  String get at107;
+
+  /// No description provided for @at108.
+  ///
+  /// In ar, this message translates to:
+  /// **'النوم 7 ساعات'**
+  String get at108;
+
+  /// No description provided for @at109.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنظيف الأسنان'**
+  String get at109;
+
+  /// No description provided for @at110.
+  ///
+  /// In ar, this message translates to:
+  /// **'العناية بالبشرة'**
+  String get at110;
+
+  /// No description provided for @at111.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستحمام'**
+  String get at111;
+
+  /// No description provided for @at112.
+  ///
+  /// In ar, this message translates to:
+  /// **'راحة للعين من الشاشات'**
+  String get at112;
+
+  /// No description provided for @at114.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجلوس بوضعية صحيحة'**
+  String get at114;
+
+  /// No description provided for @at115.
+  ///
+  /// In ar, this message translates to:
+  /// **'فحص طبي دوري'**
+  String get at115;
+
+  /// No description provided for @at116.
+  ///
+  /// In ar, this message translates to:
+  /// **'استخدام خيط الأسنان'**
+  String get at116;
+
+  /// No description provided for @at117.
+  ///
+  /// In ar, this message translates to:
+  /// **'غسل اليدين جيدًا'**
+  String get at117;
+
+  /// No description provided for @at118.
+  ///
+  /// In ar, this message translates to:
+  /// **'التعرض للشمس'**
+  String get at118;
+
+  /// No description provided for @at119.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم بدون تدخين'**
+  String get at119;
+
+  /// No description provided for @at120.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقليل الكافيين'**
+  String get at120;
+
+  /// No description provided for @at121.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدم تصفح الهاتف قبل النوم'**
+  String get at121;
+
+  /// No description provided for @at122.
+  ///
+  /// In ar, this message translates to:
+  /// **'الامتناع عن الغيبة'**
+  String get at122;
+
+  /// No description provided for @at123.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا للسهر'**
+  String get at123;
+
+  /// No description provided for @at125.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييد وسائل التواصل'**
+  String get at125;
+
+  /// No description provided for @at126.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجنب الغضب'**
+  String get at126;
+
+  /// No description provided for @at127.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدم قضم الأظافر'**
+  String get at127;
+
+  /// No description provided for @at128.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا للشراء الاندفاعي'**
+  String get at128;
+
+  /// No description provided for @at129.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجنب الشكوى'**
+  String get at129;
+
+  /// No description provided for @at130.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترتيب السرير'**
+  String get at130;
+
+  /// No description provided for @at131.
+  ///
+  /// In ar, this message translates to:
+  /// **'غسيل الأطباق'**
+  String get at131;
+
+  /// No description provided for @at132.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنظيف الغرفة 10 دقائق'**
+  String get at132;
+
+  /// No description provided for @at133.
+  ///
+  /// In ar, this message translates to:
+  /// **'إخراج القمامة'**
+  String get at133;
+
+  /// No description provided for @at134.
+  ///
+  /// In ar, this message translates to:
+  /// **'سقي النباتات'**
+  String get at134;
+
+  /// No description provided for @at136.
+  ///
+  /// In ar, this message translates to:
+  /// **'تهوية المنزل'**
+  String get at136;
+
+  /// No description provided for @at137.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجهيز الملابس لغد'**
+  String get at137;
+
+  /// No description provided for @at138.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنظيم المكتب'**
+  String get at138;
+
+  /// No description provided for @at139.
+  ///
+  /// In ar, this message translates to:
+  /// **'دفع الفواتير'**
+  String get at139;
+
+  /// No description provided for @at140.
+  ///
+  /// In ar, this message translates to:
+  /// **'شراء حاجيات المنزل'**
+  String get at140;
+
+  /// No description provided for @at141.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستيقاظ مبكرًا'**
+  String get at141;
+
+  /// No description provided for @at142.
+  ///
+  /// In ar, this message translates to:
+  /// **'الامتنان لثلاثة أشياء'**
+  String get at142;
+
+  /// No description provided for @at143.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترشيد الاستهلاك'**
+  String get at143;
+
+  /// No description provided for @at144.
+  ///
+  /// In ar, this message translates to:
+  /// **'التعلم من خطأ'**
+  String get at144;
+
+  /// No description provided for @at145.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخصيص وقت هواية'**
+  String get at145;
+
+  /// No description provided for @at147.
+  ///
+  /// In ar, this message translates to:
+  /// **'الابتعاد عن الأخبار السلبية'**
+  String get at147;
+
+  /// No description provided for @at148.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة المصروفات'**
+  String get at148;
+
+  /// No description provided for @at149.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنزه في الطبيعة'**
+  String get at149;
+
+  /// No description provided for @at150.
+  ///
+  /// In ar, this message translates to:
+  /// **'التبرع بشيء لا تحتاجه'**
+  String get at150;
+
+  /// No description provided for @at151.
+  ///
+  /// In ar, this message translates to:
+  /// **'الابتسامة'**
+  String get at151;
+
+  /// No description provided for @at152.
+  ///
+  /// In ar, this message translates to:
+  /// **'صدقة يومية يسيرة'**
+  String get at152;
+
+  /// No description provided for @at153.
+  ///
+  /// In ar, this message translates to:
+  /// **'ولو بشق تمرة أو تحويل يسير لصدقة جارية'**
+  String get at153;
+
+  /// No description provided for @at154.
+  ///
+  /// In ar, this message translates to:
+  /// **'تتبع المصروفات اليومية'**
+  String get at154;
+
+  /// No description provided for @at155.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل كل مصروف لرفع الوعي المالي'**
+  String get at155;
+
+  /// No description provided for @at156.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم بلا إنفاق كمالي'**
+  String get at156;
+
+  /// No description provided for @at157.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاكتفاء بالضروريات فقط وتجنب المشتريات العشوائية'**
+  String get at157;
+
+  /// No description provided for @at158.
+  ///
+  /// In ar, this message translates to:
+  /// **'ادخار أسبوعي منظم'**
+  String get at158;
+
+  /// No description provided for @at159.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخصيص مبلغ ثابت للطوارئ أو الاستثمار'**
+  String get at159;
+
+  /// No description provided for @at160.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة الميزانية الشهرية'**
+  String get at160;
+
+  /// No description provided for @at161.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييم الدخل والمصروفات والالتزامات والصدقات'**
+  String get at161;
+
+  /// No description provided for @at162.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعلم مهارة مالية أو استثمارية'**
+  String get at162;
+
+  /// No description provided for @at163.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة مقال أو درس حول الإدارة المالية الحلال'**
+  String get at163;
+
+  /// No description provided for @at165.
+  ///
+  /// In ar, this message translates to:
+  /// **'صباح بلا تصفح عشوائي'**
+  String get at165;
+
+  /// No description provided for @at166.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدم فتح مواقع التواصل أول 45 دقيقة بعد الاستيقاظ'**
+  String get at166;
+
+  /// No description provided for @at167.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترك الشاشات قبل النوم'**
+  String get at167;
+
+  /// No description provided for @at168.
+  ///
+  /// In ar, this message translates to:
+  /// **'إبعاد الهاتف قبل النوم بـ 30 دقيقة لنوم أعمق'**
+  String get at168;
+
+  /// No description provided for @at169.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيلولة السُّنّة'**
+  String get at169;
+
+  /// No description provided for @at170.
+  ///
+  /// In ar, this message translates to:
+  /// **'راحة خفيفة 20 دقيقة لتجديد النشاط بعد الظهر'**
+  String get at170;
+
+  /// No description provided for @at171.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوم مبكر منتظم'**
+  String get at171;
+
+  /// No description provided for @at172.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستعداد للنوم قبل الساعة 11 مساءً للاستيقاظ للفجر'**
+  String get at172;
+
+  /// No description provided for @at173.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنظيف الإشعارات والتطبيقات'**
+  String get at173;
+
+  /// No description provided for @at174.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الإشعارات المشتتة ومتابعة الحسابات المفيدة فقط'**
+  String get at174;
+
+  /// No description provided for @at175.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلوة أسبوعية بلا إنترنت'**
+  String get at175;
+
+  /// No description provided for @at176.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعتان للطبيعة أو العائلة أو القراءة الورقية'**
+  String get at176;
 }
 
 class _AppLocalizationsDelegate

@@ -1,3 +1,4 @@
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/core/theme/app_theme.dart';
 import 'package:al_ribat/features/projects/presentation/widgets/project_templates_sheet.dart';
 import 'package:flutter/material.dart';
@@ -13,6 +14,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('ar'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: AppTheme.lightTheme,
         home: Builder(
           builder: (ctx) => Scaffold(

@@ -84,7 +84,7 @@ void main() {
     expect(find.byType(FocusModeSelector), findsOneWidget);
     expect(find.text('حتى الأذان'), findsOneWidget);
     expect(find.text('مؤقت'), findsOneWidget);
-    expect(find.text('مفتوح'), findsOneWidget);
+    expect(find.text('تركيز مفتوح'), findsOneWidget);
     expect(find.text('ابدأ التركيز الآن'), findsOneWidget);
 
     await tester.tap(find.text('مؤقت'));

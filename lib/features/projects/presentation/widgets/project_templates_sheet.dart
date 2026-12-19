@@ -1,3 +1,4 @@
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -50,6 +51,143 @@ class ProjectStarterTemplate {
 
   int get totalTasksCount =>
       groups.values.fold<int>(0, (sum, items) => sum + items.length);
+
+  static String localizedCategoryLabel(
+    AppLocalizations l10n,
+    ProjectTemplateCategory cat,
+  ) =>
+      switch (cat) {
+        ProjectTemplateCategory.all => l10n.projTplCatAll,
+        ProjectTemplateCategory.faithAndKnowledge => l10n.projTplCatFaith,
+        ProjectTemplateCategory.techAndWork => l10n.projTplCatTech,
+        ProjectTemplateCategory.lifeAndWellness => l10n.projTplCatLife,
+      };
+
+  static List<ProjectStarterTemplate> localizedTemplates(
+          AppLocalizations l10n) =>
+      [
+        ProjectStarterTemplate(
+          title: l10n.pt1Title,
+          description: l10n.pt1Desc,
+          colorHex: '#2E7D32',
+          iconName: 'menu_book',
+          category: ProjectTemplateCategory.faithAndKnowledge,
+          groups: {
+            l10n.pt1G1: [l10n.pt1G1T1, l10n.pt1G1T2, l10n.pt1G1T3],
+            l10n.pt1G2: [l10n.pt1G2T1, l10n.pt1G2T2],
+            l10n.pt1G3: [l10n.pt1G3T1, l10n.pt1G3T2],
+          },
+        ),
+        ProjectStarterTemplate(
+          title: l10n.pt2Title,
+          description: l10n.pt2Desc,
+          colorHex: '#3F51B5',
+          iconName: 'code',
+          category: ProjectTemplateCategory.techAndWork,
+          groups: {
+            l10n.pt2G1: [l10n.pt2G1T1, l10n.pt2G1T2],
+            l10n.pt2G2: [l10n.pt2G2T1, l10n.pt2G2T2],
+            l10n.pt2G3: [l10n.pt2G3T1, l10n.pt2G3T2, l10n.pt2G3T3],
+            l10n.pt2G4: [l10n.pt2G4T1, l10n.pt2G4T2],
+          },
+        ),
+        ProjectStarterTemplate(
+          title: l10n.pt3Title,
+          description: l10n.pt3Desc,
+          colorHex: '#E65100',
+          iconName: 'auto_stories',
+          category: ProjectTemplateCategory.faithAndKnowledge,
+          groups: {
+            l10n.pt3G1: [l10n.pt3G1T1, l10n.pt3G1T2],
+            l10n.pt3G2: [l10n.pt3G2T1, l10n.pt3G2T2],
+            l10n.pt3G3: [l10n.pt3G3T1],
+          },
+        ),
+        ProjectStarterTemplate(
+          title: l10n.pt4Title,
+          description: l10n.pt4Desc,
+          colorHex: '#00897B',
+          iconName: 'translate',
+          category: ProjectTemplateCategory.faithAndKnowledge,
+          groups: {
+            l10n.pt4G1: [l10n.pt4G1T1, l10n.pt4G1T2],
+            l10n.pt4G2: [l10n.pt4G2T1, l10n.pt4G2T2],
+            l10n.pt4G3: [l10n.pt4G3T1, l10n.pt4G3T2],
+          },
+        ),
+        ProjectStarterTemplate(
+          title: l10n.pt5Title,
+          description: l10n.pt5Desc,
+          colorHex: '#5E35B1',
+          iconName: 'work',
+          category: ProjectTemplateCategory.techAndWork,
+          groups: {
+            l10n.pt5G1: [l10n.pt5G1T1, l10n.pt5G1T2],
+            l10n.pt5G2: [l10n.pt5G2T1, l10n.pt5G2T2],
+            l10n.pt5G3: [l10n.pt5G3T1, l10n.pt5G3T2],
+          },
+        ),
+        ProjectStarterTemplate(
+          title: l10n.pt6Title,
+          description: l10n.pt6Desc,
+          colorHex: '#00A86B',
+          iconName: 'mosque',
+          category: ProjectTemplateCategory.faithAndKnowledge,
+          groups: {
+            l10n.pt6G1: [l10n.pt6G1T1, l10n.pt6G1T2],
+            l10n.pt6G2: [l10n.pt6G2T1, l10n.pt6G2T2],
+            l10n.pt6G3: [l10n.pt6G3T1, l10n.pt6G3T2],
+          },
+        ),
+        ProjectStarterTemplate(
+          title: l10n.pt7Title,
+          description: l10n.pt7Desc,
+          colorHex: '#D81B60',
+          iconName: 'fitness_center',
+          category: ProjectTemplateCategory.lifeAndWellness,
+          groups: {
+            l10n.pt7G1: [l10n.pt7G1T1, l10n.pt7G1T2],
+            l10n.pt7G2: [l10n.pt7G2T1, l10n.pt7G2T2],
+            l10n.pt7G3: [l10n.pt7G3T1, l10n.pt7G3T2],
+          },
+        ),
+        ProjectStarterTemplate(
+          title: l10n.pt8Title,
+          description: l10n.pt8Desc,
+          colorHex: '#1976D2',
+          iconName: 'school',
+          category: ProjectTemplateCategory.techAndWork,
+          groups: {
+            l10n.pt8G1: [l10n.pt8G1T1, l10n.pt8G1T2],
+            l10n.pt8G2: [l10n.pt8G2T1, l10n.pt8G2T2],
+            l10n.pt8G3: [l10n.pt8G3T1, l10n.pt8G3T2],
+          },
+        ),
+        ProjectStarterTemplate(
+          title: l10n.pt9Title,
+          description: l10n.pt9Desc,
+          colorHex: '#F9A825',
+          iconName: 'account_balance_wallet',
+          category: ProjectTemplateCategory.lifeAndWellness,
+          groups: {
+            l10n.pt9G1: [l10n.pt9G1T1, l10n.pt9G1T2],
+            l10n.pt9G2: [l10n.pt9G2T1, l10n.pt9G2T2],
+            l10n.pt9G3: [l10n.pt9G3T1, l10n.pt9G3T2],
+          },
+        ),
+        ProjectStarterTemplate(
+          title: l10n.pt10Title,
+          description: l10n.pt10Desc,
+          colorHex: '#6D4C41',
+          iconName: 'home',
+          category: ProjectTemplateCategory.lifeAndWellness,
+          groups: {
+            l10n.pt10G1: [l10n.pt10G1T1, l10n.pt10G1T2],
+            l10n.pt10G2: [l10n.pt10G2T1, l10n.pt10G2T2],
+            l10n.pt10G3: [l10n.pt10G3T1, l10n.pt10G3T2],
+          },
+        ),
+      ];
 
   static const List<ProjectStarterTemplate> templates = [
     ProjectStarterTemplate(
@@ -312,9 +450,9 @@ class _ProjectTemplatesSheetState extends State<ProjectTemplatesSheet> {
     super.dispose();
   }
 
-  List<ProjectStarterTemplate> get _filteredTemplates {
+  List<ProjectStarterTemplate> _filteredTemplates(AppLocalizations l10n) {
     final query = _searchController.text.trim().toLowerCase();
-    return ProjectStarterTemplate.templates.where((t) {
+    return ProjectStarterTemplate.localizedTemplates(l10n).where((t) {
       if (_selectedCategory != ProjectTemplateCategory.all &&
           t.category != _selectedCategory) {
         return false;
@@ -384,7 +522,8 @@ class _ProjectTemplatesSheetState extends State<ProjectTemplatesSheet> {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
-    final templates = _filteredTemplates;
+    final l10n = AppLocalizations.of(context);
+    final templates = _filteredTemplates(l10n);
 
     return Directionality(
       textDirection: Directionality.of(context),
@@ -418,13 +557,13 @@ class _ProjectTemplatesSheetState extends State<ProjectTemplatesSheet> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'قوالب مشاريع ملهمة',
+                            AppLocalizations.of(context).projTplSheetTitle,
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w800,
                             ),
                           ),
                           Text(
-                            'اختر قالباً، عاين محطاته، أو أنشئه فارغاً أو معدّلاً',
+                            AppLocalizations.of(context).projTplSheetSubtitle,
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: colorScheme.onSurfaceVariant,
                             ),
@@ -448,7 +587,7 @@ class _ProjectTemplatesSheetState extends State<ProjectTemplatesSheet> {
                   controller: _searchController,
                   onChanged: (_) => setState(() => _expandedIndex = null),
                   decoration: InputDecoration(
-                    hintText: 'ابحث عن مشروع: قرآن، تطبيق، لغة، مالية...',
+                    hintText: AppLocalizations.of(context).projTplSearchHint,
                     hintStyle: TextStyle(
                       fontSize: 13,
                       color:
@@ -543,7 +682,8 @@ class _ProjectTemplatesSheetState extends State<ProjectTemplatesSheet> {
                               ),
                               const SizedBox(width: 6),
                               Text(
-                                cat.label,
+                                ProjectStarterTemplate.localizedCategoryLabel(
+                                    AppLocalizations.of(context), cat),
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: selected
@@ -570,7 +710,7 @@ class _ProjectTemplatesSheetState extends State<ProjectTemplatesSheet> {
                 child: templates.isEmpty
                     ? Center(
                         child: Text(
-                          'لا توجد قوالب مشاريع مطابقة',
+                          AppLocalizations.of(context).projTplEmpty,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: colorScheme.onSurfaceVariant,
                           ),
@@ -667,14 +807,18 @@ class _ProjectTemplatesSheetState extends State<ProjectTemplatesSheet> {
                                               Row(
                                                 children: [
                                                   _TemplateStatPill(
-                                                    label:
-                                                        '${t.groups.length} مجموعات',
+                                                    label: AppLocalizations.of(
+                                                            context)
+                                                        .projTplGroupsBadge(
+                                                            t.groups.length),
                                                     color: color,
                                                   ),
                                                   const SizedBox(width: 6),
                                                   _TemplateStatPill(
-                                                    label:
-                                                        '${t.totalTasksCount} مهام',
+                                                    label: AppLocalizations.of(
+                                                            context)
+                                                        .projTplTasksBadge(
+                                                            t.totalTasksCount),
                                                     color: colorScheme.primary,
                                                   ),
                                                 ],
@@ -768,7 +912,7 @@ class _ProjectTemplatesSheetState extends State<ProjectTemplatesSheet> {
           Padding(
             padding: const EdgeInsets.only(bottom: 6, right: 2),
             child: Text(
-              'اسم المشروع',
+              AppLocalizations.of(context).projTplNameLabel,
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -780,7 +924,7 @@ class _ProjectTemplatesSheetState extends State<ProjectTemplatesSheet> {
             controller: _titleController,
             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
             decoration: InputDecoration(
-              hintText: 'اكتب اسم المشروع...',
+              hintText: AppLocalizations.of(context).projTplNameHint,
               isDense: true,
               filled: true,
               fillColor: colorScheme.surfaceContainerHighest
@@ -820,9 +964,9 @@ class _ProjectTemplatesSheetState extends State<ProjectTemplatesSheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'تضمين المجموعات والمهام الجاهزة',
-                        style: TextStyle(
+                      Text(
+                        AppLocalizations.of(context).projTplIncludeGroups,
+                        style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
                         ),
@@ -830,8 +974,8 @@ class _ProjectTemplatesSheetState extends State<ProjectTemplatesSheet> {
                       const SizedBox(height: 2),
                       Text(
                         _includeGroupsAndTasks
-                            ? 'اختر المهام التي تناسبك من الأسفل'
-                            : 'سيُنشأ المشروع فارغاً بالاسم والأيقونة فقط',
+                            ? AppLocalizations.of(context).projTplPickBelow
+                            : AppLocalizations.of(context).projTplEmptyNotice,
                         style: TextStyle(
                           fontSize: 11.5,
                           color: colorScheme.onSurface.withValues(alpha: 0.58),
@@ -917,8 +1061,10 @@ class _ProjectTemplatesSheetState extends State<ProjectTemplatesSheet> {
                                 },
                                 child: Text(
                                   allGroupSelected
-                                      ? 'إلغاء الكل'
-                                      : 'تحديد الكل',
+                                      ? AppLocalizations.of(context)
+                                          .projTplDeselectAll
+                                      : AppLocalizations.of(context)
+                                          .projTplSelectAll,
                                   style: TextStyle(
                                     fontSize: 11.5,
                                     fontWeight: FontWeight.w700,
@@ -1073,8 +1219,9 @@ class _ProjectTemplatesSheetState extends State<ProjectTemplatesSheet> {
             icon: const Icon(Icons.add_rounded, size: 19),
             label: Text(
               _includeGroupsAndTasks
-                  ? 'إنشاء المشروع بالمحدد ($selectedTotal)'
-                  : 'إنشاء مشروع فارغ',
+                  ? AppLocalizations.of(context)
+                      .projTplCreateSelected(selectedTotal)
+                  : AppLocalizations.of(context).projTplCreateEmpty,
               style: const TextStyle(fontWeight: FontWeight.w800),
             ),
           ),

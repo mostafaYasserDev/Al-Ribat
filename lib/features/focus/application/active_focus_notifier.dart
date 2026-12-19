@@ -1,3 +1,4 @@
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -53,7 +54,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
           pending['endedMs'] as int? ?? DateTime.now().millisecondsSinceEpoch;
       final elapsedSec = ((endedMs - startedMs) / 1000).round().clamp(1, 86400);
       final session = await _saveSessionRecord(
-        title: pending['title'] as String? ?? 'جلسة تركيز',
+        title: pending['title'] as String? ?? ActiveL10n.current.fgDefaultTitle,
         plannedMinutes: pending['plannedMin'] as int? ?? 25,
         startedAt: DateTime.fromMillisecondsSinceEpoch(startedMs),
         elapsedSeconds: elapsedSec,
@@ -71,7 +72,8 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
     if (remain != null && remain > 0) {
       final meta = await FocusForegroundService.readFullSessionMeta();
       if (state != null) return; // User already started a new session.
-      final title = meta?['title'] as String? ?? 'جلسة تركيز';
+      final title =
+          meta?['title'] as String? ?? ActiveL10n.current.fgDefaultTitle;
       final planned = meta?['plannedMin'] as int? ?? 25;
       final plannedSec = meta?['plannedSec'] as int? ?? (planned * 60);
       final startedMs =
@@ -171,7 +173,8 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
 
   Future<void> _handleSavePartialFromForeground(Map data) async {
     final current = state;
-    final title = data['title'] as String? ?? (current?.title ?? 'جلسة تركيز');
+    final title = data['title'] as String? ??
+        (current?.title ?? ActiveL10n.current.fgDefaultTitle);
     final plannedRaw = data['plannedMin'];
     final planned =
         plannedRaw is int ? plannedRaw : (current?.plannedMinutes ?? 25);
@@ -243,7 +246,9 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
     _targetEndAt = now.add(Duration(seconds: totalSeconds));
 
     state = ActiveFocusState(
-      title: title.trim().isEmpty ? 'جلسة تركيز' : title.trim(),
+      title: title.trim().isEmpty
+          ? ActiveL10n.current.fgDefaultTitle
+          : title.trim(),
       plannedMinutes: effectiveMinutes,
       plannedSeconds: totalSeconds,
       startedAt: now,
@@ -287,7 +292,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
     final plannedMin = (diffSeconds / 60).ceil();
 
     await startSession(
-      title: title.isEmpty ? 'الرباط حتى الأذان' : title,
+      title: title.isEmpty ? ActiveL10n.current.focusModeRibat : title,
       plannedMinutes: plannedMin,
       plannedSeconds: diffSeconds,
       mode: FocusSessionMode.untilPrayer,
@@ -305,7 +310,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
     String? projectName,
   }) async {
     await startSession(
-      title: title.isEmpty ? 'بومودورو تركيز' : title,
+      title: title.isEmpty ? ActiveL10n.current.focusModePomodoro : title,
       plannedMinutes: workMinutes,
       mode: FocusSessionMode.pomodoro,
       linkedActivityId: linkedActivityId,
@@ -328,7 +333,9 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
     _targetEndAt = null;
 
     state = ActiveFocusState(
-      title: title.trim().isEmpty ? 'تركيز مفتوح' : title.trim(),
+      title: title.trim().isEmpty
+          ? ActiveL10n.current.focusModeOpen
+          : title.trim(),
       plannedMinutes: 0,
       startedAt: now,
       remainingSeconds: 0,
@@ -389,8 +396,8 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
             ref
                 .read(notificationServiceProvider)
                 .showFocusSessionComplete(
-                  sessionTitle: 'انتهت الاستراحة ☕',
-                  body: 'هل أنت مستعد لجولة تركيز جديدة؟',
+                  sessionTitle: ActiveL10n.current.focusBreakOverTitle,
+                  body: ActiveL10n.current.focusBreakOverBody,
                 )
                 .catchError((e, st) {
               reportError('ActiveFocusNotifier.breakComplete', e, st);
@@ -526,7 +533,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
       _targetEndAt = DateTime.now().add(const Duration(minutes: 5));
 
       state = work.copyWith(
-        title: 'استراحة قصيرة ☕',
+        title: ActiveL10n.current.focusShortBreakTitle,
         isBreak: true,
         pomodoroCycle: work.pomodoroCycle + 1,
         plannedMinutes: 5,
@@ -552,7 +559,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
       try {
         await ref.read(notificationServiceProvider).showFocusSessionComplete(
               sessionTitle: work.title,
-              body: 'انتهى وقت التركيز! خذ استراحة 5 دقائق.',
+              body: ActiveL10n.current.focusShortBreakBody,
             );
       } catch (e, st) {
         reportError('ActiveFocusNotifier.showFocusSessionComplete', e, st);
