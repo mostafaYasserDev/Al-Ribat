@@ -27,11 +27,10 @@ float smin(float a, float b, float k) {
   return mix(b, a, h) - k * h * (1.0 - h);
 }
 
-// Effortful organic cubic easing: slow heavy build-up, smooth glide to tip.
+// Effortful organic easing: slow weighty build-up, smooth decisive glide.
 float easeEffort(float t) {
   float t2 = t * t;
   float t3 = t2 * t;
-  // Smooth S-curve biased toward a slower start.
   return clamp(mix(t3, 1.0 - pow(1.0 - t, 2.2), smoothstep(0.15, 0.85, t)), 0.0, 1.0);
 }
 
@@ -42,10 +41,10 @@ void main() {
   float cy = h * 0.5;
   float baseR = 3.0; // 6px crisp capsule height
 
-  // Work in normalized travel direction where x=0 is start, x=w is end.
+  // Normalized travel space: x=0 is start, x=w is end.
   vec2 lp = vec2(uIsRtl > 0.5 ? (w - p.x) : p.x, p.y);
 
-  // 1. Background track capsule
+  // 1. Calm recessed background track capsule
   float dTrack = sdHorizontalCapsule(lp, baseR, max(baseR, w - baseR), cy, baseR);
   float aa = 0.85;
   float trackAlpha = 1.0 - smoothstep(-aa, aa, dTrack);
@@ -57,68 +56,98 @@ void main() {
     return;
   }
 
-  // 2. Compute slow, weighty organic pulse & cushioned tip push (7.5s cycle)
+  // 2. Unified pulse lifecycle (7.5s):
+  //    0.00..0.16  calm birth at start
+  //    0.16..0.60  heavy organic travel all the way INTO the tip
+  //    0.50..0.82  seamless absorption: droplet volume enters tip head (+4.5px push)
+  //    0.82..1.00  calm stillness before next heartbeat
   float travelEnd = 0.62;
-  float nudgeStart = 0.56;
-  float nudgeEnd = 0.82;
+  float absorbStart = 0.50;
+  float absorbEnd = 0.84;
 
-  float pulseStrength = 0.0;
+  float hasPulse = (uPhase >= 0.0 && baseFillW > 14.0) ? 1.0 : 0.0;
   float pulseX = -100.0;
-  float tipPush = 0.0;
+  float pulseBody = 0.0;   // traveling droplet strength
+  float tipAbsorb = 0.0;   // energy absorbed inside the tip head
+  float tipPush = 0.0;     // smooth physical extension of the tip
 
-  if (uPhase >= 0.0 && baseFillW > 14.0) {
+  if (hasPulse > 0.5) {
+    // Absorption curve: rises as droplet arrives, settles smoothly after
+    if (uPhase >= absorbStart && uPhase <= absorbEnd) {
+      float ap = clamp((uPhase - absorbStart) / (absorbEnd - absorbStart), 0.0, 1.0);
+      float swell = sin(ap * 3.14159265);
+      // Smooth rounded bell (no sudden cut, no cartoon bounce)
+      tipAbsorb = pow(max(swell, 0.0), 1.35);
+      tipPush = 4.6 * pow(max(swell, 0.0), 1.5);
+    }
+
+    // Traveling droplet stays FULL strength until it actually enters the tip,
+    // fading only as tipAbsorb takes over its mass!
     if (uPhase <= travelEnd) {
       float rawT = clamp(uPhase / travelEnd, 0.0, 1.0);
       float easedT = easeEffort(rawT);
-      pulseX = mix(baseR, baseFillW - baseR, easedT);
+      float maxTravelX = clamp(baseFillW + tipPush - baseR, baseR, w - baseR);
+      pulseX = mix(baseR, maxTravelX, easedT);
 
-      float envIn = pow(clamp(rawT / 0.22, 0.0, 1.0), 1.4);
-      float envOut = pow(clamp((1.0 - rawT) / 0.24, 0.0, 1.0), 1.2);
-      pulseStrength = min(envIn, envOut);
-    }
-
-    if (uPhase >= nudgeStart && uPhase <= nudgeEnd) {
-      float np = (uPhase - nudgeStart) / (nudgeEnd - nudgeStart);
-      float pushWave = sin(np * 3.14159265);
-      tipPush = 5.0 * pow(max(pushWave, 0.0), 1.6);
+      float birth = pow(clamp(rawT / 0.18, 0.0, 1.0), 1.3);
+      float handoff = 1.0 - smoothstep(0.50, 0.62, uPhase);
+      pulseBody = birth * handoff;
     }
   }
 
   float fillW = clamp(baseFillW + tipPush, 0.0, w);
+  float tipX = clamp(fillW - baseR, baseR, w - baseR);
 
-  // 3. Exact SDF metaball merge between the horizontal bar and moving pulse
-  float dBar = sdHorizontalCapsule(lp, baseR, max(baseR, fillW - baseR), cy, baseR);
+  // 3. Exact SDF metaball geometry (base bar + traveling pulse + absorbed tip head)
+  float dBar = sdHorizontalCapsule(lp, baseR, tipX, cy, baseR);
   float dCombined = dBar;
-  float pulseInfluence = 0.0;
 
-  if (pulseStrength > 0.005) {
-    // Soft elongated droplet merged smoothly with polynomial smin
-    float pulseR = baseR + (2.35 * pulseStrength);
+  float pulseGlow = 0.0;
+  float tipGlow = 0.0;
+
+  if (pulseBody > 0.004) {
+    float pulseR = baseR + (2.35 * pulseBody);
     float dPulse = sdHorizontalCapsule(
       lp,
-      max(baseR, pulseX - 5.5),
-      min(max(baseR, fillW - baseR), pulseX + 5.5),
+      max(baseR, pulseX - 5.2),
+      min(tipX, pulseX + 5.2),
       cy,
       pulseR
     );
-    dCombined = smin(dBar, dPulse, 6.5);
+    dCombined = smin(dCombined, dPulse, 6.8);
 
-    // Smooth color warmth near the pulse peak
     float distToPulse = abs(lp.x - pulseX);
-    pulseInfluence = pulseStrength * exp(-(distToPulse * distToPulse) / (2.0 * 24.0 * 24.0));
+    pulseGlow = pulseBody * exp(-(distToPulse * distToPulse) / (2.0 * 24.0 * 24.0));
   }
 
+  if (tipAbsorb > 0.004) {
+    // Volume-conserving head swell: looks like the droplet entered the tip!
+    float headR = baseR + (1.75 * tipAbsorb);
+    float dHead = sdCircle(lp, vec2(tipX, cy), headR);
+    dCombined = smin(dCombined, dHead, 5.5);
+
+    float distToTip = abs(lp.x - tipX);
+    tipGlow = tipAbsorb * exp(-(distToTip * distToTip) / (2.0 * 20.0 * 20.0));
+  }
+
+  // Unified luminous influence with zero cut-off
+  float lightInfluence = clamp(max(pulseGlow, tipGlow), 0.0, 1.0);
+
   // 4. Soft diffused outer halo directly from exact SDF distance
-  if (pulseStrength > 0.02) {
-    float glow = exp(-max(dCombined, 0.0) * 0.28) * 0.16 * pulseInfluence;
-    vec4 haloCol = vec4(uPeakColor.rgb * glow, glow);
+  if (lightInfluence > 0.015) {
+    float halo = exp(-max(dCombined, 0.0) * 0.27) * 0.17 * lightInfluence;
+    vec4 haloCol = vec4(uPeakColor.rgb * halo, halo);
     outCol = haloCol + outCol * (1.0 - haloCol.a);
   }
 
   // 5. Razor-sharp sub-pixel anti-aliased fill composited over track
   float fillMask = 1.0 - smoothstep(-aa, aa, dCombined);
   float baseGrad = mix(0.86, 1.0, clamp(lp.x / max(fillW, 1.0), 0.0, 1.0));
-  vec3 fillRgb = mix(uBaseColor.rgb * baseGrad, uPeakColor.rgb, clamp(pulseInfluence * 0.62, 0.0, 0.62));
+  vec3 fillRgb = mix(
+    uBaseColor.rgb * baseGrad,
+    uPeakColor.rgb,
+    clamp(lightInfluence * 0.62, 0.0, 0.62)
+  );
   float fillA = uBaseColor.a * fillMask;
   vec4 fillCol = vec4(fillRgb * fillA, fillA);
 
