@@ -616,4 +616,27 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get focusCompleteNoteHint => 'Aklına gelen kısa bir not yaz...';
+
+  @override
+  String get reflectionEditHistoryTitle => 'Düzenleme geçmişi';
+
+  @override
+  String get reflectionEditHistoryEmpty =>
+      'Bu kayıt için önceki düzenleme yok.';
+
+  @override
+  String get reflectionFullViewTitle => 'Tam metin';
+
+  @override
+  String get reflectionHistoryButton => 'Geçmiş';
+
+  @override
+  String get reflectionDeleteTitle => 'Not silinsin mi?';
+
+  @override
+  String get reflectionDeleteMessage =>
+      'Bu not günlüğünden kaldırılır. Hemen ardından geri alabilirsin.';
+
+  @override
+  String get reflectionQuickHint => 'Şimdi bir düşünce veya tefekkür yaz…';
 }

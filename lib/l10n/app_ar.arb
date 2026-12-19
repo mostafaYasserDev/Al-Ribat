@@ -232,5 +232,12 @@
   "focusCompleteMeasurableNote": "ملاحظة: هذه المهمة تُقاس بـ ({unit})؛ يُوثَّق ارتباط الجلسة بها دون تعديل عداد وحداتها.",
   "@focusCompleteMeasurableNote": { "placeholders": { "unit": { "type": "String" } } },
   "focusCompleteMoodPrompt": "كيف كان شعورك خلال هذه الجلسة؟ (اختياري)",
-  "focusCompleteNoteHint": "سجل خاطرة أو فكرة خطرت ببالك أثناء التركيز..."
+  "focusCompleteNoteHint": "سجل خاطرة أو فكرة خطرت ببالك أثناء التركيز...",
+  "reflectionEditHistoryTitle": "سجل التعديلات",
+  "reflectionEditHistoryEmpty": "لا توجد تعديلات سابقة لهذا التأمل.",
+  "reflectionFullViewTitle": "التأمل كاملاً",
+  "reflectionHistoryButton": "السجل",
+  "reflectionDeleteTitle": "حذف الخاطرة؟",
+  "reflectionDeleteMessage": "سيتم حذف هذا التأمل من قائمتك، مع إمكانية التراجع فوراً بعد الحذف.",
+  "reflectionQuickHint": "دوّن خاطرة أو تأملاً الآن…"
 }

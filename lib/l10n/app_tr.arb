@@ -192,5 +192,12 @@
   "focusCompleteLinkButton": "Bugünkü bir göreve bağla",
   "focusCompleteMeasurableNote": "Not: Bu görev {unit} ile ölçülür; oturum sayaç değişmeden kaydedilir.",
   "focusCompleteMoodPrompt": "Bu oturumda nasıl hissettin? (isteğe bağlı)",
-  "focusCompleteNoteHint": "Aklına gelen kısa bir not yaz..."
+  "focusCompleteNoteHint": "Aklına gelen kısa bir not yaz...",
+  "reflectionEditHistoryTitle": "Düzenleme geçmişi",
+  "reflectionEditHistoryEmpty": "Bu kayıt için önceki düzenleme yok.",
+  "reflectionFullViewTitle": "Tam metin",
+  "reflectionHistoryButton": "Geçmiş",
+  "reflectionDeleteTitle": "Not silinsin mi?",
+  "reflectionDeleteMessage": "Bu not günlüğünden kaldırılır. Hemen ardından geri alabilirsin.",
+  "reflectionQuickHint": "Şimdi bir düşünce veya tefekkür yaz…"
 }

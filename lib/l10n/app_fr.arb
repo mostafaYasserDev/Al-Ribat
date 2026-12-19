@@ -192,5 +192,12 @@
   "focusCompleteLinkButton": "Lier à une tâche du jour",
   "focusCompleteMeasurableNote": "Note : cette tâche mesure des {unit} ; la session est enregistrée sans modifier le compteur.",
   "focusCompleteMoodPrompt": "Comment s'est passée cette session ? (optionnel)",
-  "focusCompleteNoteHint": "Notez une réflexion ou une idée..."
+  "focusCompleteNoteHint": "Notez une réflexion ou une idée...",
+  "reflectionEditHistoryTitle": "Historique des modifications",
+  "reflectionEditHistoryEmpty": "Aucune modification précédente.",
+  "reflectionFullViewTitle": "Note complète",
+  "reflectionHistoryButton": "Historique",
+  "reflectionDeleteTitle": "Supprimer cette note ?",
+  "reflectionDeleteMessage": "Cette note sera retirée de votre journal. Vous pourrez annuler juste après.",
+  "reflectionQuickHint": "Écrivez une pensée ou réflexion…"
 }

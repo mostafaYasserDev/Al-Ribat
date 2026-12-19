@@ -615,4 +615,26 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get focusCompleteNoteHint =>
       'سجل خاطرة أو فكرة خطرت ببالك أثناء التركيز...';
+
+  @override
+  String get reflectionEditHistoryTitle => 'سجل التعديلات';
+
+  @override
+  String get reflectionEditHistoryEmpty => 'لا توجد تعديلات سابقة لهذا التأمل.';
+
+  @override
+  String get reflectionFullViewTitle => 'التأمل كاملاً';
+
+  @override
+  String get reflectionHistoryButton => 'السجل';
+
+  @override
+  String get reflectionDeleteTitle => 'حذف الخاطرة؟';
+
+  @override
+  String get reflectionDeleteMessage =>
+      'سيتم حذف هذا التأمل من قائمتك، مع إمكانية التراجع فوراً بعد الحذف.';
+
+  @override
+  String get reflectionQuickHint => 'دوّن خاطرة أو تأملاً الآن…';
 }

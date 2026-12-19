@@ -192,5 +192,12 @@
   "focusCompleteLinkButton": "Hubungkan ke tugas hari ini",
   "focusCompleteMeasurableNote": "Catatan: tugas ini dihitung dalam {unit}; sesi dicatat tanpa mengubah angkanya.",
   "focusCompleteMoodPrompt": "Bagaimana perasaanmu selama sesi ini? (opsional)",
-  "focusCompleteNoteHint": "Tulis renungan atau ide singkat..."
+  "focusCompleteNoteHint": "Tulis renungan atau ide singkat...",
+  "reflectionEditHistoryTitle": "Riwayat perubahan",
+  "reflectionEditHistoryEmpty": "Belum ada perubahan sebelumnya.",
+  "reflectionFullViewTitle": "Renungan lengkap",
+  "reflectionHistoryButton": "Riwayat",
+  "reflectionDeleteTitle": "Hapus catatan?",
+  "reflectionDeleteMessage": "Catatan ini akan dihapus. Kamu bisa mengurungkannya sesaat setelah itu.",
+  "reflectionQuickHint": "Tulis renungan atau ide sekarang…"
 }

@@ -1209,6 +1209,48 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'سجل خاطرة أو فكرة خطرت ببالك أثناء التركيز...'**
   String get focusCompleteNoteHint;
+
+  /// No description provided for @reflectionEditHistoryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل التعديلات'**
+  String get reflectionEditHistoryTitle;
+
+  /// No description provided for @reflectionEditHistoryEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد تعديلات سابقة لهذا التأمل.'**
+  String get reflectionEditHistoryEmpty;
+
+  /// No description provided for @reflectionFullViewTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التأمل كاملاً'**
+  String get reflectionFullViewTitle;
+
+  /// No description provided for @reflectionHistoryButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل'**
+  String get reflectionHistoryButton;
+
+  /// No description provided for @reflectionDeleteTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الخاطرة؟'**
+  String get reflectionDeleteTitle;
+
+  /// No description provided for @reflectionDeleteMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيتم حذف هذا التأمل من قائمتك، مع إمكانية التراجع فوراً بعد الحذف.'**
+  String get reflectionDeleteMessage;
+
+  /// No description provided for @reflectionQuickHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'دوّن خاطرة أو تأملاً الآن…'**
+  String get reflectionQuickHint;
 }
 
 class _AppLocalizationsDelegate

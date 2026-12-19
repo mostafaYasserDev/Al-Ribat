@@ -617,4 +617,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get focusCompleteNoteHint =>
       'Capture a quick reflection or thought...';
+
+  @override
+  String get reflectionEditHistoryTitle => 'Edit history';
+
+  @override
+  String get reflectionEditHistoryEmpty => 'No previous edits for this entry.';
+
+  @override
+  String get reflectionFullViewTitle => 'Full entry';
+
+  @override
+  String get reflectionHistoryButton => 'History';
+
+  @override
+  String get reflectionDeleteTitle => 'Delete reflection?';
+
+  @override
+  String get reflectionDeleteMessage =>
+      'This note will be removed from your journal. You can undo right after.';
+
+  @override
+  String get reflectionQuickHint => 'Write a thought or reflection…';
 }

@@ -192,5 +192,12 @@
   "focusCompleteLinkButton": "آج کے کسی کام سے جوڑیں",
   "focusCompleteMeasurableNote": "نوٹ: یہ کام {unit} میں شمار ہوتا ہے؛ سیشن بغیر گنتی بدلے محفوظ ہوگا۔",
   "focusCompleteMoodPrompt": "اس سیشن میں کیسا محسوس ہوا؟ (اختیاری)",
-  "focusCompleteNoteHint": "کوئی مختصر خیال یا نوٹ لکھیں..."
+  "focusCompleteNoteHint": "کوئی مختصر خیال یا نوٹ لکھیں...",
+  "reflectionEditHistoryTitle": "ترامیم کا ریکارڈ",
+  "reflectionEditHistoryEmpty": "اس تأمل میں پہلے کوئی تبدیلی نہیں ہوئی۔",
+  "reflectionFullViewTitle": "مکمل تأمل",
+  "reflectionHistoryButton": "ریکارڈ",
+  "reflectionDeleteTitle": "تأمل حذف کریں؟",
+  "reflectionDeleteMessage": "یہ تأمل آپ کی فہرست سے ہٹ جائے گا، اور آپ فوراً واپس لا سکتے ہیں۔",
+  "reflectionQuickHint": "ابھی کوئی خیال یا تأمل لکھیں…"
 }

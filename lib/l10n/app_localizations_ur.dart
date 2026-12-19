@@ -610,4 +610,27 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get focusCompleteNoteHint => 'کوئی مختصر خیال یا نوٹ لکھیں...';
+
+  @override
+  String get reflectionEditHistoryTitle => 'ترامیم کا ریکارڈ';
+
+  @override
+  String get reflectionEditHistoryEmpty =>
+      'اس تأمل میں پہلے کوئی تبدیلی نہیں ہوئی۔';
+
+  @override
+  String get reflectionFullViewTitle => 'مکمل تأمل';
+
+  @override
+  String get reflectionHistoryButton => 'ریکارڈ';
+
+  @override
+  String get reflectionDeleteTitle => 'تأمل حذف کریں؟';
+
+  @override
+  String get reflectionDeleteMessage =>
+      'یہ تأمل آپ کی فہرست سے ہٹ جائے گا، اور آپ فوراً واپس لا سکتے ہیں۔';
+
+  @override
+  String get reflectionQuickHint => 'ابھی کوئی خیال یا تأمل لکھیں…';
 }

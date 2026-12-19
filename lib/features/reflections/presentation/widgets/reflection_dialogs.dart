@@ -7,6 +7,7 @@ import 'package:intl/intl.dart' hide TextDirection;
 import 'package:al_ribat/core/theme/app_moods.dart';
 import '../../../settings/presentation/widgets/settings_ui_components.dart';
 import '../../domain/reflection_entry.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 
 abstract final class ReflectionDialogs {
   static Future<bool> confirmDelete(BuildContext context) async {
@@ -74,10 +75,13 @@ abstract final class ReflectionDialogs {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('سجل التعديلات', style: Theme.of(ctx).textTheme.titleLarge),
+              Text(
+                AppLocalizations.of(ctx).reflectionEditHistoryTitle,
+                style: Theme.of(ctx).textTheme.titleLarge,
+              ),
               const SizedBox(height: 16),
               if (entry.editHistory.isEmpty)
-                const Text('لا توجد تعديلات سابقة لهذا التأمل.')
+                Text(AppLocalizations.of(ctx).reflectionEditHistoryEmpty)
               else
                 Flexible(
                   child: ListView.separated(
@@ -142,7 +146,7 @@ abstract final class ReflectionDialogs {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('التأمل كاملاً',
+                  Text(AppLocalizations.of(ctx).reflectionFullViewTitle,
                       style: Theme.of(ctx).textTheme.titleLarge),
                   if (entry.editHistory.isNotEmpty && onOpenHistory != null)
                     TextButton.icon(
@@ -151,7 +155,9 @@ abstract final class ReflectionDialogs {
                         onOpenHistory();
                       },
                       icon: const Icon(Icons.history, size: 18),
-                      label: const Text('السجل'),
+                      label: Text(
+                        AppLocalizations.of(ctx).reflectionHistoryButton,
+                      ),
                     ),
                 ],
               ),
@@ -231,14 +237,14 @@ class _ConfirmDeleteDialog extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'حذف الخاطرة؟',
+                    AppLocalizations.of(context).reflectionDeleteTitle,
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w800,
                     ),
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'سيتم حذف هذا التأمل من قائمتك، مع إمكانية التراجع فوراً بعد الحذف.',
+                    AppLocalizations.of(context).reflectionDeleteMessage,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
@@ -261,13 +267,15 @@ class _ConfirmDeleteDialog extends StatelessWidget {
                                 HapticFeedback.selectionClick();
                                 Navigator.of(context).pop(false);
                               },
-                              child: const Padding(
-                                padding: EdgeInsets.symmetric(vertical: 12),
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 12),
                                 child: Center(
                                   child: Text(
-                                    'إلغاء',
-                                    style:
-                                        TextStyle(fontWeight: FontWeight.w700),
+                                    AppLocalizations.of(context).actionCancel,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -288,12 +296,13 @@ class _ConfirmDeleteDialog extends StatelessWidget {
                                 HapticFeedback.mediumImpact();
                                 Navigator.of(context).pop(true);
                               },
-                              child: const Padding(
-                                padding: EdgeInsets.symmetric(vertical: 12),
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 12),
                                 child: Center(
                                   child: Text(
-                                    'حذف',
-                                    style: TextStyle(
+                                    AppLocalizations.of(context).actionDelete,
+                                    style: const TextStyle(
                                       color: destructive,
                                       fontWeight: FontWeight.w700,
                                     ),

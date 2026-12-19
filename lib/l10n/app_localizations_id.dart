@@ -616,4 +616,26 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get focusCompleteNoteHint => 'Tulis renungan atau ide singkat...';
+
+  @override
+  String get reflectionEditHistoryTitle => 'Riwayat perubahan';
+
+  @override
+  String get reflectionEditHistoryEmpty => 'Belum ada perubahan sebelumnya.';
+
+  @override
+  String get reflectionFullViewTitle => 'Renungan lengkap';
+
+  @override
+  String get reflectionHistoryButton => 'Riwayat';
+
+  @override
+  String get reflectionDeleteTitle => 'Hapus catatan?';
+
+  @override
+  String get reflectionDeleteMessage =>
+      'Catatan ini akan dihapus. Kamu bisa mengurungkannya sesaat setelah itu.';
+
+  @override
+  String get reflectionQuickHint => 'Tulis renungan atau ide sekarang…';
 }

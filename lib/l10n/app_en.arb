@@ -192,5 +192,12 @@
   "focusCompleteLinkButton": "Link to one of today's tasks",
   "focusCompleteMeasurableNote": "Note: this task tracks {unit}; the session will be logged without changing its counter.",
   "focusCompleteMoodPrompt": "How did this session feel? (optional)",
-  "focusCompleteNoteHint": "Capture a quick reflection or thought..."
+  "focusCompleteNoteHint": "Capture a quick reflection or thought...",
+  "reflectionEditHistoryTitle": "Edit history",
+  "reflectionEditHistoryEmpty": "No previous edits for this entry.",
+  "reflectionFullViewTitle": "Full entry",
+  "reflectionHistoryButton": "History",
+  "reflectionDeleteTitle": "Delete reflection?",
+  "reflectionDeleteMessage": "This note will be removed from your journal. You can undo right after.",
+  "reflectionQuickHint": "Write a thought or reflection…"
 }
