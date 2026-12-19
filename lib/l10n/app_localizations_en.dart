@@ -2242,7 +2242,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutFeedbackTitle => 'Feedback & suggestions';
 
   @override
-  String get aboutFeedbackSub => 'Opens an external form (Google Forms)';
+  String get aboutFeedbackSub => 'Opens the feedback and suggestions page';
 
   @override
   String get aboutFeedbackOpenErr =>
@@ -2259,15 +2259,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutTermsTitle => 'Terms of use';
 
   @override
+  String get aboutLastUpdated => 'Last updated: December 2026';
+
+  @override
+  String get aboutFeatPrayer =>
+      'Organize activities and habits around the five daily prayers';
+
+  @override
+  String get aboutFeatProjects =>
+      'Projects and template sharing (.ribat, QR, and Community)';
+
+  @override
+  String get aboutFeatFocus => 'Focus sessions, statistics, and smart reports';
+
+  @override
+  String get aboutFeatAi =>
+      'RibatAI assistant (on-device offline or cloud with your API key)';
+
+  @override
+  String get aboutFeatReflections => 'Daily reflections and mood tracking';
+
+  @override
+  String get aboutFeatCustomize =>
+      '6 languages and custom Arabic fonts (including Thmanyah)';
+
+  @override
   String get aboutPrivacyHeading => 'Al-Ribat Privacy Policy';
 
   @override
   String get aboutPrivacyBody =>
-      '1. Local data protection\nYour personal data belongs to you. All activities, moods, and reflections are stored locally on your device by default.\n\n2. Optional cloud backup (Google Drive)\nYou may sign in with Google to save a private backup inside your hidden Google Drive appDataFolder. This feature is completely optional and developers cannot view your backup.\n\n3. Smart assistant (RibatAI)\nRibatAI runs locally offline on your device, or via Groq Cloud using your own API key stored in an encrypted local box, with full permission control.\n\n4. Permissions\n• Location: used solely to calculate accurate prayer times.\n• Notifications & alarms: used to remind you of prayers and scheduled tasks.\n\n5. Third parties\nThe app is completely free of ads and tracking tools, and contacts external servers only when you opt in to cloud sync or cloud AI.\n\n6. Policy updates\nWe may update this policy from time to time. The published version is available at al-ribat.netlify.app/privacy.html.';
+      '1. Local-First Data Protection\nWe believe your personal data belongs solely to you. All data you enter (activities, projects, moods, reflections, and AI style preferences) is stored locally on your device by default.\n\n2. Optional Cloud Sync (Google Drive)\nYou may optionally sign in with Google to save a private backup in the hidden app folder on Google Drive (appDataFolder). This feature is entirely optional and developers cannot access your backups.\n\n3. Project Sharing & Community Hub (.ribat & Cloud Firestore)\nExporting and importing .ribat files works completely offline with strict security validation (512 KB cap and malicious character stripping). When you explicitly choose to publish a project via short code (RBT-XXXXXX) or to the Community Templates Hub, only the project blueprint (title, icon, groups, task titles and schedules) is uploaded—never completion history, reflections, prayer locations, or reminders. Anonymous Firebase Auth is used solely to protect publishing and abuse reporting.\n\n4. Smart Assistant (RibatAI)\nRibatAI runs locally on your device offline (GGUF models), or optionally via Groq Cloud using your own API key stored locally in encrypted storage, with full control over allowed permissions.\n\n5. Required Permissions\n• Location: used solely to calculate accurate prayer times for your area.\n• Notifications & Alarms: used to remind you of prayers and scheduled activities.\n• Foreground Service (specialUse): keeps the focus session countdown accurate in the background.\n\n6. Zero Ads & Zero Tracking\nThe app contains no ads, no tracking, and no advertising analytics (no firebase-analytics and no AD_ID).\n\n7. Policy Updates\nWe may update this policy as features evolve. The published version is available at al-ribat.pages.dev/privacy.';
 
   @override
   String get aboutTermsBody =>
-      '1. Acceptance\nBy using Al-Ribat, you agree to these terms.\n\n2. Fair use\nThe app is designed for personal, non-commercial use. Please do not reverse-engineer, tamper with, or disrupt the app.\n\n3. Liability\nWhile we strive for accurate prayer times and reminders, the app is provided \"as is\". Developers are not liable for missed times or minor calculation differences across regions.\n\n4. Intellectual property\nAll design and concept rights belong to the developers of Al-Ribat.\n\n5. Contact & support\nFor any inquiry or issue, use the feedback form inside the app.';
+      '1. Acceptance of Terms\nBy using the \"Al-Ribat\" app, you agree to be bound by these terms.\n\n2. Fair Personal Use\nThe app is designed for personal, non-commercial use. Please do not reverse-engineer, attempt to exploit, or disrupt the app or its services.\n\n3. Prayer Time Accuracy & Disclaimer\nWhile we strive to provide accurate prayer times and reminders, the app is provided \"as is\". Developers are not legally liable for missed schedules or slight variations caused by astronomical calculation methods.\n\n4. Shared Projects & Community Templates\nBy publishing a project or template, you confirm it contains no offensive, misleading, or unlawful content. Users can report violating templates, and developers reserve the right to remove any content that breaches these terms.\n\n5. Smart Assistant (RibatAI)\nRibatAI is a productivity tool only. Its suggestions do not constitute religious rulings (fatwa), medical advice, or legal guidance. Please consult qualified specialists for formal matters.\n\n6. Intellectual Property\nAll rights to the name, design, and identity belong to the Al-Ribat developers.\n\n7. Contact & Support\nFor any inquiry, complaint, or suggestion, please reach out via our support page: mostafayasser.online/feedback.';
 
   @override
   String get syncRestoreModeSub => 'Choose how to handle your current data:';

@@ -2240,7 +2240,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get aboutFeedbackTitle => 'Kritik & saran';
 
   @override
-  String get aboutFeedbackSub => 'Membuka formulir eksternal (Google Forms)';
+  String get aboutFeedbackSub => 'Membuka halaman masukan dan saran';
 
   @override
   String get aboutFeedbackOpenErr =>
@@ -2256,15 +2256,41 @@ class AppLocalizationsId extends AppLocalizations {
   String get aboutTermsTitle => 'Ketentuan penggunaan';
 
   @override
+  String get aboutLastUpdated => 'Terakhir diperbarui: Desember 2026';
+
+  @override
+  String get aboutFeatPrayer =>
+      'Atur aktivitas dan kebiasaan di sekitar lima waktu salat';
+
+  @override
+  String get aboutFeatProjects =>
+      'Proyek dan berbagi templat (.ribat, QR, dan Komunitas)';
+
+  @override
+  String get aboutFeatFocus => 'Sesi fokus, statistik, dan laporan pintar';
+
+  @override
+  String get aboutFeatAi =>
+      'Asisten RibatAI (lokal offline atau cloud dengan kunci API Anda)';
+
+  @override
+  String get aboutFeatReflections =>
+      'Refleksi harian dan pelacakan suasana hati';
+
+  @override
+  String get aboutFeatCustomize =>
+      '6 bahasa dan font Arab kustom (termasuk Thmanyah)';
+
+  @override
   String get aboutPrivacyHeading => 'Kebijakan Privasi Al-Ribat';
 
   @override
   String get aboutPrivacyBody =>
-      '1. Perlindungan data lokal\nData pribadi Anda adalah milik Anda. Semua aktivitas, suasana hati, dan refleksi disimpan secara lokal di perangkat Anda secara bawaan.\n\n2. Cadangan cloud opsional (Google Drive)\nAnda dapat masuk dengan Google untuk menyimpan cadangan pribadi di folder tersembunyi Google Drive (appDataFolder). Fitur ini sepenuhnya opsional.\n\n3. Asisten cerdas (RibatAI)\nRibatAI berjalan lokal tanpa internet atau melalui Groq Cloud dengan kunci API Anda sendiri yang tersimpan aman di perangkat.\n\n4. Izin yang diperlukan\n• Lokasi: hanya untuk menghitung jadwal salat yang akurat.\n• Notifikasi & alarm: untuk pengingat salat dan aktivitas.\n\n5. Pihak ketiga\nAplikasi bebas iklan dan pelacak, serta hanya menghubungi server luar bila Anda mengaktifkan sinkronisasi atau AI cloud.\n\n6. Pembaruan kebijakan\nVersi terbaru tersedia di al-ribat.netlify.app/privacy.html.';
+      '1. Perlindungan Data Lokal (Offline-First)\nKami percaya data pribadi Anda sepenuhnya milik Anda. Semua data yang Anda masukkan (aktivitas, proyek, suasana hati, refleksi, dan preferensi gaya AI) disimpan secara lokal di perangkat Anda secara default.\n\n2. Sinkronisasi Cloud Opsional (Google Drive)\nAnda dapat memilih masuk dengan Google untuk menyimpan cadangan pribadi di folder tersembunyi Google Drive (appDataFolder). Fitur ini sepenuhnya opsional dan pengembang tidak dapat mengaksesnya.\n\n3. Berbagi Proyek & Pusat Komunitas (.ribat & Cloud Firestore)\nEkspor dan impor file .ribat bekerja sepenuhnya offline dengan validasi keamanan ketat (batas 512 KB dan penyaringan karakter berbahaya). Saat Anda secara eksplisit memilih menerbitkan proyek melalui kode pendek (RBT-XXXXXX) atau ke Pusat Templat Komunitas, hanya cetak biru proyek (judul, ikon, grup, nama dan jadwal tugas) yang diunggah—tanpa riwayat penyelesaian, refleksi, lokasi salat, atau pengingat. Autentikasi anonim Firebase hanya digunakan untuk melindungi penerbitan dan pelaporan.\n\n4. Asisten Pintar (RibatAI)\nRibatAI berjalan secara lokal di perangkat tanpa internet (model GGUF), atau secara opsional melalui Groq Cloud menggunakan kunci API Anda sendiri yang disimpan terenkripsi secara lokal.\n\n5. Izin yang Diperlukan\n• Lokasi: hanya untuk menghitung waktu salat secara akurat.\n• Notifikasi & Alarm: untuk mengingatkan waktu salat dan aktivitas.\n• Layanan Latar Depan (specialUse): menjaga akurasi penghitung sesi fokus.\n\n6. Tanpa Iklan & Pelacakan\nAplikasi bebas iklan dan alat pelacakan (tanpa firebase-analytics dan tanpa AD_ID).\n\n7. Pembaruan Kebijakan\nKebijakan ini dapat diperbarui seiring waktu. Versi resmi tersedia di al-ribat.pages.dev/privacy.';
 
   @override
   String get aboutTermsBody =>
-      '1. Persetujuan\nDengan menggunakan Al-Ribat, Anda menyetujui ketentuan ini.\n\n2. Penggunaan wajar\nAplikasi ini untuk penggunaan pribadi non-komersial. Mohon tidak melakukan rekayasa balik atau mengganggu aplikasi.\n\n3. Tanggung jawab\nKami berupaya menyajikan jadwal salat seakurat mungkin, namun aplikasi disediakan \"sebagaimana adanya\". Perbedaan kecil perhitungan antar wilayah mungkin terjadi.\n\n4. Hak kekayaan intelektual\nSeluruh hak desain dan gagasan dimiliki pengembang Al-Ribat.\n\n5. Dukungan\nUntuk pertanyaan atau kendala, gunakan formulir masukan di dalam aplikasi.';
+      '1. Penerimaan Ketentuan\nDengan menggunakan aplikasi \"Al-Ribat\", Anda setuju untuk mematuhi ketentuan ini.\n\n2. Penggunaan Pribadi yang Wajar\nAplikasi dirancang untuk penggunaan pribadi non-komersial. Mohon tidak melakukan rekayasa balik atau mengganggu layanan aplikasi.\n\n3. Akurasi Waktu Salat & Penafian\nMeskipun kami berupaya menyediakan waktu salat yang akurat, aplikasi disediakan \"sebagaimana adanya\". Pengembang tidak bertanggung jawab secara hukum atas perbedaan kecil perhitungan astronomis.\n\n4. Proyek Bersama & Templat Komunitas\nSaat menerbitkan proyek atau templat, Anda menyatakan konten tidak melanggar hukum atau menyesatkan. Tersedia fitur pelaporan dan pengembang berhak menghapus konten yang melanggar.\n\n5. Asisten Pintar (RibatAI)\nRibatAI hanyalah alat bantu produktivitas dan sarannya bukan fatwa agama, nasihat medis, atau nasihat hukum.\n\n6. Hak Kekayaan Intelektual\nSeluruh hak nama, desain, dan identitas dimiliki oleh pengembang Al-Ribat.\n\n7. Kontak & Dukungan\nUntuk pertanyaan, keluhan, atau saran, kunjungi: mostafayasser.online/feedback.';
 
   @override
   String get syncRestoreModeSub => 'Pilih cara menangani data Anda saat ini:';

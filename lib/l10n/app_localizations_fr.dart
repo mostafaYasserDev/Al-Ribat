@@ -2250,7 +2250,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get aboutFeedbackTitle => 'Avis et suggestions';
 
   @override
-  String get aboutFeedbackSub => 'Ouvre un formulaire externe (Google Forms)';
+  String get aboutFeedbackSub => 'Ouvre la page de retours et suggestions';
 
   @override
   String get aboutFeedbackOpenErr =>
@@ -2267,15 +2267,42 @@ class AppLocalizationsFr extends AppLocalizations {
   String get aboutTermsTitle => 'Conditions d\'utilisation';
 
   @override
+  String get aboutLastUpdated => 'Dernière mise à jour : décembre 2026';
+
+  @override
+  String get aboutFeatPrayer =>
+      'Organisez vos activités et habitudes autour des cinq prières';
+
+  @override
+  String get aboutFeatProjects =>
+      'Projets et partage de modèles (.ribat, QR et Communauté)';
+
+  @override
+  String get aboutFeatFocus =>
+      'Sessions de concentration, statistiques et rapports intelligents';
+
+  @override
+  String get aboutFeatAi =>
+      'Assistant RibatAI (local hors ligne ou cloud avec votre clé API)';
+
+  @override
+  String get aboutFeatReflections =>
+      'Réflexions quotidiennes et suivi d\'humeur';
+
+  @override
+  String get aboutFeatCustomize =>
+      '6 langues et polices arabes personnalisées (dont Thmanyah)';
+
+  @override
   String get aboutPrivacyHeading => 'Politique de confidentialité d\'Al-Ribat';
 
   @override
   String get aboutPrivacyBody =>
-      '1. Protection locale des données\nTes données personnelles t\'appartiennent. Toutes les activités, humeurs et réflexions sont stockées localement sur ton appareil par défaut.\n\n2. Sauvegarde cloud optionnelle (Google Drive)\nTu peux te connecter avec Google pour sauvegarder une copie privée dans ton dossier caché appDataFolder sur Google Drive.\n\n3. Assistant intelligent (RibatAI)\nRibatAI fonctionne hors ligne sur ton appareil ou via Groq Cloud avec ta propre clé API stockée localement de façon chiffrée.\n\n4. Autorisations\n• Localisation : uniquement pour calculer les horaires de prière.\n• Notifications : pour les rappels de prières et d\'activités.\n\n5. Tiers\nL\'application est sans publicité ni traceurs.\n\n6. Mises à jour\nConsultable sur al-ribat.netlify.app/privacy.html.';
+      '1. Protection locale des données (hors ligne d\'abord)\nNous croyons que vos données personnelles vous appartiennent exclusivement. Toutes vos données (activités, projets, humeurs, réflexions et préférences de style IA) sont stockées localement sur votre appareil par défaut.\n\n2. Synchronisation cloud facultative (Google Drive)\nVous pouvez choisir de vous connecter avec Google pour sauvegarder vos données dans le dossier caché de l\'application sur Google Drive (appDataFolder). Cette option est entièrement facultative et inaccessible aux développeurs.\n\n3. Partage de projets et communauté (.ribat et Cloud Firestore)\nL\'exportation et l\'importation de fichiers .ribat fonctionnent entièrement hors ligne avec une validation de sécurité stricte (limite de 512 Ko et filtrage des caractères dangereux). Lorsque vous choisissez explicitement de publier un projet via un code court (RBT-XXXXXX) ou dans le centre de modèles communautaires, seule la structure du projet (titre, icône, groupes, titres et horaires des tâches) est envoyée — jamais votre historique, vos réflexions, votre localisation ou vos rappels. L\'authentification anonyme Firebase sert uniquement à protéger la publication et le signalement.\n\n4. Assistant intelligent (RibatAI)\nRibatAI fonctionne localement hors ligne (modèles GGUF), ou en option via Groq Cloud avec votre propre clé API stockée localement dans un coffre chiffré.\n\n5. Autorisations requises\n• Localisation : uniquement pour calculer les horaires de prière avec précision.\n• Notifications et alarmes : pour les rappels de prières et d\'activités.\n• Service de premier plan (specialUse) : pour maintenir le minuteur de concentration précis.\n\n6. Sans publicité ni suivi\nL\'application ne contient aucune publicité ni suivi publicitaire (sans firebase-analytics ni AD_ID).\n\n7. Mises à jour de la politique\nCette politique peut être mise à jour. La version publiée est disponible sur al-ribat.pages.dev/privacy.';
 
   @override
   String get aboutTermsBody =>
-      '1. Acceptation\nEn utilisant Al-Ribat, tu acceptes ces conditions.\n\n2. Usage équitable\nL\'application est destinée à un usage personnel et non commercial.\n\n3. Responsabilité\nL\'application est fournie « telle quelle ». De légères variations de calcul peuvent exister selon les régions.\n\n4. Propriété intellectuelle\nTous les droits appartiennent aux développeurs d\'Al-Ribat.\n\n5. Support\nUtilise le formulaire de retour intégré à l\'application pour toute question.';
+      '1. Acceptation des conditions\nEn utilisant l\'application « Al-Ribat », vous acceptez ces conditions.\n\n2. Usage personnel équitable\nL\'application est destinée à un usage personnel et non commercial. Veuillez ne pas procéder à de l\'ingénierie inverse ni perturber les services.\n\n3. Exactitude des horaires et responsabilité\nL\'application est fournie « en l\'état ». Les développeurs ne peuvent être tenus responsables des légères variations liées aux méthodes de calcul astronomique.\n\n4. Projets partagés et modèles communautaires\nEn publiant un projet, vous confirmez qu\'il ne contient aucun contenu abusif, trompeur ou illégal. Les modèles signalés peuvent être retirés.\n\n5. Assistant intelligent (RibatAI)\nRibatAI est un outil de productivité uniquement. Ses suggestions ne constituent pas une fatwa religieuse ni un avis médical ou juridique.\n\n6. Propriété intellectuelle\nTous les droits relatifs au nom, au design et à l\'identité appartiennent aux développeurs d\'Al-Ribat.\n\n7. Contact et support\nPour toute question, plainte ou suggestion : mostafayasser.online/feedback.';
 
   @override
   String get syncRestoreModeSub =>

@@ -1,20 +1,64 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../../core/ui_feedback.dart';
+import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/core/theme/app_design_tokens.dart';
+import 'package:al_ribat/core/theme/app_typography.dart';
+import 'package:al_ribat/core/ui/design_system.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
+import '../../../../core/ui_feedback.dart';
 import '../widgets/settings_ui_components.dart';
 
-class AboutAppScreen extends StatelessWidget {
+class AboutAppScreen extends ConsumerWidget {
   const AboutAppScreen({super.key});
 
-  static const _appVersion = '2.1.0';
+  static const _appVersion = '2.2.0';
+  static const _feedbackUrl = 'https://mostafayasser.online/feedback/';
+  static const _privacyUrl = 'https://al-ribat.pages.dev/privacy';
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
+    final fontFamily = ref.watch(settingsProvider).valueOrNull?.fontFamily ??
+        AppFontFamily.thmanyah;
+    final locale = Localizations.localeOf(context);
+
+    final features = [
+      (
+        icon: Icons.mosque_rounded,
+        color: const Color(0xFF1F7A52),
+        label: l10n.aboutFeatPrayer,
+      ),
+      (
+        icon: Icons.folder_shared_rounded,
+        color: const Color(0xFF007AFF),
+        label: l10n.aboutFeatProjects,
+      ),
+      (
+        icon: Icons.timer_rounded,
+        color: const Color(0xFFFF9500),
+        label: l10n.aboutFeatFocus,
+      ),
+      (
+        icon: Icons.auto_awesome_rounded,
+        color: const Color(0xFF5856D6),
+        label: l10n.aboutFeatAi,
+      ),
+      (
+        icon: Icons.menu_book_rounded,
+        color: const Color(0xFFAF52DE),
+        label: l10n.aboutFeatReflections,
+      ),
+      (
+        icon: Icons.translate_rounded,
+        color: const Color(0xFF00A86B),
+        label: l10n.aboutFeatCustomize,
+      ),
+    ];
 
     return Directionality(
       textDirection: Directionality.of(context),
@@ -56,22 +100,30 @@ class AboutAppScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    l10n.aboutAppName,
+                    AppTypography.kashidaDisplay(
+                      l10n.aboutAppName,
+                      fontFamily: fontFamily,
+                      locale: locale,
+                    ),
+                    semanticsLabel: l10n.aboutAppName,
                     style: theme.textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w800,
                     ),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 4),
-                  Text(
-                    l10n.aboutTagline,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color:
-                          theme.colorScheme.onSurface.withValues(alpha: 0.65),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: Text(
+                      l10n.aboutTagline,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color:
+                            theme.colorScheme.onSurface.withValues(alpha: 0.65),
+                      ),
+                      textAlign: TextAlign.center,
                     ),
-                    textAlign: TextAlign.center,
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 8),
                   Center(
                     child: SettingsStatusPill(
                       label: l10n.aboutVersion(_appVersion),
@@ -80,7 +132,7 @@ class AboutAppScreen extends StatelessWidget {
                   ),
                   SettingsSectionHeader(title: l10n.aboutConceptHeader),
                   SettingsGroupCard(
-                    dividerIndent: 16,
+                    dividerIndent: 58,
                     children: [
                       Padding(
                         padding: const EdgeInsets.all(16),
@@ -91,13 +143,33 @@ class AboutAppScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Text(
-                          l10n.aboutFeaturesList,
-                          style: const TextStyle(height: 1.65),
+                      for (final feat in features)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 11,
+                          ),
+                          child: Row(
+                            children: [
+                              SquircleIconBadge(
+                                icon: feat.icon,
+                                color: feat.color,
+                                size: 32,
+                                iconSize: 17,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  feat.label,
+                                  style: theme.textTheme.bodyMedium?.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 13.5,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
                     ],
                   ),
                   SettingsSectionHeader(title: l10n.aboutSupportHeader),
@@ -108,23 +180,11 @@ class AboutAppScreen extends StatelessWidget {
                         iconColor: const Color(0xFF007AFF),
                         title: l10n.aboutFeedbackTitle,
                         subtitle: l10n.aboutFeedbackSub,
-                        onTap: () async {
-                          final uri =
-                              Uri.parse('https://forms.gle/HSGemvnVdrfsNxWM8');
-                          try {
-                            final launched = await launchUrl(
-                              uri,
-                              mode: LaunchMode.externalApplication,
-                            );
-                            if (!launched && context.mounted) {
-                              appSnack(context, l10n.aboutFeedbackOpenErr);
-                            }
-                          } catch (_) {
-                            if (context.mounted) {
-                              appSnack(context, l10n.aboutLinkOpenErr);
-                            }
-                          }
-                        },
+                        onTap: () => _openExternalUrl(
+                          context,
+                          _feedbackUrl,
+                          l10n.aboutFeedbackOpenErr,
+                        ),
                       ),
                       SettingsNavTile(
                         icon: Icons.privacy_tip_outlined,
@@ -161,30 +221,55 @@ class AboutAppScreen extends StatelessWidget {
       ),
     );
   }
+
+  static Future<void> _openExternalUrl(
+    BuildContext context,
+    String url,
+    String errorMessage,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final uri = Uri.parse(url);
+    try {
+      final launched = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
+      if (!launched && context.mounted) {
+        appSnack(context, errorMessage);
+      }
+    } catch (_) {
+      if (context.mounted) {
+        appSnack(context, l10n.aboutLinkOpenErr);
+      }
+    }
+  }
 }
 
 class PrivacyPolicyScreen extends StatelessWidget {
   const PrivacyPolicyScreen({super.key});
 
+  static const _sectionIcons = [
+    (icon: Icons.phone_android_rounded, color: Color(0xFF1F7A52)),
+    (icon: Icons.cloud_done_rounded, color: Color(0xFF007AFF)),
+    (icon: Icons.folder_shared_rounded, color: Color(0xFF5856D6)),
+    (icon: Icons.auto_awesome_rounded, color: Color(0xFFAF52DE)),
+    (icon: Icons.security_rounded, color: Color(0xFFFF9500)),
+    (icon: Icons.block_rounded, color: Color(0xFF34C759)),
+    (icon: Icons.update_rounded, color: Color(0xFF8E8E93)),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Directionality(
-      textDirection: Directionality.of(context),
-      child: Scaffold(
-        appBar: AppBar(title: Text(l10n.aboutPrivacyTitle)),
-        body: ListView(
-          padding: const EdgeInsets.all(24),
-          children: [
-            Text(
-              l10n.aboutPrivacyHeading,
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: 16),
-            Text(l10n.aboutPrivacyBody),
-          ],
-        ),
-      ),
+    return _LegalDocumentScreen(
+      title: l10n.aboutPrivacyTitle,
+      heading: l10n.aboutPrivacyHeading,
+      lastUpdated: l10n.aboutLastUpdated,
+      body: l10n.aboutPrivacyBody,
+      accentColor: const Color(0xFF34C759),
+      sectionIcons: _sectionIcons,
+      footerActionLabel: l10n.aboutPrivacyTitle,
+      footerUrl: AboutAppScreen._privacyUrl,
     );
   }
 }
@@ -192,24 +277,182 @@ class PrivacyPolicyScreen extends StatelessWidget {
 class TermsOfUseScreen extends StatelessWidget {
   const TermsOfUseScreen({super.key});
 
+  static const _sectionIcons = [
+    (icon: Icons.check_circle_outline_rounded, color: Color(0xFF1F7A52)),
+    (icon: Icons.verified_user_outlined, color: Color(0xFF007AFF)),
+    (icon: Icons.schedule_rounded, color: Color(0xFFFF9500)),
+    (icon: Icons.groups_rounded, color: Color(0xFF5856D6)),
+    (icon: Icons.auto_awesome_rounded, color: Color(0xFFAF52DE)),
+    (icon: Icons.copyright_rounded, color: Color(0xFF8E8E93)),
+    (icon: Icons.support_agent_rounded, color: Color(0xFF00A86B)),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    return _LegalDocumentScreen(
+      title: l10n.aboutTermsTitle,
+      heading: l10n.aboutTermsTitle,
+      lastUpdated: l10n.aboutLastUpdated,
+      body: l10n.aboutTermsBody,
+      accentColor: const Color(0xFF007AFF),
+      sectionIcons: _sectionIcons,
+      footerActionLabel: l10n.aboutFeedbackTitle,
+      footerUrl: AboutAppScreen._feedbackUrl,
+    );
+  }
+}
+
+class _LegalDocumentScreen extends StatelessWidget {
+  const _LegalDocumentScreen({
+    required this.title,
+    required this.heading,
+    required this.lastUpdated,
+    required this.body,
+    required this.accentColor,
+    required this.sectionIcons,
+    required this.footerActionLabel,
+    required this.footerUrl,
+  });
+
+  final String title;
+  final String heading;
+  final String lastUpdated;
+  final String body;
+  final Color accentColor;
+  final List<({IconData icon, Color color})> sectionIcons;
+  final String footerActionLabel;
+  final String footerUrl;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final sections = body
+        .split('\n\n')
+        .map((block) => block.trim())
+        .where((block) => block.isNotEmpty)
+        .toList();
+
     return Directionality(
       textDirection: Directionality.of(context),
       child: Scaffold(
-        appBar: AppBar(title: Text(l10n.aboutTermsTitle)),
-        body: ListView(
-          padding: const EdgeInsets.all(24),
-          children: [
-            Text(
-              l10n.aboutTermsTitle,
-              style: Theme.of(context).textTheme.headlineSmall,
+        body: CustomScrollView(
+          physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics(),
+          ),
+          slivers: [
+            FrostedSettingsSliverAppBar(title: title),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 36),
+              sliver: SliverList(
+                delegate: SliverChildListDelegate([
+                  Text(
+                    heading,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: SettingsStatusPill(
+                      label: lastUpdated,
+                      color: accentColor,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  for (var i = 0; i < sections.length; i++) ...[
+                    _LegalSectionCard(
+                      block: sections[i],
+                      icon: i < sectionIcons.length
+                          ? sectionIcons[i].icon
+                          : Icons.article_outlined,
+                      color: i < sectionIcons.length
+                          ? sectionIcons[i].color
+                          : accentColor,
+                    ),
+                    const SizedBox(height: 10),
+                  ],
+                  const SizedBox(height: 8),
+                  SoftActionButton(
+                    label: footerActionLabel,
+                    icon: Icons.open_in_new_rounded,
+                    color: accentColor,
+                    height: 46,
+                    onTap: () => AboutAppScreen._openExternalUrl(
+                      context,
+                      footerUrl,
+                      AppLocalizations.of(context).aboutLinkOpenErr,
+                    ),
+                  ),
+                ]),
+              ),
             ),
-            const SizedBox(height: 16),
-            Text(l10n.aboutTermsBody),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _LegalSectionCard extends StatelessWidget {
+  const _LegalSectionCard({
+    required this.block,
+    required this.icon,
+    required this.color,
+  });
+
+  final String block;
+  final IconData icon;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final newlineIdx = block.indexOf('\n');
+    final sectionTitle =
+        newlineIdx >= 0 ? block.substring(0, newlineIdx).trim() : block;
+    final sectionBody =
+        newlineIdx >= 0 ? block.substring(newlineIdx + 1).trim() : '';
+
+    return InsetGroupedCard(
+      elevationShadow: false,
+      padding: const EdgeInsets.all(14),
+      borderRadius: AppDesignTokens.radiusCard,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              SquircleIconBadge(
+                icon: icon,
+                color: color,
+                size: 32,
+                iconSize: 17,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  sectionTitle,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          if (sectionBody.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text(
+              sectionBody,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                fontSize: 13.5,
+                height: 1.6,
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.84),
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }
