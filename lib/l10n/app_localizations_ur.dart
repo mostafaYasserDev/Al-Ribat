@@ -371,4 +371,19 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get reflectionsNew => 'نیا تأمل';
+
+  @override
+  String get locationManual => 'دستی';
+
+  @override
+  String get locationAutoGps => 'خودکار GPS';
+
+  @override
+  String get accountGoogle => 'Google اکاؤنٹ';
+
+  @override
+  String get accountCloudConnected => 'کلاؤڈ ہم آہنگی فعال ہے';
+
+  @override
+  String get accountTapToConnect => 'Google سے جڑنے کے لیے دبائیں';
 }

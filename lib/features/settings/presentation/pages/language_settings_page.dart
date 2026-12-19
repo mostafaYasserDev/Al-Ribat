@@ -33,7 +33,7 @@ class LanguageSettingsPage extends ConsumerWidget {
     final explicitLanguages = [
       (
         lang: AppLanguage.ar,
-        title: 'العربية',
+        title: AppLanguage.ar.nativeLabel,
         subtitle: l10n.settingsLanguageSubtitleRtl,
         badge: 'RTL',
       ),
@@ -63,7 +63,7 @@ class LanguageSettingsPage extends ConsumerWidget {
       ),
       (
         lang: AppLanguage.ur,
-        title: 'اردو',
+        title: AppLanguage.ur.nativeLabel,
         subtitle: l10n.settingsLanguageSubtitleRtl,
         badge: 'RTL',
       ),

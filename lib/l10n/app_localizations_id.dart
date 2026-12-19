@@ -372,4 +372,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get reflectionsNew => 'Catatan baru';
+
+  @override
+  String get locationManual => 'Manual';
+
+  @override
+  String get locationAutoGps => 'GPS Otomatis';
+
+  @override
+  String get accountGoogle => 'Akun Google';
+
+  @override
+  String get accountCloudConnected => 'Sinkronisasi cloud aktif';
+
+  @override
+  String get accountTapToConnect => 'Ketuk untuk hubungkan Google';
 }

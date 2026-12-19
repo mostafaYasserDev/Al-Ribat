@@ -372,4 +372,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get reflectionsNew => 'Yeni not';
+
+  @override
+  String get locationManual => 'Manuel';
+
+  @override
+  String get locationAutoGps => 'Otomatik GPS';
+
+  @override
+  String get accountGoogle => 'Google Hesabı';
+
+  @override
+  String get accountCloudConnected => 'Bulut eşitleme bağlı';
+
+  @override
+  String get accountTapToConnect => 'Google\'ı bağlamak için dokun';
 }

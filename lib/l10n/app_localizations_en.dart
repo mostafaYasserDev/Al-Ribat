@@ -372,4 +372,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reflectionsNew => 'New note';
+
+  @override
+  String get locationManual => 'Manual';
+
+  @override
+  String get locationAutoGps => 'Auto GPS';
+
+  @override
+  String get accountGoogle => 'Google Account';
+
+  @override
+  String get accountCloudConnected => 'Cloud sync connected';
+
+  @override
+  String get accountTapToConnect => 'Tap to connect Google & sync';
 }

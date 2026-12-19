@@ -149,5 +149,10 @@
   "statsTitle": "الإحصائيات",
   "focusFullScreen": "وضع ملء الشاشة",
   "focusHistory": "سجل الجلسات السابقة",
-  "reflectionsNew": "خاطرة جديدة"
+  "reflectionsNew": "خاطرة جديدة",
+  "locationManual": "يدوي",
+  "locationAutoGps": "GPS تلقائي",
+  "accountGoogle": "حساب Google",
+  "accountCloudConnected": "المزامنة السحابية متصلة",
+  "accountTapToConnect": "اضغط لربط حساب Google والمزامنة"
 }

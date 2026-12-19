@@ -371,4 +371,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reflectionsNew => 'خاطرة جديدة';
+
+  @override
+  String get locationManual => 'يدوي';
+
+  @override
+  String get locationAutoGps => 'GPS تلقائي';
+
+  @override
+  String get accountGoogle => 'حساب Google';
+
+  @override
+  String get accountCloudConnected => 'المزامنة السحابية متصلة';
+
+  @override
+  String get accountTapToConnect => 'اضغط لربط حساب Google والمزامنة';
 }

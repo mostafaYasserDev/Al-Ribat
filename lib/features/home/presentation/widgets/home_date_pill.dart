@@ -254,7 +254,7 @@ class HomeDatePill extends StatelessWidget {
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
-                              'العودة لليوم',
+                              l10n.homeReturnToToday,
                               style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w700,

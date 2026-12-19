@@ -789,6 +789,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'خاطرة جديدة'**
   String get reflectionsNew;
+
+  /// No description provided for @locationManual.
+  ///
+  /// In ar, this message translates to:
+  /// **'يدوي'**
+  String get locationManual;
+
+  /// No description provided for @locationAutoGps.
+  ///
+  /// In ar, this message translates to:
+  /// **'GPS تلقائي'**
+  String get locationAutoGps;
+
+  /// No description provided for @accountGoogle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب Google'**
+  String get accountGoogle;
+
+  /// No description provided for @accountCloudConnected.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزامنة السحابية متصلة'**
+  String get accountCloudConnected;
+
+  /// No description provided for @accountTapToConnect.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط لربط حساب Google والمزامنة'**
+  String get accountTapToConnect;
 }
 
 class _AppLocalizationsDelegate

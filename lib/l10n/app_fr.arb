@@ -122,5 +122,10 @@
   "statsTitle": "Statistiques",
   "focusFullScreen": "Plein écran",
   "focusHistory": "Historique des sessions",
-  "reflectionsNew": "Nouvelle note"
+  "reflectionsNew": "Nouvelle note",
+  "locationManual": "Manuel",
+  "locationAutoGps": "GPS auto",
+  "accountGoogle": "Compte Google",
+  "accountCloudConnected": "Synchronisation active",
+  "accountTapToConnect": "Touchez pour connecter Google"
 }

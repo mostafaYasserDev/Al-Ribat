@@ -122,5 +122,10 @@
   "statsTitle": "İstatistikler",
   "focusFullScreen": "Tam ekran",
   "focusHistory": "Geçmiş oturumlar",
-  "reflectionsNew": "Yeni not"
+  "reflectionsNew": "Yeni not",
+  "locationManual": "Manuel",
+  "locationAutoGps": "Otomatik GPS",
+  "accountGoogle": "Google Hesabı",
+  "accountCloudConnected": "Bulut eşitleme bağlı",
+  "accountTapToConnect": "Google'ı bağlamak için dokun"
 }

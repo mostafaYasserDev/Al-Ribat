@@ -122,5 +122,10 @@
   "statsTitle": "اعداد و شمار",
   "focusFullScreen": "فل اسکرین",
   "focusHistory": "پچھلے سیشن",
-  "reflectionsNew": "نیا تأمل"
+  "reflectionsNew": "نیا تأمل",
+  "locationManual": "دستی",
+  "locationAutoGps": "خودکار GPS",
+  "accountGoogle": "Google اکاؤنٹ",
+  "accountCloudConnected": "کلاؤڈ ہم آہنگی فعال ہے",
+  "accountTapToConnect": "Google سے جڑنے کے لیے دبائیں"
 }

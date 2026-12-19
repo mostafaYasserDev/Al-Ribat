@@ -122,5 +122,10 @@
   "statsTitle": "Statistik",
   "focusFullScreen": "Layar penuh",
   "focusHistory": "Riwayat sesi",
-  "reflectionsNew": "Catatan baru"
+  "reflectionsNew": "Catatan baru",
+  "locationManual": "Manual",
+  "locationAutoGps": "GPS Otomatis",
+  "accountGoogle": "Akun Google",
+  "accountCloudConnected": "Sinkronisasi cloud aktif",
+  "accountTapToConnect": "Ketuk untuk hubungkan Google"
 }

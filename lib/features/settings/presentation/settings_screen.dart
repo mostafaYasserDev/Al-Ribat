@@ -64,10 +64,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
     );
   }
 
-  String _locationSummary(AppSettings settings) {
+  String _locationSummary(AppLocalizations l10n, AppSettings settings) {
     final loc = settings.prayerLocationMode == PrayerLocationMode.manual
-        ? (settings.manualLocationLabel ?? 'يدوي')
-        : 'GPS تلقائي';
+        ? (settings.manualLocationLabel ?? l10n.locationManual)
+        : l10n.locationAutoGps;
     return '$loc • ${prayerMethodShortLabel(settings.prayerMethod)}';
   }
 
@@ -192,7 +192,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                             icon: Icons.mosque_rounded,
                             iconColor: const Color(0xFF1F6F4A),
                             title: l10n.settingsPrayerLocationTitle,
-                            subtitle: _locationSummary(settings),
+                            subtitle: _locationSummary(l10n, settings),
                             onTap: () =>
                                 _pushPage(const PrayerLocationSettingsPage()),
                           ),
@@ -403,8 +403,11 @@ class _AccountHeaderCard extends StatelessWidget {
                           children: [
                             Text(
                               signedIn
-                                  ? (user.displayName ?? 'حساب Google')
-                                  : 'الرباط — الحفظ المحلي',
+                                  ? (user.displayName ??
+                                      AppLocalizations.of(context)
+                                          .accountGoogle)
+                                  : AppLocalizations.of(context)
+                                      .settingsLocalBackupLabel,
                               style: theme.textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.w700,
                               ),
@@ -412,10 +415,14 @@ class _AccountHeaderCard extends StatelessWidget {
                             const SizedBox(height: 2),
                             Text(
                               signedIn
-                                  ? (user.email ?? 'المزامنة السحابية متصلة')
+                                  ? (user.email ??
+                                      AppLocalizations.of(context)
+                                          .accountCloudConnected)
                                   : AppStartup.isFirebaseReady
-                                      ? 'اضغط لربط حساب Google والمزامنة'
-                                      : 'النسخ الاحتياطي المحلي (JSON) متاح',
+                                      ? AppLocalizations.of(context)
+                                          .accountTapToConnect
+                                      : AppLocalizations.of(context)
+                                          .settingsLocalBackupHint,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: theme.textTheme.bodySmall?.copyWith(

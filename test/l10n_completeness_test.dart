@@ -1,0 +1,80 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+/// Files that have been completely migrated to AppLocalizations (0 hardcoded
+/// Arabic string literals allowed). Add each finished file here per phase!
+const List<String> _zeroHardcodedArabicFiles = [
+  'lib/features/settings/presentation/settings_screen.dart',
+  'lib/features/settings/presentation/pages/language_settings_page.dart',
+  'lib/features/home/presentation/widgets/home_date_pill.dart',
+  'lib/features/home/presentation/widgets/home_activities_sections.dart',
+  'lib/features/projects/presentation/widgets/projects_grid_view.dart',
+];
+
+void main() {
+  final arabicRe = RegExp(r'[\u0600-\u06FF]');
+  final placeholderRe = RegExp(r'\{([a-zA-Z_][a-zA-Z0-9_]*)\}');
+
+  test('All 6 ARB files have 100% key, non-empty, and placeholder parity', () {
+    final arData = jsonDecode(
+      File('lib/l10n/app_ar.arb').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final arKeys = arData.keys.where((k) => !k.startsWith('@')).toSet();
+
+    for (final code in ['en', 'id', 'tr', 'fr', 'ur']) {
+      final path = 'lib/l10n/app_$code.arb';
+      final data = jsonDecode(
+        File(path).readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final keys = data.keys.where((k) => !k.startsWith('@')).toSet();
+
+      expect(
+        arKeys.difference(keys),
+        isEmpty,
+        reason: '$path is missing keys',
+      );
+
+      for (final key in arKeys) {
+        final val = (data[key] ?? '').toString().trim();
+        expect(val, isNotEmpty, reason: '$path has empty value for "$key"');
+
+        final expectedPh = placeholderRe
+            .allMatches(arData[key].toString())
+            .map((m) => m.group(1))
+            .toSet();
+        final actualPh =
+            placeholderRe.allMatches(val).map((m) => m.group(1)).toSet();
+        expect(
+          actualPh,
+          expectedPh,
+          reason: '$path placeholder mismatch for "$key"',
+        );
+      }
+    }
+  });
+
+  test('Completed UI files contain zero hardcoded Arabic string literals', () {
+    for (final path in _zeroHardcodedArabicFiles) {
+      final lines = File(path).readAsLinesSync();
+      final violations = <String>[];
+      for (var i = 0; i < lines.length; i++) {
+        final s = lines[i].trim();
+        if (s.startsWith('//') || s.startsWith('///') || s.startsWith('*')) {
+          continue;
+        }
+        if (arabicRe.hasMatch(lines[i]) &&
+            (lines[i].contains("'") || lines[i].contains('"'))) {
+          violations.add('L${i + 1}: $s');
+        }
+      }
+      expect(
+        violations,
+        isEmpty,
+        reason: '$path must not contain hardcoded Arabic literals:\n'
+            '${violations.join('\n')}',
+      );
+    }
+  });
+}
