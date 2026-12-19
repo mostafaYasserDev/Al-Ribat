@@ -553,10 +553,12 @@ class FrostedSettingsSliverAppBar extends StatelessWidget {
   const FrostedSettingsSliverAppBar({
     super.key,
     required this.title,
+    this.semanticsLabel,
     this.large = false,
   });
 
   final String title;
+  final String? semanticsLabel;
   final bool large;
 
   @override
@@ -583,6 +585,7 @@ class FrostedSettingsSliverAppBar extends StatelessWidget {
                   ),
                   title: Text(
                     title,
+                    semanticsLabel: semanticsLabel,
                     style: theme.textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w800,
                     ),

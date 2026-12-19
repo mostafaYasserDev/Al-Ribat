@@ -29,6 +29,7 @@ abstract final class AppTypography {
       AppFontFamily.cairo => GoogleFonts.cairoTextTheme(base),
       AppFontFamily.ibmPlexSansArabic =>
         GoogleFonts.ibmPlexSansArabicTextTheme(base),
+      AppFontFamily.rubik => GoogleFonts.rubikTextTheme(base),
       AppFontFamily.thmanyah => base.apply(
           fontFamily: thmanyahFamily,
           fontFamilyFallback: const ['Tajawal'],
@@ -112,6 +113,11 @@ abstract final class AppTypography {
           fontWeight: fontWeight,
           color: color,
         ),
+      AppFontFamily.rubik => GoogleFonts.rubik(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+        ),
       AppFontFamily.thmanyah => TextStyle(
           fontFamily: thmanyahFamily,
           fontFamilyFallback: const ['Tajawal'],
@@ -128,5 +134,31 @@ abstract final class AppTypography {
           color: color,
         ),
     };
+  }
+
+  static const Map<String, String> _arabicKashidaTitles = {
+    'الرباط': 'الـــربــــاط',
+    'المشاريع': 'المشـاريع',
+    'التركيز': 'التركـيز',
+    'التأملات': 'التأمـلات',
+    'الإعدادات': 'الإعـدادات',
+  };
+
+  /// Returns a visually stretched (kashida/tatweel) variant of known Arabic
+  /// app/tab headings when [fontFamily] is [AppFontFamily.thmanyah] and the
+  /// active locale is Arabic. Always pass the original [text] as
+  /// `semanticsLabel` on the [Text] widget for clean screen-reader output.
+  static String kashidaDisplay(
+    String text, {
+    required AppFontFamily fontFamily,
+    required Locale locale,
+  }) {
+    if (locale.languageCode != 'ar' || fontFamily != AppFontFamily.thmanyah) {
+      return text;
+    }
+    return _arabicKashidaTitles[text] ??
+        (text.startsWith('الرباط ')
+            ? text.replaceFirst('الرباط', _arabicKashidaTitles['الرباط']!)
+            : text);
   }
 }

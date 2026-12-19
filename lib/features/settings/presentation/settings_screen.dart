@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../application/providers.dart';
 import '../../../core/app_startup.dart';
 import '../../../core/security/app_security.dart';
+import 'package:al_ribat/core/theme/app_typography.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../../services/cloud_sync_service.dart';
@@ -102,7 +103,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
         ),
         slivers: [
           FrostedSettingsSliverAppBar(
-            title: l10n.settingsTitle,
+            title: AppTypography.kashidaDisplay(
+              l10n.settingsTitle,
+              fontFamily: settings.fontFamily,
+              locale: Localizations.localeOf(context),
+            ),
+            semanticsLabel: l10n.settingsTitle,
             large: true,
           ),
           SliverToBoxAdapter(

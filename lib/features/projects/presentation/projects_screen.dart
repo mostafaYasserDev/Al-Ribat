@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/core/theme/app_typography.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/core/ui/error_view.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
@@ -124,7 +126,14 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                 ),
                 centerTitle: false,
                 title: Text(
-                  l10n.projectsTitle,
+                  AppTypography.kashidaDisplay(
+                    l10n.projectsTitle,
+                    fontFamily:
+                        ref.watch(settingsProvider).valueOrNull?.fontFamily ??
+                            AppFontFamily.thmanyah,
+                    locale: Localizations.localeOf(context),
+                  ),
+                  semanticsLabel: l10n.projectsTitle,
                   style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w800,
                     fontSize: 20,

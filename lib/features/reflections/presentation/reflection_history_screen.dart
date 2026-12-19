@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../application/providers.dart';
+import 'package:al_ribat/core/theme/app_typography.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import '../../../core/theme/app_moods.dart';
 import '../../../core/ui/error_view.dart';
 import '../../../core/ui_feedback.dart';
@@ -219,7 +221,14 @@ class _ReflectionHistoryScreenState
                 ),
                 centerTitle: false,
                 title: Text(
-                  AppLocalizations.of(context).navReflections,
+                  AppTypography.kashidaDisplay(
+                    AppLocalizations.of(context).navReflections,
+                    fontFamily:
+                        ref.watch(settingsProvider).valueOrNull?.fontFamily ??
+                            AppFontFamily.thmanyah,
+                    locale: Localizations.localeOf(context),
+                  ),
+                  semanticsLabel: AppLocalizations.of(context).navReflections,
                   style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),

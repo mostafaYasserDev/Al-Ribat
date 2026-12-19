@@ -14,6 +14,7 @@ import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/home/domain/day_state.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
+import 'package:al_ribat/core/theme/app_typography.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/features/stats/presentation/stats_screen.dart';
@@ -362,7 +363,14 @@ class HomeScreenState extends ConsumerState<HomeScreen>
                 ref.read(selectedDateProvider.notifier).state = DateTime.now();
               },
               child: Text(
-                AppLocalizations.of(context).appTitle,
+                AppTypography.kashidaDisplay(
+                  AppLocalizations.of(context).appTitle,
+                  fontFamily:
+                      ref.watch(settingsProvider).valueOrNull?.fontFamily ??
+                          AppFontFamily.thmanyah,
+                  locale: Localizations.localeOf(context),
+                ),
+                semanticsLabel: AppLocalizations.of(context).appTitle,
                 style: theme.textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),

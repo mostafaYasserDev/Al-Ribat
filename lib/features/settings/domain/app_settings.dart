@@ -16,10 +16,11 @@ enum PrayerLocationMode { automatic, manual }
 enum QuoteDisplayMode { rotating, pinned }
 
 enum AppFontFamily {
+  thmanyah('ثمانية'),
   tajawal('تجوّل'),
   cairo('كايرو'),
   ibmPlexSansArabic('IBM Plex Arabic'),
-  thmanyah('ثمانية'),
+  rubik('Rubik'),
   custom('خط مخصص');
 
   const AppFontFamily(this.arabicLabel);
@@ -81,7 +82,7 @@ class AppSettings {
     this.quoteDisplayMode = QuoteDisplayMode.rotating,
     this.pinnedQuote,
     this.showHomeQuoteBanner = false,
-    this.fontFamily = AppFontFamily.tajawal,
+    this.fontFamily = AppFontFamily.thmanyah,
     this.customFontPath,
     this.customFontName,
     this.textScale = AppTextScale.normal,
@@ -241,7 +242,7 @@ class AppSettings {
     quoteDisplayMode: QuoteDisplayMode.rotating,
     pinnedQuote: null,
     showHomeQuoteBanner: false,
-    fontFamily: AppFontFamily.tajawal,
+    fontFamily: AppFontFamily.thmanyah,
     customFontPath: null,
     customFontName: null,
     textScale: AppTextScale.normal,

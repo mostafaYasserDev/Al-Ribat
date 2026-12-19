@@ -80,7 +80,7 @@ void main() {
     await tester.pumpWidget(buildTestApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('التركيز'), findsOneWidget);
+    expect(find.text('التركـيز'), findsOneWidget);
     expect(find.byType(FocusModeSelector), findsOneWidget);
     expect(find.text('حتى الأذان'), findsOneWidget);
     expect(find.text('مؤقت'), findsOneWidget);

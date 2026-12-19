@@ -4,7 +4,7 @@ import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'app_typography.dart';
 
 ThemeData buildLightTheme({
-  AppFontFamily fontFamily = AppFontFamily.tajawal,
+  AppFontFamily fontFamily = AppFontFamily.thmanyah,
   String? customFontPath,
 }) {
   const surface = Color(0xFFF2F4F3);

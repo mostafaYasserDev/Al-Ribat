@@ -193,6 +193,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fontThmanyah => 'Thmanyah';
 
   @override
+  String get fontRubik => 'Rubik';
+
+  @override
   String get fontCustom => 'Custom Font';
 
   @override

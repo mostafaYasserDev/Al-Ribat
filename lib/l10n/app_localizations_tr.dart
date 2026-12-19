@@ -112,7 +112,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get brainDumpAction => 'Kaydet';
 
   @override
-  String get projectsTitle => 'Projeler ve Hedefler';
+  String get projectsTitle => 'Projeler';
 
   @override
   String get projectsEmptyTitle => 'Henüz proje eklenmedi';
@@ -192,6 +192,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fontThmanyah => 'Thmanyah';
+
+  @override
+  String get fontRubik => 'Rubik';
 
   @override
   String get fontCustom => 'Özel Yazı Tipi';

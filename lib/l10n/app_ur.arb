@@ -33,7 +33,7 @@
   "brainDumpInbox": "ان باکس",
   "brainDumpQuickCapture": "فوری اندراج",
   "brainDumpAction": "لکھیں",
-  "projectsTitle": "منصوبے اور اہداف",
+  "projectsTitle": "منصوبے",
   "projectsEmptyTitle": "ابھی کوئی منصوبہ شامل نہیں",
   "projectsEmptySubtitle": "اپنے بڑے اہداف کو آسان اور واضح مراحل میں\nتقسیم کریں اور سکون سے آگے بڑھیں۔",
   "projectsTemplatesButton": "تیار ٹیمپلیٹس",
@@ -1597,5 +1597,6 @@
   "aiMemoryResetSnack": "انداز کی یادداشت صاف ہو گئی",
   "aiToolUpdateUserStyle": "اندازِ گفتگو اپڈیٹ کریں",
   "aiToolBtnSavePreference": "ترجیح محفوظ کریں",
-  "focusCompleteAddReflection": "احساس یا نوٹ شامل کریں (اختیاری)"
+  "focusCompleteAddReflection": "احساس یا نوٹ شامل کریں (اختیاری)",
+  "fontRubik": "روبک — Rubik"
 }

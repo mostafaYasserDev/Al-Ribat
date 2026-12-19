@@ -43,7 +43,7 @@ class AppSettingsModel extends AppSettings {
     super.quoteDisplayMode = QuoteDisplayMode.rotating,
     super.pinnedQuote,
     super.showHomeQuoteBanner = false,
-    super.fontFamily = AppFontFamily.tajawal,
+    super.fontFamily = AppFontFamily.thmanyah,
     super.customFontPath,
     super.customFontName,
     super.textScale = AppTextScale.normal,

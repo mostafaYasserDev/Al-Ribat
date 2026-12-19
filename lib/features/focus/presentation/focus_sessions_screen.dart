@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/core/theme/app_typography.dart';
 import 'package:al_ribat/features/home/presentation/widgets/home_prayer_hero_card.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
@@ -254,7 +255,14 @@ class _FocusSessionsScreenState extends ConsumerState<FocusSessionsScreen> {
                 ),
                 centerTitle: false,
                 title: Text(
-                  AppLocalizations.of(context).navFocus,
+                  AppTypography.kashidaDisplay(
+                    AppLocalizations.of(context).navFocus,
+                    fontFamily:
+                        ref.watch(settingsProvider).valueOrNull?.fontFamily ??
+                            AppFontFamily.thmanyah,
+                    locale: Localizations.localeOf(context),
+                  ),
+                  semanticsLabel: AppLocalizations.of(context).navFocus,
                   style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),

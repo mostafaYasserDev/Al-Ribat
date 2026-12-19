@@ -307,7 +307,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectsTitle.
   ///
   /// In ar, this message translates to:
-  /// **'المشاريع والأهداف'**
+  /// **'المشاريع'**
   String get projectsTitle;
 
   /// No description provided for @projectsEmptyTitle.
@@ -459,6 +459,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'ثمانية — Thmanyah'**
   String get fontThmanyah;
+
+  /// No description provided for @fontRubik.
+  ///
+  /// In ar, this message translates to:
+  /// **'روبيك — Rubik'**
+  String get fontRubik;
 
   /// No description provided for @fontCustom.
   ///

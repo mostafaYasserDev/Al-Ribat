@@ -112,7 +112,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get brainDumpAction => 'لکھیں';
 
   @override
-  String get projectsTitle => 'منصوبے اور اہداف';
+  String get projectsTitle => 'منصوبے';
 
   @override
   String get projectsEmptyTitle => 'ابھی کوئی منصوبہ شامل نہیں';
@@ -191,6 +191,9 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get fontThmanyah => 'ثمانیہ — Thmanyah';
+
+  @override
+  String get fontRubik => 'روبک — Rubik';
 
   @override
   String get fontCustom => 'اپنا فونٹ';

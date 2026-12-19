@@ -4,7 +4,7 @@ import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'app_typography.dart';
 
 ThemeData buildDarkTheme({
-  AppFontFamily fontFamily = AppFontFamily.tajawal,
+  AppFontFamily fontFamily = AppFontFamily.thmanyah,
   String? customFontPath,
 }) {
   const base = Color(0xFF0D1321);

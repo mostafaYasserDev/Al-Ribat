@@ -33,6 +33,7 @@ ALLOWLIST_FILES = {
     "lib/features/ai_assistant/application/ai_providers.dart",
     # Stored data keys / mood keys / prefixes preserved for Hive compatibility
     "lib/core/theme/app_moods.dart",
+    "lib/core/theme/app_typography.dart",
     "lib/core/theme/custom_font_loader.dart",
     "lib/core/utils/numeral_formatter.dart",
     "lib/core/arabic_duration.dart",

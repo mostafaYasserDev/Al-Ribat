@@ -33,7 +33,7 @@
   "brainDumpInbox": "Gelen Kutusu",
   "brainDumpQuickCapture": "Hızlı Not",
   "brainDumpAction": "Kaydet",
-  "projectsTitle": "Projeler ve Hedefler",
+  "projectsTitle": "Projeler",
   "projectsEmptyTitle": "Henüz proje eklenmedi",
   "projectsEmptySubtitle": "Büyük hedeflerini her gün huzurla\ntakip edebileceğin küçük adımlara böl.",
   "projectsTemplatesButton": "Şablonlar",
@@ -1597,5 +1597,6 @@
   "aiMemoryResetSnack": "Tarz hafızası temizlendi",
   "aiToolUpdateUserStyle": "İletişim tarzını güncelle",
   "aiToolBtnSavePreference": "Tercihi Kaydet",
-  "focusCompleteAddReflection": "Duygu veya not ekle (isteğe bağlı)"
+  "focusCompleteAddReflection": "Duygu veya not ekle (isteğe bağlı)",
+  "fontRubik": "Rubik"
 }

@@ -1,7 +1,9 @@
+import 'package:al_ribat/core/theme/app_typography.dart';
 import 'package:al_ribat/core/utils/hijri_date.dart';
 import 'package:al_ribat/core/utils/numeral_formatter.dart';
 import 'package:al_ribat/features/settings/data/app_settings_model.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -51,5 +53,53 @@ void main() {
     );
     expect(cleared.customFontPath, isNull);
     expect(cleared.customFontName, isNull);
+  });
+
+  test('Thmanyah is the default font and Rubik persists cleanly', () {
+    expect(AppSettings.defaults.fontFamily, AppFontFamily.thmanyah);
+    expect(AppSettingsModel.fromJson('{}').fontFamily, AppFontFamily.thmanyah);
+
+    final rubikSettings = AppSettings.defaults.copyWith(
+      fontFamily: AppFontFamily.rubik,
+    );
+    final decoded = AppSettingsModel.fromJson(
+      AppSettingsModel.fromEntity(rubikSettings).toJson(),
+    );
+    expect(decoded.fontFamily, AppFontFamily.rubik);
+  });
+
+  test('kashidaDisplay applies only for Arabic with Thmanyah font', () {
+    expect(
+      AppTypography.kashidaDisplay(
+        'الرباط',
+        fontFamily: AppFontFamily.thmanyah,
+        locale: const Locale('ar'),
+      ),
+      'الـــربــــاط',
+    );
+    expect(
+      AppTypography.kashidaDisplay(
+        'المشاريع',
+        fontFamily: AppFontFamily.thmanyah,
+        locale: const Locale('ar'),
+      ),
+      'المشـاريع',
+    );
+    expect(
+      AppTypography.kashidaDisplay(
+        'الرباط',
+        fontFamily: AppFontFamily.rubik,
+        locale: const Locale('ar'),
+      ),
+      'الرباط',
+    );
+    expect(
+      AppTypography.kashidaDisplay(
+        'الرباط',
+        fontFamily: AppFontFamily.thmanyah,
+        locale: const Locale('en'),
+      ),
+      'الرباط',
+    );
   });
 }

@@ -85,7 +85,7 @@ void main() {
     await tester.pumpWidget(buildTestApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('التأملات'), findsOneWidget);
+    expect(find.text('التأمـلات'), findsOneWidget);
     expect(find.byType(ReflectionQuickComposeCard), findsOneWidget);
     expect(find.text('مثبتة'), findsNWidgets(2));
     expect(find.text('أخرى'), findsOneWidget);

@@ -112,7 +112,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get brainDumpAction => 'Catat';
 
   @override
-  String get projectsTitle => 'Proyek & Target';
+  String get projectsTitle => 'Proyek';
 
   @override
   String get projectsEmptyTitle => 'Belum ada proyek';
@@ -191,6 +191,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get fontThmanyah => 'Thmanyah';
+
+  @override
+  String get fontRubik => 'Rubik';
 
   @override
   String get fontCustom => 'Font Kustom';

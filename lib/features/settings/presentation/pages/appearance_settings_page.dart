@@ -78,7 +78,7 @@ class _AppearanceSettingsPageState
     final wasActive = current.fontFamily == AppFontFamily.custom;
     await _update(
       current.copyWith(
-        fontFamily: wasActive ? AppFontFamily.tajawal : current.fontFamily,
+        fontFamily: wasActive ? AppFontFamily.thmanyah : current.fontFamily,
         clearCustomFont: true,
       ),
     );
@@ -131,10 +131,11 @@ class _AppearanceSettingsPageState
     );
 
     final builtInFonts = [
+      (family: AppFontFamily.thmanyah, label: l10n.fontThmanyah),
       (family: AppFontFamily.tajawal, label: l10n.fontTajawal),
       (family: AppFontFamily.cairo, label: l10n.fontCairo),
       (family: AppFontFamily.ibmPlexSansArabic, label: l10n.fontIbmPlex),
-      (family: AppFontFamily.thmanyah, label: l10n.fontThmanyah),
+      (family: AppFontFamily.rubik, label: l10n.fontRubik),
     ];
 
     return Scaffold(
@@ -206,7 +207,15 @@ class _AppearanceSettingsPageState
                         AnimatedDefaultTextStyle(
                           duration: AppDesignTokens.fast,
                           style: previewStyle,
-                          child: Text(l10n.settingsPreviewSample(sampleTime)),
+                          child: Text(
+                            AppTypography.kashidaDisplay(
+                              l10n.settingsPreviewSample(sampleTime),
+                              fontFamily: settings.fontFamily,
+                              locale: Localizations.localeOf(context),
+                            ),
+                            semanticsLabel:
+                                l10n.settingsPreviewSample(sampleTime),
+                          ),
                         ),
                         if (settings.showHijriDate) ...[
                           const SizedBox(height: 5),

@@ -112,7 +112,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get brainDumpAction => 'تفريغ';
 
   @override
-  String get projectsTitle => 'المشاريع والأهداف';
+  String get projectsTitle => 'المشاريع';
 
   @override
   String get projectsEmptyTitle => 'لا توجد مشاريع مضافة حتى الآن';
@@ -192,6 +192,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fontThmanyah => 'ثمانية — Thmanyah';
+
+  @override
+  String get fontRubik => 'روبيك — Rubik';
 
   @override
   String get fontCustom => 'خط مخصص';
