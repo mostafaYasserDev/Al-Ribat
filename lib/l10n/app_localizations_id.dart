@@ -438,4 +438,110 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get deleteForeverSubtitle => 'Hapus aktivitas beserta seluruh riwayat';
+
+  @override
+  String get statsGuideTitle => 'Cara Membaca Statistik';
+
+  @override
+  String get statsGuideRingTitle => 'Cincin Komitmen Mingguan';
+
+  @override
+  String get statsGuideRingDesc =>
+      'Mengukur pencapaianmu dibanding seluruh target minggu ini.';
+
+  @override
+  String get statsGuideStreakTitle => 'Rangkaian Konsisten';
+
+  @override
+  String get statsGuideStreakDesc =>
+      'Jumlah hari beruntun kamu menyelesaikan target.';
+
+  @override
+  String get statsGuideMapTitle => 'Denyut Mingguan & Peta Salat';
+
+  @override
+  String get statsGuideMapDesc =>
+      'Menunjukkan hari terbaik dan waktu salat paling produktif.';
+
+  @override
+  String get statsGuideSkipTitle => 'Paling Sering Dilewati';
+
+  @override
+  String get statsGuideSkipDesc =>
+      'Sinyal untuk menyederhanakan atau memindahkan jadwal tugas ini.';
+
+  @override
+  String get focusMiniPaused => 'Dijeda · Ketuk untuk membuka';
+
+  @override
+  String get focusMiniActive => 'Sesi fokus berjalan';
+
+  @override
+  String get focusZenNoSession => 'Tidak ada sesi aktif';
+
+  @override
+  String get focusZenBack => 'Kembali';
+
+  @override
+  String get focusZenPaused => 'Dijeda';
+
+  @override
+  String get focusZenActive => 'Mode Fokus';
+
+  @override
+  String focusZenLinked(String title) {
+    return 'Terkait: $title';
+  }
+
+  @override
+  String get focusModeUntilPrayer => 'Hingga Azan';
+
+  @override
+  String get focusModeTimer => 'Timer';
+
+  @override
+  String get focusModeOpen => 'Bebas';
+
+  @override
+  String focusModeUntilDesc(String prayer, String time, String remaining) {
+    return 'Fokus hingga $prayer ($time) · sisa $remaining';
+  }
+
+  @override
+  String get focusModeUntilFallback =>
+      'Otomatis menghitung mundur ke waktu salat berikutnya';
+
+  @override
+  String get focusModeTimerDesc => 'Pilih durasi cepat atau atur sendiri';
+
+  @override
+  String get focusModeOpenDesc => 'Hitung maju bebas tanpa batas waktu';
+
+  @override
+  String get focusEndTitle => 'Akhiri Sesi';
+
+  @override
+  String get focusEndMessage =>
+      'Simpan waktu yang sudah berjalan atau buang sesi ini?';
+
+  @override
+  String get focusEndSave => 'Simpan & selesai';
+
+  @override
+  String get focusEndSaveSubtitle => 'Catat waktu selesai ke riwayat sesi';
+
+  @override
+  String get focusEndDiscard => 'Buang tanpa menyimpan';
+
+  @override
+  String get focusEndKeepGoing => 'Lanjutkan fokus';
+
+  @override
+  String get focusResume => 'Lanjutkan';
+
+  @override
+  String get focusPause => 'Jeda';
+
+  @override
+  String get focusFinish => 'Selesai';
 }

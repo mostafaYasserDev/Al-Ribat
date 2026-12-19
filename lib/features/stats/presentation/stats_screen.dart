@@ -83,7 +83,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'دليل قراءة الإحصائيات',
+                    AppLocalizations.of(context).statsGuideTitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.titleSmall?.copyWith(
@@ -95,41 +95,37 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
             ),
           ),
           Divider(height: 0.6, thickness: 0.6, color: dividerColor),
-          const Padding(
-            padding: EdgeInsets.fromLTRB(14, 10, 14, 14),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 10, 14, 14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 StatsHelpItem(
                   icon: Icons.donut_large_rounded,
-                  color: Color(0xFF1F6F4A),
-                  title: 'حلقة الالتزام الأسبوعي',
-                  desc:
-                      'تقيس نسبة ما أنجزته مقارنةً بكل المهام المستحقة من السبت حتى اليوم — لتعكس التزامك الحقيقي.',
+                  color: const Color(0xFF1F6F4A),
+                  title: AppLocalizations.of(context).statsGuideRingTitle,
+                  desc: AppLocalizations.of(context).statsGuideRingDesc,
                 ),
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
                 StatsHelpItem(
                   icon: Icons.local_fire_department_rounded,
-                  color: Color(0xFFFF9500),
-                  title: 'سلسلة الثبات (Streak)',
-                  desc:
-                      'عدد الأيام المتتالية التي أنجزت فيها؛ المداومة على القليل تصنع أثراً عظيماً.',
+                  color: const Color(0xFFFF9500),
+                  title: AppLocalizations.of(context).statsGuideStreakTitle,
+                  desc: AppLocalizations.of(context).statsGuideStreakDesc,
                 ),
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
                 StatsHelpItem(
                   icon: Icons.bar_chart_rounded,
-                  color: Color(0xFF007AFF),
-                  title: 'نبض الأسبوع وخريطة الصلوات',
-                  desc:
-                      'تكشف لك أيام نشاطك وفتورك، وأي صلاة تحقق عندها أعلى إنتاجية لتستثمر وقتك فيها.',
+                  color: const Color(0xFF007AFF),
+                  title: AppLocalizations.of(context).statsGuideMapTitle,
+                  desc: AppLocalizations.of(context).statsGuideMapDesc,
                 ),
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
                 StatsHelpItem(
                   icon: Icons.warning_amber_rounded,
-                  color: Color(0xFFFF3B30),
-                  title: 'النشاط الأكثر تخطياً',
-                  desc:
-                      'إشارة لتبسيط هذا النشاط أو نقله لصلاة أنسب بدلاً من تراكم تخطيه.',
+                  color: const Color(0xFFFF3B30),
+                  title: AppLocalizations.of(context).statsGuideSkipTitle,
+                  desc: AppLocalizations.of(context).statsGuideSkipDesc,
                 ),
               ],
             ),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:al_ribat/l10n/app_localizations.dart';
+
 enum FinishSessionAction { saveAndFinish, cancelWithoutSaving }
 
 /// Telegram x Apple-style bottom sheet for finishing or cancelling a focus session.
@@ -43,14 +45,14 @@ Future<FinishSessionAction?> showFinishSessionSheet(BuildContext context) {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'إنهاء الجلسة',
+                      AppLocalizations.of(ctx).focusEndTitle,
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w800,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'هل ترغب في حفظ الدقائق المنجزة حتى الآن أم إلغاء الجلسة؟',
+                      AppLocalizations.of(ctx).focusEndMessage,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color:
                             theme.colorScheme.onSurface.withValues(alpha: 0.58),
@@ -78,13 +80,13 @@ Future<FinishSessionAction?> showFinishSessionSheet(BuildContext context) {
                     size: 18,
                   ),
                 ),
-                title: const Text(
-                  'حفظ واكتمال',
-                  style: TextStyle(fontWeight: FontWeight.w700),
+                title: Text(
+                  AppLocalizations.of(ctx).focusEndSave,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
-                subtitle: const Text(
-                  'توثيق الوقت المنجز في سجل الجلسات',
-                  style: TextStyle(fontSize: 12),
+                subtitle: Text(
+                  AppLocalizations.of(ctx).focusEndSaveSubtitle,
+                  style: const TextStyle(fontSize: 12),
                 ),
                 onTap: () {
                   HapticFeedback.mediumImpact();
@@ -112,7 +114,7 @@ Future<FinishSessionAction?> showFinishSessionSheet(BuildContext context) {
                   ),
                 ),
                 title: Text(
-                  'إلغاء دون حفظ',
+                  AppLocalizations.of(ctx).focusEndDiscard,
                   style: TextStyle(
                     color: theme.colorScheme.error,
                     fontWeight: FontWeight.w700,
@@ -130,7 +132,7 @@ Future<FinishSessionAction?> showFinishSessionSheet(BuildContext context) {
               ),
               ListTile(
                 title: Text(
-                  'متابعة التركيز',
+                  AppLocalizations.of(ctx).focusEndKeepGoing,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
@@ -217,7 +219,9 @@ class _FocusActiveControlsState extends State<FocusActiveControls> {
                           ),
                           const SizedBox(width: 7),
                           Text(
-                            widget.isPaused ? 'استئناف' : 'إيقاف مؤقت',
+                            widget.isPaused
+                                ? AppLocalizations.of(context).focusResume
+                                : AppLocalizations.of(context).focusPause,
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.w800,
@@ -266,7 +270,7 @@ class _FocusActiveControlsState extends State<FocusActiveControls> {
                         ),
                         const SizedBox(width: 6),
                         Text(
-                          'إنهاء',
+                          AppLocalizations.of(context).focusFinish,
                           style: TextStyle(
                             color: theme.colorScheme.onSurface
                                 .withValues(alpha: 0.88),

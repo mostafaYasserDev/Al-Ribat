@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:al_ribat/l10n/app_localizations.dart';
+
 import '../../application/active_focus_notifier.dart';
 import '../../domain/active_focus_state.dart';
 import '../../domain/focus_time_formatter.dart';
@@ -124,9 +126,11 @@ class FocusMiniPlayer extends ConsumerWidget {
                                   duration: const Duration(milliseconds: 200),
                                   child: Text(
                                     active.isPaused
-                                        ? 'موقوفة مؤقتاً · انقر للتكبير'
+                                        ? AppLocalizations.of(context)
+                                            .focusMiniPaused
                                         : (active.linkedActivityTitle ??
-                                            'جلسة تركيز نشطة'),
+                                            AppLocalizations.of(context)
+                                                .focusMiniActive),
                                     key: ValueKey(active.isPaused),
                                     style: TextStyle(
                                       fontSize: 11,

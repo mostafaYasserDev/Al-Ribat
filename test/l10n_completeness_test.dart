@@ -15,6 +15,10 @@ const List<String> _zeroHardcodedArabicFiles = [
   'lib/features/home/presentation/widgets/home_activities_sections.dart',
   'lib/features/projects/presentation/projects_screen.dart',
   'lib/features/projects/presentation/widgets/projects_grid_view.dart',
+  'lib/features/stats/presentation/stats_screen.dart',
+  'lib/features/focus/presentation/widgets/focus_mini_player.dart',
+  'lib/features/focus/presentation/widgets/focus_full_screen_zen.dart',
+  'lib/features/focus/presentation/widgets/focus_session_controls.dart',
 ];
 
 void main() {

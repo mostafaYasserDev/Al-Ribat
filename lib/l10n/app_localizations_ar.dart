@@ -437,4 +437,110 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteForeverSubtitle => 'مسح النشاط وسجلاته بالكامل';
+
+  @override
+  String get statsGuideTitle => 'دليل قراءة الإحصائيات';
+
+  @override
+  String get statsGuideRingTitle => 'حلقة الالتزام الأسبوعي';
+
+  @override
+  String get statsGuideRingDesc =>
+      'تقيس نسبة ما أنجزته مقارنةً بكل المهام المستحقة من السبت حتى اليوم.';
+
+  @override
+  String get statsGuideStreakTitle => 'سلسلة الثبات';
+
+  @override
+  String get statsGuideStreakDesc =>
+      'عدد الأيام المتتالية التي أنجزت فيها؛ المداومة على القليل تصنع أثراً عظيماً.';
+
+  @override
+  String get statsGuideMapTitle => 'نبض الأسبوع وخريطة الصلوات';
+
+  @override
+  String get statsGuideMapDesc =>
+      'تكشف لك أيام نشاطك وفتورك، وأي صلاة تحقق عندها أعلى إنتاجية.';
+
+  @override
+  String get statsGuideSkipTitle => 'النشاط الأكثر تخطياً';
+
+  @override
+  String get statsGuideSkipDesc =>
+      'إشارة لتبسيط هذا النشاط أو نقله لصلاة أنسب.';
+
+  @override
+  String get focusMiniPaused => 'موقوفة مؤقتاً · انقر للتكبير';
+
+  @override
+  String get focusMiniActive => 'جلسة تركيز نشطة';
+
+  @override
+  String get focusZenNoSession => 'لا توجد جلسة نشطة';
+
+  @override
+  String get focusZenBack => 'العودة';
+
+  @override
+  String get focusZenPaused => 'موقوفة مؤقتاً';
+
+  @override
+  String get focusZenActive => 'وضع التركيز';
+
+  @override
+  String focusZenLinked(String title) {
+    return 'مرتبط بـ: $title';
+  }
+
+  @override
+  String get focusModeUntilPrayer => 'حتى الأذان';
+
+  @override
+  String get focusModeTimer => 'مؤقت';
+
+  @override
+  String get focusModeOpen => 'مفتوح';
+
+  @override
+  String focusModeUntilDesc(String prayer, String time, String remaining) {
+    return 'الرباط حتى $prayer ($time) · متبقي $remaining';
+  }
+
+  @override
+  String get focusModeUntilFallback =>
+      'يضبط المؤقت تلقائياً حتى موعد الصلاة القادمة';
+
+  @override
+  String get focusModeTimerDesc => 'اختر مدة جاهزة أو خصّص الساعات والدقائق';
+
+  @override
+  String get focusModeOpenDesc => 'عدّ تصاعدي حر بدون حد زمني';
+
+  @override
+  String get focusEndTitle => 'إنهاء الجلسة';
+
+  @override
+  String get focusEndMessage =>
+      'هل ترغب في حفظ الدقائق المنجزة حتى الآن أم إلغاء الجلسة؟';
+
+  @override
+  String get focusEndSave => 'حفظ واكتمال';
+
+  @override
+  String get focusEndSaveSubtitle => 'توثيق الوقت المنجز في سجل الجلسات';
+
+  @override
+  String get focusEndDiscard => 'إلغاء دون حفظ';
+
+  @override
+  String get focusEndKeepGoing => 'متابعة التركيز';
+
+  @override
+  String get focusResume => 'استئناف';
+
+  @override
+  String get focusPause => 'إيقاف مؤقت';
+
+  @override
+  String get focusFinish => 'إنهاء';
 }

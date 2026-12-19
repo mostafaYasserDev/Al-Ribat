@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/services/motivation_quotes.dart';
 import '../../application/active_focus_notifier.dart';
@@ -87,11 +88,11 @@ class _FocusFullScreenZenState extends ConsumerState<FocusFullScreenZen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text('لا توجد جلسة نشطة'),
+                Text(AppLocalizations.of(context).focusZenNoSession),
                 const SizedBox(height: 12),
                 FilledButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('العودة'),
+                  child: Text(AppLocalizations.of(context).focusZenBack),
                 ),
               ],
             ),
@@ -162,7 +163,9 @@ class _FocusFullScreenZenState extends ConsumerState<FocusFullScreenZen> {
                             ),
                             const SizedBox(width: 6),
                             Text(
-                              active.isPaused ? 'موقوفة مؤقتاً' : 'وضع التركيز',
+                              active.isPaused
+                                  ? AppLocalizations.of(context).focusZenPaused
+                                  : AppLocalizations.of(context).focusZenActive,
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
@@ -226,7 +229,9 @@ class _FocusFullScreenZenState extends ConsumerState<FocusFullScreenZen> {
                                   borderRadius: BorderRadius.circular(14),
                                 ),
                                 child: Text(
-                                  'مرتبط بـ: ${active.linkedActivityTitle!}',
+                                  AppLocalizations.of(context).focusZenLinked(
+                                    active.linkedActivityTitle!,
+                                  ),
                                   style: TextStyle(
                                     fontSize: 12.5,
                                     color: theme.colorScheme.primary,

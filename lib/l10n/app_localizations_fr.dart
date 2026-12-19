@@ -438,4 +438,109 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteForeverSubtitle => 'Efface l\'activité et son historique';
+
+  @override
+  String get statsGuideTitle => 'Comprendre vos stats';
+
+  @override
+  String get statsGuideRingTitle => 'Anneau d\'engagement';
+
+  @override
+  String get statsGuideRingDesc =>
+      'Mesure vos tâches accomplies sur la semaine.';
+
+  @override
+  String get statsGuideStreakTitle => 'Série';
+
+  @override
+  String get statsGuideStreakDesc => 'Jours consécutifs de régularité.';
+
+  @override
+  String get statsGuideMapTitle => 'Rythme et carte des prières';
+
+  @override
+  String get statsGuideMapDesc =>
+      'Révèle vos jours forts et vos meilleurs créneaux.';
+
+  @override
+  String get statsGuideSkipTitle => 'Plus souvent passée';
+
+  @override
+  String get statsGuideSkipDesc =>
+      'Un indice pour simplifier ou déplacer cette tâche.';
+
+  @override
+  String get focusMiniPaused => 'En pause · Touchez pour ouvrir';
+
+  @override
+  String get focusMiniActive => 'Session focus en cours';
+
+  @override
+  String get focusZenNoSession => 'Aucune session active';
+
+  @override
+  String get focusZenBack => 'Retour';
+
+  @override
+  String get focusZenPaused => 'En pause';
+
+  @override
+  String get focusZenActive => 'Mode Focus';
+
+  @override
+  String focusZenLinked(String title) {
+    return 'Liée à : $title';
+  }
+
+  @override
+  String get focusModeUntilPrayer => 'Jusqu\'à l\'adhan';
+
+  @override
+  String get focusModeTimer => 'Minuteur';
+
+  @override
+  String get focusModeOpen => 'Libre';
+
+  @override
+  String focusModeUntilDesc(String prayer, String time, String remaining) {
+    return 'Ancré jusqu\'à $prayer ($time) · $remaining restant';
+  }
+
+  @override
+  String get focusModeUntilFallback =>
+      'Compte à rebours automatique jusqu\'à la prochaine prière';
+
+  @override
+  String get focusModeTimerDesc => 'Choisissez une durée ou personnalisez-la';
+
+  @override
+  String get focusModeOpenDesc => 'Chronomètre libre sans limite';
+
+  @override
+  String get focusEndTitle => 'Terminer la session';
+
+  @override
+  String get focusEndMessage =>
+      'Enregistrer les minutes accomplies ou annuler cette session ?';
+
+  @override
+  String get focusEndSave => 'Enregistrer et terminer';
+
+  @override
+  String get focusEndSaveSubtitle => 'Ajouter ce temps à votre historique';
+
+  @override
+  String get focusEndDiscard => 'Annuler sans enregistrer';
+
+  @override
+  String get focusEndKeepGoing => 'Continuer';
+
+  @override
+  String get focusResume => 'Reprendre';
+
+  @override
+  String get focusPause => 'Pause';
+
+  @override
+  String get focusFinish => 'Terminer';
 }

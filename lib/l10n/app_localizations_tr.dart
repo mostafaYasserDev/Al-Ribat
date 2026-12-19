@@ -438,4 +438,110 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get deleteForeverSubtitle => 'Görev ve tüm geçmişi silinir';
+
+  @override
+  String get statsGuideTitle => 'İstatistik Rehberi';
+
+  @override
+  String get statsGuideRingTitle => 'Haftalık İstikrar Halkası';
+
+  @override
+  String get statsGuideRingDesc =>
+      'Bu hafta tamamladığın görevlerin oranını gösterir.';
+
+  @override
+  String get statsGuideStreakTitle => 'Seri';
+
+  @override
+  String get statsGuideStreakDesc =>
+      'Üst üste ilerleme kaydettiğin gün sayısı.';
+
+  @override
+  String get statsGuideMapTitle => 'Haftalık Nabız ve Namaz Haritası';
+
+  @override
+  String get statsGuideMapDesc =>
+      'En verimli günlerini ve vakitlerini görmeni sağlar.';
+
+  @override
+  String get statsGuideSkipTitle => 'En Çok Atlanan';
+
+  @override
+  String get statsGuideSkipDesc =>
+      'Bu görevi sadeleştirmek veya başka vakte almak için bir ipucu.';
+
+  @override
+  String get focusMiniPaused => 'Duraklatıldı · Büyütmek için dokun';
+
+  @override
+  String get focusMiniActive => 'Odak oturumu sürüyor';
+
+  @override
+  String get focusZenNoSession => 'Aktif oturum yok';
+
+  @override
+  String get focusZenBack => 'Geri dön';
+
+  @override
+  String get focusZenPaused => 'Duraklatıldı';
+
+  @override
+  String get focusZenActive => 'Odak Modu';
+
+  @override
+  String focusZenLinked(String title) {
+    return 'Bağlı: $title';
+  }
+
+  @override
+  String get focusModeUntilPrayer => 'Ezana Kadar';
+
+  @override
+  String get focusModeTimer => 'Zamanlayıcı';
+
+  @override
+  String get focusModeOpen => 'Açık';
+
+  @override
+  String focusModeUntilDesc(String prayer, String time, String remaining) {
+    return '$prayer vaktine kadar ($time) · $remaining kaldı';
+  }
+
+  @override
+  String get focusModeUntilFallback =>
+      'Bir sonraki namaza kadar otomatik ayarlanır';
+
+  @override
+  String get focusModeTimerDesc => 'Hazır süre seç veya saat ve dakika belirle';
+
+  @override
+  String get focusModeOpenDesc => 'Süre sınırı olmadan serbest sayım';
+
+  @override
+  String get focusEndTitle => 'Oturumu Bitir';
+
+  @override
+  String get focusEndMessage =>
+      'Şimdiye kadar geçen süreyi kaydetmek mi yoksa iptal etmek mi istersin?';
+
+  @override
+  String get focusEndSave => 'Kaydet ve bitir';
+
+  @override
+  String get focusEndSaveSubtitle => 'Tamamlanan süreyi geçmişe ekle';
+
+  @override
+  String get focusEndDiscard => 'Kaydetmeden iptal et';
+
+  @override
+  String get focusEndKeepGoing => 'Odaklanmaya devam';
+
+  @override
+  String get focusResume => 'Devam et';
+
+  @override
+  String get focusPause => 'Duraklat';
+
+  @override
+  String get focusFinish => 'Bitir';
 }

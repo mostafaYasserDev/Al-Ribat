@@ -909,6 +909,198 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مسح النشاط وسجلاته بالكامل'**
   String get deleteForeverSubtitle;
+
+  /// No description provided for @statsGuideTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'دليل قراءة الإحصائيات'**
+  String get statsGuideTitle;
+
+  /// No description provided for @statsGuideRingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حلقة الالتزام الأسبوعي'**
+  String get statsGuideRingTitle;
+
+  /// No description provided for @statsGuideRingDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقيس نسبة ما أنجزته مقارنةً بكل المهام المستحقة من السبت حتى اليوم.'**
+  String get statsGuideRingDesc;
+
+  /// No description provided for @statsGuideStreakTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلسلة الثبات'**
+  String get statsGuideStreakTitle;
+
+  /// No description provided for @statsGuideStreakDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الأيام المتتالية التي أنجزت فيها؛ المداومة على القليل تصنع أثراً عظيماً.'**
+  String get statsGuideStreakDesc;
+
+  /// No description provided for @statsGuideMapTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نبض الأسبوع وخريطة الصلوات'**
+  String get statsGuideMapTitle;
+
+  /// No description provided for @statsGuideMapDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'تكشف لك أيام نشاطك وفتورك، وأي صلاة تحقق عندها أعلى إنتاجية.'**
+  String get statsGuideMapDesc;
+
+  /// No description provided for @statsGuideSkipTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'النشاط الأكثر تخطياً'**
+  String get statsGuideSkipTitle;
+
+  /// No description provided for @statsGuideSkipDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشارة لتبسيط هذا النشاط أو نقله لصلاة أنسب.'**
+  String get statsGuideSkipDesc;
+
+  /// No description provided for @focusMiniPaused.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقوفة مؤقتاً · انقر للتكبير'**
+  String get focusMiniPaused;
+
+  /// No description provided for @focusMiniActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة تركيز نشطة'**
+  String get focusMiniActive;
+
+  /// No description provided for @focusZenNoSession.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد جلسة نشطة'**
+  String get focusZenNoSession;
+
+  /// No description provided for @focusZenBack.
+  ///
+  /// In ar, this message translates to:
+  /// **'العودة'**
+  String get focusZenBack;
+
+  /// No description provided for @focusZenPaused.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقوفة مؤقتاً'**
+  String get focusZenPaused;
+
+  /// No description provided for @focusZenActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع التركيز'**
+  String get focusZenActive;
+
+  /// No description provided for @focusZenLinked.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتبط بـ: {title}'**
+  String focusZenLinked(String title);
+
+  /// No description provided for @focusModeUntilPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'حتى الأذان'**
+  String get focusModeUntilPrayer;
+
+  /// No description provided for @focusModeTimer.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤقت'**
+  String get focusModeTimer;
+
+  /// No description provided for @focusModeOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوح'**
+  String get focusModeOpen;
+
+  /// No description provided for @focusModeUntilDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرباط حتى {prayer} ({time}) · متبقي {remaining}'**
+  String focusModeUntilDesc(String prayer, String time, String remaining);
+
+  /// No description provided for @focusModeUntilFallback.
+  ///
+  /// In ar, this message translates to:
+  /// **'يضبط المؤقت تلقائياً حتى موعد الصلاة القادمة'**
+  String get focusModeUntilFallback;
+
+  /// No description provided for @focusModeTimerDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر مدة جاهزة أو خصّص الساعات والدقائق'**
+  String get focusModeTimerDesc;
+
+  /// No description provided for @focusModeOpenDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدّ تصاعدي حر بدون حد زمني'**
+  String get focusModeOpenDesc;
+
+  /// No description provided for @focusEndTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء الجلسة'**
+  String get focusEndTitle;
+
+  /// No description provided for @focusEndMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل ترغب في حفظ الدقائق المنجزة حتى الآن أم إلغاء الجلسة؟'**
+  String get focusEndMessage;
+
+  /// No description provided for @focusEndSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ واكتمال'**
+  String get focusEndSave;
+
+  /// No description provided for @focusEndSaveSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'توثيق الوقت المنجز في سجل الجلسات'**
+  String get focusEndSaveSubtitle;
+
+  /// No description provided for @focusEndDiscard.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء دون حفظ'**
+  String get focusEndDiscard;
+
+  /// No description provided for @focusEndKeepGoing.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة التركيز'**
+  String get focusEndKeepGoing;
+
+  /// No description provided for @focusResume.
+  ///
+  /// In ar, this message translates to:
+  /// **'استئناف'**
+  String get focusResume;
+
+  /// No description provided for @focusPause.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف مؤقت'**
+  String get focusPause;
+
+  /// No description provided for @focusFinish.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء'**
+  String get focusFinish;
 }
 
 class _AppLocalizationsDelegate

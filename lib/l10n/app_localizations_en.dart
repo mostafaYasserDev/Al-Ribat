@@ -438,4 +438,111 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteForeverSubtitle => 'Remove this activity and all history';
+
+  @override
+  String get statsGuideTitle => 'Reading Your Stats';
+
+  @override
+  String get statsGuideRingTitle => 'Weekly Commitment Ring';
+
+  @override
+  String get statsGuideRingDesc =>
+      'Measures what you completed out of everything due this week.';
+
+  @override
+  String get statsGuideStreakTitle => 'Streak';
+
+  @override
+  String get statsGuideStreakDesc =>
+      'Consecutive days of progress; small steady steps last.';
+
+  @override
+  String get statsGuideMapTitle => 'Weekly Pulse & Prayer Map';
+
+  @override
+  String get statsGuideMapDesc =>
+      'Shows your peak days and which prayer window brings the best focus.';
+
+  @override
+  String get statsGuideSkipTitle => 'Most Skipped';
+
+  @override
+  String get statsGuideSkipDesc =>
+      'A gentle cue to simplify this item or move it to a better window.';
+
+  @override
+  String get focusMiniPaused => 'Paused · Tap to expand';
+
+  @override
+  String get focusMiniActive => 'Focus session running';
+
+  @override
+  String get focusZenNoSession => 'No active session';
+
+  @override
+  String get focusZenBack => 'Go back';
+
+  @override
+  String get focusZenPaused => 'Paused';
+
+  @override
+  String get focusZenActive => 'Focus Mode';
+
+  @override
+  String focusZenLinked(String title) {
+    return 'Linked to: $title';
+  }
+
+  @override
+  String get focusModeUntilPrayer => 'Until Prayer';
+
+  @override
+  String get focusModeTimer => 'Timer';
+
+  @override
+  String get focusModeOpen => 'Open';
+
+  @override
+  String focusModeUntilDesc(String prayer, String time, String remaining) {
+    return 'Anchored until $prayer ($time) · $remaining left';
+  }
+
+  @override
+  String get focusModeUntilFallback =>
+      'Automatically counts down to the next prayer';
+
+  @override
+  String get focusModeTimerDesc =>
+      'Pick a preset or customize hours and minutes';
+
+  @override
+  String get focusModeOpenDesc => 'Count up freely with no time limit';
+
+  @override
+  String get focusEndTitle => 'End Session';
+
+  @override
+  String get focusEndMessage =>
+      'Save the minutes completed so far or discard this session?';
+
+  @override
+  String get focusEndSave => 'Save & finish';
+
+  @override
+  String get focusEndSaveSubtitle => 'Log completed time in your history';
+
+  @override
+  String get focusEndDiscard => 'Discard without saving';
+
+  @override
+  String get focusEndKeepGoing => 'Keep focusing';
+
+  @override
+  String get focusResume => 'Resume';
+
+  @override
+  String get focusPause => 'Pause';
+
+  @override
+  String get focusFinish => 'End';
 }

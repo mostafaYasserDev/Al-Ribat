@@ -437,4 +437,106 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get deleteForeverSubtitle => 'سرگرمی اور تمام ریکارڈ مٹا دیں';
+
+  @override
+  String get statsGuideTitle => 'اعداد و شمار رہنما';
+
+  @override
+  String get statsGuideRingTitle => 'ہفتہ وار استقامت';
+
+  @override
+  String get statsGuideRingDesc => 'اس ہفتے مکمل ہونے والے کاموں کا تناسب۔';
+
+  @override
+  String get statsGuideStreakTitle => 'مسلسل تسلسل';
+
+  @override
+  String get statsGuideStreakDesc => 'لگاتار کام مکمل کرنے کے دنوں کی تعداد۔';
+
+  @override
+  String get statsGuideMapTitle => 'ہفتہ وار رفتار اور نماز نقشہ';
+
+  @override
+  String get statsGuideMapDesc =>
+      'آپ کے بہترین دن اور مؤثر ترین نماز کے اوقات دکھاتا ہے۔';
+
+  @override
+  String get statsGuideSkipTitle => 'سب سے زیادہ چھوڑا گیا';
+
+  @override
+  String get statsGuideSkipDesc =>
+      'اس کام کو آسان یا کسی اور وقت منتقل کرنے کا اشارہ۔';
+
+  @override
+  String get focusMiniPaused => 'رکا ہوا · بڑا کرنے کے لیے دبائیں';
+
+  @override
+  String get focusMiniActive => 'توجہ سیشن جاری ہے';
+
+  @override
+  String get focusZenNoSession => 'کوئی فعال سیشن نہیں';
+
+  @override
+  String get focusZenBack => 'واپس';
+
+  @override
+  String get focusZenPaused => 'رکا ہوا';
+
+  @override
+  String get focusZenActive => 'توجہ موڈ';
+
+  @override
+  String focusZenLinked(String title) {
+    return 'منسلک: $title';
+  }
+
+  @override
+  String get focusModeUntilPrayer => 'اذان تک';
+
+  @override
+  String get focusModeTimer => 'ٹائمر';
+
+  @override
+  String get focusModeOpen => 'آزاد';
+
+  @override
+  String focusModeUntilDesc(String prayer, String time, String remaining) {
+    return '$prayer تک ($time) · $remaining باقی';
+  }
+
+  @override
+  String get focusModeUntilFallback => 'اگلی نماز تک خودکار وقت';
+
+  @override
+  String get focusModeTimerDesc => 'تیار دورانیہ یا اپنا وقت منتخب کریں';
+
+  @override
+  String get focusModeOpenDesc => 'بغیر وقت کی حد کے شمار';
+
+  @override
+  String get focusEndTitle => 'سیشن ختم کریں';
+
+  @override
+  String get focusEndMessage => 'کیا اب تک کے منٹ محفوظ کریں یا منسوخ کریں؟';
+
+  @override
+  String get focusEndSave => 'محفوظ اور مکمل';
+
+  @override
+  String get focusEndSaveSubtitle => 'مکمل وقت ریکارڈ میں محفوظ کریں';
+
+  @override
+  String get focusEndDiscard => 'بغیر محفوظ کیے منسوخ کریں';
+
+  @override
+  String get focusEndKeepGoing => 'توجہ جاری رکھیں';
+
+  @override
+  String get focusResume => 'جاری رکھیں';
+
+  @override
+  String get focusPause => 'روکیں';
+
+  @override
+  String get focusFinish => 'ختم کریں';
 }
