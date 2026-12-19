@@ -15,7 +15,6 @@ import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
-import 'celestial_prayer_arc.dart';
 
 String localizedPrayerName(AppLocalizations l10n, PrayerPhase phase) =>
     switch (phase) {
@@ -180,161 +179,172 @@ class HomePrayerHeroCard extends StatelessWidget {
             ),
           ],
         ),
-        padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        clipBehavior: Clip.antiAlias,
+        child: Stack(
           children: [
-            Row(
-              children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: light
-                        ? currentVisual.color.withValues(alpha: 0.15)
-                        : Colors.white.withValues(alpha: 0.14),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(
-                    currentVisual.icon,
-                    size: 21,
-                    color: light ? currentVisual.color : Colors.white,
-                  ),
-                ),
-                const SizedBox(width: 11),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+            Positioned.fill(
+              child: _AmbientHorizonBackdrop(
+                progress: progress,
+                color: light ? colorScheme.primary : colorScheme.secondary,
+                light: light,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
                     children: [
-                      Text(
-                        l10n.homeRibatAfterPrayer(
-                          localizedPrayerName(l10n, currentPrayer.phase),
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: light
+                              ? currentVisual.color.withValues(alpha: 0.15)
+                              : Colors.white.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(12),
                         ),
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w800,
-                          color: light ? colorScheme.onSurface : Colors.white,
+                        child: Icon(
+                          currentVisual.icon,
+                          size: 21,
+                          color: light ? currentVisual.color : Colors.white,
                         ),
                       ),
-                      const SizedBox(height: 4),
-                      if (isToday)
-                        _LivePrayerCountdown(
-                          targetTime: nextPrayer.time,
-                          fallbackRemaining: remaining,
-                          nextPrayerName:
-                              localizedPrayerName(l10n, nextPrayer.phase),
-                          baseColor: light
-                              ? colorScheme.primary
-                              : Colors.amber.shade200,
-                          light: light,
-                        )
-                      else
-                        Text(
-                          DateFormat('EEEE d MMMM', localeTag)
-                              .format(selectedDate),
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: light
-                                ? colorScheme.primary
-                                : Colors.amber.shade200,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            CelestialPrayerArc(
-              progress: progress,
-              isNight: currentPrayer.phase == PrayerPhase.maghrib ||
-                  currentPrayer.phase == PrayerPhase.isha,
-              startTimeLabel:
-                  DateFormat.jm(localeTag).format(currentPrayer.time),
-              endTimeLabel: DateFormat.jm(localeTag).format(nextPrayer.time),
-              accentColor: light ? colorScheme.primary : colorScheme.secondary,
-              light: light,
-            ),
-            const SizedBox(height: 12),
-            _SlidingPrayerDock(
-              prayers: todayPrayers,
-              selectedPhase: selectedPhase,
-              currentPhase: currentPhase,
-              light: light,
-              onSelectPhase: onSelectPhase,
-            ),
-            const SizedBox(height: 8),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
-              decoration: BoxDecoration(
-                color: light
-                    ? Colors.white.withValues(alpha: 0.78)
-                    : Colors.black.withValues(alpha: 0.24),
-                borderRadius: BorderRadius.circular(13),
-                border: Border.all(
-                  color: (light ? colorScheme.outlineVariant : Colors.white12)
-                      .withValues(alpha: 0.4),
-                  width: 0.6,
-                ),
-              ),
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 180),
-                child: Row(
-                  key: ValueKey(selectedPhase),
-                  children: [
-                    Icon(
-                      Icons.schedule_rounded,
-                      size: 16,
-                      color: light ? colorScheme.primary : Colors.amber,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text.rich(
-                        TextSpan(
+                      const SizedBox(width: 11),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            TextSpan(
-                              text: l10n.homeFromToPrayer(
-                                localizedPrayerName(l10n, activePrayer.phase),
-                                localizedPrayerName(l10n, nextOfActive.phase),
+                            Text(
+                              l10n.homeRibatAfterPrayer(
+                                localizedPrayerName(l10n, currentPrayer.phase),
                               ),
                               style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w800,
                                 color: light
                                     ? colorScheme.onSurface
                                     : Colors.white,
                               ),
                             ),
-                            TextSpan(
-                              text: intervalStr,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w800,
-                                color: light
+                            const SizedBox(height: 4),
+                            if (isToday)
+                              _LivePrayerCountdown(
+                                targetTime: nextPrayer.time,
+                                fallbackRemaining: remaining,
+                                nextPrayerName:
+                                    localizedPrayerName(l10n, nextPrayer.phase),
+                                baseColor: light
                                     ? colorScheme.primary
                                     : Colors.amber.shade200,
-                              ),
-                            ),
-                            if (!(isToday && selectedPhase == currentPhase))
-                              TextSpan(
-                                text:
-                                    '  (${DateFormat.jm(localeTag).format(nextOfActive.time)})',
+                                light: light,
+                              )
+                            else
+                              Text(
+                                DateFormat('EEEE d MMMM', localeTag)
+                                    .format(selectedDate),
                                 style: TextStyle(
-                                  fontSize: 11,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
                                   color: light
-                                      ? colorScheme.onSurfaceVariant
-                                      : Colors.white70,
+                                      ? colorScheme.primary
+                                      : Colors.amber.shade200,
                                 ),
                               ),
                           ],
                         ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  _SlidingPrayerDock(
+                    prayers: todayPrayers,
+                    selectedPhase: selectedPhase,
+                    currentPhase: currentPhase,
+                    light: light,
+                    onSelectPhase: onSelectPhase,
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: light
+                          ? Colors.white.withValues(alpha: 0.78)
+                          : Colors.black.withValues(alpha: 0.24),
+                      borderRadius: BorderRadius.circular(13),
+                      border: Border.all(
+                        color: (light
+                                ? colorScheme.outlineVariant
+                                : Colors.white12)
+                            .withValues(alpha: 0.4),
+                        width: 0.6,
                       ),
                     ),
-                  ],
-                ),
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 180),
+                      child: Row(
+                        key: ValueKey(selectedPhase),
+                        children: [
+                          Icon(
+                            Icons.schedule_rounded,
+                            size: 16,
+                            color: light ? colorScheme.primary : Colors.amber,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: l10n.homeFromToPrayer(
+                                      localizedPrayerName(
+                                          l10n, activePrayer.phase),
+                                      localizedPrayerName(
+                                          l10n, nextOfActive.phase),
+                                    ),
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                      color: light
+                                          ? colorScheme.onSurface
+                                          : Colors.white,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: intervalStr,
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w800,
+                                      color: light
+                                          ? colorScheme.primary
+                                          : Colors.amber.shade200,
+                                    ),
+                                  ),
+                                  if (!(isToday &&
+                                      selectedPhase == currentPhase))
+                                    TextSpan(
+                                      text:
+                                          '  (${DateFormat.jm(localeTag).format(nextOfActive.time)})',
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        color: light
+                                            ? colorScheme.onSurfaceVariant
+                                            : Colors.white70,
+                                      ),
+                                    ),
+                                ],
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -751,5 +761,192 @@ class _PulseDotState extends State<_PulseDot>
       },
       child: dot,
     );
+  }
+}
+
+/// Ambient dawn/horizon wash inside the hero card background itself, with a
+/// whisper-thin breathing seam of light separating elapsed and remaining time.
+class _AmbientHorizonBackdrop extends StatefulWidget {
+  const _AmbientHorizonBackdrop({
+    required this.progress,
+    required this.color,
+    required this.light,
+  });
+
+  final double progress;
+  final Color color;
+  final bool light;
+
+  @override
+  State<_AmbientHorizonBackdrop> createState() =>
+      _AmbientHorizonBackdropState();
+}
+
+class _AmbientHorizonBackdropState extends State<_AmbientHorizonBackdrop>
+    with SingleTickerProviderStateMixin {
+  AnimationController? _breatheController;
+
+  @override
+  void initState() {
+    super.initState();
+    _sync(listenDisabled: false);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _sync(listenDisabled: true);
+  }
+
+  void _sync({required bool listenDisabled}) {
+    final disabled = listenDisabled && MediaQuery.disableAnimationsOf(context);
+    if (!disabled) {
+      _breatheController ??= AnimationController(
+        vsync: this,
+        duration: const Duration(milliseconds: 3000),
+      );
+      if (!_breatheController!.isAnimating) {
+        _breatheController!.repeat(reverse: true);
+      }
+    } else {
+      _breatheController?.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _breatheController?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final disabled = MediaQuery.disableAnimationsOf(context);
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    return RepaintBoundary(
+      child: TweenAnimationBuilder<double>(
+        tween: Tween<double>(
+          begin: 0.0,
+          end: widget.progress.clamp(0.0, 1.0),
+        ),
+        duration: const Duration(milliseconds: 700),
+        curve: Curves.easeOutCubic,
+        builder: (_, smoothProgress, __) {
+          if (disabled || _breatheController == null) {
+            return CustomPaint(
+              painter: _AmbientHorizonPainter(
+                progress: smoothProgress,
+                color: widget.color,
+                light: widget.light,
+                isRtl: isRtl,
+                pulse: 0.65,
+              ),
+            );
+          }
+          return AnimatedBuilder(
+            animation: _breatheController!,
+            builder: (_, __) => CustomPaint(
+              painter: _AmbientHorizonPainter(
+                progress: smoothProgress,
+                color: widget.color,
+                light: widget.light,
+                isRtl: isRtl,
+                pulse: Curves.easeInOut.transform(_breatheController!.value),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _AmbientHorizonPainter extends CustomPainter {
+  const _AmbientHorizonPainter({
+    required this.progress,
+    required this.color,
+    required this.light,
+    required this.isRtl,
+    required this.pulse,
+  });
+
+  final double progress;
+  final Color color;
+  final bool light;
+  final bool isRtl;
+  final double pulse;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (progress <= 0.005) return;
+
+    final fillW = (size.width * progress).clamp(0.0, size.width);
+    final startX = isRtl ? (size.width - fillW) : 0.0;
+    final seamX = isRtl ? startX : fillW;
+
+    // 1. Soft translucent dawn/horizon wash over the elapsed portion
+    final washRect = Rect.fromLTWH(startX, 0, fillW, size.height);
+    final washAlpha = light ? 0.105 : 0.18;
+    canvas.drawRect(
+      washRect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: isRtl ? Alignment.centerRight : Alignment.centerLeft,
+          end: isRtl ? Alignment.centerLeft : Alignment.centerRight,
+          colors: [
+            color.withValues(alpha: washAlpha * 0.65),
+            color.withValues(alpha: washAlpha),
+          ],
+        ).createShader(washRect),
+    );
+
+    if (progress >= 0.995) return;
+
+    // 2. Soft diffused light aura trailing just behind the horizon seam
+    final auraWidth = 28.0 + (pulse * 12.0);
+    final auraLeft = isRtl ? seamX : (seamX - auraWidth);
+    final auraRect = Rect.fromLTWH(auraLeft, 0, auraWidth, size.height);
+    canvas.drawRect(
+      auraRect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: isRtl ? Alignment.centerLeft : Alignment.centerRight,
+          end: isRtl ? Alignment.centerRight : Alignment.centerLeft,
+          colors: [
+            color.withValues(
+                alpha: (light ? 0.13 : 0.22) * (0.7 + 0.3 * pulse)),
+            color.withValues(alpha: 0.0),
+          ],
+        ).createShader(auraRect),
+    );
+
+    // 3. Whisper-thin breathing vertical seam of light fading top & bottom
+    final seamRect = Rect.fromLTWH(seamX - 0.9, 0, 1.8, size.height);
+    canvas.drawRect(
+      seamRect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            color.withValues(alpha: 0.0),
+            color.withValues(
+                alpha: (light ? 0.34 : 0.55) * (0.65 + 0.35 * pulse)),
+            color.withValues(
+                alpha: (light ? 0.34 : 0.55) * (0.65 + 0.35 * pulse)),
+            color.withValues(alpha: 0.0),
+          ],
+          stops: const [0.0, 0.25, 0.75, 1.0],
+        ).createShader(seamRect),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _AmbientHorizonPainter oldDelegate) {
+    return oldDelegate.progress != progress ||
+        oldDelegate.color != color ||
+        oldDelegate.light != light ||
+        oldDelegate.isRtl != isRtl ||
+        oldDelegate.pulse != pulse;
   }
 }
