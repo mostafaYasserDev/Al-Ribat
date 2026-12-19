@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../application/providers.dart';
 import '../../../../core/security/app_security.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'settings_ui_components.dart';
 
 /// Shows a frosted Apple/Telegram-style dialog to set, change, or remove
@@ -103,12 +104,12 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
   bool _obscure = true;
   String? _errorText;
 
-  static const _timeoutOptions = [
-    SegmentOption<int>(value: 0, label: 'فوري'),
-    SegmentOption<int>(value: 15, label: '15 ث'),
-    SegmentOption<int>(value: 60, label: '1 د'),
-    SegmentOption<int>(value: 300, label: '5 د'),
-  ];
+  List<SegmentOption<int>> _timeoutOptions(AppLocalizations l10n) => [
+        SegmentOption<int>(value: 0, label: l10n.lockTimeoutImmediate),
+        SegmentOption<int>(value: 15, label: l10n.lockTimeoutSec(15)),
+        SegmentOption<int>(value: 60, label: l10n.lockTimeoutMin(1)),
+        SegmentOption<int>(value: 300, label: l10n.lockTimeoutMin(5)),
+      ];
 
   @override
   void initState() {
@@ -138,11 +139,12 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
   }
 
   Future<void> _savePin(bool hasPin) async {
+    final l10n = AppLocalizations.of(context);
     setState(() => _errorText = null);
     if (hasPin) {
       final lockSec = AppSecurity.getRemainingLockoutSeconds();
       if (lockSec > 0) {
-        _showInlineError('محاولات كثيرة خاطئة. انتظر $lockSec ثانية.');
+        _showInlineError(l10n.lockTooManyAttempts(lockSec));
         return;
       }
       final curr = _currentPinController.text.trim();
@@ -151,9 +153,7 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
         await AppSecurity.recordFailedAttempt();
         final rem = AppSecurity.getRemainingLockoutSeconds();
         _showInlineError(
-          rem > 0
-              ? 'محاولات كثيرة خاطئة. انتظر $rem ثانية.'
-              : 'الرمز الحالي غير صحيح.',
+          rem > 0 ? l10n.lockTooManyAttempts(rem) : l10n.lockWrongCurrentPin,
         );
         return;
       }
@@ -164,16 +164,16 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
     final confirmPin = _confirmPinController.text.trim();
 
     if (newPin.isEmpty) {
-      _showInlineError('يرجى إدخال الرمز الجديد أو الضغط على إلغاء القفل.');
+      _showInlineError(l10n.lockEmptyNewPin);
       return;
     }
     if (newPin.length != 4 || int.tryParse(newPin) == null) {
-      _showInlineError('يجب أن يتكون الرمز من 4 أرقام.');
+      _showInlineError(l10n.lockPinMustBe4Digits);
       return;
     }
     if (newPin != confirmPin) {
       _confirmPinController.clear();
-      _showInlineError('الرمزان غير متطابقين.');
+      _showInlineError(l10n.lockPinMismatch);
       return;
     }
 
@@ -185,15 +185,16 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
     if (!mounted) return;
     Navigator.pop(context, true);
     messenger?.showSnackBar(
-      const SnackBar(content: Text('تم حفظ رمز المرور بنجاح.')),
+      SnackBar(content: Text(l10n.lockPinSaved)),
     );
   }
 
   Future<void> _removePin() async {
+    final l10n = AppLocalizations.of(context);
     setState(() => _errorText = null);
     final lockSec = AppSecurity.getRemainingLockoutSeconds();
     if (lockSec > 0) {
-      _showInlineError('محاولات كثيرة خاطئة. انتظر $lockSec ثانية.');
+      _showInlineError(l10n.lockTooManyAttempts(lockSec));
       return;
     }
     final curr = _currentPinController.text.trim();
@@ -202,9 +203,7 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
       await AppSecurity.recordFailedAttempt();
       final rem = AppSecurity.getRemainingLockoutSeconds();
       _showInlineError(
-        rem > 0
-            ? 'محاولات كثيرة خاطئة. انتظر $rem ثانية.'
-            : 'الرمز الحالي غير صحيح.',
+        rem > 0 ? l10n.lockTooManyAttempts(rem) : l10n.lockWrongCurrentPin,
       );
       return;
     }
@@ -217,13 +216,14 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
     if (!mounted) return;
     Navigator.pop(context, true);
     messenger?.showSnackBar(
-      const SnackBar(content: Text('تم إلغاء قفل التطبيق بنجاح.')),
+      SnackBar(content: Text(l10n.lockPinRemoved)),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final hasPin = AppSecurity.hasPinSet();
     final settings =
@@ -330,22 +330,23 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
                           children: [
                             if (hasPin)
                               _PasscodeRow(
-                                label: 'الرمز الحالي',
+                                label: l10n.lockCurrentPinLabel,
                                 controller: _currentPinController,
                                 focusNode: _currentFocus,
                                 nextFocus: _newFocus,
                                 obscure: _obscure,
                               ),
                             _PasscodeRow(
-                              label:
-                                  hasPin ? 'الرمز الجديد' : 'رمز المرور الجديد',
+                              label: hasPin
+                                  ? l10n.lockNewPinLabel
+                                  : l10n.lockNewPasscodeLabel,
                               controller: _newPinController,
                               focusNode: _newFocus,
                               nextFocus: _confirmFocus,
                               obscure: _obscure,
                             ),
                             _PasscodeRow(
-                              label: 'تأكيد الرمز',
+                              label: l10n.lockConfirmPinLabel,
                               controller: _confirmPinController,
                               focusNode: _confirmFocus,
                               obscure: _obscure,
@@ -362,8 +363,8 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
                           SettingsSwitchTile(
                             icon: Icons.fingerprint_rounded,
                             iconColor: const Color(0xFF34C759),
-                            title: 'فتح القفل بالبصمة / الوجه',
-                            subtitle: 'تحقق سريع عند فتح التطبيق',
+                            title: l10n.lockBiometricTitle,
+                            subtitle: l10n.lockBiometricSub,
                             value: settings.biometricLockEnabled,
                             onChanged: (value) async {
                               await ref
@@ -386,7 +387,7 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
                                     bottom: 10,
                                   ),
                                   child: Text(
-                                    'مهلة القفل التلقائي بعد الخروج',
+                                    l10n.lockAutoTimeoutLabel,
                                     style: theme.textTheme.bodySmall?.copyWith(
                                       fontWeight: FontWeight.w700,
                                       color: theme.colorScheme.onSurface
@@ -395,7 +396,7 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
                                   ),
                                 ),
                                 AnimatedSegmentedControl<int>(
-                                  options: _timeoutOptions,
+                                  options: _timeoutOptions(l10n),
                                   selected: settings.autoLockTimeoutSeconds,
                                   onChanged: (sec) async {
                                     await ref
@@ -417,7 +418,9 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
                         icon: hasPin
                             ? Icons.check_circle_rounded
                             : Icons.lock_rounded,
-                        label: hasPin ? 'تحديث الرمز' : 'تفعيل القفل',
+                        label: hasPin
+                            ? l10n.lockUpdatePinBtn
+                            : l10n.lockEnablePinBtn,
                         color: theme.colorScheme.primary,
                         filledTint: true,
                         enabled: !_saving,
@@ -427,7 +430,7 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
                         const SizedBox(height: 8),
                         _SoftActionButton(
                           icon: Icons.lock_open_rounded,
-                          label: 'إلغاء القفل نهائياً',
+                          label: l10n.lockRemovePinBtn,
                           color: const Color(0xFFFF3B30),
                           filledTint: false,
                           enabled: !_saving,
@@ -446,6 +449,7 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
   }
 
   Widget _buildHeader(ThemeData theme, bool isDark, bool hasPin) {
+    final l10n = AppLocalizations.of(context);
     return Row(
       children: [
         SettingsIconBadge(
@@ -460,14 +464,14 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                hasPin ? 'إدارة قفل التطبيق' : 'تعيين رمز مرور',
+                hasPin ? l10n.lockManageTitle : l10n.lockSetTitle,
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w800,
                   fontSize: 16.5,
                 ),
               ),
               Text(
-                'رمز من 4 أرقام لحماية خصوصيتك',
+                l10n.lockHeaderSub,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.58),
                 ),
@@ -476,7 +480,7 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
           ),
         ),
         IconButton(
-          tooltip: _obscure ? 'إظهار الأرقام' : 'إخفاء الأرقام',
+          tooltip: _obscure ? l10n.lockShowDigits : l10n.lockHideDigits,
           onPressed: () {
             HapticFeedback.selectionClick();
             setState(() => _obscure = !_obscure);

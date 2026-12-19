@@ -1844,4 +1844,312 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tplCatLifestyle => 'Gaya hidup';
+
+  @override
+  String get prayerMethodMwl => 'Liga Dunia Islam (MWL)';
+
+  @override
+  String get prayerMethodEgyptian => 'Otoritas Umum Mesir';
+
+  @override
+  String get prayerMethodEgyptianShort => 'Mesir';
+
+  @override
+  String get prayerMethodKarachi => 'Univ. Ilmu Islam Karachi';
+
+  @override
+  String get prayerMethodKarachiShort => 'Karachi';
+
+  @override
+  String get prayerMethodUmmAlQura => 'Ummul Qura';
+
+  @override
+  String get prayerMethodDubai => 'Dubai';
+
+  @override
+  String get locGpsDisabled => 'GPS mati. Aktifkan atau pilih mode manual.';
+
+  @override
+  String get locDesktopApprox =>
+      'Lokasi otomatis perkiraan untuk desktop diaktifkan.';
+
+  @override
+  String get locUnavailableUseManual =>
+      'Layanan lokasi tidak tersedia di sini; gunakan mode manual.';
+
+  @override
+  String get locPermissionDeniedForever =>
+      'Izin lokasi ditolak permanen. Buka pengaturan aplikasi untuk mengaktifkan.';
+
+  @override
+  String get locPermissionDenied => 'Izin lokasi belum diberikan.';
+
+  @override
+  String locUpdatedCoords(Object lat, Object lon) {
+    return 'Lokasi diperbarui ($lat, $lon); metode & mazhab tetap dipertahankan.';
+  }
+
+  @override
+  String get locUpdatedSchedule => 'Jadwal salat diperbarui.';
+
+  @override
+  String get locSearchNotFound =>
+      'Lokasi tidak ditemukan. Coba kota, kecamatan, atau negara.';
+
+  @override
+  String get locSearchFailed => 'Gagal mencari lokasi. Coba lagi.';
+
+  @override
+  String locSetSnack(Object label, Object method) {
+    return 'Lokasi diatur: $label • $method';
+  }
+
+  @override
+  String get locSourceHeader => 'Sumber lokasi geografis';
+
+  @override
+  String get locModeAuto => 'Otomatis (GPS)';
+
+  @override
+  String get locModeManual => 'Manual';
+
+  @override
+  String get locAsrMadhabHeader => 'Mazhab waktu salat Asar';
+
+  @override
+  String get locMadhabShafi => 'Syafi\'i / Standar';
+
+  @override
+  String get locMadhabHanafi => 'Hanafi';
+
+  @override
+  String get locMadhabFooter =>
+      'Hanya memengaruhi waktu masuk salat Asar (sedikit lebih akhir pada Hanafi).';
+
+  @override
+  String get locMethodHeader => 'Metode perhitungan';
+
+  @override
+  String get locMethodFooter =>
+      'Metode berbeda pada sudut fajar dan isya di tiap wilayah.';
+
+  @override
+  String locCurrentCoords(Object lat, Object lon) {
+    return 'Koordinat saat ini: $lat, $lon';
+  }
+
+  @override
+  String get locAutoHint =>
+      'Jadwal salat diperbarui otomatis saat lokasi atau jaringan tersedia.';
+
+  @override
+  String get locRefreshBtn => 'Perbarui';
+
+  @override
+  String get locNoCityWarning =>
+      'Kota belum dipilih — menggunakan bawaan sementara. Cari kota Anda atau pilih kota populer.';
+
+  @override
+  String get locSearchHint => 'Cari kota atau daerah (cth: Jakarta, Indonesia)';
+
+  @override
+  String get locSearching => 'Mencari…';
+
+  @override
+  String get locSearchBtn => 'Cari';
+
+  @override
+  String get locPopularCitiesBtn => 'Kota populer';
+
+  @override
+  String get locPickResultLabel => 'Pilih hasil yang sesuai:';
+
+  @override
+  String get notifPlatformUnsupported =>
+      'Notifikasi lokal hanya didukung di Android, iOS, dan macOS.';
+
+  @override
+  String get notifPermissionNeeded =>
+      'Izinkan notifikasi di pengaturan sistem untuk mengaktifkan pengingat.';
+
+  @override
+  String get notifSectionTitle => 'Notifikasi';
+
+  @override
+  String get notifEnableTitle => 'Aktifkan notifikasi';
+
+  @override
+  String get notifEnableSubSupported =>
+      'Pengingat azan dan aktivitas terkait salat';
+
+  @override
+  String get notifEnableSubUnsupported => 'Tersedia di Android, iOS, dan macOS';
+
+  @override
+  String get notifPhasePromptsTitle => 'Pengingat setelah salat';
+
+  @override
+  String get notifPhasePromptsSub =>
+      'Pengingat lembut untuk memilih aktivitas seusai salat';
+
+  @override
+  String get notifExactAlarmTitle => 'Izin alarm tepat waktu';
+
+  @override
+  String get notifExactAlarmSub => 'Memastikan azan berbunyi akurat di Android';
+
+  @override
+  String get notifGranted => 'Diizinkan';
+
+  @override
+  String get notifNeedsEnable => 'Perlu aktifkan';
+
+  @override
+  String get notifBatteryTitle => 'Pengecualian optimasi baterai';
+
+  @override
+  String get notifBatterySub =>
+      'Mencegah sistem mematikan notifikasi di latar belakang';
+
+  @override
+  String get notifEnabled => 'Aktif';
+
+  @override
+  String get notifDisabled => 'Nonaktif';
+
+  @override
+  String get notifPrepHeader => 'Persiapan sebelum salat';
+
+  @override
+  String get notifQuietModeTitle => 'Mode tenang sebelum salat';
+
+  @override
+  String get notifQuietModeSub =>
+      'Kirim pengingat persiapan batin sebelum waktu salat masuk';
+
+  @override
+  String get notifLeadLabel => 'Ingatkan sebelum salat';
+
+  @override
+  String notifMinutesValue(Object n) {
+    return '$n menit';
+  }
+
+  @override
+  String notifMinShort(Object n) {
+    return '${n}m';
+  }
+
+  @override
+  String get notifWindowHeader => 'Jendela salat';
+
+  @override
+  String get notifSlotDurationTitle => 'Durasi bawaan salat';
+
+  @override
+  String get notifSlotDurationFooter =>
+      'Digunakan untuk menghitung pengingat «setelah salat» (bawaan 20 menit).';
+
+  @override
+  String get notifReliabilityHeader => 'Keandalan latar belakang';
+
+  @override
+  String get notifBatteryExemptTitle => 'Kecualikan dari penghemat baterai';
+
+  @override
+  String get notifBatteryExemptSub =>
+      'Penting pada Xiaomi, Huawei & Oppo agar pengingat tepat waktu';
+
+  @override
+  String get notifBatteryMobileOnly =>
+      'Pengaturan baterai hanya tersedia di ponsel (Android / iOS).';
+
+  @override
+  String get notifOpenSettingsFailed =>
+      'Gagal membuka pengaturan. Buka secara manual di pengaturan perangkat.';
+
+  @override
+  String get notifOpenSettingsUnavailable =>
+      'Pengaturan aplikasi tidak dapat dibuka di perangkat ini.';
+
+  @override
+  String get lockTimeoutImmediate => 'Segera';
+
+  @override
+  String lockTimeoutSec(Object n) {
+    return '${n}d';
+  }
+
+  @override
+  String lockTimeoutMin(Object n) {
+    return '${n}m';
+  }
+
+  @override
+  String lockTooManyAttempts(Object sec) {
+    return 'Terlalu banyak percobaan salah. Tunggu $sec detik.';
+  }
+
+  @override
+  String get lockWrongCurrentPin => 'PIN saat ini salah.';
+
+  @override
+  String get lockEmptyNewPin => 'Masukkan PIN baru atau ketuk hapus kunci.';
+
+  @override
+  String get lockPinMustBe4Digits => 'PIN harus terdiri dari 4 angka.';
+
+  @override
+  String get lockPinMismatch => 'PIN tidak cocok.';
+
+  @override
+  String get lockPinSaved => 'PIN berhasil disimpan.';
+
+  @override
+  String get lockPinRemoved => 'Kunci aplikasi dinonaktifkan.';
+
+  @override
+  String get lockCurrentPinLabel => 'PIN saat ini';
+
+  @override
+  String get lockNewPinLabel => 'PIN baru';
+
+  @override
+  String get lockNewPasscodeLabel => 'Kode sandi baru';
+
+  @override
+  String get lockConfirmPinLabel => 'Konfirmasi PIN';
+
+  @override
+  String get lockBiometricTitle => 'Buka dengan sidik jari / wajah';
+
+  @override
+  String get lockBiometricSub => 'Verifikasi cepat saat membuka aplikasi';
+
+  @override
+  String get lockAutoTimeoutLabel => 'Batas waktu kunci otomatis';
+
+  @override
+  String get lockUpdatePinBtn => 'Perbarui PIN';
+
+  @override
+  String get lockEnablePinBtn => 'Aktifkan kunci';
+
+  @override
+  String get lockRemovePinBtn => 'Hapus kunci permanen';
+
+  @override
+  String get lockManageTitle => 'Kelola kunci aplikasi';
+
+  @override
+  String get lockSetTitle => 'Atur kode sandi';
+
+  @override
+  String get lockHeaderSub => 'PIN 4 angka untuk menjaga privasi Anda';
+
+  @override
+  String get lockShowDigits => 'Tampilkan angka';
+
+  @override
+  String get lockHideDigits => 'Sembunyikan angka';
 }

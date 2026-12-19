@@ -17,33 +17,39 @@ import '../../../prayer/domain/location_prayer_defaults.dart';
 import '../../../prayer/presentation/widgets/manual_location_dialog.dart';
 import '../widgets/settings_ui_components.dart';
 
-String prayerMethodLabel(PrayerCalculationMethod method) {
+String prayerMethodLabel(
+  PrayerCalculationMethod method,
+  AppLocalizations l10n,
+) {
   switch (method) {
     case PrayerCalculationMethod.muslimWorldLeague:
-      return 'رابطة العالم الإسلامي';
+      return l10n.prayerMethodMwl;
     case PrayerCalculationMethod.egyptian:
-      return 'الهيئة المصرية العامة للمساحة';
+      return l10n.prayerMethodEgyptian;
     case PrayerCalculationMethod.karachi:
-      return 'جامعة العلوم الإسلامية بكراتشي';
+      return l10n.prayerMethodKarachi;
     case PrayerCalculationMethod.ummAlQura:
-      return 'أم القرى';
+      return l10n.prayerMethodUmmAlQura;
     case PrayerCalculationMethod.dubai:
-      return 'دبي';
+      return l10n.prayerMethodDubai;
   }
 }
 
-String prayerMethodShortLabel(PrayerCalculationMethod method) {
+String prayerMethodShortLabel(
+  PrayerCalculationMethod method,
+  AppLocalizations l10n,
+) {
   switch (method) {
     case PrayerCalculationMethod.muslimWorldLeague:
-      return 'رابطة العالم الإسلامي';
+      return l10n.prayerMethodMwl;
     case PrayerCalculationMethod.egyptian:
-      return 'الهيئة المصرية';
+      return l10n.prayerMethodEgyptianShort;
     case PrayerCalculationMethod.karachi:
-      return 'كراتشي';
+      return l10n.prayerMethodKarachiShort;
     case PrayerCalculationMethod.ummAlQura:
-      return 'أم القرى';
+      return l10n.prayerMethodUmmAlQura;
     case PrayerCalculationMethod.dubai:
-      return 'دبي';
+      return l10n.prayerMethodDubai;
   }
 }
 
@@ -84,10 +90,7 @@ class _PrayerLocationSettingsPageState
         final enabled = await Geolocator.isLocationServiceEnabled();
         if (!enabled) {
           if (mounted) {
-            appSnack(
-              context,
-              'خدمة الموقع (GPS) مغلقة في الجهاز. فعّلها أو اختر الوضع اليدوي.',
-            );
+            appSnack(context, AppLocalizations.of(context).locGpsDisabled);
           }
           return;
         }
@@ -109,12 +112,12 @@ class _PrayerLocationSettingsPageState
               settings.copyWith(prayerLocationMode: mode),
             );
         if (mounted) {
-          appSnack(context, 'تم تفعيل التحديد التلقائي التقريبي لسطح المكتب.');
+          appSnack(context, AppLocalizations.of(context).locDesktopApprox);
         }
         return;
       }
       if (mounted) {
-        appSnack(context, 'خدمة الموقع غير متاحة هنا، استخدم الوضع اليدوي.');
+        appSnack(context, AppLocalizations.of(context).locUnavailableUseManual);
       }
       return;
     }
@@ -123,14 +126,14 @@ class _PrayerLocationSettingsPageState
       if (mounted) {
         appSnack(
           context,
-          'صلاحية الموقع مرفوضة دائماً. افتح إعدادات التطبيق لتفعيلها.',
+          AppLocalizations.of(context).locPermissionDeniedForever,
         );
       }
       return;
     }
     if (isMobile && permission == LocationPermission.denied) {
       if (mounted) {
-        appSnack(context, 'لم يتم منح صلاحية الموقع.');
+        appSnack(context, AppLocalizations.of(context).locPermissionDenied);
       }
       return;
     }
@@ -164,10 +167,13 @@ class _PrayerLocationSettingsPageState
     if (cachedGps != null) {
       appSnack(
         context,
-        'تم تحديث الموقع (${cachedGps.latitude.toStringAsFixed(2)}, ${cachedGps.longitude.toStringAsFixed(2)}) مع الحفاظ على طريقة الحساب والمذهب.',
+        AppLocalizations.of(context).locUpdatedCoords(
+          cachedGps.latitude.toStringAsFixed(2),
+          cachedGps.longitude.toStringAsFixed(2),
+        ),
       );
     } else if (schedule.today.isNotEmpty) {
-      appSnack(context, 'تم تحديث جدول المواقيت.');
+      appSnack(context, AppLocalizations.of(context).locUpdatedSchedule);
     }
   }
 
@@ -180,14 +186,18 @@ class _PrayerLocationSettingsPageState
       if (!mounted) return;
       if (results.isEmpty) {
         setState(() => _addressResults = const []);
-        appSnack(context, 'لم يُعثر على موقع. جرّب مدينة، حي، أو دولة.');
+        appSnack(context, AppLocalizations.of(context).locSearchNotFound);
         return;
       }
       setState(() => _addressResults = results);
     } catch (e) {
       if (mounted) {
         setState(() => _addressResults = const []);
-        appError(context, e, fallback: 'تعذر البحث عن الموقع. حاول مرة أخرى.');
+        appError(
+          context,
+          e,
+          fallback: AppLocalizations.of(context).locSearchFailed,
+        );
       }
     } finally {
       if (mounted) setState(() => _searching = false);
@@ -216,10 +226,11 @@ class _PrayerLocationSettingsPageState
         );
     HapticFeedback.mediumImpact();
     if (mounted) {
+      final l10n = AppLocalizations.of(context);
       setState(() => _addressResults = const []);
       appSnack(
         context,
-        'تم ضبط الموقع: $label • ${prayerMethodShortLabel(smart.method)}',
+        l10n.locSetSnack(label, prayerMethodShortLabel(smart.method, l10n)),
       );
     }
   }
@@ -244,9 +255,10 @@ class _PrayerLocationSettingsPageState
         );
     HapticFeedback.mediumImpact();
     if (mounted) {
+      final l10n = AppLocalizations.of(context);
       appSnack(
         context,
-        'تم ضبط الموقع: ${picked.$2} • ${prayerMethodShortLabel(smart.method)}',
+        l10n.locSetSnack(picked.$2, prayerMethodShortLabel(smart.method, l10n)),
       );
     }
   }
@@ -256,6 +268,7 @@ class _PrayerLocationSettingsPageState
     final settings =
         ref.watch(settingsProvider).valueOrNull ?? AppSettings.defaults;
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isManual = settings.prayerLocationMode == PrayerLocationMode.manual;
 
     return Directionality(
@@ -267,15 +280,16 @@ class _PrayerLocationSettingsPageState
           ),
           slivers: [
             FrostedSettingsSliverAppBar(
-              title: AppLocalizations.of(context).settingsPrayerLocationTitle,
+              title: l10n.settingsPrayerLocationTitle,
             ),
             SliverToBoxAdapter(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const SettingsSectionHeader(
-                    title: 'مصدر الموقع الجغرافي',
-                    padding: EdgeInsetsDirectional.fromSTEB(20, 12, 20, 8),
+                  SettingsSectionHeader(
+                    title: l10n.locSourceHeader,
+                    padding:
+                        const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 8),
                   ),
                   SettingsGroupCard(
                     dividerIndent: 16,
@@ -286,15 +300,15 @@ class _PrayerLocationSettingsPageState
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             AnimatedSegmentedControl<PrayerLocationMode>(
-                              options: const [
+                              options: [
                                 SegmentOption(
                                   value: PrayerLocationMode.automatic,
-                                  label: 'تلقائي (GPS)',
+                                  label: l10n.locModeAuto,
                                   icon: Icons.my_location_rounded,
                                 ),
                                 SegmentOption(
                                   value: PrayerLocationMode.manual,
-                                  label: 'تحديد يدوي',
+                                  label: l10n.locModeManual,
                                   icon: Icons.travel_explore_rounded,
                                 ),
                               ],
@@ -307,9 +321,14 @@ class _PrayerLocationSettingsPageState
                               curve: Curves.easeOutCubic,
                               alignment: Alignment.topCenter,
                               child: isManual
-                                  ? _buildManualLocationBody(theme, settings)
+                                  ? _buildManualLocationBody(
+                                      theme,
+                                      l10n,
+                                      settings,
+                                    )
                                   : _buildAutomaticLocationBody(
                                       theme,
+                                      l10n,
                                       settings,
                                     ),
                             ),
@@ -318,22 +337,21 @@ class _PrayerLocationSettingsPageState
                       ),
                     ],
                   ),
-                  const SettingsSectionHeader(
-                      title: 'المذهب الفقهي لصلاة العصر'),
+                  SettingsSectionHeader(title: l10n.locAsrMadhabHeader),
                   SettingsGroupCard(
                     dividerIndent: 16,
                     children: [
                       Padding(
                         padding: const EdgeInsets.all(12),
                         child: AnimatedSegmentedControl<AsrMadhab>(
-                          options: const [
+                          options: [
                             SegmentOption(
                               value: AsrMadhab.shafi,
-                              label: 'الشافعي / الجمهور',
+                              label: l10n.locMadhabShafi,
                             ),
                             SegmentOption(
                               value: AsrMadhab.hanafi,
-                              label: 'الحنفي',
+                              label: l10n.locMadhabHanafi,
                             ),
                           ],
                           selected: settings.asrMadhab,
@@ -348,11 +366,8 @@ class _PrayerLocationSettingsPageState
                       ),
                     ],
                   ),
-                  const SettingsSectionFooter(
-                    text:
-                        'يؤثر المذهب الفقهي على وقت دخول صلاة العصر فقط (يتأخر قليلاً في المذهب الحنفي).',
-                  ),
-                  const SettingsSectionHeader(title: 'طريقة الحساب الفقهي'),
+                  SettingsSectionFooter(text: l10n.locMadhabFooter),
+                  SettingsSectionHeader(title: l10n.locMethodHeader),
                   SettingsGroupCard(
                     dividerIndent: 20,
                     children: PrayerCalculationMethod.values.map((method) {
@@ -376,7 +391,7 @@ class _PrayerLocationSettingsPageState
                             children: [
                               Expanded(
                                 child: Text(
-                                  prayerMethodLabel(method),
+                                  prayerMethodLabel(method, l10n),
                                   style: theme.textTheme.bodyLarge?.copyWith(
                                     fontSize: 15,
                                     fontWeight: selected
@@ -407,10 +422,7 @@ class _PrayerLocationSettingsPageState
                       );
                     }).toList(),
                   ),
-                  const SettingsSectionFooter(
-                    text:
-                        'تختلف طرق الحساب في زوايا الفجر والعشاء المعتمدة في كل بلد.',
-                  ),
+                  SettingsSectionFooter(text: l10n.locMethodFooter),
                   const SizedBox(height: 36),
                 ],
               ),
@@ -421,7 +433,11 @@ class _PrayerLocationSettingsPageState
     );
   }
 
-  Widget _buildAutomaticLocationBody(ThemeData theme, AppSettings settings) {
+  Widget _buildAutomaticLocationBody(
+    ThemeData theme,
+    AppLocalizations l10n,
+    AppSettings settings,
+  ) {
     final cachedGps = PrayerRepositoryImpl.cachedGpsCoordinates();
     return Padding(
       padding: const EdgeInsets.only(top: 12),
@@ -439,15 +455,18 @@ class _PrayerLocationSettingsPageState
               Expanded(
                 child: Text(
                   cachedGps != null
-                      ? 'الإحداثيات الحالية: ${cachedGps.latitude.toStringAsFixed(3)}, ${cachedGps.longitude.toStringAsFixed(3)}'
-                      : 'يتم تحديث المواقيت تلقائياً عند توفر الموقع أو عبر الشبكة.',
+                      ? l10n.locCurrentCoords(
+                          cachedGps.latitude.toStringAsFixed(3),
+                          cachedGps.longitude.toStringAsFixed(3),
+                        )
+                      : l10n.locAutoHint,
                   style: theme.textTheme.bodySmall,
                 ),
               ),
               TextButton.icon(
                 onPressed: () => _refreshAutomaticLocation(settings),
                 icon: const Icon(Icons.refresh_rounded, size: 16),
-                label: const Text('تحديث'),
+                label: Text(l10n.locRefreshBtn),
                 style: TextButton.styleFrom(
                   visualDensity: VisualDensity.compact,
                 ),
@@ -459,7 +478,11 @@ class _PrayerLocationSettingsPageState
     );
   }
 
-  Widget _buildManualLocationBody(ThemeData theme, AppSettings settings) {
+  Widget _buildManualLocationBody(
+    ThemeData theme,
+    AppLocalizations l10n,
+    AppSettings settings,
+  ) {
     final hasManualCoords =
         settings.manualLatitude != null && settings.manualLongitude != null;
     return Column(
@@ -483,7 +506,7 @@ class _PrayerLocationSettingsPageState
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'لم يتم تحديد مدينة بعد — يُستخدم التوقيت الافتراضي مؤقتاً. ابحث عن مدينتك أو اختر من المدن الشائعة.',
+                    l10n.locNoCityWarning,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: Colors.orange.shade800,
                       fontWeight: FontWeight.w600,
@@ -540,7 +563,7 @@ class _PrayerLocationSettingsPageState
           textInputAction: TextInputAction.search,
           onSubmitted: (_) => _runSearch(settings),
           decoration: InputDecoration(
-            hintText: 'ابحث عن مدينة أو حي (مثال: أسيوط، مصر)',
+            hintText: l10n.locSearchHint,
             prefixIcon: const Icon(Icons.search_rounded, size: 20),
             suffixIcon: _searchController.text.isNotEmpty
                 ? IconButton(
@@ -567,7 +590,7 @@ class _PrayerLocationSettingsPageState
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : const Icon(Icons.search_rounded, size: 18),
-                label: Text(_searching ? 'جاري البحث…' : 'بحث'),
+                label: Text(_searching ? l10n.locSearching : l10n.locSearchBtn),
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 11),
                   shape: RoundedRectangleBorder(
@@ -580,7 +603,7 @@ class _PrayerLocationSettingsPageState
             OutlinedButton.icon(
               onPressed: () => _pickFromPopularDialog(settings),
               icon: const Icon(Icons.location_city_rounded, size: 18),
-              label: const Text('مدن شائعة'),
+              label: Text(l10n.locPopularCitiesBtn),
               style: OutlinedButton.styleFrom(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
@@ -594,7 +617,7 @@ class _PrayerLocationSettingsPageState
         if (_addressResults.isNotEmpty) ...[
           const SizedBox(height: 12),
           Text(
-            'اختر النتيجة المناسبة:',
+            l10n.locPickResultLabel,
             style: theme.textTheme.bodySmall?.copyWith(
               fontWeight: FontWeight.w600,
             ),

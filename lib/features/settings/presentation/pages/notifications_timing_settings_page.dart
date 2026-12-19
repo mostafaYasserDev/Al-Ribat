@@ -81,7 +81,7 @@ class _NotificationsTimingSettingsPageState
     if (value && !_isNotificationsSupported) {
       appSnack(
         context,
-        'التنبيهات المحلية مدعومة على أندرويد وiOS وmacOS فقط.',
+        AppLocalizations.of(context).notifPlatformUnsupported,
       );
       return;
     }
@@ -93,7 +93,7 @@ class _NotificationsTimingSettingsPageState
         if (mounted) {
           appSnack(
             context,
-            'يرجى منح إذن الإشعارات من إعدادات النظام لتفعيل التنبيهات.',
+            AppLocalizations.of(context).notifPermissionNeeded,
           );
         }
         return;
@@ -110,6 +110,7 @@ class _NotificationsTimingSettingsPageState
     final settings =
         ref.watch(settingsProvider).valueOrNull ?? AppSettings.defaults;
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final slotMinutes =
         (_slotDurationDraft ?? settings.prayerSlotDurationMinutes.toDouble())
             .round();
@@ -123,25 +124,26 @@ class _NotificationsTimingSettingsPageState
           ),
           slivers: [
             FrostedSettingsSliverAppBar(
-              title: AppLocalizations.of(context).settingsNotificationsTitle,
+              title: l10n.settingsNotificationsTitle,
             ),
             SliverToBoxAdapter(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const SettingsSectionHeader(
-                    title: 'التنبيهات',
-                    padding: EdgeInsetsDirectional.fromSTEB(20, 12, 20, 8),
+                  SettingsSectionHeader(
+                    title: l10n.notifSectionTitle,
+                    padding:
+                        const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 8),
                   ),
                   SettingsGroupCard(
                     children: [
                       SettingsSwitchTile(
                         icon: Icons.notifications_active_rounded,
                         iconColor: const Color(0xFFFF3B30),
-                        title: 'تفعيل الإشعارات',
+                        title: l10n.notifEnableTitle,
                         subtitle: _isNotificationsSupported
-                            ? 'تنبيهات الأذان والأنشطة المرتبطة بالصلاة'
-                            : 'متاح على أجهزة أندرويد وiOS وmacOS',
+                            ? l10n.notifEnableSubSupported
+                            : l10n.notifEnableSubUnsupported,
                         value: settings.notificationsEnabled,
                         onChanged: (value) =>
                             _onNotificationsToggled(settings, value),
@@ -149,8 +151,8 @@ class _NotificationsTimingSettingsPageState
                       SettingsSwitchTile(
                         icon: Icons.task_alt_rounded,
                         iconColor: const Color(0xFF34C759),
-                        title: 'تنبيهات مرحلة بعد الصلاة',
-                        subtitle: 'تذكير باختيار نشاطك بعد انتهاء وقت الصلاة',
+                        title: l10n.notifPhasePromptsTitle,
+                        subtitle: l10n.notifPhasePromptsSub,
                         value: settings.phasePromptsEnabled,
                         onChanged: (value) async {
                           await ref
@@ -164,14 +166,14 @@ class _NotificationsTimingSettingsPageState
                         SettingsNavTile(
                           icon: Icons.alarm_on_rounded,
                           iconColor: const Color(0xFFFF9500),
-                          title: 'إذن التنبيه في الوقت المحدد',
-                          subtitle: 'لضمان وصول تنبيهات الأذان بدقة في أندرويد',
+                          title: l10n.notifExactAlarmTitle,
+                          subtitle: l10n.notifExactAlarmSub,
                           trailingWidget: _exactAlarmGranted == null
                               ? null
                               : SettingsStatusPill(
                                   label: _exactAlarmGranted!
-                                      ? 'ممنوح'
-                                      : 'يحتاج تفعيل',
+                                      ? l10n.notifGranted
+                                      : l10n.notifNeedsEnable,
                                   color: _exactAlarmGranted!
                                       ? const Color(0xFF34C759)
                                       : const Color(0xFFFF9500),
@@ -184,13 +186,14 @@ class _NotificationsTimingSettingsPageState
                         SettingsNavTile(
                           icon: Icons.battery_saver_rounded,
                           iconColor: const Color(0xFF007AFF),
-                          title: 'استثناء تحسين البطارية',
-                          subtitle: 'يمنع النظام من إيقاف التنبيهات في الخلفية',
+                          title: l10n.notifBatteryTitle,
+                          subtitle: l10n.notifBatterySub,
                           trailingWidget: _batteryIgnored == null
                               ? null
                               : SettingsStatusPill(
-                                  label:
-                                      _batteryIgnored! ? 'مفعّل' : 'غير مفعّل',
+                                  label: _batteryIgnored!
+                                      ? l10n.notifEnabled
+                                      : l10n.notifDisabled,
                                   color: _batteryIgnored!
                                       ? const Color(0xFF34C759)
                                       : const Color(0xFFFF9500),
@@ -204,14 +207,14 @@ class _NotificationsTimingSettingsPageState
                       ],
                     ],
                   ),
-                  const SettingsSectionHeader(title: 'الاستعداد قبل الصلاة'),
+                  SettingsSectionHeader(title: l10n.notifPrepHeader),
                   SettingsGroupCard(
                     children: [
                       SettingsSwitchTile(
                         icon: Icons.self_improvement_rounded,
                         iconColor: const Color(0xFF5856D6),
-                        title: 'وضع الهدوء قبل الصلاة',
-                        subtitle: 'إرسال تنبيه للاستعداد الذهني قبل دخول الوقت',
+                        title: l10n.notifQuietModeTitle,
+                        subtitle: l10n.notifQuietModeSub,
                         value: settings.focusModeEnabled,
                         onChanged: (value) async {
                           await ref
@@ -241,15 +244,16 @@ class _NotificationsTimingSettingsPageState
                                           MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
-                                          'التنبيه قبل الصلاة بـ',
+                                          l10n.notifLeadLabel,
                                           style: theme.textTheme.bodyMedium
                                               ?.copyWith(
                                             fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         SettingsStatusPill(
-                                          label:
-                                              '${settings.focusLeadMinutes} دقيقة',
+                                          label: l10n.notifMinutesValue(
+                                            settings.focusLeadMinutes,
+                                          ),
                                           color: theme.colorScheme.primary,
                                         ),
                                       ],
@@ -299,7 +303,7 @@ class _NotificationsTimingSettingsPageState
                                                 ),
                                                 child: Center(
                                                   child: Text(
-                                                    '$mins د',
+                                                    l10n.notifMinShort(mins),
                                                     style: theme
                                                         .textTheme.bodySmall
                                                         ?.copyWith(
@@ -326,7 +330,7 @@ class _NotificationsTimingSettingsPageState
                       ),
                     ],
                   ),
-                  const SettingsSectionHeader(title: 'نافذة الصلاة'),
+                  SettingsSectionHeader(title: l10n.notifWindowHeader),
                   SettingsGroupCard(
                     children: [
                       Padding(
@@ -343,7 +347,7 @@ class _NotificationsTimingSettingsPageState
                                 const SizedBox(width: 14),
                                 Expanded(
                                   child: Text(
-                                    'المدة الافتراضية للصلاة',
+                                    l10n.notifSlotDurationTitle,
                                     style: theme.textTheme.bodyLarge?.copyWith(
                                       fontWeight: FontWeight.w600,
                                       fontSize: 15.5,
@@ -351,7 +355,7 @@ class _NotificationsTimingSettingsPageState
                                   ),
                                 ),
                                 SettingsStatusPill(
-                                  label: '$slotMinutes دقيقة',
+                                  label: l10n.notifMinutesValue(slotMinutes),
                                   color: theme.colorScheme.primary,
                                 ),
                               ],
@@ -369,7 +373,7 @@ class _NotificationsTimingSettingsPageState
                                 min: 10,
                                 max: 45,
                                 divisions: 35,
-                                label: '$slotMinutes دقيقة',
+                                label: l10n.notifMinutesValue(slotMinutes),
                                 onChanged: (value) {
                                   setState(() => _slotDurationDraft = value);
                                 },
@@ -395,42 +399,31 @@ class _NotificationsTimingSettingsPageState
                       ),
                     ],
                   ),
-                  const SettingsSectionFooter(
-                    text:
-                        'تُستخدم هذه المدة لحساب تنبيهات «بعد الصلاة» للأنشطة المجدولة (الافتراضي ٢٠ دقيقة).',
-                  ),
-                  const SettingsSectionHeader(
-                      title: 'موثوقية التنبيهات في الخلفية'),
+                  SettingsSectionFooter(text: l10n.notifSlotDurationFooter),
+                  SettingsSectionHeader(title: l10n.notifReliabilityHeader),
                   SettingsGroupCard(
                     children: [
                       SettingsNavTile(
                         icon: Icons.battery_saver_rounded,
                         iconColor: const Color(0xFFFF9500),
-                        title: 'استثناء التطبيق من توفير البطارية',
-                        subtitle:
-                            'مهم لأجهزة Xiaomi وHuawei وOppo لضمان وصول تنبيهات الصلاة في وقتها',
+                        title: l10n.notifBatteryExemptTitle,
+                        subtitle: l10n.notifBatteryExemptSub,
                         onTap: () async {
                           if (kIsWeb ||
                               (!Platform.isAndroid && !Platform.isIOS)) {
-                            appSnack(
-                              context,
-                              'إعدادات توفير البطارية متاحة على أجهزة الهاتف (Android / iOS).',
-                            );
+                            appSnack(context, l10n.notifBatteryMobileOnly);
                             return;
                           }
                           try {
                             final opened = await openAppSettings();
                             if (!opened && context.mounted) {
-                              appSnack(
-                                context,
-                                'تعذر فتح إعدادات التطبيق. افتحها يدوياً من إعدادات الجهاز.',
-                              );
+                              appSnack(context, l10n.notifOpenSettingsFailed);
                             }
                           } catch (_) {
                             if (context.mounted) {
                               appSnack(
                                 context,
-                                'تعذر فتح إعدادات التطبيق على هذا الجهاز.',
+                                l10n.notifOpenSettingsUnavailable,
                               );
                             }
                           }

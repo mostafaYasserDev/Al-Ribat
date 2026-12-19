@@ -1832,4 +1832,309 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get tplCatLifestyle => 'طرزِ زندگی';
+
+  @override
+  String get prayerMethodMwl => 'رابطہ عالم اسلامی';
+
+  @override
+  String get prayerMethodEgyptian => 'مصری جنرل اتھارٹی';
+
+  @override
+  String get prayerMethodEgyptianShort => 'مصری';
+
+  @override
+  String get prayerMethodKarachi => 'جامعۃ العلوم الاسلامیہ کراچی';
+
+  @override
+  String get prayerMethodKarachiShort => 'کراچی';
+
+  @override
+  String get prayerMethodUmmAlQura => 'ام القریٰ';
+
+  @override
+  String get prayerMethodDubai => 'دبئی';
+
+  @override
+  String get locGpsDisabled =>
+      'GPS بند ہے۔ اسے چالو کریں یا دستی طریقہ منتخب کریں۔';
+
+  @override
+  String get locDesktopApprox =>
+      'ڈیسک ٹاپ کے لیے اندازاً خودکار مقام فعال ہو گیا۔';
+
+  @override
+  String get locUnavailableUseManual =>
+      'یہاں مقام کی سہولت دستیاب نہیں؛ دستی طریقہ استعمال کریں۔';
+
+  @override
+  String get locPermissionDeniedForever =>
+      'مقام کی اجازت مستقل مسترد ہے۔ ایپ سیٹنگز سے فعال کریں۔';
+
+  @override
+  String get locPermissionDenied => 'مقام کی اجازت نہیں دی گئی۔';
+
+  @override
+  String locUpdatedCoords(Object lat, Object lon) {
+    return 'مقام اپڈیٹ ہو گیا ($lat, $lon)؛ طریقہ و مسلک برقرار۔';
+  }
+
+  @override
+  String get locUpdatedSchedule => 'اوقاتِ نماز اپڈیٹ ہو گئے۔';
+
+  @override
+  String get locSearchNotFound => 'کوئی مقام نہیں ملا۔ شہر یا ملک آزمائیں۔';
+
+  @override
+  String get locSearchFailed => 'تلاش ناکام ہو گئی۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String locSetSnack(Object label, Object method) {
+    return 'مقام مقرر: $label • $method';
+  }
+
+  @override
+  String get locSourceHeader => 'جغرافیائی مقام کا ذریعہ';
+
+  @override
+  String get locModeAuto => 'خودکار (GPS)';
+
+  @override
+  String get locModeManual => 'دستی انتخاب';
+
+  @override
+  String get locAsrMadhabHeader => 'نمازِ عصر کا فقہی مسلک';
+
+  @override
+  String get locMadhabShafi => 'شافعی / جمہور';
+
+  @override
+  String get locMadhabHanafi => 'حنفی';
+
+  @override
+  String get locMadhabFooter =>
+      'صرف عصر کے وقت پر اثر انداز ہوتا ہے (حنفی مسلک میں قدرے مؤخر)۔';
+
+  @override
+  String get locMethodHeader => 'حساب کا طریقہ';
+
+  @override
+  String get locMethodFooter =>
+      'مختلف علاقوں میں فجر و عشاء کے زاویے مختلف ہوتے ہیں۔';
+
+  @override
+  String locCurrentCoords(Object lat, Object lon) {
+    return 'موجودہ نقاط: $lat, $lon';
+  }
+
+  @override
+  String get locAutoHint =>
+      'مقام یا انٹرنیٹ دستیاب ہوتے ہی اوقات خودکار اپڈیٹ ہوتے ہیں۔';
+
+  @override
+  String get locRefreshBtn => 'تازہ کریں';
+
+  @override
+  String get locNoCityWarning =>
+      'ابھی کوئی شہر منتخب نہیں — عارضی وقت استعمال ہو رہا ہے۔ اپنا شہر تلاش کریں۔';
+
+  @override
+  String get locSearchHint => 'شہر یا علاقہ تلاش کریں (مثال: لاہور، پاکستان)';
+
+  @override
+  String get locSearching => 'تلاش جاری…';
+
+  @override
+  String get locSearchBtn => 'تلاش';
+
+  @override
+  String get locPopularCitiesBtn => 'مشہور شہر';
+
+  @override
+  String get locPickResultLabel => 'مناسب نتیجہ منتخب کریں:';
+
+  @override
+  String get notifPlatformUnsupported =>
+      'مقامی اطلاعات صرف Android، iOS اور macOS پر دستیاب ہیں۔';
+
+  @override
+  String get notifPermissionNeeded =>
+      'یاد دہانیوں کے لیے سسٹم سیٹنگز سے اطلاعات کی اجازت دیں۔';
+
+  @override
+  String get notifSectionTitle => 'اطلاعات';
+
+  @override
+  String get notifEnableTitle => 'اطلاعات فعال کریں';
+
+  @override
+  String get notifEnableSubSupported =>
+      'اذان اور نماز سے جڑی سرگرمیوں کی یاد دہانی';
+
+  @override
+  String get notifEnableSubUnsupported => 'Android، iOS اور macOS پر دستیاب';
+
+  @override
+  String get notifPhasePromptsTitle => 'نماز کے بعد کی یاد دہانی';
+
+  @override
+  String get notifPhasePromptsSub =>
+      'نماز کے بعد اگلی سرگرمی چننے کی یاد دہانی';
+
+  @override
+  String get notifExactAlarmTitle => 'درست وقت کے الارم کی اجازت';
+
+  @override
+  String get notifExactAlarmSub => 'Android پر بروقت اذان اطلاعات کے لیے ضروری';
+
+  @override
+  String get notifGranted => 'اجازت ہے';
+
+  @override
+  String get notifNeedsEnable => 'فعال کریں';
+
+  @override
+  String get notifBatteryTitle => 'بیٹری بچت سے استثنا';
+
+  @override
+  String get notifBatterySub => 'پس منظر میں اطلاعات بند ہونے سے بچاتا ہے';
+
+  @override
+  String get notifEnabled => 'فعال';
+
+  @override
+  String get notifDisabled => 'غیر فعال';
+
+  @override
+  String get notifPrepHeader => 'نماز سے قبل تیاری';
+
+  @override
+  String get notifQuietModeTitle => 'نماز سے پہلے پُرسکون موڈ';
+
+  @override
+  String get notifQuietModeSub => 'وقت سے پہلے ذہنی تیاری کی اطلاع بھیجیں';
+
+  @override
+  String get notifLeadLabel => 'نماز سے قبل اطلاع';
+
+  @override
+  String notifMinutesValue(Object n) {
+    return '$n منٹ';
+  }
+
+  @override
+  String notifMinShort(Object n) {
+    return '$n م';
+  }
+
+  @override
+  String get notifWindowHeader => 'نماز کا دورانیہ';
+
+  @override
+  String get notifSlotDurationTitle => 'نماز کا معیاری وقت';
+
+  @override
+  String get notifSlotDurationFooter =>
+      'شیڈول کاموں کی «بعد از نماز» یاد دہانی کے لیے (معیاری 20 منٹ)۔';
+
+  @override
+  String get notifReliabilityHeader => 'پس منظر میں پائیداری';
+
+  @override
+  String get notifBatteryExemptTitle => 'بیٹری سیور سے استثنا دیں';
+
+  @override
+  String get notifBatteryExemptSub =>
+      'Xiaomi، Huawei اور Oppo پر بروقت اطلاع کے لیے اہم';
+
+  @override
+  String get notifBatteryMobileOnly =>
+      'یہ سیٹنگ صرف موبائل (Android / iOS) پر دستیاب ہے۔';
+
+  @override
+  String get notifOpenSettingsFailed =>
+      'سیٹنگز نہ کھل سکیں۔ دستی طور پر کھولیں۔';
+
+  @override
+  String get notifOpenSettingsUnavailable => 'اس ڈیوائس پر سیٹنگز نہ کھل سکیں۔';
+
+  @override
+  String get lockTimeoutImmediate => 'فوری';
+
+  @override
+  String lockTimeoutSec(Object n) {
+    return '$n س';
+  }
+
+  @override
+  String lockTimeoutMin(Object n) {
+    return '$n م';
+  }
+
+  @override
+  String lockTooManyAttempts(Object sec) {
+    return 'بہت زیادہ غلط کوششیں۔ $sec سیکنڈ انتظار کریں۔';
+  }
+
+  @override
+  String get lockWrongCurrentPin => 'موجودہ پن غلط ہے۔';
+
+  @override
+  String get lockEmptyNewPin => 'نیا پن درج کریں یا لاک ہٹائیں۔';
+
+  @override
+  String get lockPinMustBe4Digits => 'پن 4 ہندسوں کا ہونا چاہیے۔';
+
+  @override
+  String get lockPinMismatch => 'دونوں پن ایک جیسے نہیں ہیں۔';
+
+  @override
+  String get lockPinSaved => 'پن محفوظ ہو گیا۔';
+
+  @override
+  String get lockPinRemoved => 'ایپ لاک ختم کر دیا گیا۔';
+
+  @override
+  String get lockCurrentPinLabel => 'موجودہ پن';
+
+  @override
+  String get lockNewPinLabel => 'نیا پن';
+
+  @override
+  String get lockNewPasscodeLabel => 'نیا پاس کوڈ';
+
+  @override
+  String get lockConfirmPinLabel => 'پن کی تصدیق کریں';
+
+  @override
+  String get lockBiometricTitle => 'بایومیٹرک سے کھولیں';
+
+  @override
+  String get lockBiometricSub => 'ایپ کھولتے وقت فوری تصدیق';
+
+  @override
+  String get lockAutoTimeoutLabel => 'خودکار لاک کا دورانیہ';
+
+  @override
+  String get lockUpdatePinBtn => 'پن اپڈیٹ کریں';
+
+  @override
+  String get lockEnablePinBtn => 'لاک فعال کریں';
+
+  @override
+  String get lockRemovePinBtn => 'لاک مستقل ختم کریں';
+
+  @override
+  String get lockManageTitle => 'ایپ لاک کا انتظام';
+
+  @override
+  String get lockSetTitle => 'پاس کوڈ مقرر کریں';
+
+  @override
+  String get lockHeaderSub => 'آپ کی رازداری کے لیے 4 ہندسوں کا پن';
+
+  @override
+  String get lockShowDigits => 'ہندسے دکھائیں';
+
+  @override
+  String get lockHideDigits => 'ہندسے چھپائیں';
 }

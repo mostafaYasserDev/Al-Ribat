@@ -1845,4 +1845,314 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tplCatLifestyle => 'Lifestyle';
+
+  @override
+  String get prayerMethodMwl => 'Muslim World League';
+
+  @override
+  String get prayerMethodEgyptian => 'Egyptian General Authority';
+
+  @override
+  String get prayerMethodEgyptianShort => 'Egyptian';
+
+  @override
+  String get prayerMethodKarachi => 'Univ. of Islamic Sciences, Karachi';
+
+  @override
+  String get prayerMethodKarachiShort => 'Karachi';
+
+  @override
+  String get prayerMethodUmmAlQura => 'Umm Al-Qura';
+
+  @override
+  String get prayerMethodDubai => 'Dubai';
+
+  @override
+  String get locGpsDisabled =>
+      'GPS is turned off. Enable it or switch to manual mode.';
+
+  @override
+  String get locDesktopApprox =>
+      'Approximate automatic desktop location enabled.';
+
+  @override
+  String get locUnavailableUseManual =>
+      'Location service unavailable here; use manual mode.';
+
+  @override
+  String get locPermissionDeniedForever =>
+      'Location permission permanently denied. Open app settings to enable it.';
+
+  @override
+  String get locPermissionDenied => 'Location permission was not granted.';
+
+  @override
+  String locUpdatedCoords(Object lat, Object lon) {
+    return 'Location updated ($lat, $lon); keeping your method and madhab.';
+  }
+
+  @override
+  String get locUpdatedSchedule => 'Prayer schedule refreshed.';
+
+  @override
+  String get locSearchNotFound =>
+      'No location found. Try a city, district, or country.';
+
+  @override
+  String get locSearchFailed => 'Could not search location. Please try again.';
+
+  @override
+  String locSetSnack(Object label, Object method) {
+    return 'Location set: $label • $method';
+  }
+
+  @override
+  String get locSourceHeader => 'Location source';
+
+  @override
+  String get locModeAuto => 'Automatic (GPS)';
+
+  @override
+  String get locModeManual => 'Manual';
+
+  @override
+  String get locAsrMadhabHeader => 'Asr calculation madhab';
+
+  @override
+  String get locMadhabShafi => 'Shafi\'i / Standard';
+
+  @override
+  String get locMadhabHanafi => 'Hanafi';
+
+  @override
+  String get locMadhabFooter =>
+      'Affects Asr prayer time only (slightly later in the Hanafi madhab).';
+
+  @override
+  String get locMethodHeader => 'Calculation method';
+
+  @override
+  String get locMethodFooter =>
+      'Methods differ in the Fajr and Isha twilight angles used in each region.';
+
+  @override
+  String locCurrentCoords(Object lat, Object lon) {
+    return 'Current coordinates: $lat, $lon';
+  }
+
+  @override
+  String get locAutoHint =>
+      'Prayer times update automatically when location or network is available.';
+
+  @override
+  String get locRefreshBtn => 'Refresh';
+
+  @override
+  String get locNoCityWarning =>
+      'No city selected yet — using default temporarily. Search your city or pick a popular one.';
+
+  @override
+  String get locSearchHint => 'Search city or area (e.g. Cairo, Egypt)';
+
+  @override
+  String get locSearching => 'Searching…';
+
+  @override
+  String get locSearchBtn => 'Search';
+
+  @override
+  String get locPopularCitiesBtn => 'Popular cities';
+
+  @override
+  String get locPickResultLabel => 'Choose the right result:';
+
+  @override
+  String get notifPlatformUnsupported =>
+      'Local notifications are supported on Android, iOS, and macOS only.';
+
+  @override
+  String get notifPermissionNeeded =>
+      'Please allow notifications in system settings to enable alerts.';
+
+  @override
+  String get notifSectionTitle => 'Alerts';
+
+  @override
+  String get notifEnableTitle => 'Enable notifications';
+
+  @override
+  String get notifEnableSubSupported =>
+      'Adhan and prayer-linked activity reminders';
+
+  @override
+  String get notifEnableSubUnsupported =>
+      'Available on Android, iOS, and macOS';
+
+  @override
+  String get notifPhasePromptsTitle => 'After-prayer prompts';
+
+  @override
+  String get notifPhasePromptsSub =>
+      'Gentle nudge to pick your activity after prayer';
+
+  @override
+  String get notifExactAlarmTitle => 'Exact alarm permission';
+
+  @override
+  String get notifExactAlarmSub => 'Ensures accurate Adhan alerts on Android';
+
+  @override
+  String get notifGranted => 'Granted';
+
+  @override
+  String get notifNeedsEnable => 'Needs access';
+
+  @override
+  String get notifBatteryTitle => 'Battery optimization exemption';
+
+  @override
+  String get notifBatterySub =>
+      'Stops the system from silencing background alerts';
+
+  @override
+  String get notifEnabled => 'Enabled';
+
+  @override
+  String get notifDisabled => 'Disabled';
+
+  @override
+  String get notifPrepHeader => 'Pre-prayer preparation';
+
+  @override
+  String get notifQuietModeTitle => 'Quiet mode before prayer';
+
+  @override
+  String get notifQuietModeSub =>
+      'Send a calm reminder to prepare mentally before Adhan';
+
+  @override
+  String get notifLeadLabel => 'Remind before prayer by';
+
+  @override
+  String notifMinutesValue(Object n) {
+    return '$n min';
+  }
+
+  @override
+  String notifMinShort(Object n) {
+    return '${n}m';
+  }
+
+  @override
+  String get notifWindowHeader => 'Prayer window';
+
+  @override
+  String get notifSlotDurationTitle => 'Default prayer duration';
+
+  @override
+  String get notifSlotDurationFooter =>
+      'Used to calculate after-prayer reminders for scheduled tasks (default 20 min).';
+
+  @override
+  String get notifReliabilityHeader => 'Background reliability';
+
+  @override
+  String get notifBatteryExemptTitle => 'Exclude app from battery saver';
+
+  @override
+  String get notifBatteryExemptSub =>
+      'Important on Xiaomi, Huawei & Oppo so prayer alerts arrive on time';
+
+  @override
+  String get notifBatteryMobileOnly =>
+      'Battery saver settings are available on mobile (Android / iOS).';
+
+  @override
+  String get notifOpenSettingsFailed =>
+      'Could not open app settings. Open them manually from system settings.';
+
+  @override
+  String get notifOpenSettingsUnavailable =>
+      'Could not open app settings on this device.';
+
+  @override
+  String get lockTimeoutImmediate => 'Immediate';
+
+  @override
+  String lockTimeoutSec(Object n) {
+    return '${n}s';
+  }
+
+  @override
+  String lockTimeoutMin(Object n) {
+    return '${n}m';
+  }
+
+  @override
+  String lockTooManyAttempts(Object sec) {
+    return 'Too many wrong attempts. Wait $sec seconds.';
+  }
+
+  @override
+  String get lockWrongCurrentPin => 'Current PIN is incorrect.';
+
+  @override
+  String get lockEmptyNewPin => 'Enter a new PIN or tap remove lock.';
+
+  @override
+  String get lockPinMustBe4Digits => 'PIN must be 4 digits.';
+
+  @override
+  String get lockPinMismatch => 'PINs do not match.';
+
+  @override
+  String get lockPinSaved => 'PIN saved successfully.';
+
+  @override
+  String get lockPinRemoved => 'App lock removed.';
+
+  @override
+  String get lockCurrentPinLabel => 'Current PIN';
+
+  @override
+  String get lockNewPinLabel => 'New PIN';
+
+  @override
+  String get lockNewPasscodeLabel => 'New passcode';
+
+  @override
+  String get lockConfirmPinLabel => 'Confirm PIN';
+
+  @override
+  String get lockBiometricTitle => 'Unlock with biometrics';
+
+  @override
+  String get lockBiometricSub => 'Quick verification when opening the app';
+
+  @override
+  String get lockAutoTimeoutLabel => 'Auto-lock timeout after leaving';
+
+  @override
+  String get lockUpdatePinBtn => 'Update PIN';
+
+  @override
+  String get lockEnablePinBtn => 'Enable lock';
+
+  @override
+  String get lockRemovePinBtn => 'Remove lock permanently';
+
+  @override
+  String get lockManageTitle => 'Manage app lock';
+
+  @override
+  String get lockSetTitle => 'Set passcode';
+
+  @override
+  String get lockHeaderSub => '4-digit PIN to protect your privacy';
+
+  @override
+  String get lockShowDigits => 'Show digits';
+
+  @override
+  String get lockHideDigits => 'Hide digits';
 }

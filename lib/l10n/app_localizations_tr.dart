@@ -1840,4 +1840,314 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tplCatLifestyle => 'Yaşam tarzı';
+
+  @override
+  String get prayerMethodMwl => 'Dünya İslam Birliği (MWL)';
+
+  @override
+  String get prayerMethodEgyptian => 'Mısır Genel Kurumu';
+
+  @override
+  String get prayerMethodEgyptianShort => 'Mısır';
+
+  @override
+  String get prayerMethodKarachi => 'Karaçi İslam Bilimleri Üniv.';
+
+  @override
+  String get prayerMethodKarachiShort => 'Karaçi';
+
+  @override
+  String get prayerMethodUmmAlQura => 'Ümmü\'l-Kura';
+
+  @override
+  String get prayerMethodDubai => 'Dubai';
+
+  @override
+  String get locGpsDisabled => 'GPS kapalı. Açın veya manuel moda geçin.';
+
+  @override
+  String get locDesktopApprox =>
+      'Masaüstü için yaklaşık otomatik konum açıldı.';
+
+  @override
+  String get locUnavailableUseManual =>
+      'Konum servisi burada yok; manuel modu kullanın.';
+
+  @override
+  String get locPermissionDeniedForever =>
+      'Konum izni kalıcı olarak reddedildi. Uygulama ayarlarından açın.';
+
+  @override
+  String get locPermissionDenied => 'Konum izni verilmedi.';
+
+  @override
+  String locUpdatedCoords(Object lat, Object lon) {
+    return 'Konum güncellendi ($lat, $lon); yöntem ve mezhep korundu.';
+  }
+
+  @override
+  String get locUpdatedSchedule => 'Namaz vakitleri yenilendi.';
+
+  @override
+  String get locSearchNotFound =>
+      'Konum bulunamadı. Şehir, ilçe veya ülke deneyin.';
+
+  @override
+  String get locSearchFailed => 'Konum aranamadı. Tekrar deneyin.';
+
+  @override
+  String locSetSnack(Object label, Object method) {
+    return 'Konum ayarlandı: $label • $method';
+  }
+
+  @override
+  String get locSourceHeader => 'Konum kaynağı';
+
+  @override
+  String get locModeAuto => 'Otomatik (GPS)';
+
+  @override
+  String get locModeManual => 'Manuel';
+
+  @override
+  String get locAsrMadhabHeader => 'İkindi namazı mezhebi';
+
+  @override
+  String get locMadhabShafi => 'Şafii / Standart';
+
+  @override
+  String get locMadhabHanafi => 'Hanefi';
+
+  @override
+  String get locMadhabFooter =>
+      'Sadece ikindi vaktini etkiler (Hanefi mezhebinde biraz daha geç girer).';
+
+  @override
+  String get locMethodHeader => 'Hesaplama yöntemi';
+
+  @override
+  String get locMethodFooter =>
+      'Yöntemler her bölgede kullanılan fecir ve yatsı açılarına göre değişir.';
+
+  @override
+  String locCurrentCoords(Object lat, Object lon) {
+    return 'Mevcut koordinatlar: $lat, $lon';
+  }
+
+  @override
+  String get locAutoHint =>
+      'Konum veya ağ olduğunda vakitler otomatik güncellenir.';
+
+  @override
+  String get locRefreshBtn => 'Yenile';
+
+  @override
+  String get locNoCityWarning =>
+      'Henüz şehir seçilmedi — geçici varsayılan kullanılıyor. Şehrinizi arayın.';
+
+  @override
+  String get locSearchHint => 'Şehir veya semt ara (örn: İstanbul, Türkiye)';
+
+  @override
+  String get locSearching => 'Aranıyor…';
+
+  @override
+  String get locSearchBtn => 'Ara';
+
+  @override
+  String get locPopularCitiesBtn => 'Popüler şehirler';
+
+  @override
+  String get locPickResultLabel => 'Uygun sonucu seç:';
+
+  @override
+  String get notifPlatformUnsupported =>
+      'Yerel bildirimler yalnızca Android, iOS ve macOS\'ta desteklenir.';
+
+  @override
+  String get notifPermissionNeeded =>
+      'Uyarıları açmak için sistem ayarlarından bildirim izni verin.';
+
+  @override
+  String get notifSectionTitle => 'Bildirimler';
+
+  @override
+  String get notifEnableTitle => 'Bildirimleri etkinleştir';
+
+  @override
+  String get notifEnableSubSupported =>
+      'Ezan ve namaza bağlı etkinlik hatırlatmaları';
+
+  @override
+  String get notifEnableSubUnsupported =>
+      'Android, iOS ve macOS\'ta kullanılabilir';
+
+  @override
+  String get notifPhasePromptsTitle => 'Namaz sonrası hatırlatmalar';
+
+  @override
+  String get notifPhasePromptsSub =>
+      'Namazdan sonra etkinliğini seçmen için nazik uyarı';
+
+  @override
+  String get notifExactAlarmTitle => 'Tam zamanlı alarm izni';
+
+  @override
+  String get notifExactAlarmSub =>
+      'Android\'de ezan uyarılarının tam vaktinde gelmesini sağlar';
+
+  @override
+  String get notifGranted => 'Verildi';
+
+  @override
+  String get notifNeedsEnable => 'İzin gerekli';
+
+  @override
+  String get notifBatteryTitle => 'Pil optimizasyonu muafiyeti';
+
+  @override
+  String get notifBatterySub =>
+      'Sistemin arka plan bildirimlerini durdurmasını önler';
+
+  @override
+  String get notifEnabled => 'Açık';
+
+  @override
+  String get notifDisabled => 'Kapalı';
+
+  @override
+  String get notifPrepHeader => 'Namaz öncesi hazırlık';
+
+  @override
+  String get notifQuietModeTitle => 'Namaz öncesi sakin mod';
+
+  @override
+  String get notifQuietModeSub =>
+      'Vakit girmeden zihinsel hazırlık hatırlatması gönder';
+
+  @override
+  String get notifLeadLabel => 'Namazdan önce uyar';
+
+  @override
+  String notifMinutesValue(Object n) {
+    return '$n dk';
+  }
+
+  @override
+  String notifMinShort(Object n) {
+    return '$n dk';
+  }
+
+  @override
+  String get notifWindowHeader => 'Namaz aralığı';
+
+  @override
+  String get notifSlotDurationTitle => 'Varsayılan namaz süresi';
+
+  @override
+  String get notifSlotDurationFooter =>
+      'Planlı görevlerin «namazdan sonra» uyarıları için kullanılır (varsayılan 20 dk).';
+
+  @override
+  String get notifReliabilityHeader => 'Arka plan güvenilirliği';
+
+  @override
+  String get notifBatteryExemptTitle => 'Pil tasarrufundan muaf tut';
+
+  @override
+  String get notifBatteryExemptSub =>
+      'Xiaomi, Huawei ve Oppo\'da vakit uyarılarının gecikmemesi için önemlidir';
+
+  @override
+  String get notifBatteryMobileOnly =>
+      'Pil ayarları mobil cihazlarda (Android / iOS) kullanılabilir.';
+
+  @override
+  String get notifOpenSettingsFailed =>
+      'Uygulama ayarları açılamadı. Cihaz ayarlarından elle açın.';
+
+  @override
+  String get notifOpenSettingsUnavailable =>
+      'Bu cihazda uygulama ayarları açılamadı.';
+
+  @override
+  String get lockTimeoutImmediate => 'Anında';
+
+  @override
+  String lockTimeoutSec(Object n) {
+    return '$n sn';
+  }
+
+  @override
+  String lockTimeoutMin(Object n) {
+    return '$n dk';
+  }
+
+  @override
+  String lockTooManyAttempts(Object sec) {
+    return 'Çok fazla hatalı deneme. $sec saniye bekle.';
+  }
+
+  @override
+  String get lockWrongCurrentPin => 'Mevcut PIN hatalı.';
+
+  @override
+  String get lockEmptyNewPin => 'Yeni PIN gir veya kilidi kaldır.';
+
+  @override
+  String get lockPinMustBe4Digits => 'PIN 4 rakamdan oluşmalıdır.';
+
+  @override
+  String get lockPinMismatch => 'PIN\'ler eşleşmiyor.';
+
+  @override
+  String get lockPinSaved => 'PIN başarıyla kaydedildi.';
+
+  @override
+  String get lockPinRemoved => 'Uygulama kilidi kaldırıldı.';
+
+  @override
+  String get lockCurrentPinLabel => 'Mevcut PIN';
+
+  @override
+  String get lockNewPinLabel => 'Yeni PIN';
+
+  @override
+  String get lockNewPasscodeLabel => 'Yeni şifre';
+
+  @override
+  String get lockConfirmPinLabel => 'PIN\'i onayla';
+
+  @override
+  String get lockBiometricTitle => 'Biyometrik ile aç';
+
+  @override
+  String get lockBiometricSub => 'Uygulamayı açarken hızlı doğrulama';
+
+  @override
+  String get lockAutoTimeoutLabel => 'Çıkıştan sonra otomatik kilit süresi';
+
+  @override
+  String get lockUpdatePinBtn => 'PIN\'i güncelle';
+
+  @override
+  String get lockEnablePinBtn => 'Kilidi etkinleştir';
+
+  @override
+  String get lockRemovePinBtn => 'Kilidi kalıcı kaldır';
+
+  @override
+  String get lockManageTitle => 'Uygulama kilidini yönet';
+
+  @override
+  String get lockSetTitle => 'Şifre belirle';
+
+  @override
+  String get lockHeaderSub => 'Gizliliğin için 4 haneli PIN';
+
+  @override
+  String get lockShowDigits => 'Rakamları göster';
+
+  @override
+  String get lockHideDigits => 'Rakamları gizle';
 }

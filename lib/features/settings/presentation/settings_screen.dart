@@ -68,7 +68,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
     final loc = settings.prayerLocationMode == PrayerLocationMode.manual
         ? (settings.manualLocationLabel ?? l10n.locationManual)
         : l10n.locationAutoGps;
-    return '$loc • ${prayerMethodShortLabel(settings.prayerMethod)}';
+    return '$loc • ${prayerMethodShortLabel(settings.prayerMethod, l10n)}';
   }
 
   @override

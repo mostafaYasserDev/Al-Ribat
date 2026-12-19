@@ -1830,4 +1830,311 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tplCatLifestyle => 'نمط حياة';
+
+  @override
+  String get prayerMethodMwl => 'رابطة العالم الإسلامي';
+
+  @override
+  String get prayerMethodEgyptian => 'الهيئة المصرية العامة للمساحة';
+
+  @override
+  String get prayerMethodEgyptianShort => 'الهيئة المصرية';
+
+  @override
+  String get prayerMethodKarachi => 'جامعة العلوم الإسلامية بكراتشي';
+
+  @override
+  String get prayerMethodKarachiShort => 'كراتشي';
+
+  @override
+  String get prayerMethodUmmAlQura => 'أم القرى';
+
+  @override
+  String get prayerMethodDubai => 'دبي';
+
+  @override
+  String get locGpsDisabled =>
+      'خدمة الموقع (GPS) مغلقة في الجهاز. فعّلها أو اختر الوضع اليدوي.';
+
+  @override
+  String get locDesktopApprox =>
+      'تم تفعيل التحديد التلقائي التقريبي لسطح المكتب.';
+
+  @override
+  String get locUnavailableUseManual =>
+      'خدمة الموقع غير متاحة هنا، استخدم الوضع اليدوي.';
+
+  @override
+  String get locPermissionDeniedForever =>
+      'صلاحية الموقع مرفوضة دائماً. افتح إعدادات التطبيق لتفعيلها.';
+
+  @override
+  String get locPermissionDenied => 'لم يتم منح صلاحية الموقع.';
+
+  @override
+  String locUpdatedCoords(Object lat, Object lon) {
+    return 'تم تحديث الموقع ($lat, $lon) مع الحفاظ على طريقة الحساب والمذهب.';
+  }
+
+  @override
+  String get locUpdatedSchedule => 'تم تحديث جدول المواقيت.';
+
+  @override
+  String get locSearchNotFound => 'لم يُعثر على موقع. جرّب مدينة، حي، أو دولة.';
+
+  @override
+  String get locSearchFailed => 'تعذر البحث عن الموقع. حاول مرة أخرى.';
+
+  @override
+  String locSetSnack(Object label, Object method) {
+    return 'تم ضبط الموقع: $label • $method';
+  }
+
+  @override
+  String get locSourceHeader => 'مصدر الموقع الجغرافي';
+
+  @override
+  String get locModeAuto => 'تلقائي (GPS)';
+
+  @override
+  String get locModeManual => 'تحديد يدوي';
+
+  @override
+  String get locAsrMadhabHeader => 'المذهب الفقهي لصلاة العصر';
+
+  @override
+  String get locMadhabShafi => 'الشافعي / الجمهور';
+
+  @override
+  String get locMadhabHanafi => 'الحنفي';
+
+  @override
+  String get locMadhabFooter =>
+      'يؤثر المذهب الفقهي على وقت دخول صلاة العصر فقط (يتأخر قليلاً في المذهب الحنفي).';
+
+  @override
+  String get locMethodHeader => 'طريقة الحساب الفقهي';
+
+  @override
+  String get locMethodFooter =>
+      'تختلف طرق الحساب في زوايا الفجر والعشاء المعتمدة في كل بلد.';
+
+  @override
+  String locCurrentCoords(Object lat, Object lon) {
+    return 'الإحداثيات الحالية: $lat, $lon';
+  }
+
+  @override
+  String get locAutoHint =>
+      'يتم تحديث المواقيت تلقائياً عند توفر الموقع أو عبر الشبكة.';
+
+  @override
+  String get locRefreshBtn => 'تحديث';
+
+  @override
+  String get locNoCityWarning =>
+      'لم يتم تحديد مدينة بعد — يُستخدم التوقيت الافتراضي مؤقتاً. ابحث عن مدينتك أو اختر من المدن الشائعة.';
+
+  @override
+  String get locSearchHint => 'ابحث عن مدينة أو حي (مثال: أسيوط، مصر)';
+
+  @override
+  String get locSearching => 'جاري البحث…';
+
+  @override
+  String get locSearchBtn => 'بحث';
+
+  @override
+  String get locPopularCitiesBtn => 'مدن شائعة';
+
+  @override
+  String get locPickResultLabel => 'اختر النتيجة المناسبة:';
+
+  @override
+  String get notifPlatformUnsupported =>
+      'التنبيهات المحلية مدعومة على أندرويد وiOS وmacOS فقط.';
+
+  @override
+  String get notifPermissionNeeded =>
+      'يرجى منح إذن الإشعارات من إعدادات النظام لتفعيل التنبيهات.';
+
+  @override
+  String get notifSectionTitle => 'التنبيهات';
+
+  @override
+  String get notifEnableTitle => 'تفعيل الإشعارات';
+
+  @override
+  String get notifEnableSubSupported =>
+      'تنبيهات الأذان والأنشطة المرتبطة بالصلاة';
+
+  @override
+  String get notifEnableSubUnsupported => 'متاح على أجهزة أندرويد وiOS وmacOS';
+
+  @override
+  String get notifPhasePromptsTitle => 'تنبيهات مرحلة بعد الصلاة';
+
+  @override
+  String get notifPhasePromptsSub =>
+      'تذكير باختيار نشاطك بعد انتهاء وقت الصلاة';
+
+  @override
+  String get notifExactAlarmTitle => 'إذن التنبيه في الوقت المحدد';
+
+  @override
+  String get notifExactAlarmSub => 'لضمان وصول تنبيهات الأذان بدقة في أندرويد';
+
+  @override
+  String get notifGranted => 'ممنوح';
+
+  @override
+  String get notifNeedsEnable => 'يحتاج تفعيل';
+
+  @override
+  String get notifBatteryTitle => 'استثناء تحسين البطارية';
+
+  @override
+  String get notifBatterySub => 'يمنع النظام من إيقاف التنبيهات في الخلفية';
+
+  @override
+  String get notifEnabled => 'مفعّل';
+
+  @override
+  String get notifDisabled => 'غير مفعّل';
+
+  @override
+  String get notifPrepHeader => 'الاستعداد قبل الصلاة';
+
+  @override
+  String get notifQuietModeTitle => 'وضع الهدوء قبل الصلاة';
+
+  @override
+  String get notifQuietModeSub => 'إرسال تنبيه للاستعداد الذهني قبل دخول الوقت';
+
+  @override
+  String get notifLeadLabel => 'التنبيه قبل الصلاة بـ';
+
+  @override
+  String notifMinutesValue(Object n) {
+    return '$n دقيقة';
+  }
+
+  @override
+  String notifMinShort(Object n) {
+    return '$n د';
+  }
+
+  @override
+  String get notifWindowHeader => 'نافذة الصلاة';
+
+  @override
+  String get notifSlotDurationTitle => 'المدة الافتراضية للصلاة';
+
+  @override
+  String get notifSlotDurationFooter =>
+      'تُستخدم هذه المدة لحساب تنبيهات «بعد الصلاة» للأنشطة المجدولة (الافتراضي 20 دقيقة).';
+
+  @override
+  String get notifReliabilityHeader => 'موثوقية التنبيهات في الخلفية';
+
+  @override
+  String get notifBatteryExemptTitle => 'استثناء التطبيق من توفير البطارية';
+
+  @override
+  String get notifBatteryExemptSub =>
+      'مهم لأجهزة Xiaomi وHuawei وOppo لضمان وصول تنبيهات الصلاة في وقتها';
+
+  @override
+  String get notifBatteryMobileOnly =>
+      'إعدادات توفير البطارية متاحة على أجهزة الهاتف (Android / iOS).';
+
+  @override
+  String get notifOpenSettingsFailed =>
+      'تعذر فتح إعدادات التطبيق. افتحها يدوياً من إعدادات الجهاز.';
+
+  @override
+  String get notifOpenSettingsUnavailable =>
+      'تعذر فتح إعدادات التطبيق على هذا الجهاز.';
+
+  @override
+  String get lockTimeoutImmediate => 'فوري';
+
+  @override
+  String lockTimeoutSec(Object n) {
+    return '$n ث';
+  }
+
+  @override
+  String lockTimeoutMin(Object n) {
+    return '$n د';
+  }
+
+  @override
+  String lockTooManyAttempts(Object sec) {
+    return 'محاولات كثيرة خاطئة. انتظر $sec ثانية.';
+  }
+
+  @override
+  String get lockWrongCurrentPin => 'الرمز الحالي غير صحيح.';
+
+  @override
+  String get lockEmptyNewPin =>
+      'يرجى إدخال الرمز الجديد أو الضغط على إلغاء القفل.';
+
+  @override
+  String get lockPinMustBe4Digits => 'يجب أن يتكون الرمز من 4 أرقام.';
+
+  @override
+  String get lockPinMismatch => 'الرمزان غير متطابقين.';
+
+  @override
+  String get lockPinSaved => 'تم حفظ رمز المرور بنجاح.';
+
+  @override
+  String get lockPinRemoved => 'تم إلغاء قفل التطبيق بنجاح.';
+
+  @override
+  String get lockCurrentPinLabel => 'الرمز الحالي';
+
+  @override
+  String get lockNewPinLabel => 'الرمز الجديد';
+
+  @override
+  String get lockNewPasscodeLabel => 'رمز المرور الجديد';
+
+  @override
+  String get lockConfirmPinLabel => 'تأكيد الرمز';
+
+  @override
+  String get lockBiometricTitle => 'فتح القفل بالبصمة / الوجه';
+
+  @override
+  String get lockBiometricSub => 'تحقق سريع عند فتح التطبيق';
+
+  @override
+  String get lockAutoTimeoutLabel => 'مهلة القفل التلقائي بعد الخروج';
+
+  @override
+  String get lockUpdatePinBtn => 'تحديث الرمز';
+
+  @override
+  String get lockEnablePinBtn => 'تفعيل القفل';
+
+  @override
+  String get lockRemovePinBtn => 'إلغاء القفل نهائياً';
+
+  @override
+  String get lockManageTitle => 'إدارة قفل التطبيق';
+
+  @override
+  String get lockSetTitle => 'تعيين رمز مرور';
+
+  @override
+  String get lockHeaderSub => 'رمز من 4 أرقام لحماية خصوصيتك';
+
+  @override
+  String get lockShowDigits => 'إظهار الأرقام';
+
+  @override
+  String get lockHideDigits => 'إخفاء الأرقام';
 }

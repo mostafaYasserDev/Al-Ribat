@@ -1850,4 +1850,316 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tplCatLifestyle => 'Mode de vie';
+
+  @override
+  String get prayerMethodMwl => 'Ligue Islamique Mondiale';
+
+  @override
+  String get prayerMethodEgyptian => 'Autorité Générale Égyptienne';
+
+  @override
+  String get prayerMethodEgyptianShort => 'Égyptienne';
+
+  @override
+  String get prayerMethodKarachi => 'Univ. de Karachi';
+
+  @override
+  String get prayerMethodKarachiShort => 'Karachi';
+
+  @override
+  String get prayerMethodUmmAlQura => 'Umm Al-Qura';
+
+  @override
+  String get prayerMethodDubai => 'Dubaï';
+
+  @override
+  String get locGpsDisabled =>
+      'Le GPS est désactivé. Active-le ou passe en mode manuel.';
+
+  @override
+  String get locDesktopApprox =>
+      'Position automatique approximative activée sur ordinateur.';
+
+  @override
+  String get locUnavailableUseManual =>
+      'Service de localisation indisponible ; utilise le mode manuel.';
+
+  @override
+  String get locPermissionDeniedForever =>
+      'Permission refusée définitivement. Active-la dans les réglages.';
+
+  @override
+  String get locPermissionDenied => 'Permission de localisation refusée.';
+
+  @override
+  String locUpdatedCoords(Object lat, Object lon) {
+    return 'Position mise à jour ($lat, $lon) ; méthode et école conservées.';
+  }
+
+  @override
+  String get locUpdatedSchedule => 'Horaires de prière actualisés.';
+
+  @override
+  String get locSearchNotFound =>
+      'Lieu introuvable. Essaie une ville, un quartier ou un pays.';
+
+  @override
+  String get locSearchFailed => 'Recherche impossible. Réessaie.';
+
+  @override
+  String locSetSnack(Object label, Object method) {
+    return 'Lieu défini : $label • $method';
+  }
+
+  @override
+  String get locSourceHeader => 'Source de localisation';
+
+  @override
+  String get locModeAuto => 'Automatique (GPS)';
+
+  @override
+  String get locModeManual => 'Manuel';
+
+  @override
+  String get locAsrMadhabHeader => 'École juridique pour l\'Asr';
+
+  @override
+  String get locMadhabShafi => 'Chafiite / Standard';
+
+  @override
+  String get locMadhabHanafi => 'Hanafite';
+
+  @override
+  String get locMadhabFooter =>
+      'Affecte uniquement l\'heure de l\'Asr (légèrement plus tardive chez les Hanafites).';
+
+  @override
+  String get locMethodHeader => 'Méthode de calcul';
+
+  @override
+  String get locMethodFooter =>
+      'Les méthodes varient selon les angles du Fajr et de l\'Isha par région.';
+
+  @override
+  String locCurrentCoords(Object lat, Object lon) {
+    return 'Coordonnées : $lat, $lon';
+  }
+
+  @override
+  String get locAutoHint =>
+      'Les horaires s\'actualisent automatiquement dès que possible.';
+
+  @override
+  String get locRefreshBtn => 'Actualiser';
+
+  @override
+  String get locNoCityWarning =>
+      'Aucune ville choisie — horaire par défaut temporaire. Recherche ta ville.';
+
+  @override
+  String get locSearchHint => 'Rechercher une ville (ex. : Paris, France)';
+
+  @override
+  String get locSearching => 'Recherche…';
+
+  @override
+  String get locSearchBtn => 'Rechercher';
+
+  @override
+  String get locPopularCitiesBtn => 'Villes populaires';
+
+  @override
+  String get locPickResultLabel => 'Choisis le bon résultat :';
+
+  @override
+  String get notifPlatformUnsupported =>
+      'Les notifications locales sont disponibles sur Android, iOS et macOS.';
+
+  @override
+  String get notifPermissionNeeded =>
+      'Autorise les notifications dans les réglages système.';
+
+  @override
+  String get notifSectionTitle => 'Alertes';
+
+  @override
+  String get notifEnableTitle => 'Activer les notifications';
+
+  @override
+  String get notifEnableSubSupported =>
+      'Rappels d\'Adhan et d\'activités liées à la prière';
+
+  @override
+  String get notifEnableSubUnsupported =>
+      'Disponible sur Android, iOS et macOS';
+
+  @override
+  String get notifPhasePromptsTitle => 'Rappels après la prière';
+
+  @override
+  String get notifPhasePromptsSub =>
+      'Invite douce à choisir ton activité après la prière';
+
+  @override
+  String get notifExactAlarmTitle => 'Alarme exacte';
+
+  @override
+  String get notifExactAlarmSub =>
+      'Garantit des alertes d\'Adhan précises sur Android';
+
+  @override
+  String get notifGranted => 'Accordé';
+
+  @override
+  String get notifNeedsEnable => 'À activer';
+
+  @override
+  String get notifBatteryTitle => 'Exemption batterie';
+
+  @override
+  String get notifBatterySub =>
+      'Empêche le système de bloquer les alertes en arrière-plan';
+
+  @override
+  String get notifEnabled => 'Activé';
+
+  @override
+  String get notifDisabled => 'Désactivé';
+
+  @override
+  String get notifPrepHeader => 'Préparation avant la prière';
+
+  @override
+  String get notifQuietModeTitle => 'Mode calme avant la prière';
+
+  @override
+  String get notifQuietModeSub =>
+      'Envoie un rappel serein avant l\'entrée de l\'heure';
+
+  @override
+  String get notifLeadLabel => 'Rappeler avant la prière';
+
+  @override
+  String notifMinutesValue(Object n) {
+    return '$n min';
+  }
+
+  @override
+  String notifMinShort(Object n) {
+    return '${n}m';
+  }
+
+  @override
+  String get notifWindowHeader => 'Fenêtre de prière';
+
+  @override
+  String get notifSlotDurationTitle => 'Durée par défaut';
+
+  @override
+  String get notifSlotDurationFooter =>
+      'Sert à calculer les rappels « après la prière » (20 min par défaut).';
+
+  @override
+  String get notifReliabilityHeader => 'Fiabilité en arrière-plan';
+
+  @override
+  String get notifBatteryExemptTitle => 'Exclure de l\'économie d\'énergie';
+
+  @override
+  String get notifBatteryExemptSub =>
+      'Important sur Xiaomi, Huawei & Oppo pour recevoir les alertes à l\'heure';
+
+  @override
+  String get notifBatteryMobileOnly =>
+      'Réglage disponible sur mobile (Android / iOS).';
+
+  @override
+  String get notifOpenSettingsFailed =>
+      'Impossible d\'ouvrir les réglages. Ouvre-les manuellement.';
+
+  @override
+  String get notifOpenSettingsUnavailable =>
+      'Impossible d\'ouvrir les réglages sur cet appareil.';
+
+  @override
+  String get lockTimeoutImmediate => 'Immédiat';
+
+  @override
+  String lockTimeoutSec(Object n) {
+    return '${n}s';
+  }
+
+  @override
+  String lockTimeoutMin(Object n) {
+    return '${n}m';
+  }
+
+  @override
+  String lockTooManyAttempts(Object sec) {
+    return 'Trop de tentatives erronées. Patiente $sec secondes.';
+  }
+
+  @override
+  String get lockWrongCurrentPin => 'Code actuel incorrect.';
+
+  @override
+  String get lockEmptyNewPin =>
+      'Saisis un nouveau code ou désactive le verrouillage.';
+
+  @override
+  String get lockPinMustBe4Digits => 'Le code doit comporter 4 chiffres.';
+
+  @override
+  String get lockPinMismatch => 'Les codes ne correspondent pas.';
+
+  @override
+  String get lockPinSaved => 'Code enregistré.';
+
+  @override
+  String get lockPinRemoved => 'Verrouillage supprimé.';
+
+  @override
+  String get lockCurrentPinLabel => 'Code actuel';
+
+  @override
+  String get lockNewPinLabel => 'Nouveau code';
+
+  @override
+  String get lockNewPasscodeLabel => 'Nouveau code secret';
+
+  @override
+  String get lockConfirmPinLabel => 'Confirmer le code';
+
+  @override
+  String get lockBiometricTitle => 'Déverrouillage biométrique';
+
+  @override
+  String get lockBiometricSub => 'Vérification rapide à l\'ouverture';
+
+  @override
+  String get lockAutoTimeoutLabel => 'Délai de verrouillage auto';
+
+  @override
+  String get lockUpdatePinBtn => 'Mettre à jour';
+
+  @override
+  String get lockEnablePinBtn => 'Activer le verrouillage';
+
+  @override
+  String get lockRemovePinBtn => 'Supprimer le verrouillage';
+
+  @override
+  String get lockManageTitle => 'Gérer le verrouillage';
+
+  @override
+  String get lockSetTitle => 'Définir un code';
+
+  @override
+  String get lockHeaderSub => 'Code à 4 chiffres pour ta confidentialité';
+
+  @override
+  String get lockShowDigits => 'Afficher';
+
+  @override
+  String get lockHideDigits => 'Masquer';
 }

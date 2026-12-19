@@ -3357,6 +3357,552 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'نمط حياة'**
   String get tplCatLifestyle;
+
+  /// No description provided for @prayerMethodMwl.
+  ///
+  /// In ar, this message translates to:
+  /// **'رابطة العالم الإسلامي'**
+  String get prayerMethodMwl;
+
+  /// No description provided for @prayerMethodEgyptian.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهيئة المصرية العامة للمساحة'**
+  String get prayerMethodEgyptian;
+
+  /// No description provided for @prayerMethodEgyptianShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهيئة المصرية'**
+  String get prayerMethodEgyptianShort;
+
+  /// No description provided for @prayerMethodKarachi.
+  ///
+  /// In ar, this message translates to:
+  /// **'جامعة العلوم الإسلامية بكراتشي'**
+  String get prayerMethodKarachi;
+
+  /// No description provided for @prayerMethodKarachiShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'كراتشي'**
+  String get prayerMethodKarachiShort;
+
+  /// No description provided for @prayerMethodUmmAlQura.
+  ///
+  /// In ar, this message translates to:
+  /// **'أم القرى'**
+  String get prayerMethodUmmAlQura;
+
+  /// No description provided for @prayerMethodDubai.
+  ///
+  /// In ar, this message translates to:
+  /// **'دبي'**
+  String get prayerMethodDubai;
+
+  /// No description provided for @locGpsDisabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمة الموقع (GPS) مغلقة في الجهاز. فعّلها أو اختر الوضع اليدوي.'**
+  String get locGpsDisabled;
+
+  /// No description provided for @locDesktopApprox.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تفعيل التحديد التلقائي التقريبي لسطح المكتب.'**
+  String get locDesktopApprox;
+
+  /// No description provided for @locUnavailableUseManual.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمة الموقع غير متاحة هنا، استخدم الوضع اليدوي.'**
+  String get locUnavailableUseManual;
+
+  /// No description provided for @locPermissionDeniedForever.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلاحية الموقع مرفوضة دائماً. افتح إعدادات التطبيق لتفعيلها.'**
+  String get locPermissionDeniedForever;
+
+  /// No description provided for @locPermissionDenied.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يتم منح صلاحية الموقع.'**
+  String get locPermissionDenied;
+
+  /// No description provided for @locUpdatedCoords.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث الموقع ({lat}, {lon}) مع الحفاظ على طريقة الحساب والمذهب.'**
+  String locUpdatedCoords(Object lat, Object lon);
+
+  /// No description provided for @locUpdatedSchedule.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث جدول المواقيت.'**
+  String get locUpdatedSchedule;
+
+  /// No description provided for @locSearchNotFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُعثر على موقع. جرّب مدينة، حي، أو دولة.'**
+  String get locSearchNotFound;
+
+  /// No description provided for @locSearchFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر البحث عن الموقع. حاول مرة أخرى.'**
+  String get locSearchFailed;
+
+  /// No description provided for @locSetSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم ضبط الموقع: {label} • {method}'**
+  String locSetSnack(Object label, Object method);
+
+  /// No description provided for @locSourceHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصدر الموقع الجغرافي'**
+  String get locSourceHeader;
+
+  /// No description provided for @locModeAuto.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلقائي (GPS)'**
+  String get locModeAuto;
+
+  /// No description provided for @locModeManual.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد يدوي'**
+  String get locModeManual;
+
+  /// No description provided for @locAsrMadhabHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'المذهب الفقهي لصلاة العصر'**
+  String get locAsrMadhabHeader;
+
+  /// No description provided for @locMadhabShafi.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشافعي / الجمهور'**
+  String get locMadhabShafi;
+
+  /// No description provided for @locMadhabHanafi.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحنفي'**
+  String get locMadhabHanafi;
+
+  /// No description provided for @locMadhabFooter.
+  ///
+  /// In ar, this message translates to:
+  /// **'يؤثر المذهب الفقهي على وقت دخول صلاة العصر فقط (يتأخر قليلاً في المذهب الحنفي).'**
+  String get locMadhabFooter;
+
+  /// No description provided for @locMethodHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'طريقة الحساب الفقهي'**
+  String get locMethodHeader;
+
+  /// No description provided for @locMethodFooter.
+  ///
+  /// In ar, this message translates to:
+  /// **'تختلف طرق الحساب في زوايا الفجر والعشاء المعتمدة في كل بلد.'**
+  String get locMethodFooter;
+
+  /// No description provided for @locCurrentCoords.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإحداثيات الحالية: {lat}, {lon}'**
+  String locCurrentCoords(Object lat, Object lon);
+
+  /// No description provided for @locAutoHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتم تحديث المواقيت تلقائياً عند توفر الموقع أو عبر الشبكة.'**
+  String get locAutoHint;
+
+  /// No description provided for @locRefreshBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث'**
+  String get locRefreshBtn;
+
+  /// No description provided for @locNoCityWarning.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يتم تحديد مدينة بعد — يُستخدم التوقيت الافتراضي مؤقتاً. ابحث عن مدينتك أو اختر من المدن الشائعة.'**
+  String get locNoCityWarning;
+
+  /// No description provided for @locSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن مدينة أو حي (مثال: أسيوط، مصر)'**
+  String get locSearchHint;
+
+  /// No description provided for @locSearching.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاري البحث…'**
+  String get locSearching;
+
+  /// No description provided for @locSearchBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحث'**
+  String get locSearchBtn;
+
+  /// No description provided for @locPopularCitiesBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدن شائعة'**
+  String get locPopularCitiesBtn;
+
+  /// No description provided for @locPickResultLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر النتيجة المناسبة:'**
+  String get locPickResultLabel;
+
+  /// No description provided for @notifPlatformUnsupported.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنبيهات المحلية مدعومة على أندرويد وiOS وmacOS فقط.'**
+  String get notifPlatformUnsupported;
+
+  /// No description provided for @notifPermissionNeeded.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى منح إذن الإشعارات من إعدادات النظام لتفعيل التنبيهات.'**
+  String get notifPermissionNeeded;
+
+  /// No description provided for @notifSectionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنبيهات'**
+  String get notifSectionTitle;
+
+  /// No description provided for @notifEnableTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفعيل الإشعارات'**
+  String get notifEnableTitle;
+
+  /// No description provided for @notifEnableSubSupported.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيهات الأذان والأنشطة المرتبطة بالصلاة'**
+  String get notifEnableSubSupported;
+
+  /// No description provided for @notifEnableSubUnsupported.
+  ///
+  /// In ar, this message translates to:
+  /// **'متاح على أجهزة أندرويد وiOS وmacOS'**
+  String get notifEnableSubUnsupported;
+
+  /// No description provided for @notifPhasePromptsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيهات مرحلة بعد الصلاة'**
+  String get notifPhasePromptsTitle;
+
+  /// No description provided for @notifPhasePromptsSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير باختيار نشاطك بعد انتهاء وقت الصلاة'**
+  String get notifPhasePromptsSub;
+
+  /// No description provided for @notifExactAlarmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إذن التنبيه في الوقت المحدد'**
+  String get notifExactAlarmTitle;
+
+  /// No description provided for @notifExactAlarmSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'لضمان وصول تنبيهات الأذان بدقة في أندرويد'**
+  String get notifExactAlarmSub;
+
+  /// No description provided for @notifGranted.
+  ///
+  /// In ar, this message translates to:
+  /// **'ممنوح'**
+  String get notifGranted;
+
+  /// No description provided for @notifNeedsEnable.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتاج تفعيل'**
+  String get notifNeedsEnable;
+
+  /// No description provided for @notifBatteryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'استثناء تحسين البطارية'**
+  String get notifBatteryTitle;
+
+  /// No description provided for @notifBatterySub.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمنع النظام من إيقاف التنبيهات في الخلفية'**
+  String get notifBatterySub;
+
+  /// No description provided for @notifEnabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفعّل'**
+  String get notifEnabled;
+
+  /// No description provided for @notifDisabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مفعّل'**
+  String get notifDisabled;
+
+  /// No description provided for @notifPrepHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستعداد قبل الصلاة'**
+  String get notifPrepHeader;
+
+  /// No description provided for @notifQuietModeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع الهدوء قبل الصلاة'**
+  String get notifQuietModeTitle;
+
+  /// No description provided for @notifQuietModeSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال تنبيه للاستعداد الذهني قبل دخول الوقت'**
+  String get notifQuietModeSub;
+
+  /// No description provided for @notifLeadLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'التنبيه قبل الصلاة بـ'**
+  String get notifLeadLabel;
+
+  /// No description provided for @notifMinutesValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} دقيقة'**
+  String notifMinutesValue(Object n);
+
+  /// No description provided for @notifMinShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} د'**
+  String notifMinShort(Object n);
+
+  /// No description provided for @notifWindowHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'نافذة الصلاة'**
+  String get notifWindowHeader;
+
+  /// No description provided for @notifSlotDurationTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدة الافتراضية للصلاة'**
+  String get notifSlotDurationTitle;
+
+  /// No description provided for @notifSlotDurationFooter.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُستخدم هذه المدة لحساب تنبيهات «بعد الصلاة» للأنشطة المجدولة (الافتراضي 20 دقيقة).'**
+  String get notifSlotDurationFooter;
+
+  /// No description provided for @notifReliabilityHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'موثوقية التنبيهات في الخلفية'**
+  String get notifReliabilityHeader;
+
+  /// No description provided for @notifBatteryExemptTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'استثناء التطبيق من توفير البطارية'**
+  String get notifBatteryExemptTitle;
+
+  /// No description provided for @notifBatteryExemptSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهم لأجهزة Xiaomi وHuawei وOppo لضمان وصول تنبيهات الصلاة في وقتها'**
+  String get notifBatteryExemptSub;
+
+  /// No description provided for @notifBatteryMobileOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات توفير البطارية متاحة على أجهزة الهاتف (Android / iOS).'**
+  String get notifBatteryMobileOnly;
+
+  /// No description provided for @notifOpenSettingsFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر فتح إعدادات التطبيق. افتحها يدوياً من إعدادات الجهاز.'**
+  String get notifOpenSettingsFailed;
+
+  /// No description provided for @notifOpenSettingsUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر فتح إعدادات التطبيق على هذا الجهاز.'**
+  String get notifOpenSettingsUnavailable;
+
+  /// No description provided for @lockTimeoutImmediate.
+  ///
+  /// In ar, this message translates to:
+  /// **'فوري'**
+  String get lockTimeoutImmediate;
+
+  /// No description provided for @lockTimeoutSec.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} ث'**
+  String lockTimeoutSec(Object n);
+
+  /// No description provided for @lockTimeoutMin.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} د'**
+  String lockTimeoutMin(Object n);
+
+  /// No description provided for @lockTooManyAttempts.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاولات كثيرة خاطئة. انتظر {sec} ثانية.'**
+  String lockTooManyAttempts(Object sec);
+
+  /// No description provided for @lockWrongCurrentPin.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز الحالي غير صحيح.'**
+  String get lockWrongCurrentPin;
+
+  /// No description provided for @lockEmptyNewPin.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى إدخال الرمز الجديد أو الضغط على إلغاء القفل.'**
+  String get lockEmptyNewPin;
+
+  /// No description provided for @lockPinMustBe4Digits.
+  ///
+  /// In ar, this message translates to:
+  /// **'يجب أن يتكون الرمز من 4 أرقام.'**
+  String get lockPinMustBe4Digits;
+
+  /// No description provided for @lockPinMismatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمزان غير متطابقين.'**
+  String get lockPinMismatch;
+
+  /// No description provided for @lockPinSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ رمز المرور بنجاح.'**
+  String get lockPinSaved;
+
+  /// No description provided for @lockPinRemoved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء قفل التطبيق بنجاح.'**
+  String get lockPinRemoved;
+
+  /// No description provided for @lockCurrentPinLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز الحالي'**
+  String get lockCurrentPinLabel;
+
+  /// No description provided for @lockNewPinLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز الجديد'**
+  String get lockNewPinLabel;
+
+  /// No description provided for @lockNewPasscodeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز المرور الجديد'**
+  String get lockNewPasscodeLabel;
+
+  /// No description provided for @lockConfirmPinLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الرمز'**
+  String get lockConfirmPinLabel;
+
+  /// No description provided for @lockBiometricTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح القفل بالبصمة / الوجه'**
+  String get lockBiometricTitle;
+
+  /// No description provided for @lockBiometricSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحقق سريع عند فتح التطبيق'**
+  String get lockBiometricSub;
+
+  /// No description provided for @lockAutoTimeoutLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهلة القفل التلقائي بعد الخروج'**
+  String get lockAutoTimeoutLabel;
+
+  /// No description provided for @lockUpdatePinBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث الرمز'**
+  String get lockUpdatePinBtn;
+
+  /// No description provided for @lockEnablePinBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفعيل القفل'**
+  String get lockEnablePinBtn;
+
+  /// No description provided for @lockRemovePinBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء القفل نهائياً'**
+  String get lockRemovePinBtn;
+
+  /// No description provided for @lockManageTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة قفل التطبيق'**
+  String get lockManageTitle;
+
+  /// No description provided for @lockSetTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعيين رمز مرور'**
+  String get lockSetTitle;
+
+  /// No description provided for @lockHeaderSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز من 4 أرقام لحماية خصوصيتك'**
+  String get lockHeaderSub;
+
+  /// No description provided for @lockShowDigits.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار الأرقام'**
+  String get lockShowDigits;
+
+  /// No description provided for @lockHideDigits.
+  ///
+  /// In ar, this message translates to:
+  /// **'إخفاء الأرقام'**
+  String get lockHideDigits;
 }
 
 class _AppLocalizationsDelegate
