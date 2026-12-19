@@ -65,7 +65,9 @@ Zero analyzer errors or warnings allowed. All tests must pass before completing 
 
 ### Localization Workflow (Single Source of Truth = `app_ar.arb`)
 - Never hardcode user-facing Arabic strings in `lib/`.
-- When adding or changing UI copy, add the key to `lib/l10n/app_ar.arb` first, then run `python3 tool/l10n_sync.py --export-missing /tmp/missing.json`, translate naturally across all 5 target locales (`en`, `id`, `tr`, `fr`, `ur`) respecting Islamic terminology (never literal machine translation), and import via `python3 tool/l10n_sync.py --import-json /tmp/translated.json` (which runs `flutter gen-l10n`).
+- When adding or changing UI copy, add/edit the key in `lib/l10n/app_ar.arb` first, then run `python3 tool/l10n_sync.py --export-missing /tmp/missing.json` (catches both **missing** and **stale** keys whose Arabic text changed via `lib/l10n/.l10n_hashes.json`), translate naturally across all 5 target locales (`en`, `id`, `tr`, `fr`, `ur`) respecting Islamic terminology (never literal machine translation), and import via `python3 tool/l10n_sync.py --import-json /tmp/translated.json` (which updates hashes and runs `flutter gen-l10n`).
+- When deleting keys from `app_ar.arb`, run `python3 tool/l10n_sync.py --prune` to remove orphaned keys from the other 5 locales.
+- Local git pre-commit hook: `cp tool/git_hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit`.
 - For code without `BuildContext` (services, notifications, `AppFailure`), use `ActiveL10n.current`.
 - Verify `python3 tool/l10n_audit.py` reports `ARB parity: OK (6 locales synchronized)` before committing.
 

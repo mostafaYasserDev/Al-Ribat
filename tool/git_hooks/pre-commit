@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+python3 tool/l10n_sync.py
+python3 tool/l10n_audit.py --strict
