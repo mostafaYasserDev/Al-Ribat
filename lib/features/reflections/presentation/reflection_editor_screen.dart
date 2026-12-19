@@ -124,10 +124,9 @@ class _ReflectionEditorScreenState
 
   void _applyStarterPrompt(String prompt) {
     HapticFeedback.selectionClick();
-    final updated = '$prompt\n';
-    _bodyController.value = TextEditingValue(
-      text: updated,
-      selection: TextSelection.collapsed(offset: updated.length),
+    _titleController.value = TextEditingValue(
+      text: prompt,
+      selection: TextSelection.collapsed(offset: prompt.length),
     );
     _bodyFocusNode.requestFocus();
   }
@@ -340,8 +339,9 @@ class _ReflectionEditorScreenState
             DateFormat('EEE d MMM', localeCode).format(DateTime.now()),
           ].join(' · ');
 
-    final showStarterPrompts =
-        existing == null && _bodyController.text.trim().isEmpty;
+    final showStarterPrompts = existing == null &&
+        _titleController.text.trim().isEmpty &&
+        _bodyController.text.trim().isEmpty;
 
     final starterPrompts = [
       l10n.reflectionStarterPrompt1,
