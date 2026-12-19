@@ -2256,4 +2256,300 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get aboutTermsBody =>
       '1. Kabul\nAl-Ribat uygulamasını kullanarak bu koşulları kabul etmiş olursunuz.\n\n2. Adil kullanım\nUygulama kişisel ve ticari olmayan kullanım içindir.\n\n3. Sorumluluk\nUygulama \"olduğu gibi\" sunulur; bölgeler arası küçük hesaplama farklarından geliştiriciler sorumlu tutulamaz.\n\n4. Fikri mülkiyet\nTüm tasarım hakları Al-Ribat geliştiricilerine aittir.\n\n5. Destek\nHer türlü soru için uygulama içindeki geri bildirim formunu kullanabilirsiniz.';
+
+  @override
+  String get syncRestoreModeSub =>
+      'Mevcut verilerle nasıl işlem yapılacağını seç:';
+
+  @override
+  String get syncMergeTitle => 'Mevcut verilerle birleştir';
+
+  @override
+  String get syncMergeSub => 'Verilerini korur ve dosya içeriğini ekler';
+
+  @override
+  String get syncReplaceTitle => 'Mevcut verileri değiştir';
+
+  @override
+  String get syncReplaceSub =>
+      'Mevcut verileri siler ve yalnızca dosyayı yükler';
+
+  @override
+  String get syncSignInOk => 'Başarıyla giriş yapıldı.';
+
+  @override
+  String get syncCloudRestoreTitle => 'Google Drive\'dan geri yükle';
+
+  @override
+  String get syncCloudMergedOk => 'Bulut yedeği başarıyla birleştirildi.';
+
+  @override
+  String get syncCloudRestoredOk => 'Buluttan başarıyla geri yüklendi.';
+
+  @override
+  String syncGcalOk(Object count) {
+    return '$count etkinlik Google Takvim\'e senkronize edildi.';
+  }
+
+  @override
+  String get syncGcalErr => 'Google Takvim ile senkronize edilemedi.';
+
+  @override
+  String get syncIcsOk => 'Takvim dosyası (.ics) hazır.';
+
+  @override
+  String get syncIcsErr => 'Takvim dosyası dışa aktarılamadı.';
+
+  @override
+  String get syncImportTitle => 'Yedek içe aktar';
+
+  @override
+  String get syncImportMergedOk => 'İçe aktarılan veriler birleştirildi.';
+
+  @override
+  String get syncImportReplacedOk => 'Veriler yedekle değiştirildi.';
+
+  @override
+  String get syncImportErr => 'Yedek içe aktarılamadı.';
+
+  @override
+  String get syncShareMobileOk => 'Dosya paylaşıma hazır.';
+
+  @override
+  String get syncShareDesktopOk => 'Dosyanın bir kopyası kaydedildi.';
+
+  @override
+  String get syncShareErr => 'Dosya paylaşılamadı.';
+
+  @override
+  String get syncLocationMenuTitle => 'Otomatik yedek konumu';
+
+  @override
+  String get syncLocationChangeTitle => 'Dosya konumunu değiştir';
+
+  @override
+  String get syncLocationChangeSub => 'Dosya için yeni bir klasör veya yol seç';
+
+  @override
+  String get syncLocationOpenTitle => 'Mevcut klasörü aç';
+
+  @override
+  String get syncLocationOpenSub => 'Dosyayı dosya yöneticisinde göster';
+
+  @override
+  String get syncLocationResetTitle => 'Varsayılan yola dön';
+
+  @override
+  String get syncLocationResetSub => 'Uygulamanın varsayılan klasörünü kullan';
+
+  @override
+  String get syncFolderOpenedOk => 'Klasör açıldı.';
+
+  @override
+  String get syncPathResetOk => 'Varsayılan yol geri yüklendi.';
+
+  @override
+  String get syncPickFileTitle => 'Otomatik yedek konumunu seç';
+
+  @override
+  String get syncPickFolderTitle => 'Otomatik yedek klasörünü seç';
+
+  @override
+  String get syncPathChangedOk => 'Dosya konumu güncellendi ve kaydedildi.';
+
+  @override
+  String get syncPathChangeErr => 'Bu cihazda dosya konumu değiştirilemedi.';
+
+  @override
+  String get syncResetMenuTitle => 'Sıfırlama ve silme';
+
+  @override
+  String get syncResetMenuSub => 'İstediğin sıfırlama kapsamını seç:';
+
+  @override
+  String get syncResetSettingsOnlyTitle => 'Yalnızca ayarları sıfırla';
+
+  @override
+  String get syncResetSettingsOnlySub =>
+      'Verileri silmeden tema, namaz ve bildirimler';
+
+  @override
+  String get syncResetDataOnlyTitle => 'Yalnızca tüm verileri sil';
+
+  @override
+  String get syncResetDataOnlySub =>
+      'Etkinlikler, projeler, tefekkürler, odak ve AI sohbetleri';
+
+  @override
+  String get syncResetFactoryTitle => 'Verileri sil ve ayarları sıfırla';
+
+  @override
+  String get syncResetFactorySub =>
+      'Tam fabrika sıfırlaması (PIN dahil her şeyi siler)';
+
+  @override
+  String get syncResetSettingsDone => 'Ayarlar varsayılana döndürüldü.';
+
+  @override
+  String get syncResetFactoryConfirmTitle => 'Tam fabrika sıfırlaması?';
+
+  @override
+  String get syncResetDataConfirmTitle => 'Tüm veriler silinsin mi?';
+
+  @override
+  String get syncResetFactoryConfirmMsg =>
+      'Tüm etkinlikler, projeler, tefekkürler, odak oturumları, AI sohbetleri, API anahtarı, PIN kilidi ve ayarlar silinecek. Geri alınamaz.';
+
+  @override
+  String get syncResetDataConfirmMsg =>
+      'Ayarların ve PIN kilidin korunarak tüm veriler silinecek. Geri alınamaz.';
+
+  @override
+  String get syncResetFactoryConfirmBtn => 'Fabrika sıfırlamasını onayla';
+
+  @override
+  String get syncResetDataConfirmBtn => 'Verileri silmeyi onayla';
+
+  @override
+  String get syncResetFactoryDone =>
+      'Uygulama tamamen fabrika ayarlarına döndürüldü.';
+
+  @override
+  String get syncResetDataDone => 'Ayarların korunarak tüm veriler silindi.';
+
+  @override
+  String get syncCloudHeader => 'Bulut senkronizasyonu (Google)';
+
+  @override
+  String get syncGoogleAccountFallback => 'Google Hesabı';
+
+  @override
+  String get syncNotConnected => 'Buluta bağlı değil';
+
+  @override
+  String get syncAvailable => 'Senkronizasyon hazır';
+
+  @override
+  String get syncSignInPrompt => 'Güvenli bulut yedeği için giriş yap';
+
+  @override
+  String get syncUnavailableDevice =>
+      'Bu cihazda bulut senkronizasyonu kullanılamıyor. Verilerin yerel olarak saklanır.';
+
+  @override
+  String get syncSignInBtn => 'Google ile giriş yap';
+
+  @override
+  String get syncUploadedOk => 'Yedek Google Drive\'a yüklendi.';
+
+  @override
+  String get syncUploadDriveBtn => 'Drive\'a yükle';
+
+  @override
+  String get syncRestoreBtn => 'Geri yükle';
+
+  @override
+  String get syncSignedOutOk => 'Çıkış yapıldı.';
+
+  @override
+  String get syncSignOutBtn => 'Çıkış yap';
+
+  @override
+  String get syncCalendarHeader => 'Takvim entegrasyonu';
+
+  @override
+  String get syncGcalTileTitle => 'Bugünü Google Takvim\'e aktar';
+
+  @override
+  String get syncGcalTileSubSignedIn =>
+      'Ayrı bir «Al-Ribat — Namaz Vakitleri» takvimi oluşturur';
+
+  @override
+  String get syncGcalTileSubSignedOut => 'Önce Google hesabıyla giriş gerekir';
+
+  @override
+  String get syncGcalSignInFirst =>
+      'Takvim senkronizasyonu için önce Google ile giriş yap.';
+
+  @override
+  String get syncIcsTileTitle => 'Bugünün programını dışa aktar (.ics)';
+
+  @override
+  String get syncIcsTileSub =>
+      'Giriş yapmadan Apple, Outlook ve Google Takvim ile çalışır';
+
+  @override
+  String get syncLocalHeader => 'Yerel yedek (JSON)';
+
+  @override
+  String get syncExportTitle => 'Yedek dışa aktar';
+
+  @override
+  String get syncExportSub =>
+      'Etkinlikleri, tefekkürleri, oturumları ve ayarları kaydet';
+
+  @override
+  String get syncExportOk => 'Yedek kaydedildi.';
+
+  @override
+  String get syncExportErr => 'Yedek hazırlanamadı.';
+
+  @override
+  String get syncImportSub =>
+      'Önceki bir JSON dosyasından birleştir veya değiştir';
+
+  @override
+  String get syncAutoHeader => 'Anlık yerel otomatik yedek';
+
+  @override
+  String get syncAutoFooter =>
+      'Her değişiklikte yerel dosyayı anında güncelleyerek verilerini güvende tutar.';
+
+  @override
+  String get syncManageHeader => 'Ayarları yönet';
+
+  @override
+  String get syncResetTileTitle => 'Ayarları varsayılana döndür';
+
+  @override
+  String get syncResetTileSub =>
+      'Etkinliklerini silmeden varsayılan ayarları geri yükle';
+
+  @override
+  String get syncNeverSaved => 'Henüz kaydedilmedi';
+
+  @override
+  String get syncAutoSwitchTitle => 'Anlık otomatik yedeği aç';
+
+  @override
+  String get syncAutoSwitchSub =>
+      'Her düzenlemede yerel yedek dosyasını anında güncelle';
+
+  @override
+  String syncLastUpdated(Object time) {
+    return 'Son güncelleme: $time';
+  }
+
+  @override
+  String get syncStatusActive => 'Aktif';
+
+  @override
+  String get syncStatusStopped => 'Durduruldu';
+
+  @override
+  String syncSaveErrorPrefix(Object err) {
+    return 'Seçilen yola kaydedilemedi: $err';
+  }
+
+  @override
+  String get syncSaveNowBtn => 'Şimdi kaydet';
+
+  @override
+  String get syncSavedNowOk => 'Yerel dosya şimdi güncellendi.';
+
+  @override
+  String get syncShareBtn => 'Paylaş';
+
+  @override
+  String get syncFileLocationBtn => 'Konum';
 }

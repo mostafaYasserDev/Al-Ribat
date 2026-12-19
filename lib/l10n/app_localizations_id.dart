@@ -2258,4 +2258,301 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get aboutTermsBody =>
       '1. Persetujuan\nDengan menggunakan Al-Ribat, Anda menyetujui ketentuan ini.\n\n2. Penggunaan wajar\nAplikasi ini untuk penggunaan pribadi non-komersial. Mohon tidak melakukan rekayasa balik atau mengganggu aplikasi.\n\n3. Tanggung jawab\nKami berupaya menyajikan jadwal salat seakurat mungkin, namun aplikasi disediakan \"sebagaimana adanya\". Perbedaan kecil perhitungan antar wilayah mungkin terjadi.\n\n4. Hak kekayaan intelektual\nSeluruh hak desain dan gagasan dimiliki pengembang Al-Ribat.\n\n5. Dukungan\nUntuk pertanyaan atau kendala, gunakan formulir masukan di dalam aplikasi.';
+
+  @override
+  String get syncRestoreModeSub => 'Pilih cara menangani data Anda saat ini:';
+
+  @override
+  String get syncMergeTitle => 'Gabungkan dengan data saat ini';
+
+  @override
+  String get syncMergeSub => 'Menyimpan data lama dan menambahkan isi berkas';
+
+  @override
+  String get syncReplaceTitle => 'Ganti data saat ini';
+
+  @override
+  String get syncReplaceSub =>
+      'Menghapus data saat ini dan memulihkan berkas saja';
+
+  @override
+  String get syncSignInOk => 'Berhasil masuk.';
+
+  @override
+  String get syncCloudRestoreTitle => 'Pulihkan dari Google Drive';
+
+  @override
+  String get syncCloudMergedOk => 'Cadangan cloud berhasil digabungkan.';
+
+  @override
+  String get syncCloudRestoredOk => 'Berhasil dipulihkan dari cloud.';
+
+  @override
+  String syncGcalOk(Object count) {
+    return '$count acara disinkronkan ke Google Calendar.';
+  }
+
+  @override
+  String get syncGcalErr => 'Gagal sinkronisasi dengan Google Calendar.';
+
+  @override
+  String get syncIcsOk => 'Berkas kalender (.ics) siap.';
+
+  @override
+  String get syncIcsErr => 'Gagal mengekspor berkas kalender.';
+
+  @override
+  String get syncImportTitle => 'Impor cadangan';
+
+  @override
+  String get syncImportMergedOk => 'Data impor berhasil digabungkan.';
+
+  @override
+  String get syncImportReplacedOk => 'Data berhasil diganti dengan cadangan.';
+
+  @override
+  String get syncImportErr => 'Gagal mengimpor cadangan.';
+
+  @override
+  String get syncShareMobileOk => 'Berkas siap dibagikan.';
+
+  @override
+  String get syncShareDesktopOk => 'Salinan berkas disimpan.';
+
+  @override
+  String get syncShareErr => 'Gagal membagikan berkas.';
+
+  @override
+  String get syncLocationMenuTitle => 'Lokasi berkas otomatis';
+
+  @override
+  String get syncLocationChangeTitle => 'Ubah lokasi berkas';
+
+  @override
+  String get syncLocationChangeSub =>
+      'Pilih folder atau lokasi baru untuk berkas';
+
+  @override
+  String get syncLocationOpenTitle => 'Buka folder saat ini';
+
+  @override
+  String get syncLocationOpenSub => 'Tampilkan berkas di pengelola berkas';
+
+  @override
+  String get syncLocationResetTitle => 'Kembali ke jalur bawaan';
+
+  @override
+  String get syncLocationResetSub => 'Gunakan folder bawaan aplikasi';
+
+  @override
+  String get syncFolderOpenedOk => 'Folder dibuka.';
+
+  @override
+  String get syncPathResetOk => 'Jalur bawaan dipulihkan.';
+
+  @override
+  String get syncPickFileTitle => 'Pilih lokasi simpan otomatis';
+
+  @override
+  String get syncPickFolderTitle => 'Pilih folder simpan otomatis';
+
+  @override
+  String get syncPathChangedOk => 'Lokasi berkas diperbarui dan disimpan.';
+
+  @override
+  String get syncPathChangeErr =>
+      'Gagal mengubah lokasi berkas di perangkat ini.';
+
+  @override
+  String get syncResetMenuTitle => 'Atur ulang & hapus';
+
+  @override
+  String get syncResetMenuSub => 'Pilih cakupan pengaturan ulang:';
+
+  @override
+  String get syncResetSettingsOnlyTitle => 'Atur ulang pengaturan saja';
+
+  @override
+  String get syncResetSettingsOnlySub =>
+      'Tema, salat & notifikasi tanpa menghapus data';
+
+  @override
+  String get syncResetDataOnlyTitle => 'Hapus semua data saja';
+
+  @override
+  String get syncResetDataOnlySub =>
+      'Aktivitas, proyek, refleksi, fokus & chat AI';
+
+  @override
+  String get syncResetFactoryTitle => 'Hapus data & atur ulang semua';
+
+  @override
+  String get syncResetFactorySub => 'Reset pabrik penuh (termasuk kunci PIN)';
+
+  @override
+  String get syncResetSettingsDone => 'Pengaturan dikembalikan ke bawaan.';
+
+  @override
+  String get syncResetFactoryConfirmTitle => 'Reset pabrik penuh?';
+
+  @override
+  String get syncResetDataConfirmTitle => 'Hapus semua data?';
+
+  @override
+  String get syncResetFactoryConfirmMsg =>
+      'Semua aktivitas, proyek, refleksi, sesi fokus, chat AI, kunci API, PIN, dan pengaturan akan dihapus permanen.';
+
+  @override
+  String get syncResetDataConfirmMsg =>
+      'Semua data aktivitas, proyek, refleksi, fokus, dan chat AI akan dihapus sambil mempertahankan pengaturan dan PIN Anda.';
+
+  @override
+  String get syncResetFactoryConfirmBtn => 'Konfirmasi reset pabrik';
+
+  @override
+  String get syncResetDataConfirmBtn => 'Konfirmasi hapus data';
+
+  @override
+  String get syncResetFactoryDone => 'Aplikasi berhasil direset ke awal.';
+
+  @override
+  String get syncResetDataDone =>
+      'Semua data dihapus; pengaturan dipertahankan.';
+
+  @override
+  String get syncCloudHeader => 'Sinkronisasi cloud (Google)';
+
+  @override
+  String get syncGoogleAccountFallback => 'Akun Google';
+
+  @override
+  String get syncNotConnected => 'Belum terhubung ke cloud';
+
+  @override
+  String get syncAvailable => 'Sinkronisasi tersedia';
+
+  @override
+  String get syncSignInPrompt =>
+      'Masuk untuk menyimpan cadangan cloud yang aman';
+
+  @override
+  String get syncUnavailableDevice =>
+      'Sinkronisasi cloud tidak tersedia di perangkat ini. Data tersimpan lokal.';
+
+  @override
+  String get syncSignInBtn => 'Masuk dengan Google';
+
+  @override
+  String get syncUploadedOk => 'Cadangan diunggah ke Google Drive.';
+
+  @override
+  String get syncUploadDriveBtn => 'Unggah ke Drive';
+
+  @override
+  String get syncRestoreBtn => 'Pulihkan';
+
+  @override
+  String get syncSignedOutOk => 'Berhasil keluar.';
+
+  @override
+  String get syncSignOutBtn => 'Keluar';
+
+  @override
+  String get syncCalendarHeader => 'Integrasi kalender';
+
+  @override
+  String get syncGcalTileTitle => 'Sinkronkan jadwal ke Google Calendar';
+
+  @override
+  String get syncGcalTileSubSignedIn =>
+      'Membuat kalender terpisah «Al-Ribat — Waktu Salat»';
+
+  @override
+  String get syncGcalTileSubSignedOut =>
+      'Perlu masuk dengan akun Google terlebih dahulu';
+
+  @override
+  String get syncGcalSignInFirst =>
+      'Silakan masuk dengan Google terlebih dahulu untuk menyinkronkan kalender.';
+
+  @override
+  String get syncIcsTileTitle => 'Ekspor jadwal hari ini (.ics)';
+
+  @override
+  String get syncIcsTileSub =>
+      'Cocok dengan Apple, Outlook & Google Calendar tanpa masuk';
+
+  @override
+  String get syncLocalHeader => 'Cadangan lokal (JSON)';
+
+  @override
+  String get syncExportTitle => 'Ekspor cadangan';
+
+  @override
+  String get syncExportSub =>
+      'Simpan aktivitas, refleksi, sesi & pengaturan ke berkas';
+
+  @override
+  String get syncExportOk => 'Cadangan disimpan.';
+
+  @override
+  String get syncExportErr => 'Gagal menyiapkan cadangan.';
+
+  @override
+  String get syncImportSub => 'Gabungkan atau ganti data dari berkas JSON';
+
+  @override
+  String get syncAutoHeader => 'Simpan otomatis lokal instan';
+
+  @override
+  String get syncAutoFooter =>
+      'Memperbarui berkas secara langsung setiap ada perubahan agar data aman secara lokal.';
+
+  @override
+  String get syncManageHeader => 'Kelola pengaturan';
+
+  @override
+  String get syncResetTileTitle => 'Atur ulang ke bawaan';
+
+  @override
+  String get syncResetTileSub =>
+      'Pulihkan pengaturan tanpa menghapus aktivitas atau refleksi';
+
+  @override
+  String get syncNeverSaved => 'Belum tersimpan';
+
+  @override
+  String get syncAutoSwitchTitle => 'Aktifkan simpan otomatis instan';
+
+  @override
+  String get syncAutoSwitchSub =>
+      'Perbarui berkas lokal segera setelah ada perubahan';
+
+  @override
+  String syncLastUpdated(Object time) {
+    return 'Pembaruan terakhir: $time';
+  }
+
+  @override
+  String get syncStatusActive => 'Aktif';
+
+  @override
+  String get syncStatusStopped => 'Berhenti';
+
+  @override
+  String syncSaveErrorPrefix(Object err) {
+    return 'Gagal menyimpan ke jalur terpilih: $err';
+  }
+
+  @override
+  String get syncSaveNowBtn => 'Simpan sekarang';
+
+  @override
+  String get syncSavedNowOk => 'Berkas lokal diperbarui sekarang.';
+
+  @override
+  String get syncShareBtn => 'Bagikan';
+
+  @override
+  String get syncFileLocationBtn => 'Lokasi berkas';
 }

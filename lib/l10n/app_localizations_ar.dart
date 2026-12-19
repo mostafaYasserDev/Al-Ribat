@@ -2241,4 +2241,297 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get aboutTermsBody =>
       '1. قبول الشروط\nباستخدامك لتطبيق \"الرباط\"، فإنك توافق على الالتزام بهذه الشروط.\n\n2. الاستخدام العادل\nالتطبيق مُصمم للاستخدام الشخصي غير التجاري. نرجو عدم استخدام الهندسة العكسية أو محاولة اختراق أو تعطيل التطبيق.\n\n3. المسؤولية\nرغم أننا نسعى دائماً لتوفير أوقات صلاة وتنبيهات دقيقة، إلا أن التطبيق يُقدم \"كما هو\". لا يتحمل المطورون أي مسؤولية قانونية عن أي تفويت لموعد أو خطأ ناتج عن حساب الأوقات، حيث أن تحديد المواقيت يعتمد على معادلات حسابية قد تختلف قليلاً من دولة لأخرى.\n\n4. الملكية الفكرية\nجميع حقوق التصميم والفكرة محفوظة لمطوري تطبيق الرباط.\n\n5. التواصل والدعم\nلأي استفسار أو مشكلة، يمكنك استخدام وسائل التواصل المتاحة في صفحة دعم المطور داخل التطبيق.';
+
+  @override
+  String get syncRestoreModeSub => 'اختر كيف تريد التعامل مع بياناتك الحالية:';
+
+  @override
+  String get syncMergeTitle => 'دمج مع البيانات الحالية';
+
+  @override
+  String get syncMergeSub => 'يُبقي على بياناتك ويضيف إليها محتوى الملف';
+
+  @override
+  String get syncReplaceTitle => 'استبدال البيانات الحالية';
+
+  @override
+  String get syncReplaceSub => 'يمسح البيانات الحالية ويستعيد الملف فقط';
+
+  @override
+  String get syncSignInOk => 'تم تسجيل الدخول بنجاح.';
+
+  @override
+  String get syncCloudRestoreTitle => 'استعادة من Google Drive';
+
+  @override
+  String get syncCloudMergedOk => 'تم دمج البيانات من السحابة بنجاح.';
+
+  @override
+  String get syncCloudRestoredOk => 'تمت الاستعادة من السحابة بنجاح.';
+
+  @override
+  String syncGcalOk(Object count) {
+    return 'تمت مزامنة $count حدث مع تقويم الرباط في Google.';
+  }
+
+  @override
+  String get syncGcalErr => 'تعذر المزامنة مع Google Calendar.';
+
+  @override
+  String get syncIcsOk => 'تم تجهيز ملف التقويم (.ics).';
+
+  @override
+  String get syncIcsErr => 'تعذر تصدير ملف التقويم.';
+
+  @override
+  String get syncImportTitle => 'استيراد نسخة احتياطية';
+
+  @override
+  String get syncImportMergedOk => 'تم دمج البيانات المستوردة بنجاح.';
+
+  @override
+  String get syncImportReplacedOk =>
+      'تم استبدال البيانات بالنسخة الاحتياطية بنجاح.';
+
+  @override
+  String get syncImportErr => 'تعذر استيراد النسخة الاحتياطية.';
+
+  @override
+  String get syncShareMobileOk => 'تم تجهيز الملف للمشاركة.';
+
+  @override
+  String get syncShareDesktopOk => 'تم حفظ نسخة من الملف.';
+
+  @override
+  String get syncShareErr => 'تعذر مشاركة الملف.';
+
+  @override
+  String get syncLocationMenuTitle => 'مكان ملف الحفظ التلقائي';
+
+  @override
+  String get syncLocationChangeTitle => 'تغيير مكان المستند';
+
+  @override
+  String get syncLocationChangeSub => 'اختر مجلداً أو مساراً جديداً للملف';
+
+  @override
+  String get syncLocationOpenTitle => 'فتح المجلد الحالي';
+
+  @override
+  String get syncLocationOpenSub => 'عرض الملف مباشرة في مدير الملفات';
+
+  @override
+  String get syncLocationResetTitle => 'العودة للمسار الافتراضي';
+
+  @override
+  String get syncLocationResetSub => 'استخدام مجلد التطبيق الافتراضي';
+
+  @override
+  String get syncFolderOpenedOk => 'تم فتح المجلد.';
+
+  @override
+  String get syncPathResetOk => 'تمت استعادة المسار الافتراضي.';
+
+  @override
+  String get syncPickFileTitle => 'اختر مكان حفظ الملف التلقائي';
+
+  @override
+  String get syncPickFolderTitle => 'اختر مجلد الحفظ التلقائي';
+
+  @override
+  String get syncPathChangedOk => 'تم تغيير مكان المستند وحفظه.';
+
+  @override
+  String get syncPathChangeErr => 'تعذر تغيير مكان الملف على هذا الجهاز.';
+
+  @override
+  String get syncResetMenuTitle => 'إعادة الضبط والمسح';
+
+  @override
+  String get syncResetMenuSub => 'اختر نطاق إعادة الضبط المطلوب بدقة:';
+
+  @override
+  String get syncResetSettingsOnlyTitle => 'إعادة ضبط الإعدادات فقط';
+
+  @override
+  String get syncResetSettingsOnlySub =>
+      'المظهر، الصلاة، والإشعارات دون حذف بياناتك';
+
+  @override
+  String get syncResetDataOnlyTitle => 'حذف كل البيانات فقط';
+
+  @override
+  String get syncResetDataOnlySub =>
+      'الأنشطة، المشاريع، التأملات، التركيز، ومحادثات المساعد';
+
+  @override
+  String get syncResetFactoryTitle => 'حذف البيانات وإعادة كل الإعدادات';
+
+  @override
+  String get syncResetFactorySub =>
+      'ضبط مصنع كامل (يمسح كل شيء بما فيه رمز القفل)';
+
+  @override
+  String get syncResetSettingsDone => 'تمت إعادة ضبط الإعدادات فقط للافتراضي.';
+
+  @override
+  String get syncResetFactoryConfirmTitle => 'ضبط مصنع كامل؟';
+
+  @override
+  String get syncResetDataConfirmTitle => 'حذف كل البيانات؟';
+
+  @override
+  String get syncResetFactoryConfirmMsg =>
+      'سيتم حذف جميع الأنشطة والمشاريع والتأملات وجلسات التركيز ومحادثات المساعد ومفتاح API ورمز القفل وإعادة كل الإعدادات. لا يمكن التراجع.';
+
+  @override
+  String get syncResetDataConfirmMsg =>
+      'سيتم حذف جميع الأنشطة والمشاريع والتأملات وجلسات التركيز والتفريغ الذهني والسلسلة ومحادثات المساعد مع الإبقاء على إعداداتك ورمز القفل. لا يمكن التراجع.';
+
+  @override
+  String get syncResetFactoryConfirmBtn => 'تأكيد ضبط المصنع';
+
+  @override
+  String get syncResetDataConfirmBtn => 'تأكيد حذف البيانات';
+
+  @override
+  String get syncResetFactoryDone => 'تمت إعادة التطبيق بالكامل لحالة المصنع.';
+
+  @override
+  String get syncResetDataDone => 'تم حذف كل البيانات مع الاحتفاظ بإعداداتك.';
+
+  @override
+  String get syncCloudHeader => 'المزامنة السحابية (Google)';
+
+  @override
+  String get syncGoogleAccountFallback => 'حساب Google';
+
+  @override
+  String get syncNotConnected => 'غير متصل بالسحابة';
+
+  @override
+  String get syncAvailable => 'المزامنة متاحة';
+
+  @override
+  String get syncSignInPrompt => 'سجّل الدخول لحفظ نسخة سحابية آمنة';
+
+  @override
+  String get syncUnavailableDevice =>
+      'المزامنة السحابية غير متاحة على هذا الجهاز. بياناتك محفوظة محلياً.';
+
+  @override
+  String get syncSignInBtn => 'تسجيل الدخول بـ Google';
+
+  @override
+  String get syncUploadedOk => 'تم رفع النسخة إلى Google Drive.';
+
+  @override
+  String get syncUploadDriveBtn => 'رفع لـ Drive';
+
+  @override
+  String get syncRestoreBtn => 'استعادة';
+
+  @override
+  String get syncSignedOutOk => 'تم تسجيل الخروج.';
+
+  @override
+  String get syncSignOutBtn => 'تسجيل الخروج';
+
+  @override
+  String get syncCalendarHeader => 'التكامل مع التقويم';
+
+  @override
+  String get syncGcalTileTitle => 'مزامنة أوقات اليوم مع Google Calendar';
+
+  @override
+  String get syncGcalTileSubSignedIn =>
+      'يُنشئ تقويم «الرباط — أوقات الصلاة» دون إزعاج تقويمك';
+
+  @override
+  String get syncGcalTileSubSignedOut =>
+      'يتطلب تسجيل الدخول بحساب Google أولاً';
+
+  @override
+  String get syncGcalSignInFirst =>
+      'يرجى تسجيل الدخول بحساب Google أولاً لتفعيل مزامنة التقويم.';
+
+  @override
+  String get syncIcsTileTitle => 'تصدير جدول اليوم (.ics)';
+
+  @override
+  String get syncIcsTileSub =>
+      'يعمل مع Apple Calendar وOutlook وGoogle Calendar بدون تسجيل';
+
+  @override
+  String get syncLocalHeader => 'النسخ الاحتياطي المحلي (JSON)';
+
+  @override
+  String get syncExportTitle => 'تصدير نسخة احتياطية';
+
+  @override
+  String get syncExportSub =>
+      'حفظ الأنشطة والتأملات والجلسات والإعدادات في ملف';
+
+  @override
+  String get syncExportOk => 'تم حفظ النسخة الاحتياطية.';
+
+  @override
+  String get syncExportErr => 'تعذر تجهيز النسخة الاحتياطية.';
+
+  @override
+  String get syncImportSub => 'دمج أو استبدال البيانات بملف JSON سابق';
+
+  @override
+  String get syncAutoHeader => 'الحفظ التلقائي الفوري في ملف محلي';
+
+  @override
+  String get syncAutoFooter =>
+      'يُحدّث الملف تلقائياً وفورياً مع كل تغيير في أنشطتك أو تأملاتك أو إعداداتك لضمان أمان بياناتك محلياً.';
+
+  @override
+  String get syncManageHeader => 'إدارة الإعدادات';
+
+  @override
+  String get syncResetTileTitle => 'إعادة ضبط الإعدادات للافتراضي';
+
+  @override
+  String get syncResetTileSub =>
+      'استعادة إعدادات التطبيق دون حذف أنشطتك أو تأملاتك';
+
+  @override
+  String get syncNeverSaved => 'لم يُحفظ بعد';
+
+  @override
+  String get syncAutoSwitchTitle => 'تفعيل الحفظ التلقائي الفوري';
+
+  @override
+  String get syncAutoSwitchSub => 'تحديث ملف النسخة المحلية فوراً عند أي تعديل';
+
+  @override
+  String syncLastUpdated(Object time) {
+    return 'آخر تحديث: $time';
+  }
+
+  @override
+  String get syncStatusActive => 'نشط';
+
+  @override
+  String get syncStatusStopped => 'متوقف';
+
+  @override
+  String syncSaveErrorPrefix(Object err) {
+    return 'تعذر الحفظ في المسار المحدد: $err';
+  }
+
+  @override
+  String get syncSaveNowBtn => 'حفظ الآن';
+
+  @override
+  String get syncSavedNowOk => 'تم تحديث الملف المحلي الآن.';
+
+  @override
+  String get syncShareBtn => 'مشاركة';
+
+  @override
+  String get syncFileLocationBtn => 'مكان الملف';
 }

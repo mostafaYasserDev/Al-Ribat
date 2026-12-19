@@ -4095,6 +4095,552 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'1. قبول الشروط\nباستخدامك لتطبيق \"الرباط\"، فإنك توافق على الالتزام بهذه الشروط.\n\n2. الاستخدام العادل\nالتطبيق مُصمم للاستخدام الشخصي غير التجاري. نرجو عدم استخدام الهندسة العكسية أو محاولة اختراق أو تعطيل التطبيق.\n\n3. المسؤولية\nرغم أننا نسعى دائماً لتوفير أوقات صلاة وتنبيهات دقيقة، إلا أن التطبيق يُقدم \"كما هو\". لا يتحمل المطورون أي مسؤولية قانونية عن أي تفويت لموعد أو خطأ ناتج عن حساب الأوقات، حيث أن تحديد المواقيت يعتمد على معادلات حسابية قد تختلف قليلاً من دولة لأخرى.\n\n4. الملكية الفكرية\nجميع حقوق التصميم والفكرة محفوظة لمطوري تطبيق الرباط.\n\n5. التواصل والدعم\nلأي استفسار أو مشكلة، يمكنك استخدام وسائل التواصل المتاحة في صفحة دعم المطور داخل التطبيق.'**
   String get aboutTermsBody;
+
+  /// No description provided for @syncRestoreModeSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر كيف تريد التعامل مع بياناتك الحالية:'**
+  String get syncRestoreModeSub;
+
+  /// No description provided for @syncMergeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'دمج مع البيانات الحالية'**
+  String get syncMergeTitle;
+
+  /// No description provided for @syncMergeSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُبقي على بياناتك ويضيف إليها محتوى الملف'**
+  String get syncMergeSub;
+
+  /// No description provided for @syncReplaceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'استبدال البيانات الحالية'**
+  String get syncReplaceTitle;
+
+  /// No description provided for @syncReplaceSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمسح البيانات الحالية ويستعيد الملف فقط'**
+  String get syncReplaceSub;
+
+  /// No description provided for @syncSignInOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تسجيل الدخول بنجاح.'**
+  String get syncSignInOk;
+
+  /// No description provided for @syncCloudRestoreTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعادة من Google Drive'**
+  String get syncCloudRestoreTitle;
+
+  /// No description provided for @syncCloudMergedOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم دمج البيانات من السحابة بنجاح.'**
+  String get syncCloudMergedOk;
+
+  /// No description provided for @syncCloudRestoredOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت الاستعادة من السحابة بنجاح.'**
+  String get syncCloudRestoredOk;
+
+  /// No description provided for @syncGcalOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت مزامنة {count} حدث مع تقويم الرباط في Google.'**
+  String syncGcalOk(Object count);
+
+  /// No description provided for @syncGcalErr.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر المزامنة مع Google Calendar.'**
+  String get syncGcalErr;
+
+  /// No description provided for @syncIcsOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تجهيز ملف التقويم (.ics).'**
+  String get syncIcsOk;
+
+  /// No description provided for @syncIcsErr.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تصدير ملف التقويم.'**
+  String get syncIcsErr;
+
+  /// No description provided for @syncImportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'استيراد نسخة احتياطية'**
+  String get syncImportTitle;
+
+  /// No description provided for @syncImportMergedOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم دمج البيانات المستوردة بنجاح.'**
+  String get syncImportMergedOk;
+
+  /// No description provided for @syncImportReplacedOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم استبدال البيانات بالنسخة الاحتياطية بنجاح.'**
+  String get syncImportReplacedOk;
+
+  /// No description provided for @syncImportErr.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر استيراد النسخة الاحتياطية.'**
+  String get syncImportErr;
+
+  /// No description provided for @syncShareMobileOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تجهيز الملف للمشاركة.'**
+  String get syncShareMobileOk;
+
+  /// No description provided for @syncShareDesktopOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ نسخة من الملف.'**
+  String get syncShareDesktopOk;
+
+  /// No description provided for @syncShareErr.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر مشاركة الملف.'**
+  String get syncShareErr;
+
+  /// No description provided for @syncLocationMenuTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكان ملف الحفظ التلقائي'**
+  String get syncLocationMenuTitle;
+
+  /// No description provided for @syncLocationChangeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير مكان المستند'**
+  String get syncLocationChangeTitle;
+
+  /// No description provided for @syncLocationChangeSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر مجلداً أو مساراً جديداً للملف'**
+  String get syncLocationChangeSub;
+
+  /// No description provided for @syncLocationOpenTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح المجلد الحالي'**
+  String get syncLocationOpenTitle;
+
+  /// No description provided for @syncLocationOpenSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الملف مباشرة في مدير الملفات'**
+  String get syncLocationOpenSub;
+
+  /// No description provided for @syncLocationResetTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'العودة للمسار الافتراضي'**
+  String get syncLocationResetTitle;
+
+  /// No description provided for @syncLocationResetSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'استخدام مجلد التطبيق الافتراضي'**
+  String get syncLocationResetSub;
+
+  /// No description provided for @syncFolderOpenedOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم فتح المجلد.'**
+  String get syncFolderOpenedOk;
+
+  /// No description provided for @syncPathResetOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت استعادة المسار الافتراضي.'**
+  String get syncPathResetOk;
+
+  /// No description provided for @syncPickFileTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر مكان حفظ الملف التلقائي'**
+  String get syncPickFileTitle;
+
+  /// No description provided for @syncPickFolderTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر مجلد الحفظ التلقائي'**
+  String get syncPickFolderTitle;
+
+  /// No description provided for @syncPathChangedOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تغيير مكان المستند وحفظه.'**
+  String get syncPathChangedOk;
+
+  /// No description provided for @syncPathChangeErr.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تغيير مكان الملف على هذا الجهاز.'**
+  String get syncPathChangeErr;
+
+  /// No description provided for @syncResetMenuTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة الضبط والمسح'**
+  String get syncResetMenuTitle;
+
+  /// No description provided for @syncResetMenuSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر نطاق إعادة الضبط المطلوب بدقة:'**
+  String get syncResetMenuSub;
+
+  /// No description provided for @syncResetSettingsOnlyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة ضبط الإعدادات فقط'**
+  String get syncResetSettingsOnlyTitle;
+
+  /// No description provided for @syncResetSettingsOnlySub.
+  ///
+  /// In ar, this message translates to:
+  /// **'المظهر، الصلاة، والإشعارات دون حذف بياناتك'**
+  String get syncResetSettingsOnlySub;
+
+  /// No description provided for @syncResetDataOnlyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف كل البيانات فقط'**
+  String get syncResetDataOnlyTitle;
+
+  /// No description provided for @syncResetDataOnlySub.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأنشطة، المشاريع، التأملات، التركيز، ومحادثات المساعد'**
+  String get syncResetDataOnlySub;
+
+  /// No description provided for @syncResetFactoryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف البيانات وإعادة كل الإعدادات'**
+  String get syncResetFactoryTitle;
+
+  /// No description provided for @syncResetFactorySub.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضبط مصنع كامل (يمسح كل شيء بما فيه رمز القفل)'**
+  String get syncResetFactorySub;
+
+  /// No description provided for @syncResetSettingsDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إعادة ضبط الإعدادات فقط للافتراضي.'**
+  String get syncResetSettingsDone;
+
+  /// No description provided for @syncResetFactoryConfirmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضبط مصنع كامل؟'**
+  String get syncResetFactoryConfirmTitle;
+
+  /// No description provided for @syncResetDataConfirmTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف كل البيانات؟'**
+  String get syncResetDataConfirmTitle;
+
+  /// No description provided for @syncResetFactoryConfirmMsg.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيتم حذف جميع الأنشطة والمشاريع والتأملات وجلسات التركيز ومحادثات المساعد ومفتاح API ورمز القفل وإعادة كل الإعدادات. لا يمكن التراجع.'**
+  String get syncResetFactoryConfirmMsg;
+
+  /// No description provided for @syncResetDataConfirmMsg.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيتم حذف جميع الأنشطة والمشاريع والتأملات وجلسات التركيز والتفريغ الذهني والسلسلة ومحادثات المساعد مع الإبقاء على إعداداتك ورمز القفل. لا يمكن التراجع.'**
+  String get syncResetDataConfirmMsg;
+
+  /// No description provided for @syncResetFactoryConfirmBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد ضبط المصنع'**
+  String get syncResetFactoryConfirmBtn;
+
+  /// No description provided for @syncResetDataConfirmBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد حذف البيانات'**
+  String get syncResetDataConfirmBtn;
+
+  /// No description provided for @syncResetFactoryDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إعادة التطبيق بالكامل لحالة المصنع.'**
+  String get syncResetFactoryDone;
+
+  /// No description provided for @syncResetDataDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف كل البيانات مع الاحتفاظ بإعداداتك.'**
+  String get syncResetDataDone;
+
+  /// No description provided for @syncCloudHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزامنة السحابية (Google)'**
+  String get syncCloudHeader;
+
+  /// No description provided for @syncGoogleAccountFallback.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب Google'**
+  String get syncGoogleAccountFallback;
+
+  /// No description provided for @syncNotConnected.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير متصل بالسحابة'**
+  String get syncNotConnected;
+
+  /// No description provided for @syncAvailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزامنة متاحة'**
+  String get syncAvailable;
+
+  /// No description provided for @syncSignInPrompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل الدخول لحفظ نسخة سحابية آمنة'**
+  String get syncSignInPrompt;
+
+  /// No description provided for @syncUnavailableDevice.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزامنة السحابية غير متاحة على هذا الجهاز. بياناتك محفوظة محلياً.'**
+  String get syncUnavailableDevice;
+
+  /// No description provided for @syncSignInBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول بـ Google'**
+  String get syncSignInBtn;
+
+  /// No description provided for @syncUploadedOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم رفع النسخة إلى Google Drive.'**
+  String get syncUploadedOk;
+
+  /// No description provided for @syncUploadDriveBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفع لـ Drive'**
+  String get syncUploadDriveBtn;
+
+  /// No description provided for @syncRestoreBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعادة'**
+  String get syncRestoreBtn;
+
+  /// No description provided for @syncSignedOutOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تسجيل الخروج.'**
+  String get syncSignedOutOk;
+
+  /// No description provided for @syncSignOutBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج'**
+  String get syncSignOutBtn;
+
+  /// No description provided for @syncCalendarHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'التكامل مع التقويم'**
+  String get syncCalendarHeader;
+
+  /// No description provided for @syncGcalTileTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مزامنة أوقات اليوم مع Google Calendar'**
+  String get syncGcalTileTitle;
+
+  /// No description provided for @syncGcalTileSubSignedIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُنشئ تقويم «الرباط — أوقات الصلاة» دون إزعاج تقويمك'**
+  String get syncGcalTileSubSignedIn;
+
+  /// No description provided for @syncGcalTileSubSignedOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتطلب تسجيل الدخول بحساب Google أولاً'**
+  String get syncGcalTileSubSignedOut;
+
+  /// No description provided for @syncGcalSignInFirst.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى تسجيل الدخول بحساب Google أولاً لتفعيل مزامنة التقويم.'**
+  String get syncGcalSignInFirst;
+
+  /// No description provided for @syncIcsTileTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير جدول اليوم (.ics)'**
+  String get syncIcsTileTitle;
+
+  /// No description provided for @syncIcsTileSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'يعمل مع Apple Calendar وOutlook وGoogle Calendar بدون تسجيل'**
+  String get syncIcsTileSub;
+
+  /// No description provided for @syncLocalHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'النسخ الاحتياطي المحلي (JSON)'**
+  String get syncLocalHeader;
+
+  /// No description provided for @syncExportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير نسخة احتياطية'**
+  String get syncExportTitle;
+
+  /// No description provided for @syncExportSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ الأنشطة والتأملات والجلسات والإعدادات في ملف'**
+  String get syncExportSub;
+
+  /// No description provided for @syncExportOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ النسخة الاحتياطية.'**
+  String get syncExportOk;
+
+  /// No description provided for @syncExportErr.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تجهيز النسخة الاحتياطية.'**
+  String get syncExportErr;
+
+  /// No description provided for @syncImportSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'دمج أو استبدال البيانات بملف JSON سابق'**
+  String get syncImportSub;
+
+  /// No description provided for @syncAutoHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحفظ التلقائي الفوري في ملف محلي'**
+  String get syncAutoHeader;
+
+  /// No description provided for @syncAutoFooter.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُحدّث الملف تلقائياً وفورياً مع كل تغيير في أنشطتك أو تأملاتك أو إعداداتك لضمان أمان بياناتك محلياً.'**
+  String get syncAutoFooter;
+
+  /// No description provided for @syncManageHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة الإعدادات'**
+  String get syncManageHeader;
+
+  /// No description provided for @syncResetTileTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة ضبط الإعدادات للافتراضي'**
+  String get syncResetTileTitle;
+
+  /// No description provided for @syncResetTileSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعادة إعدادات التطبيق دون حذف أنشطتك أو تأملاتك'**
+  String get syncResetTileSub;
+
+  /// No description provided for @syncNeverSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُحفظ بعد'**
+  String get syncNeverSaved;
+
+  /// No description provided for @syncAutoSwitchTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفعيل الحفظ التلقائي الفوري'**
+  String get syncAutoSwitchTitle;
+
+  /// No description provided for @syncAutoSwitchSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث ملف النسخة المحلية فوراً عند أي تعديل'**
+  String get syncAutoSwitchSub;
+
+  /// No description provided for @syncLastUpdated.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر تحديث: {time}'**
+  String syncLastUpdated(Object time);
+
+  /// No description provided for @syncStatusActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشط'**
+  String get syncStatusActive;
+
+  /// No description provided for @syncStatusStopped.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوقف'**
+  String get syncStatusStopped;
+
+  /// No description provided for @syncSaveErrorPrefix.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر الحفظ في المسار المحدد: {err}'**
+  String syncSaveErrorPrefix(Object err);
+
+  /// No description provided for @syncSaveNowBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ الآن'**
+  String get syncSaveNowBtn;
+
+  /// No description provided for @syncSavedNowOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث الملف المحلي الآن.'**
+  String get syncSavedNowOk;
+
+  /// No description provided for @syncShareBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة'**
+  String get syncShareBtn;
+
+  /// No description provided for @syncFileLocationBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكان الملف'**
+  String get syncFileLocationBtn;
 }
 
 class _AppLocalizationsDelegate

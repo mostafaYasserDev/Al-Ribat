@@ -57,6 +57,17 @@ const List<String> _zeroHardcodedArabicFiles = [
   'lib/features/settings/presentation/widgets/app_lock_sheet.dart',
   'lib/features/settings/presentation/pages/quotes_settings_page.dart',
   'lib/features/settings/presentation/pages/about_app_screen.dart',
+  'lib/features/projects/presentation/widgets/project_details_dialogs.dart',
+  'lib/features/activities/presentation/widgets/activity_action_tile.dart',
+  'lib/features/activities/presentation/widgets/add_activity_sheet.dart',
+  'lib/features/projects/presentation/project_details_screen.dart',
+  'lib/features/projects/presentation/widgets/bulk_assign_tasks_sheet.dart',
+  'lib/features/settings/presentation/pages/prayer_location_settings_page.dart',
+  'lib/features/settings/presentation/pages/notifications_timing_settings_page.dart',
+  'lib/features/settings/presentation/widgets/app_lock_sheet.dart',
+  'lib/features/settings/presentation/pages/quotes_settings_page.dart',
+  'lib/features/settings/presentation/pages/about_app_screen.dart',
+  'lib/features/settings/presentation/pages/sync_backup_settings_page.dart',
 ];
 
 void main() {

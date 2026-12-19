@@ -2242,4 +2242,297 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get aboutTermsBody =>
       '1. شرائط کی منظوری\nالرباط استعمال کر کے آپ ان شرائط سے اتفاق کرتے ہیں۔\n\n2. منصفانہ استعمال\nیہ ایپ ذاتی اور غیر تجارتی استعمال کے لیے ہے۔\n\n3. ذمہ داری\nایپ «جیسی ہے» فراہم کی جاتی ہے؛ مختلف خطوں میں حساب کے معمولی فرق ممکن ہیں۔\n\n4. جملہ حقوق\nتمام حقوق الرباط کے ڈویلپرز کے نام محفوظ ہیں۔\n\n5. رابطہ و مدد\nکسی بھی سوال کے لیے ایپ میں موجود فیڈ بیک فارم استعمال کریں۔';
+
+  @override
+  String get syncRestoreModeSub =>
+      'منتخب کریں کہ موجودہ ڈیٹا کے ساتھ کیا کرنا ہے:';
+
+  @override
+  String get syncMergeTitle => 'موجودہ ڈیٹا میں ضم کریں';
+
+  @override
+  String get syncMergeSub =>
+      'آپ کا ڈیٹا برقرار رکھتے ہوئے فائل کا مواد شامل کرتا ہے';
+
+  @override
+  String get syncReplaceTitle => 'موجودہ ڈیٹا تبدیل کریں';
+
+  @override
+  String get syncReplaceSub => 'موجودہ ڈیٹا مٹا کر صرف فائل بحال کرتا ہے';
+
+  @override
+  String get syncSignInOk => 'کامیابی سے سائن ان ہو گئے۔';
+
+  @override
+  String get syncCloudRestoreTitle => 'Google Drive سے بحال کریں';
+
+  @override
+  String get syncCloudMergedOk => 'کلاؤڈ ڈیٹا کامیابی سے ضم ہو گیا۔';
+
+  @override
+  String get syncCloudRestoredOk => 'کلاؤڈ سے کامیابی سے بحال ہو گیا۔';
+
+  @override
+  String syncGcalOk(Object count) {
+    return '$count واقعات Google Calendar میں ہم آہنگ ہو گئے۔';
+  }
+
+  @override
+  String get syncGcalErr => 'Google Calendar کے ساتھ ہم آہنگی ناکام۔';
+
+  @override
+  String get syncIcsOk => 'کیلنڈر فائل (.ics) تیار ہے۔';
+
+  @override
+  String get syncIcsErr => 'کیلنڈر فائل برآمد نہ ہو سکی۔';
+
+  @override
+  String get syncImportTitle => 'بیک اپ درآمد کریں';
+
+  @override
+  String get syncImportMergedOk => 'درآمد شدہ ڈیٹا ضم ہو گیا۔';
+
+  @override
+  String get syncImportReplacedOk => 'ڈیٹا بیک اپ سے تبدیل ہو گیا۔';
+
+  @override
+  String get syncImportErr => 'بیک اپ درآمد نہ ہو سکا۔';
+
+  @override
+  String get syncShareMobileOk => 'فائل شیئر کرنے کے لیے تیار ہے۔';
+
+  @override
+  String get syncShareDesktopOk => 'فائل کی کاپی محفوظ ہو گئی۔';
+
+  @override
+  String get syncShareErr => 'فائل شیئر نہ ہو سکی۔';
+
+  @override
+  String get syncLocationMenuTitle => 'خودکار بیک اپ فائل کی جگہ';
+
+  @override
+  String get syncLocationChangeTitle => 'فائل کی جگہ تبدیل کریں';
+
+  @override
+  String get syncLocationChangeSub => 'نیا فولڈر یا راستہ منتخب کریں';
+
+  @override
+  String get syncLocationOpenTitle => 'موجودہ فولڈر کھولیں';
+
+  @override
+  String get syncLocationOpenSub => 'فائل مینیجر میں دیکھیں';
+
+  @override
+  String get syncLocationResetTitle => 'پہلے سے طے شدہ جگہ';
+
+  @override
+  String get syncLocationResetSub => 'ایپ کا معیاری فولڈر استعمال کریں';
+
+  @override
+  String get syncFolderOpenedOk => 'فولڈر کھل گیا۔';
+
+  @override
+  String get syncPathResetOk => 'معیاری راستہ بحال ہو گیا۔';
+
+  @override
+  String get syncPickFileTitle => 'خودکار بیک اپ کی جگہ چنیں';
+
+  @override
+  String get syncPickFolderTitle => 'خودکار بیک اپ فولڈر چنیں';
+
+  @override
+  String get syncPathChangedOk => 'فائل کی جگہ اپڈیٹ ہو گئی۔';
+
+  @override
+  String get syncPathChangeErr => 'اس ڈیوائس پر جگہ تبدیل نہ ہو سکی۔';
+
+  @override
+  String get syncResetMenuTitle => 'ری سیٹ اور صفائی';
+
+  @override
+  String get syncResetMenuSub => 'ری سیٹ کا دائرہ کار منتخب کریں:';
+
+  @override
+  String get syncResetSettingsOnlyTitle => 'صرف سیٹنگز ری سیٹ کریں';
+
+  @override
+  String get syncResetSettingsOnlySub =>
+      'ڈیٹا حذف کیے بغیر تھیم، نماز اور اطلاعات';
+
+  @override
+  String get syncResetDataOnlyTitle => 'صرف تمام ڈیٹا حذف کریں';
+
+  @override
+  String get syncResetDataOnlySub =>
+      'سرگرمیاں، منصوبے، تحریریں، توجہ اور AI چیٹس';
+
+  @override
+  String get syncResetFactoryTitle => 'ڈیٹا حذف کریں اور سب ری سیٹ کریں';
+
+  @override
+  String get syncResetFactorySub => 'مکمل فیکٹری ری سیٹ (پن لاک سمیت سب صاف)';
+
+  @override
+  String get syncResetSettingsDone => 'سیٹنگز معیاری حالت پر بحال ہو گئیں۔';
+
+  @override
+  String get syncResetFactoryConfirmTitle => 'مکمل فیکٹری ری سیٹ؟';
+
+  @override
+  String get syncResetDataConfirmTitle => 'تمام ڈیٹا حذف کریں؟';
+
+  @override
+  String get syncResetFactoryConfirmMsg =>
+      'تمام ڈیٹا، API کلید، پن لاک اور سیٹنگز ہمیشہ کے لیے ختم ہو جائیں گی۔';
+
+  @override
+  String get syncResetDataConfirmMsg =>
+      'آپ کی سیٹنگز اور پن لاک محفوظ رکھتے ہوئے تمام ڈیٹا ختم ہو جائے گا۔';
+
+  @override
+  String get syncResetFactoryConfirmBtn => 'فیکٹری ری سیٹ کی تصدیق';
+
+  @override
+  String get syncResetDataConfirmBtn => 'ڈیٹا حذف کرنے کی تصدیق';
+
+  @override
+  String get syncResetFactoryDone => 'ایپ مکمل طور پر فیکٹری حالت میں آ گئی۔';
+
+  @override
+  String get syncResetDataDone =>
+      'سیٹنگز محفوظ رکھتے ہوئے تمام ڈیٹا حذف ہو گیا۔';
+
+  @override
+  String get syncCloudHeader => 'کلاؤڈ ہم آہنگی (Google)';
+
+  @override
+  String get syncGoogleAccountFallback => 'Google اکاؤنٹ';
+
+  @override
+  String get syncNotConnected => 'کلاؤڈ سے منسلک نہیں';
+
+  @override
+  String get syncAvailable => 'ہم آہنگی دستیاب';
+
+  @override
+  String get syncSignInPrompt => 'محفوظ کلاؤڈ بیک اپ کے لیے سائن ان کریں';
+
+  @override
+  String get syncUnavailableDevice =>
+      'اس ڈیوائس پر کلاؤڈ دستیاب نہیں۔ ڈیٹا مقامی طور پر محفوظ ہے۔';
+
+  @override
+  String get syncSignInBtn => 'Google سے سائن ان کریں';
+
+  @override
+  String get syncUploadedOk => 'بیک اپ Google Drive پر اپلوڈ ہو گیا۔';
+
+  @override
+  String get syncUploadDriveBtn => 'Drive پر اپلوڈ';
+
+  @override
+  String get syncRestoreBtn => 'بحال کریں';
+
+  @override
+  String get syncSignedOutOk => 'سائن آؤٹ ہو گئے۔';
+
+  @override
+  String get syncSignOutBtn => 'سائن آؤٹ';
+
+  @override
+  String get syncCalendarHeader => 'کیلنڈر انٹیگریشن';
+
+  @override
+  String get syncGcalTileTitle =>
+      'آج کے اوقات Google Calendar میں ہم آہنگ کریں';
+
+  @override
+  String get syncGcalTileSubSignedIn =>
+      'الگ «الرباط — اوقاتِ نماز» کیلنڈر بناتا ہے';
+
+  @override
+  String get syncGcalTileSubSignedOut => 'پہلے Google سائن ان ضروری ہے';
+
+  @override
+  String get syncGcalSignInFirst => 'براہ کرم پہلے Google سے سائن ان کریں۔';
+
+  @override
+  String get syncIcsTileTitle => 'آج کا شیڈول برآمد کریں (.ics)';
+
+  @override
+  String get syncIcsTileSub =>
+      'بغیر سائن ان Apple، Outlook اور Google Calendar کے ساتھ';
+
+  @override
+  String get syncLocalHeader => 'مقامی بیک اپ (JSON)';
+
+  @override
+  String get syncExportTitle => 'بیک اپ برآمد کریں';
+
+  @override
+  String get syncExportSub =>
+      'سرگرمیاں، تحریریں، سیشن اور سیٹنگز فائل میں محفوظ کریں';
+
+  @override
+  String get syncExportOk => 'بیک اپ محفوظ ہو گیا۔';
+
+  @override
+  String get syncExportErr => 'بیک اپ تیار نہ ہو سکا۔';
+
+  @override
+  String get syncImportSub => 'پچھلی JSON فائل سے ضم یا تبدیل کریں';
+
+  @override
+  String get syncAutoHeader => 'فوری مقامی خودکار بیک اپ';
+
+  @override
+  String get syncAutoFooter =>
+      'ہر تبدیلی پر مقامی فائل فوراً اپڈیٹ ہوتی ہے تاکہ ڈیٹا محفوظ رہے۔';
+
+  @override
+  String get syncManageHeader => 'سیٹنگز کا انتظام';
+
+  @override
+  String get syncResetTileTitle => 'سیٹنگز معیاری حالت پر لائیں';
+
+  @override
+  String get syncResetTileSub => 'ڈیٹا حذف کیے بغیر معیاری سیٹنگز بحال کریں';
+
+  @override
+  String get syncNeverSaved => 'ابھی محفوظ نہیں ہوا';
+
+  @override
+  String get syncAutoSwitchTitle => 'فوری خودکار بیک اپ فعال کریں';
+
+  @override
+  String get syncAutoSwitchSub =>
+      'کسی بھی تبدیلی پر مقامی فائل فوراً اپڈیٹ کریں';
+
+  @override
+  String syncLastUpdated(Object time) {
+    return 'آخری اپڈیٹ: $time';
+  }
+
+  @override
+  String get syncStatusActive => 'فعال';
+
+  @override
+  String get syncStatusStopped => 'بند';
+
+  @override
+  String syncSaveErrorPrefix(Object err) {
+    return 'منتخب راستے پر محفوظ نہ ہو سکا: $err';
+  }
+
+  @override
+  String get syncSaveNowBtn => 'ابھی محفوظ کریں';
+
+  @override
+  String get syncSavedNowOk => 'مقامی فائل ابھی اپڈیٹ ہو گئی۔';
+
+  @override
+  String get syncShareBtn => 'شیئر کریں';
+
+  @override
+  String get syncFileLocationBtn => 'فائل کی جگہ';
 }

@@ -2269,4 +2269,303 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get aboutTermsBody =>
       '1. Acceptation\nEn utilisant Al-Ribat, tu acceptes ces conditions.\n\n2. Usage équitable\nL\'application est destinée à un usage personnel et non commercial.\n\n3. Responsabilité\nL\'application est fournie « telle quelle ». De légères variations de calcul peuvent exister selon les régions.\n\n4. Propriété intellectuelle\nTous les droits appartiennent aux développeurs d\'Al-Ribat.\n\n5. Support\nUtilise le formulaire de retour intégré à l\'application pour toute question.';
+
+  @override
+  String get syncRestoreModeSub =>
+      'Choisis comment traiter tes données actuelles :';
+
+  @override
+  String get syncMergeTitle => 'Fusionner avec les données actuelles';
+
+  @override
+  String get syncMergeSub =>
+      'Conserve tes données et ajoute le contenu du fichier';
+
+  @override
+  String get syncReplaceTitle => 'Remplacer les données actuelles';
+
+  @override
+  String get syncReplaceSub =>
+      'Efface tes données et restaure uniquement le fichier';
+
+  @override
+  String get syncSignInOk => 'Connexion réussie.';
+
+  @override
+  String get syncCloudRestoreTitle => 'Restaurer depuis Google Drive';
+
+  @override
+  String get syncCloudMergedOk => 'Sauvegarde cloud fusionnée.';
+
+  @override
+  String get syncCloudRestoredOk => 'Sauvegarde cloud restaurée.';
+
+  @override
+  String syncGcalOk(Object count) {
+    return '$count événements synchronisés avec Google Agenda.';
+  }
+
+  @override
+  String get syncGcalErr => 'Impossible de synchroniser avec Google Agenda.';
+
+  @override
+  String get syncIcsOk => 'Fichier calendrier (.ics) prêt.';
+
+  @override
+  String get syncIcsErr => 'Impossible d\'exporter le calendrier.';
+
+  @override
+  String get syncImportTitle => 'Importer une sauvegarde';
+
+  @override
+  String get syncImportMergedOk => 'Données importées fusionnées.';
+
+  @override
+  String get syncImportReplacedOk => 'Données remplacées par la sauvegarde.';
+
+  @override
+  String get syncImportErr => 'Impossible d\'importer la sauvegarde.';
+
+  @override
+  String get syncShareMobileOk => 'Fichier prêt à partager.';
+
+  @override
+  String get syncShareDesktopOk => 'Copie du fichier enregistrée.';
+
+  @override
+  String get syncShareErr => 'Impossible de partager le fichier.';
+
+  @override
+  String get syncLocationMenuTitle => 'Emplacement de sauvegarde auto';
+
+  @override
+  String get syncLocationChangeTitle => 'Changer l\'emplacement';
+
+  @override
+  String get syncLocationChangeSub => 'Choisir un nouveau dossier ou chemin';
+
+  @override
+  String get syncLocationOpenTitle => 'Ouvrir le dossier actuel';
+
+  @override
+  String get syncLocationOpenSub => 'Afficher dans le gestionnaire de fichiers';
+
+  @override
+  String get syncLocationResetTitle => 'Chemin par défaut';
+
+  @override
+  String get syncLocationResetSub => 'Utiliser le dossier par défaut de l\'app';
+
+  @override
+  String get syncFolderOpenedOk => 'Dossier ouvert.';
+
+  @override
+  String get syncPathResetOk => 'Chemin par défaut restauré.';
+
+  @override
+  String get syncPickFileTitle => 'Choisir le chemin du fichier auto';
+
+  @override
+  String get syncPickFolderTitle => 'Choisir le dossier auto';
+
+  @override
+  String get syncPathChangedOk => 'Emplacement mis à jour.';
+
+  @override
+  String get syncPathChangeErr =>
+      'Impossible de modifier l\'emplacement sur cet appareil.';
+
+  @override
+  String get syncResetMenuTitle => 'Réinitialisation et suppression';
+
+  @override
+  String get syncResetMenuSub => 'Choisis précisément la portée :';
+
+  @override
+  String get syncResetSettingsOnlyTitle =>
+      'Réinitialiser les réglages uniquement';
+
+  @override
+  String get syncResetSettingsOnlySub =>
+      'Thème, prière et alertes sans supprimer tes données';
+
+  @override
+  String get syncResetDataOnlyTitle => 'Supprimer les données uniquement';
+
+  @override
+  String get syncResetDataOnlySub =>
+      'Activités, projets, réflexions, focus et chats IA';
+
+  @override
+  String get syncResetFactoryTitle => 'Tout effacer et réinitialiser';
+
+  @override
+  String get syncResetFactorySub =>
+      'Réinitialisation usine complète (inclut le code PIN)';
+
+  @override
+  String get syncResetSettingsDone => 'Réglages réinitialisés.';
+
+  @override
+  String get syncResetFactoryConfirmTitle => 'Réinitialisation d\'usine ?';
+
+  @override
+  String get syncResetDataConfirmTitle => 'Supprimer toutes les données ?';
+
+  @override
+  String get syncResetFactoryConfirmMsg =>
+      'Toutes tes données, clés API, code PIN et réglages seront effacés définitivement.';
+
+  @override
+  String get syncResetDataConfirmMsg =>
+      'Toutes tes données seront effacées mais tes réglages et ton code PIN seront conservés.';
+
+  @override
+  String get syncResetFactoryConfirmBtn => 'Confirmer la réinitialisation';
+
+  @override
+  String get syncResetDataConfirmBtn => 'Confirmer la suppression';
+
+  @override
+  String get syncResetFactoryDone => 'Application entièrement réinitialisée.';
+
+  @override
+  String get syncResetDataDone => 'Données supprimées ; réglages conservés.';
+
+  @override
+  String get syncCloudHeader => 'Synchronisation cloud (Google)';
+
+  @override
+  String get syncGoogleAccountFallback => 'Compte Google';
+
+  @override
+  String get syncNotConnected => 'Non connecté au cloud';
+
+  @override
+  String get syncAvailable => 'Synchronisation prête';
+
+  @override
+  String get syncSignInPrompt =>
+      'Connecte-toi pour une sauvegarde cloud privée';
+
+  @override
+  String get syncUnavailableDevice =>
+      'Synchronisation cloud indisponible ici. Données stockées localement.';
+
+  @override
+  String get syncSignInBtn => 'Se connecter avec Google';
+
+  @override
+  String get syncUploadedOk => 'Sauvegarde envoyée sur Google Drive.';
+
+  @override
+  String get syncUploadDriveBtn => 'Envoyer';
+
+  @override
+  String get syncRestoreBtn => 'Restaurer';
+
+  @override
+  String get syncSignedOutOk => 'Déconnecté.';
+
+  @override
+  String get syncSignOutBtn => 'Se déconnecter';
+
+  @override
+  String get syncCalendarHeader => 'Intégration calendrier';
+
+  @override
+  String get syncGcalTileTitle => 'Synchroniser avec Google Agenda';
+
+  @override
+  String get syncGcalTileSubSignedIn =>
+      'Crée un calendrier séparé « Al-Ribat — Prières »';
+
+  @override
+  String get syncGcalTileSubSignedOut =>
+      'Connexion Google requise au préalable';
+
+  @override
+  String get syncGcalSignInFirst =>
+      'Connecte-toi d\'abord avec Google pour synchroniser.';
+
+  @override
+  String get syncIcsTileTitle => 'Exporter le planning du jour (.ics)';
+
+  @override
+  String get syncIcsTileSub =>
+      'Compatible Apple, Outlook & Google Agenda sans connexion';
+
+  @override
+  String get syncLocalHeader => 'Sauvegarde locale (JSON)';
+
+  @override
+  String get syncExportTitle => 'Exporter une sauvegarde';
+
+  @override
+  String get syncExportSub =>
+      'Enregistrer activités, réflexions, sessions et réglages';
+
+  @override
+  String get syncExportOk => 'Sauvegarde enregistrée.';
+
+  @override
+  String get syncExportErr => 'Impossible de préparer la sauvegarde.';
+
+  @override
+  String get syncImportSub => 'Fusionner ou remplacer depuis un fichier JSON';
+
+  @override
+  String get syncAutoHeader => 'Sauvegarde locale automatique';
+
+  @override
+  String get syncAutoFooter =>
+      'Met à jour le fichier à chaque modification pour protéger tes données.';
+
+  @override
+  String get syncManageHeader => 'Gestion des réglages';
+
+  @override
+  String get syncResetTileTitle => 'Réinitialiser par défaut';
+
+  @override
+  String get syncResetTileSub =>
+      'Restaurer les réglages sans supprimer tes données';
+
+  @override
+  String get syncNeverSaved => 'Pas encore enregistré';
+
+  @override
+  String get syncAutoSwitchTitle => 'Activer la sauvegarde auto';
+
+  @override
+  String get syncAutoSwitchSub =>
+      'Mettre à jour immédiatement à chaque modification';
+
+  @override
+  String syncLastUpdated(Object time) {
+    return 'Dernière mise à jour : $time';
+  }
+
+  @override
+  String get syncStatusActive => 'Actif';
+
+  @override
+  String get syncStatusStopped => 'Arrêté';
+
+  @override
+  String syncSaveErrorPrefix(Object err) {
+    return 'Impossible d\'enregistrer ici : $err';
+  }
+
+  @override
+  String get syncSaveNowBtn => 'Enregistrer';
+
+  @override
+  String get syncSavedNowOk => 'Fichier local mis à jour.';
+
+  @override
+  String get syncShareBtn => 'Partager';
+
+  @override
+  String get syncFileLocationBtn => 'Emplacement';
 }

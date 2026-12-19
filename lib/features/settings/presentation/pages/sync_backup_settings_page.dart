@@ -79,23 +79,24 @@ class _SyncBackupSettingsPageState
     required GlobalKey anchorKey,
     required String title,
   }) {
+    final l10n = AppLocalizations.of(context);
     return showAnchoredSettingsMenu<BackupRestoreMode>(
       context: context,
       anchorKey: anchorKey,
       title: title,
-      subtitle: 'اختر كيف تريد التعامل مع بياناتك الحالية:',
-      options: const [
+      subtitle: l10n.syncRestoreModeSub,
+      options: [
         AnchoredMenuOption(
           value: BackupRestoreMode.merge,
-          title: 'دمج مع البيانات الحالية',
-          subtitle: 'يُبقي على بياناتك ويضيف إليها محتوى الملف',
+          title: l10n.syncMergeTitle,
+          subtitle: l10n.syncMergeSub,
           icon: Icons.merge_rounded,
-          color: Color(0xFF007AFF),
+          color: const Color(0xFF007AFF),
         ),
         AnchoredMenuOption(
           value: BackupRestoreMode.replace,
-          title: 'استبدال البيانات الحالية',
-          subtitle: 'يمسح البيانات الحالية ويستعيد الملف فقط',
+          title: l10n.syncReplaceTitle,
+          subtitle: l10n.syncReplaceSub,
           icon: Icons.delete_sweep_rounded,
           isDestructive: true,
         ),
@@ -104,11 +105,12 @@ class _SyncBackupSettingsPageState
   }
 
   Future<void> _signInWithGoogle() async {
+    final l10n = AppLocalizations.of(context);
     setState(() => _busy = true);
     try {
       final cred = await CloudSyncService.signInWithGoogle();
       if (cred != null && mounted) {
-        appSnack(context, 'تم تسجيل الدخول بنجاح.');
+        appSnack(context, l10n.syncSignInOk);
       }
     } catch (e) {
       if (mounted) appError(context, e);
@@ -118,9 +120,10 @@ class _SyncBackupSettingsPageState
   }
 
   Future<void> _confirmAndCloudRestore() async {
+    final l10n = AppLocalizations.of(context);
     final mode = await _askRestoreMode(
       anchorKey: _cloudRestoreBtnKey,
-      title: 'استعادة من Google Drive',
+      title: l10n.syncCloudRestoreTitle,
     );
     if (mode == null || !mounted) return;
     await _run(() async {
@@ -128,11 +131,12 @@ class _SyncBackupSettingsPageState
       _invalidateAll();
     },
         mode == BackupRestoreMode.merge
-            ? 'تم دمج البيانات من السحابة بنجاح.'
-            : 'تمت الاستعادة من السحابة بنجاح.');
+            ? l10n.syncCloudMergedOk
+            : l10n.syncCloudRestoredOk);
   }
 
   Future<void> _syncGoogleCalendar(AppSettings settings) async {
+    final l10n = AppLocalizations.of(context);
     setState(() => _busy = true);
     try {
       final schedule = await ref.read(todayPrayerScheduleProvider.future);
@@ -143,14 +147,11 @@ class _SyncBackupSettingsPageState
         settings: settings,
       );
       if (mounted) {
-        appSnack(
-          context,
-          'تمت مزامنة ${res.syncedEvents} حدث مع تقويم الرباط في Google.',
-        );
+        appSnack(context, l10n.syncGcalOk(res.syncedEvents));
       }
     } catch (e) {
       if (mounted) {
-        appError(context, e, fallback: 'تعذر المزامنة مع Google Calendar.');
+        appError(context, e, fallback: l10n.syncGcalErr);
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -158,6 +159,7 @@ class _SyncBackupSettingsPageState
   }
 
   Future<void> _exportIcsSchedule(AppSettings settings) async {
+    final l10n = AppLocalizations.of(context);
     setState(() => _busy = true);
     try {
       final schedule = await ref.read(todayPrayerScheduleProvider.future);
@@ -168,11 +170,11 @@ class _SyncBackupSettingsPageState
         settings: settings,
       );
       if (exported && mounted) {
-        appSnack(context, 'تم تجهيز ملف التقويم (.ics).');
+        appSnack(context, l10n.syncIcsOk);
       }
     } catch (e) {
       if (mounted) {
-        appError(context, e, fallback: 'تعذر تصدير ملف التقويم.');
+        appError(context, e, fallback: l10n.syncIcsErr);
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -180,9 +182,10 @@ class _SyncBackupSettingsPageState
   }
 
   Future<void> _confirmAndImport() async {
+    final l10n = AppLocalizations.of(context);
     final mode = await _askRestoreMode(
       anchorKey: _importTileKey,
-      title: 'استيراد نسخة احتياطية',
+      title: l10n.syncImportTitle,
     );
     if (mode == null || !mounted) return;
     setState(() => _busy = true);
@@ -194,13 +197,13 @@ class _SyncBackupSettingsPageState
         appSnack(
           context,
           mode == BackupRestoreMode.merge
-              ? 'تم دمج البيانات المستوردة بنجاح.'
-              : 'تم استبدال البيانات بالنسخة الاحتياطية بنجاح.',
+              ? l10n.syncImportMergedOk
+              : l10n.syncImportReplacedOk,
         );
       }
     } catch (e) {
       if (mounted) {
-        appError(context, e, fallback: 'تعذر استيراد النسخة الاحتياطية.');
+        appError(context, e, fallback: l10n.syncImportErr);
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -208,6 +211,7 @@ class _SyncBackupSettingsPageState
   }
 
   Future<void> _shareAutoBackup() async {
+    final l10n = AppLocalizations.of(context);
     setState(() => _busy = true);
     try {
       final shared = await LocalAutoBackupService.shareAutoBackupFile();
@@ -215,12 +219,12 @@ class _SyncBackupSettingsPageState
         final isMobile = !kIsWeb && (Platform.isAndroid || Platform.isIOS);
         appSnack(
           context,
-          isMobile ? 'تم تجهيز الملف للمشاركة.' : 'تم حفظ نسخة من الملف.',
+          isMobile ? l10n.syncShareMobileOk : l10n.syncShareDesktopOk,
         );
       }
     } catch (e) {
       if (mounted) {
-        appError(context, e, fallback: 'تعذر مشاركة الملف.');
+        appError(context, e, fallback: l10n.syncShareErr);
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -231,35 +235,36 @@ class _SyncBackupSettingsPageState
     AppSettings settings,
     String? currentPath,
   ) async {
+    final l10n = AppLocalizations.of(context);
     final isDesktop =
         !kIsWeb && (Platform.isLinux || Platform.isWindows || Platform.isMacOS);
     final action = await showAnchoredSettingsMenu<String>(
       context: context,
       anchorKey: _locationBtnKey,
-      title: 'مكان ملف الحفظ التلقائي',
+      title: l10n.syncLocationMenuTitle,
       options: [
-        const AnchoredMenuOption(
+        AnchoredMenuOption(
           value: 'change',
-          title: 'تغيير مكان المستند',
-          subtitle: 'اختر مجلداً أو مساراً جديداً للملف',
+          title: l10n.syncLocationChangeTitle,
+          subtitle: l10n.syncLocationChangeSub,
           icon: Icons.drive_file_move_rounded,
-          color: Color(0xFFFF9500),
+          color: const Color(0xFFFF9500),
         ),
         if (isDesktop)
-          const AnchoredMenuOption(
+          AnchoredMenuOption(
             value: 'open',
-            title: 'فتح المجلد الحالي',
-            subtitle: 'عرض الملف مباشرة في مدير الملفات',
+            title: l10n.syncLocationOpenTitle,
+            subtitle: l10n.syncLocationOpenSub,
             icon: Icons.folder_open_rounded,
-            color: Color(0xFF007AFF),
+            color: const Color(0xFF007AFF),
           ),
         if (settings.autoLocalBackupPath != null)
-          const AnchoredMenuOption(
+          AnchoredMenuOption(
             value: 'reset',
-            title: 'العودة للمسار الافتراضي',
-            subtitle: 'استخدام مجلد التطبيق الافتراضي',
+            title: l10n.syncLocationResetTitle,
+            subtitle: l10n.syncLocationResetSub,
             icon: Icons.settings_backup_restore_rounded,
-            color: Color(0xFF5856D6),
+            color: const Color(0xFF5856D6),
           ),
       ],
     );
@@ -268,7 +273,7 @@ class _SyncBackupSettingsPageState
     if (action == 'open') {
       await _run(
         () => LocalAutoBackupService.openContainingFolder(),
-        'تم فتح المجلد.',
+        l10n.syncFolderOpenedOk,
       );
     } else if (action == 'reset') {
       await _run(() async {
@@ -278,7 +283,7 @@ class _SyncBackupSettingsPageState
                 clearAutoLocalBackupPath: true,
               ),
             );
-      }, 'تمت استعادة المسار الافتراضي.');
+      }, l10n.syncPathResetOk);
     } else if (action == 'change') {
       await _pickAutoBackupLocation(settings, currentPath);
     }
@@ -288,6 +293,7 @@ class _SyncBackupSettingsPageState
     AppSettings settings,
     String? currentPath,
   ) async {
+    final l10n = AppLocalizations.of(context);
     try {
       String? initialDir;
       if (currentPath != null) {
@@ -302,7 +308,7 @@ class _SyncBackupSettingsPageState
           (Platform.isLinux || Platform.isWindows || Platform.isMacOS);
       if (isDesktop) {
         chosenPath = await FilePicker.platform.saveFile(
-          dialogTitle: 'اختر مكان حفظ الملف التلقائي',
+          dialogTitle: l10n.syncPickFileTitle,
           fileName: currentPath != null
               ? File(currentPath).uri.pathSegments.last
               : LocalAutoBackupService.fileName,
@@ -315,7 +321,7 @@ class _SyncBackupSettingsPageState
         }
       } else {
         chosenPath = await FilePicker.platform.getDirectoryPath(
-          dialogTitle: 'اختر مجلد الحفظ التلقائي',
+          dialogTitle: l10n.syncPickFolderTitle,
           initialDirectory: initialDir,
         );
       }
@@ -328,43 +334,40 @@ class _SyncBackupSettingsPageState
             ),
           );
       if (mounted) {
-        appSnack(context, 'تم تغيير مكان المستند وحفظه.');
+        appSnack(context, l10n.syncPathChangedOk);
       }
     } catch (e) {
       if (mounted) {
-        appError(
-          context,
-          e,
-          fallback: 'تعذر تغيير مكان الملف على هذا الجهاز.',
-        );
+        appError(context, e, fallback: l10n.syncPathChangeErr);
       }
     }
   }
 
   Future<void> _confirmAndResetSettings() async {
+    final l10n = AppLocalizations.of(context);
     final choice = await showAnchoredSettingsMenu<String>(
       context: context,
       anchorKey: _resetTileKey,
-      title: 'إعادة الضبط والمسح',
-      subtitle: 'اختر نطاق إعادة الضبط المطلوب بدقة:',
-      options: const [
+      title: l10n.syncResetMenuTitle,
+      subtitle: l10n.syncResetMenuSub,
+      options: [
         AnchoredMenuOption(
           value: 'settings_only',
-          title: 'إعادة ضبط الإعدادات فقط',
-          subtitle: 'المظهر، الصلاة، والإشعارات دون حذف بياناتك',
+          title: l10n.syncResetSettingsOnlyTitle,
+          subtitle: l10n.syncResetSettingsOnlySub,
           icon: Icons.tune_rounded,
         ),
         AnchoredMenuOption(
           value: 'data_only',
-          title: 'حذف كل البيانات فقط',
-          subtitle: 'الأنشطة، المشاريع، التأملات، التركيز، ومحادثات المساعد',
+          title: l10n.syncResetDataOnlyTitle,
+          subtitle: l10n.syncResetDataOnlySub,
           icon: Icons.cleaning_services_outlined,
           isDestructive: true,
         ),
         AnchoredMenuOption(
           value: 'factory_all',
-          title: 'حذف البيانات وإعادة كل الإعدادات',
-          subtitle: 'ضبط مصنع كامل (يمسح كل شيء بما فيه رمز القفل)',
+          title: l10n.syncResetFactoryTitle,
+          subtitle: l10n.syncResetFactorySub,
           icon: Icons.delete_forever_rounded,
           isDestructive: true,
         ),
@@ -379,18 +382,22 @@ class _SyncBackupSettingsPageState
             .updateSettings(AppSettings.defaults);
         ref.invalidate(todayPrayerScheduleProvider);
         ref.invalidate(prayerScheduleProvider);
-      }, 'تمت إعادة ضبط الإعدادات فقط للافتراضي.');
+      }, l10n.syncResetSettingsDone);
       return;
     }
 
     final isFactory = choice == 'factory_all';
     final confirmed = await confirmDestructiveAction(
       context,
-      title: isFactory ? 'ضبط مصنع كامل؟' : 'حذف كل البيانات؟',
+      title: isFactory
+          ? l10n.syncResetFactoryConfirmTitle
+          : l10n.syncResetDataConfirmTitle,
       message: isFactory
-          ? 'سيتم حذف جميع الأنشطة والمشاريع والتأملات وجلسات التركيز ومحادثات المساعد ومفتاح API ورمز القفل وإعادة كل الإعدادات. لا يمكن التراجع.'
-          : 'سيتم حذف جميع الأنشطة والمشاريع والتأملات وجلسات التركيز والتفريغ الذهني والسلسلة ومحادثات المساعد مع الإبقاء على إعداداتك ورمز القفل. لا يمكن التراجع.',
-      confirmLabel: isFactory ? 'تأكيد ضبط المصنع' : 'تأكيد حذف البيانات',
+          ? l10n.syncResetFactoryConfirmMsg
+          : l10n.syncResetDataConfirmMsg,
+      confirmLabel: isFactory
+          ? l10n.syncResetFactoryConfirmBtn
+          : l10n.syncResetDataConfirmBtn,
     );
     if (!confirmed || !mounted) return;
 
@@ -429,15 +436,13 @@ class _SyncBackupSettingsPageState
         await meta.deleteAll(keysToDelete);
       }
       _invalidateAll();
-    },
-        isFactory
-            ? 'تمت إعادة التطبيق بالكامل لحالة المصنع.'
-            : 'تم حذف كل البيانات مع الاحتفاظ بإعداداتك.');
+    }, isFactory ? l10n.syncResetFactoryDone : l10n.syncResetDataDone);
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final settings =
         ref.watch(settingsProvider).valueOrNull ?? AppSettings.defaults;
 
@@ -450,7 +455,7 @@ class _SyncBackupSettingsPageState
           ),
           slivers: [
             FrostedSettingsSliverAppBar(
-              title: AppLocalizations.of(context).settingsSyncTitle,
+              title: l10n.settingsSyncTitle,
             ),
             SliverToBoxAdapter(
               child: StreamBuilder<User?>(
@@ -462,9 +467,14 @@ class _SyncBackupSettingsPageState
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const SettingsSectionHeader(
-                        title: 'المزامنة السحابية (Google)',
-                        padding: EdgeInsetsDirectional.fromSTEB(20, 12, 20, 8),
+                      SettingsSectionHeader(
+                        title: l10n.syncCloudHeader,
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                          20,
+                          12,
+                          20,
+                          8,
+                        ),
                       ),
                       SettingsGroupCard(
                         dividerIndent: 16,
@@ -495,8 +505,8 @@ class _SyncBackupSettingsPageState
                                           Text(
                                             signedIn
                                                 ? (user.displayName ??
-                                                    'حساب Google')
-                                                : 'غير متصل بالسحابة',
+                                                    l10n.syncGoogleAccountFallback)
+                                                : l10n.syncNotConnected,
                                             style: theme.textTheme.titleSmall
                                                 ?.copyWith(
                                               fontWeight: FontWeight.w700,
@@ -506,8 +516,8 @@ class _SyncBackupSettingsPageState
                                           Text(
                                             signedIn
                                                 ? (user.email ??
-                                                    'المزامنة متاحة')
-                                                : 'سجّل الدخول لحفظ نسخة سحابية آمنة',
+                                                    l10n.syncAvailable)
+                                                : l10n.syncSignInPrompt,
                                             style: theme.textTheme.bodySmall,
                                           ),
                                         ],
@@ -525,7 +535,7 @@ class _SyncBackupSettingsPageState
                                       borderRadius: BorderRadius.circular(10),
                                     ),
                                     child: Text(
-                                      'المزامنة السحابية غير متاحة على هذا الجهاز. بياناتك محفوظة محلياً.',
+                                      l10n.syncUnavailableDevice,
                                       style:
                                           theme.textTheme.bodySmall?.copyWith(
                                         color: theme.colorScheme.error,
@@ -549,7 +559,7 @@ class _SyncBackupSettingsPageState
                                             ? null
                                             : _signInWithGoogle,
                                     icon: const Icon(Icons.login_rounded),
-                                    label: const Text('تسجيل الدخول بـ Google'),
+                                    label: Text(l10n.syncSignInBtn),
                                     style: FilledButton.styleFrom(
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 12),
@@ -568,12 +578,12 @@ class _SyncBackupSettingsPageState
                                               : () => _run(() async {
                                                     await CloudSyncService
                                                         .uploadBackup();
-                                                  }, 'تم رفع النسخة إلى Google Drive.'),
+                                                  }, l10n.syncUploadedOk),
                                           icon: const Icon(
                                             Icons.cloud_upload_outlined,
                                             size: 18,
                                           ),
-                                          label: const Text('رفع لـ Drive'),
+                                          label: Text(l10n.syncUploadDriveBtn),
                                           style: FilledButton.styleFrom(
                                             padding: const EdgeInsets.symmetric(
                                                 vertical: 11),
@@ -596,7 +606,7 @@ class _SyncBackupSettingsPageState
                                               Icons.cloud_download_outlined,
                                               size: 18,
                                             ),
-                                            label: const Text('استعادة'),
+                                            label: Text(l10n.syncRestoreBtn),
                                             style: OutlinedButton.styleFrom(
                                               padding:
                                                   const EdgeInsets.symmetric(
@@ -617,10 +627,10 @@ class _SyncBackupSettingsPageState
                                         ? null
                                         : () => _run(() async {
                                               await CloudSyncService.signOut();
-                                            }, 'تم تسجيل الخروج.'),
+                                            }, l10n.syncSignedOutOk),
                                     icon: const Icon(Icons.logout_rounded,
                                         size: 18),
-                                    label: const Text('تسجيل الخروج'),
+                                    label: Text(l10n.syncSignOutBtn),
                                     style: TextButton.styleFrom(
                                       foregroundColor: theme.colorScheme.error,
                                     ),
@@ -631,26 +641,22 @@ class _SyncBackupSettingsPageState
                           ),
                         ],
                       ),
-                      const SettingsSectionHeader(
-                        title: 'التكامل مع التقويم',
-                      ),
+                      SettingsSectionHeader(title: l10n.syncCalendarHeader),
                       SettingsGroupCard(
                         children: [
                           SettingsNavTile(
                             icon: Icons.event_available_rounded,
                             iconColor: const Color(0xFF007AFF),
-                            title: 'مزامنة أوقات اليوم مع Google Calendar',
+                            title: l10n.syncGcalTileTitle,
                             subtitle: signedIn
-                                ? 'يُنشئ تقويم «الرباط — أوقات الصلاة» دون إزعاج تقويمك'
-                                : 'يتطلب تسجيل الدخول بحساب Google أولاً',
+                                ? l10n.syncGcalTileSubSignedIn
+                                : l10n.syncGcalTileSubSignedOut,
                             onTap: _busy
                                 ? null
                                 : () {
                                     if (!signedIn) {
                                       appSnack(
-                                        context,
-                                        'يرجى تسجيل الدخول بحساب Google أولاً لتفعيل مزامنة التقويم.',
-                                      );
+                                          context, l10n.syncGcalSignInFirst);
                                       return;
                                     }
                                     _syncGoogleCalendar(settings);
@@ -659,26 +665,22 @@ class _SyncBackupSettingsPageState
                           SettingsNavTile(
                             icon: Icons.calendar_month_rounded,
                             iconColor: const Color(0xFF5856D6),
-                            title: 'تصدير جدول اليوم (.ics)',
-                            subtitle:
-                                'يعمل مع Apple Calendar وOutlook وGoogle Calendar بدون تسجيل',
+                            title: l10n.syncIcsTileTitle,
+                            subtitle: l10n.syncIcsTileSub,
                             onTap: _busy
                                 ? null
                                 : () => _exportIcsSchedule(settings),
                           ),
                         ],
                       ),
-                      const SettingsSectionHeader(
-                        title: 'النسخ الاحتياطي المحلي (JSON)',
-                      ),
+                      SettingsSectionHeader(title: l10n.syncLocalHeader),
                       SettingsGroupCard(
                         children: [
                           SettingsNavTile(
                             icon: Icons.save_alt_rounded,
                             iconColor: const Color(0xFF34C759),
-                            title: 'تصدير نسخة احتياطية',
-                            subtitle:
-                                'حفظ الأنشطة والتأملات والجلسات والإعدادات في ملف',
+                            title: l10n.syncExportTitle,
+                            subtitle: l10n.syncExportSub,
                             onTap: _busy
                                 ? null
                                 : () async {
@@ -688,18 +690,14 @@ class _SyncBackupSettingsPageState
                                       final exported = await BackupExportService
                                           .exportInteractive();
                                       if (exported && context.mounted) {
-                                        appSnack(
-                                          context,
-                                          'تم حفظ النسخة الاحتياطية.',
-                                        );
+                                        appSnack(context, l10n.syncExportOk);
                                       }
                                     } catch (e) {
                                       if (context.mounted) {
                                         appError(
                                           context,
                                           e,
-                                          fallback:
-                                              'تعذر تجهيز النسخة الاحتياطية.',
+                                          fallback: l10n.syncExportErr,
                                         );
                                       }
                                     } finally {
@@ -714,23 +712,17 @@ class _SyncBackupSettingsPageState
                             child: SettingsNavTile(
                               icon: Icons.file_upload_outlined,
                               iconColor: const Color(0xFFFF9500),
-                              title: 'استيراد نسخة احتياطية',
-                              subtitle:
-                                  'دمج أو استبدال البيانات بملف JSON سابق',
+                              title: l10n.syncImportTitle,
+                              subtitle: l10n.syncImportSub,
                               onTap: _busy ? null : _confirmAndImport,
                             ),
                           ),
                         ],
                       ),
-                      const SettingsSectionHeader(
-                        title: 'الحفظ التلقائي الفوري في ملف محلي',
-                      ),
-                      _buildAutoLocalBackupCard(theme, settings),
-                      const SettingsSectionFooter(
-                        text:
-                            'يُحدّث الملف تلقائياً وفورياً مع كل تغيير في أنشطتك أو تأملاتك أو إعداداتك لضمان أمان بياناتك محلياً.',
-                      ),
-                      const SettingsSectionHeader(title: 'إدارة الإعدادات'),
+                      SettingsSectionHeader(title: l10n.syncAutoHeader),
+                      _buildAutoLocalBackupCard(theme, l10n, settings),
+                      SettingsSectionFooter(text: l10n.syncAutoFooter),
+                      SettingsSectionHeader(title: l10n.syncManageHeader),
                       SettingsGroupCard(
                         children: [
                           KeyedSubtree(
@@ -738,9 +730,8 @@ class _SyncBackupSettingsPageState
                             child: SettingsNavTile(
                               icon: Icons.restart_alt_rounded,
                               iconColor: const Color(0xFFFF3B30),
-                              title: 'إعادة ضبط الإعدادات للافتراضي',
-                              subtitle:
-                                  'استعادة إعدادات التطبيق دون حذف أنشطتك أو تأملاتك',
+                              title: l10n.syncResetTileTitle,
+                              subtitle: l10n.syncResetTileSub,
                               onTap: _busy ? null : _confirmAndResetSettings,
                             ),
                           ),
@@ -758,14 +749,19 @@ class _SyncBackupSettingsPageState
     );
   }
 
-  Widget _buildAutoLocalBackupCard(ThemeData theme, AppSettings settings) {
+  Widget _buildAutoLocalBackupCard(
+    ThemeData theme,
+    AppLocalizations l10n,
+    AppSettings settings,
+  ) {
     final isDark = theme.brightness == Brightness.dark;
+    final localeCode = Localizations.localeOf(context).languageCode;
     return ValueListenableBuilder<LocalAutoBackupState>(
       valueListenable: LocalAutoBackupService.statusNotifier,
       builder: (context, status, _) {
         final lastSavedText = status.lastSavedAt == null
-            ? 'لم يُحفظ بعد'
-            : DateFormat('yyyy/MM/dd – HH:mm:ss', 'ar')
+            ? l10n.syncNeverSaved
+            : DateFormat('yyyy/MM/dd – HH:mm:ss', localeCode)
                 .format(status.lastSavedAt!.toLocal());
         final expanded =
             settings.autoLocalBackupEnabled || status.filePath != null;
@@ -776,8 +772,8 @@ class _SyncBackupSettingsPageState
             SettingsSwitchTile(
               icon: Icons.autorenew_rounded,
               iconColor: const Color(0xFF34C759),
-              title: 'تفعيل الحفظ التلقائي الفوري',
-              subtitle: 'تحديث ملف النسخة المحلية فوراً عند أي تعديل',
+              title: l10n.syncAutoSwitchTitle,
+              subtitle: l10n.syncAutoSwitchSub,
               value: settings.autoLocalBackupEnabled,
               onChanged: _busy
                   ? (_) {}
@@ -825,8 +821,10 @@ class _SyncBackupSettingsPageState
                                     Expanded(
                                       child: Text(
                                         status.isWriting
-                                            ? 'جاري الحفظ…'
-                                            : 'آخر تحديث: $lastSavedText',
+                                            ? l10n.reflectionEditorSaving
+                                            : l10n.syncLastUpdated(
+                                                lastSavedText,
+                                              ),
                                         style:
                                             theme.textTheme.bodySmall?.copyWith(
                                           fontWeight: FontWeight.w600,
@@ -835,8 +833,8 @@ class _SyncBackupSettingsPageState
                                     ),
                                     SettingsStatusPill(
                                       label: settings.autoLocalBackupEnabled
-                                          ? 'نشط'
-                                          : 'متوقف',
+                                          ? l10n.syncStatusActive
+                                          : l10n.syncStatusStopped,
                                       color: settings.autoLocalBackupEnabled
                                           ? const Color(0xFF34C759)
                                           : theme.colorScheme.onSurface
@@ -861,7 +859,9 @@ class _SyncBackupSettingsPageState
                                 if (status.lastError != null) ...[
                                   const SizedBox(height: 6),
                                   Text(
-                                    'تعذر الحفظ في المسار المحدد: ${status.lastError}',
+                                    l10n.syncSaveErrorPrefix(
+                                      status.lastError!,
+                                    ),
                                     style: theme.textTheme.bodySmall?.copyWith(
                                       color: theme.colorScheme.error,
                                       fontSize: 11.5,
@@ -877,12 +877,12 @@ class _SyncBackupSettingsPageState
                               Expanded(
                                 child: _TelegramQuickAction(
                                   icon: Icons.save_rounded,
-                                  label: 'حفظ الآن',
+                                  label: l10n.syncSaveNowBtn,
                                   color: const Color(0xFF34C759),
                                   enabled: !_busy,
                                   onTap: () => _run(
                                     () => LocalAutoBackupService.writeNow(),
-                                    'تم تحديث الملف المحلي الآن.',
+                                    l10n.syncSavedNowOk,
                                   ),
                                 ),
                               ),
@@ -890,7 +890,7 @@ class _SyncBackupSettingsPageState
                               Expanded(
                                 child: _TelegramQuickAction(
                                   icon: Icons.ios_share_rounded,
-                                  label: 'مشاركة',
+                                  label: l10n.syncShareBtn,
                                   color: const Color(0xFF007AFF),
                                   enabled: !_busy,
                                   onTap: _shareAutoBackup,
@@ -902,7 +902,7 @@ class _SyncBackupSettingsPageState
                                   key: _locationBtnKey,
                                   child: _TelegramQuickAction(
                                     icon: Icons.folder_rounded,
-                                    label: 'مكان الملف',
+                                    label: l10n.syncFileLocationBtn,
                                     color: const Color(0xFFFF9500),
                                     enabled: !_busy,
                                     onTap: () => _showLocationMenu(
