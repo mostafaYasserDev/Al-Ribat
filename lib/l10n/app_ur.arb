@@ -1596,5 +1596,6 @@
   "aiMemoryResetBtn": "انداز کی یادداشت صاف کریں",
   "aiMemoryResetSnack": "انداز کی یادداشت صاف ہو گئی",
   "aiToolUpdateUserStyle": "اندازِ گفتگو اپڈیٹ کریں",
-  "aiToolBtnSavePreference": "ترجیح محفوظ کریں"
+  "aiToolBtnSavePreference": "ترجیح محفوظ کریں",
+  "focusCompleteAddReflection": "احساس یا نوٹ شامل کریں (اختیاری)"
 }

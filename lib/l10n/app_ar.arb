@@ -356,6 +356,7 @@
   },
   "focusCompleteMoodPrompt": "كيف كان شعورك خلال هذه الجلسة؟ (اختياري)",
   "focusCompleteNoteHint": "سجل خاطرة أو فكرة خطرت ببالك أثناء التركيز...",
+  "focusCompleteAddReflection": "إضافة شعور أو خاطرة (اختياري)",
   "reflectionEditHistoryTitle": "سجل التعديلات",
   "reflectionEditHistoryEmpty": "لا توجد تعديلات سابقة لهذا التأمل.",
   "reflectionFullViewTitle": "التأمل كاملاً",

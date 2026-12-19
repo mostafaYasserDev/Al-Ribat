@@ -617,6 +617,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'سجل خاطرة أو فكرة خطرت ببالك أثناء التركيز...';
 
   @override
+  String get focusCompleteAddReflection => 'إضافة شعور أو خاطرة (اختياري)';
+
+  @override
   String get reflectionEditHistoryTitle => 'سجل التعديلات';
 
   @override

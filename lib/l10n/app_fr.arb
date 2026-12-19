@@ -1596,5 +1596,6 @@
   "aiMemoryResetBtn": "Effacer la mémoire de style",
   "aiMemoryResetSnack": "Mémoire de style effacée",
   "aiToolUpdateUserStyle": "Mettre à jour le style",
-  "aiToolBtnSavePreference": "Enregistrer"
+  "aiToolBtnSavePreference": "Enregistrer",
+  "focusCompleteAddReflection": "Ajouter une humeur ou une note (facultatif)"
 }

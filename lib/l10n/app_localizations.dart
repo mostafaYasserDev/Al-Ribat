@@ -1210,6 +1210,12 @@ abstract class AppLocalizations {
   /// **'سجل خاطرة أو فكرة خطرت ببالك أثناء التركيز...'**
   String get focusCompleteNoteHint;
 
+  /// No description provided for @focusCompleteAddReflection.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة شعور أو خاطرة (اختياري)'**
+  String get focusCompleteAddReflection;
+
   /// No description provided for @reflectionEditHistoryTitle.
   ///
   /// In ar, this message translates to:

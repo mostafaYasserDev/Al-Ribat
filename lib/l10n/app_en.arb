@@ -1596,5 +1596,6 @@
   "aiMemoryResetBtn": "Clear Style Memory",
   "aiMemoryResetSnack": "Style memory cleared",
   "aiToolUpdateUserStyle": "Update communication style",
-  "aiToolBtnSavePreference": "Save Preference"
+  "aiToolBtnSavePreference": "Save Preference",
+  "focusCompleteAddReflection": "Add mood or note (optional)"
 }

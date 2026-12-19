@@ -618,6 +618,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get focusCompleteNoteHint => 'Tulis renungan atau ide singkat...';
 
   @override
+  String get focusCompleteAddReflection =>
+      'Tambah perasaan atau catatan (opsional)';
+
+  @override
   String get reflectionEditHistoryTitle => 'Riwayat perubahan';
 
   @override

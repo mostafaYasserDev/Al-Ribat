@@ -612,6 +612,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get focusCompleteNoteHint => 'کوئی مختصر خیال یا نوٹ لکھیں...';
 
   @override
+  String get focusCompleteAddReflection => 'احساس یا نوٹ شامل کریں (اختیاری)';
+
+  @override
   String get reflectionEditHistoryTitle => 'ترامیم کا ریکارڈ';
 
   @override

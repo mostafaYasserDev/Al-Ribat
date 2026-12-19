@@ -618,6 +618,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get focusCompleteNoteHint => 'Aklına gelen kısa bir not yaz...';
 
   @override
+  String get focusCompleteAddReflection => 'Duygu veya not ekle (isteğe bağlı)';
+
+  @override
   String get reflectionEditHistoryTitle => 'Düzenleme geçmişi';
 
   @override

@@ -617,6 +617,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get focusCompleteNoteHint => 'Notez une réflexion ou une idée...';
 
   @override
+  String get focusCompleteAddReflection =>
+      'Ajouter une humeur ou une note (facultatif)';
+
+  @override
   String get reflectionEditHistoryTitle => 'Historique des modifications';
 
   @override

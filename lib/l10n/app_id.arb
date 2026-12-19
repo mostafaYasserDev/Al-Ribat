@@ -1596,5 +1596,6 @@
   "aiMemoryResetBtn": "Hapus Memori Gaya",
   "aiMemoryResetSnack": "Memori gaya dihapus",
   "aiToolUpdateUserStyle": "Perbarui gaya komunikasi",
-  "aiToolBtnSavePreference": "Simpan Preferensi"
+  "aiToolBtnSavePreference": "Simpan Preferensi",
+  "focusCompleteAddReflection": "Tambah perasaan atau catatan (opsional)"
 }

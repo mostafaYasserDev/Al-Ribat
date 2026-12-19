@@ -619,6 +619,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Capture a quick reflection or thought...';
 
   @override
+  String get focusCompleteAddReflection => 'Add mood or note (optional)';
+
+  @override
   String get reflectionEditHistoryTitle => 'Edit history';
 
   @override
