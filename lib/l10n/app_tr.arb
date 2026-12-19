@@ -1650,5 +1650,6 @@
   "projectsStarterSectionTitle": "Şablonla başla",
   "projectsSeeAllTemplates": "Tümünü gör",
   "projectsMenuTitle": "Proje seçenekleri",
-  "projectsBulkAssignCountSub": "Bir projeye bağlı olmayan {count} genel görev"
+  "projectsBulkAssignCountSub": "Bir projeye bağlı olmayan {count} genel görev",
+  "homeHeaderAiLabel": "Asistan"
 }

@@ -2658,5 +2658,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "homeHeaderAiLabel": "مساعد"
 }

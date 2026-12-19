@@ -5603,4 +5603,7 @@ class AppLocalizationsId extends AppLocalizations {
   String projectsBulkAssignCountSub(int count) {
     return '$count tugas umum belum terhubung ke proyek';
   }
+
+  @override
+  String get homeHeaderAiLabel => 'AI';
 }

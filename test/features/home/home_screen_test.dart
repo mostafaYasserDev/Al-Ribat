@@ -273,7 +273,8 @@ void main() {
     await tester.tap(find.byIcon(Icons.insights_rounded));
     await tester.pumpAndSettle();
 
-    expect(find.text('الإحصائيات'), findsOneWidget);
+    expect(find.byType(StatsScreen), findsOneWidget);
+    expect(find.text('الإحصائيات'), findsAtLeastNWidgets(1));
     expect(find.text('معدل الالتزام الأسبوعي'), findsOneWidget);
     expect(find.text('نبض الأسبوع'), findsOneWidget);
 

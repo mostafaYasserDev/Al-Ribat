@@ -1650,5 +1650,6 @@
   "projectsStarterSectionTitle": "Mulai dari templat",
   "projectsSeeAllTemplates": "Lihat semua",
   "projectsMenuTitle": "Opsi proyek",
-  "projectsBulkAssignCountSub": "{count} tugas umum belum terhubung ke proyek"
+  "projectsBulkAssignCountSub": "{count} tugas umum belum terhubung ke proyek",
+  "homeHeaderAiLabel": "AI"
 }

@@ -5582,4 +5582,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String projectsBulkAssignCountSub(int count) {
     return '$count ungrouped tasks not linked to a project';
   }
+
+  @override
+  String get homeHeaderAiLabel => 'AI';
 }

@@ -1650,5 +1650,6 @@
   "projectsStarterSectionTitle": "Start with a template",
   "projectsSeeAllTemplates": "See all",
   "projectsMenuTitle": "Project options",
-  "projectsBulkAssignCountSub": "{count} ungrouped tasks not linked to a project"
+  "projectsBulkAssignCountSub": "{count} ungrouped tasks not linked to a project",
+  "homeHeaderAiLabel": "AI"
 }

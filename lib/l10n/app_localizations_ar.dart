@@ -5524,4 +5524,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String projectsBulkAssignCountSub(int count) {
     return '$count مهمة عامة غير مرتبطة بمشروع';
   }
+
+  @override
+  String get homeHeaderAiLabel => 'مساعد';
 }

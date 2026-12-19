@@ -5570,4 +5570,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String projectsBulkAssignCountSub(int count) {
     return '$count عام کام جو کسی منصوبے سے منسلک نہیں';
   }
+
+  @override
+  String get homeHeaderAiLabel => 'معاون';
 }

@@ -38,7 +38,6 @@ class HomeScreenState extends ConsumerState<HomeScreen>
     with WidgetsBindingObserver {
   Timer? _uiTicker;
   PrayerPhase? _selectedPhase;
-  double _syncTurns = 0.0;
 
   /// Opens the Add Activity sheet from the center dock orb in [AppShell].
   void openAddActivityFromShell({
@@ -110,7 +109,6 @@ class HomeScreenState extends ConsumerState<HomeScreen>
       setState(() => _selectedPhase = null);
     }
     _lastTickDay = today;
-    setState(() => _syncTurns += 1.0);
     ref.invalidate(todayPrayerScheduleProvider);
     ref.invalidate(prayerScheduleProvider);
     ref.invalidate(dayStateProvider);
@@ -277,77 +275,31 @@ class HomeScreenState extends ConsumerState<HomeScreen>
           backgroundColor: theme.scaffoldBackgroundColor,
           actions: [
             Padding(
-              padding: const EdgeInsetsDirectional.only(end: 6),
-              child: Builder(
-                builder: (aiBtnCtx) => _HomeHeaderPillButton(
-                  icon: Icons.auto_awesome_rounded,
-                  tooltip: AppLocalizations.of(context).settingsAiTitle,
-                  color: const Color(0xFF5856D6),
-                  onTap: () {
-                    HapticFeedback.lightImpact();
-                    AiChatScreen.open(
-                      context,
-                      sourceContext: aiBtnCtx,
-                      sourceColor: isDark
-                          ? const Color(0xFF1D1B38)
-                          : const Color(0xFF5856D6).withValues(alpha: 0.14),
-                    );
-                  },
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 6),
-              child: Builder(
-                builder: (statsBtnCtx) => _HomeHeaderPillButton(
-                  icon: Icons.insights_rounded,
-                  tooltip: AppLocalizations.of(context).statsTitle,
-                  color: const Color(0xFF007AFF),
-                  onTap: () {
-                    HapticFeedback.lightImpact();
-                    StatsScreen.open(
-                      context,
-                      sourceContext: statsBtnCtx,
-                      sourceColor: isDark
-                          ? const Color(0xFF152036)
-                          : const Color(0xFF007AFF).withValues(alpha: 0.14),
-                    );
-                  },
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 12),
-              child: Tooltip(
-                message: AppLocalizations.of(context).commonRefresh,
-                child: Material(
-                  color: isDark
-                      ? const Color(0xFF152036)
-                      : theme.colorScheme.surfaceContainerHighest
-                          .withValues(alpha: 0.7),
-                  borderRadius: BorderRadius.circular(12),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(12),
-                    onTap: () {
-                      HapticFeedback.selectionClick();
-                      _refreshData();
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.all(8),
-                      child: AnimatedRotation(
-                        turns: _syncTurns,
-                        duration: const Duration(milliseconds: 450),
-                        curve: Curves.easeOutCubic,
-                        child: Icon(
-                          Icons.sync_rounded,
-                          size: 20,
-                          color: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.8),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+              padding: const EdgeInsetsDirectional.only(end: 16),
+              child: _HomeUnifiedActionPill(
+                aiLabel: AppLocalizations.of(context).homeHeaderAiLabel,
+                aiTooltip: AppLocalizations.of(context).settingsAiTitle,
+                statsLabel: AppLocalizations.of(context).statsTitle,
+                onOpenAi: (aiBtnCtx) {
+                  HapticFeedback.lightImpact();
+                  AiChatScreen.open(
+                    context,
+                    sourceContext: aiBtnCtx,
+                    sourceColor: isDark
+                        ? const Color(0xFF1D1B38)
+                        : const Color(0xFF5856D6).withValues(alpha: 0.14),
+                  );
+                },
+                onOpenStats: (statsBtnCtx) {
+                  HapticFeedback.lightImpact();
+                  StatsScreen.open(
+                    context,
+                    sourceContext: statsBtnCtx,
+                    sourceColor: isDark
+                        ? const Color(0xFF152036)
+                        : const Color(0xFF007AFF).withValues(alpha: 0.14),
+                  );
+                },
               ),
             ),
           ],
@@ -355,7 +307,7 @@ class HomeScreenState extends ConsumerState<HomeScreen>
             titlePadding: const EdgeInsetsDirectional.only(
               start: 20,
               bottom: 14,
-              end: 120,
+              end: 184,
             ),
             centerTitle: false,
             title: GestureDetector(
@@ -564,38 +516,119 @@ class _HomeQuoteBanner extends StatelessWidget {
   }
 }
 
-class _HomeHeaderPillButton extends StatelessWidget {
-  const _HomeHeaderPillButton({
-    required this.icon,
-    required this.tooltip,
-    required this.color,
-    required this.onTap,
+class _HomeUnifiedActionPill extends StatelessWidget {
+  const _HomeUnifiedActionPill({
+    required this.aiLabel,
+    required this.aiTooltip,
+    required this.statsLabel,
+    required this.onOpenAi,
+    required this.onOpenStats,
   });
 
-  final IconData icon;
-  final String tooltip;
-  final Color color;
-  final VoidCallback onTap;
+  final String aiLabel;
+  final String aiTooltip;
+  final String statsLabel;
+  final void Function(BuildContext sourceContext) onOpenAi;
+  final void Function(BuildContext sourceContext) onOpenStats;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    return Tooltip(
-      message: tooltip,
-      child: Material(
-        color: isDark
-            ? const Color(0xFF152036)
-            : theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.7),
-        borderRadius: BorderRadius.circular(12),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(12),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(8),
-            child: Icon(icon, size: 20, color: color),
+    final bg = isDark
+        ? const Color(0xFF152036)
+        : theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.68);
+    final borderColor =
+        theme.colorScheme.onSurface.withValues(alpha: isDark ? 0.10 : 0.06);
+
+    return Container(
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: borderColor, width: 0.7),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Builder(
+            builder: (aiCtx) => Tooltip(
+              message: aiTooltip,
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: () => onOpenAi(aiCtx),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 7,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.auto_awesome_rounded,
+                          size: 16,
+                          color: Color(0xFF5856D6),
+                        ),
+                        const SizedBox(width: 5),
+                        Text(
+                          aiLabel,
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF5856D6),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ),
-        ),
+          Container(
+            width: 0.7,
+            height: 18,
+            color: borderColor,
+          ),
+          Builder(
+            builder: (statsCtx) => Tooltip(
+              message: statsLabel,
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: () => onOpenStats(statsCtx),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 7,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.insights_rounded,
+                          size: 16,
+                          color: Color(0xFF007AFF),
+                        ),
+                        const SizedBox(width: 5),
+                        Text(
+                          statsLabel,
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF007AFF),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

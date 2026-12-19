@@ -5621,4 +5621,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String projectsBulkAssignCountSub(int count) {
     return '$count tâches générales non liées à un projet';
   }
+
+  @override
+  String get homeHeaderAiLabel => 'IA';
 }

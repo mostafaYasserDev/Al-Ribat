@@ -1650,5 +1650,6 @@
   "projectsStarterSectionTitle": "ٹیمپلیٹ سے شروع کریں",
   "projectsSeeAllTemplates": "سب دیکھیں",
   "projectsMenuTitle": "منصوبے کے اختیارات",
-  "projectsBulkAssignCountSub": "{count} عام کام جو کسی منصوبے سے منسلک نہیں"
+  "projectsBulkAssignCountSub": "{count} عام کام جو کسی منصوبے سے منسلک نہیں",
+  "homeHeaderAiLabel": "معاون"
 }

@@ -10013,6 +10013,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{count} مهمة عامة غير مرتبطة بمشروع'**
   String projectsBulkAssignCountSub(int count);
+
+  /// No description provided for @homeHeaderAiLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مساعد'**
+  String get homeHeaderAiLabel;
 }
 
 class _AppLocalizationsDelegate

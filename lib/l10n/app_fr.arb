@@ -1650,5 +1650,6 @@
   "projectsStarterSectionTitle": "Commencer avec un modèle",
   "projectsSeeAllTemplates": "Tout voir",
   "projectsMenuTitle": "Options des projets",
-  "projectsBulkAssignCountSub": "{count} tâches générales non liées à un projet"
+  "projectsBulkAssignCountSub": "{count} tâches générales non liées à un projet",
+  "homeHeaderAiLabel": "IA"
 }

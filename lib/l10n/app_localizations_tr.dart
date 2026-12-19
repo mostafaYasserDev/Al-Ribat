@@ -5588,4 +5588,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String projectsBulkAssignCountSub(int count) {
     return 'Bir projeye bağlı olmayan $count genel görev';
   }
+
+  @override
+  String get homeHeaderAiLabel => 'Asistan';
 }
