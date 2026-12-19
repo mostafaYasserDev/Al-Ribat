@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:al_ribat/l10n/app_localizations.dart';
+
 Future<T?> _showAppleDialog<T>(
   BuildContext context, {
   required Widget child,
@@ -8,7 +10,7 @@ Future<T?> _showAppleDialog<T>(
   return showGeneralDialog<T>(
     context: context,
     barrierDismissible: true,
-    barrierLabel: 'إغلاق',
+    barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
     barrierColor: Colors.black.withValues(alpha: 0.42),
     transitionDuration: const Duration(milliseconds: 220),
     pageBuilder: (_, __, ___) => child,
@@ -33,9 +35,12 @@ Future<bool> confirmDestructiveAction(
   BuildContext context, {
   required String title,
   required String message,
-  String confirmLabel = 'حذف',
-  String cancelLabel = 'إلغاء',
+  String? confirmLabel,
+  String? cancelLabel,
 }) async {
+  final l10n = AppLocalizations.of(context);
+  final effectiveConfirm = confirmLabel ?? l10n.actionDelete;
+  final effectiveCancel = cancelLabel ?? l10n.actionCancel;
   final theme = Theme.of(context);
   final isDark = theme.brightness == Brightness.dark;
   final cardBg = theme.cardTheme.color ??
@@ -82,7 +87,7 @@ Future<bool> confirmDestructiveAction(
                         Expanded(
                           child: TextButton(
                             onPressed: () => Navigator.pop(context, false),
-                            child: Text(cancelLabel),
+                            child: Text(effectiveCancel),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -100,7 +105,7 @@ Future<bool> confirmDestructiveAction(
                               ),
                             ),
                             child: Text(
-                              confirmLabel,
+                              effectiveConfirm,
                               style:
                                   const TextStyle(fontWeight: FontWeight.w700),
                             ),
@@ -162,7 +167,8 @@ Future<ActivityDeleteOption?> showActivityDeleteOptions(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'حذف «$title»',
+                            AppLocalizations.of(context)
+                                .deleteActivityTitle(title),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.titleMedium?.copyWith(
@@ -171,7 +177,7 @@ Future<ActivityDeleteOption?> showActivityDeleteOptions(
                           ),
                           const SizedBox(height: 3),
                           Text(
-                            'اختر كيف تريد التعامل مع هذا النشاط:',
+                            AppLocalizations.of(context).deleteActivitySubtitle,
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: theme.colorScheme.onSurface
                                   .withValues(alpha: 0.6),
@@ -193,8 +199,10 @@ Future<ActivityDeleteOption?> showActivityDeleteOptions(
                           _DeleteOptionRow(
                             icon: Icons.skip_next_rounded,
                             color: const Color(0xFFFF9500),
-                            title: 'تخطي لليوم فقط',
-                            subtitle: 'لن يظهر اليوم، وسيعود غداً',
+                            title: AppLocalizations.of(context)
+                                .deleteSkipTodayTitle,
+                            subtitle: AppLocalizations.of(context)
+                                .deleteSkipTodaySubtitle,
                             onTap: () {
                               HapticFeedback.selectionClick();
                               Navigator.pop(
@@ -212,8 +220,10 @@ Future<ActivityDeleteOption?> showActivityDeleteOptions(
                           _DeleteOptionRow(
                             icon: Icons.event_busy_rounded,
                             color: const Color(0xFF007AFF),
-                            title: 'إيقاف من اليوم والمستقبل',
-                            subtitle: 'يُحفظ في السجل الماضي ويتوقف مستقبلاً',
+                            title: AppLocalizations.of(context)
+                                .deleteEndFutureTitle,
+                            subtitle: AppLocalizations.of(context)
+                                .deleteEndFutureSubtitle,
                             onTap: () {
                               HapticFeedback.selectionClick();
                               Navigator.pop(
@@ -231,8 +241,10 @@ Future<ActivityDeleteOption?> showActivityDeleteOptions(
                           _DeleteOptionRow(
                             icon: Icons.delete_forever_rounded,
                             color: const Color(0xFFFF3B30),
-                            title: 'حذف نهائي',
-                            subtitle: 'مسح النشاط وسجلاته بالكامل',
+                            title:
+                                AppLocalizations.of(context).deleteForeverTitle,
+                            subtitle: AppLocalizations.of(context)
+                                .deleteForeverSubtitle,
                             isDestructive: true,
                             onTap: () {
                               HapticFeedback.mediumImpact();
@@ -248,7 +260,7 @@ Future<ActivityDeleteOption?> showActivityDeleteOptions(
                     const SizedBox(height: 8),
                     TextButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const Text('إلغاء'),
+                      child: Text(AppLocalizations.of(context).actionCancel),
                     ),
                   ],
                 ),

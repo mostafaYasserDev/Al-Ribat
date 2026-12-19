@@ -127,5 +127,20 @@
   "locationAutoGps": "خودکار GPS",
   "accountGoogle": "Google اکاؤنٹ",
   "accountCloudConnected": "کلاؤڈ ہم آہنگی فعال ہے",
-  "accountTapToConnect": "Google سے جڑنے کے لیے دبائیں"
+  "accountTapToConnect": "Google سے جڑنے کے لیے دبائیں",
+  "homeActivityAdded": "سرگرمی شامل ہو گئی",
+  "homeActivityAddedForDay": "{date} کے لیے شامل کی گئی",
+  "homeNoPrayerData": "آج کے لیے نماز کے اوقات دستیاب نہیں۔",
+  "commonRefresh": "تازہ کریں",
+  "projectsBulkAssignTooltip": "کاموں کو منصوبوں میں ترتیب دیں",
+  "projectsTemplatesTooltip": "تیار ٹیمپلیٹس",
+  "projectsCreatedMessage": "منصوبہ «{name}» بن گیا۔",
+  "deleteActivityTitle": "«{title}» حذف کریں",
+  "deleteActivitySubtitle": "اس سرگرمی کے ساتھ کیا کرنا ہے:",
+  "deleteSkipTodayTitle": "صرف آج چھوڑیں",
+  "deleteSkipTodaySubtitle": "آج چھپ جائے گی، کل واپس آئے گی",
+  "deleteEndFutureTitle": "آج سے آئندہ کے لیے بند کریں",
+  "deleteEndFutureSubtitle": "پرانا ریکارڈ محفوظ رہے گا",
+  "deleteForeverTitle": "ہمیشہ کے لیے حذف کریں",
+  "deleteForeverSubtitle": "سرگرمی اور تمام ریکارڈ مٹا دیں"
 }

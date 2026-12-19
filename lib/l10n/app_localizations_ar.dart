@@ -386,4 +386,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get accountTapToConnect => 'اضغط لربط حساب Google والمزامنة';
+
+  @override
+  String get homeActivityAdded => 'أُضِيف النشاط';
+
+  @override
+  String homeActivityAddedForDay(String date) {
+    return 'أُضِيف النشاط ليوم $date';
+  }
+
+  @override
+  String get homeNoPrayerData => 'لا تتوفر بيانات للصلاة اليوم.';
+
+  @override
+  String get commonRefresh => 'تحديث';
+
+  @override
+  String get projectsBulkAssignTooltip => 'توزيع المهام على المشاريع';
+
+  @override
+  String get projectsTemplatesTooltip => 'قوالب ملهمة';
+
+  @override
+  String projectsCreatedMessage(String name) {
+    return 'تم إنشاء مشروع «$name».';
+  }
+
+  @override
+  String deleteActivityTitle(String title) {
+    return 'حذف «$title»';
+  }
+
+  @override
+  String get deleteActivitySubtitle => 'اختر كيف تريد التعامل مع هذا النشاط:';
+
+  @override
+  String get deleteSkipTodayTitle => 'تخطي لليوم فقط';
+
+  @override
+  String get deleteSkipTodaySubtitle => 'لن يظهر اليوم، وسيعود غداً';
+
+  @override
+  String get deleteEndFutureTitle => 'إيقاف من اليوم والمستقبل';
+
+  @override
+  String get deleteEndFutureSubtitle => 'يُحفظ في السجل الماضي ويتوقف مستقبلاً';
+
+  @override
+  String get deleteForeverTitle => 'حذف نهائي';
+
+  @override
+  String get deleteForeverSubtitle => 'مسح النشاط وسجلاته بالكامل';
 }

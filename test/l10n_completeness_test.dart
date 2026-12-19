@@ -6,10 +6,14 @@ import 'package:flutter_test/flutter_test.dart';
 /// Files that have been completely migrated to AppLocalizations (0 hardcoded
 /// Arabic string literals allowed). Add each finished file here per phase!
 const List<String> _zeroHardcodedArabicFiles = [
+  'lib/app/shell/app_shell.dart',
+  'lib/core/ui_confirm.dart',
   'lib/features/settings/presentation/settings_screen.dart',
   'lib/features/settings/presentation/pages/language_settings_page.dart',
+  'lib/features/home/presentation/home_screen.dart',
   'lib/features/home/presentation/widgets/home_date_pill.dart',
   'lib/features/home/presentation/widgets/home_activities_sections.dart',
+  'lib/features/projects/presentation/projects_screen.dart',
   'lib/features/projects/presentation/widgets/projects_grid_view.dart',
 ];
 

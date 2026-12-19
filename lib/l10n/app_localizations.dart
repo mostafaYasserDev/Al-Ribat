@@ -819,6 +819,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اضغط لربط حساب Google والمزامنة'**
   String get accountTapToConnect;
+
+  /// No description provided for @homeActivityAdded.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُضِيف النشاط'**
+  String get homeActivityAdded;
+
+  /// No description provided for @homeActivityAddedForDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُضِيف النشاط ليوم {date}'**
+  String homeActivityAddedForDay(String date);
+
+  /// No description provided for @homeNoPrayerData.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تتوفر بيانات للصلاة اليوم.'**
+  String get homeNoPrayerData;
+
+  /// No description provided for @commonRefresh.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث'**
+  String get commonRefresh;
+
+  /// No description provided for @projectsBulkAssignTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'توزيع المهام على المشاريع'**
+  String get projectsBulkAssignTooltip;
+
+  /// No description provided for @projectsTemplatesTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'قوالب ملهمة'**
+  String get projectsTemplatesTooltip;
+
+  /// No description provided for @projectsCreatedMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إنشاء مشروع «{name}».'**
+  String projectsCreatedMessage(String name);
+
+  /// No description provided for @deleteActivityTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف «{title}»'**
+  String deleteActivityTitle(String title);
+
+  /// No description provided for @deleteActivitySubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر كيف تريد التعامل مع هذا النشاط:'**
+  String get deleteActivitySubtitle;
+
+  /// No description provided for @deleteSkipTodayTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخطي لليوم فقط'**
+  String get deleteSkipTodayTitle;
+
+  /// No description provided for @deleteSkipTodaySubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن يظهر اليوم، وسيعود غداً'**
+  String get deleteSkipTodaySubtitle;
+
+  /// No description provided for @deleteEndFutureTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف من اليوم والمستقبل'**
+  String get deleteEndFutureTitle;
+
+  /// No description provided for @deleteEndFutureSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُحفظ في السجل الماضي ويتوقف مستقبلاً'**
+  String get deleteEndFutureSubtitle;
+
+  /// No description provided for @deleteForeverTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف نهائي'**
+  String get deleteForeverTitle;
+
+  /// No description provided for @deleteForeverSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح النشاط وسجلاته بالكامل'**
+  String get deleteForeverSubtitle;
 }
 
 class _AppLocalizationsDelegate

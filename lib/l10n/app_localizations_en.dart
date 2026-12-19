@@ -387,4 +387,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountTapToConnect => 'Tap to connect Google & sync';
+
+  @override
+  String get homeActivityAdded => 'Activity added';
+
+  @override
+  String homeActivityAddedForDay(String date) {
+    return 'Added for $date';
+  }
+
+  @override
+  String get homeNoPrayerData => 'Prayer times are unavailable today.';
+
+  @override
+  String get commonRefresh => 'Refresh';
+
+  @override
+  String get projectsBulkAssignTooltip => 'Organize tasks into projects';
+
+  @override
+  String get projectsTemplatesTooltip => 'Starter templates';
+
+  @override
+  String projectsCreatedMessage(String name) {
+    return 'Project \"$name\" created.';
+  }
+
+  @override
+  String deleteActivityTitle(String title) {
+    return 'Delete \"$title\"';
+  }
+
+  @override
+  String get deleteActivitySubtitle => 'Choose how to handle this activity:';
+
+  @override
+  String get deleteSkipTodayTitle => 'Skip today only';
+
+  @override
+  String get deleteSkipTodaySubtitle => 'Hidden today, returns tomorrow';
+
+  @override
+  String get deleteEndFutureTitle => 'Stop from today onward';
+
+  @override
+  String get deleteEndFutureSubtitle => 'Keeps past history, stops future days';
+
+  @override
+  String get deleteForeverTitle => 'Delete permanently';
+
+  @override
+  String get deleteForeverSubtitle => 'Remove this activity and all history';
 }

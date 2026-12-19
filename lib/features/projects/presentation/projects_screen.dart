@@ -89,7 +89,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
               backgroundColor: theme.scaffoldBackgroundColor,
               actions: [
                 _HeaderActionButton(
-                  tooltip: 'توزيع المهام على المشاريع',
+                  tooltip: l10n.projectsBulkAssignTooltip,
                   icon: Icons.checklist_rtl_rounded,
                   isDark: isDark,
                   onTap: () => BulkAssignTasksSheet.open(context),
@@ -99,7 +99,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                   builder: (btnCtx) => Padding(
                     padding: const EdgeInsetsDirectional.only(end: 16),
                     child: _HeaderActionButton(
-                      tooltip: 'قوالب ملهمة',
+                      tooltip: l10n.projectsTemplatesTooltip,
                       icon: Icons.auto_awesome_rounded,
                       isDark: isDark,
                       tinted: true,
@@ -226,7 +226,10 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
         }
         if (!mounted) return;
         ref.read(projectsMetadataRevisionProvider.notifier).state++;
-        appSnack(context, 'تم إنشاء مشروع "${t.title}".');
+        appSnack(
+          context,
+          AppLocalizations.of(context).projectsCreatedMessage(t.title),
+        );
       },
     );
   }
@@ -250,7 +253,10 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
         );
         if (!mounted) return;
         ref.read(projectsMetadataRevisionProvider.notifier).state++;
-        appSnack(context, 'تم إنشاء مشروع "$projectName" بنجاح.');
+        appSnack(
+          context,
+          AppLocalizations.of(context).projectsCreatedMessage(projectName),
+        );
       },
     );
   }

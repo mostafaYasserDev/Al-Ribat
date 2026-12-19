@@ -387,4 +387,55 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get accountTapToConnect => 'Google\'ı bağlamak için dokun';
+
+  @override
+  String get homeActivityAdded => 'Görev eklendi';
+
+  @override
+  String homeActivityAddedForDay(String date) {
+    return '$date için eklendi';
+  }
+
+  @override
+  String get homeNoPrayerData => 'Bugün için namaz vakti bulunamadı.';
+
+  @override
+  String get commonRefresh => 'Yenile';
+
+  @override
+  String get projectsBulkAssignTooltip => 'Görevleri projelere dağıt';
+
+  @override
+  String get projectsTemplatesTooltip => 'Hazır şablonlar';
+
+  @override
+  String projectsCreatedMessage(String name) {
+    return '\"$name\" projesi oluşturuldu.';
+  }
+
+  @override
+  String deleteActivityTitle(String title) {
+    return '\"$title\" silinsin mi?';
+  }
+
+  @override
+  String get deleteActivitySubtitle => 'Bu görevle nasıl devam etmek istersin:';
+
+  @override
+  String get deleteSkipTodayTitle => 'Sadece bugün atla';
+
+  @override
+  String get deleteSkipTodaySubtitle => 'Bugün gizlenir, yarın geri gelir';
+
+  @override
+  String get deleteEndFutureTitle => 'Bugünden itibaren durdur';
+
+  @override
+  String get deleteEndFutureSubtitle => 'Geçmiş kayıtlar korunur';
+
+  @override
+  String get deleteForeverTitle => 'Kalıcı olarak sil';
+
+  @override
+  String get deleteForeverSubtitle => 'Görev ve tüm geçmişi silinir';
 }

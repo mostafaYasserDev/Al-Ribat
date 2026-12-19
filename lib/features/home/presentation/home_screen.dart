@@ -167,8 +167,13 @@ class HomeScreenState extends ConsumerState<HomeScreen>
               sel.month == now.month &&
               sel.day == now.day;
           final prefix = isToday
-              ? 'أُضِيف النشاط'
-              : 'أُضِيف النشاط ليوم ${DateFormat('d MMMM', 'ar').format(sel)}';
+              ? AppLocalizations.of(context).homeActivityAdded
+              : AppLocalizations.of(context).homeActivityAddedForDay(
+                  DateFormat(
+                    'd MMMM',
+                    Localizations.localeOf(context).toLanguageTag(),
+                  ).format(sel),
+                );
           appSnack(context, '$prefix — ${MotivationQuotes.randomLine()}');
         }
         return true;
@@ -243,7 +248,9 @@ class HomeScreenState extends ConsumerState<HomeScreen>
   }) {
     final prayers = schedule.today;
     if (prayers.isEmpty) {
-      return const Center(child: Text('لا تتوفر بيانات للصلاة اليوم.'));
+      return Center(
+        child: Text(AppLocalizations.of(context).homeNoPrayerData),
+      );
     }
 
     final currentPrayer =
@@ -268,7 +275,7 @@ class HomeScreenState extends ConsumerState<HomeScreen>
               child: Builder(
                 builder: (aiBtnCtx) => _HomeHeaderPillButton(
                   icon: Icons.auto_awesome_rounded,
-                  tooltip: 'المساعد الذكي (RibatAI)',
+                  tooltip: AppLocalizations.of(context).settingsAiTitle,
                   color: const Color(0xFF5856D6),
                   onTap: () {
                     HapticFeedback.lightImpact();
@@ -288,7 +295,7 @@ class HomeScreenState extends ConsumerState<HomeScreen>
               child: Builder(
                 builder: (statsBtnCtx) => _HomeHeaderPillButton(
                   icon: Icons.insights_rounded,
-                  tooltip: 'الإحصائيات',
+                  tooltip: AppLocalizations.of(context).statsTitle,
                   color: const Color(0xFF007AFF),
                   onTap: () {
                     HapticFeedback.lightImpact();
@@ -306,7 +313,7 @@ class HomeScreenState extends ConsumerState<HomeScreen>
             Padding(
               padding: const EdgeInsetsDirectional.only(end: 12),
               child: Tooltip(
-                message: 'تحديث',
+                message: AppLocalizations.of(context).commonRefresh,
                 child: Material(
                   color: isDark
                       ? const Color(0xFF152036)

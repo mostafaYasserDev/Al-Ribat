@@ -386,4 +386,55 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get accountTapToConnect => 'Google سے جڑنے کے لیے دبائیں';
+
+  @override
+  String get homeActivityAdded => 'سرگرمی شامل ہو گئی';
+
+  @override
+  String homeActivityAddedForDay(String date) {
+    return '$date کے لیے شامل کی گئی';
+  }
+
+  @override
+  String get homeNoPrayerData => 'آج کے لیے نماز کے اوقات دستیاب نہیں۔';
+
+  @override
+  String get commonRefresh => 'تازہ کریں';
+
+  @override
+  String get projectsBulkAssignTooltip => 'کاموں کو منصوبوں میں ترتیب دیں';
+
+  @override
+  String get projectsTemplatesTooltip => 'تیار ٹیمپلیٹس';
+
+  @override
+  String projectsCreatedMessage(String name) {
+    return 'منصوبہ «$name» بن گیا۔';
+  }
+
+  @override
+  String deleteActivityTitle(String title) {
+    return '«$title» حذف کریں';
+  }
+
+  @override
+  String get deleteActivitySubtitle => 'اس سرگرمی کے ساتھ کیا کرنا ہے:';
+
+  @override
+  String get deleteSkipTodayTitle => 'صرف آج چھوڑیں';
+
+  @override
+  String get deleteSkipTodaySubtitle => 'آج چھپ جائے گی، کل واپس آئے گی';
+
+  @override
+  String get deleteEndFutureTitle => 'آج سے آئندہ کے لیے بند کریں';
+
+  @override
+  String get deleteEndFutureSubtitle => 'پرانا ریکارڈ محفوظ رہے گا';
+
+  @override
+  String get deleteForeverTitle => 'ہمیشہ کے لیے حذف کریں';
+
+  @override
+  String get deleteForeverSubtitle => 'سرگرمی اور تمام ریکارڈ مٹا دیں';
 }

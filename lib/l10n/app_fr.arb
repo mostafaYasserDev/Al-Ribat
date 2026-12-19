@@ -127,5 +127,20 @@
   "locationAutoGps": "GPS auto",
   "accountGoogle": "Compte Google",
   "accountCloudConnected": "Synchronisation active",
-  "accountTapToConnect": "Touchez pour connecter Google"
+  "accountTapToConnect": "Touchez pour connecter Google",
+  "homeActivityAdded": "Activité ajoutée",
+  "homeActivityAddedForDay": "Ajoutée pour le {date}",
+  "homeNoPrayerData": "Horaires de prière indisponibles aujourd'hui.",
+  "commonRefresh": "Actualiser",
+  "projectsBulkAssignTooltip": "Classer les tâches dans des projets",
+  "projectsTemplatesTooltip": "Modèles prêts",
+  "projectsCreatedMessage": "Projet « {name} » créé.",
+  "deleteActivityTitle": "Supprimer « {title} »",
+  "deleteActivitySubtitle": "Choisissez comment gérer cette activité :",
+  "deleteSkipTodayTitle": "Passer aujourd'hui",
+  "deleteSkipTodaySubtitle": "Masquée aujourd'hui, revient demain",
+  "deleteEndFutureTitle": "Arrêter dès aujourd'hui",
+  "deleteEndFutureSubtitle": "Conserve l'historique passé",
+  "deleteForeverTitle": "Supprimer définitivement",
+  "deleteForeverSubtitle": "Efface l'activité et son historique"
 }

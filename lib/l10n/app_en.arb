@@ -127,5 +127,20 @@
   "locationAutoGps": "Auto GPS",
   "accountGoogle": "Google Account",
   "accountCloudConnected": "Cloud sync connected",
-  "accountTapToConnect": "Tap to connect Google & sync"
+  "accountTapToConnect": "Tap to connect Google & sync",
+  "homeActivityAdded": "Activity added",
+  "homeActivityAddedForDay": "Added for {date}",
+  "homeNoPrayerData": "Prayer times are unavailable today.",
+  "commonRefresh": "Refresh",
+  "projectsBulkAssignTooltip": "Organize tasks into projects",
+  "projectsTemplatesTooltip": "Starter templates",
+  "projectsCreatedMessage": "Project \"{name}\" created.",
+  "deleteActivityTitle": "Delete \"{title}\"",
+  "deleteActivitySubtitle": "Choose how to handle this activity:",
+  "deleteSkipTodayTitle": "Skip today only",
+  "deleteSkipTodaySubtitle": "Hidden today, returns tomorrow",
+  "deleteEndFutureTitle": "Stop from today onward",
+  "deleteEndFutureSubtitle": "Keeps past history, stops future days",
+  "deleteForeverTitle": "Delete permanently",
+  "deleteForeverSubtitle": "Remove this activity and all history"
 }

@@ -387,4 +387,55 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get accountTapToConnect => 'Ketuk untuk hubungkan Google';
+
+  @override
+  String get homeActivityAdded => 'Aktivitas ditambahkan';
+
+  @override
+  String homeActivityAddedForDay(String date) {
+    return 'Ditambahkan untuk $date';
+  }
+
+  @override
+  String get homeNoPrayerData => 'Jadwal salat belum tersedia hari ini.';
+
+  @override
+  String get commonRefresh => 'Muat ulang';
+
+  @override
+  String get projectsBulkAssignTooltip => 'Atur tugas ke proyek';
+
+  @override
+  String get projectsTemplatesTooltip => 'Templat siap pakai';
+
+  @override
+  String projectsCreatedMessage(String name) {
+    return 'Proyek \"$name\" dibuat.';
+  }
+
+  @override
+  String deleteActivityTitle(String title) {
+    return 'Hapus \"$title\"';
+  }
+
+  @override
+  String get deleteActivitySubtitle => 'Pilih cara menghapus aktivitas ini:';
+
+  @override
+  String get deleteSkipTodayTitle => 'Lewati hari ini saja';
+
+  @override
+  String get deleteSkipTodaySubtitle => 'Tersembunyi hari ini, muncul besok';
+
+  @override
+  String get deleteEndFutureTitle => 'Hentikan mulai hari ini';
+
+  @override
+  String get deleteEndFutureSubtitle => 'Riwayat lama tetap aman';
+
+  @override
+  String get deleteForeverTitle => 'Hapus permanen';
+
+  @override
+  String get deleteForeverSubtitle => 'Hapus aktivitas beserta seluruh riwayat';
 }

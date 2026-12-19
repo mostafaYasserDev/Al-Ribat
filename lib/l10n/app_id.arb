@@ -127,5 +127,20 @@
   "locationAutoGps": "GPS Otomatis",
   "accountGoogle": "Akun Google",
   "accountCloudConnected": "Sinkronisasi cloud aktif",
-  "accountTapToConnect": "Ketuk untuk hubungkan Google"
+  "accountTapToConnect": "Ketuk untuk hubungkan Google",
+  "homeActivityAdded": "Aktivitas ditambahkan",
+  "homeActivityAddedForDay": "Ditambahkan untuk {date}",
+  "homeNoPrayerData": "Jadwal salat belum tersedia hari ini.",
+  "commonRefresh": "Muat ulang",
+  "projectsBulkAssignTooltip": "Atur tugas ke proyek",
+  "projectsTemplatesTooltip": "Templat siap pakai",
+  "projectsCreatedMessage": "Proyek \"{name}\" dibuat.",
+  "deleteActivityTitle": "Hapus \"{title}\"",
+  "deleteActivitySubtitle": "Pilih cara menghapus aktivitas ini:",
+  "deleteSkipTodayTitle": "Lewati hari ini saja",
+  "deleteSkipTodaySubtitle": "Tersembunyi hari ini, muncul besok",
+  "deleteEndFutureTitle": "Hentikan mulai hari ini",
+  "deleteEndFutureSubtitle": "Riwayat lama tetap aman",
+  "deleteForeverTitle": "Hapus permanen",
+  "deleteForeverSubtitle": "Hapus aktivitas beserta seluruh riwayat"
 }

@@ -385,4 +385,57 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accountTapToConnect => 'Touchez pour connecter Google';
+
+  @override
+  String get homeActivityAdded => 'Activité ajoutée';
+
+  @override
+  String homeActivityAddedForDay(String date) {
+    return 'Ajoutée pour le $date';
+  }
+
+  @override
+  String get homeNoPrayerData =>
+      'Horaires de prière indisponibles aujourd\'hui.';
+
+  @override
+  String get commonRefresh => 'Actualiser';
+
+  @override
+  String get projectsBulkAssignTooltip => 'Classer les tâches dans des projets';
+
+  @override
+  String get projectsTemplatesTooltip => 'Modèles prêts';
+
+  @override
+  String projectsCreatedMessage(String name) {
+    return 'Projet « $name » créé.';
+  }
+
+  @override
+  String deleteActivityTitle(String title) {
+    return 'Supprimer « $title »';
+  }
+
+  @override
+  String get deleteActivitySubtitle =>
+      'Choisissez comment gérer cette activité :';
+
+  @override
+  String get deleteSkipTodayTitle => 'Passer aujourd\'hui';
+
+  @override
+  String get deleteSkipTodaySubtitle => 'Masquée aujourd\'hui, revient demain';
+
+  @override
+  String get deleteEndFutureTitle => 'Arrêter dès aujourd\'hui';
+
+  @override
+  String get deleteEndFutureSubtitle => 'Conserve l\'historique passé';
+
+  @override
+  String get deleteForeverTitle => 'Supprimer définitivement';
+
+  @override
+  String get deleteForeverSubtitle => 'Efface l\'activité et son historique';
 }

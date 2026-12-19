@@ -127,5 +127,20 @@
   "locationAutoGps": "Otomatik GPS",
   "accountGoogle": "Google Hesabı",
   "accountCloudConnected": "Bulut eşitleme bağlı",
-  "accountTapToConnect": "Google'ı bağlamak için dokun"
+  "accountTapToConnect": "Google'ı bağlamak için dokun",
+  "homeActivityAdded": "Görev eklendi",
+  "homeActivityAddedForDay": "{date} için eklendi",
+  "homeNoPrayerData": "Bugün için namaz vakti bulunamadı.",
+  "commonRefresh": "Yenile",
+  "projectsBulkAssignTooltip": "Görevleri projelere dağıt",
+  "projectsTemplatesTooltip": "Hazır şablonlar",
+  "projectsCreatedMessage": "\"{name}\" projesi oluşturuldu.",
+  "deleteActivityTitle": "\"{title}\" silinsin mi?",
+  "deleteActivitySubtitle": "Bu görevle nasıl devam etmek istersin:",
+  "deleteSkipTodayTitle": "Sadece bugün atla",
+  "deleteSkipTodaySubtitle": "Bugün gizlenir, yarın geri gelir",
+  "deleteEndFutureTitle": "Bugünden itibaren durdur",
+  "deleteEndFutureSubtitle": "Geçmiş kayıtlar korunur",
+  "deleteForeverTitle": "Kalıcı olarak sil",
+  "deleteForeverSubtitle": "Görev ve tüm geçmişi silinir"
 }
