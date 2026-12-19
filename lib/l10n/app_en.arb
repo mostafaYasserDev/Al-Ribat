@@ -1644,5 +1644,11 @@
   "syncIcsRangeToday": "Today only",
   "syncIcsRangeWeek": "7 days (with recurrence)",
   "syncIcsRangeMonth": "30 days (with recurrence)",
-  "syncImportPreviewSubtitle": "{activities} activities • {reflections} reflections • {projects} projects"
+  "syncImportPreviewSubtitle": "{activities} activities • {reflections} reflections • {projects} projects",
+  "projectsImportSharedTitle": "Import shared project",
+  "projectsImportSharedSub": "Open a .ribat file, paste a code, or scan a QR",
+  "projectsStarterSectionTitle": "Start with a template",
+  "projectsSeeAllTemplates": "See all",
+  "projectsMenuTitle": "Project options",
+  "projectsBulkAssignCountSub": "{count} ungrouped tasks not linked to a project"
 }

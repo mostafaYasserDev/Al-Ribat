@@ -9,6 +9,7 @@ import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/core/ui/error_view.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/features/settings/presentation/widgets/settings_action_sheet.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import '../data/project_metadata_service.dart';
 import 'project_details_screen.dart';
@@ -28,6 +29,54 @@ class ProjectsScreen extends ConsumerStatefulWidget {
 }
 
 class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
+  final _menuBtnKey = GlobalKey();
+
+  Future<void> _openActionsMenu(
+    BuildContext context, {
+    required int ungroupedCount,
+  }) async {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final choice = await showAnchoredSettingsMenu<String>(
+      context: context,
+      anchorKey: _menuBtnKey,
+      title: l10n.projectsMenuTitle,
+      options: [
+        AnchoredMenuOption(
+          value: 'templates',
+          title: l10n.projectsTemplatesButton,
+          subtitle: l10n.projectsTemplatesTooltip,
+          icon: Icons.auto_awesome_rounded,
+          color: theme.colorScheme.primary,
+        ),
+        AnchoredMenuOption(
+          value: 'import',
+          title: l10n.projectsImportSharedTitle,
+          subtitle: l10n.projectsImportSharedSub,
+          icon: Icons.file_download_outlined,
+          color: const Color(0xFF007AFF),
+        ),
+        if (ungroupedCount > 0)
+          AnchoredMenuOption(
+            value: 'bulk_assign',
+            title: l10n.projectsBulkAssignTooltip,
+            subtitle: l10n.projectsBulkAssignCountSub(ungroupedCount),
+            icon: Icons.drive_file_move_outlined,
+            color: const Color(0xFFFF9500),
+          ),
+      ],
+    );
+    if (choice == null || !context.mounted) return;
+    switch (choice) {
+      case 'templates':
+        _openTemplates(context);
+      case 'import':
+        ImportProjectSheet.open(context);
+      case 'bulk_assign':
+        BulkAssignTasksSheet.open(context);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final projectsAsync = ref.watch(projectsProvider);
@@ -37,6 +86,10 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
     final isDark = theme.brightness == Brightness.dark;
 
     final hasProjects = projectsAsync.valueOrNull?.isNotEmpty ?? false;
+    final acts = actsAsync.valueOrNull ?? const <ActivityItem>[];
+    final general = acts
+        .where((a) => a.projectName == null || a.projectName!.isEmpty)
+        .toList();
 
     return Directionality(
       textDirection: Directionality.of(context),
@@ -90,39 +143,30 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
               elevation: 0,
               scrolledUnderElevation: 0,
               backgroundColor: theme.scaffoldBackgroundColor,
-              actions: [
-                _HeaderActionButton(
-                  tooltip: l10n.projImportTooltip,
-                  icon: Icons.download_rounded,
-                  isDark: isDark,
-                  onTap: () => ImportProjectSheet.open(context),
-                ),
-                const SizedBox(width: 8),
-                _HeaderActionButton(
-                  tooltip: l10n.projectsBulkAssignTooltip,
-                  icon: Icons.checklist_rtl_rounded,
-                  isDark: isDark,
-                  onTap: () => BulkAssignTasksSheet.open(context),
-                ),
-                const SizedBox(width: 8),
-                Builder(
-                  builder: (btnCtx) => Padding(
-                    padding: const EdgeInsetsDirectional.only(end: 16),
-                    child: _HeaderActionButton(
-                      tooltip: l10n.projectsTemplatesTooltip,
-                      icon: Icons.auto_awesome_rounded,
-                      isDark: isDark,
-                      tinted: true,
-                      onTap: () => _openTemplates(btnCtx),
-                    ),
-                  ),
-                ),
-              ],
+              actions: hasProjects
+                  ? [
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(end: 16),
+                        child: KeyedSubtree(
+                          key: _menuBtnKey,
+                          child: _HeaderActionButton(
+                            tooltip: l10n.projectsMenuTitle,
+                            icon: Icons.more_horiz_rounded,
+                            isDark: isDark,
+                            onTap: () => _openActionsMenu(
+                              context,
+                              ungroupedCount: general.length,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ]
+                  : null,
               flexibleSpace: FlexibleSpaceBar(
-                titlePadding: const EdgeInsetsDirectional.only(
+                titlePadding: EdgeInsetsDirectional.only(
                   start: 20,
                   bottom: 14,
-                  end: 152,
+                  end: hasProjects ? 72 : 20,
                 ),
                 centerTitle: false,
                 title: Text(
@@ -165,11 +209,6 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                 ),
               ),
               data: (projects) {
-                final acts = actsAsync.valueOrNull ?? const <ActivityItem>[];
-                final general = acts
-                    .where(
-                        (a) => a.projectName == null || a.projectName!.isEmpty)
-                    .toList();
                 return SliverPadding(
                   padding: const EdgeInsets.fromLTRB(16, 14, 16, 96),
                   sliver: SliverList(
@@ -185,6 +224,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                         ),
                         onOpenTemplates: () => _openTemplates(context),
                         onNewProject: () => _openNewProject(context),
+                        onImportProject: () => ImportProjectSheet.open(context),
                       ),
                       if (general.isNotEmpty) ...[
                         const SizedBox(height: 16),
@@ -285,13 +325,11 @@ class _HeaderActionButton extends StatefulWidget {
     required this.icon,
     required this.isDark,
     required this.onTap,
-    this.tinted = false,
   });
 
   final String tooltip;
   final IconData icon;
   final bool isDark;
-  final bool tinted;
   final VoidCallback onTap;
 
   @override
@@ -304,11 +342,9 @@ class _HeaderActionButtonState extends State<_HeaderActionButton> {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final bg = widget.tinted
-        ? colorScheme.primary.withValues(alpha: widget.isDark ? 0.18 : 0.11)
-        : (widget.isDark
-            ? const Color(0xFF152036)
-            : colorScheme.surfaceContainerHighest.withValues(alpha: 0.72));
+    final bg = widget.isDark
+        ? const Color(0xFF152036)
+        : colorScheme.surfaceContainerHighest.withValues(alpha: 0.72);
 
     return Tooltip(
       message: widget.tooltip,
@@ -335,19 +371,15 @@ class _HeaderActionButtonState extends State<_HeaderActionButton> {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: widget.tinted
-                      ? colorScheme.primary.withValues(alpha: 0.18)
-                      : colorScheme.onSurface
-                          .withValues(alpha: widget.isDark ? 0.08 : 0.05),
+                  color: colorScheme.onSurface
+                      .withValues(alpha: widget.isDark ? 0.08 : 0.05),
                   width: 0.7,
                 ),
               ),
               child: Icon(
                 widget.icon,
-                size: 19,
-                color: widget.tinted
-                    ? colorScheme.primary
-                    : colorScheme.onSurface.withValues(alpha: 0.8),
+                size: 20,
+                color: colorScheme.onSurface.withValues(alpha: 0.85),
               ),
             ),
           ),

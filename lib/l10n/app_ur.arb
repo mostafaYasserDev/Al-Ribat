@@ -1644,5 +1644,11 @@
   "syncIcsRangeToday": "صرف آج",
   "syncIcsRangeWeek": "7 دن (تکرار کے ساتھ)",
   "syncIcsRangeMonth": "30 دن (تکرار کے ساتھ)",
-  "syncImportPreviewSubtitle": "{activities} سرگرمیاں • {reflections} تأملات • {projects} منصوبے"
+  "syncImportPreviewSubtitle": "{activities} سرگرمیاں • {reflections} تأملات • {projects} منصوبے",
+  "projectsImportSharedTitle": "مشترکہ منصوبہ درآمد کریں",
+  "projectsImportSharedSub": ".ribat فائل کھولیں، کوڈ چسپاں کریں یا QR اسکین کریں",
+  "projectsStarterSectionTitle": "ٹیمپلیٹ سے شروع کریں",
+  "projectsSeeAllTemplates": "سب دیکھیں",
+  "projectsMenuTitle": "منصوبے کے اختیارات",
+  "projectsBulkAssignCountSub": "{count} عام کام جو کسی منصوبے سے منسلک نہیں"
 }

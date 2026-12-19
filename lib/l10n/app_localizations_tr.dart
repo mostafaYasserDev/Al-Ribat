@@ -5567,4 +5567,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String syncGcalLastSync(String date) {
     return 'Son eşitleme: $date';
   }
+
+  @override
+  String get projectsImportSharedTitle => 'Paylaşılan projeyi içe aktar';
+
+  @override
+  String get projectsImportSharedSub =>
+      '.ribat dosyası aç, kod yapıştır veya QR tara';
+
+  @override
+  String get projectsStarterSectionTitle => 'Şablonla başla';
+
+  @override
+  String get projectsSeeAllTemplates => 'Tümünü gör';
+
+  @override
+  String get projectsMenuTitle => 'Proje seçenekleri';
+
+  @override
+  String projectsBulkAssignCountSub(int count) {
+    return 'Bir projeye bağlı olmayan $count genel görev';
+  }
 }

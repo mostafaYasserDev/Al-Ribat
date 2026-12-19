@@ -5549,4 +5549,25 @@ class AppLocalizationsUr extends AppLocalizations {
   String syncGcalLastSync(String date) {
     return 'آخری ہم آہنگی: $date';
   }
+
+  @override
+  String get projectsImportSharedTitle => 'مشترکہ منصوبہ درآمد کریں';
+
+  @override
+  String get projectsImportSharedSub =>
+      '.ribat فائل کھولیں، کوڈ چسپاں کریں یا QR اسکین کریں';
+
+  @override
+  String get projectsStarterSectionTitle => 'ٹیمپلیٹ سے شروع کریں';
+
+  @override
+  String get projectsSeeAllTemplates => 'سب دیکھیں';
+
+  @override
+  String get projectsMenuTitle => 'منصوبے کے اختیارات';
+
+  @override
+  String projectsBulkAssignCountSub(int count) {
+    return '$count عام کام جو کسی منصوبے سے منسلک نہیں';
+  }
 }

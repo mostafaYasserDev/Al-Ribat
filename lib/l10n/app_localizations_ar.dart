@@ -5503,4 +5503,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String syncGcalLastSync(String date) {
     return 'آخر مزامنة: $date';
   }
+
+  @override
+  String get projectsImportSharedTitle => 'استيراد مشروع مشترك';
+
+  @override
+  String get projectsImportSharedSub =>
+      'افتح ملف .ribat أو الصق كوداً أو امسح رمز QR';
+
+  @override
+  String get projectsStarterSectionTitle => 'ابدأ بقالب جاهز';
+
+  @override
+  String get projectsSeeAllTemplates => 'عرض الكل';
+
+  @override
+  String get projectsMenuTitle => 'خيارات المشاريع';
+
+  @override
+  String projectsBulkAssignCountSub(int count) {
+    return '$count مهمة عامة غير مرتبطة بمشروع';
+  }
 }

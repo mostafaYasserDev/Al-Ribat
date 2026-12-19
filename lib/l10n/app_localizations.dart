@@ -9977,6 +9977,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'آخر مزامنة: {date}'**
   String syncGcalLastSync(String date);
+
+  /// No description provided for @projectsImportSharedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'استيراد مشروع مشترك'**
+  String get projectsImportSharedTitle;
+
+  /// No description provided for @projectsImportSharedSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح ملف .ribat أو الصق كوداً أو امسح رمز QR'**
+  String get projectsImportSharedSub;
+
+  /// No description provided for @projectsStarterSectionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ بقالب جاهز'**
+  String get projectsStarterSectionTitle;
+
+  /// No description provided for @projectsSeeAllTemplates.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الكل'**
+  String get projectsSeeAllTemplates;
+
+  /// No description provided for @projectsMenuTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خيارات المشاريع'**
+  String get projectsMenuTitle;
+
+  /// No description provided for @projectsBulkAssignCountSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} مهمة عامة غير مرتبطة بمشروع'**
+  String projectsBulkAssignCountSub(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -1644,5 +1644,11 @@
   "syncIcsRangeToday": "Yalnızca bugün",
   "syncIcsRangeWeek": "7 gün (tekrarlı)",
   "syncIcsRangeMonth": "30 gün (tekrarlı)",
-  "syncImportPreviewSubtitle": "{activities} etkinlik • {reflections} tefekkür • {projects} proje"
+  "syncImportPreviewSubtitle": "{activities} etkinlik • {reflections} tefekkür • {projects} proje",
+  "projectsImportSharedTitle": "Paylaşılan projeyi içe aktar",
+  "projectsImportSharedSub": ".ribat dosyası aç, kod yapıştır veya QR tara",
+  "projectsStarterSectionTitle": "Şablonla başla",
+  "projectsSeeAllTemplates": "Tümünü gör",
+  "projectsMenuTitle": "Proje seçenekleri",
+  "projectsBulkAssignCountSub": "Bir projeye bağlı olmayan {count} genel görev"
 }

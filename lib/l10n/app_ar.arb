@@ -2645,5 +2645,18 @@
         "type": "String"
       }
     }
+  },
+  "projectsImportSharedTitle": "استيراد مشروع مشترك",
+  "projectsImportSharedSub": "افتح ملف .ribat أو الصق كوداً أو امسح رمز QR",
+  "projectsStarterSectionTitle": "ابدأ بقالب جاهز",
+  "projectsSeeAllTemplates": "عرض الكل",
+  "projectsMenuTitle": "خيارات المشاريع",
+  "projectsBulkAssignCountSub": "{count} مهمة عامة غير مرتبطة بمشروع",
+  "@projectsBulkAssignCountSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

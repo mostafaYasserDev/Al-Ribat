@@ -1644,5 +1644,11 @@
   "syncIcsRangeToday": "Aujourd’hui seulement",
   "syncIcsRangeWeek": "7 jours (avec récurrence)",
   "syncIcsRangeMonth": "30 jours (avec récurrence)",
-  "syncImportPreviewSubtitle": "{activities} activités • {reflections} réflexions • {projects} projets"
+  "syncImportPreviewSubtitle": "{activities} activités • {reflections} réflexions • {projects} projets",
+  "projectsImportSharedTitle": "Importer un projet partagé",
+  "projectsImportSharedSub": "Ouvrez un fichier .ribat, collez un code ou scannez un QR",
+  "projectsStarterSectionTitle": "Commencer avec un modèle",
+  "projectsSeeAllTemplates": "Tout voir",
+  "projectsMenuTitle": "Options des projets",
+  "projectsBulkAssignCountSub": "{count} tâches générales non liées à un projet"
 }

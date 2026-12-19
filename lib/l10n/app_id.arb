@@ -1644,5 +1644,11 @@
   "syncIcsRangeToday": "Hari ini saja",
   "syncIcsRangeWeek": "7 hari (dengan pengulangan)",
   "syncIcsRangeMonth": "30 hari (dengan pengulangan)",
-  "syncImportPreviewSubtitle": "{activities} aktivitas • {reflections} refleksi • {projects} proyek"
+  "syncImportPreviewSubtitle": "{activities} aktivitas • {reflections} refleksi • {projects} proyek",
+  "projectsImportSharedTitle": "Impor proyek bersama",
+  "projectsImportSharedSub": "Buka file .ribat, tempel kode, atau pindai QR",
+  "projectsStarterSectionTitle": "Mulai dari templat",
+  "projectsSeeAllTemplates": "Lihat semua",
+  "projectsMenuTitle": "Opsi proyek",
+  "projectsBulkAssignCountSub": "{count} tugas umum belum terhubung ke proyek"
 }

@@ -122,14 +122,63 @@ void main() {
     expect(find.byIcon(Icons.close_rounded), findsOneWidget);
   });
 
-  testWidgets('ProjectsScreen opens templates sheet', (tester) async {
+  testWidgets('ProjectsScreen opens templates sheet via overflow menu',
+      (tester) async {
     await tester.pumpWidget(buildTestApp());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(Icons.auto_awesome_rounded).first);
+    await tester.tap(find.byIcon(Icons.more_horiz_rounded).first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('خيارات المشاريع'), findsOneWidget);
+    expect(find.text('قوالب جاهزة'), findsOneWidget);
+    expect(find.text('استيراد مشروع مشترك'), findsOneWidget);
+
+    await tester.tap(find.text('قوالب جاهزة'));
     await tester.pumpAndSettle();
 
     expect(find.text('قوالب مشاريع ملهمة'), findsOneWidget);
     expect(find.text('ختمة وتدبر القرآن'), findsOneWidget);
   });
+
+  testWidgets(
+      'ProjectsScreen empty state hides header buttons and shows starters',
+      (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          activityRepositoryProvider
+              .overrideWithValue(_EmptyActivityRepository()),
+        ],
+        child: MaterialApp(
+          locale: const Locale('ar'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          theme: AppTheme.lightTheme,
+          home: const ProjectsScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(Icons.more_horiz_rounded), findsNothing);
+    expect(find.text('لا توجد مشاريع مضافة حتى الآن'), findsOneWidget);
+    expect(find.text('استيراد مشروع مشترك'), findsOneWidget);
+    expect(find.text('ابدأ بقالب جاهز'), findsOneWidget);
+    expect(find.text('عرض الكل'), findsOneWidget);
+  });
+}
+
+class _EmptyActivityRepository implements ActivityRepository {
+  @override
+  Future<List<ActivityItem>> loadAll() async => const [];
+
+  @override
+  Future<void> save(ActivityItem activity) async {}
+
+  @override
+  Future<void> delete(String id) async {}
+
+  @override
+  Future<void> reorder(List<ActivityItem> activities) async {}
 }

@@ -5582,4 +5582,25 @@ class AppLocalizationsId extends AppLocalizations {
   String syncGcalLastSync(String date) {
     return 'Sinkronisasi terakhir: $date';
   }
+
+  @override
+  String get projectsImportSharedTitle => 'Impor proyek bersama';
+
+  @override
+  String get projectsImportSharedSub =>
+      'Buka file .ribat, tempel kode, atau pindai QR';
+
+  @override
+  String get projectsStarterSectionTitle => 'Mulai dari templat';
+
+  @override
+  String get projectsSeeAllTemplates => 'Lihat semua';
+
+  @override
+  String get projectsMenuTitle => 'Opsi proyek';
+
+  @override
+  String projectsBulkAssignCountSub(int count) {
+    return '$count tugas umum belum terhubung ke proyek';
+  }
 }

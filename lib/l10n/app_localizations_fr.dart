@@ -5600,4 +5600,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String syncGcalLastSync(String date) {
     return 'Dernière synchronisation : $date';
   }
+
+  @override
+  String get projectsImportSharedTitle => 'Importer un projet partagé';
+
+  @override
+  String get projectsImportSharedSub =>
+      'Ouvrez un fichier .ribat, collez un code ou scannez un QR';
+
+  @override
+  String get projectsStarterSectionTitle => 'Commencer avec un modèle';
+
+  @override
+  String get projectsSeeAllTemplates => 'Tout voir';
+
+  @override
+  String get projectsMenuTitle => 'Options des projets';
+
+  @override
+  String projectsBulkAssignCountSub(int count) {
+    return '$count tâches générales non liées à un projet';
+  }
 }
