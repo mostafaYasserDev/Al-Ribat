@@ -65,6 +65,8 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
   bool _sharingFile = false;
   bool _sharingQrImage = false;
   bool _publishingCloud = false;
+  bool _isPublicCommunity = false;
+  final String _communityCategory = 'faithAndKnowledge';
   ProjectShareMeta? _cloudMeta;
   int? _cloudInstallCount;
 
@@ -167,6 +169,8 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
       final res = await CloudProjectShareService.publishOrUpdate(
         _package,
         existingShortCode: isUpdate ? _cloudMeta!.shortCode : null,
+        isPublic: _isPublicCommunity,
+        category: _communityCategory,
       );
       if (!mounted) return;
       setState(() {
@@ -191,6 +195,33 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
       if (mounted) appSnack(context, l10n.projCloudErrNetwork);
     } finally {
       if (mounted) setState(() => _publishingCloud = false);
+    }
+  }
+
+  Future<void> _togglePublicCommunity(bool value) async {
+    final meta = _cloudMeta;
+    if (meta == null || !meta.isOwner) return;
+    final l10n = AppLocalizations.of(context);
+    setState(() => _isPublicCommunity = value);
+    try {
+      await CloudProjectShareService.setPublicListing(
+        meta.shortCode,
+        isPublic: value,
+        category: _communityCategory,
+      );
+      if (mounted) {
+        appSnack(
+          context,
+          value
+              ? l10n.projCommunityPublishedSnack
+              : l10n.projCommunityUnpublishedSnack,
+        );
+      }
+    } on CloudShareException catch (e) {
+      if (mounted) {
+        setState(() => _isPublicCommunity = !value);
+        appSnack(context, _mapCloudError(l10n, e));
+      }
     }
   }
 
@@ -552,6 +583,32 @@ class _ShareProjectSheetState extends State<ShareProjectSheet> {
                           ),
                           if (_cloudMeta!.isOwner) ...[
                             const SizedBox(height: 10),
+                            Divider(
+                              height: 0.6,
+                              thickness: 0.6,
+                              color: AppDesignTokens.hairlineColor(context),
+                            ),
+                            SwitchListTile.adaptive(
+                              contentPadding: EdgeInsets.zero,
+                              dense: true,
+                              value: _isPublicCommunity,
+                              activeTrackColor: accent,
+                              title: Text(
+                                l10n.projCommunityPublishToggle,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              subtitle: Text(
+                                l10n.projCommunityPublishDesc,
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: colorScheme.onSurface
+                                      .withValues(alpha: 0.58),
+                                ),
+                              ),
+                              onChanged: _togglePublicCommunity,
+                            ),
+                            const SizedBox(height: 6),
                             SoftActionButton(
                               label: l10n.projCloudUpdateBtn,
                               icon: Icons.cloud_upload_outlined,

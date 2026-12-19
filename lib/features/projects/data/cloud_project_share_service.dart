@@ -31,6 +31,8 @@ class CloudSharedProject {
     required this.version,
     required this.installCount,
     required this.ownerUid,
+    this.isPublic = false,
+    this.category = 'faithAndKnowledge',
     this.updatedAt,
   });
 
@@ -39,13 +41,33 @@ class CloudSharedProject {
   final int version;
   final int installCount;
   final String ownerUid;
+  final bool isPublic;
+  final String category;
   final DateTime? updatedAt;
+}
+
+class CommunityTemplatesPage {
+  const CommunityTemplatesPage({
+    required this.items,
+    this.lastDocument,
+    required this.hasMore,
+  });
+
+  final List<CloudSharedProject> items;
+  final DocumentSnapshot<Map<String, dynamic>>? lastDocument;
+  final bool hasMore;
 }
 
 class CloudProjectShareService {
   const CloudProjectShareService._();
 
   static const String _collection = 'shared_projects';
+  static const String _reportsCollection = 'shared_projects_reports';
+  static const Set<String> allowedCategories = {
+    'faithAndKnowledge',
+    'techAndWork',
+    'lifeAndWellness',
+  };
   static const String _alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   static final Random _secureRandom = Random.secure();
 
@@ -89,10 +111,14 @@ class CloudProjectShareService {
   static Future<CloudSharedProject> publishOrUpdate(
     ProjectSharePackage package, {
     String? existingShortCode,
+    bool isPublic = false,
+    String category = 'faithAndKnowledge',
   }) async {
     final user = _currentUser;
     final col = _firestore.collection(_collection);
     final payload = package.toJsonString(pretty: false);
+    final safeCategory =
+        allowedCategories.contains(category) ? category : 'faithAndKnowledge';
 
     if (payload.length > ProjectSharePackage.maxRawJsonBytes) {
       throw const ShareValidationException(
@@ -117,6 +143,8 @@ class CloudProjectShareService {
             'authorName': package.authorName,
             'tasksCount': package.tasks.length,
             'groupsCount': package.groups.length,
+            'isPublic': isPublic,
+            'category': safeCategory,
             'payload': payload,
           });
           await ProjectGroupsService.saveShareMeta(
@@ -133,6 +161,8 @@ class CloudProjectShareService {
             version: nextVersion,
             installCount: currentInstalls,
             ownerUid: user.uid,
+            isPublic: isPublic,
+            category: safeCategory,
             updatedAt: DateTime.now().toUtc(),
           );
         }
@@ -164,6 +194,9 @@ class CloudProjectShareService {
         'authorName': package.authorName,
         'tasksCount': package.tasks.length,
         'groupsCount': package.groups.length,
+        'isPublic': isPublic,
+        'hidden': false,
+        'category': safeCategory,
         'payload': payload,
       });
 
@@ -182,6 +215,8 @@ class CloudProjectShareService {
         version: 1,
         installCount: 0,
         ownerUid: user.uid,
+        isPublic: isPublic,
+        category: safeCategory,
         updatedAt: DateTime.now().toUtc(),
       );
     } on FirebaseException catch (e) {
@@ -221,6 +256,8 @@ class CloudProjectShareService {
         version: (data?['version'] as int?) ?? 1,
         installCount: (data?['installCount'] as int?) ?? 0,
         ownerUid: (data?['ownerUid'] as String?) ?? '',
+        isPublic: (data?['isPublic'] as bool?) ?? false,
+        category: (data?['category'] as String?) ?? 'faithAndKnowledge',
         updatedAt: ts is Timestamp ? ts.toDate().toUtc() : null,
       );
     } on CloudShareException {
@@ -258,6 +295,132 @@ class CloudProjectShareService {
       return latest.version > meta.version ? latest : null;
     } catch (_) {
       return null;
+    }
+  }
+
+  /// Fetches a paginated list of public Community Hub templates sorted by
+  /// install count. Every payload passes strict [ProjectShareCodec] validation;
+  /// any malformed doc is skipped safely.
+  static Future<CommunityTemplatesPage> fetchCommunityTemplates({
+    String? category,
+    int limit = 20,
+    DocumentSnapshot<Map<String, dynamic>>? startAfter,
+  }) async {
+    final safeLimit = limit.clamp(1, 30);
+    Query<Map<String, dynamic>> query = _firestore
+        .collection(_collection)
+        .where('isPublic', isEqualTo: true)
+        .where('hidden', isEqualTo: false);
+
+    if (category != null && allowedCategories.contains(category)) {
+      query = query.where('category', isEqualTo: category);
+    }
+
+    query = query.orderBy('installCount', descending: true).limit(safeLimit);
+    if (startAfter != null) {
+      query = query.startAfterDocument(startAfter);
+    }
+
+    try {
+      final snap = await query.get();
+      final items = <CloudSharedProject>[];
+      for (final doc in snap.docs) {
+        final data = doc.data();
+        final payload = data['payload'];
+        if (payload is! String) continue;
+        try {
+          final package = ProjectShareCodec.decodeFromJsonString(payload);
+          final ts = data['updatedAt'];
+          items.add(
+            CloudSharedProject(
+              shortCode: doc.id,
+              package: package,
+              version: (data['version'] as int?) ?? 1,
+              installCount: (data['installCount'] as int?) ?? 0,
+              ownerUid: (data['ownerUid'] as String?) ?? '',
+              isPublic: true,
+              category: (data['category'] as String?) ?? 'faithAndKnowledge',
+              updatedAt: ts is Timestamp ? ts.toDate().toUtc() : null,
+            ),
+          );
+        } catch (_) {
+          // Skip invalid or tampered docs safely.
+        }
+      }
+      return CommunityTemplatesPage(
+        items: items,
+        lastDocument: snap.docs.isNotEmpty ? snap.docs.last : null,
+        hasMore: snap.docs.length >= safeLimit,
+      );
+    } on FirebaseException catch (e) {
+      if (e.code == 'permission-denied') {
+        throw const CloudShareException(CloudShareErrorCode.permissionDenied);
+      }
+      throw const CloudShareException(CloudShareErrorCode.networkError);
+    }
+  }
+
+  /// Toggles public listing in the Community Hub for an owner's project.
+  static Future<void> setPublicListing(
+    String shortCode, {
+    required bool isPublic,
+    required String category,
+  }) async {
+    final user = _currentUser;
+    final code = shortCode.trim().toUpperCase();
+    if (!ProjectShareCodec.isValidShortCode(code)) {
+      throw const CloudShareException(CloudShareErrorCode.invalidCode);
+    }
+    final safeCategory =
+        allowedCategories.contains(category) ? category : 'faithAndKnowledge';
+    try {
+      final docRef = _firestore.collection(_collection).doc(code);
+      final snap = await docRef.get();
+      if (!snap.exists) {
+        throw const CloudShareException(CloudShareErrorCode.notFound);
+      }
+      if (snap.data()?['ownerUid'] != user.uid) {
+        throw const CloudShareException(CloudShareErrorCode.permissionDenied);
+      }
+      await docRef.update({
+        'isPublic': isPublic,
+        'category': safeCategory,
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+    } on CloudShareException {
+      rethrow;
+    } on FirebaseException catch (e) {
+      if (e.code == 'permission-denied') {
+        throw const CloudShareException(CloudShareErrorCode.permissionDenied);
+      }
+      throw const CloudShareException(CloudShareErrorCode.networkError);
+    }
+  }
+
+  /// Submits a moderation report against a shared template.
+  static Future<void> reportTemplate(
+    String shortCode, {
+    required String reason,
+  }) async {
+    final user = _currentUser;
+    final code = shortCode.trim().toUpperCase();
+    if (!ProjectShareCodec.isValidShortCode(code)) {
+      throw const CloudShareException(CloudShareErrorCode.invalidCode);
+    }
+    final cleanReason =
+        ProjectShareCodec.sanitizeSingleLine(reason, 300) ?? 'inappropriate';
+    try {
+      await _firestore.collection(_reportsCollection).add({
+        'shortCode': code,
+        'reporterUid': user.uid,
+        'reason': cleanReason,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+    } on FirebaseException catch (e) {
+      if (e.code == 'permission-denied') {
+        throw const CloudShareException(CloudShareErrorCode.permissionDenied);
+      }
+      throw const CloudShareException(CloudShareErrorCode.networkError);
     }
   }
 }

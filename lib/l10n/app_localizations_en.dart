@@ -5093,4 +5093,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projCloudFetching => 'Fetching project from the cloud...';
+
+  @override
+  String get projCommunityBtn => 'Community Hub';
+
+  @override
+  String get projCommunityTitle => 'Community Templates';
+
+  @override
+  String get projCommunitySubtitle =>
+      'Plans shared by Al-Ribat users — preview and install in one tap';
+
+  @override
+  String get projCommunitySearchHint => 'Search community templates...';
+
+  @override
+  String get projCommunityEmpty =>
+      'No published templates in this category yet.';
+
+  @override
+  String get projCommunityOfflineTitle => 'Community Hub needs cloud access';
+
+  @override
+  String get projCommunityOfflineDesc =>
+      'You can always import any project offline using a .ribat.json file or share code.';
+
+  @override
+  String get projCommunityImportOfflineBtn => 'Import File or Code';
+
+  @override
+  String get projCommunityLoadMore => 'Load More';
+
+  @override
+  String get projCommunityInstallBtn => 'Preview & Install';
+
+  @override
+  String get projCommunityReportTooltip => 'Report inappropriate content';
+
+  @override
+  String get projCommunityReportSent =>
+      'Report submitted for review, thank you';
+
+  @override
+  String get projCommunityReportReasonSpam => 'Spam or advertising';
+
+  @override
+  String get projCommunityReportReasonInappropriate => 'Inappropriate content';
+
+  @override
+  String get projCommunityPublishToggle => 'Publish to Community Hub';
+
+  @override
+  String get projCommunityPublishDesc =>
+      'Lets others discover and install your plan from Community Templates';
+
+  @override
+  String get projCommunityPublishedSnack =>
+      'Project published to Community Hub';
+
+  @override
+  String get projCommunityUnpublishedSnack =>
+      'Project removed from Community Hub';
 }

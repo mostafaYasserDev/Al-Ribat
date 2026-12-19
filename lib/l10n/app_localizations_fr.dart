@@ -5126,4 +5126,65 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projCloudFetching => 'Récupération du projet depuis le cloud...';
+
+  @override
+  String get projCommunityBtn => 'Bibliothèque communautaire';
+
+  @override
+  String get projCommunityTitle => 'Modèles de la communauté';
+
+  @override
+  String get projCommunitySubtitle =>
+      'Plans partagés par la communauté Al-Ribat — aperçu et installation en un geste';
+
+  @override
+  String get projCommunitySearchHint => 'Rechercher dans les modèles...';
+
+  @override
+  String get projCommunityEmpty =>
+      'Aucun modèle publié dans cette catégorie pour l\'instant.';
+
+  @override
+  String get projCommunityOfflineTitle =>
+      'La bibliothèque nécessite un accès au cloud';
+
+  @override
+  String get projCommunityOfflineDesc =>
+      'Vous pouvez toujours importer un projet hors ligne via un fichier .ribat.json ou un code.';
+
+  @override
+  String get projCommunityImportOfflineBtn => 'Importer un fichier ou un code';
+
+  @override
+  String get projCommunityLoadMore => 'Charger plus';
+
+  @override
+  String get projCommunityInstallBtn => 'Aperçu et installer';
+
+  @override
+  String get projCommunityReportTooltip => 'Signaler un contenu inapproprié';
+
+  @override
+  String get projCommunityReportSent => 'Signalement envoyé pour examen, merci';
+
+  @override
+  String get projCommunityReportReasonSpam => 'Spam ou publicité';
+
+  @override
+  String get projCommunityReportReasonInappropriate => 'Contenu inapproprié';
+
+  @override
+  String get projCommunityPublishToggle => 'Publier dans la bibliothèque';
+
+  @override
+  String get projCommunityPublishDesc =>
+      'Permet aux autres de découvrir et d\'installer votre plan';
+
+  @override
+  String get projCommunityPublishedSnack =>
+      'Projet publié dans la bibliothèque';
+
+  @override
+  String get projCommunityUnpublishedSnack =>
+      'Projet retiré de la bibliothèque';
 }

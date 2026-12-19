@@ -5111,4 +5111,66 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get projCloudFetching => 'Mengambil proyek dari cloud...';
+
+  @override
+  String get projCommunityBtn => 'Pustaka Komunitas';
+
+  @override
+  String get projCommunityTitle => 'Templat Komunitas';
+
+  @override
+  String get projCommunitySubtitle =>
+      'Rencana yang dibagikan pengguna Al-Ribat — pratinjau dan pasang sekali ketuk';
+
+  @override
+  String get projCommunitySearchHint => 'Cari templat komunitas...';
+
+  @override
+  String get projCommunityEmpty =>
+      'Belum ada templat yang diterbitkan dalam kategori ini.';
+
+  @override
+  String get projCommunityOfflineTitle =>
+      'Pustaka Komunitas memerlukan akses cloud';
+
+  @override
+  String get projCommunityOfflineDesc =>
+      'Anda selalu dapat mengimpor proyek secara offline menggunakan file .ribat.json atau kode berbagi.';
+
+  @override
+  String get projCommunityImportOfflineBtn => 'Impor File atau Kode';
+
+  @override
+  String get projCommunityLoadMore => 'Muat Lebih Banyak';
+
+  @override
+  String get projCommunityInstallBtn => 'Pratinjau & Pasang';
+
+  @override
+  String get projCommunityReportTooltip => 'Laporkan konten tidak pantas';
+
+  @override
+  String get projCommunityReportSent =>
+      'Laporan telah dikirim untuk ditinjau, terima kasih';
+
+  @override
+  String get projCommunityReportReasonSpam => 'Spam atau iklan';
+
+  @override
+  String get projCommunityReportReasonInappropriate => 'Konten tidak pantas';
+
+  @override
+  String get projCommunityPublishToggle => 'Terbitkan ke Pustaka Komunitas';
+
+  @override
+  String get projCommunityPublishDesc =>
+      'Memungkinkan orang lain menemukan dan memasang rencana Anda dari Templat Komunitas';
+
+  @override
+  String get projCommunityPublishedSnack =>
+      'Proyek diterbitkan ke Pustaka Komunitas';
+
+  @override
+  String get projCommunityUnpublishedSnack =>
+      'Proyek dihapus dari Pustaka Komunitas';
 }

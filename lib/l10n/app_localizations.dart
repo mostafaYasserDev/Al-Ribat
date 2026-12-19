@@ -9166,6 +9166,114 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'جاري جلب المشروع من السحابة...'**
   String get projCloudFetching;
+
+  /// No description provided for @projCommunityBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتبة المجتمع'**
+  String get projCommunityBtn;
+
+  /// No description provided for @projCommunityTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتبة قوالب المجتمع'**
+  String get projCommunityTitle;
+
+  /// No description provided for @projCommunitySubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطط ومشاريع شاركها مستخدمو الرباط — معاينة وتثبيت بضغطة واحدة'**
+  String get projCommunitySubtitle;
+
+  /// No description provided for @projCommunitySearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث في قوالب المجتمع...'**
+  String get projCommunitySearchHint;
+
+  /// No description provided for @projCommunityEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد قوالب منشورة في هذا التصنيف حالياً.'**
+  String get projCommunityEmpty;
+
+  /// No description provided for @projCommunityOfflineTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتبة المجتمع تحتاج اتصالاً بالسحابة'**
+  String get projCommunityOfflineTitle;
+
+  /// No description provided for @projCommunityOfflineDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكنك دائماً استيراد أي مشروع أوفلاين باستخدام ملف .ribat.json أو كود المشاركة.'**
+  String get projCommunityOfflineDesc;
+
+  /// No description provided for @projCommunityImportOfflineBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'استيراد ملف أو كود'**
+  String get projCommunityImportOfflineBtn;
+
+  /// No description provided for @projCommunityLoadMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحميل المزيد'**
+  String get projCommunityLoadMore;
+
+  /// No description provided for @projCommunityInstallBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة وتثبيت'**
+  String get projCommunityInstallBtn;
+
+  /// No description provided for @projCommunityReportTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'إبلاغ عن محتوى غير لائق'**
+  String get projCommunityReportTooltip;
+
+  /// No description provided for @projCommunityReportSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال البلاغ للمراجعة، جزاك الله خيراً'**
+  String get projCommunityReportSent;
+
+  /// No description provided for @projCommunityReportReasonSpam.
+  ///
+  /// In ar, this message translates to:
+  /// **'محتوى مزعج أو إعلاني'**
+  String get projCommunityReportReasonSpam;
+
+  /// No description provided for @projCommunityReportReasonInappropriate.
+  ///
+  /// In ar, this message translates to:
+  /// **'محتوى غير لائق'**
+  String get projCommunityReportReasonInappropriate;
+
+  /// No description provided for @projCommunityPublishToggle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر في مكتبة المجتمع'**
+  String get projCommunityPublishToggle;
+
+  /// No description provided for @projCommunityPublishDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'يسمح للآخرين باكتشاف خطتك وتثبيتها من قسم قوالب المجتمع'**
+  String get projCommunityPublishDesc;
+
+  /// No description provided for @projCommunityPublishedSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نشر المشروع في مكتبة المجتمع'**
+  String get projCommunityPublishedSnack;
+
+  /// No description provided for @projCommunityUnpublishedSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إخفاء المشروع من مكتبة المجتمع'**
+  String get projCommunityUnpublishedSnack;
 }
 
 class _AppLocalizationsDelegate

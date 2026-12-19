@@ -4,8 +4,9 @@ service cloud.firestore {
   match /databases/{database}/documents {
     // Public shared project templates identified by RBT-XXXXXX short codes.
     match /shared_projects/{shortCode} {
-      // Allow read only for strictly formatted RBT-XXXXXX codes.
-      allow read: if shortCode.matches('^RBT-[A-HJ-NP-Z2-9]{6}$');
+      // Allow direct get by valid RBT-XXXXXX code; allow list ONLY for public, non-hidden templates.
+      allow get: if shortCode.matches('^RBT-[A-HJ-NP-Z2-9]{6}$');
+      allow list: if resource.data.isPublic == true && resource.data.hidden != true;
 
       // Authenticated owners can publish a new template with strict caps.
       allow create: if request.auth != null
@@ -15,6 +16,7 @@ service cloud.firestore {
         && request.resource.data.schemaVersion == 1
         && request.resource.data.version == 1
         && request.resource.data.installCount == 0
+        && request.resource.data.hidden == false
         && request.resource.data.payload is string
         && request.resource.data.payload.size() > 0
         && request.resource.data.payload.size() <= 524288;
@@ -40,6 +42,18 @@ service cloud.firestore {
       // Only the template owner can delete it.
       allow delete: if request.auth != null
         && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // Moderation reports for Community Hub templates (write-only for signed-in users).
+    match /shared_projects_reports/{reportId} {
+      allow create: if request.auth != null
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.shortCode is string
+        && request.resource.data.shortCode.matches('^RBT-[A-HJ-NP-Z2-9]{6}$')
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() > 0
+        && request.resource.data.reason.size() <= 300;
+      allow read, update, delete: if false;
     }
 
     // Legacy user backup docs remain owner-only.

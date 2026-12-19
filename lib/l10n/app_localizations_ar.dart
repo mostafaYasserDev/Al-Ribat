@@ -5044,4 +5044,65 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get projCloudFetching => 'جاري جلب المشروع من السحابة...';
+
+  @override
+  String get projCommunityBtn => 'مكتبة المجتمع';
+
+  @override
+  String get projCommunityTitle => 'مكتبة قوالب المجتمع';
+
+  @override
+  String get projCommunitySubtitle =>
+      'خطط ومشاريع شاركها مستخدمو الرباط — معاينة وتثبيت بضغطة واحدة';
+
+  @override
+  String get projCommunitySearchHint => 'ابحث في قوالب المجتمع...';
+
+  @override
+  String get projCommunityEmpty =>
+      'لا توجد قوالب منشورة في هذا التصنيف حالياً.';
+
+  @override
+  String get projCommunityOfflineTitle =>
+      'مكتبة المجتمع تحتاج اتصالاً بالسحابة';
+
+  @override
+  String get projCommunityOfflineDesc =>
+      'يمكنك دائماً استيراد أي مشروع أوفلاين باستخدام ملف .ribat.json أو كود المشاركة.';
+
+  @override
+  String get projCommunityImportOfflineBtn => 'استيراد ملف أو كود';
+
+  @override
+  String get projCommunityLoadMore => 'تحميل المزيد';
+
+  @override
+  String get projCommunityInstallBtn => 'معاينة وتثبيت';
+
+  @override
+  String get projCommunityReportTooltip => 'إبلاغ عن محتوى غير لائق';
+
+  @override
+  String get projCommunityReportSent =>
+      'تم إرسال البلاغ للمراجعة، جزاك الله خيراً';
+
+  @override
+  String get projCommunityReportReasonSpam => 'محتوى مزعج أو إعلاني';
+
+  @override
+  String get projCommunityReportReasonInappropriate => 'محتوى غير لائق';
+
+  @override
+  String get projCommunityPublishToggle => 'نشر في مكتبة المجتمع';
+
+  @override
+  String get projCommunityPublishDesc =>
+      'يسمح للآخرين باكتشاف خطتك وتثبيتها من قسم قوالب المجتمع';
+
+  @override
+  String get projCommunityPublishedSnack => 'تم نشر المشروع في مكتبة المجتمع';
+
+  @override
+  String get projCommunityUnpublishedSnack =>
+      'تم إخفاء المشروع من مكتبة المجتمع';
 }

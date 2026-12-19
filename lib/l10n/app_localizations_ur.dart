@@ -5080,4 +5080,66 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get projCloudFetching => 'کلاؤڈ سے منصوبہ لایا جا رہا ہے...';
+
+  @override
+  String get projCommunityBtn => 'کمیونٹی لائبریری';
+
+  @override
+  String get projCommunityTitle => 'کمیونٹی ٹیمپلیٹس';
+
+  @override
+  String get projCommunitySubtitle =>
+      'الرباط صارفین کے شیئر کردہ منصوبے — ایک کلک میں دیکھیں اور نصب کریں';
+
+  @override
+  String get projCommunitySearchHint => 'کمیونٹی ٹیمپلیٹس میں تلاش کریں...';
+
+  @override
+  String get projCommunityEmpty =>
+      'اس زمرے میں ابھی کوئی شائع شدہ ٹیمپلیٹ نہیں ہے۔';
+
+  @override
+  String get projCommunityOfflineTitle =>
+      'کمیونٹی لائبریری کے لیے کلاؤڈ رسائی درکار ہے';
+
+  @override
+  String get projCommunityOfflineDesc =>
+      'آپ کسی بھی منصوبے کو .ribat.json فائل یا شیئر کوڈ سے آف لائن درآمد کر سکتے ہیں۔';
+
+  @override
+  String get projCommunityImportOfflineBtn => 'فائل یا کوڈ درآمد کریں';
+
+  @override
+  String get projCommunityLoadMore => 'مزید لوڈ کریں';
+
+  @override
+  String get projCommunityInstallBtn => 'دیکھیں اور نصب کریں';
+
+  @override
+  String get projCommunityReportTooltip => 'نامناسب مواد کی اطلاع دیں';
+
+  @override
+  String get projCommunityReportSent =>
+      'رپورٹ جائزے کے لیے بھیج دی گئی، جزاک اللہ خیراً';
+
+  @override
+  String get projCommunityReportReasonSpam => 'سپیم یا اشتہار';
+
+  @override
+  String get projCommunityReportReasonInappropriate => 'نامناسب مواد';
+
+  @override
+  String get projCommunityPublishToggle => 'کمیونٹی لائبریری میں شائع کریں';
+
+  @override
+  String get projCommunityPublishDesc =>
+      'دوسروں کو کمیونٹی ٹیمپلیٹس سے آپ کا منصوبہ تلاش کرنے اور نصب کرنے کی اجازت دیتا ہے';
+
+  @override
+  String get projCommunityPublishedSnack =>
+      'منصوبہ کمیونٹی لائبریری میں شائع ہو گیا';
+
+  @override
+  String get projCommunityUnpublishedSnack =>
+      'منصوبہ کمیونٹی لائبریری سے ہٹا دیا گیا';
 }

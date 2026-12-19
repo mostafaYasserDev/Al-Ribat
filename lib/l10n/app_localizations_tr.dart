@@ -5095,4 +5095,66 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get projCloudFetching => 'Proje buluttan alınıyor...';
+
+  @override
+  String get projCommunityBtn => 'Topluluk Kütüphanesi';
+
+  @override
+  String get projCommunityTitle => 'Topluluk Şablonları';
+
+  @override
+  String get projCommunitySubtitle =>
+      'Al-Ribat kullanıcılarının paylaştığı planlar — tek dokunuşla önizle ve kur';
+
+  @override
+  String get projCommunitySearchHint => 'Topluluk şablonlarında ara...';
+
+  @override
+  String get projCommunityEmpty =>
+      'Bu kategoride henüz yayınlanmış şablon yok.';
+
+  @override
+  String get projCommunityOfflineTitle =>
+      'Topluluk Kütüphanesi bulut erişimi gerektirir';
+
+  @override
+  String get projCommunityOfflineDesc =>
+      'Herhangi bir projeyi .ribat.json dosyası veya paylaşım koduyla çevrimdışı içe aktarabilirsiniz.';
+
+  @override
+  String get projCommunityImportOfflineBtn => 'Dosya veya Kod İçe Aktar';
+
+  @override
+  String get projCommunityLoadMore => 'Daha Fazla Yükle';
+
+  @override
+  String get projCommunityInstallBtn => 'Önizle ve Kur';
+
+  @override
+  String get projCommunityReportTooltip => 'Uygunsuz içeriği bildir';
+
+  @override
+  String get projCommunityReportSent =>
+      'Bildiriminiz incelenmek üzere gönderildi, teşekkürler';
+
+  @override
+  String get projCommunityReportReasonSpam => 'Spam veya reklam';
+
+  @override
+  String get projCommunityReportReasonInappropriate => 'Uygunsuz içerik';
+
+  @override
+  String get projCommunityPublishToggle => 'Topluluk Kütüphanesi\'nde Yayınla';
+
+  @override
+  String get projCommunityPublishDesc =>
+      'Başkalarının planınızı Topluluk Şablonları\'ndan keşfetmesini ve kurmasını sağlar';
+
+  @override
+  String get projCommunityPublishedSnack =>
+      'Proje Topluluk Kütüphanesi\'nde yayınlandı';
+
+  @override
+  String get projCommunityUnpublishedSnack =>
+      'Proje Topluluk Kütüphanesi\'nden kaldırıldı';
 }

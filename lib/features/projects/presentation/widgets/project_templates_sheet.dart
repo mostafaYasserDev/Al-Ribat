@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import 'package:al_ribat/core/theme/app_icons.dart';
 import 'package:al_ribat/features/reflections/presentation/widgets/apple_morph_route.dart';
+import 'community_templates_sheet.dart';
 
 enum ProjectTemplateCategory {
   all('الكل', Icons.apps_rounded),
@@ -579,40 +580,74 @@ class _ProjectTemplatesSheetState extends State<ProjectTemplatesSheet> {
                 ),
               ),
 
-              // Search Bar
+              // Search Bar + Community Hub entry
               Padding(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                child: TextField(
-                  controller: _searchController,
-                  onChanged: (_) => setState(() => _expandedIndex = null),
-                  decoration: InputDecoration(
-                    hintText: AppLocalizations.of(context).projTplSearchHint,
-                    hintStyle: TextStyle(
-                      fontSize: 13,
-                      color:
-                          colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: _searchController,
+                        onChanged: (_) => setState(() => _expandedIndex = null),
+                        decoration: InputDecoration(
+                          hintText:
+                              AppLocalizations.of(context).projTplSearchHint,
+                          hintStyle: TextStyle(
+                            fontSize: 13,
+                            color: colorScheme.onSurfaceVariant
+                                .withValues(alpha: 0.7),
+                          ),
+                          prefixIcon:
+                              const Icon(Icons.search_rounded, size: 20),
+                          suffixIcon: _searchController.text.isNotEmpty
+                              ? IconButton(
+                                  icon:
+                                      const Icon(Icons.clear_rounded, size: 18),
+                                  onPressed: () {
+                                    _searchController.clear();
+                                    setState(() => _expandedIndex = null);
+                                  },
+                                )
+                              : null,
+                          filled: true,
+                          fillColor: colorScheme.surfaceContainerHighest
+                              .withValues(alpha: 0.5),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 10,
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            borderSide: BorderSide.none,
+                          ),
+                        ),
+                      ),
                     ),
-                    prefixIcon: const Icon(Icons.search_rounded, size: 20),
-                    suffixIcon: _searchController.text.isNotEmpty
-                        ? IconButton(
-                            icon: const Icon(Icons.clear_rounded, size: 18),
-                            onPressed: () {
-                              _searchController.clear();
-                              setState(() => _expandedIndex = null);
-                            },
-                          )
-                        : null,
-                    filled: true,
-                    fillColor: colorScheme.surfaceContainerHighest
-                        .withValues(alpha: 0.5),
-                    contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 14, vertical: 10),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: BorderSide.none,
+                    const SizedBox(width: 8),
+                    Tooltip(
+                      message: AppLocalizations.of(context).projCommunityBtn,
+                      child: Material(
+                        color: colorScheme.primary.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(14),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(14),
+                          onTap: () {
+                            HapticFeedback.selectionClick();
+                            CommunityTemplatesSheet.open(context);
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.all(11),
+                            child: Icon(
+                              Icons.public_rounded,
+                              size: 20,
+                              color: colorScheme.primary,
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
+                  ],
                 ),
               ),
 
