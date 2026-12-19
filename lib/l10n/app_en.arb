@@ -1527,5 +1527,20 @@
   "projCommunityPublishToggle": "Publish to Community Hub",
   "projCommunityPublishDesc": "Lets others discover and install your plan from Community Templates",
   "projCommunityPublishedSnack": "Project published to Community Hub",
-  "projCommunityUnpublishedSnack": "Project removed from Community Hub"
+  "projCommunityUnpublishedSnack": "Project removed from Community Hub",
+  "settingsHomeProjectsTitle": "Project Tasks on Home",
+  "settingsHomeProjectsSubtitle": "Control whether project tasks appear on the Home screen",
+  "settingsHomeProjectsStatusHidden": "Hidden",
+  "settingsHomeProjectsStatusShown": "Shown",
+  "settingsHomeProjectsStatusCustom": "{shown} of {total}",
+  "settingsHomeProjectsMasterTitle": "Show project tasks on Home",
+  "settingsHomeProjectsMasterDesc": "Hidden by default so project tasks stay inside Projects. General tasks, notifications, and stats are unaffected.",
+  "settingsHomeProjectsPerProjectHeader": "Per-Project Overrides",
+  "settingsHomeProjectsEmpty": "No projects yet. You can customize each project as soon as you create it.",
+  "settingsHomeProjectsResetBtn": "Reset Overrides",
+  "settingsHomeProjectsResetSnack": "Project visibility overrides reset",
+  "projectShowOnHomeLabel": "Show on Home",
+  "projectHideFromHomeLabel": "Hide from Home",
+  "projectShownOnHomeSnack": "\"{name}\" will now appear on Home",
+  "projectHiddenFromHomeSnack": "\"{name}\" is now hidden from Home"
 }

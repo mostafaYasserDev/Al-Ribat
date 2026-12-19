@@ -88,6 +88,8 @@ class AppSettings {
     this.numeralSystem = AppNumeralSystem.western,
     this.showHijriDate = true,
     this.language = AppLanguage.ar,
+    this.showProjectTasksOnHome = false,
+    this.projectHomeVisibility = const {},
   });
 
   final AppThemeMode themeMode;
@@ -121,6 +123,21 @@ class AppSettings {
   final bool showHijriDate;
   final AppLanguage language;
 
+  /// Whether project-linked tasks appear on the Home screen by default.
+  /// Defaults to `false` so project tasks stay inside Projects only.
+  final bool showProjectTasksOnHome;
+
+  /// Optional per-project overrides for Home visibility keyed by trimmed project name.
+  final Map<String, bool> projectHomeVisibility;
+
+  /// Returns whether tasks belonging to [projectName] should be visible on Home.
+  /// General tasks (`null` or blank projectName) are always visible.
+  bool isProjectVisibleOnHome(String? projectName) {
+    final clean = projectName?.trim();
+    if (clean == null || clean.isEmpty) return true;
+    return projectHomeVisibility[clean] ?? showProjectTasksOnHome;
+  }
+
   AppSettings copyWith({
     AppThemeMode? themeMode,
     PrayerCalculationMethod? prayerMethod,
@@ -153,6 +170,8 @@ class AppSettings {
     AppNumeralSystem? numeralSystem,
     bool? showHijriDate,
     AppLanguage? language,
+    bool? showProjectTasksOnHome,
+    Map<String, bool>? projectHomeVisibility,
   }) {
     return AppSettings(
       themeMode: themeMode ?? this.themeMode,
@@ -194,6 +213,10 @@ class AppSettings {
       numeralSystem: numeralSystem ?? this.numeralSystem,
       showHijriDate: showHijriDate ?? this.showHijriDate,
       language: language ?? this.language,
+      showProjectTasksOnHome:
+          showProjectTasksOnHome ?? this.showProjectTasksOnHome,
+      projectHomeVisibility:
+          projectHomeVisibility ?? this.projectHomeVisibility,
     );
   }
 
@@ -225,5 +248,7 @@ class AppSettings {
     numeralSystem: AppNumeralSystem.western,
     showHijriDate: true,
     language: AppLanguage.ar,
+    showProjectTasksOnHome: false,
+    projectHomeVisibility: {},
   );
 }

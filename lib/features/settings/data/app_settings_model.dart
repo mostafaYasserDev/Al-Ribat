@@ -10,6 +10,17 @@ T _parseEnum<T extends Enum>(List<T> values, String? name, T fallback) {
   return fallback;
 }
 
+Map<String, bool> _parseBoolMap(dynamic raw) {
+  if (raw is! Map) return const {};
+  final out = <String, bool>{};
+  raw.forEach((k, v) {
+    if (k is String && k.trim().isNotEmpty && v is bool) {
+      out[k.trim()] = v;
+    }
+  });
+  return out;
+}
+
 class AppSettingsModel extends AppSettings {
   const AppSettingsModel({
     required super.themeMode,
@@ -39,6 +50,8 @@ class AppSettingsModel extends AppSettings {
     super.numeralSystem = AppNumeralSystem.western,
     super.showHijriDate = true,
     super.language = AppLanguage.ar,
+    super.showProjectTasksOnHome = false,
+    super.projectHomeVisibility = const {},
   });
 
   factory AppSettingsModel.fromEntity(AppSettings settings) {
@@ -70,6 +83,8 @@ class AppSettingsModel extends AppSettings {
       numeralSystem: settings.numeralSystem,
       showHijriDate: settings.showHijriDate,
       language: settings.language,
+      showProjectTasksOnHome: settings.showProjectTasksOnHome,
+      projectHomeVisibility: settings.projectHomeVisibility,
     );
   }
 
@@ -153,6 +168,9 @@ class AppSettingsModel extends AppSettings {
         json['language'] as String?,
         defaults.language,
       ),
+      showProjectTasksOnHome: json['showProjectTasksOnHome'] as bool? ??
+          defaults.showProjectTasksOnHome,
+      projectHomeVisibility: _parseBoolMap(json['projectHomeVisibility']),
     );
   }
 
@@ -185,6 +203,8 @@ class AppSettingsModel extends AppSettings {
       'numeralSystem': numeralSystem.name,
       'showHijriDate': showHijriDate,
       'language': language.name,
+      'showProjectTasksOnHome': showProjectTasksOnHome,
+      'projectHomeVisibility': projectHomeVisibility,
     });
   }
 }

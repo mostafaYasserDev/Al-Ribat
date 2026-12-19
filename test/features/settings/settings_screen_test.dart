@@ -97,6 +97,8 @@ void main() {
     await tester.pumpWidget(buildTestApp());
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('الصلاة والموقع'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('الصلاة والموقع'));
     await tester.pumpAndSettle();
 

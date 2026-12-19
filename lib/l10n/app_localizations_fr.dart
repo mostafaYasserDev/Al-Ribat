@@ -5187,4 +5187,60 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get projCommunityUnpublishedSnack =>
       'Projet retiré de la bibliothèque';
+
+  @override
+  String get settingsHomeProjectsTitle => 'Tâches de projets sur l\'accueil';
+
+  @override
+  String get settingsHomeProjectsSubtitle =>
+      'Contrôlez l\'affichage des tâches de projets sur l\'accueil';
+
+  @override
+  String get settingsHomeProjectsStatusHidden => 'Masquées';
+
+  @override
+  String get settingsHomeProjectsStatusShown => 'Affichées';
+
+  @override
+  String settingsHomeProjectsStatusCustom(int shown, int total) {
+    return '$shown sur $total';
+  }
+
+  @override
+  String get settingsHomeProjectsMasterTitle =>
+      'Afficher les tâches de projets sur l\'accueil';
+
+  @override
+  String get settingsHomeProjectsMasterDesc =>
+      'Masquées par défaut afin de rester dans Projets. Les tâches générales, notifications et statistiques ne sont pas affectées.';
+
+  @override
+  String get settingsHomeProjectsPerProjectHeader => 'Exceptions par projet';
+
+  @override
+  String get settingsHomeProjectsEmpty =>
+      'Aucun projet pour l\'instant. Vous pourrez personnaliser chaque projet dès sa création.';
+
+  @override
+  String get settingsHomeProjectsResetBtn => 'Réinitialiser les exceptions';
+
+  @override
+  String get settingsHomeProjectsResetSnack =>
+      'Exceptions de visibilité réinitialisées';
+
+  @override
+  String get projectShowOnHomeLabel => 'Afficher sur l\'accueil';
+
+  @override
+  String get projectHideFromHomeLabel => 'Masquer de l\'accueil';
+
+  @override
+  String projectShownOnHomeSnack(String name) {
+    return '« $name » apparaîtra désormais sur l\'accueil';
+  }
+
+  @override
+  String projectHiddenFromHomeSnack(String name) {
+    return '« $name » est désormais masqué de l\'accueil';
+  }
 }

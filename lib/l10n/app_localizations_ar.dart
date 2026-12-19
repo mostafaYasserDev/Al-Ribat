@@ -5105,4 +5105,60 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get projCommunityUnpublishedSnack =>
       'تم إخفاء المشروع من مكتبة المجتمع';
+
+  @override
+  String get settingsHomeProjectsTitle => 'مهام المشاريع في الرئيسية';
+
+  @override
+  String get settingsHomeProjectsSubtitle =>
+      'تحكم في إظهار أو إخفاء مهام المشاريع من الشاشة الرئيسية';
+
+  @override
+  String get settingsHomeProjectsStatusHidden => 'مخفية';
+
+  @override
+  String get settingsHomeProjectsStatusShown => 'ظاهرة';
+
+  @override
+  String settingsHomeProjectsStatusCustom(int shown, int total) {
+    return '$shown من $total';
+  }
+
+  @override
+  String get settingsHomeProjectsMasterTitle =>
+      'إظهار مهام المشاريع في الرئيسية';
+
+  @override
+  String get settingsHomeProjectsMasterDesc =>
+      'الوضع الافتراضي هو الإخفاء لتبقى مهام المشاريع داخل تبويب المشاريع فقط. المهام العامة، الإشعارات، والإحصائيات لا تتأثر.';
+
+  @override
+  String get settingsHomeProjectsPerProjectHeader => 'تخصيص لكل مشروع';
+
+  @override
+  String get settingsHomeProjectsEmpty =>
+      'لا توجد مشاريع حالياً. يمكنك تخصيص كل مشروع فور إنشائه.';
+
+  @override
+  String get settingsHomeProjectsResetBtn => 'إعادة ضبط الاستثناءات';
+
+  @override
+  String get settingsHomeProjectsResetSnack =>
+      'تمت إعادة ضبط استثناءات المشاريع';
+
+  @override
+  String get projectShowOnHomeLabel => 'إظهار في الرئيسية';
+
+  @override
+  String get projectHideFromHomeLabel => 'إخفاء من الرئيسية';
+
+  @override
+  String projectShownOnHomeSnack(String name) {
+    return 'سيظهر المشروع «$name» في الشاشة الرئيسية';
+  }
+
+  @override
+  String projectHiddenFromHomeSnack(String name) {
+    return 'تم إخفاء المشروع «$name» من الشاشة الرئيسية';
+  }
 }

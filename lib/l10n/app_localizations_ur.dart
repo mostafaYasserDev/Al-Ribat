@@ -5142,4 +5142,61 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get projCommunityUnpublishedSnack =>
       'منصوبہ کمیونٹی لائبریری سے ہٹا دیا گیا';
+
+  @override
+  String get settingsHomeProjectsTitle => 'ہوم اسکرین پر منصوبوں کے کام';
+
+  @override
+  String get settingsHomeProjectsSubtitle =>
+      'ہوم اسکرین پر منصوبوں کے کام دکھانے یا چھپانے کا اختیار';
+
+  @override
+  String get settingsHomeProjectsStatusHidden => 'مخفی';
+
+  @override
+  String get settingsHomeProjectsStatusShown => 'ظاہر';
+
+  @override
+  String settingsHomeProjectsStatusCustom(int shown, int total) {
+    return '$total میں سے $shown';
+  }
+
+  @override
+  String get settingsHomeProjectsMasterTitle =>
+      'ہوم اسکرین پر منصوبوں کے کام دکھائیں';
+
+  @override
+  String get settingsHomeProjectsMasterDesc =>
+      'پہلے سے مخفی ہے تاکہ منصوبوں کے کام صرف منصوبے ٹیب میں رہیں۔ عمومی کام، اطلاعات اور اعدادوشمار متاثر نہیں ہوتے۔';
+
+  @override
+  String get settingsHomeProjectsPerProjectHeader =>
+      'ہر منصوبے کے لیے الگ ترتیب';
+
+  @override
+  String get settingsHomeProjectsEmpty =>
+      'ابھی کوئی منصوبہ نہیں ہے۔ منصوبہ بنانے کے بعد ہر ایک کو الگ ترتیب دے سکتے ہیں۔';
+
+  @override
+  String get settingsHomeProjectsResetBtn => 'استثناءات دوبارہ ترتیب دیں';
+
+  @override
+  String get settingsHomeProjectsResetSnack =>
+      'منصوبوں کی نمائش کے استثناءات ری سیٹ ہو گئے';
+
+  @override
+  String get projectShowOnHomeLabel => 'ہوم اسکرین پر دکھائیں';
+
+  @override
+  String get projectHideFromHomeLabel => 'ہوم اسکرین سے چھپائیں';
+
+  @override
+  String projectShownOnHomeSnack(String name) {
+    return '«$name» اب ہوم اسکرین پر نظر آئے گا';
+  }
+
+  @override
+  String projectHiddenFromHomeSnack(String name) {
+    return '«$name» اب ہوم اسکرین سے چھپا دیا گیا ہے';
+  }
 }

@@ -1527,5 +1527,20 @@
   "projCommunityPublishToggle": "Topluluk Kütüphanesi'nde Yayınla",
   "projCommunityPublishDesc": "Başkalarının planınızı Topluluk Şablonları'ndan keşfetmesini ve kurmasını sağlar",
   "projCommunityPublishedSnack": "Proje Topluluk Kütüphanesi'nde yayınlandı",
-  "projCommunityUnpublishedSnack": "Proje Topluluk Kütüphanesi'nden kaldırıldı"
+  "projCommunityUnpublishedSnack": "Proje Topluluk Kütüphanesi'nden kaldırıldı",
+  "settingsHomeProjectsTitle": "Ana Sayfada Proje Görevleri",
+  "settingsHomeProjectsSubtitle": "Proje görevlerinin ana sayfada görünüp görünmeyeceğini ayarlayın",
+  "settingsHomeProjectsStatusHidden": "Gizli",
+  "settingsHomeProjectsStatusShown": "Görünür",
+  "settingsHomeProjectsStatusCustom": "{total} projeden {shown}",
+  "settingsHomeProjectsMasterTitle": "Proje görevlerini ana sayfada göster",
+  "settingsHomeProjectsMasterDesc": "Varsayılan olarak gizlidir; proje görevleri yalnızca Projeler sekmesinde kalır. Genel görevler, bildirimler ve istatistikler etkilenmez.",
+  "settingsHomeProjectsPerProjectHeader": "Proje Bazında Özelleştir",
+  "settingsHomeProjectsEmpty": "Henüz proje yok. Proje oluşturduğunuzda her birini özelleştirebilirsiniz.",
+  "settingsHomeProjectsResetBtn": "İstisnaları Sıfırla",
+  "settingsHomeProjectsResetSnack": "Proje görünürlük istisnaları sıfırlandı",
+  "projectShowOnHomeLabel": "Ana Sayfada Göster",
+  "projectHideFromHomeLabel": "Ana Sayfadan Gizle",
+  "projectShownOnHomeSnack": "\"{name}\" artık ana sayfada görünecek",
+  "projectHiddenFromHomeSnack": "\"{name}\" artık ana sayfadan gizlendi"
 }

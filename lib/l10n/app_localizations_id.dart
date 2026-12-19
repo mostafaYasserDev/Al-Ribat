@@ -5173,4 +5173,60 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get projCommunityUnpublishedSnack =>
       'Proyek dihapus dari Pustaka Komunitas';
+
+  @override
+  String get settingsHomeProjectsTitle => 'Tugas Proyek di Beranda';
+
+  @override
+  String get settingsHomeProjectsSubtitle =>
+      'Atur apakah tugas proyek ditampilkan di layar Beranda';
+
+  @override
+  String get settingsHomeProjectsStatusHidden => 'Tersembunyi';
+
+  @override
+  String get settingsHomeProjectsStatusShown => 'Ditampilkan';
+
+  @override
+  String settingsHomeProjectsStatusCustom(int shown, int total) {
+    return '$shown dari $total';
+  }
+
+  @override
+  String get settingsHomeProjectsMasterTitle =>
+      'Tampilkan tugas proyek di Beranda';
+
+  @override
+  String get settingsHomeProjectsMasterDesc =>
+      'Tersembunyi secara default agar tugas proyek tetap di tab Proyek. Tugas umum, notifikasi, dan statistik tidak terpengaruh.';
+
+  @override
+  String get settingsHomeProjectsPerProjectHeader => 'Pengaturan per Proyek';
+
+  @override
+  String get settingsHomeProjectsEmpty =>
+      'Belum ada proyek. Anda dapat menyesuaikan setiap proyek setelah dibuat.';
+
+  @override
+  String get settingsHomeProjectsResetBtn => 'Atur Ulang Pengecualian';
+
+  @override
+  String get settingsHomeProjectsResetSnack =>
+      'Pengecualian visibilitas proyek diatur ulang';
+
+  @override
+  String get projectShowOnHomeLabel => 'Tampilkan di Beranda';
+
+  @override
+  String get projectHideFromHomeLabel => 'Sembunyikan dari Beranda';
+
+  @override
+  String projectShownOnHomeSnack(String name) {
+    return '\"$name\" sekarang akan tampil di Beranda';
+  }
+
+  @override
+  String projectHiddenFromHomeSnack(String name) {
+    return '\"$name\" sekarang disembunyikan dari Beranda';
+  }
 }

@@ -9274,6 +9274,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم إخفاء المشروع من مكتبة المجتمع'**
   String get projCommunityUnpublishedSnack;
+
+  /// No description provided for @settingsHomeProjectsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهام المشاريع في الرئيسية'**
+  String get settingsHomeProjectsTitle;
+
+  /// No description provided for @settingsHomeProjectsSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحكم في إظهار أو إخفاء مهام المشاريع من الشاشة الرئيسية'**
+  String get settingsHomeProjectsSubtitle;
+
+  /// No description provided for @settingsHomeProjectsStatusHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'مخفية'**
+  String get settingsHomeProjectsStatusHidden;
+
+  /// No description provided for @settingsHomeProjectsStatusShown.
+  ///
+  /// In ar, this message translates to:
+  /// **'ظاهرة'**
+  String get settingsHomeProjectsStatusShown;
+
+  /// No description provided for @settingsHomeProjectsStatusCustom.
+  ///
+  /// In ar, this message translates to:
+  /// **'{shown} من {total}'**
+  String settingsHomeProjectsStatusCustom(int shown, int total);
+
+  /// No description provided for @settingsHomeProjectsMasterTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار مهام المشاريع في الرئيسية'**
+  String get settingsHomeProjectsMasterTitle;
+
+  /// No description provided for @settingsHomeProjectsMasterDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوضع الافتراضي هو الإخفاء لتبقى مهام المشاريع داخل تبويب المشاريع فقط. المهام العامة، الإشعارات، والإحصائيات لا تتأثر.'**
+  String get settingsHomeProjectsMasterDesc;
+
+  /// No description provided for @settingsHomeProjectsPerProjectHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخصيص لكل مشروع'**
+  String get settingsHomeProjectsPerProjectHeader;
+
+  /// No description provided for @settingsHomeProjectsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مشاريع حالياً. يمكنك تخصيص كل مشروع فور إنشائه.'**
+  String get settingsHomeProjectsEmpty;
+
+  /// No description provided for @settingsHomeProjectsResetBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة ضبط الاستثناءات'**
+  String get settingsHomeProjectsResetBtn;
+
+  /// No description provided for @settingsHomeProjectsResetSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إعادة ضبط استثناءات المشاريع'**
+  String get settingsHomeProjectsResetSnack;
+
+  /// No description provided for @projectShowOnHomeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار في الرئيسية'**
+  String get projectShowOnHomeLabel;
+
+  /// No description provided for @projectHideFromHomeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إخفاء من الرئيسية'**
+  String get projectHideFromHomeLabel;
+
+  /// No description provided for @projectShownOnHomeSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيظهر المشروع «{name}» في الشاشة الرئيسية'**
+  String projectShownOnHomeSnack(String name);
+
+  /// No description provided for @projectHiddenFromHomeSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إخفاء المشروع «{name}» من الشاشة الرئيسية'**
+  String projectHiddenFromHomeSnack(String name);
 }
 
 class _AppLocalizationsDelegate

@@ -184,8 +184,13 @@ class HomeScreenState extends ConsumerState<HomeScreen>
   @override
   Widget build(BuildContext context) {
     final scheduleAsync = ref.watch(prayerScheduleProvider);
-    final activities =
+    final settings =
+        ref.watch(settingsProvider).valueOrNull ?? AppSettings.defaults;
+    final allActivities =
         ref.watch(activitiesProvider).valueOrNull ?? const <ActivityItem>[];
+    final activities = allActivities
+        .where((a) => settings.isProjectVisibleOnHome(a.projectName))
+        .toList(growable: false);
     final dayState = ref.watch(dayStateProvider);
     final selectedDate = ref.watch(selectedDateProvider);
     final todayStr = DateFormat('yyyy-MM-dd').format(selectedDate);

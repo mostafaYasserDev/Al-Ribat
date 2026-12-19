@@ -7,6 +7,7 @@ import 'package:al_ribat/core/ui/error_view.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/activities/presentation/widgets/add_activity_sheet.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import '../data/project_metadata_service.dart';
 import '../domain/project_aggregate.dart';
@@ -173,6 +174,66 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                                   ShareProjectSheet.open(
                                     context,
                                     project: proj,
+                                  );
+                                },
+                              ),
+                              Divider(
+                                height: 0.6,
+                                thickness: 0.6,
+                                indent: 52,
+                                color: theme.colorScheme.onSurface
+                                    .withValues(alpha: 0.08),
+                              ),
+                              Builder(
+                                builder: (_) {
+                                  final curSettings =
+                                      ref.read(settingsProvider).valueOrNull ??
+                                          AppSettings.defaults;
+                                  final isShown = curSettings
+                                      .isProjectVisibleOnHome(proj.name);
+                                  return PopoverActionRow(
+                                    icon: isShown
+                                        ? Icons.visibility_off_outlined
+                                        : Icons.visibility_outlined,
+                                    color: const Color(0xFF5856D6),
+                                    label: isShown
+                                        ? l10n.projectHideFromHomeLabel
+                                        : l10n.projectShowOnHomeLabel,
+                                    onTap: () async {
+                                      Navigator.pop(popCtx);
+                                      final nextOverrides =
+                                          Map<String, bool>.from(
+                                        curSettings.projectHomeVisibility,
+                                      );
+                                      final key = proj.name.trim();
+                                      final target = !isShown;
+                                      if (target ==
+                                          curSettings.showProjectTasksOnHome) {
+                                        nextOverrides.remove(key);
+                                      } else {
+                                        nextOverrides[key] = target;
+                                      }
+                                      await ref
+                                          .read(settingsProvider.notifier)
+                                          .updateSettings(
+                                            curSettings.copyWith(
+                                              projectHomeVisibility:
+                                                  nextOverrides,
+                                            ),
+                                          );
+                                      if (context.mounted) {
+                                        appSnack(
+                                          context,
+                                          target
+                                              ? l10n.projectShownOnHomeSnack(
+                                                  proj.name,
+                                                )
+                                              : l10n.projectHiddenFromHomeSnack(
+                                                  proj.name,
+                                                ),
+                                        );
+                                      }
+                                    },
                                   );
                                 },
                               ),

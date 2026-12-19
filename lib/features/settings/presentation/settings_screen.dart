@@ -12,6 +12,7 @@ import '../../../services/cloud_sync_service.dart';
 import '../../ai_assistant/presentation/ai_settings_page.dart';
 import 'pages/about_app_screen.dart';
 import 'pages/appearance_settings_page.dart';
+import 'pages/home_projects_visibility_page.dart';
 import 'pages/language_settings_page.dart';
 import 'pages/notifications_timing_settings_page.dart';
 import 'pages/prayer_location_settings_page.dart';
@@ -62,6 +63,22 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
     Navigator.of(context).push(
       CupertinoPageRoute<void>(builder: (_) => page),
     );
+  }
+
+  String _homeProjectsSummary(AppLocalizations l10n, AppSettings settings) {
+    final projects = ref.watch(projectsProvider).valueOrNull ?? const [];
+    if (projects.isEmpty) {
+      return settings.showProjectTasksOnHome
+          ? l10n.settingsHomeProjectsStatusShown
+          : l10n.settingsHomeProjectsStatusHidden;
+    }
+    final shownCount =
+        projects.where((p) => settings.isProjectVisibleOnHome(p.name)).length;
+    if (shownCount == 0) return l10n.settingsHomeProjectsStatusHidden;
+    if (shownCount == projects.length) {
+      return l10n.settingsHomeProjectsStatusShown;
+    }
+    return l10n.settingsHomeProjectsStatusCustom(shownCount, projects.length);
   }
 
   String _locationSummary(AppLocalizations l10n, AppSettings settings) {
@@ -172,6 +189,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                                     l10n.settingsQuotesSubtitle)
                                 : l10n.settingsQuotesSubtitle,
                             onTap: () => _pushPage(const QuotesSettingsPage()),
+                          ),
+                          SettingsNavTile(
+                            icon: settings.showProjectTasksOnHome
+                                ? Icons.visibility_rounded
+                                : Icons.visibility_off_rounded,
+                            iconColor: const Color(0xFF00A86B),
+                            title: l10n.settingsHomeProjectsTitle,
+                            subtitle: l10n.settingsHomeProjectsSubtitle,
+                            trailingWidget: SettingsStatusPill(
+                              label: _homeProjectsSummary(l10n, settings),
+                              color: _homeProjectsSummary(l10n, settings) ==
+                                      l10n.settingsHomeProjectsStatusHidden
+                                  ? theme.colorScheme.onSurface
+                                      .withValues(alpha: 0.45)
+                                  : const Color(0xFF34C759),
+                            ),
+                            onTap: () =>
+                                _pushPage(const HomeProjectsVisibilityPage()),
                           ),
                         ],
                       ),

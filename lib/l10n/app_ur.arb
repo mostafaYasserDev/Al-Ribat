@@ -1527,5 +1527,20 @@
   "projCommunityPublishToggle": "کمیونٹی لائبریری میں شائع کریں",
   "projCommunityPublishDesc": "دوسروں کو کمیونٹی ٹیمپلیٹس سے آپ کا منصوبہ تلاش کرنے اور نصب کرنے کی اجازت دیتا ہے",
   "projCommunityPublishedSnack": "منصوبہ کمیونٹی لائبریری میں شائع ہو گیا",
-  "projCommunityUnpublishedSnack": "منصوبہ کمیونٹی لائبریری سے ہٹا دیا گیا"
+  "projCommunityUnpublishedSnack": "منصوبہ کمیونٹی لائبریری سے ہٹا دیا گیا",
+  "settingsHomeProjectsTitle": "ہوم اسکرین پر منصوبوں کے کام",
+  "settingsHomeProjectsSubtitle": "ہوم اسکرین پر منصوبوں کے کام دکھانے یا چھپانے کا اختیار",
+  "settingsHomeProjectsStatusHidden": "مخفی",
+  "settingsHomeProjectsStatusShown": "ظاہر",
+  "settingsHomeProjectsStatusCustom": "{total} میں سے {shown}",
+  "settingsHomeProjectsMasterTitle": "ہوم اسکرین پر منصوبوں کے کام دکھائیں",
+  "settingsHomeProjectsMasterDesc": "پہلے سے مخفی ہے تاکہ منصوبوں کے کام صرف منصوبے ٹیب میں رہیں۔ عمومی کام، اطلاعات اور اعدادوشمار متاثر نہیں ہوتے۔",
+  "settingsHomeProjectsPerProjectHeader": "ہر منصوبے کے لیے الگ ترتیب",
+  "settingsHomeProjectsEmpty": "ابھی کوئی منصوبہ نہیں ہے۔ منصوبہ بنانے کے بعد ہر ایک کو الگ ترتیب دے سکتے ہیں۔",
+  "settingsHomeProjectsResetBtn": "استثناءات دوبارہ ترتیب دیں",
+  "settingsHomeProjectsResetSnack": "منصوبوں کی نمائش کے استثناءات ری سیٹ ہو گئے",
+  "projectShowOnHomeLabel": "ہوم اسکرین پر دکھائیں",
+  "projectHideFromHomeLabel": "ہوم اسکرین سے چھپائیں",
+  "projectShownOnHomeSnack": "«{name}» اب ہوم اسکرین پر نظر آئے گا",
+  "projectHiddenFromHomeSnack": "«{name}» اب ہوم اسکرین سے چھپا دیا گیا ہے"
 }

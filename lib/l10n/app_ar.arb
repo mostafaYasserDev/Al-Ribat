@@ -2404,5 +2404,44 @@
   "projCommunityPublishToggle": "نشر في مكتبة المجتمع",
   "projCommunityPublishDesc": "يسمح للآخرين باكتشاف خطتك وتثبيتها من قسم قوالب المجتمع",
   "projCommunityPublishedSnack": "تم نشر المشروع في مكتبة المجتمع",
-  "projCommunityUnpublishedSnack": "تم إخفاء المشروع من مكتبة المجتمع"
+  "projCommunityUnpublishedSnack": "تم إخفاء المشروع من مكتبة المجتمع",
+  "settingsHomeProjectsTitle": "مهام المشاريع في الرئيسية",
+  "settingsHomeProjectsSubtitle": "تحكم في إظهار أو إخفاء مهام المشاريع من الشاشة الرئيسية",
+  "settingsHomeProjectsStatusHidden": "مخفية",
+  "settingsHomeProjectsStatusShown": "ظاهرة",
+  "settingsHomeProjectsStatusCustom": "{shown} من {total}",
+  "@settingsHomeProjectsStatusCustom": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsHomeProjectsMasterTitle": "إظهار مهام المشاريع في الرئيسية",
+  "settingsHomeProjectsMasterDesc": "الوضع الافتراضي هو الإخفاء لتبقى مهام المشاريع داخل تبويب المشاريع فقط. المهام العامة، الإشعارات، والإحصائيات لا تتأثر.",
+  "settingsHomeProjectsPerProjectHeader": "تخصيص لكل مشروع",
+  "settingsHomeProjectsEmpty": "لا توجد مشاريع حالياً. يمكنك تخصيص كل مشروع فور إنشائه.",
+  "settingsHomeProjectsResetBtn": "إعادة ضبط الاستثناءات",
+  "settingsHomeProjectsResetSnack": "تمت إعادة ضبط استثناءات المشاريع",
+  "projectShowOnHomeLabel": "إظهار في الرئيسية",
+  "projectHideFromHomeLabel": "إخفاء من الرئيسية",
+  "projectShownOnHomeSnack": "سيظهر المشروع «{name}» في الشاشة الرئيسية",
+  "@projectShownOnHomeSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projectHiddenFromHomeSnack": "تم إخفاء المشروع «{name}» من الشاشة الرئيسية",
+  "@projectHiddenFromHomeSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

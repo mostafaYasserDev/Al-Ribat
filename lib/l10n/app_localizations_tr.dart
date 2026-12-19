@@ -5157,4 +5157,60 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get projCommunityUnpublishedSnack =>
       'Proje Topluluk Kütüphanesi\'nden kaldırıldı';
+
+  @override
+  String get settingsHomeProjectsTitle => 'Ana Sayfada Proje Görevleri';
+
+  @override
+  String get settingsHomeProjectsSubtitle =>
+      'Proje görevlerinin ana sayfada görünüp görünmeyeceğini ayarlayın';
+
+  @override
+  String get settingsHomeProjectsStatusHidden => 'Gizli';
+
+  @override
+  String get settingsHomeProjectsStatusShown => 'Görünür';
+
+  @override
+  String settingsHomeProjectsStatusCustom(int shown, int total) {
+    return '$total projeden $shown';
+  }
+
+  @override
+  String get settingsHomeProjectsMasterTitle =>
+      'Proje görevlerini ana sayfada göster';
+
+  @override
+  String get settingsHomeProjectsMasterDesc =>
+      'Varsayılan olarak gizlidir; proje görevleri yalnızca Projeler sekmesinde kalır. Genel görevler, bildirimler ve istatistikler etkilenmez.';
+
+  @override
+  String get settingsHomeProjectsPerProjectHeader => 'Proje Bazında Özelleştir';
+
+  @override
+  String get settingsHomeProjectsEmpty =>
+      'Henüz proje yok. Proje oluşturduğunuzda her birini özelleştirebilirsiniz.';
+
+  @override
+  String get settingsHomeProjectsResetBtn => 'İstisnaları Sıfırla';
+
+  @override
+  String get settingsHomeProjectsResetSnack =>
+      'Proje görünürlük istisnaları sıfırlandı';
+
+  @override
+  String get projectShowOnHomeLabel => 'Ana Sayfada Göster';
+
+  @override
+  String get projectHideFromHomeLabel => 'Ana Sayfadan Gizle';
+
+  @override
+  String projectShownOnHomeSnack(String name) {
+    return '\"$name\" artık ana sayfada görünecek';
+  }
+
+  @override
+  String projectHiddenFromHomeSnack(String name) {
+    return '\"$name\" artık ana sayfadan gizlendi';
+  }
 }

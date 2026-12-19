@@ -1527,5 +1527,20 @@
   "projCommunityPublishToggle": "Publier dans la bibliothèque",
   "projCommunityPublishDesc": "Permet aux autres de découvrir et d'installer votre plan",
   "projCommunityPublishedSnack": "Projet publié dans la bibliothèque",
-  "projCommunityUnpublishedSnack": "Projet retiré de la bibliothèque"
+  "projCommunityUnpublishedSnack": "Projet retiré de la bibliothèque",
+  "settingsHomeProjectsTitle": "Tâches de projets sur l'accueil",
+  "settingsHomeProjectsSubtitle": "Contrôlez l'affichage des tâches de projets sur l'accueil",
+  "settingsHomeProjectsStatusHidden": "Masquées",
+  "settingsHomeProjectsStatusShown": "Affichées",
+  "settingsHomeProjectsStatusCustom": "{shown} sur {total}",
+  "settingsHomeProjectsMasterTitle": "Afficher les tâches de projets sur l'accueil",
+  "settingsHomeProjectsMasterDesc": "Masquées par défaut afin de rester dans Projets. Les tâches générales, notifications et statistiques ne sont pas affectées.",
+  "settingsHomeProjectsPerProjectHeader": "Exceptions par projet",
+  "settingsHomeProjectsEmpty": "Aucun projet pour l'instant. Vous pourrez personnaliser chaque projet dès sa création.",
+  "settingsHomeProjectsResetBtn": "Réinitialiser les exceptions",
+  "settingsHomeProjectsResetSnack": "Exceptions de visibilité réinitialisées",
+  "projectShowOnHomeLabel": "Afficher sur l'accueil",
+  "projectHideFromHomeLabel": "Masquer de l'accueil",
+  "projectShownOnHomeSnack": "« {name} » apparaîtra désormais sur l'accueil",
+  "projectHiddenFromHomeSnack": "« {name} » est désormais masqué de l'accueil"
 }

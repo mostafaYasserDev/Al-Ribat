@@ -5154,4 +5154,59 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get projCommunityUnpublishedSnack =>
       'Project removed from Community Hub';
+
+  @override
+  String get settingsHomeProjectsTitle => 'Project Tasks on Home';
+
+  @override
+  String get settingsHomeProjectsSubtitle =>
+      'Control whether project tasks appear on the Home screen';
+
+  @override
+  String get settingsHomeProjectsStatusHidden => 'Hidden';
+
+  @override
+  String get settingsHomeProjectsStatusShown => 'Shown';
+
+  @override
+  String settingsHomeProjectsStatusCustom(int shown, int total) {
+    return '$shown of $total';
+  }
+
+  @override
+  String get settingsHomeProjectsMasterTitle => 'Show project tasks on Home';
+
+  @override
+  String get settingsHomeProjectsMasterDesc =>
+      'Hidden by default so project tasks stay inside Projects. General tasks, notifications, and stats are unaffected.';
+
+  @override
+  String get settingsHomeProjectsPerProjectHeader => 'Per-Project Overrides';
+
+  @override
+  String get settingsHomeProjectsEmpty =>
+      'No projects yet. You can customize each project as soon as you create it.';
+
+  @override
+  String get settingsHomeProjectsResetBtn => 'Reset Overrides';
+
+  @override
+  String get settingsHomeProjectsResetSnack =>
+      'Project visibility overrides reset';
+
+  @override
+  String get projectShowOnHomeLabel => 'Show on Home';
+
+  @override
+  String get projectHideFromHomeLabel => 'Hide from Home';
+
+  @override
+  String projectShownOnHomeSnack(String name) {
+    return '\"$name\" will now appear on Home';
+  }
+
+  @override
+  String projectHiddenFromHomeSnack(String name) {
+    return '\"$name\" is now hidden from Home';
+  }
 }

@@ -1527,5 +1527,20 @@
   "projCommunityPublishToggle": "Terbitkan ke Pustaka Komunitas",
   "projCommunityPublishDesc": "Memungkinkan orang lain menemukan dan memasang rencana Anda dari Templat Komunitas",
   "projCommunityPublishedSnack": "Proyek diterbitkan ke Pustaka Komunitas",
-  "projCommunityUnpublishedSnack": "Proyek dihapus dari Pustaka Komunitas"
+  "projCommunityUnpublishedSnack": "Proyek dihapus dari Pustaka Komunitas",
+  "settingsHomeProjectsTitle": "Tugas Proyek di Beranda",
+  "settingsHomeProjectsSubtitle": "Atur apakah tugas proyek ditampilkan di layar Beranda",
+  "settingsHomeProjectsStatusHidden": "Tersembunyi",
+  "settingsHomeProjectsStatusShown": "Ditampilkan",
+  "settingsHomeProjectsStatusCustom": "{shown} dari {total}",
+  "settingsHomeProjectsMasterTitle": "Tampilkan tugas proyek di Beranda",
+  "settingsHomeProjectsMasterDesc": "Tersembunyi secara default agar tugas proyek tetap di tab Proyek. Tugas umum, notifikasi, dan statistik tidak terpengaruh.",
+  "settingsHomeProjectsPerProjectHeader": "Pengaturan per Proyek",
+  "settingsHomeProjectsEmpty": "Belum ada proyek. Anda dapat menyesuaikan setiap proyek setelah dibuat.",
+  "settingsHomeProjectsResetBtn": "Atur Ulang Pengecualian",
+  "settingsHomeProjectsResetSnack": "Pengecualian visibilitas proyek diatur ulang",
+  "projectShowOnHomeLabel": "Tampilkan di Beranda",
+  "projectHideFromHomeLabel": "Sembunyikan dari Beranda",
+  "projectShownOnHomeSnack": "\"{name}\" sekarang akan tampil di Beranda",
+  "projectHiddenFromHomeSnack": "\"{name}\" sekarang disembunyikan dari Beranda"
 }
