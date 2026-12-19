@@ -2162,4 +2162,111 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get lockHideDigits => 'Masquer';
+
+  @override
+  String get quotesDuplicateSnack => 'Cette phrase est déjà dans ta liste.';
+
+  @override
+  String get quotesAddedSnack => 'Phrase ajoutée à ta liste.';
+
+  @override
+  String get quotesPinnedSnack => 'Phrase sélectionnée épinglée.';
+
+  @override
+  String get quotesTitle => 'Phrases inspirantes';
+
+  @override
+  String get quotesDisplayHeader => 'Affichage et rotation';
+
+  @override
+  String get quotesShowBannerTitle => 'Afficher une phrase sur l\'Accueil';
+
+  @override
+  String get quotesShowBannerSub =>
+      'Une carte discrète en haut pour te rappeler ton intention';
+
+  @override
+  String get quotesModeRotating => 'Rotation auto';
+
+  @override
+  String get quotesModePinned => 'Épingler';
+
+  @override
+  String get quotesAddOwnHeader => 'Ajoute ta propre phrase';
+
+  @override
+  String get quotesInputHint => 'Écris une phrase ou adapte une suggestion…';
+
+  @override
+  String get quotesCustomListHeader => 'Ta liste personnalisée';
+
+  @override
+  String get quotesPinTooltip => 'Épingler cette phrase';
+
+  @override
+  String get quotesSuggestionsHeader =>
+      'Suggestions (appuie pour modifier ou épingler)';
+
+  @override
+  String get quotesCopyEditTooltip => 'Copier pour modifier';
+
+  @override
+  String get quotesPinShortTooltip => 'Épingler';
+
+  @override
+  String get aboutAppName => 'Al-Ribat';
+
+  @override
+  String get aboutTagline =>
+      'Ton compagnon pour organiser ta vie autour des prières';
+
+  @override
+  String aboutVersion(Object version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get aboutConceptHeader => 'L\'idée de l\'application';
+
+  @override
+  String get aboutConceptBody =>
+      'Al-Ribat aide les musulmans à organiser leur journée autour des cinq prières quotidiennes plutôt que selon l\'horloge classique, pour plus de sérénité et de baraka dans le temps.';
+
+  @override
+  String get aboutFeaturesList =>
+      '• Activités liées aux fenêtres de prière\n• Horaires précis et rappels personnalisés\n• Sessions de focus et statistiques intelligentes\n• Suivi des humeurs et réflexions';
+
+  @override
+  String get aboutSupportHeader => 'Support et politiques';
+
+  @override
+  String get aboutFeedbackTitle => 'Avis et suggestions';
+
+  @override
+  String get aboutFeedbackSub => 'Ouvre un formulaire externe (Google Forms)';
+
+  @override
+  String get aboutFeedbackOpenErr =>
+      'Impossible d\'ouvrir le formulaire sur cet appareil.';
+
+  @override
+  String get aboutLinkOpenErr =>
+      'Impossible d\'ouvrir le lien. Réessaie plus tard.';
+
+  @override
+  String get aboutPrivacyTitle => 'Politique de confidentialité';
+
+  @override
+  String get aboutTermsTitle => 'Conditions d\'utilisation';
+
+  @override
+  String get aboutPrivacyHeading => 'Politique de confidentialité d\'Al-Ribat';
+
+  @override
+  String get aboutPrivacyBody =>
+      '1. Protection locale des données\nTes données personnelles t\'appartiennent. Toutes les activités, humeurs et réflexions sont stockées localement sur ton appareil par défaut.\n\n2. Sauvegarde cloud optionnelle (Google Drive)\nTu peux te connecter avec Google pour sauvegarder une copie privée dans ton dossier caché appDataFolder sur Google Drive.\n\n3. Assistant intelligent (RibatAI)\nRibatAI fonctionne hors ligne sur ton appareil ou via Groq Cloud avec ta propre clé API stockée localement de façon chiffrée.\n\n4. Autorisations\n• Localisation : uniquement pour calculer les horaires de prière.\n• Notifications : pour les rappels de prières et d\'activités.\n\n5. Tiers\nL\'application est sans publicité ni traceurs.\n\n6. Mises à jour\nConsultable sur al-ribat.netlify.app/privacy.html.';
+
+  @override
+  String get aboutTermsBody =>
+      '1. Acceptation\nEn utilisant Al-Ribat, tu acceptes ces conditions.\n\n2. Usage équitable\nL\'application est destinée à un usage personnel et non commercial.\n\n3. Responsabilité\nL\'application est fournie « telle quelle ». De légères variations de calcul peuvent exister selon les régions.\n\n4. Propriété intellectuelle\nTous les droits appartiennent aux développeurs d\'Al-Ribat.\n\n5. Support\nUtilise le formulaire de retour intégré à l\'application pour toute question.';
 }

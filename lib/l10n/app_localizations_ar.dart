@@ -2137,4 +2137,108 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get lockHideDigits => 'إخفاء الأرقام';
+
+  @override
+  String get quotesDuplicateSnack => 'هذه الجملة موجودة بالفعل في قائمتك.';
+
+  @override
+  String get quotesAddedSnack => 'تمت إضافة الجملة إلى قائمتك.';
+
+  @override
+  String get quotesPinnedSnack => 'تم تثبيت الجملة المختارة.';
+
+  @override
+  String get quotesTitle => 'الجمل التحفيزية';
+
+  @override
+  String get quotesDisplayHeader => 'العرض والتبديل';
+
+  @override
+  String get quotesShowBannerTitle => 'إظهار جملة تحفيزية في الرئيسية';
+
+  @override
+  String get quotesShowBannerSub =>
+      'بطاقة هادئة أعلى الصفحة الرئيسية تذكّرك بهدفك';
+
+  @override
+  String get quotesModeRotating => 'تبديل تلقائي';
+
+  @override
+  String get quotesModePinned => 'تثبيت جملة';
+
+  @override
+  String get quotesAddOwnHeader => 'أضف جملتك الخاصة';
+
+  @override
+  String get quotesInputHint => 'اكتب جملة تحفيزية أو عدّل على اقتراح…';
+
+  @override
+  String get quotesCustomListHeader => 'قائمتك المخصصة';
+
+  @override
+  String get quotesPinTooltip => 'تثبيت هذه الجملة';
+
+  @override
+  String get quotesSuggestionsHeader =>
+      'اقتراحات جاهزة (اضغط للتعديل أو التثبيت)';
+
+  @override
+  String get quotesCopyEditTooltip => 'نسخ للتعديل';
+
+  @override
+  String get quotesPinShortTooltip => 'تثبيت';
+
+  @override
+  String get aboutAppName => 'تطبيق الرباط';
+
+  @override
+  String get aboutTagline => 'تطبيقك الشامل لتنظيم الحياة حول الصلوات';
+
+  @override
+  String aboutVersion(Object version) {
+    return 'الإصدار $version';
+  }
+
+  @override
+  String get aboutConceptHeader => 'فكرة التطبيق';
+
+  @override
+  String get aboutConceptBody =>
+      'يهدف تطبيق الرباط إلى مساعدة المسلم على تنظيم وقته ومهامه اليومية بناءً على أوقات الصلاة، بدلاً من الاعتماد على ساعات اليوم التقليدية، مما يعزز البركة في الوقت والإنتاجية.';
+
+  @override
+  String get aboutFeaturesList =>
+      '• إدارة الأنشطة وربطها بالصلوات\n• أوقات الصلاة الدقيقة وتنبيهات مخصصة\n• جلسات تركيز وإحصائيات ذكية\n• متتبع الحالات المزاجية والتأملات';
+
+  @override
+  String get aboutSupportHeader => 'الدعم والسياسات';
+
+  @override
+  String get aboutFeedbackTitle => 'الشكاوى والاقتراحات';
+
+  @override
+  String get aboutFeedbackSub => 'يفتح نموذج خارجي (Google Forms)';
+
+  @override
+  String get aboutFeedbackOpenErr => 'تعذر فتح نموذج الملاحظات على هذا الجهاز.';
+
+  @override
+  String get aboutLinkOpenErr => 'تعذر فتح الرابط. يرجى المحاولة لاحقاً.';
+
+  @override
+  String get aboutPrivacyTitle => 'سياسة الخصوصية';
+
+  @override
+  String get aboutTermsTitle => 'شروط الاستخدام';
+
+  @override
+  String get aboutPrivacyHeading => 'سياسة الخصوصية لتطبيق الرباط';
+
+  @override
+  String get aboutPrivacyBody =>
+      '1. حماية البيانات المحلية\nنحن نؤمن بأن بياناتك الشخصية ملك لك وحدك. جميع البيانات التي تدخلها في التطبيق (الأنشطة، الحالات المزاجية، والتأملات) تُحفظ محليًا على جهازك بشكل افتراضي.\n\n2. المزامنة السحابية الاختيارية (Google Drive)\nيمكنك اختيار تسجيل الدخول بحساب Google لحفظ نسخة احتياطية خاصة بك في مجلد التطبيق المخفي على Google Drive (appDataFolder). هذه الميزة اختيارية بالكامل ولا يطّلع عليها مطورو التطبيق.\n\n3. المساعد الذكي (RibatAI)\nيعمل المساعد الذكي محليًا على جهازك بدون إنترنت، أو عبر Groq Cloud باستخدام مفتاح API الخاص بك والمحفوظ محليًا في صندوق مشفر، مع تحكم كامل منك في البيانات المصرح بها.\n\n4. الأذونات المطلوبة\n• الموقع الجغرافي: يُستخدم فقط لحساب أوقات الصلاة بدقة بناءً على موقعك.\n• الإشعارات والمنبهات: تُستخدم لتنبيهك بأوقات الصلاة والأنشطة.\n\n5. طرف ثالث\nالتطبيق خالٍ تمامًا من الإعلانات وأدوات التتبع، ولا يتصل بخوادم خارجية إلا عند تفعيلك الاختياري للمزامنة أو المساعد السحابي.\n\n6. التعديلات على سياسة الخصوصية\nقد نقوم بتحديث سياسة الخصوصية من وقت لآخر، ويمكنك الاطلاع على النسخة المنشورة على al-ribat.netlify.app/privacy.html.';
+
+  @override
+  String get aboutTermsBody =>
+      '1. قبول الشروط\nباستخدامك لتطبيق \"الرباط\"، فإنك توافق على الالتزام بهذه الشروط.\n\n2. الاستخدام العادل\nالتطبيق مُصمم للاستخدام الشخصي غير التجاري. نرجو عدم استخدام الهندسة العكسية أو محاولة اختراق أو تعطيل التطبيق.\n\n3. المسؤولية\nرغم أننا نسعى دائماً لتوفير أوقات صلاة وتنبيهات دقيقة، إلا أن التطبيق يُقدم \"كما هو\". لا يتحمل المطورون أي مسؤولية قانونية عن أي تفويت لموعد أو خطأ ناتج عن حساب الأوقات، حيث أن تحديد المواقيت يعتمد على معادلات حسابية قد تختلف قليلاً من دولة لأخرى.\n\n4. الملكية الفكرية\nجميع حقوق التصميم والفكرة محفوظة لمطوري تطبيق الرباط.\n\n5. التواصل والدعم\nلأي استفسار أو مشكلة، يمكنك استخدام وسائل التواصل المتاحة في صفحة دعم المطور داخل التطبيق.';
 }

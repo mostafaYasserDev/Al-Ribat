@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/services/motivation_quotes.dart';
 import '../widgets/settings_ui_components.dart';
 
@@ -25,10 +26,11 @@ class _QuotesSettingsPageState extends ConsumerState<QuotesSettingsPage> {
   }
 
   Future<void> _addCustomQuote(AppSettings settings) async {
+    final l10n = AppLocalizations.of(context);
     final text = _quoteCtrl.text.trim();
     if (text.isEmpty) return;
     if (settings.customQuotes.contains(text)) {
-      appSnack(context, 'هذه الجملة موجودة بالفعل في قائمتك.');
+      appSnack(context, l10n.quotesDuplicateSnack);
       return;
     }
     final nextList = [...settings.customQuotes, text];
@@ -38,7 +40,7 @@ class _QuotesSettingsPageState extends ConsumerState<QuotesSettingsPage> {
     _quoteCtrl.clear();
     HapticFeedback.selectionClick();
     if (mounted) {
-      appSnack(context, 'تمت إضافة الجملة إلى قائمتك.');
+      appSnack(context, l10n.quotesAddedSnack);
     }
   }
 
@@ -64,7 +66,7 @@ class _QuotesSettingsPageState extends ConsumerState<QuotesSettingsPage> {
         );
     HapticFeedback.selectionClick();
     if (mounted) {
-      appSnack(context, 'تم تثبيت الجملة المختارة.');
+      appSnack(context, AppLocalizations.of(context).quotesPinnedSnack);
     }
   }
 
@@ -73,6 +75,7 @@ class _QuotesSettingsPageState extends ConsumerState<QuotesSettingsPage> {
     final settings =
         ref.watch(settingsProvider).valueOrNull ?? AppSettings.defaults;
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final colorScheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
 
@@ -80,15 +83,15 @@ class _QuotesSettingsPageState extends ConsumerState<QuotesSettingsPage> {
       textDirection: Directionality.of(context),
       child: Scaffold(
         appBar: AppBar(
-          title: const Text(
-            'الجمل التحفيزية',
-            style: TextStyle(fontWeight: FontWeight.w800),
+          title: Text(
+            l10n.quotesTitle,
+            style: const TextStyle(fontWeight: FontWeight.w800),
           ),
         ),
         body: ListView(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
           children: [
-            const SettingsSectionHeader(title: 'العرض والتبديل'),
+            SettingsSectionHeader(title: l10n.quotesDisplayHeader),
             SettingsGroupCard(
               children: [
                 SwitchListTile.adaptive(
@@ -99,26 +102,24 @@ class _QuotesSettingsPageState extends ConsumerState<QuotesSettingsPage> {
                           settings.copyWith(showHomeQuoteBanner: val),
                         );
                   },
-                  title: const Text(
-                    'إظهار جملة تحفيزية في الرئيسية',
-                    style: TextStyle(fontWeight: FontWeight.w600),
+                  title: Text(
+                    l10n.quotesShowBannerTitle,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
-                  subtitle: const Text(
-                    'بطاقة هادئة أعلى الصفحة الرئيسية تذكّرك بهدفك',
-                  ),
+                  subtitle: Text(l10n.quotesShowBannerSub),
                 ),
                 Padding(
                   padding: const EdgeInsets.all(12),
                   child: AnimatedSegmentedControl<QuoteDisplayMode>(
-                    options: const [
+                    options: [
                       SegmentOption(
                         value: QuoteDisplayMode.rotating,
-                        label: 'تبديل تلقائي',
+                        label: l10n.quotesModeRotating,
                         icon: Icons.shuffle_rounded,
                       ),
                       SegmentOption(
                         value: QuoteDisplayMode.pinned,
-                        label: 'تثبيت جملة',
+                        label: l10n.quotesModePinned,
                         icon: Icons.push_pin_rounded,
                       ),
                     ],
@@ -143,7 +144,7 @@ class _QuotesSettingsPageState extends ConsumerState<QuotesSettingsPage> {
               ],
             ),
             const SizedBox(height: 18),
-            const SettingsSectionHeader(title: 'أضف جملتك الخاصة'),
+            SettingsSectionHeader(title: l10n.quotesAddOwnHeader),
             SettingsGroupCard(
               children: [
                 Padding(
@@ -157,8 +158,8 @@ class _QuotesSettingsPageState extends ConsumerState<QuotesSettingsPage> {
                           minLines: 1,
                           textInputAction: TextInputAction.done,
                           onSubmitted: (_) => _addCustomQuote(settings),
-                          decoration: const InputDecoration(
-                            hintText: 'اكتب جملة تحفيزية أو عدّل على اقتراح…',
+                          decoration: InputDecoration(
+                            hintText: l10n.quotesInputHint,
                             isDense: true,
                           ),
                         ),
@@ -167,7 +168,7 @@ class _QuotesSettingsPageState extends ConsumerState<QuotesSettingsPage> {
                       FilledButton.icon(
                         onPressed: () => _addCustomQuote(settings),
                         icon: const Icon(Icons.add_rounded, size: 18),
-                        label: const Text('إضافة'),
+                        label: Text(l10n.projectGroupAddBtn),
                         style: FilledButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 14,
@@ -185,7 +186,7 @@ class _QuotesSettingsPageState extends ConsumerState<QuotesSettingsPage> {
             ),
             if (settings.customQuotes.isNotEmpty) ...[
               const SizedBox(height: 18),
-              const SettingsSectionHeader(title: 'قائمتك المخصصة'),
+              SettingsSectionHeader(title: l10n.quotesCustomListHeader),
               SettingsGroupCard(
                 children: [
                   for (final q in settings.customQuotes)
@@ -201,7 +202,7 @@ class _QuotesSettingsPageState extends ConsumerState<QuotesSettingsPage> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           IconButton(
-                            tooltip: 'تثبيت هذه الجملة',
+                            tooltip: l10n.quotesPinTooltip,
                             icon: Icon(
                               settings.quoteDisplayMode ==
                                           QuoteDisplayMode.pinned &&
@@ -219,7 +220,7 @@ class _QuotesSettingsPageState extends ConsumerState<QuotesSettingsPage> {
                             onPressed: () => _pinQuote(settings, q),
                           ),
                           IconButton(
-                            tooltip: 'حذف',
+                            tooltip: l10n.actionDelete,
                             icon: Icon(
                               Icons.delete_outline_rounded,
                               size: 19,
@@ -235,8 +236,8 @@ class _QuotesSettingsPageState extends ConsumerState<QuotesSettingsPage> {
               ),
             ],
             const SizedBox(height: 18),
-            const SettingsSectionHeader(
-              title: 'اقتراحات جاهزة (اضغط للتعديل أو التثبيت)',
+            SettingsSectionHeader(
+              title: l10n.quotesSuggestionsHeader,
             ),
             SettingsGroupCard(
               children: [
@@ -254,7 +255,7 @@ class _QuotesSettingsPageState extends ConsumerState<QuotesSettingsPage> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         IconButton(
-                          tooltip: 'نسخ للتعديل',
+                          tooltip: l10n.quotesCopyEditTooltip,
                           icon: Icon(
                             Icons.edit_note_rounded,
                             size: 20,
@@ -269,7 +270,7 @@ class _QuotesSettingsPageState extends ConsumerState<QuotesSettingsPage> {
                           },
                         ),
                         IconButton(
-                          tooltip: 'تثبيت',
+                          tooltip: l10n.quotesPinShortTooltip,
                           icon: Icon(
                             settings.quoteDisplayMode ==
                                         QuoteDisplayMode.pinned &&

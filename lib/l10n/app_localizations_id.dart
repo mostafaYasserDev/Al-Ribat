@@ -2152,4 +2152,110 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get lockHideDigits => 'Sembunyikan angka';
+
+  @override
+  String get quotesDuplicateSnack => 'Kalimat ini sudah ada di daftar Anda.';
+
+  @override
+  String get quotesAddedSnack => 'Kalimat ditambahkan ke daftar Anda.';
+
+  @override
+  String get quotesPinnedSnack => 'Kalimat pilihan disematkan.';
+
+  @override
+  String get quotesTitle => 'Kutipan motivasi';
+
+  @override
+  String get quotesDisplayHeader => 'Tampilan & pergantian';
+
+  @override
+  String get quotesShowBannerTitle => 'Tampilkan kutipan di Beranda';
+
+  @override
+  String get quotesShowBannerSub =>
+      'Kartu tenang di atas Beranda sebagai pengingat tujuan';
+
+  @override
+  String get quotesModeRotating => 'Ganti otomatis';
+
+  @override
+  String get quotesModePinned => 'Sematkan satu';
+
+  @override
+  String get quotesAddOwnHeader => 'Tambahkan kutipan Anda';
+
+  @override
+  String get quotesInputHint => 'Tulis kutipan atau ubah saran…';
+
+  @override
+  String get quotesCustomListHeader => 'Daftar khusus Anda';
+
+  @override
+  String get quotesPinTooltip => 'Sematkan kutipan ini';
+
+  @override
+  String get quotesSuggestionsHeader =>
+      'Saran siap pakai (ketuk untuk ubah/sematkan)';
+
+  @override
+  String get quotesCopyEditTooltip => 'Salin untuk diubah';
+
+  @override
+  String get quotesPinShortTooltip => 'Sematkan';
+
+  @override
+  String get aboutAppName => 'Al-Ribat';
+
+  @override
+  String get aboutTagline =>
+      'Pendamping Anda menata hidup di sekitar waktu salat';
+
+  @override
+  String aboutVersion(Object version) {
+    return 'Versi $version';
+  }
+
+  @override
+  String get aboutConceptHeader => 'Gagasan aplikasi';
+
+  @override
+  String get aboutConceptBody =>
+      'Al-Ribat membantu Muslim menata waktu dan tugas harian berdasarkan waktu salat, sehingga menghadirkan keberkahan dan ketenangan dalam produktivitas.';
+
+  @override
+  String get aboutFeaturesList =>
+      '• Kelola aktivitas terkait waktu salat\n• Jadwal salat akurat & pengingat khusus\n• Sesi fokus & wawasan cerdas\n• Pelacak suasana hati & refleksi harian';
+
+  @override
+  String get aboutSupportHeader => 'Dukungan & kebijakan';
+
+  @override
+  String get aboutFeedbackTitle => 'Kritik & saran';
+
+  @override
+  String get aboutFeedbackSub => 'Membuka formulir eksternal (Google Forms)';
+
+  @override
+  String get aboutFeedbackOpenErr =>
+      'Gagal membuka formulir masukan di perangkat ini.';
+
+  @override
+  String get aboutLinkOpenErr => 'Gagal membuka tautan. Coba lagi nanti.';
+
+  @override
+  String get aboutPrivacyTitle => 'Kebijakan privasi';
+
+  @override
+  String get aboutTermsTitle => 'Ketentuan penggunaan';
+
+  @override
+  String get aboutPrivacyHeading => 'Kebijakan Privasi Al-Ribat';
+
+  @override
+  String get aboutPrivacyBody =>
+      '1. Perlindungan data lokal\nData pribadi Anda adalah milik Anda. Semua aktivitas, suasana hati, dan refleksi disimpan secara lokal di perangkat Anda secara bawaan.\n\n2. Cadangan cloud opsional (Google Drive)\nAnda dapat masuk dengan Google untuk menyimpan cadangan pribadi di folder tersembunyi Google Drive (appDataFolder). Fitur ini sepenuhnya opsional.\n\n3. Asisten cerdas (RibatAI)\nRibatAI berjalan lokal tanpa internet atau melalui Groq Cloud dengan kunci API Anda sendiri yang tersimpan aman di perangkat.\n\n4. Izin yang diperlukan\n• Lokasi: hanya untuk menghitung jadwal salat yang akurat.\n• Notifikasi & alarm: untuk pengingat salat dan aktivitas.\n\n5. Pihak ketiga\nAplikasi bebas iklan dan pelacak, serta hanya menghubungi server luar bila Anda mengaktifkan sinkronisasi atau AI cloud.\n\n6. Pembaruan kebijakan\nVersi terbaru tersedia di al-ribat.netlify.app/privacy.html.';
+
+  @override
+  String get aboutTermsBody =>
+      '1. Persetujuan\nDengan menggunakan Al-Ribat, Anda menyetujui ketentuan ini.\n\n2. Penggunaan wajar\nAplikasi ini untuk penggunaan pribadi non-komersial. Mohon tidak melakukan rekayasa balik atau mengganggu aplikasi.\n\n3. Tanggung jawab\nKami berupaya menyajikan jadwal salat seakurat mungkin, namun aplikasi disediakan \"sebagaimana adanya\". Perbedaan kecil perhitungan antar wilayah mungkin terjadi.\n\n4. Hak kekayaan intelektual\nSeluruh hak desain dan gagasan dimiliki pengembang Al-Ribat.\n\n5. Dukungan\nUntuk pertanyaan atau kendala, gunakan formulir masukan di dalam aplikasi.';
 }

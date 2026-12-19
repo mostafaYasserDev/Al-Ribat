@@ -2150,4 +2150,110 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get lockHideDigits => 'Rakamları gizle';
+
+  @override
+  String get quotesDuplicateSnack => 'Bu söz zaten listende var.';
+
+  @override
+  String get quotesAddedSnack => 'Söz listene eklendi.';
+
+  @override
+  String get quotesPinnedSnack => 'Seçilen söz sabitlendi.';
+
+  @override
+  String get quotesTitle => 'İlham verici sözler';
+
+  @override
+  String get quotesDisplayHeader => 'Görünüm ve değişim';
+
+  @override
+  String get quotesShowBannerTitle => 'Ana sayfada söz kartını göster';
+
+  @override
+  String get quotesShowBannerSub => 'Hedefini hatırlatan sakin bir üst kart';
+
+  @override
+  String get quotesModeRotating => 'Otomatik değişim';
+
+  @override
+  String get quotesModePinned => 'Sabit söz';
+
+  @override
+  String get quotesAddOwnHeader => 'Kendi sözünü ekle';
+
+  @override
+  String get quotesInputHint => 'Bir söz yaz veya öneriyi düzenle…';
+
+  @override
+  String get quotesCustomListHeader => 'Özel listen';
+
+  @override
+  String get quotesPinTooltip => 'Bu sözü sabitle';
+
+  @override
+  String get quotesSuggestionsHeader =>
+      'Hazır öneriler (düzenlemek veya sabitlemek için dokun)';
+
+  @override
+  String get quotesCopyEditTooltip => 'Düzenlemek için kopyala';
+
+  @override
+  String get quotesPinShortTooltip => 'Sabitle';
+
+  @override
+  String get aboutAppName => 'Al-Ribat';
+
+  @override
+  String get aboutTagline =>
+      'Hayatını namaz vakitleri etrafında düzenleyen yol arkadaşın';
+
+  @override
+  String aboutVersion(Object version) {
+    return 'Sürüm $version';
+  }
+
+  @override
+  String get aboutConceptHeader => 'Uygulamanın fikri';
+
+  @override
+  String get aboutConceptBody =>
+      'Al-Ribat, Müslümanların günlerini ve görevlerini katı saatler yerine namaz vakitlerine göre planlamasına yardımcı olur; zamana bereket ve huzur katar.';
+
+  @override
+  String get aboutFeaturesList =>
+      '• Namaz vakitlerine bağlı etkinlik yönetimi\n• Doğru namaz vakitleri ve özel uyarılar\n• Odaklanma oturumları ve akıllı istatistikler\n• Duygu takibi ve günlük tefekkürler';
+
+  @override
+  String get aboutSupportHeader => 'Destek ve politikalar';
+
+  @override
+  String get aboutFeedbackTitle => 'Görüş ve öneriler';
+
+  @override
+  String get aboutFeedbackSub => 'Harici form açılır (Google Forms)';
+
+  @override
+  String get aboutFeedbackOpenErr =>
+      'Geri bildirim formu bu cihazda açılamadı.';
+
+  @override
+  String get aboutLinkOpenErr =>
+      'Bağlantı açılamadı. Daha sonra tekrar deneyin.';
+
+  @override
+  String get aboutPrivacyTitle => 'Gizlilik politikası';
+
+  @override
+  String get aboutTermsTitle => 'Kullanım koşulları';
+
+  @override
+  String get aboutPrivacyHeading => 'Al-Ribat Gizlilik Politikası';
+
+  @override
+  String get aboutPrivacyBody =>
+      '1. Yerel veri koruması\nKişisel verileriniz yalnızca size aittir. Tüm etkinlikler, duygular ve tefekkürler varsayılan olarak cihazınızda saklanır.\n\n2. İsteğe bağlı bulut yedeği (Google Drive)\nGoogle ile giriş yaparak gizli Google Drive appDataFolder klasörüne özel yedek alabilirsiniz. Bu özellik tamamen isteğe bağlıdır.\n\n3. Akıllı asistan (RibatAI)\nRibatAI cihazınızda çevrimdışı veya şifreli olarak saklanan kendi Groq API anahtarınızla çalışır.\n\n4. İzinler\n• Konum: yalnızca doğru namaz vakitlerini hesaplamak için.\n• Bildirimler: namaz ve görev hatırlatmaları için.\n\n5. Üçüncü taraflar\nUygulama tamamen reklamsız ve takipçisizdir.\n\n6. Güncellemeler\nGüncel metne al-ribat.netlify.app/privacy.html adresinden ulaşabilirsiniz.';
+
+  @override
+  String get aboutTermsBody =>
+      '1. Kabul\nAl-Ribat uygulamasını kullanarak bu koşulları kabul etmiş olursunuz.\n\n2. Adil kullanım\nUygulama kişisel ve ticari olmayan kullanım içindir.\n\n3. Sorumluluk\nUygulama \"olduğu gibi\" sunulur; bölgeler arası küçük hesaplama farklarından geliştiriciler sorumlu tutulamaz.\n\n4. Fikri mülkiyet\nTüm tasarım hakları Al-Ribat geliştiricilerine aittir.\n\n5. Destek\nHer türlü soru için uygulama içindeki geri bildirim formunu kullanabilirsiniz.';
 }

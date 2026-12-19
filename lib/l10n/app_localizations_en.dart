@@ -2155,4 +2155,111 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lockHideDigits => 'Hide digits';
+
+  @override
+  String get quotesDuplicateSnack => 'This quote is already in your list.';
+
+  @override
+  String get quotesAddedSnack => 'Quote added to your list.';
+
+  @override
+  String get quotesPinnedSnack => 'Selected quote pinned.';
+
+  @override
+  String get quotesTitle => 'Motivational quotes';
+
+  @override
+  String get quotesDisplayHeader => 'Display & rotation';
+
+  @override
+  String get quotesShowBannerTitle => 'Show quote banner on Home';
+
+  @override
+  String get quotesShowBannerSub =>
+      'A calm card at the top of Home reminding you of your goal';
+
+  @override
+  String get quotesModeRotating => 'Auto-rotate';
+
+  @override
+  String get quotesModePinned => 'Pin a quote';
+
+  @override
+  String get quotesAddOwnHeader => 'Add your own quote';
+
+  @override
+  String get quotesInputHint => 'Write a quote or edit a suggestion…';
+
+  @override
+  String get quotesCustomListHeader => 'Your custom list';
+
+  @override
+  String get quotesPinTooltip => 'Pin this quote';
+
+  @override
+  String get quotesSuggestionsHeader =>
+      'Built-in suggestions (tap to edit or pin)';
+
+  @override
+  String get quotesCopyEditTooltip => 'Copy to edit';
+
+  @override
+  String get quotesPinShortTooltip => 'Pin';
+
+  @override
+  String get aboutAppName => 'Al-Ribat';
+
+  @override
+  String get aboutTagline =>
+      'Your calm companion for organizing life around prayer';
+
+  @override
+  String aboutVersion(Object version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get aboutConceptHeader => 'About the idea';
+
+  @override
+  String get aboutConceptBody =>
+      'Al-Ribat helps Muslims organize their day and tasks around the five daily prayers instead of rigid clock hours — bringing barakah, calm, and focus to time.';
+
+  @override
+  String get aboutFeaturesList =>
+      '• Activities anchored to prayer windows\n• Accurate prayer times & custom alerts\n• Focus sessions & smart insights\n• Mood tracking & daily reflections';
+
+  @override
+  String get aboutSupportHeader => 'Support & policies';
+
+  @override
+  String get aboutFeedbackTitle => 'Feedback & suggestions';
+
+  @override
+  String get aboutFeedbackSub => 'Opens an external form (Google Forms)';
+
+  @override
+  String get aboutFeedbackOpenErr =>
+      'Could not open the feedback form on this device.';
+
+  @override
+  String get aboutLinkOpenErr =>
+      'Could not open the link. Please try again later.';
+
+  @override
+  String get aboutPrivacyTitle => 'Privacy policy';
+
+  @override
+  String get aboutTermsTitle => 'Terms of use';
+
+  @override
+  String get aboutPrivacyHeading => 'Al-Ribat Privacy Policy';
+
+  @override
+  String get aboutPrivacyBody =>
+      '1. Local data protection\nYour personal data belongs to you. All activities, moods, and reflections are stored locally on your device by default.\n\n2. Optional cloud backup (Google Drive)\nYou may sign in with Google to save a private backup inside your hidden Google Drive appDataFolder. This feature is completely optional and developers cannot view your backup.\n\n3. Smart assistant (RibatAI)\nRibatAI runs locally offline on your device, or via Groq Cloud using your own API key stored in an encrypted local box, with full permission control.\n\n4. Permissions\n• Location: used solely to calculate accurate prayer times.\n• Notifications & alarms: used to remind you of prayers and scheduled tasks.\n\n5. Third parties\nThe app is completely free of ads and tracking tools, and contacts external servers only when you opt in to cloud sync or cloud AI.\n\n6. Policy updates\nWe may update this policy from time to time. The published version is available at al-ribat.netlify.app/privacy.html.';
+
+  @override
+  String get aboutTermsBody =>
+      '1. Acceptance\nBy using Al-Ribat, you agree to these terms.\n\n2. Fair use\nThe app is designed for personal, non-commercial use. Please do not reverse-engineer, tamper with, or disrupt the app.\n\n3. Liability\nWhile we strive for accurate prayer times and reminders, the app is provided \"as is\". Developers are not liable for missed times or minor calculation differences across regions.\n\n4. Intellectual property\nAll design and concept rights belong to the developers of Al-Ribat.\n\n5. Contact & support\nFor any inquiry or issue, use the feedback form inside the app.';
 }

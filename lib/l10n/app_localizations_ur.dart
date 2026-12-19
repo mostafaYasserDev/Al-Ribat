@@ -2137,4 +2137,109 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get lockHideDigits => 'ہندسے چھپائیں';
+
+  @override
+  String get quotesDuplicateSnack =>
+      'یہ جملہ پہلے ہی آپ کی فہرست میں موجود ہے۔';
+
+  @override
+  String get quotesAddedSnack => 'جملہ آپ کی فہرست میں شامل کر دیا گیا۔';
+
+  @override
+  String get quotesPinnedSnack => 'منتخب جملہ پن کر دیا گیا۔';
+
+  @override
+  String get quotesTitle => 'حوصلہ افزا اقوال';
+
+  @override
+  String get quotesDisplayHeader => 'نمایش اور تبدیلی';
+
+  @override
+  String get quotesShowBannerTitle => 'ہوم اسکرین پر قول دکھائیں';
+
+  @override
+  String get quotesShowBannerSub =>
+      'مقصد کی یاد دہانی کے لیے اوپر پُرسکون کارڈ';
+
+  @override
+  String get quotesModeRotating => 'خودکار تبدیلی';
+
+  @override
+  String get quotesModePinned => 'قول پن کریں';
+
+  @override
+  String get quotesAddOwnHeader => 'اپنا قول شامل کریں';
+
+  @override
+  String get quotesInputHint => 'قول لکھیں یا تجویز میں ترمیم کریں…';
+
+  @override
+  String get quotesCustomListHeader => 'آپ کی مخصوص فہرست';
+
+  @override
+  String get quotesPinTooltip => 'یہ قول پن کریں';
+
+  @override
+  String get quotesSuggestionsHeader =>
+      'تیار تجاویز (ترمیم یا پن کرنے کے لیے ٹیپ کریں)';
+
+  @override
+  String get quotesCopyEditTooltip => 'ترمیم کے لیے کاپی کریں';
+
+  @override
+  String get quotesPinShortTooltip => 'پن کریں';
+
+  @override
+  String get aboutAppName => 'الرباط';
+
+  @override
+  String get aboutTagline => 'نمازوں کے گرد زندگی کو منظم کرنے کا آپ کا ساتھی';
+
+  @override
+  String aboutVersion(Object version) {
+    return 'ورژن $version';
+  }
+
+  @override
+  String get aboutConceptHeader => 'ایپ کا تصور';
+
+  @override
+  String get aboutConceptBody =>
+      'الرباط مسلمانوں کو روایتی گھڑی کے بجائے پنج وقتہ نمازوں کے مطابق اپنا دن اور کام ترتیب دینے میں مدد دیتا ہے تاکہ وقت میں برکت اور سکون پیدا ہو۔';
+
+  @override
+  String get aboutFeaturesList =>
+      '• نمازوں سے منسلک سرگرمیوں کا نظم\n• درست اوقاتِ نماز اور مخصوص یاد دہانیاں\n• توجہ کے سیشن اور ذہین اعداد و شمار\n• مزاج کا جائزہ اور یومیہ غور و فکر';
+
+  @override
+  String get aboutSupportHeader => 'مدد اور پالیسیاں';
+
+  @override
+  String get aboutFeedbackTitle => 'شکایات اور تجاویز';
+
+  @override
+  String get aboutFeedbackSub => 'بیرونی فارم کھلے گا (Google Forms)';
+
+  @override
+  String get aboutFeedbackOpenErr => 'اس ڈیوائس پر فیڈ بیک فارم نہ کھل سکا۔';
+
+  @override
+  String get aboutLinkOpenErr => 'لنک نہ کھل سکا۔ بعد میں کوشش کریں۔';
+
+  @override
+  String get aboutPrivacyTitle => 'رازداری کی پالیسی';
+
+  @override
+  String get aboutTermsTitle => 'استعمال کی شرائط';
+
+  @override
+  String get aboutPrivacyHeading => 'الرباط رازداری کی پالیسی';
+
+  @override
+  String get aboutPrivacyBody =>
+      '1. مقامی ڈیٹا کا تحفظ\nآپ کا ذاتی ڈیٹا آپ کی ملکیت ہے۔ تمام سرگرمیاں، کیفیات اور تحریریں بطورِ ڈیفالٹ آپ کے ڈیوائس پر محفوظ رہتی ہیں۔\n\n2. اختیاری کلاؤڈ بیک اپ (Google Drive)\nآپ Google اکاؤنٹ سے سائن ان کر کے اپنے خفیہ appDataFolder میں بیک اپ محفوظ کر سکتے ہیں۔\n\n3. ذہین معاون (RibatAI)\nیہ مقامی طور پر آف لائن یا آپ کی اپنی خفیہ محفوظ Groq API کلید کے ذریعے کام کرتا ہے۔\n\n4. اجازتیں\n• مقام: صرف درست اوقاتِ نماز کے لیے۔\n• اطلاعات: نماز اور کاموں کی یاد دہانی کے لیے۔\n\n5. تیسرے فریق\nایپ اشتہارات اور ٹریکرز سے مکمل پاک ہے۔\n\n6. پالیسی کی تازہ کاری\nal-ribat.netlify.app/privacy.html پر دستیاب ہے۔';
+
+  @override
+  String get aboutTermsBody =>
+      '1. شرائط کی منظوری\nالرباط استعمال کر کے آپ ان شرائط سے اتفاق کرتے ہیں۔\n\n2. منصفانہ استعمال\nیہ ایپ ذاتی اور غیر تجارتی استعمال کے لیے ہے۔\n\n3. ذمہ داری\nایپ «جیسی ہے» فراہم کی جاتی ہے؛ مختلف خطوں میں حساب کے معمولی فرق ممکن ہیں۔\n\n4. جملہ حقوق\nتمام حقوق الرباط کے ڈویلپرز کے نام محفوظ ہیں۔\n\n5. رابطہ و مدد\nکسی بھی سوال کے لیے ایپ میں موجود فیڈ بیک فارم استعمال کریں۔';
 }

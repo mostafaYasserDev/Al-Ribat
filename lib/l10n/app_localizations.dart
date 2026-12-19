@@ -3903,6 +3903,198 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إخفاء الأرقام'**
   String get lockHideDigits;
+
+  /// No description provided for @quotesDuplicateSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه الجملة موجودة بالفعل في قائمتك.'**
+  String get quotesDuplicateSnack;
+
+  /// No description provided for @quotesAddedSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إضافة الجملة إلى قائمتك.'**
+  String get quotesAddedSnack;
+
+  /// No description provided for @quotesPinnedSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تثبيت الجملة المختارة.'**
+  String get quotesPinnedSnack;
+
+  /// No description provided for @quotesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجمل التحفيزية'**
+  String get quotesTitle;
+
+  /// No description provided for @quotesDisplayHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'العرض والتبديل'**
+  String get quotesDisplayHeader;
+
+  /// No description provided for @quotesShowBannerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار جملة تحفيزية في الرئيسية'**
+  String get quotesShowBannerTitle;
+
+  /// No description provided for @quotesShowBannerSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'بطاقة هادئة أعلى الصفحة الرئيسية تذكّرك بهدفك'**
+  String get quotesShowBannerSub;
+
+  /// No description provided for @quotesModeRotating.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبديل تلقائي'**
+  String get quotesModeRotating;
+
+  /// No description provided for @quotesModePinned.
+  ///
+  /// In ar, this message translates to:
+  /// **'تثبيت جملة'**
+  String get quotesModePinned;
+
+  /// No description provided for @quotesAddOwnHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف جملتك الخاصة'**
+  String get quotesAddOwnHeader;
+
+  /// No description provided for @quotesInputHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب جملة تحفيزية أو عدّل على اقتراح…'**
+  String get quotesInputHint;
+
+  /// No description provided for @quotesCustomListHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'قائمتك المخصصة'**
+  String get quotesCustomListHeader;
+
+  /// No description provided for @quotesPinTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تثبيت هذه الجملة'**
+  String get quotesPinTooltip;
+
+  /// No description provided for @quotesSuggestionsHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقتراحات جاهزة (اضغط للتعديل أو التثبيت)'**
+  String get quotesSuggestionsHeader;
+
+  /// No description provided for @quotesCopyEditTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ للتعديل'**
+  String get quotesCopyEditTooltip;
+
+  /// No description provided for @quotesPinShortTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تثبيت'**
+  String get quotesPinShortTooltip;
+
+  /// No description provided for @aboutAppName.
+  ///
+  /// In ar, this message translates to:
+  /// **'تطبيق الرباط'**
+  String get aboutAppName;
+
+  /// No description provided for @aboutTagline.
+  ///
+  /// In ar, this message translates to:
+  /// **'تطبيقك الشامل لتنظيم الحياة حول الصلوات'**
+  String get aboutTagline;
+
+  /// No description provided for @aboutVersion.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإصدار {version}'**
+  String aboutVersion(Object version);
+
+  /// No description provided for @aboutConceptHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'فكرة التطبيق'**
+  String get aboutConceptHeader;
+
+  /// No description provided for @aboutConceptBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'يهدف تطبيق الرباط إلى مساعدة المسلم على تنظيم وقته ومهامه اليومية بناءً على أوقات الصلاة، بدلاً من الاعتماد على ساعات اليوم التقليدية، مما يعزز البركة في الوقت والإنتاجية.'**
+  String get aboutConceptBody;
+
+  /// No description provided for @aboutFeaturesList.
+  ///
+  /// In ar, this message translates to:
+  /// **'• إدارة الأنشطة وربطها بالصلوات\n• أوقات الصلاة الدقيقة وتنبيهات مخصصة\n• جلسات تركيز وإحصائيات ذكية\n• متتبع الحالات المزاجية والتأملات'**
+  String get aboutFeaturesList;
+
+  /// No description provided for @aboutSupportHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدعم والسياسات'**
+  String get aboutSupportHeader;
+
+  /// No description provided for @aboutFeedbackTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشكاوى والاقتراحات'**
+  String get aboutFeedbackTitle;
+
+  /// No description provided for @aboutFeedbackSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'يفتح نموذج خارجي (Google Forms)'**
+  String get aboutFeedbackSub;
+
+  /// No description provided for @aboutFeedbackOpenErr.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر فتح نموذج الملاحظات على هذا الجهاز.'**
+  String get aboutFeedbackOpenErr;
+
+  /// No description provided for @aboutLinkOpenErr.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر فتح الرابط. يرجى المحاولة لاحقاً.'**
+  String get aboutLinkOpenErr;
+
+  /// No description provided for @aboutPrivacyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سياسة الخصوصية'**
+  String get aboutPrivacyTitle;
+
+  /// No description provided for @aboutTermsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'شروط الاستخدام'**
+  String get aboutTermsTitle;
+
+  /// No description provided for @aboutPrivacyHeading.
+  ///
+  /// In ar, this message translates to:
+  /// **'سياسة الخصوصية لتطبيق الرباط'**
+  String get aboutPrivacyHeading;
+
+  /// No description provided for @aboutPrivacyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'1. حماية البيانات المحلية\nنحن نؤمن بأن بياناتك الشخصية ملك لك وحدك. جميع البيانات التي تدخلها في التطبيق (الأنشطة، الحالات المزاجية، والتأملات) تُحفظ محليًا على جهازك بشكل افتراضي.\n\n2. المزامنة السحابية الاختيارية (Google Drive)\nيمكنك اختيار تسجيل الدخول بحساب Google لحفظ نسخة احتياطية خاصة بك في مجلد التطبيق المخفي على Google Drive (appDataFolder). هذه الميزة اختيارية بالكامل ولا يطّلع عليها مطورو التطبيق.\n\n3. المساعد الذكي (RibatAI)\nيعمل المساعد الذكي محليًا على جهازك بدون إنترنت، أو عبر Groq Cloud باستخدام مفتاح API الخاص بك والمحفوظ محليًا في صندوق مشفر، مع تحكم كامل منك في البيانات المصرح بها.\n\n4. الأذونات المطلوبة\n• الموقع الجغرافي: يُستخدم فقط لحساب أوقات الصلاة بدقة بناءً على موقعك.\n• الإشعارات والمنبهات: تُستخدم لتنبيهك بأوقات الصلاة والأنشطة.\n\n5. طرف ثالث\nالتطبيق خالٍ تمامًا من الإعلانات وأدوات التتبع، ولا يتصل بخوادم خارجية إلا عند تفعيلك الاختياري للمزامنة أو المساعد السحابي.\n\n6. التعديلات على سياسة الخصوصية\nقد نقوم بتحديث سياسة الخصوصية من وقت لآخر، ويمكنك الاطلاع على النسخة المنشورة على al-ribat.netlify.app/privacy.html.'**
+  String get aboutPrivacyBody;
+
+  /// No description provided for @aboutTermsBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'1. قبول الشروط\nباستخدامك لتطبيق \"الرباط\"، فإنك توافق على الالتزام بهذه الشروط.\n\n2. الاستخدام العادل\nالتطبيق مُصمم للاستخدام الشخصي غير التجاري. نرجو عدم استخدام الهندسة العكسية أو محاولة اختراق أو تعطيل التطبيق.\n\n3. المسؤولية\nرغم أننا نسعى دائماً لتوفير أوقات صلاة وتنبيهات دقيقة، إلا أن التطبيق يُقدم \"كما هو\". لا يتحمل المطورون أي مسؤولية قانونية عن أي تفويت لموعد أو خطأ ناتج عن حساب الأوقات، حيث أن تحديد المواقيت يعتمد على معادلات حسابية قد تختلف قليلاً من دولة لأخرى.\n\n4. الملكية الفكرية\nجميع حقوق التصميم والفكرة محفوظة لمطوري تطبيق الرباط.\n\n5. التواصل والدعم\nلأي استفسار أو مشكلة، يمكنك استخدام وسائل التواصل المتاحة في صفحة دعم المطور داخل التطبيق.'**
+  String get aboutTermsBody;
 }
 
 class _AppLocalizationsDelegate
