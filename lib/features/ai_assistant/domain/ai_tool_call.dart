@@ -59,6 +59,11 @@ sealed class AiToolCall {
             _ => 'system',
           },
         ),
+      'update_user_style' => UpdateUserStyleToolCall(
+          tone: (json['tone'] as String?)?.trim().toLowerCase(),
+          verbosity: (json['verbosity'] as String?)?.trim().toLowerCase(),
+          preferenceNote: (json['preferenceNote'] as String?)?.trim(),
+        ),
       _ => null,
     };
   }
@@ -224,6 +229,26 @@ class UpdateThemeModeToolCall extends AiToolCall {
   Map<String, dynamic> toJson() => {
         'action': 'update_theme_mode',
         'mode': mode,
+      };
+}
+
+class UpdateUserStyleToolCall extends AiToolCall {
+  const UpdateUserStyleToolCall({
+    this.tone,
+    this.verbosity,
+    this.preferenceNote,
+  });
+
+  final String? tone;
+  final String? verbosity;
+  final String? preferenceNote;
+
+  @override
+  Map<String, dynamic> toJson() => {
+        'action': 'update_user_style',
+        if (tone != null) 'tone': tone,
+        if (verbosity != null) 'verbosity': verbosity,
+        if (preferenceNote != null) 'preferenceNote': preferenceNote,
       };
 }
 

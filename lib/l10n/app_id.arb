@@ -1580,5 +1580,21 @@
   "aiToolBtnCreateProject": "Buat Proyek",
   "aiToolBtnApplyEdit": "Terapkan Perubahan",
   "aiToolBtnApply": "Terapkan",
-  "aiToolOpenBtn": "Buka"
+  "aiToolOpenBtn": "Buka",
+  "aiStyleSectionTitle": "Gaya Komunikasi & Memori",
+  "aiToneLabel": "Nada Asisten",
+  "aiToneAuto": "Otomatis",
+  "aiToneGentle": "Lembut",
+  "aiToneBalanced": "Seimbang",
+  "aiToneFirm": "Tegas",
+  "aiVerbosityLabel": "Panjang Balasan",
+  "aiVerbosityConcise": "Ringkas",
+  "aiVerbosityNormal": "Normal",
+  "aiVerbosityDetailed": "Rinci",
+  "aiMemoryTitle": "Catatan Gaya yang Dipelajari",
+  "aiMemoryEmpty": "Belum ada catatan gaya yang disimpan. Anda dapat memberi tahu Ribat saat mengobrol.",
+  "aiMemoryResetBtn": "Hapus Memori Gaya",
+  "aiMemoryResetSnack": "Memori gaya dihapus",
+  "aiToolUpdateUserStyle": "Perbarui gaya komunikasi",
+  "aiToolBtnSavePreference": "Simpan Preferensi"
 }

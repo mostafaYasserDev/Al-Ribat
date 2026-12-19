@@ -61,7 +61,7 @@ class GroqClient {
       final payload = <String, dynamic>{
         'model': model,
         'stream': true,
-        'temperature': 0.7,
+        'temperature': 0.55,
         'max_tokens': 1024,
         'messages': buildRequestMessages(
           systemPrompt: systemPrompt,

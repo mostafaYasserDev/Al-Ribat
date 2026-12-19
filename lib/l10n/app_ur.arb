@@ -1580,5 +1580,21 @@
   "aiToolBtnCreateProject": "منصوبہ بنائیں",
   "aiToolBtnApplyEdit": "تبدیلی لاگو کریں",
   "aiToolBtnApply": "لاگو کریں",
-  "aiToolOpenBtn": "کھولیں"
+  "aiToolOpenBtn": "کھولیں",
+  "aiStyleSectionTitle": "اندازِ گفتگو اور یادداشت",
+  "aiToneLabel": "اسسٹنٹ کا لہجہ",
+  "aiToneAuto": "خودکار",
+  "aiToneGentle": "نرم",
+  "aiToneBalanced": "متوازن",
+  "aiToneFirm": "سخت/پختہ",
+  "aiVerbosityLabel": "جواب کی لمبائی",
+  "aiVerbosityConcise": "مختصر",
+  "aiVerbosityNormal": "معمول",
+  "aiVerbosityDetailed": "تفصیلی",
+  "aiMemoryTitle": "سیکھے گئے انداز کے نوٹس",
+  "aiMemoryEmpty": "ابھی کوئی انداز نوٹ محفوظ نہیں ہے۔ آپ گفتگو کے دوران رباط کو بتا سکتے ہیں۔",
+  "aiMemoryResetBtn": "انداز کی یادداشت صاف کریں",
+  "aiMemoryResetSnack": "انداز کی یادداشت صاف ہو گئی",
+  "aiToolUpdateUserStyle": "اندازِ گفتگو اپڈیٹ کریں",
+  "aiToolBtnSavePreference": "ترجیح محفوظ کریں"
 }

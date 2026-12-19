@@ -5335,4 +5335,53 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get aiToolOpenBtn => 'کھولیں';
+
+  @override
+  String get aiStyleSectionTitle => 'اندازِ گفتگو اور یادداشت';
+
+  @override
+  String get aiToneLabel => 'اسسٹنٹ کا لہجہ';
+
+  @override
+  String get aiToneAuto => 'خودکار';
+
+  @override
+  String get aiToneGentle => 'نرم';
+
+  @override
+  String get aiToneBalanced => 'متوازن';
+
+  @override
+  String get aiToneFirm => 'سخت/پختہ';
+
+  @override
+  String get aiVerbosityLabel => 'جواب کی لمبائی';
+
+  @override
+  String get aiVerbosityConcise => 'مختصر';
+
+  @override
+  String get aiVerbosityNormal => 'معمول';
+
+  @override
+  String get aiVerbosityDetailed => 'تفصیلی';
+
+  @override
+  String get aiMemoryTitle => 'سیکھے گئے انداز کے نوٹس';
+
+  @override
+  String get aiMemoryEmpty =>
+      'ابھی کوئی انداز نوٹ محفوظ نہیں ہے۔ آپ گفتگو کے دوران رباط کو بتا سکتے ہیں۔';
+
+  @override
+  String get aiMemoryResetBtn => 'انداز کی یادداشت صاف کریں';
+
+  @override
+  String get aiMemoryResetSnack => 'انداز کی یادداشت صاف ہو گئی';
+
+  @override
+  String get aiToolUpdateUserStyle => 'اندازِ گفتگو اپڈیٹ کریں';
+
+  @override
+  String get aiToolBtnSavePreference => 'ترجیح محفوظ کریں';
 }

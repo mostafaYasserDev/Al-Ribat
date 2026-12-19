@@ -5366,4 +5366,53 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get aiToolOpenBtn => 'Buka';
+
+  @override
+  String get aiStyleSectionTitle => 'Gaya Komunikasi & Memori';
+
+  @override
+  String get aiToneLabel => 'Nada Asisten';
+
+  @override
+  String get aiToneAuto => 'Otomatis';
+
+  @override
+  String get aiToneGentle => 'Lembut';
+
+  @override
+  String get aiToneBalanced => 'Seimbang';
+
+  @override
+  String get aiToneFirm => 'Tegas';
+
+  @override
+  String get aiVerbosityLabel => 'Panjang Balasan';
+
+  @override
+  String get aiVerbosityConcise => 'Ringkas';
+
+  @override
+  String get aiVerbosityNormal => 'Normal';
+
+  @override
+  String get aiVerbosityDetailed => 'Rinci';
+
+  @override
+  String get aiMemoryTitle => 'Catatan Gaya yang Dipelajari';
+
+  @override
+  String get aiMemoryEmpty =>
+      'Belum ada catatan gaya yang disimpan. Anda dapat memberi tahu Ribat saat mengobrol.';
+
+  @override
+  String get aiMemoryResetBtn => 'Hapus Memori Gaya';
+
+  @override
+  String get aiMemoryResetSnack => 'Memori gaya dihapus';
+
+  @override
+  String get aiToolUpdateUserStyle => 'Perbarui gaya komunikasi';
+
+  @override
+  String get aiToolBtnSavePreference => 'Simpan Preferensi';
 }

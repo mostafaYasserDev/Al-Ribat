@@ -5346,4 +5346,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiToolOpenBtn => 'Open';
+
+  @override
+  String get aiStyleSectionTitle => 'Communication Style & Memory';
+
+  @override
+  String get aiToneLabel => 'Assistant Tone';
+
+  @override
+  String get aiToneAuto => 'Auto';
+
+  @override
+  String get aiToneGentle => 'Gentle';
+
+  @override
+  String get aiToneBalanced => 'Balanced';
+
+  @override
+  String get aiToneFirm => 'Firm';
+
+  @override
+  String get aiVerbosityLabel => 'Reply Length';
+
+  @override
+  String get aiVerbosityConcise => 'Concise';
+
+  @override
+  String get aiVerbosityNormal => 'Normal';
+
+  @override
+  String get aiVerbosityDetailed => 'Detailed';
+
+  @override
+  String get aiMemoryTitle => 'Learned Style Notes';
+
+  @override
+  String get aiMemoryEmpty =>
+      'No style notes saved yet. You can tell Ribat during chat (e.g., be firmer with me).';
+
+  @override
+  String get aiMemoryResetBtn => 'Clear Style Memory';
+
+  @override
+  String get aiMemoryResetSnack => 'Style memory cleared';
+
+  @override
+  String get aiToolUpdateUserStyle => 'Update communication style';
+
+  @override
+  String get aiToolBtnSavePreference => 'Save Preference';
 }

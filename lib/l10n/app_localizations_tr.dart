@@ -5351,4 +5351,53 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aiToolOpenBtn => 'Aç';
+
+  @override
+  String get aiStyleSectionTitle => 'İletişim Tarzı ve Hafıza';
+
+  @override
+  String get aiToneLabel => 'Asistan Tonu';
+
+  @override
+  String get aiToneAuto => 'Otomatik';
+
+  @override
+  String get aiToneGentle => 'Nazik';
+
+  @override
+  String get aiToneBalanced => 'Dengeli';
+
+  @override
+  String get aiToneFirm => 'Kararlı';
+
+  @override
+  String get aiVerbosityLabel => 'Yanıt Uzunluğu';
+
+  @override
+  String get aiVerbosityConcise => 'Kısa';
+
+  @override
+  String get aiVerbosityNormal => 'Dengeli';
+
+  @override
+  String get aiVerbosityDetailed => 'Detaylı';
+
+  @override
+  String get aiMemoryTitle => 'Öğrenilen Tarz Notları';
+
+  @override
+  String get aiMemoryEmpty =>
+      'Henüz kaydedilmiş tarz notu yok. Sohbet sırasında Ribat\'a söyleyebilirsiniz.';
+
+  @override
+  String get aiMemoryResetBtn => 'Tarz Hafızasını Temizle';
+
+  @override
+  String get aiMemoryResetSnack => 'Tarz hafızası temizlendi';
+
+  @override
+  String get aiToolUpdateUserStyle => 'İletişim tarzını güncelle';
+
+  @override
+  String get aiToolBtnSavePreference => 'Tercihi Kaydet';
 }

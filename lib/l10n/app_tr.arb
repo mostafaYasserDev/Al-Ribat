@@ -1580,5 +1580,21 @@
   "aiToolBtnCreateProject": "Proje Oluştur",
   "aiToolBtnApplyEdit": "Düzenlemeyi Uygula",
   "aiToolBtnApply": "Uygula",
-  "aiToolOpenBtn": "Aç"
+  "aiToolOpenBtn": "Aç",
+  "aiStyleSectionTitle": "İletişim Tarzı ve Hafıza",
+  "aiToneLabel": "Asistan Tonu",
+  "aiToneAuto": "Otomatik",
+  "aiToneGentle": "Nazik",
+  "aiToneBalanced": "Dengeli",
+  "aiToneFirm": "Kararlı",
+  "aiVerbosityLabel": "Yanıt Uzunluğu",
+  "aiVerbosityConcise": "Kısa",
+  "aiVerbosityNormal": "Dengeli",
+  "aiVerbosityDetailed": "Detaylı",
+  "aiMemoryTitle": "Öğrenilen Tarz Notları",
+  "aiMemoryEmpty": "Henüz kaydedilmiş tarz notu yok. Sohbet sırasında Ribat'a söyleyebilirsiniz.",
+  "aiMemoryResetBtn": "Tarz Hafızasını Temizle",
+  "aiMemoryResetSnack": "Tarz hafızası temizlendi",
+  "aiToolUpdateUserStyle": "İletişim tarzını güncelle",
+  "aiToolBtnSavePreference": "Tercihi Kaydet"
 }

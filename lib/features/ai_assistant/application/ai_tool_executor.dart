@@ -8,7 +8,9 @@ import '../../activities/domain/activity_item.dart';
 import '../../focus/application/active_focus_notifier.dart';
 import '../../projects/data/project_metadata_service.dart';
 import '../../settings/domain/app_settings.dart';
+import '../application/ai_providers.dart';
 import '../domain/ai_tool_call.dart';
+import '../domain/ai_user_style_profile.dart';
 
 class AiToolExecutor {
   const AiToolExecutor();
@@ -156,6 +158,30 @@ class AiToolExecutor {
         await ref
             .read(settingsProvider.notifier)
             .updateSettings(cur.copyWith(themeMode: mode));
+
+      case UpdateUserStyleToolCall():
+        var next = ref.read(aiUserStyleProvider);
+        if (call.tone != null) {
+          final parsedTone = AiTonePreference.values
+              .where((e) => e.name == call.tone)
+              .firstOrNull;
+          if (parsedTone != null) {
+            next = next.copyWith(tonePreference: parsedTone);
+          }
+        }
+        if (call.verbosity != null) {
+          final parsedVerb = AiVerbosity.values
+              .where((e) => e.name == call.verbosity)
+              .firstOrNull;
+          if (parsedVerb != null) {
+            next = next.copyWith(verbosity: parsedVerb);
+          }
+        }
+        if (call.preferenceNote != null &&
+            call.preferenceNote!.trim().isNotEmpty) {
+          next = next.addPreference(call.preferenceNote!);
+        }
+        await ref.read(aiUserStyleProvider.notifier).updateProfile(next);
     }
   }
 

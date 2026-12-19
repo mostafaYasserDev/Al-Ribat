@@ -1580,5 +1580,21 @@
   "aiToolBtnCreateProject": "Créer le projet",
   "aiToolBtnApplyEdit": "Appliquer",
   "aiToolBtnApply": "Appliquer",
-  "aiToolOpenBtn": "Ouvrir"
+  "aiToolOpenBtn": "Ouvrir",
+  "aiStyleSectionTitle": "Style de communication et mémoire",
+  "aiToneLabel": "Ton de l'assistant",
+  "aiToneAuto": "Auto",
+  "aiToneGentle": "Doux",
+  "aiToneBalanced": "Équilibré",
+  "aiToneFirm": "Ferme",
+  "aiVerbosityLabel": "Longueur des réponses",
+  "aiVerbosityConcise": "Concis",
+  "aiVerbosityNormal": "Normal",
+  "aiVerbosityDetailed": "Détaillé",
+  "aiMemoryTitle": "Notes de style apprises",
+  "aiMemoryEmpty": "Aucune note enregistrée. Vous pouvez le dire à Ribat pendant la discussion.",
+  "aiMemoryResetBtn": "Effacer la mémoire de style",
+  "aiMemoryResetSnack": "Mémoire de style effacée",
+  "aiToolUpdateUserStyle": "Mettre à jour le style",
+  "aiToolBtnSavePreference": "Enregistrer"
 }

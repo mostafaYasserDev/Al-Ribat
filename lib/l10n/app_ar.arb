@@ -2537,5 +2537,21 @@
   "aiToolBtnCreateProject": "إنشاء المشروع",
   "aiToolBtnApplyEdit": "تطبيق التعديل",
   "aiToolBtnApply": "تطبيق",
-  "aiToolOpenBtn": "فتح"
+  "aiToolOpenBtn": "فتح",
+  "aiStyleSectionTitle": "أسلوب التواصل والذاكرة",
+  "aiToneLabel": "نبرة المساعد",
+  "aiToneAuto": "تلقائي",
+  "aiToneGentle": "لين",
+  "aiToneBalanced": "متوازن",
+  "aiToneFirm": "حازم",
+  "aiVerbosityLabel": "طول الردود",
+  "aiVerbosityConcise": "مختصر",
+  "aiVerbosityNormal": "متوازن",
+  "aiVerbosityDetailed": "مفصّل",
+  "aiMemoryTitle": "ملاحظات تعلّمها المساعد",
+  "aiMemoryEmpty": "لا توجد ملاحظات أسلوبية محفوظة بعد. يمكنك إخباره أثناء المحادثة (مثلاً: كن حازماً معي).",
+  "aiMemoryResetBtn": "مسح الذاكرة الأسلوبية",
+  "aiMemoryResetSnack": "تم مسح الذاكرة الأسلوبية بنجاح",
+  "aiToolUpdateUserStyle": "تحديث أسلوب التواصل",
+  "aiToolBtnSavePreference": "حفظ التفضيل"
 }

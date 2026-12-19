@@ -134,6 +134,18 @@ class AiToolActionCard extends ConsumerWidget {
           call.mode,
           l10n.aiToolBtnApply,
         ),
+      UpdateUserStyleToolCall() => (
+          Icons.psychology_alt_rounded,
+          const Color(0xFF007AFF),
+          l10n.aiToolUpdateUserStyle,
+          call.preferenceNote ?? l10n.aiToolSuggestedByAi,
+          <String>[
+            if (call.tone != null) call.tone!,
+            if (call.verbosity != null) call.verbosity!,
+          ],
+          call.preferenceNote ?? l10n.aiToolUpdateUserStyle,
+          l10n.aiToolBtnSavePreference,
+        ),
     };
 
     return Container(

@@ -5381,4 +5381,53 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get aiToolOpenBtn => 'Ouvrir';
+
+  @override
+  String get aiStyleSectionTitle => 'Style de communication et mémoire';
+
+  @override
+  String get aiToneLabel => 'Ton de l\'assistant';
+
+  @override
+  String get aiToneAuto => 'Auto';
+
+  @override
+  String get aiToneGentle => 'Doux';
+
+  @override
+  String get aiToneBalanced => 'Équilibré';
+
+  @override
+  String get aiToneFirm => 'Ferme';
+
+  @override
+  String get aiVerbosityLabel => 'Longueur des réponses';
+
+  @override
+  String get aiVerbosityConcise => 'Concis';
+
+  @override
+  String get aiVerbosityNormal => 'Normal';
+
+  @override
+  String get aiVerbosityDetailed => 'Détaillé';
+
+  @override
+  String get aiMemoryTitle => 'Notes de style apprises';
+
+  @override
+  String get aiMemoryEmpty =>
+      'Aucune note enregistrée. Vous pouvez le dire à Ribat pendant la discussion.';
+
+  @override
+  String get aiMemoryResetBtn => 'Effacer la mémoire de style';
+
+  @override
+  String get aiMemoryResetSnack => 'Mémoire de style effacée';
+
+  @override
+  String get aiToolUpdateUserStyle => 'Mettre à jour le style';
+
+  @override
+  String get aiToolBtnSavePreference => 'Enregistrer';
 }

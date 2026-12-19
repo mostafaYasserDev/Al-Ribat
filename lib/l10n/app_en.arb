@@ -1580,5 +1580,21 @@
   "aiToolBtnCreateProject": "Create Project",
   "aiToolBtnApplyEdit": "Apply Edit",
   "aiToolBtnApply": "Apply",
-  "aiToolOpenBtn": "Open"
+  "aiToolOpenBtn": "Open",
+  "aiStyleSectionTitle": "Communication Style & Memory",
+  "aiToneLabel": "Assistant Tone",
+  "aiToneAuto": "Auto",
+  "aiToneGentle": "Gentle",
+  "aiToneBalanced": "Balanced",
+  "aiToneFirm": "Firm",
+  "aiVerbosityLabel": "Reply Length",
+  "aiVerbosityConcise": "Concise",
+  "aiVerbosityNormal": "Normal",
+  "aiVerbosityDetailed": "Detailed",
+  "aiMemoryTitle": "Learned Style Notes",
+  "aiMemoryEmpty": "No style notes saved yet. You can tell Ribat during chat (e.g., be firmer with me).",
+  "aiMemoryResetBtn": "Clear Style Memory",
+  "aiMemoryResetSnack": "Style memory cleared",
+  "aiToolUpdateUserStyle": "Update communication style",
+  "aiToolBtnSavePreference": "Save Preference"
 }

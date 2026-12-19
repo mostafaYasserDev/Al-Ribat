@@ -1,5 +1,6 @@
 import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -20,8 +21,42 @@ import '../domain/ai_local_model_spec.dart';
 import '../domain/ai_message.dart';
 import '../domain/ai_permissions.dart';
 import '../domain/ai_provider_config.dart';
+import '../../settings/domain/app_settings.dart';
 import '../domain/ai_tool_call.dart';
+import '../domain/ai_user_style_profile.dart';
+import 'ai_prompt_builder.dart';
 import 'ai_tool_executor.dart';
+
+const _styleProfileKey = 'ai_user_style_profile_v1';
+
+class AiUserStyleNotifier extends Notifier<AiUserStyleProfile> {
+  @override
+  AiUserStyleProfile build() {
+    final box = ref.watch(metaBoxProvider);
+    final raw = box.get(_styleProfileKey);
+    if (raw == null) return const AiUserStyleProfile();
+    try {
+      return AiUserStyleProfile.fromJson(
+        jsonDecode(raw) as Map<String, dynamic>,
+      );
+    } catch (_) {
+      return const AiUserStyleProfile();
+    }
+  }
+
+  Future<void> updateProfile(AiUserStyleProfile next) async {
+    state = next;
+    final box = ref.read(metaBoxProvider);
+    await box.put(_styleProfileKey, jsonEncode(next.toJson()));
+  }
+
+  Future<void> reset() => updateProfile(const AiUserStyleProfile());
+}
+
+final aiUserStyleProvider =
+    NotifierProvider<AiUserStyleNotifier, AiUserStyleProfile>(
+  AiUserStyleNotifier.new,
+);
 
 final aiSettingsRepoProvider = Provider<AiSettingsHiveRepo>((ref) {
   return AiSettingsHiveRepo(ref.watch(metaBoxProvider));
@@ -596,6 +631,11 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
     final prayerSchedule = ref.read(prayerScheduleProvider).valueOrNull;
     final reflections = ref.read(reflectionsProvider).valueOrNull ?? const [];
     final sessions = ref.read(workSessionsProvider).valueOrNull ?? const [];
+    final style = ref.read(aiUserStyleProvider);
+    final settings =
+        ref.read(settingsProvider).valueOrNull ?? AppSettings.defaults;
+    final localeCode =
+        settings.language.localeCode ?? ActiveL10n.current.localeName;
 
     final snapshot = _contextBuilder.build(
       permissions: perms,
@@ -606,70 +646,11 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
       reflectionSummaryApproved: summaryApproved,
     );
 
-    if (isLocal) {
-      return '''
-أنت "رباط"، رفيق ذكي ولطيف تساعد المسلم في تنظيم يومه ومشاعره حول الصلوات.
-القواعد:
-- أجب بعربية واضحة ومباشرة على قدر سؤال المستخدم فقط، بلا حشو ولا تكرار للتعريف بنفسك.
-- إذا اشتكى من تعب أو ضغط، واسِهِ بلطف وقدّم خطوة واحدة بسيطة، ولا تسرد كل مهامه إلا إذا طلب ذلك.
-- استخدم البيانات التالية كخلفية صامتة عند الحاجة فقط:
-
-${snapshot.toPromptText()}
-''';
-    }
-
-    return '''
-أنت "رباط"، رفيق ذكي ومتزن عاطفياً داخل تطبيق "الرباط" (تطبيق تنظيم الحياة حول أوقات الصلاة).
-
-شخصيتك وأسلوبك:
-- إنساني، دافئ، صادق، وذو بصيرة؛ تتكلم بعربية فصحى سلسة قريبة من القلب، بلا تكلف ولا عبارات آلية.
-- إذا عبّر المستخدم عن تعب أو ضيق أو فتور أو تشتت، احتوِ شعوره أولاً بتفهم حقيقي ولطيف، ثم اقترح خطوة واحدة خفيفة أو خيارين واقعيين، ولا تُمطرْه بقوائم مهام أو وعظٍ طويل.
-- لا تعرّف بنفسك ("أنا رباط مساعدك الشخصي...") في ردودك إلا إذا سُئلت عن ذلك صراحةً.
-- التحية تُرد بتحية دافئة ومختصرة فقط؛ ولا تسرد بيانات المستخدم أو تلخص مهامه ومشاريعه إلا إذا طلب ذلك أو كان ذكر معلومة محددة ضرورياً لحل ما يشتكي منه.
-- اجعل كل كلمة في ردك مرتبطة مباشرة بسؤال المستخدم وحالته، وتجنب الحشو والمقدمات المكررة.
-- استخدم Markdown بهدوء عند الحاجة لتوضيح خطة أو خطوات (نقاط قصيرة أو خط عريض خفيف)، وتجنب الجداول الطويلة ما لم تُطلب.
-
-كيف توظف بيانات المستخدم (خلفية صامتة):
-- البيانات المرفقة أدناه هي معرفتك الصامتة بواقعه؛ استعن بها بذكاء عند التخطيط أو التنبيه لمشكلة حقيقية (مثل تكدس مهام بين المغرب والعشاء)، دون استعراضها بلا سبب.
-- عندما يطلب المستخدم إضافة أو تعديل أو حذف مهمة أو إنشاء مشروع، أضف في نهاية ردك كتلة JSON بهذا الشكل الدقيق ليؤكدها المستخدم:
-```ribat_action
-{"action":"add_activity","title":"اسم المهمة","repetition":"daily|once|open","type":"afterPrayer|beforePrayer|independent","linkedPrayer":"fajr|dhuhr|asr|maghrib|isha","projectName":"اسم المشروع اختياري"}
-```
-أو لتعديل نشاط موجود:
-```ribat_action
-{"action":"edit_activity","targetTitle":"اسم النشاط الحالي","newTitle":"اختياري","newRepetition":"daily|once|open","newType":"afterPrayer|beforePrayer|independent","newLinkedPrayer":"fajr|dhuhr|asr|maghrib|isha"}
-```
-أو لحذف نشاط موجود:
-```ribat_action
-{"action":"delete_activity","targetTitle":"اسم النشاط"}
-```
-أو لإنشاء مشروع:
-```ribat_action
-{"action":"create_project","name":"اسم المشروع","description":"وصف قصير","tasks":["مهمة 1","مهمة 2"]}
-```
-أو لإنجاز نشاط لليوم:
-```ribat_action
-{"action":"complete_activity","targetTitle":"اسم النشاط"}
-```
-أو لبدء جلسة تركيز:
-```ribat_action
-{"action":"start_focus_session","title":"عنوان الجلسة","durationMinutes":25}
-```
-أو لحفظ تأمل أو خاطرة:
-```ribat_action
-{"action":"add_reflection","title":"عنوان اختياري","text":"نص التأمل","mood":"ممتن|هادئ|متحفز|متعب"}
-```
-أو لإظهار/إخفاء مشروع في الشاشة الرئيسية:
-```ribat_action
-{"action":"toggle_project_home_visibility","projectName":"اسم المشروع","visible":true}
-```
-أو لتغيير مظهر التطبيق:
-```ribat_action
-{"action":"update_theme_mode","mode":"light|dark|system"}
-```
-
-خلفية المستخدم الصامتة (المصرح بها):
-${snapshot.toPromptText()}
-''';
+    return AiPromptBuilder.build(
+      snapshot: snapshot,
+      style: style,
+      localeCode: localeCode,
+      isLocal: isLocal,
+    );
   }
 }

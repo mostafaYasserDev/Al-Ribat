@@ -9592,6 +9592,102 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'فتح'**
   String get aiToolOpenBtn;
+
+  /// No description provided for @aiStyleSectionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسلوب التواصل والذاكرة'**
+  String get aiStyleSectionTitle;
+
+  /// No description provided for @aiToneLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'نبرة المساعد'**
+  String get aiToneLabel;
+
+  /// No description provided for @aiToneAuto.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلقائي'**
+  String get aiToneAuto;
+
+  /// No description provided for @aiToneGentle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لين'**
+  String get aiToneGentle;
+
+  /// No description provided for @aiToneBalanced.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوازن'**
+  String get aiToneBalanced;
+
+  /// No description provided for @aiToneFirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'حازم'**
+  String get aiToneFirm;
+
+  /// No description provided for @aiVerbosityLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'طول الردود'**
+  String get aiVerbosityLabel;
+
+  /// No description provided for @aiVerbosityConcise.
+  ///
+  /// In ar, this message translates to:
+  /// **'مختصر'**
+  String get aiVerbosityConcise;
+
+  /// No description provided for @aiVerbosityNormal.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوازن'**
+  String get aiVerbosityNormal;
+
+  /// No description provided for @aiVerbosityDetailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفصّل'**
+  String get aiVerbosityDetailed;
+
+  /// No description provided for @aiMemoryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات تعلّمها المساعد'**
+  String get aiMemoryTitle;
+
+  /// No description provided for @aiMemoryEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد ملاحظات أسلوبية محفوظة بعد. يمكنك إخباره أثناء المحادثة (مثلاً: كن حازماً معي).'**
+  String get aiMemoryEmpty;
+
+  /// No description provided for @aiMemoryResetBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح الذاكرة الأسلوبية'**
+  String get aiMemoryResetBtn;
+
+  /// No description provided for @aiMemoryResetSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم مسح الذاكرة الأسلوبية بنجاح'**
+  String get aiMemoryResetSnack;
+
+  /// No description provided for @aiToolUpdateUserStyle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث أسلوب التواصل'**
+  String get aiToolUpdateUserStyle;
+
+  /// No description provided for @aiToolBtnSavePreference.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ التفضيل'**
+  String get aiToolBtnSavePreference;
 }
 
 class _AppLocalizationsDelegate

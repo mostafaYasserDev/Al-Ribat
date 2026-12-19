@@ -5296,4 +5296,53 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aiToolOpenBtn => 'فتح';
+
+  @override
+  String get aiStyleSectionTitle => 'أسلوب التواصل والذاكرة';
+
+  @override
+  String get aiToneLabel => 'نبرة المساعد';
+
+  @override
+  String get aiToneAuto => 'تلقائي';
+
+  @override
+  String get aiToneGentle => 'لين';
+
+  @override
+  String get aiToneBalanced => 'متوازن';
+
+  @override
+  String get aiToneFirm => 'حازم';
+
+  @override
+  String get aiVerbosityLabel => 'طول الردود';
+
+  @override
+  String get aiVerbosityConcise => 'مختصر';
+
+  @override
+  String get aiVerbosityNormal => 'متوازن';
+
+  @override
+  String get aiVerbosityDetailed => 'مفصّل';
+
+  @override
+  String get aiMemoryTitle => 'ملاحظات تعلّمها المساعد';
+
+  @override
+  String get aiMemoryEmpty =>
+      'لا توجد ملاحظات أسلوبية محفوظة بعد. يمكنك إخباره أثناء المحادثة (مثلاً: كن حازماً معي).';
+
+  @override
+  String get aiMemoryResetBtn => 'مسح الذاكرة الأسلوبية';
+
+  @override
+  String get aiMemoryResetSnack => 'تم مسح الذاكرة الأسلوبية بنجاح';
+
+  @override
+  String get aiToolUpdateUserStyle => 'تحديث أسلوب التواصل';
+
+  @override
+  String get aiToolBtnSavePreference => 'حفظ التفضيل';
 }

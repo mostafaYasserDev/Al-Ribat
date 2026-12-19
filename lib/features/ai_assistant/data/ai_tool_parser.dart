@@ -78,5 +78,13 @@ class AiToolParser {
           projectName.isNotEmpty,
         UpdateThemeModeToolCall(:final mode) =>
           mode == 'light' || mode == 'dark' || mode == 'system',
+        UpdateUserStyleToolCall(
+          :final tone,
+          :final verbosity,
+          :final preferenceNote,
+        ) =>
+          (tone != null && tone.isNotEmpty) ||
+              (verbosity != null && verbosity.isNotEmpty) ||
+              (preferenceNote != null && preferenceNote.isNotEmpty),
       };
 }

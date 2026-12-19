@@ -7,6 +7,7 @@ import '../../settings/presentation/widgets/settings_ui_components.dart';
 import '../application/ai_providers.dart';
 import '../domain/ai_local_model_spec.dart';
 import '../domain/ai_provider_config.dart';
+import '../domain/ai_user_style_profile.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import 'widgets/ai_model_download_sheet.dart';
 
@@ -337,6 +338,10 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                     ),
                   ],
                 ),
+                const SizedBox(height: 8),
+                // Communication Style & Memory section
+                SettingsSectionHeader(title: l10n.aiStyleSectionTitle),
+                _AiStyleMemoryCard(accent: engineAccent),
                 const SizedBox(height: 36),
               ],
             ),
@@ -742,6 +747,177 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                 },
               ),
           ],
+        ),
+      ],
+    );
+  }
+}
+
+class _AiStyleMemoryCard extends ConsumerWidget {
+  const _AiStyleMemoryCard({required this.accent});
+  final Color accent;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final style = ref.watch(aiUserStyleProvider);
+
+    return SettingsGroupCard(
+      dividerIndent: 16,
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                l10n.aiToneLabel,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: colorScheme.onSurface.withValues(alpha: 0.72),
+                ),
+              ),
+              const SizedBox(height: 8),
+              AnimatedSegmentedControl<AiTonePreference>(
+                options: [
+                  SegmentOption(
+                    value: AiTonePreference.gentle,
+                    label: l10n.aiToneGentle,
+                  ),
+                  SegmentOption(
+                    value: AiTonePreference.balanced,
+                    label: l10n.aiToneBalanced,
+                  ),
+                  SegmentOption(
+                    value: AiTonePreference.firm,
+                    label: l10n.aiToneFirm,
+                  ),
+                  SegmentOption(
+                    value: AiTonePreference.auto,
+                    label: l10n.aiToneAuto,
+                  ),
+                ],
+                selected: style.tonePreference,
+                onChanged: (next) => ref
+                    .read(aiUserStyleProvider.notifier)
+                    .updateProfile(style.copyWith(tonePreference: next)),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                l10n.aiVerbosityLabel,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: colorScheme.onSurface.withValues(alpha: 0.72),
+                ),
+              ),
+              const SizedBox(height: 8),
+              AnimatedSegmentedControl<AiVerbosity>(
+                options: [
+                  SegmentOption(
+                    value: AiVerbosity.concise,
+                    label: l10n.aiVerbosityConcise,
+                  ),
+                  SegmentOption(
+                    value: AiVerbosity.normal,
+                    label: l10n.aiVerbosityNormal,
+                  ),
+                  SegmentOption(
+                    value: AiVerbosity.detailed,
+                    label: l10n.aiVerbosityDetailed,
+                  ),
+                ],
+                selected: style.verbosity,
+                onChanged: (next) => ref
+                    .read(aiUserStyleProvider.notifier)
+                    .updateProfile(style.copyWith(verbosity: next)),
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                l10n.aiMemoryTitle,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: colorScheme.onSurface.withValues(alpha: 0.72),
+                ),
+              ),
+              const SizedBox(height: 8),
+              if (style.learnedPreferences.isEmpty)
+                Text(
+                  l10n.aiMemoryEmpty,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colorScheme.onSurface.withValues(alpha: 0.56),
+                    height: 1.4,
+                  ),
+                )
+              else ...[
+                for (var i = 0; i < style.learnedPreferences.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Container(
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                        12,
+                        6,
+                        4,
+                        6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: accent.withValues(alpha: 0.09),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              style.learnedPreferences[i],
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          IconButton(
+                            visualDensity: VisualDensity.compact,
+                            icon: Icon(
+                              Icons.close_rounded,
+                              size: 16,
+                              color:
+                                  colorScheme.onSurface.withValues(alpha: 0.55),
+                            ),
+                            onPressed: () => ref
+                                .read(aiUserStyleProvider.notifier)
+                                .updateProfile(style.removePreferenceAt(i)),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton.icon(
+                    onPressed: () {
+                      ref.read(aiUserStyleProvider.notifier).reset();
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(l10n.aiMemoryResetSnack)),
+                      );
+                    },
+                    icon: const Icon(Icons.delete_sweep_outlined, size: 17),
+                    label: Text(l10n.aiMemoryResetBtn),
+                    style: TextButton.styleFrom(
+                      foregroundColor: const Color(0xFFFF3B30),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
         ),
       ],
     );
