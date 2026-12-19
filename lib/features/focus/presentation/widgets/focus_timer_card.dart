@@ -616,19 +616,24 @@ class _AnimatedHorizonBarState extends State<_AnimatedHorizonBar>
       );
     }
 
-    return AnimatedBuilder(
-      animation: _controller!,
-      builder: (_, __) => SizedBox(
-        height: 24,
-        width: double.infinity,
-        child: CustomPaint(
-          painter: _FocusHorizonPainter(
-            progress: widget.progress,
-            isActive: widget.isActive,
-            isOpenStopwatch: widget.isOpenStopwatch,
-            accentColor: widget.accentColor,
-            inactiveColor: widget.inactiveColor,
-            wavePhase: _controller!.value,
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(end: widget.progress),
+      duration: const Duration(milliseconds: 900),
+      curve: Curves.easeOutCubic,
+      builder: (_, smoothProgress, __) => AnimatedBuilder(
+        animation: _controller!,
+        builder: (_, __) => SizedBox(
+          height: 26,
+          width: double.infinity,
+          child: CustomPaint(
+            painter: _FocusHorizonPainter(
+              progress: smoothProgress,
+              isActive: widget.isActive,
+              isOpenStopwatch: widget.isOpenStopwatch,
+              accentColor: widget.accentColor,
+              inactiveColor: widget.inactiveColor,
+              wavePhase: _controller!.value,
+            ),
           ),
         ),
       ),
@@ -636,8 +641,8 @@ class _AnimatedHorizonBarState extends State<_AnimatedHorizonBar>
   }
 }
 
-/// Precision 29-tick chronometer horizon bar with animated frontier glow
-/// and subtle wave motion while running.
+/// Precision 29-tick chronometer horizon bar with continuous fluid gliding,
+/// soft magnetic wave rise near the moving needle, and glowing trail.
 class _FocusHorizonPainter extends CustomPainter {
   const _FocusHorizonPainter({
     required this.progress,
@@ -659,62 +664,108 @@ class _FocusHorizonPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     const tickCount = 29;
     final step = size.width / (tickCount - 1);
-    final activeCutoff = isActive
+    final exactCutoff = isActive
         ? (isOpenStopwatch
-            ? tickCount - 1
-            : (progress * (tickCount - 1)).round())
-        : -1;
+            ? (tickCount - 1).toDouble()
+            : (progress * (tickCount - 1))
+                .clamp(0.0, (tickCount - 1).toDouble()))
+        : -1.0;
     final waveCenter = wavePhase * (tickCount - 1);
+
+    // Subtle continuous filled baseline rail beneath the ticks.
+    if (isActive && !isOpenStopwatch && exactCutoff > 0.0) {
+      final railWidth = (exactCutoff * step).clamp(0.0, size.width);
+      final railY = size.height / 2;
+      final railPaint = Paint()
+        ..shader = LinearGradient(
+          colors: [
+            accentColor.withValues(alpha: 0.04),
+            accentColor.withValues(alpha: 0.22),
+          ],
+        ).createShader(Rect.fromLTWH(0, railY - 2, railWidth, 4));
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(0, railY - 1.2, railWidth, 2.4),
+          const Radius.circular(2),
+        ),
+        railPaint,
+      );
+    }
 
     for (var i = 0; i < tickCount; i++) {
       final isMajor = i % 7 == 0;
-      final isFrontier = isActive && !isOpenStopwatch && i == activeCutoff;
-      final isFilled = isActive && i <= activeCutoff;
+      final distToCutoff = isActive ? (i - exactCutoff) : 99.0;
+      // Smooth fractional fill across ticks as the needle glides over them.
+      final fillFactor = isActive
+          ? (isOpenStopwatch ? 1.0 : ((exactCutoff - i + 0.55).clamp(0.0, 1.0)))
+          : 0.0;
+
+      // Magnetic rise near the gliding needle (bell curve over ±2.8 ticks).
+      final proximity =
+          (isActive && !isOpenStopwatch && distToCutoff.abs() < 2.8)
+              ? (1.0 - (distToCutoff.abs() / 2.8))
+              : 0.0;
+      final smoothProximity = proximity * proximity * (3 - 2 * proximity);
+
+      // Gentle traveling shimmer wave across filled ticks (or full width in stopwatch).
       final waveDistance = (i - waveCenter).abs();
-      final waveBoost = (isActive && isOpenStopwatch && waveDistance < 4.5)
+      final waveBoost = (isActive && waveDistance < 4.5 && fillFactor > 0.4)
           ? (1.0 - (waveDistance / 4.5))
           : 0.0;
 
-      final baseHeight = isFrontier
-          ? size.height
-          : (isMajor ? size.height * 0.78 : size.height * 0.48);
-      final tickHeight =
-          (baseHeight + (waveBoost * 5.0)).clamp(4.0, size.height);
+      final baseHeight = isMajor ? size.height * 0.66 : size.height * 0.42;
+      final boost = isOpenStopwatch
+          ? (waveBoost * 6.5)
+          : (smoothProximity * 8.0 + waveBoost * 2.5);
+      final tickHeight = (baseHeight + boost).clamp(4.0, size.height * 0.92);
       final top = (size.height - tickHeight) / 2;
       final x = i * step;
 
-      final Color color;
-      if (isFrontier) {
-        color = accentColor;
-      } else if (isFilled) {
-        color = accentColor.withValues(alpha: 0.68 + (0.28 * waveBoost));
-      } else if (!isActive && isMajor) {
-        color = accentColor.withValues(alpha: 0.38);
-      } else {
-        color = inactiveColor;
-      }
-
-      if (isFrontier || waveBoost > 0.65) {
-        final glowAlpha = isFrontier ? 0.30 : (0.18 * waveBoost);
-        final glowPaint = Paint()
-          ..color = accentColor.withValues(alpha: glowAlpha)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5);
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(x - 2.4, top - 1, 4.8, tickHeight + 2),
-            const Radius.circular(3),
-          ),
-          glowPaint,
-        );
-      }
+      final inactiveBase = (!isActive && isMajor)
+          ? accentColor.withValues(alpha: 0.36)
+          : inactiveColor;
+      final activeTarget = accentColor.withValues(
+        alpha: 0.58 +
+            (0.34 *
+                (smoothProximity > waveBoost ? smoothProximity : waveBoost)),
+      );
+      final color =
+          Color.lerp(inactiveBase, activeTarget, fillFactor) ?? inactiveBase;
 
       final paint = Paint()..color = color;
       canvas.drawRRect(
         RRect.fromRectAndRadius(
-          Rect.fromLTWH(x - 1.5, top, 3.0, tickHeight),
+          Rect.fromLTWH(x - 1.35, top, 2.7, tickHeight),
           const Radius.circular(2),
         ),
         paint,
+      );
+    }
+
+    // Continuous gliding glowing frontier needle between ticks.
+    if (isActive && !isOpenStopwatch && exactCutoff >= 0.0) {
+      final needleX = (exactCutoff * step).clamp(0.0, size.width);
+      final pulse =
+          0.72 + (0.28 * (0.5 + 0.5 * (1.0 - (2.0 * (wavePhase - 0.5)).abs())));
+
+      final haloPaint = Paint()
+        ..color = accentColor.withValues(alpha: 0.24 * pulse)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(needleX - 3.2, 0, 6.4, size.height),
+          const Radius.circular(4),
+        ),
+        haloPaint,
+      );
+
+      final needlePaint = Paint()..color = accentColor;
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(needleX - 1.6, 0.5, 3.2, size.height - 1.0),
+          const Radius.circular(2.5),
+        ),
+        needlePaint,
       );
     }
   }
