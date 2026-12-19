@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../settings/presentation/widgets/settings_ui_components.dart';
 import '../../application/ai_providers.dart';
 import '../../data/model_download_manager.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'ai_model_download_sheet.dart';
 
 class AiDownloadFloatingPill extends ConsumerWidget {
@@ -120,6 +121,7 @@ class _CompactPillBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final isDone = progress.status == ModelDownloadStatus.completed;
@@ -130,10 +132,13 @@ class _CompactPillBody extends StatelessWidget {
     final pct = (progress.fraction * 100).round();
 
     final subtitle = isDone
-        ? 'اكتمل التنزيل وجاهز للاستخدام'
+        ? l10n.aiDlCompletedReady
         : isPaused
-            ? 'متوقف عند $pct% · اضغط للإكمال'
-            : '$pct% · ${(progress.bytesPerSecond / (1024 * 1024)).toStringAsFixed(1)} ميجابايت/ث';
+            ? l10n.aiDlPausedAtPct(pct)
+            : l10n.aiDlSpeedWithPct(
+                pct,
+                (progress.bytesPerSecond / (1024 * 1024)).toStringAsFixed(1),
+              );
 
     return Container(
       decoration: BoxDecoration(
@@ -205,7 +210,7 @@ class _CompactPillBody extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
-                        isPaused ? 'إكمال' : 'إيقاف',
+                        isPaused ? l10n.aiDlResumeBtn : l10n.aiDlPauseBtn,
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w800,

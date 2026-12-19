@@ -2878,4 +2878,745 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get aiApproveAndShare => 'Setuju & bagikan';
+
+  @override
+  String get aiTyping => 'Mengetik…';
+
+  @override
+  String get aiReplyCopied => 'Balasan disalin';
+
+  @override
+  String get aiCopyBtn => 'Salin';
+
+  @override
+  String aiToolAddActivity(String title) {
+    return 'Tambah aktivitas: $title';
+  }
+
+  @override
+  String aiToolInProject(String name) {
+    return 'Dalam proyek: $name';
+  }
+
+  @override
+  String get aiToolSuggestedByAi => 'Disarankan asisten';
+
+  @override
+  String aiToolEditActivity(String title) {
+    return 'Ubah aktivitas: $title';
+  }
+
+  @override
+  String aiToolNewName(String name) {
+    return 'Nama baru: $name';
+  }
+
+  @override
+  String get aiToolUpdateSchedule => 'Perbarui waktu atau pengulangan';
+
+  @override
+  String aiToolDeleteActivity(String title) {
+    return 'Hapus aktivitas: $title';
+  }
+
+  @override
+  String get aiToolDeleteRequiresConfirm =>
+      'Perlu konfirmasimu sebelum dihapus permanen';
+
+  @override
+  String aiToolCreateProject(String name) {
+    return 'Buat proyek: $name';
+  }
+
+  @override
+  String get aiToolNewProject => 'Proyek baru';
+
+  @override
+  String aiToolIncludesTasks(int count) {
+    return 'Berisi $count tugas';
+  }
+
+  @override
+  String get aiToolIgnore => 'Abaikan';
+
+  @override
+  String get aiToolConfirmAndAdd => 'Konfirmasi & tambah';
+
+  @override
+  String get aiToolExecuted => 'Berhasil diterapkan';
+
+  @override
+  String get aiToolDismissed => 'Saran diabaikan';
+
+  @override
+  String aiDlResourceWarning(int sizeMb, String ramGb) {
+    return '⚠️ Peringatan sumber daya sebelum mengunduh:\n• Ruang simpan dibutuhkan: $sizeMb MB\n• RAM yang disarankan: $ramGb GB\n• Disarankan menggunakan Wi-Fi';
+  }
+
+  @override
+  String aiDlProgressMb(String received, String total) {
+    return '$received / $total MB';
+  }
+
+  @override
+  String aiDlSpeedMb(String speed) {
+    return '$speed MB/d';
+  }
+
+  @override
+  String get aiDlResumeLater => 'Lanjutkan nanti';
+
+  @override
+  String get aiDlContinueBg => 'Lanjut di latar belakang';
+
+  @override
+  String get aiDlStartBtn => 'Mulai unduh';
+
+  @override
+  String get aiDlCompletedReady => 'Unduhan selesai & siap dipakai';
+
+  @override
+  String aiDlPausedAtPct(int pct) {
+    return 'Dijeda di $pct% · Ketuk untuk lanjut';
+  }
+
+  @override
+  String aiDlSpeedWithPct(int pct, String speed) {
+    return '$pct% · $speed MB/d';
+  }
+
+  @override
+  String get aiDlResumeBtn => 'Lanjut';
+
+  @override
+  String get aiDlPauseBtn => 'Jeda';
+
+  @override
+  String get aiProactiveDismissToday => 'Sembunyikan hari ini';
+
+  @override
+  String get aiProactiveDiscussCta => 'Bahas bersama asisten';
+
+  @override
+  String get actDetailsRepeat => 'Pengulangan';
+
+  @override
+  String get actDetailsLinkedPrayer => 'Terhubung salat';
+
+  @override
+  String get actDetailsProject => 'Proyek';
+
+  @override
+  String get actDetailsEdit => 'Ubah';
+
+  @override
+  String get actDetailsUndoDone => 'Batalkan selesai';
+
+  @override
+  String get actDetailsMarkDone => 'Tandai selesai hari ini';
+
+  @override
+  String get actDetailsUndoSkip => 'Batalkan lewati';
+
+  @override
+  String get actDetailsSkipToday => 'Lewati hari ini';
+
+  @override
+  String actDetailsDailyGoal(int target, String unit) {
+    return 'Target harian: $target $unit';
+  }
+
+  @override
+  String actDetailsAchieved(int current, String unit) {
+    return 'Tercapai: $current $unit';
+  }
+
+  @override
+  String get actDetailsLogProgress => 'Catat progres';
+
+  @override
+  String get actRepeatOnce => 'Sekali';
+
+  @override
+  String get actRepeatDaily => 'Harian';
+
+  @override
+  String get actRepeatWeekly => 'Mingguan';
+
+  @override
+  String get actRepeatMonthly => 'Bulanan';
+
+  @override
+  String get actRepeatOpenUntilDone => 'Terbuka (hingga selesai)';
+
+  @override
+  String actProgressTitle(String title) {
+    return 'Tambah progres: $title';
+  }
+
+  @override
+  String actProgressCurrent(int current, int target, String unit) {
+    return 'Tercatat: $current dari $target $unit';
+  }
+
+  @override
+  String actProgressAmountLabel(String unit) {
+    return 'Jumlah yang ditambahkan ($unit)';
+  }
+
+  @override
+  String get actProgressHintExample => 'mis. 10';
+
+  @override
+  String get actProgressSubmit => 'Simpan progres';
+
+  @override
+  String get addActCreateNewProject => 'Buat proyek baru';
+
+  @override
+  String get addActGeneralGroup => 'Umum (tanpa bagian)';
+
+  @override
+  String get addActAddGroupHint => 'Tambah bagian baru…';
+
+  @override
+  String get addActGroupLabel => 'Bagian';
+
+  @override
+  String get addActGeneralShort => 'Umum';
+
+  @override
+  String get addActFreeLabel => 'Bebas';
+
+  @override
+  String get addActRepeatOnceShort => 'Sekali';
+
+  @override
+  String get addActSetExactTime => 'Atur jam tertentu';
+
+  @override
+  String addActTimeAtChange(String time) {
+    return 'Pukul $time  (ubah)';
+  }
+
+  @override
+  String get addActUnitPage => 'halaman';
+
+  @override
+  String get addActUnitMinute => 'menit';
+
+  @override
+  String get addActUnitTime => 'kali';
+
+  @override
+  String get addActCustomUnitTitle => 'Satuan khusus';
+
+  @override
+  String get addActCustomUnitHint => 'mis. rakaat, ayat, gelas, jam…';
+
+  @override
+  String get addActCustomShort => 'Khusus';
+
+  @override
+  String get addActGoalLabel => 'Target:';
+
+  @override
+  String get actFreeTasksTitle => 'Tugas bebas (tanpa salat)';
+
+  @override
+  String actFreeTasksCount(int count) {
+    return '$count aktivitas';
+  }
+
+  @override
+  String get actFreeTasksEmpty => 'Belum ada tugas bebas';
+
+  @override
+  String get projTaskActionsTitle => 'Opsi tugas';
+
+  @override
+  String get projTaskScheduleToday => 'Jadwalkan hari ini';
+
+  @override
+  String get projTaskDetails => 'Detail tugas';
+
+  @override
+  String get projTaskEdit => 'Ubah tugas';
+
+  @override
+  String get projTaskDelete => 'Hapus tugas';
+
+  @override
+  String get projTaskMoveGroup => 'Pindah ke bagian lain';
+
+  @override
+  String get projTaskDone => 'Selesai';
+
+  @override
+  String get projTaskDeletedSnack => 'Tugas dihapus';
+
+  @override
+  String get projTaskScheduledSnack => 'Tugas dijadwalkan hari ini';
+
+  @override
+  String get projTaskEmptyGroup => 'Kosong';
+
+  @override
+  String get projTaskAddTooltip => 'Tambah tugas';
+
+  @override
+  String get projTaskAddFirst => 'Tambahkan tugas pertama di bagian ini';
+
+  @override
+  String get projTaskAddNewTitle => 'Tambah tugas baru';
+
+  @override
+  String projGroupsCount(int count) {
+    return '$count bagian';
+  }
+
+  @override
+  String get projOverviewTitle => 'Ringkasan Proyek';
+
+  @override
+  String projCountPill(int count) {
+    return '$count proyek';
+  }
+
+  @override
+  String projDonePill(int count) {
+    return '$count selesai';
+  }
+
+  @override
+  String projRemainingPill(int count) {
+    return '$count tersisa';
+  }
+
+  @override
+  String get projAddFromTemplates => 'Tambah dari templat';
+
+  @override
+  String projHeaderStats(int groups, int done, int total) {
+    return '$groups bagian • $done dari $total tugas selesai';
+  }
+
+  @override
+  String get locManualTitle => 'Atur lokasi manual';
+
+  @override
+  String get locNoResults =>
+      'Tidak ada hasil. Coba ketik nama kota atau negara.';
+
+  @override
+  String get locPopularCities => 'Kota populer:';
+
+  @override
+  String get locOrSearchHint => 'Atau cari kota atau daerah:';
+
+  @override
+  String get locSearchExample => 'mis. Jakarta, Indonesia atau Paris';
+
+  @override
+  String prayerRemainingUntilAdhan(String remaining) {
+    return '$remaining menuju azan';
+  }
+
+  @override
+  String prayerTimeNowEndsAt(String endTime) {
+    return 'Waktu salat tiba — berakhir $endTime';
+  }
+
+  @override
+  String get prayerTimePassed => 'Waktu salat ini telah berlalu';
+
+  @override
+  String get welcomeTitle => 'Selamat datang di Al-Ribat';
+
+  @override
+  String get welcomeLocBody =>
+      'Untuk menghitung waktu salat akurat di kotamu, pilih cara menentukan lokasi:';
+
+  @override
+  String get welcomeLocAuto => 'Deteksi otomatis';
+
+  @override
+  String get welcomeLocManual => 'Pilih kota manual';
+
+  @override
+  String get welcomeGpsDisabled =>
+      'Lokasi (GPS) nonaktif. Aktifkan atau pilih kota secara manual.';
+
+  @override
+  String get welcomeGpsUnavailable =>
+      'Layanan lokasi tidak tersedia di sini. Pilih kota manual.';
+
+  @override
+  String get welcomeGpsPermission =>
+      'Izin lokasi diperlukan untuk deteksi otomatis.';
+
+  @override
+  String welcomeLocSetSnack(String place) {
+    return 'Lokasi diatur: $place';
+  }
+
+  @override
+  String get appLockReason => 'Verifikasi untuk membuka Al-Ribat';
+
+  @override
+  String get appLockWrongPin => 'Kode sandi salah';
+
+  @override
+  String appLockTooMany(int seconds) {
+    return 'Terlalu banyak percobaan. Tunggu ${seconds}d';
+  }
+
+  @override
+  String get appLockAppName => 'Al-Ribat';
+
+  @override
+  String get appLockEnterPin => 'Masukkan kode sandi untuk lanjut';
+
+  @override
+  String get iconCatWorship => 'Ibadah';
+
+  @override
+  String get iconCatWork => 'Ilmu & Kerja';
+
+  @override
+  String get iconCatHealth => 'Kesehatan';
+
+  @override
+  String get iconCatLife => 'Hidup & Kebiasaan';
+
+  @override
+  String iconSearchCurrent(String name) {
+    return 'Cari (saat ini: $name)…';
+  }
+
+  @override
+  String get iconSearchHint => 'Cari ikon berdasarkan nama…';
+
+  @override
+  String get iconNoMatch => 'Tidak ada ikon yang cocok';
+
+  @override
+  String get timeAmFull => 'AM';
+
+  @override
+  String get timePmFull => 'PM';
+
+  @override
+  String get timePickerTitle => 'Atur waktu';
+
+  @override
+  String get timeAmBtn => 'Pagi (AM)';
+
+  @override
+  String get timePmBtn => 'Sore (PM)';
+
+  @override
+  String get timeConfirmBtn => 'Konfirmasi waktu';
+
+  @override
+  String get dayTomorrow => 'Besok';
+
+  @override
+  String get actionRetry => 'Coba lagi';
+
+  @override
+  String get failGoogleSha1 =>
+      'Gagal masuk dengan Google (periksa sidik jari SHA-1 dan pengaturan Google Play/Firebase).';
+
+  @override
+  String get failNoInternet =>
+      'Tidak ada koneksi internet. Periksa jaringan lalu coba lagi.';
+
+  @override
+  String get failInvalidData =>
+      'Data tidak valid. Periksa file lalu coba lagi.';
+
+  @override
+  String get failStorage => 'Gagal menyimpan data. Silakan coba lagi.';
+
+  @override
+  String get failLocation =>
+      'Gagal mendeteksi lokasi. Kamu bisa memasukkan kota secara manual di Pengaturan.';
+
+  @override
+  String get failPermission =>
+      'Izin ditolak. Aktifkan di pengaturan aplikasi lalu coba lagi.';
+
+  @override
+  String get failNotification =>
+      'Gagal mengatur notifikasi. Pastikan notifikasi aplikasi aktif.';
+
+  @override
+  String get failSync =>
+      'Sinkronisasi gagal. Datamu aman di perangkat — coba lagi nanti.';
+
+  @override
+  String get failUnknown => 'Terjadi kesalahan tak terduga. Silakan coba lagi.';
+
+  @override
+  String projTaskDoneSnack(String title) {
+    return 'Selesai \"$title\" ✓';
+  }
+
+  @override
+  String projTaskUndoDoneSnack(String title) {
+    return 'Membatalkan \"$title\"';
+  }
+
+  @override
+  String projTaskDeletedTitleSnack(String title) {
+    return 'Menghapus \"$title\".';
+  }
+
+  @override
+  String projTaskSkippedTitleSnack(String title) {
+    return 'Melewati \"$title\" hari ini.';
+  }
+
+  @override
+  String projTaskEndedTitleSnack(String title) {
+    return 'Menghentikan \"$title\" ke depannya.';
+  }
+
+  @override
+  String projTaskAddedProgressSnack(String value, String unit, String title) {
+    return 'Menambahkan $value $unit ke \"$title\"';
+  }
+
+  @override
+  String get syncFirebaseNotConfigured =>
+      'Firebase belum dikonfigurasi di perangkat ini.';
+
+  @override
+  String get syncSignInRequired =>
+      'Masuk terlebih dahulu untuk menyinkronkan data.';
+
+  @override
+  String get syncNoCloudBackup => 'Tidak ada cadangan cloud untuk akun ini.';
+
+  @override
+  String get googleSignInCancelled => 'Masuk Google dibatalkan.';
+
+  @override
+  String get googleAccountMismatch =>
+      'Akun Google yang dipilih berbeda dengan akun yang masuk. Pilih akun yang sama.';
+
+  @override
+  String get googleScopeDenied =>
+      'Izin Google yang diperlukan tidak diberikan.';
+
+  @override
+  String driveAccessFailed(int code) {
+    return 'Gagal mengakses Google Drive ($code).';
+  }
+
+  @override
+  String driveUpdateFailed(int code) {
+    return 'Gagal memperbarui cadangan di Google Drive ($code).';
+  }
+
+  @override
+  String driveUploadFailed(int code) {
+    return 'Gagal mengunggah cadangan ke Google Drive ($code).';
+  }
+
+  @override
+  String driveDownloadFailed(int code) {
+    return 'Gagal mengunduh cadangan dari Google Drive ($code).';
+  }
+
+  @override
+  String get gcalTitle => 'Al-Ribat — Waktu Salat';
+
+  @override
+  String get gcalDesc => 'Waktu salat dan aktivitas terjadwal dari Al-Ribat';
+
+  @override
+  String gcalCreateFailed(int code) {
+    return 'Gagal membuat kalender Al-Ribat di Google ($code).';
+  }
+
+  @override
+  String get gcalMissingId => 'Google tidak mengembalikan ID kalender baru.';
+
+  @override
+  String get gcalSyncFailed =>
+      'Gagal menyinkronkan jadwal hari ini ke Google Kalender. Cek koneksi & izin.';
+
+  @override
+  String icsPrayerSummary(String prayer) {
+    return 'Salat $prayer';
+  }
+
+  @override
+  String icsPrayerDesc(String prayer) {
+    return 'Waktu salat $prayer — Al-Ribat';
+  }
+
+  @override
+  String get icsActivityDesc => 'Aktivitas terjadwal — Al-Ribat';
+
+  @override
+  String get icsShareSubject => 'Jadwal Al-Ribat (.ics)';
+
+  @override
+  String get icsSaveTitle => 'Ekspor jadwal hari ini (.ics)';
+
+  @override
+  String get backupSaveDialog => 'Simpan cadangan';
+
+  @override
+  String get backupPickDialog => 'Pilih file cadangan';
+
+  @override
+  String get backupEmptyFile => 'File kosong atau tidak terbaca.';
+
+  @override
+  String get backupInvalidSchema => 'Struktur file cadangan tidak valid.';
+
+  @override
+  String get backupUnsupportedVersion => 'Versi cadangan tidak didukung.';
+
+  @override
+  String get autoBackupSaveDialog => 'Simpan salinan cadangan otomatis';
+
+  @override
+  String get autoBackupMissing => 'Belum ada file cadangan otomatis.';
+
+  @override
+  String get autoBackupEmpty => 'File cadangan otomatis kosong.';
+
+  @override
+  String get statsFeedbackGreat =>
+      'Pekan yang seimbang antara aktivitas dan fokus — pertahankan.';
+
+  @override
+  String get statsFeedbackGood =>
+      'Ritme yang baik. Coba tambah satu sesi fokus singkat.';
+
+  @override
+  String get statsFeedbackStart =>
+      'Mulai dengan langkah kecil setelah setiap salat; konsistensi membuat perubahan.';
+
+  @override
+  String get statsGeneralNoGroup => 'Tugas umum (tanpa bagian)';
+
+  @override
+  String get fgPause => 'Jeda';
+
+  @override
+  String get fgResume => 'Lanjut';
+
+  @override
+  String get fgChannelName => 'Sesi Fokus — Al-Ribat';
+
+  @override
+  String get fgChannelDesc =>
+      'Menampilkan sisa waktu dengan tombol jeda, lanjut, batal, dan simpan.';
+
+  @override
+  String get fgDefaultTitle => 'Sesi fokus';
+
+  @override
+  String get fgPausedText =>
+      'Dijeda · Ketuk Lanjut untuk meneruskan atau Simpan (setelah 10m)';
+
+  @override
+  String get fgActiveText => 'Sesi fokus aktif · Jeda atau simpan kapan saja';
+
+  @override
+  String notifAiDlTitle(String model, int pct) {
+    return 'Mengunduh $model ($pct%)';
+  }
+
+  @override
+  String notifAiDlBody(String rec, String tot, String speed) {
+    return '$rec / $tot MB · $speed MB/d';
+  }
+
+  @override
+  String get notifAiDlChannel => 'Unduhan Model RibatAI';
+
+  @override
+  String get notifAiDlChannelDesc => 'Pantau progres unduhan model AI lokal.';
+
+  @override
+  String notifAiDlPausedTitle(String model, int pct) {
+    return 'Unduhan $model dijeda ($pct%)';
+  }
+
+  @override
+  String notifAiDlPausedBody(String rec) {
+    return '$rec MB tersimpan · Buka aplikasi untuk melanjutkan';
+  }
+
+  @override
+  String notifAiDlDoneTitle(String model) {
+    return 'Unduhan $model selesai';
+  }
+
+  @override
+  String get notifAiDlDoneBody => 'Model siap digunakan secara offline.';
+
+  @override
+  String get notifAiAlertsChannel => 'Peringatan Cerdas RibatAI';
+
+  @override
+  String get notifActsChannel => 'Pengingat Aktivitas & Kebiasaan';
+
+  @override
+  String get notifActsChannelDesc =>
+      'Notifikasi untuk jadwal tugas dan kebiasaanmu.';
+
+  @override
+  String get notifPrePrayerChannel => 'Pengingat Jelang Salat';
+
+  @override
+  String get notifPrePrayerChannelDesc =>
+      'Pengingat tenang menjelang waktu salat.';
+
+  @override
+  String get notifPostPrayerChannel => 'Waktu Salat & Fase Hari';
+
+  @override
+  String get notifPostPrayerChannelDesc =>
+      'Pesan singkat setelah salat untuk menata fase berikutnya.';
+
+  @override
+  String notifPrePrayerTitle(String prayer) {
+    return 'Waktu $prayer semakin dekat';
+  }
+
+  @override
+  String get notifPrePrayerQuietBody =>
+      'Mode tenang aktif. Selesaikan tugas dan bersiaplah salat.';
+
+  @override
+  String get notifPrePrayerReadyBody =>
+      'Bersiaplah dengan tenang untuk salat berikutnya';
+
+  @override
+  String notifPostPrayerTitle(String prayer) {
+    return 'Fase $prayer telah dimulai';
+  }
+
+  @override
+  String get notifPostPrayerBody =>
+      'Tugas atau aktivitas apa yang ingin kamu kerjakan sekarang?';
+
+  @override
+  String notifActivityDueTitle(String title) {
+    return 'Waktunya: $title';
+  }
+
+  @override
+  String get notifFocusEndedTitle => 'Sesi fokus selesai';
+
+  @override
+  String get notifFocusEndedChannel => 'Akhir Sesi Fokus';
 }

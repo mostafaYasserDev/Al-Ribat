@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:al_ribat/core/widgets/arabic_time_picker.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/home/presentation/widgets/home_prayer_hero_card.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
 
 class SectionLabel extends StatelessWidget {
@@ -121,7 +122,7 @@ class PrayerOptionChip extends StatelessWidget {
             ),
             const SizedBox(height: 3),
             Text(
-              phase.arabicName,
+              localizedPrayerName(AppLocalizations.of(context), phase),
               style: TextStyle(
                 fontSize: 10.5,
                 fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500,
@@ -174,7 +175,7 @@ class FreeTaskChip extends StatelessWidget {
             ),
             const SizedBox(height: 3),
             Text(
-              'حرة',
+              AppLocalizations.of(context).addActFreeLabel,
               style: TextStyle(
                 fontSize: 10.5,
                 fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500,
@@ -302,25 +303,24 @@ class RepetitionSegmentedBar extends StatelessWidget {
   final ActivityRepetition selected;
   final ValueChanged<ActivityRepetition> onChanged;
 
-  static const _items = [
-    (value: ActivityRepetition.open, label: 'مفتوحة'),
-    (value: ActivityRepetition.once, label: 'مرة'),
-    (value: ActivityRepetition.daily, label: 'يومي'),
-    (value: ActivityRepetition.weekly, label: 'أسبوعي'),
-    (value: ActivityRepetition.monthly, label: 'شهري'),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final items = [
+      (value: ActivityRepetition.open, label: l10n.triageScheduleOpen),
+      (value: ActivityRepetition.once, label: l10n.addActRepeatOnceShort),
+      (value: ActivityRepetition.daily, label: l10n.triageScheduleDaily),
+      (value: ActivityRepetition.weekly, label: l10n.triageScheduleWeekly),
+      (value: ActivityRepetition.monthly, label: l10n.triageScheduleMonthly),
+    ];
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final trackColor = isDark
         ? const Color(0xFF0A101D)
         : theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.7);
     final pillColor = isDark ? const Color(0xFF1D2C46) : Colors.white;
-    final idx = _items
-        .indexWhere((e) => e.value == selected)
-        .clamp(0, _items.length - 1);
+    final idx =
+        items.indexWhere((e) => e.value == selected).clamp(0, items.length - 1);
 
     return Container(
       height: 40,
@@ -331,7 +331,7 @@ class RepetitionSegmentedBar extends StatelessWidget {
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final w = constraints.maxWidth / _items.length;
+          final w = constraints.maxWidth / items.length;
           return Stack(
             children: [
               AnimatedPositionedDirectional(
@@ -349,7 +349,7 @@ class RepetitionSegmentedBar extends StatelessWidget {
                 ),
               ),
               Row(
-                children: _items.map((item) {
+                children: items.map((item) {
                   final isSelected = item.value == selected;
                   return Expanded(
                     child: GestureDetector(
@@ -393,6 +393,7 @@ class IndependentTimeRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -414,15 +415,16 @@ class IndependentTimeRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'تحديد وقت بالساعة',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                Text(
+                  l10n.addActSetExactTime,
+                  style: const TextStyle(
+                      fontSize: 13, fontWeight: FontWeight.w700),
                 ),
                 if (enabled)
                   GestureDetector(
                     onTap: onPickTime,
                     child: Text(
-                      'الساعة ${formatArabicTime(time)}  (تغيير)',
+                      l10n.addActTimeAtChange(formatArabicTime(time)),
                       style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w700,

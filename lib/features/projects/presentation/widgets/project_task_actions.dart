@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/ui_confirm.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/activities/presentation/widgets/activity_add_progress_sheet.dart';
@@ -25,16 +26,17 @@ class ProjectTaskActions {
         : task.isDoneOn(d);
     await ref.read(activitiesProvider.notifier).toggleDone(task, d);
     if (!context.mounted) return;
+    final l10n = AppLocalizations.of(context);
     if (!wasDone) {
       appSnack(
         context,
-        'تم إنجاز "${task.title}" ✓',
-        actionLabel: 'تراجع',
+        l10n.projTaskDoneSnack(task.title),
+        actionLabel: l10n.actionUndo,
         onAction: () =>
             ref.read(activitiesProvider.notifier).toggleDone(task, d),
       );
     } else {
-      appSnack(context, 'تم التراجع عن إنجاز "${task.title}"');
+      appSnack(context, l10n.projTaskUndoDoneSnack(task.title));
     }
   }
 
@@ -66,10 +68,11 @@ class ProjectTaskActions {
         if (choice == ActivityDeleteOption.deleteCompletely) {
           await ref.read(activitiesProvider.notifier).deleteActivity(act.id);
           if (rootCtx.mounted) {
+            final l10n = AppLocalizations.of(rootCtx);
             appSnack(
               rootCtx,
-              'تم حذف «${act.title}».',
-              actionLabel: 'تراجع',
+              l10n.projTaskDeletedTitleSnack(act.title),
+              actionLabel: l10n.actionUndo,
               onAction: () =>
                   ref.read(activitiesProvider.notifier).restoreActivity(act),
             );
@@ -77,10 +80,11 @@ class ProjectTaskActions {
         } else if (choice == ActivityDeleteOption.skipToday) {
           await ref.read(activitiesProvider.notifier).toggleSkip(act, d);
           if (rootCtx.mounted) {
+            final l10n = AppLocalizations.of(rootCtx);
             appSnack(
               rootCtx,
-              'تم تخطي «${act.title}» لليوم.',
-              actionLabel: 'تراجع',
+              l10n.projTaskSkippedTitleSnack(act.title),
+              actionLabel: l10n.actionUndo,
               onAction: () =>
                   ref.read(activitiesProvider.notifier).toggleSkip(act, d),
             );
@@ -93,10 +97,11 @@ class ProjectTaskActions {
               .read(activitiesProvider.notifier)
               .updateActivity(act.copyWith(endDate: endStr));
           if (rootCtx.mounted) {
+            final l10n = AppLocalizations.of(rootCtx);
             appSnack(
               rootCtx,
-              'تم إيقاف «${act.title}» للمستقبل.',
-              actionLabel: 'تراجع',
+              l10n.projTaskEndedTitleSnack(act.title),
+              actionLabel: l10n.actionUndo,
               onAction: () =>
                   ref.read(activitiesProvider.notifier).updateActivity(act),
             );
@@ -116,7 +121,11 @@ class ProjectTaskActions {
             if (anchorContext.mounted) {
               appSnack(
                 anchorContext,
-                'تمت إضافة $val ${act.goalUnit ?? ""} إلى "${act.title}"',
+                AppLocalizations.of(anchorContext).projTaskAddedProgressSnack(
+                  '$val',
+                  act.goalUnit ?? '',
+                  act.title,
+                ),
               );
             }
           },

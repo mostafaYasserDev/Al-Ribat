@@ -4,7 +4,8 @@ import 'package:intl/intl.dart';
 import 'package:al_ribat/core/arabic_duration.dart';
 import 'package:al_ribat/core/theme/prayer_phase_theme.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
-import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
+import 'package:al_ribat/features/home/presentation/widgets/home_prayer_hero_card.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
 import 'package:al_ribat/features/activities/presentation/widgets/activity_action_tile.dart';
@@ -46,7 +47,9 @@ class PrayerCard extends StatelessWidget {
     ],
   );
 
-  String _prayerStatusLine(DateTime now) {
+  String _prayerStatusLine(BuildContext context, DateTime now) {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
     final start = prayer.time;
     DateTime end;
     if (prayerSchedule != null) {
@@ -62,12 +65,14 @@ class PrayerCard extends StatelessWidget {
     }
 
     if (now.isBefore(start)) {
-      return 'متبقي ${ArabicTimeFormatter.formatRemaining(start.difference(now))} حتى الأذان';
+      return l10n.prayerRemainingUntilAdhan(
+        ArabicTimeFormatter.formatRemaining(start.difference(now)),
+      );
     }
     if (now.isBefore(end)) {
-      return 'دخل وقت الصلاة — ينتهي ${DateFormat.jm('ar').format(end)}';
+      return l10n.prayerTimeNowEndsAt(DateFormat.jm(locale).format(end));
     }
-    return 'انقضى وقت هذه الصلاة';
+    return l10n.prayerTimePassed;
   }
 
   Widget _buildActivitiesList(BuildContext context) {
@@ -112,8 +117,10 @@ class PrayerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
     final now = DateTime.now();
-    final statusLine = _prayerStatusLine(now);
+    final statusLine = _prayerStatusLine(context, now);
 
     final cardGradient = Theme.of(context).brightness == Brightness.light
         ? prayer.phase.lightGradient
@@ -166,9 +173,9 @@ class PrayerCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(prayer.phase.arabicName, style: titleMed),
+              Text(localizedPrayerName(l10n, prayer.phase), style: titleMed),
               const Spacer(),
-              Text(DateFormat.jm('ar').format(prayer.time), style: bodyMed),
+              Text(DateFormat.jm(locale).format(prayer.time), style: bodyMed),
             ],
           ),
           const SizedBox(height: 6),

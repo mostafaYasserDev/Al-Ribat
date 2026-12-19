@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('AppFailure.from', () {
     test('passes an existing AppFailure through unchanged', () {
-      const failure = StorageFailure();
+      final failure = StorageFailure();
       expect(AppFailure.from(failure), same(failure));
     });
 

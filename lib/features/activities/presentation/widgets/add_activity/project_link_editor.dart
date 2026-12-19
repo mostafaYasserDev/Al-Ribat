@@ -8,6 +8,7 @@ import 'package:al_ribat/features/projects/data/project_metadata_service.dart';
 import 'package:al_ribat/features/projects/domain/project_aggregate.dart';
 import 'package:al_ribat/features/projects/presentation/project_aggregate_ui.dart';
 import 'package:al_ribat/features/projects/presentation/widgets/anchored_popover.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/features/projects/presentation/widgets/new_project_dialog.dart';
 
 class ProjectLinkEditor extends ConsumerWidget {
@@ -36,6 +37,7 @@ class ProjectLinkEditor extends ConsumerWidget {
       preferAbove: true,
       anchorRadius: 12,
       builder: (popCtx) {
+        final l10n = AppLocalizations.of(popCtx);
         final theme = Theme.of(popCtx);
         final colorScheme = theme.colorScheme;
         final dividerColor = colorScheme.onSurface.withValues(alpha: 0.08);
@@ -53,7 +55,7 @@ class ProjectLinkEditor extends ConsumerWidget {
                     _PopoverSelectRow(
                       icon: Icons.block_rounded,
                       color: colorScheme.onSurface.withValues(alpha: 0.5),
-                      label: 'بدون مشروع',
+                      label: l10n.triageNoProject,
                       selected: currentProject.isEmpty,
                       onTap: () {
                         projectController.clear();
@@ -124,7 +126,7 @@ class ProjectLinkEditor extends ConsumerWidget {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        'إنشاء مشروع جديد',
+                        l10n.addActCreateNewProject,
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
@@ -156,6 +158,7 @@ class ProjectLinkEditor extends ConsumerWidget {
       preferAbove: true,
       anchorRadius: 12,
       builder: (popCtx) {
+        final l10n = AppLocalizations.of(popCtx);
         final theme = Theme.of(popCtx);
         final colorScheme = theme.colorScheme;
         final dividerColor = colorScheme.onSurface.withValues(alpha: 0.08);
@@ -173,7 +176,7 @@ class ProjectLinkEditor extends ConsumerWidget {
                     _PopoverSelectRow(
                       icon: Icons.layers_outlined,
                       color: colorScheme.onSurface.withValues(alpha: 0.55),
-                      label: 'عام (بدون جانب محدد)',
+                      label: l10n.addActGeneralGroup,
                       selected: currentGroup.isEmpty,
                       onTap: () {
                         groupController.clear();
@@ -224,7 +227,7 @@ class ProjectLinkEditor extends ConsumerWidget {
                           },
                           style: const TextStyle(fontSize: 12.5),
                           decoration: InputDecoration(
-                            hintText: 'إضافة جانب جديد…',
+                            hintText: l10n.addActAddGroupHint,
                             hintStyle: TextStyle(
                               fontSize: 12,
                               color:
@@ -259,9 +262,9 @@ class ProjectLinkEditor extends ConsumerWidget {
                           borderRadius: BorderRadius.circular(10),
                         ),
                       ),
-                      child: const Text(
-                        'حفظ',
-                        style: TextStyle(
+                      child: Text(
+                        l10n.actionSave,
+                        style: const TextStyle(
                             fontSize: 12, fontWeight: FontWeight.w700),
                       ),
                     ),
@@ -277,6 +280,7 @@ class ProjectLinkEditor extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final innerBg = colorScheme.surfaceContainerHighest.withValues(alpha: 0.38);
@@ -349,7 +353,7 @@ class ProjectLinkEditor extends ConsumerWidget {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'المشروع',
+                        l10n.actDetailsProject,
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
@@ -359,7 +363,9 @@ class ProjectLinkEditor extends ConsumerWidget {
                     ),
                     Flexible(
                       child: Text(
-                        currentProject.isEmpty ? 'بدون مشروع' : currentProject,
+                        currentProject.isEmpty
+                            ? l10n.triageNoProject
+                            : currentProject,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -422,7 +428,7 @@ class ProjectLinkEditor extends ConsumerWidget {
                                 const SizedBox(width: 10),
                                 Expanded(
                                   child: Text(
-                                    'الجانب',
+                                    l10n.addActGroupLabel,
                                     style: TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w600,
@@ -433,7 +439,9 @@ class ProjectLinkEditor extends ConsumerWidget {
                                 ),
                                 Flexible(
                                   child: Text(
-                                    currentGroup.isEmpty ? 'عام' : currentGroup,
+                                    currentGroup.isEmpty
+                                        ? l10n.addActGeneralShort
+                                        : currentGroup,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(

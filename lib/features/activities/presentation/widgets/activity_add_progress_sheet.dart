@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 
 class ActivityAddProgressSheet extends StatefulWidget {
@@ -60,6 +61,7 @@ class _ActivityAddProgressSheetState extends State<ActivityAddProgressSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final act = widget.activity;
@@ -80,11 +82,11 @@ class _ActivityAddProgressSheetState extends State<ActivityAddProgressSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('إضافة تقدم: ${act.title}',
+            Text(l10n.actProgressTitle(act.title),
                 style: theme.textTheme.titleMedium
                     ?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 6),
-            Text('المسجل حالياً: ${cur.toInt()} من ${tgt.toInt()} $u',
+            Text(l10n.actProgressCurrent(cur.toInt(), tgt.toInt(), u),
                 style: TextStyle(
                     fontSize: 12.5, color: colorScheme.onSurfaceVariant)),
             const SizedBox(height: 14),
@@ -93,8 +95,8 @@ class _ActivityAddProgressSheetState extends State<ActivityAddProgressSheet> {
               keyboardType: TextInputType.number,
               autofocus: true,
               decoration: InputDecoration(
-                labelText: 'المقدار المراد إضافته ($u)',
-                hintText: 'مثال: 10',
+                labelText: l10n.actProgressAmountLabel(u),
+                hintText: l10n.actProgressHintExample,
                 prefixIcon: const Icon(Icons.add_task_rounded),
                 suffixText: u,
               ),
@@ -123,7 +125,7 @@ class _ActivityAddProgressSheetState extends State<ActivityAddProgressSheet> {
                       height: 18,
                       child: CircularProgressIndicator(strokeWidth: 2))
                   : const Icon(Icons.check_rounded, size: 18),
-              label: const Text('تسجيل التقدم'),
+              label: Text(l10n.actProgressSubmit),
             ),
           ],
         ),

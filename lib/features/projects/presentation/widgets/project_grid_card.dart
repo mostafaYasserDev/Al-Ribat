@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../domain/project_aggregate.dart';
 import '../project_aggregate_ui.dart';
 
@@ -23,6 +24,7 @@ class _ProjectGridCardState extends State<ProjectGridCard> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
@@ -114,7 +116,7 @@ class _ProjectGridCardState extends State<ProjectGridCard> {
                               ],
                               Text(
                                 project.isCompleted
-                                    ? 'مكتمل'
+                                    ? l10n.projTaskDone
                                     : '${(project.progress * 100).round()}%',
                                 style: TextStyle(
                                   fontSize: 11,
@@ -144,7 +146,7 @@ class _ProjectGridCardState extends State<ProjectGridCard> {
                           children: [
                             Expanded(
                               child: Text(
-                                '${project.groups.length} مجموعات',
+                                l10n.projGroupsCount(project.groups.length),
                                 style: TextStyle(
                                   fontSize: 11,
                                   color: colorScheme.onSurface

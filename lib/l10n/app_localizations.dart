@@ -5200,6 +5200,1230 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'موافقة ومشاركة'**
   String get aiApproveAndShare;
+
+  /// No description provided for @aiTyping.
+  ///
+  /// In ar, this message translates to:
+  /// **'يكتب…'**
+  String get aiTyping;
+
+  /// No description provided for @aiReplyCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ الرد'**
+  String get aiReplyCopied;
+
+  /// No description provided for @aiCopyBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ'**
+  String get aiCopyBtn;
+
+  /// No description provided for @aiToolAddActivity.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة نشاط: {title}'**
+  String aiToolAddActivity(String title);
+
+  /// No description provided for @aiToolInProject.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضمن مشروع: {name}'**
+  String aiToolInProject(String name);
+
+  /// No description provided for @aiToolSuggestedByAi.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقترح من المساعد'**
+  String get aiToolSuggestedByAi;
+
+  /// No description provided for @aiToolEditActivity.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل نشاط: {title}'**
+  String aiToolEditActivity(String title);
+
+  /// No description provided for @aiToolNewName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم الجديد: {name}'**
+  String aiToolNewName(String name);
+
+  /// No description provided for @aiToolUpdateSchedule.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث التوقيت أو التكرار'**
+  String get aiToolUpdateSchedule;
+
+  /// No description provided for @aiToolDeleteActivity.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف نشاط: {title}'**
+  String aiToolDeleteActivity(String title);
+
+  /// No description provided for @aiToolDeleteRequiresConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتطلب تأكيدك قبل الحذف النهائي'**
+  String get aiToolDeleteRequiresConfirm;
+
+  /// No description provided for @aiToolCreateProject.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء مشروع: {name}'**
+  String aiToolCreateProject(String name);
+
+  /// No description provided for @aiToolNewProject.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشروع جديد'**
+  String get aiToolNewProject;
+
+  /// No description provided for @aiToolIncludesTasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتضمن {count} مهام'**
+  String aiToolIncludesTasks(int count);
+
+  /// No description provided for @aiToolIgnore.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجاهل'**
+  String get aiToolIgnore;
+
+  /// No description provided for @aiToolConfirmAndAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد وإضافة'**
+  String get aiToolConfirmAndAdd;
+
+  /// No description provided for @aiToolExecuted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم التنفيذ والإضافة بنجاح'**
+  String get aiToolExecuted;
+
+  /// No description provided for @aiToolDismissed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تجاهل الاقتراح'**
+  String get aiToolDismissed;
+
+  /// No description provided for @aiDlResourceWarning.
+  ///
+  /// In ar, this message translates to:
+  /// **'⚠️ تنبيه الموارد قبل التنزيل:\n• مساحة التخزين المطلوبة: {sizeMb} ميجابايت\n• الذاكرة العشوائية الموصى بها: {ramGb} جيجابايت\n• يُنصح بالتنزيل عبر شبكة واي فاي'**
+  String aiDlResourceWarning(int sizeMb, String ramGb);
+
+  /// No description provided for @aiDlProgressMb.
+  ///
+  /// In ar, this message translates to:
+  /// **'{received} / {total} ميجابايت'**
+  String aiDlProgressMb(String received, String total);
+
+  /// No description provided for @aiDlSpeedMb.
+  ///
+  /// In ar, this message translates to:
+  /// **'{speed} ميجابايت/ث'**
+  String aiDlSpeedMb(String speed);
+
+  /// No description provided for @aiDlResumeLater.
+  ///
+  /// In ar, this message translates to:
+  /// **'إكمال لاحقاً'**
+  String get aiDlResumeLater;
+
+  /// No description provided for @aiDlContinueBg.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة في الخلفية'**
+  String get aiDlContinueBg;
+
+  /// No description provided for @aiDlStartBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدء التنزيل'**
+  String get aiDlStartBtn;
+
+  /// No description provided for @aiDlCompletedReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتمل التنزيل وجاهز للاستخدام'**
+  String get aiDlCompletedReady;
+
+  /// No description provided for @aiDlPausedAtPct.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوقف عند {pct}% · اضغط للإكمال'**
+  String aiDlPausedAtPct(int pct);
+
+  /// No description provided for @aiDlSpeedWithPct.
+  ///
+  /// In ar, this message translates to:
+  /// **'{pct}% · {speed} ميجابايت/ث'**
+  String aiDlSpeedWithPct(int pct, String speed);
+
+  /// No description provided for @aiDlResumeBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'إكمال'**
+  String get aiDlResumeBtn;
+
+  /// No description provided for @aiDlPauseBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف'**
+  String get aiDlPauseBtn;
+
+  /// No description provided for @aiProactiveDismissToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'إخفاء اليوم'**
+  String get aiProactiveDismissToday;
+
+  /// No description provided for @aiProactiveDiscussCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'ناقش المساعد لحلها'**
+  String get aiProactiveDiscussCta;
+
+  /// No description provided for @actDetailsRepeat.
+  ///
+  /// In ar, this message translates to:
+  /// **'التكرار'**
+  String get actDetailsRepeat;
+
+  /// No description provided for @actDetailsLinkedPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتبط بصلاة'**
+  String get actDetailsLinkedPrayer;
+
+  /// No description provided for @actDetailsProject.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشروع'**
+  String get actDetailsProject;
+
+  /// No description provided for @actDetailsEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل'**
+  String get actDetailsEdit;
+
+  /// No description provided for @actDetailsUndoDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الإنجاز'**
+  String get actDetailsUndoDone;
+
+  /// No description provided for @actDetailsMarkDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الإنجاز اليوم'**
+  String get actDetailsMarkDone;
+
+  /// No description provided for @actDetailsUndoSkip.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء التخطي'**
+  String get actDetailsUndoSkip;
+
+  /// No description provided for @actDetailsSkipToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخطي اليوم'**
+  String get actDetailsSkipToday;
+
+  /// No description provided for @actDetailsDailyGoal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهدف اليومي: {target} {unit}'**
+  String actDetailsDailyGoal(int target, String unit);
+
+  /// No description provided for @actDetailsAchieved.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحقق: {current} {unit}'**
+  String actDetailsAchieved(int current, String unit);
+
+  /// No description provided for @actDetailsLogProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل تقدم جديد'**
+  String get actDetailsLogProgress;
+
+  /// No description provided for @actRepeatOnce.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرة واحدة'**
+  String get actRepeatOnce;
+
+  /// No description provided for @actRepeatDaily.
+  ///
+  /// In ar, this message translates to:
+  /// **'يومياً'**
+  String get actRepeatDaily;
+
+  /// No description provided for @actRepeatWeekly.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوعياً'**
+  String get actRepeatWeekly;
+
+  /// No description provided for @actRepeatMonthly.
+  ///
+  /// In ar, this message translates to:
+  /// **'شهرياً'**
+  String get actRepeatMonthly;
+
+  /// No description provided for @actRepeatOpenUntilDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوحة (حتى الإتمام)'**
+  String get actRepeatOpenUntilDone;
+
+  /// No description provided for @actProgressTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة تقدم: {title}'**
+  String actProgressTitle(String title);
+
+  /// No description provided for @actProgressCurrent.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسجل حالياً: {current} من {target} {unit}'**
+  String actProgressCurrent(int current, int target, String unit);
+
+  /// No description provided for @actProgressAmountLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المقدار المراد إضافته ({unit})'**
+  String actProgressAmountLabel(String unit);
+
+  /// No description provided for @actProgressHintExample.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: 10'**
+  String get actProgressHintExample;
+
+  /// No description provided for @actProgressSubmit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل التقدم'**
+  String get actProgressSubmit;
+
+  /// No description provided for @addActCreateNewProject.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء مشروع جديد'**
+  String get addActCreateNewProject;
+
+  /// No description provided for @addActGeneralGroup.
+  ///
+  /// In ar, this message translates to:
+  /// **'عام (بدون جانب محدد)'**
+  String get addActGeneralGroup;
+
+  /// No description provided for @addActAddGroupHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة جانب جديد…'**
+  String get addActAddGroupHint;
+
+  /// No description provided for @addActGroupLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجانب'**
+  String get addActGroupLabel;
+
+  /// No description provided for @addActGeneralShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'عام'**
+  String get addActGeneralShort;
+
+  /// No description provided for @addActFreeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'حرة'**
+  String get addActFreeLabel;
+
+  /// No description provided for @addActRepeatOnceShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرة'**
+  String get addActRepeatOnceShort;
+
+  /// No description provided for @addActSetExactTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد وقت بالساعة'**
+  String get addActSetExactTime;
+
+  /// No description provided for @addActTimeAtChange.
+  ///
+  /// In ar, this message translates to:
+  /// **'الساعة {time}  (تغيير)'**
+  String addActTimeAtChange(String time);
+
+  /// No description provided for @addActUnitPage.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحة'**
+  String get addActUnitPage;
+
+  /// No description provided for @addActUnitMinute.
+  ///
+  /// In ar, this message translates to:
+  /// **'دقيقة'**
+  String get addActUnitMinute;
+
+  /// No description provided for @addActUnitTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرة'**
+  String get addActUnitTime;
+
+  /// No description provided for @addActCustomUnitTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وحدة قياس مخصصة'**
+  String get addActCustomUnitTitle;
+
+  /// No description provided for @addActCustomUnitHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: ركعة، آية، كوب، ساعة…'**
+  String get addActCustomUnitHint;
+
+  /// No description provided for @addActCustomShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'مخصصة'**
+  String get addActCustomShort;
+
+  /// No description provided for @addActGoalLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهدف:'**
+  String get addActGoalLabel;
+
+  /// No description provided for @actFreeTasksTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهام الحرة (بدون صلاة محددة)'**
+  String get actFreeTasksTitle;
+
+  /// No description provided for @actFreeTasksCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} أنشطة'**
+  String actFreeTasksCount(int count);
+
+  /// No description provided for @actFreeTasksEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مهام حرة بعد'**
+  String get actFreeTasksEmpty;
+
+  /// No description provided for @projTaskActionsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خيارات المهمة'**
+  String get projTaskActionsTitle;
+
+  /// No description provided for @projTaskScheduleToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'جدولة اليوم'**
+  String get projTaskScheduleToday;
+
+  /// No description provided for @projTaskDetails.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل المهمة'**
+  String get projTaskDetails;
+
+  /// No description provided for @projTaskEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل المهمة'**
+  String get projTaskEdit;
+
+  /// No description provided for @projTaskDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المهمة'**
+  String get projTaskDelete;
+
+  /// No description provided for @projTaskMoveGroup.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقل إلى جانب آخر'**
+  String get projTaskMoveGroup;
+
+  /// No description provided for @projTaskDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتملة'**
+  String get projTaskDone;
+
+  /// No description provided for @projTaskDeletedSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف المهمة'**
+  String get projTaskDeletedSnack;
+
+  /// No description provided for @projTaskScheduledSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت جدولة المهمة لليوم'**
+  String get projTaskScheduledSnack;
+
+  /// No description provided for @projTaskEmptyGroup.
+  ///
+  /// In ar, this message translates to:
+  /// **'فارغة'**
+  String get projTaskEmptyGroup;
+
+  /// No description provided for @projTaskAddTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة مهمة'**
+  String get projTaskAddTooltip;
+
+  /// No description provided for @projTaskAddFirst.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف أول مهمة في هذا الجانب'**
+  String get projTaskAddFirst;
+
+  /// No description provided for @projTaskAddNewTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة مهمة جديدة'**
+  String get projTaskAddNewTitle;
+
+  /// No description provided for @projGroupsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} مجموعات'**
+  String projGroupsCount(int count);
+
+  /// No description provided for @projOverviewTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة إنجاز المشاريع'**
+  String get projOverviewTitle;
+
+  /// No description provided for @projCountPill.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} مشاريع'**
+  String projCountPill(int count);
+
+  /// No description provided for @projDonePill.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} منجزة'**
+  String projDonePill(int count);
+
+  /// No description provided for @projRemainingPill.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} متبقية'**
+  String projRemainingPill(int count);
+
+  /// No description provided for @projAddFromTemplates.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة من القوالب'**
+  String get projAddFromTemplates;
+
+  /// No description provided for @projHeaderStats.
+  ///
+  /// In ar, this message translates to:
+  /// **'{groups} مجموعات • {done} من {total} مهام منجزة'**
+  String projHeaderStats(int groups, int done, int total);
+
+  /// No description provided for @locManualTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد الموقع يدوياً'**
+  String get locManualTitle;
+
+  /// No description provided for @locNoResults.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُعثر على نتائج مطابقة. جرّب كتابة اسم المدينة أو الدولة.'**
+  String get locNoResults;
+
+  /// No description provided for @locPopularCities.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدن شائعة للاختيار السريع:'**
+  String get locPopularCities;
+
+  /// No description provided for @locOrSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أو ابحث عن أي مدينة أو حي:'**
+  String get locOrSearchHint;
+
+  /// No description provided for @locSearchExample.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: أسيوط، مصر أو Paris'**
+  String get locSearchExample;
+
+  /// No description provided for @prayerRemainingUntilAdhan.
+  ///
+  /// In ar, this message translates to:
+  /// **'متبقي {remaining} حتى الأذان'**
+  String prayerRemainingUntilAdhan(String remaining);
+
+  /// No description provided for @prayerTimeNowEndsAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخل وقت الصلاة — ينتهي {endTime}'**
+  String prayerTimeNowEndsAt(String endTime);
+
+  /// No description provided for @prayerTimePassed.
+  ///
+  /// In ar, this message translates to:
+  /// **'انقضى وقت هذه الصلاة'**
+  String get prayerTimePassed;
+
+  /// No description provided for @welcomeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرحباً بك في الرباط'**
+  String get welcomeTitle;
+
+  /// No description provided for @welcomeLocBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لضبط مواقيت الصلاة بدقة حسب مدينتك، اختر الطريقة التي تفضلها لتحديد موقعك:'**
+  String get welcomeLocBody;
+
+  /// No description provided for @welcomeLocAuto.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد الموقع تلقائياً'**
+  String get welcomeLocAuto;
+
+  /// No description provided for @welcomeLocManual.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار المدينة يدوياً'**
+  String get welcomeLocManual;
+
+  /// No description provided for @welcomeGpsDisabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمة الموقع (GPS) مغلقة في الجهاز. فعّلها أو اختر المدينة يدوياً.'**
+  String get welcomeGpsDisabled;
+
+  /// No description provided for @welcomeGpsUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمة الموقع غير متاحة هنا، اختر المدينة يدوياً.'**
+  String get welcomeGpsUnavailable;
+
+  /// No description provided for @welcomeGpsPermission.
+  ///
+  /// In ar, this message translates to:
+  /// **'يلزم منح صلاحية الموقع لاختيار الوضع التلقائي.'**
+  String get welcomeGpsPermission;
+
+  /// No description provided for @welcomeLocSetSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم ضبط الموقع يدوياً: {place}'**
+  String welcomeLocSetSnack(String place);
+
+  /// No description provided for @appLockReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'قم بالتحقق لفتح تطبيق الرباط'**
+  String get appLockReason;
+
+  /// No description provided for @appLockWrongPin.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز المرور غير صحيح'**
+  String get appLockWrongPin;
+
+  /// No description provided for @appLockTooMany.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاولات كثيرة، انتظر {seconds} ثانية'**
+  String appLockTooMany(int seconds);
+
+  /// No description provided for @appLockAppName.
+  ///
+  /// In ar, this message translates to:
+  /// **'تطبيق الرباط'**
+  String get appLockAppName;
+
+  /// No description provided for @appLockEnterPin.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل رمز المرور للمتابعة'**
+  String get appLockEnterPin;
+
+  /// No description provided for @iconCatWorship.
+  ///
+  /// In ar, this message translates to:
+  /// **'العبادات'**
+  String get iconCatWorship;
+
+  /// No description provided for @iconCatWork.
+  ///
+  /// In ar, this message translates to:
+  /// **'العلم والعمل'**
+  String get iconCatWork;
+
+  /// No description provided for @iconCatHealth.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصحة والرياضة'**
+  String get iconCatHealth;
+
+  /// No description provided for @iconCatLife.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحياة والعادات'**
+  String get iconCatLife;
+
+  /// No description provided for @iconSearchCurrent.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث (الحالية: {name})…'**
+  String iconSearchCurrent(String name);
+
+  /// No description provided for @iconSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن أيقونة بالاسم…'**
+  String get iconSearchHint;
+
+  /// No description provided for @iconNoMatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أيقونة مطابقة'**
+  String get iconNoMatch;
+
+  /// No description provided for @timeAmFull.
+  ///
+  /// In ar, this message translates to:
+  /// **'صباحاً'**
+  String get timeAmFull;
+
+  /// No description provided for @timePmFull.
+  ///
+  /// In ar, this message translates to:
+  /// **'مساءً'**
+  String get timePmFull;
+
+  /// No description provided for @timePickerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد الوقت'**
+  String get timePickerTitle;
+
+  /// No description provided for @timeAmBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'صباحاً (ص)'**
+  String get timeAmBtn;
+
+  /// No description provided for @timePmBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'مساءً (م)'**
+  String get timePmBtn;
+
+  /// No description provided for @timeConfirmBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الوقت'**
+  String get timeConfirmBtn;
+
+  /// No description provided for @dayTomorrow.
+  ///
+  /// In ar, this message translates to:
+  /// **'غداً'**
+  String get dayTomorrow;
+
+  /// No description provided for @actionRetry.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get actionRetry;
+
+  /// No description provided for @failGoogleSha1.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تسجيل الدخول بحساب Google (تحقق من بصمة SHA-1 وإعدادات Google Play/Firebase).'**
+  String get failGoogleSha1;
+
+  /// No description provided for @failNoInternet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال بالإنترنت. تحقق من الشبكة ثم حاول مجدداً.'**
+  String get failNoInternet;
+
+  /// No description provided for @failInvalidData.
+  ///
+  /// In ar, this message translates to:
+  /// **'البيانات غير صالحة. تأكد من الملف وحاول مرة أخرى.'**
+  String get failInvalidData;
+
+  /// No description provided for @failStorage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر حفظ البيانات. حاول مرة أخرى.'**
+  String get failStorage;
+
+  /// No description provided for @failLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تحديد الموقع. يمكنك إدخال المدينة يدوياً من الإعدادات.'**
+  String get failLocation;
+
+  /// No description provided for @failPermission.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاحية مرفوضة. فعّلها من إعدادات التطبيق ثم حاول مرة أخرى.'**
+  String get failPermission;
+
+  /// No description provided for @failNotification.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر ضبط الإشعارات. تأكد من تفعيل الإشعارات للتطبيق.'**
+  String get failNotification;
+
+  /// No description provided for @failSync.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذرت المزامنة الآن. بياناتك محفوظة محلياً، حاول لاحقاً.'**
+  String get failSync;
+
+  /// No description provided for @failUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدث خطأ غير متوقع. حاول مرة أخرى.'**
+  String get failUnknown;
+
+  /// No description provided for @projTaskDoneSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إنجاز \"{title}\" ✓'**
+  String projTaskDoneSnack(String title);
+
+  /// No description provided for @projTaskUndoDoneSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم التراجع عن إنجاز \"{title}\"'**
+  String projTaskUndoDoneSnack(String title);
+
+  /// No description provided for @projTaskDeletedTitleSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف «{title}».'**
+  String projTaskDeletedTitleSnack(String title);
+
+  /// No description provided for @projTaskSkippedTitleSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تخطي «{title}» لليوم.'**
+  String projTaskSkippedTitleSnack(String title);
+
+  /// No description provided for @projTaskEndedTitleSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إيقاف «{title}» للمستقبل.'**
+  String projTaskEndedTitleSnack(String title);
+
+  /// No description provided for @projTaskAddedProgressSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إضافة {value} {unit} إلى \"{title}\"'**
+  String projTaskAddedProgressSnack(String value, String unit, String title);
+
+  /// No description provided for @syncFirebaseNotConfigured.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمة Firebase غير مهيأة على هذا الجهاز.'**
+  String get syncFirebaseNotConfigured;
+
+  /// No description provided for @syncSignInRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'يجب تسجيل الدخول أولاً لمزامنة البيانات.'**
+  String get syncSignInRequired;
+
+  /// No description provided for @syncNoCloudBackup.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نسخة سحابية محفوظة لهذا الحساب.'**
+  String get syncNoCloudBackup;
+
+  /// No description provided for @googleSignInCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء تسجيل الدخول بحساب Google.'**
+  String get googleSignInCancelled;
+
+  /// No description provided for @googleAccountMismatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب Google المختار لا يطابق الحساب المسجّل به في التطبيق. أعد تسجيل الدخول بنفس الحساب.'**
+  String get googleAccountMismatch;
+
+  /// No description provided for @googleScopeDenied.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يتم منح الصلاحية المطلوبة من حساب Google.'**
+  String get googleScopeDenied;
+
+  /// No description provided for @driveAccessFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر الوصول إلى Google Drive ({code}).'**
+  String driveAccessFailed(int code);
+
+  /// No description provided for @driveUpdateFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'فشل تحديث النسخة على Google Drive ({code}).'**
+  String driveUpdateFailed(int code);
+
+  /// No description provided for @driveUploadFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'فشل رفع النسخة إلى Google Drive ({code}).'**
+  String driveUploadFailed(int code);
+
+  /// No description provided for @driveDownloadFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تنزيل النسخة من Google Drive ({code}).'**
+  String driveDownloadFailed(int code);
+
+  /// No description provided for @gcalTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرباط — أوقات الصلاة'**
+  String get gcalTitle;
+
+  /// No description provided for @gcalDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوقات الصلاة والأنشطة المجدولة من تطبيق الرباط'**
+  String get gcalDesc;
+
+  /// No description provided for @gcalCreateFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر إنشاء تقويم الرباط في Google ({code}).'**
+  String gcalCreateFailed(int code);
+
+  /// No description provided for @gcalMissingId.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُعد Google معرف التقويم الجديد.'**
+  String get gcalMissingId;
+
+  /// No description provided for @gcalSyncFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذرت مزامنة أحداث اليوم مع تقويم Google. تحقق من الاتصال والصلاحيات.'**
+  String get gcalSyncFailed;
+
+  /// No description provided for @icsPrayerSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلاة {prayer}'**
+  String icsPrayerSummary(String prayer);
+
+  /// No description provided for @icsPrayerDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت صلاة {prayer} — تطبيق الرباط'**
+  String icsPrayerDesc(String prayer);
+
+  /// No description provided for @icsActivityDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشاط مجدول — تطبيق الرباط'**
+  String get icsActivityDesc;
+
+  /// No description provided for @icsShareSubject.
+  ///
+  /// In ar, this message translates to:
+  /// **'جدول الرباط (.ics)'**
+  String get icsShareSubject;
+
+  /// No description provided for @icsSaveTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير جدول اليوم (.ics)'**
+  String get icsSaveTitle;
+
+  /// No description provided for @backupSaveDialog.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ النسخة الاحتياطية'**
+  String get backupSaveDialog;
+
+  /// No description provided for @backupPickDialog.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر ملف النسخة الاحتياطية'**
+  String get backupPickDialog;
+
+  /// No description provided for @backupEmptyFile.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف فارغ أو غير قابل للقراءة.'**
+  String get backupEmptyFile;
+
+  /// No description provided for @backupInvalidSchema.
+  ///
+  /// In ar, this message translates to:
+  /// **'هيكلة الملف غير صحيحة.'**
+  String get backupInvalidSchema;
+
+  /// No description provided for @backupUnsupportedVersion.
+  ///
+  /// In ar, this message translates to:
+  /// **'إصدار النسخة غير مدعوم.'**
+  String get backupUnsupportedVersion;
+
+  /// No description provided for @autoBackupSaveDialog.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ نسخة من الملف التلقائي'**
+  String get autoBackupSaveDialog;
+
+  /// No description provided for @autoBackupMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد ملف حفظ تلقائي بعد.'**
+  String get autoBackupMissing;
+
+  /// No description provided for @autoBackupEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف الحفظ التلقائي فارغ.'**
+  String get autoBackupEmpty;
+
+  /// No description provided for @statsFeedbackGreat.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوع متوازن بين الأنشطة والتركيز — تابع على هذا المنوال.'**
+  String get statsFeedbackGreat;
+
+  /// No description provided for @statsFeedbackGood.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاع جيد. حاول إضافة جلسة تركيز قصيرة بين الحصص.'**
+  String get statsFeedbackGood;
+
+  /// No description provided for @statsFeedbackStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ بخطوة صغيرة بعد كل صلاة؛ التراكم يصنع الفارق.'**
+  String get statsFeedbackStart;
+
+  /// No description provided for @statsGeneralNoGroup.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهام عامة (بدون جانب)'**
+  String get statsGeneralNoGroup;
+
+  /// No description provided for @fgPause.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف مؤقت'**
+  String get fgPause;
+
+  /// No description provided for @fgResume.
+  ///
+  /// In ar, this message translates to:
+  /// **'استئناف'**
+  String get fgResume;
+
+  /// No description provided for @fgChannelName.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسات التركيز — الرباط'**
+  String get fgChannelName;
+
+  /// No description provided for @fgChannelDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الوقت المتبقي وأزرار الإيقاف المؤقت والاستئناف والإلغاء والحفظ الجزئي.'**
+  String get fgChannelDesc;
+
+  /// No description provided for @fgDefaultTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة تركيز'**
+  String get fgDefaultTitle;
+
+  /// No description provided for @fgPausedText.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقوفة مؤقتاً · اضغط «استئناف» للمتابعة أو «حفظ» (بعد ١٠د)'**
+  String get fgPausedText;
+
+  /// No description provided for @fgActiveText.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة تركيز نشطة · يمكنك الإيقاف أو الحفظ مباشرة'**
+  String get fgActiveText;
+
+  /// No description provided for @notifAiDlTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ تنزيل {model} ({pct}%)'**
+  String notifAiDlTitle(String model, int pct);
+
+  /// No description provided for @notifAiDlBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'{rec} / {tot} ميجابايت · {speed} ميجابايت/ث'**
+  String notifAiDlBody(String rec, String tot, String speed);
+
+  /// No description provided for @notifAiDlChannel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنزيل نماذج RibatAI'**
+  String get notifAiDlChannel;
+
+  /// No description provided for @notifAiDlChannelDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة تقدم تنزيل نماذج الذكاء الاصطناعي المحلية.'**
+  String get notifAiDlChannelDesc;
+
+  /// No description provided for @notifAiDlPausedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'توقف تنزيل {model} ({pct}%)'**
+  String notifAiDlPausedTitle(String model, int pct);
+
+  /// No description provided for @notifAiDlPausedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ {rec} ميجابايت · افتح التطبيق للإكمال من حيث توقفت'**
+  String notifAiDlPausedBody(String rec);
+
+  /// No description provided for @notifAiDlDoneTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتمل تنزيل {model}'**
+  String notifAiDlDoneTitle(String model);
+
+  /// No description provided for @notifAiDlDoneBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'النموذج جاهز الآن للعمل بدون إنترنت.'**
+  String get notifAiDlDoneBody;
+
+  /// No description provided for @notifAiAlertsChannel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيهات RibatAI الذكية'**
+  String get notifAiAlertsChannel;
+
+  /// No description provided for @notifActsChannel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكيرات الأنشطة والعادات'**
+  String get notifActsChannel;
+
+  /// No description provided for @notifActsChannelDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيهات لمواعيد أداء المهام والعادات والأنشطة.'**
+  String get notifActsChannelDesc;
+
+  /// No description provided for @notifPrePrayerChannel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيهات اقتراب الصلاة'**
+  String get notifPrePrayerChannel;
+
+  /// No description provided for @notifPrePrayerChannelDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكيرات بهدوء قبل دخول وقت الصلاة للاستعداد.'**
+  String get notifPrePrayerChannelDesc;
+
+  /// No description provided for @notifPostPrayerChannel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراحل اليوم وأوقات الصلاة'**
+  String get notifPostPrayerChannel;
+
+  /// No description provided for @notifPostPrayerChannelDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسائل تحفيزية بعد الصلاة لتحديد أهداف المرحلة.'**
+  String get notifPostPrayerChannelDesc;
+
+  /// No description provided for @notifPrePrayerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترب وقت {prayer}'**
+  String notifPrePrayerTitle(String prayer);
+
+  /// No description provided for @notifPrePrayerQuietBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع الهدوء مفعل. أنهِ ما لديك واستعد للصلاة.'**
+  String get notifPrePrayerQuietBody;
+
+  /// No description provided for @notifPrePrayerReadyBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعد بهدوء للصلاة القادمة'**
+  String get notifPrePrayerReadyBody;
+
+  /// No description provided for @notifPostPrayerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدأت مرحلة {prayer}'**
+  String notifPostPrayerTitle(String prayer);
+
+  /// No description provided for @notifPostPrayerBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما المهمة أو النشاط الذي تريد إنجازه الآن؟'**
+  String get notifPostPrayerBody;
+
+  /// No description provided for @notifActivityDueTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'موعد نشاطك: {title}'**
+  String notifActivityDueTitle(String title);
+
+  /// No description provided for @notifFocusEndedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت جلسة التركيز'**
+  String get notifFocusEndedTitle;
+
+  /// No description provided for @notifFocusEndedChannel.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهاء جلسة التركيز'**
+  String get notifFocusEndedChannel;
 }
 
 class _AppLocalizationsDelegate

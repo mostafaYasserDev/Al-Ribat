@@ -2,6 +2,7 @@ import 'package:intl/intl.dart';
 
 import 'package:al_ribat/core/activity_schedule.dart';
 import 'package:al_ribat/core/date_ranges.dart';
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/stats/application/stats_helpers.dart';
 
@@ -81,7 +82,7 @@ ProjectStatsSnapshot buildProjectStats(
   for (final act in projectActs) {
     final group = (act.groupName?.trim().isNotEmpty ?? false)
         ? act.groupName!.trim()
-        : 'مهام عامة (بدون جانب)';
+        : ActiveL10n.current.statsGeneralNoGroup;
     byGroup.putIfAbsent(group, () => 0);
 
     int skips = 0;

@@ -1,16 +1,18 @@
 import 'package:al_ribat/core/constants/prayer_phase.dart';
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 
 String statsFeedback({
   required int activitiesWeek,
   required int focusMin,
 }) {
+  final l10n = ActiveL10n.current;
   if (activitiesWeek >= 12 && focusMin >= 60) {
-    return 'أسبوع متوازن بين الأنشطة والتركيز — تابع على هذا المنوال.';
+    return l10n.statsFeedbackGreat;
   }
   if (activitiesWeek >= 6) {
-    return 'إيقاع جيد. حاول إضافة جلسة تركيز قصيرة بين الحصص.';
+    return l10n.statsFeedbackGood;
   }
-  return 'ابدأ بخطوة صغيرة بعد كل صلاة؛ التراكم يصنع الفارق.';
+  return l10n.statsFeedbackStart;
 }
 
 PrayerPhase? mostProductivePhase(Map<PrayerPhase, int> byPhase) {

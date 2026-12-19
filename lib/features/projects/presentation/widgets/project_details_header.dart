@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../domain/project_aggregate.dart';
 import '../project_aggregate_ui.dart';
 
@@ -17,6 +18,7 @@ class ProjectDetailsHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
@@ -71,7 +73,11 @@ class ProjectDetailsHeader extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        '${project.groups.length} مجموعات • ${project.completedTasks} من ${project.totalTasks} مهام منجزة',
+                        l10n.projHeaderStats(
+                          project.groups.length,
+                          project.completedTasks,
+                          project.totalTasks,
+                        ),
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: colorScheme.onSurface.withValues(alpha: 0.6),
                         ),

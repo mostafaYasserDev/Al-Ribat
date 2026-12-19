@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -21,12 +22,13 @@ Future<T?> showAnchoredPopover<T>(
   bool preferAbove = true,
   double anchorRadius = 12,
 }) {
+  final closeLabel = AppLocalizations.of(anchorContext).actionClose;
   final anchorRect = _captureAnchorRect(anchorContext);
   if (anchorRect == null) {
     return showGeneralDialog<T>(
       context: anchorContext,
       barrierDismissible: true,
-      barrierLabel: 'إغلاق',
+      barrierLabel: closeLabel,
       barrierColor: Colors.black.withValues(alpha: 0.35),
       transitionDuration: const Duration(milliseconds: 220),
       pageBuilder: (ctx, _, __) => Directionality(
@@ -55,7 +57,7 @@ Future<T?> showAnchoredPopover<T>(
     PageRouteBuilder<T>(
       opaque: false,
       barrierDismissible: true,
-      barrierLabel: 'إغلاق',
+      barrierLabel: closeLabel,
       transitionDuration: const Duration(milliseconds: 240),
       reverseTransitionDuration: const Duration(milliseconds: 190),
       pageBuilder: (ctx, animation, _) => _AnchoredPopoverOverlay(

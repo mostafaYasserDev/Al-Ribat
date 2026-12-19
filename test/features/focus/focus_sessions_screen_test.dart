@@ -1,3 +1,4 @@
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'dart:io';
 
 import 'package:al_ribat/application/providers.dart';
@@ -65,6 +66,9 @@ void main() {
         }),
       ],
       child: MaterialApp(
+        locale: const Locale('ar'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: AppTheme.lightTheme,
         home: const FocusSessionsScreen(),
       ),
@@ -76,7 +80,7 @@ void main() {
     await tester.pumpWidget(buildTestApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('التركيز والرباط'), findsOneWidget);
+    expect(find.text('التركيز'), findsOneWidget);
     expect(find.byType(FocusModeSelector), findsOneWidget);
     expect(find.text('حتى الأذان'), findsOneWidget);
     expect(find.text('مؤقت'), findsOneWidget);

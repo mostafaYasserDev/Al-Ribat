@@ -1,3 +1,4 @@
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'dart:io';
 
 import 'package:al_ribat/application/providers.dart';
@@ -70,6 +71,9 @@ void main() {
         reflectionRepositoryProvider.overrideWithValue(repo),
       ],
       child: MaterialApp(
+        locale: const Locale('ar'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: AppTheme.lightTheme,
         home: const ReflectionHistoryScreen(),
       ),
@@ -81,7 +85,7 @@ void main() {
     await tester.pumpWidget(buildTestApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('التأملات والخواطر'), findsOneWidget);
+    expect(find.text('التأملات'), findsOneWidget);
     expect(find.byType(ReflectionQuickComposeCard), findsOneWidget);
     expect(find.text('مثبتة'), findsNWidgets(2));
     expect(find.text('أخرى'), findsOneWidget);
@@ -163,6 +167,9 @@ void main() {
           reflectionRepositoryProvider.overrideWithValue(repo),
         ],
         child: MaterialApp(
+          locale: const Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           theme: AppTheme.lightTheme,
           home: const ReflectionEditorScreen(),
         ),

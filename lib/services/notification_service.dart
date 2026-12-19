@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:al_ribat/core/errors/error_reporter.dart';
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -92,14 +93,13 @@ class NotificationService {
 
     await _plugin.show(
       _modelDownloadNotificationId,
-      'جارٍ تنزيل $modelName ($pct%)',
-      '$recMb / $totMb ميجابايت · $speedMb ميجابايت/ث',
+      ActiveL10n.current.notifAiDlTitle(modelName, pct),
+      ActiveL10n.current.notifAiDlBody(recMb, totMb, speedMb),
       NotificationDetails(
         android: AndroidNotificationDetails(
           _modelDownloadChannelId,
-          'تنزيل نماذج RibatAI',
-          channelDescription:
-              'متابعة تقدم تنزيل نماذج الذكاء الاصطناعي المحلية.',
+          ActiveL10n.current.notifAiDlChannel,
+          channelDescription: ActiveL10n.current.notifAiDlChannelDesc,
           importance: Importance.low,
           priority: Priority.low,
           onlyAlertOnce: true,
@@ -131,17 +131,17 @@ class NotificationService {
     final recMb = (receivedBytes / (1024 * 1024)).toStringAsFixed(1);
     await _plugin.show(
       _modelDownloadNotificationId,
-      'توقف تنزيل $modelName ($pct%)',
-      'تم حفظ $recMb ميجابايت · افتح التطبيق للإكمال من حيث توقفت',
-      const NotificationDetails(
+      ActiveL10n.current.notifAiDlPausedTitle(modelName, pct),
+      ActiveL10n.current.notifAiDlPausedBody(recMb),
+      NotificationDetails(
         android: AndroidNotificationDetails(
           _modelDownloadChannelId,
-          'تنزيل نماذج RibatAI',
+          ActiveL10n.current.notifAiDlChannel,
           importance: Importance.defaultImportance,
           priority: Priority.defaultPriority,
           onlyAlertOnce: true,
         ),
-        iOS: DarwinNotificationDetails(presentAlert: true),
+        iOS: const DarwinNotificationDetails(presentAlert: true),
       ),
     );
   }
@@ -151,16 +151,17 @@ class NotificationService {
     await _ready;
     await _plugin.show(
       _modelDownloadNotificationId,
-      'اكتمل تنزيل $modelName',
-      'النموذج جاهز الآن للعمل بدون إنترنت.',
-      const NotificationDetails(
+      ActiveL10n.current.notifAiDlDoneTitle(modelName),
+      ActiveL10n.current.notifAiDlDoneBody,
+      NotificationDetails(
         android: AndroidNotificationDetails(
           _modelDownloadChannelId,
-          'تنزيل نماذج RibatAI',
+          ActiveL10n.current.notifAiDlChannel,
           importance: Importance.defaultImportance,
           priority: Priority.defaultPriority,
         ),
-        iOS: DarwinNotificationDetails(presentAlert: true, presentSound: true),
+        iOS: const DarwinNotificationDetails(
+            presentAlert: true, presentSound: true),
       ),
     );
   }
@@ -183,14 +184,14 @@ class NotificationService {
       title,
       body,
       scheduled,
-      const NotificationDetails(
+      NotificationDetails(
         android: AndroidNotificationDetails(
           'ai_proactive_channel',
-          'تنبيهات RibatAI الذكية',
+          ActiveL10n.current.notifAiAlertsChannel,
           importance: Importance.defaultImportance,
           priority: Priority.defaultPriority,
         ),
-        iOS: DarwinNotificationDetails(
+        iOS: const DarwinNotificationDetails(
           presentAlert: true,
           presentBadge: true,
           presentSound: true,
@@ -229,30 +230,30 @@ Future<void> _initializeNotifications(NotificationService service) async {
         AndroidFlutterLocalNotificationsPlugin>();
     if (androidPlugin != null) {
       await androidPlugin.createNotificationChannel(
-        const AndroidNotificationChannel(
+        AndroidNotificationChannel(
           NotificationService._activityChannelId,
-          'تذكيرات الأنشطة والعادات',
-          description: 'تنبيهات لمواعيد أداء المهام والعادات والأنشطة.',
+          ActiveL10n.current.notifActsChannel,
+          description: ActiveL10n.current.notifActsChannelDesc,
           importance: Importance.max,
           playSound: true,
           enableVibration: true,
         ),
       );
       await androidPlugin.createNotificationChannel(
-        const AndroidNotificationChannel(
+        AndroidNotificationChannel(
           NotificationService._prayerChannelId,
-          'تنبيهات اقتراب الصلاة',
-          description: 'تذكيرات بهدوء قبل دخول وقت الصلاة للاستعداد.',
+          ActiveL10n.current.notifPrePrayerChannel,
+          description: ActiveL10n.current.notifPrePrayerChannelDesc,
           importance: Importance.high,
           playSound: true,
           enableVibration: true,
         ),
       );
       await androidPlugin.createNotificationChannel(
-        const AndroidNotificationChannel(
+        AndroidNotificationChannel(
           NotificationService._phaseChannelId,
-          'مراحل اليوم وأوقات الصلاة',
-          description: 'رسائل تحفيزية بعد الصلاة لتحديد أهداف المرحلة.',
+          ActiveL10n.current.notifPostPrayerChannel,
+          description: ActiveL10n.current.notifPostPrayerChannelDesc,
           importance: Importance.defaultImportance,
         ),
       );
@@ -433,21 +434,21 @@ Future<void> _schedulePrayerLead(
     await _zonedScheduleWithFallback(
       service: service,
       id: i + 1,
-      title: 'اقترب وقت ${p.phase.arabicName}',
+      title: ActiveL10n.current.notifPrePrayerTitle(p.phase.arabicName),
       body: settings.focusModeEnabled
-          ? 'وضع الهدوء مفعل. أنهِ ما لديك واستعد للصلاة.'
-          : 'استعد بهدوء للصلاة القادمة',
+          ? ActiveL10n.current.notifPrePrayerQuietBody
+          : ActiveL10n.current.notifPrePrayerReadyBody,
       when: tz.TZDateTime.from(scheduled, tz.local),
-      details: const NotificationDetails(
+      details: NotificationDetails(
         android: AndroidNotificationDetails(
           NotificationService._prayerChannelId,
-          'تنبيهات اقتراب الصلاة',
+          ActiveL10n.current.notifPrePrayerChannel,
           importance: Importance.high,
           priority: Priority.high,
           playSound: true,
           enableVibration: true,
         ),
-        iOS: DarwinNotificationDetails(
+        iOS: const DarwinNotificationDetails(
           presentAlert: true,
           presentBadge: true,
           presentSound: true,
@@ -470,17 +471,17 @@ Future<void> _schedulePhasePrompt(
     await _zonedScheduleWithFallback(
       service: service,
       id: 100 + i,
-      title: 'بدأت مرحلة ${p.phase.arabicName}',
-      body: 'ما المهمة أو النشاط الذي تريد إنجازه الآن؟',
+      title: ActiveL10n.current.notifPostPrayerTitle(p.phase.arabicName),
+      body: ActiveL10n.current.notifPostPrayerBody,
       when: tz.TZDateTime.from(afterPrayerPrompt, tz.local),
-      details: const NotificationDetails(
+      details: NotificationDetails(
         android: AndroidNotificationDetails(
           NotificationService._phaseChannelId,
-          'مراحل اليوم وأوقات الصلاة',
+          ActiveL10n.current.notifPostPrayerChannel,
           importance: Importance.defaultImportance,
           priority: Priority.defaultPriority,
         ),
-        iOS: DarwinNotificationDetails(
+        iOS: const DarwinNotificationDetails(
           presentAlert: true,
           presentBadge: true,
           presentSound: false,
@@ -520,16 +521,16 @@ Future<void> _scheduleActivityNotifications(
     final bodyText =
         '${act.description?.trim().isNotEmpty == true ? '${act.description} — ' : ''}$quote';
 
-    const activityDetails = NotificationDetails(
+    final activityDetails = NotificationDetails(
       android: AndroidNotificationDetails(
         NotificationService._activityChannelId,
-        'تذكيرات الأنشطة والعادات',
+        ActiveL10n.current.notifActsChannel,
         importance: Importance.max,
         priority: Priority.high,
         playSound: true,
         enableVibration: true,
       ),
-      iOS: DarwinNotificationDetails(
+      iOS: const DarwinNotificationDetails(
         presentAlert: true,
         presentBadge: true,
         presentSound: true,
@@ -630,7 +631,7 @@ Future<int> _scheduleWeeklyActivity(
       await _zonedScheduleWithFallback(
         service: service,
         id: nid,
-        title: 'موعد نشاطك: ${act.title}',
+        title: ActiveL10n.current.notifActivityDueTitle(act.title),
         body: bodyText,
         when: when,
         details: activityDetails,
@@ -677,7 +678,7 @@ Future<int> _scheduleDailyActivity(
     await _zonedScheduleWithFallback(
       service: service,
       id: nid,
-      title: 'موعد نشاطك: ${act.title}',
+      title: ActiveL10n.current.notifActivityDueTitle(act.title),
       body: bodyText,
       when: when,
       details: activityDetails,
@@ -718,7 +719,7 @@ Future<int> _scheduleOnceActivity(
       await _zonedScheduleWithFallback(
         service: service,
         id: nid,
-        title: 'موعد نشاطك: ${act.title}',
+        title: ActiveL10n.current.notifActivityDueTitle(act.title),
         body: bodyText,
         when: when,
         details: activityDetails,
@@ -792,7 +793,7 @@ Future<int> _scheduleMonthlyActivity(
       await _zonedScheduleWithFallback(
         service: service,
         id: nid,
-        title: 'موعد نشاطك: ${act.title}',
+        title: ActiveL10n.current.notifActivityDueTitle(act.title),
         body: bodyText,
         when: when,
         details: activityDetails,
@@ -815,18 +816,18 @@ Future<void> _showFocusSessionComplete(
   await service._ready;
   await service._plugin.show(
     NotificationService._focusCompleteNotificationId,
-    'انتهت جلسة التركيز',
+    ActiveL10n.current.notifFocusEndedTitle,
     '$sessionTitle\n$body',
-    const NotificationDetails(
+    NotificationDetails(
       android: AndroidNotificationDetails(
         NotificationService._focusChannelId,
-        'انتهاء جلسة التركيز',
+        ActiveL10n.current.notifFocusEndedChannel,
         importance: Importance.max,
         priority: Priority.high,
         playSound: true,
         enableVibration: true,
       ),
-      iOS: DarwinNotificationDetails(
+      iOS: const DarwinNotificationDetails(
         presentAlert: true,
         presentBadge: true,
         presentSound: true,

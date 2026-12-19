@@ -118,11 +118,11 @@ class GroqClient {
     } on AppFailure {
       rethrow;
     } on SocketException {
-      throw const UnknownFailure(
+      throw UnknownFailure(
         fallback: 'لا يوجد اتصال بالإنترنت. تحقق من الشبكة ثم أعد المحاولة.',
       );
     } on TimeoutException {
-      throw const UnknownFailure(
+      throw UnknownFailure(
         fallback: 'انتهت مهلة الاتصال بخدمة Groq. حاول مجدداً.',
       );
     } catch (e) {

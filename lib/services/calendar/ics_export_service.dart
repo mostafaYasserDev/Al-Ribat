@@ -1,3 +1,4 @@
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
@@ -45,8 +46,8 @@ abstract final class IcsExportService {
       events.add(
         CalendarEventSpec(
           uid: 'alribat-prayer-${_dateKey(p.time)}-${p.phase.name}@alribat.app',
-          summary: 'صلاة ${p.phase.arabicName}',
-          description: 'وقت صلاة ${p.phase.arabicName} — تطبيق الرباط',
+          summary: ActiveL10n.current.icsPrayerSummary(p.phase.arabicName),
+          description: ActiveL10n.current.icsPrayerDesc(p.phase.arabicName),
           start: p.time,
           end: p.time.add(slotDuration),
         ),
@@ -65,7 +66,7 @@ abstract final class IcsExportService {
         CalendarEventSpec(
           uid: 'alribat-act-${_dateKey(targetDate)}-${act.id}@alribat.app',
           summary: act.title,
-          description: act.description ?? 'نشاط مجدول — تطبيق الرباط',
+          description: act.description ?? ActiveL10n.current.icsActivityDesc,
           start: start,
           end: start.add(const Duration(minutes: 30)),
         ),
@@ -149,12 +150,13 @@ abstract final class IcsExportService {
       final dir = await getTemporaryDirectory();
       final path = '${dir.path}/$fileName';
       await File(path).writeAsString(ics, flush: true);
-      await Share.shareXFiles([XFile(path)], subject: 'جدول الرباط (.ics)');
+      await Share.shareXFiles([XFile(path)],
+          subject: ActiveL10n.current.icsShareSubject);
       return true;
     }
 
     final dest = await FilePicker.platform.saveFile(
-      dialogTitle: 'تصدير جدول اليوم (.ics)',
+      dialogTitle: ActiveL10n.current.icsSaveTitle,
       fileName: fileName,
       type: FileType.custom,
       allowedExtensions: const ['ics'],

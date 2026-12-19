@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'activity_action_tile.dart';
 
@@ -60,6 +61,7 @@ class IndependentActivitiesCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final light = Theme.of(context).brightness == Brightness.light;
     final cardGradient = light
         ? const [Color(0xFF80CBC4), Color(0xFF4DB6AC)]
@@ -83,7 +85,7 @@ class IndependentActivitiesCard extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: Text('أنشطة حرة (اليوم)', style: titleMed),
+                    child: Text(l10n.actFreeTasksTitle, style: titleMed),
                   ),
                   Icon(
                     Icons.dashboard_customize,
@@ -92,10 +94,10 @@ class IndependentActivitiesCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 6),
-              Text('أنشطة غير مرتبطة بوقت صلاة محدد', style: bodySmall),
+              Text(l10n.actFreeTasksCount(activities.length), style: bodySmall),
               const SizedBox(height: 10),
               if (activities.isEmpty)
-                Text('لا توجد أنشطة حرة لهذا اليوم', style: bodySmall)
+                Text(l10n.actFreeTasksEmpty, style: bodySmall)
               else
                 ReorderableListView.builder(
                   shrinkWrap: true,

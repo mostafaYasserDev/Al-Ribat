@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../settings/presentation/widgets/settings_ui_components.dart';
 import '../../application/ai_providers.dart';
 import '../../domain/ai_message.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../domain/ai_tool_call.dart';
 
 class AiChatBubble extends StatelessWidget {
@@ -20,6 +21,7 @@ class AiChatBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final isUser = message.role == AiRole.user;
@@ -52,7 +54,7 @@ class AiChatBubble extends StatelessWidget {
         ),
         child: message.content.isEmpty && isStreaming
             ? Text(
-                'يكتب…',
+                l10n.aiTyping,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: colorScheme.onSurface.withValues(alpha: 0.5),
                 ),
@@ -113,9 +115,9 @@ class AiChatBubble extends StatelessWidget {
                                   ClipboardData(text: message.content),
                                 );
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('تم نسخ الرد'),
-                                    duration: Duration(seconds: 1),
+                                  SnackBar(
+                                    content: Text(l10n.aiReplyCopied),
+                                    duration: const Duration(seconds: 1),
                                   ),
                                 );
                               },
@@ -135,7 +137,7 @@ class AiChatBubble extends StatelessWidget {
                                     ),
                                     const SizedBox(width: 4),
                                     Text(
-                                      'نسخ',
+                                      l10n.aiCopyBtn,
                                       style: TextStyle(
                                         fontSize: 11,
                                         fontWeight: FontWeight.w600,
@@ -169,6 +171,7 @@ class ToolActionCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final call = action.call;
@@ -177,32 +180,32 @@ class ToolActionCard extends ConsumerWidget {
       AddActivityToolCall() => (
           Icons.add_task_rounded,
           const Color(0xFF34C759),
-          'إضافة نشاط: ${call.title}',
+          l10n.aiToolAddActivity(call.title),
           call.projectName != null
-              ? 'ضمن مشروع: ${call.projectName}'
-              : 'مقترح من المساعد',
+              ? l10n.aiToolInProject(call.projectName!)
+              : l10n.aiToolSuggestedByAi,
         ),
       EditActivityToolCall() => (
           Icons.edit_calendar_rounded,
           const Color(0xFF007AFF),
-          'تعديل نشاط: ${call.targetTitle}',
+          l10n.aiToolEditActivity(call.targetTitle),
           call.newTitle != null
-              ? 'الاسم الجديد: ${call.newTitle}'
-              : 'تحديث التوقيت أو التكرار',
+              ? l10n.aiToolNewName(call.newTitle!)
+              : l10n.aiToolUpdateSchedule,
         ),
       DeleteActivityToolCall() => (
           Icons.delete_outline_rounded,
           const Color(0xFFFF3B30),
-          'حذف نشاط: ${call.targetTitle}',
-          'يتطلب تأكيدك قبل الحذف النهائي',
+          l10n.aiToolDeleteActivity(call.targetTitle),
+          l10n.aiToolDeleteRequiresConfirm,
         ),
       CreateProjectToolCall() => (
           Icons.create_new_folder_rounded,
           const Color(0xFFFF9500),
-          'إنشاء مشروع: ${call.name}',
+          l10n.aiToolCreateProject(call.name),
           call.tasks.isEmpty
-              ? (call.description ?? 'مشروع جديد')
-              : 'يتضمن ${call.tasks.length} مهام',
+              ? (call.description ?? l10n.aiToolNewProject)
+              : l10n.aiToolIncludesTasks(call.tasks.length),
         ),
     };
 
@@ -259,10 +262,10 @@ class ToolActionCard extends ConsumerWidget {
                           color: colorScheme.onSurface.withValues(alpha: 0.08),
                           borderRadius: BorderRadius.circular(11),
                         ),
-                        child: const Center(
+                        child: Center(
                           child: Text(
-                            'تجاهل',
-                            style: TextStyle(
+                            l10n.aiToolIgnore,
+                            style: const TextStyle(
                               fontSize: 12.5,
                               fontWeight: FontWeight.w700,
                             ),
@@ -287,10 +290,10 @@ class ToolActionCard extends ConsumerWidget {
                           color: color,
                           borderRadius: BorderRadius.circular(11),
                         ),
-                        child: const Center(
+                        child: Center(
                           child: Text(
-                            'تأكيد وإضافة',
-                            style: TextStyle(
+                            l10n.aiToolConfirmAndAdd,
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 12.5,
                               fontWeight: FontWeight.w800,
@@ -307,7 +310,7 @@ class ToolActionCard extends ConsumerWidget {
                   Icon(Icons.check_circle_rounded, size: 16, color: color),
                   const SizedBox(width: 6),
                   Text(
-                    'تم التنفيذ والإضافة بنجاح',
+                    l10n.aiToolExecuted,
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -317,7 +320,7 @@ class ToolActionCard extends ConsumerWidget {
                 ],
               ),
             ToolActionStatus.dismissed => Text(
-                'تم تجاهل الاقتراح',
+                l10n.aiToolDismissed,
                 style: TextStyle(
                   fontSize: 12,
                   color: colorScheme.onSurface.withValues(alpha: 0.5),

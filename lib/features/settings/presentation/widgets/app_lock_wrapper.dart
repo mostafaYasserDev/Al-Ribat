@@ -10,6 +10,7 @@ import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/core/security/app_security.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/features/settings/presentation/widgets/settings_ui_components.dart';
 
 class AppLockWrapper extends ConsumerStatefulWidget {
@@ -180,8 +181,9 @@ mixin _AppLockWrapperAuth on _AppLockWrapperAuthBase {
     if (_isAuthenticating) return;
     _isAuthenticating = true;
     try {
+      final l10n = AppLocalizations.of(context);
       final authenticated = await auth.authenticate(
-        localizedReason: 'قم بالتحقق لفتح تطبيق الرباط',
+        localizedReason: l10n.appLockReason,
         biometricOnly: true,
         persistAcrossBackgrounding: true,
       );
@@ -247,7 +249,7 @@ mixin _AppLockWrapperAuth on _AppLockWrapperAuthBase {
       } else {
         setState(() {
           _pinInput = '';
-          _errorText = 'رمز المرور غير صحيح';
+          _errorText = AppLocalizations.of(context).appLockWrongPin;
         });
       }
     }
@@ -258,7 +260,8 @@ mixin _AppLockWrapperAuth on _AppLockWrapperAuthBase {
     setState(() {
       _pinInput = '';
       _cooldownSeconds = seconds;
-      _errorText = 'محاولات كثيرة، انتظر $_cooldownSeconds ثانية';
+      _errorText =
+          AppLocalizations.of(context).appLockTooMany(_cooldownSeconds);
     });
     _cooldownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (!mounted) {
@@ -272,7 +275,8 @@ mixin _AppLockWrapperAuth on _AppLockWrapperAuthBase {
           timer.cancel();
           _errorText = null;
         } else {
-          _errorText = 'محاولات كثيرة، انتظر $_cooldownSeconds ثانية';
+          _errorText =
+              AppLocalizations.of(context).appLockTooMany(_cooldownSeconds);
         }
       });
     });
@@ -308,6 +312,7 @@ mixin _AppLockWrapperAuth on _AppLockWrapperAuthBase {
 
 extension _AppLockWrapperView on _AppLockWrapperState {
   Widget _buildLockedScreen(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final settings =
@@ -380,7 +385,7 @@ extension _AppLockWrapperView on _AppLockWrapperState {
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          'تطبيق الرباط',
+                          l10n.appLockAppName,
                           style: theme.textTheme.titleLarge?.copyWith(
                             fontWeight: FontWeight.w800,
                             letterSpacing: 0.2,
@@ -388,7 +393,7 @@ extension _AppLockWrapperView on _AppLockWrapperState {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'أدخل رمز المرور للمتابعة',
+                          l10n.appLockEnterPin,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: theme.colorScheme.onSurface
                                 .withValues(alpha: 0.6),

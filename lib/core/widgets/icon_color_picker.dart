@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/core/theme/app_icons.dart';
 
 /// Shared Telegram x Apple color & inline searchable icon selector used by both
@@ -50,6 +51,7 @@ class _IconColorPickerWidgetState extends State<IconColorPickerWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
     final activeColor = AppIcons.parseColor(widget.selectedColor) ??
         widget.fallbackColor ??
@@ -142,8 +144,8 @@ class _IconColorPickerWidgetState extends State<IconColorPickerWidget> {
                   style: const TextStyle(fontSize: 12.5),
                   decoration: InputDecoration(
                     hintText: selectedEntry != null
-                        ? 'ابحث (الحالية: ${selectedEntry.labelAr})…'
-                        : 'ابحث عن أيقونة بالاسم…',
+                        ? l10n.iconSearchCurrent(selectedEntry.labelAr)
+                        : l10n.iconSearchHint,
                     hintStyle: TextStyle(
                       fontSize: 12,
                       color: colorScheme.onSurface.withValues(alpha: 0.36),
@@ -203,7 +205,9 @@ class _IconColorPickerWidgetState extends State<IconColorPickerWidget> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
-                    cat.isEmpty ? 'الكل' : cat,
+                    cat.isEmpty
+                        ? l10n.reflectionHistoryFilterAll
+                        : _localizedCategory(l10n, cat),
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
@@ -225,7 +229,7 @@ class _IconColorPickerWidgetState extends State<IconColorPickerWidget> {
             padding: const EdgeInsets.symmetric(vertical: 16),
             child: Center(
               child: Text(
-                'لا توجد أيقونة مطابقة',
+                l10n.iconNoMatch,
                 style: TextStyle(
                   fontSize: 12,
                   color: colorScheme.onSurface.withValues(alpha: 0.5),
@@ -292,4 +296,12 @@ class _IconColorPickerWidgetState extends State<IconColorPickerWidget> {
       ],
     );
   }
+
+  String _localizedCategory(AppLocalizations l10n, String raw) => switch (raw) {
+        'العبادات' => l10n.iconCatWorship,
+        'العلم والعمل' => l10n.iconCatWork,
+        'الصحة والرياضة' => l10n.iconCatHealth,
+        'الحياة والعادات' => l10n.iconCatLife,
+        _ => raw,
+      };
 }

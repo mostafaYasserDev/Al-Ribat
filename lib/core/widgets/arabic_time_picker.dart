@@ -1,3 +1,4 @@
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -17,17 +18,18 @@ String formatArabicTime(TimeOfDay time, {bool showPeriodWord = false}) {
 Future<TimeOfDay?> showArabicTimePicker(
   BuildContext context, {
   required TimeOfDay initialTime,
-  String title = 'تحديد الوقت',
+  String? title,
 }) {
+  final l10n = AppLocalizations.of(context);
   return showGeneralDialog<TimeOfDay>(
     context: context,
     barrierDismissible: true,
-    barrierLabel: 'إغلاق',
+    barrierLabel: l10n.actionClose,
     barrierColor: Colors.black.withValues(alpha: 0.42),
     transitionDuration: const Duration(milliseconds: 220),
     pageBuilder: (ctx, _, __) => _ArabicTimePickerDialog(
       initialTime: initialTime,
-      title: title,
+      title: title ?? l10n.timePickerTitle,
     ),
     transitionBuilder: (_, anim, __, child) {
       final curved = CurvedAnimation(
@@ -112,6 +114,7 @@ class _ArabicTimePickerDialogState extends State<_ArabicTimePickerDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
@@ -123,7 +126,7 @@ class _ArabicTimePickerDialogState extends State<_ArabicTimePickerDialog> {
     final selectedTime = _currentTimeOfDay;
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Center(
         child: Padding(
           padding: const EdgeInsets.all(20),
@@ -195,7 +198,7 @@ class _ArabicTimePickerDialogState extends State<_ArabicTimePickerDialog> {
                       child: Row(
                         children: [
                           _PeriodTab(
-                            label: 'صباحاً (ص)',
+                            label: l10n.timeAmBtn,
                             selected: !_isPm,
                             activeBg: cardBg,
                             activeColor: colorScheme.primary,
@@ -205,7 +208,7 @@ class _ArabicTimePickerDialogState extends State<_ArabicTimePickerDialog> {
                             },
                           ),
                           _PeriodTab(
-                            label: 'مساءً (م)',
+                            label: l10n.timePmBtn,
                             selected: _isPm,
                             activeBg: cardBg,
                             activeColor: colorScheme.primary,
@@ -291,7 +294,7 @@ class _ArabicTimePickerDialogState extends State<_ArabicTimePickerDialog> {
                         Expanded(
                           child: TextButton(
                             onPressed: () => Navigator.pop(context),
-                            child: const Text('إلغاء'),
+                            child: Text(l10n.actionCancel),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -308,9 +311,10 @@ class _ArabicTimePickerDialogState extends State<_ArabicTimePickerDialog> {
                                 borderRadius: BorderRadius.circular(14),
                               ),
                             ),
-                            child: const Text(
-                              'تأكيد الوقت',
-                              style: TextStyle(fontWeight: FontWeight.w700),
+                            child: Text(
+                              l10n.timeConfirmBtn,
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.w700),
                             ),
                           ),
                         ),

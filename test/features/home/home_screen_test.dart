@@ -1,3 +1,4 @@
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'dart:io';
 
 import 'package:al_ribat/application/providers.dart';
@@ -105,6 +106,9 @@ void main() {
         }),
       ],
       child: MaterialApp(
+        locale: const Locale('ar'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: AppTheme.lightTheme,
         home: const HomeScreen(),
       ),

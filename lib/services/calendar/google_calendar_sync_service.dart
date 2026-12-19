@@ -1,3 +1,4 @@
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'dart:convert';
 
 import 'package:hive_flutter/hive_flutter.dart';
@@ -14,7 +15,7 @@ import 'ics_export_service.dart';
 /// Google Calendar (`الرباط — أوقات الصلاة`) using incremental OAuth scopes.
 abstract final class GoogleCalendarSyncService {
   static const _scope = 'https://www.googleapis.com/auth/calendar';
-  static const _calendarTitle = 'الرباط — أوقات الصلاة';
+  static String get _calendarTitle => ActiveL10n.current.gcalTitle;
   static const _calendarIdKey = 'google_calendar_id';
   static const _syncMapKey = 'google_calendar_sync_map';
 
@@ -67,20 +68,20 @@ abstract final class GoogleCalendarSyncService {
       bodyBytes: utf8.encode(
         jsonEncode({
           'summary': _calendarTitle,
-          'description': 'أوقات الصلاة والأنشطة المجدولة من تطبيق الرباط',
+          'description': ActiveL10n.current.gcalDesc,
           'timeZone': tz.local.name,
         }),
       ),
     );
     if (createResp.statusCode < 200 || createResp.statusCode >= 300) {
       throw Exception(
-        'تعذر إنشاء تقويم الرباط في Google (${createResp.statusCode}).',
+        ActiveL10n.current.gcalCreateFailed(createResp.statusCode),
       );
     }
     final created = jsonDecode(createResp.body) as Map<String, dynamic>;
     final newId = created['id']?.toString() ?? '';
     if (newId.isEmpty) {
-      throw Exception('لم يُعد Google معرف التقويم الجديد.');
+      throw Exception(ActiveL10n.current.gcalMissingId);
     }
     await box?.put(_calendarIdKey, newId);
     return newId;
@@ -190,8 +191,8 @@ abstract final class GoogleCalendarSyncService {
 
     await box?.put(_syncMapKey, jsonEncode(syncMap));
     if (events.isNotEmpty && synced == 0) {
-      throw const ValidationFailure(
-        'تعذرت مزامنة أحداث اليوم مع تقويم Google. تحقق من الاتصال والصلاحيات.',
+      throw ValidationFailure(
+        ActiveL10n.current.gcalSyncFailed,
       );
     }
     return (syncedEvents: synced);

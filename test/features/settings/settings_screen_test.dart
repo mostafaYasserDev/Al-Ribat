@@ -1,3 +1,4 @@
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'dart:io';
 
 import 'package:al_ribat/application/providers.dart';
@@ -48,6 +49,9 @@ void main() {
           final settings =
               ref.watch(settingsProvider).valueOrNull ?? AppSettings.defaults;
           return MaterialApp(
+            locale: const Locale('ar'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.darkTheme,
             themeMode: settings.themeMode == AppThemeMode.dark
@@ -69,12 +73,12 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('الإعدادات'), findsOneWidget);
-    expect(find.text('المظهر والواجهة'), findsOneWidget);
-    expect(find.text('الموقع وطريقة الحساب'), findsOneWidget);
-    expect(find.text('الإشعارات ومواقيت التركيز'), findsOneWidget);
-    expect(find.text('المزامنة والنسخ الاحتياطي'), findsOneWidget);
-    expect(find.text('قفل التطبيق برمز مرور'), findsOneWidget);
-    expect(find.text('عن تطبيق الرباط'), findsOneWidget);
+    expect(find.text('التخصيص والمظهر'), findsOneWidget);
+    expect(find.text('الصلاة والموقع'), findsOneWidget);
+    expect(find.text('الإشعارات والتركيز'), findsOneWidget);
+    expect(find.text('المزامنة والنسخ'), findsOneWidget);
+    expect(find.text('قفل التطبيق'), findsOneWidget);
+    expect(find.text('عن التطبيق'), findsOneWidget);
     expect(find.byType(AnimatedSegmentedControl<AppThemeMode>), findsOneWidget);
 
     await tester.tap(find.text('داكن'));
@@ -93,7 +97,7 @@ void main() {
     await tester.pumpWidget(buildTestApp());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('الموقع وطريقة الحساب'));
+    await tester.tap(find.text('الصلاة والموقع'));
     await tester.pumpAndSettle();
 
     expect(find.byType(PrayerLocationSettingsPage), findsOneWidget);
@@ -121,7 +125,9 @@ void main() {
     await tester.pumpWidget(buildTestApp());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('الإشعارات ومواقيت التركيز'));
+    await tester.ensureVisible(find.text('الإشعارات والتركيز'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('الإشعارات والتركيز'));
     await tester.pumpAndSettle();
 
     expect(find.byType(NotificationsTimingSettingsPage), findsOneWidget);

@@ -14,6 +14,7 @@ import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/prayer/domain/location_prayer_defaults.dart';
 import 'package:al_ribat/features/prayer/presentation/widgets/manual_location_dialog.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/features/settings/presentation/widgets/settings_ui_components.dart';
 
 Future<void> showLocationModeDialog(BuildContext context, WidgetRef ref) async {
@@ -76,11 +77,12 @@ class _OnboardingLocationCardState extends State<_OnboardingLocationCard> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 360),
@@ -114,7 +116,7 @@ class _OnboardingLocationCardState extends State<_OnboardingLocationCard> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'مرحباً بك في الرباط',
+                    l10n.welcomeTitle,
                     style: theme.textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w800,
                     ),
@@ -122,7 +124,7 @@ class _OnboardingLocationCardState extends State<_OnboardingLocationCard> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'لضبط مواقيت الصلاة بدقة حسب مدينتك، اختر الطريقة التي تفضلها لتحديد موقعك:',
+                    l10n.welcomeLocBody,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: colorScheme.onSurface.withValues(alpha: 0.68),
                       height: 1.5,
@@ -178,7 +180,7 @@ class _OnboardingLocationCardState extends State<_OnboardingLocationCard> {
                           const SizedBox(width: 8),
                           Flexible(
                             child: Text(
-                              'تحديد الموقع تلقائياً',
+                              l10n.welcomeLocAuto,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 color: colorScheme.onPrimary,
@@ -216,7 +218,7 @@ class _OnboardingLocationCardState extends State<_OnboardingLocationCard> {
                           const SizedBox(width: 8),
                           Flexible(
                             child: Text(
-                              'اختيار المدينة يدوياً',
+                              l10n.welcomeLocManual,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 color: colorScheme.onSurface,
@@ -239,6 +241,7 @@ class _OnboardingLocationCardState extends State<_OnboardingLocationCard> {
   }
 
   Future<void> _handleAutomatic(BuildContext ctx) async {
+    final l10n = AppLocalizations.of(ctx);
     HapticFeedback.lightImpact();
     setState(() {
       _errorMessage = null;
@@ -255,8 +258,7 @@ class _OnboardingLocationCardState extends State<_OnboardingLocationCard> {
           if (mounted) {
             setState(() {
               _busy = false;
-              _errorMessage =
-                  'خدمة الموقع (GPS) مغلقة في الجهاز. فعّلها أو اختر المدينة يدوياً.';
+              _errorMessage = l10n.welcomeGpsDisabled;
             });
           }
           return;
@@ -285,7 +287,7 @@ class _OnboardingLocationCardState extends State<_OnboardingLocationCard> {
       if (mounted) {
         setState(() {
           _busy = false;
-          _errorMessage = 'خدمة الموقع غير متاحة هنا، اختر المدينة يدوياً.';
+          _errorMessage = l10n.welcomeGpsUnavailable;
         });
       }
       return;
@@ -297,7 +299,7 @@ class _OnboardingLocationCardState extends State<_OnboardingLocationCard> {
       if (mounted) {
         setState(() {
           _busy = false;
-          _errorMessage = 'يلزم منح صلاحية الموقع لاختيار الوضع التلقائي.';
+          _errorMessage = l10n.welcomeGpsPermission;
         });
       }
       return;
@@ -335,7 +337,10 @@ class _OnboardingLocationCardState extends State<_OnboardingLocationCard> {
     await widget.box.put('location_pref_v1', '1');
     if (ctx.mounted) Navigator.pop(ctx);
     if (widget.parentContext.mounted) {
-      appSnack(widget.parentContext, 'تم ضبط الموقع يدوياً: ${picked.$2}');
+      appSnack(
+        widget.parentContext,
+        AppLocalizations.of(widget.parentContext).welcomeLocSetSnack(picked.$2),
+      );
     }
   }
 }

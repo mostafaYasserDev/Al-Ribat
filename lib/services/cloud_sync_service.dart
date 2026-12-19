@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:al_ribat/core/errors/app_failure.dart';
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -12,7 +13,8 @@ import 'google/google_drive_backup_service.dart';
 /// واجهة موحّدة لخدمات المزامنة السحابية (Google Drive appDataFolder أساساً،
 /// مع إبقاء Firestore كخيار قراءة احتياطي مؤقت للنسخ القديمة).
 class CloudSyncService {
-  static const notConfiguredMessage = 'خدمة Firebase غير مهيأة على هذا الجهاز.';
+  static String get notConfiguredMessage =>
+      ActiveL10n.current.syncFirebaseNotConfigured;
 
   static bool get isFirebaseAvailable => _firebaseAvailable();
   static FirebaseAuth? get _auth => _authInstance();
@@ -64,11 +66,11 @@ Future<void> _signOut() => GoogleAccountService.signOut();
 Future<User> _signedInUser() {
   final auth = _authInstance();
   if (auth == null) {
-    throw const ValidationFailure(CloudSyncService.notConfiguredMessage);
+    throw ValidationFailure(CloudSyncService.notConfiguredMessage);
   }
   final user = auth.currentUser;
   if (user == null) {
-    throw const ValidationFailure('يجب تسجيل الدخول أولاً لمزامنة البيانات.');
+    throw ValidationFailure(ActiveL10n.current.syncSignInRequired);
   }
   return Future.value(user);
 }
@@ -98,5 +100,5 @@ Future<void> _downloadBackup({
     }
   }
 
-  throw const ValidationFailure('لا توجد نسخة سحابية محفوظة لهذا الحساب.');
+  throw ValidationFailure(ActiveL10n.current.syncNoCloudBackup);
 }

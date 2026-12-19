@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'package:al_ribat/core/theme/app_icons.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
-import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
+import 'package:al_ribat/features/home/presentation/widgets/home_prayer_hero_card.dart';
 import 'anchored_popover.dart';
 
 /// Apple/Telegram anchored popover showing task summary and clean action rows.
@@ -48,23 +49,24 @@ class _TaskPopoverBody extends StatelessWidget {
   final VoidCallback onDelete;
   final VoidCallback onAddProgress;
 
-  String _repetitionLabel(ActivityRepetition rep) {
+  String _repetitionLabel(AppLocalizations l10n, ActivityRepetition rep) {
     switch (rep) {
       case ActivityRepetition.daily:
-        return 'يومي';
+        return l10n.triageScheduleDaily;
       case ActivityRepetition.weekly:
-        return 'أسبوعي';
+        return l10n.triageScheduleWeekly;
       case ActivityRepetition.monthly:
-        return 'شهري';
+        return l10n.triageScheduleMonthly;
       case ActivityRepetition.once:
-        return 'مرة واحدة';
+        return l10n.actRepeatOnce;
       case ActivityRepetition.open:
-        return 'مفتوحة (حتى الإتمام)';
+        return l10n.actRepeatOpenUntilDone;
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final dividerColor = colorScheme.onSurface.withValues(alpha: 0.08);
@@ -76,8 +78,9 @@ class _TaskPopoverBody extends StatelessWidget {
         AppIcons.parseColor(activity.colorHex) ?? colorScheme.primary;
 
     final metaParts = <String>[
-      _repetitionLabel(activity.repetition),
-      if (activity.linkedPrayer != null) activity.linkedPrayer!.arabicName,
+      _repetitionLabel(l10n, activity.repetition),
+      if (activity.linkedPrayer != null)
+        localizedPrayerName(l10n, activity.linkedPrayer!),
       if (activity.isMeasurable && activity.targetGoal != null)
         '${activity.getProgressOn(dateStr).toInt()}/${activity.targetGoal!.toInt()} ${activity.goalUnit ?? ""}',
     ];
@@ -152,7 +155,7 @@ class _TaskPopoverBody extends StatelessWidget {
           icon:
               isDone ? Icons.undo_rounded : Icons.check_circle_outline_rounded,
           color: isDone ? const Color(0xFFFF9500) : const Color(0xFF34C759),
-          label: isDone ? 'التراجع عن الإنجاز' : 'تم الإنجاز',
+          label: isDone ? l10n.actDetailsUndoDone : l10n.projTaskDone,
           onTap: onToggleDone,
         ),
         if (activity.isMeasurable && activity.targetGoal != null) ...[
@@ -160,7 +163,7 @@ class _TaskPopoverBody extends StatelessWidget {
           PopoverActionRow(
             icon: Icons.add_chart_rounded,
             color: const Color(0xFF007AFF),
-            label: 'إضافة تقدم',
+            label: l10n.actDetailsLogProgress,
             onTap: onAddProgress,
           ),
         ],
@@ -168,14 +171,14 @@ class _TaskPopoverBody extends StatelessWidget {
         PopoverActionRow(
           icon: Icons.edit_outlined,
           color: const Color(0xFF007AFF),
-          label: 'تعديل المهمة',
+          label: l10n.projTaskEdit,
           onTap: onEdit,
         ),
         Divider(height: 0.6, thickness: 0.6, indent: 52, color: dividerColor),
         PopoverActionRow(
           icon: Icons.delete_outline_rounded,
           color: const Color(0xFFFF3B30),
-          label: 'حذف المهمة',
+          label: l10n.projTaskDelete,
           isDestructive: true,
           onTap: onDelete,
         ),

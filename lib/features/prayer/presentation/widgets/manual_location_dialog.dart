@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import '../../data/location_search_service.dart';
 
@@ -11,7 +12,7 @@ Future<(Location, String)?> showManualLocationPickerDialog(
   return showGeneralDialog<(Location, String)>(
     context: context,
     barrierDismissible: true,
-    barrierLabel: 'تحديد الموقع يدوياً',
+    barrierLabel: AppLocalizations.of(context).locManualTitle,
     barrierColor: Colors.black.withValues(alpha: 0.35),
     transitionDuration: const Duration(milliseconds: 240),
     pageBuilder: (ctx, _, __) => const _ManualLocationDialog(),
@@ -86,11 +87,11 @@ class _ManualLocationDialogState extends State<_ManualLocationDialog> {
   List<Widget> _buildResultTiles(BuildContext context) {
     if (_results.isEmpty) {
       if (!_searchedOnce || _loading) return const [];
-      return const [
-        SizedBox(height: 12),
+      return [
+        const SizedBox(height: 12),
         Text(
-          'لم يُعثر على نتائج مطابقة. جرّب كتابة اسم المدينة أو الدولة.',
-          style: TextStyle(fontSize: 12.5, color: Colors.orange),
+          AppLocalizations.of(context).locNoResults,
+          style: const TextStyle(fontSize: 12.5, color: Colors.orange),
         ),
       ];
     }
@@ -133,7 +134,7 @@ class _ManualLocationDialogState extends State<_ManualLocationDialog> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'مدن شائعة للاختيار السريع:',
+              AppLocalizations.of(context).locPopularCities,
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
                     color: Theme.of(context).colorScheme.primary,
                     fontWeight: FontWeight.bold,
@@ -164,14 +165,14 @@ class _ManualLocationDialogState extends State<_ManualLocationDialog> {
               child: Divider(),
             ),
             Text(
-              'أو ابحث عن أي مدينة أو حي:',
+              AppLocalizations.of(context).locOrSearchHint,
               style: Theme.of(context).textTheme.labelMedium,
             ),
             const SizedBox(height: 6),
             TextField(
               controller: _controller,
               decoration: InputDecoration(
-                hintText: 'مثال: أسيوط، مصر أو Paris',
+                hintText: AppLocalizations.of(context).locSearchExample,
                 suffixIcon: IconButton(
                   icon: _loading
                       ? const SizedBox(
@@ -194,13 +195,14 @@ class _ManualLocationDialogState extends State<_ManualLocationDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final cardColor =
         isDark ? const Color(0xFF162032) : theme.colorScheme.surface;
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Center(
         child: Padding(
           padding: EdgeInsets.fromLTRB(
@@ -231,7 +233,7 @@ class _ManualLocationDialogState extends State<_ManualLocationDialog> {
                       children: [
                         Expanded(
                           child: Text(
-                            'تحديد الموقع يدوياً',
+                            l10n.locManualTitle,
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w800,
                             ),
@@ -240,7 +242,7 @@ class _ManualLocationDialogState extends State<_ManualLocationDialog> {
                         IconButton(
                           onPressed: () => Navigator.pop(context),
                           icon: const Icon(Icons.close_rounded, size: 20),
-                          tooltip: 'إلغاء',
+                          tooltip: l10n.actionCancel,
                         ),
                       ],
                     ),

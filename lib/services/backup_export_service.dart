@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:al_ribat/core/errors/error_reporter.dart';
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'package:al_ribat/core/security/app_security.dart';
 import 'package:al_ribat/features/ai_assistant/data/ai_conversation_hive_repo.dart';
 import 'package:al_ribat/features/ai_assistant/domain/ai_chat_session.dart';
@@ -110,7 +111,7 @@ Future<bool> _exportBackupInteractive() async {
   try {
     final path = await AppSecurity.runExternalFlow(
       () => FilePicker.platform.saveFile(
-        dialogTitle: 'حفظ النسخة الاحتياطية',
+        dialogTitle: ActiveL10n.current.backupSaveDialog,
         fileName: name,
         type: FileType.custom,
         allowedExtensions: const ['json'],
@@ -134,7 +135,7 @@ Future<bool> _importBackupInteractive({
   BackupRestoreMode mode = BackupRestoreMode.replace,
 }) async {
   final picked = await FilePicker.platform.pickFiles(
-    dialogTitle: 'اختر ملف النسخة الاحتياطية',
+    dialogTitle: ActiveL10n.current.backupPickDialog,
     type: FileType.custom,
     allowedExtensions: const ['json'],
     withData: true,
@@ -149,7 +150,7 @@ Future<bool> _importBackupInteractive({
     raw = await File(path).readAsString();
   }
   if (raw == null || raw.trim().isEmpty) {
-    throw const FormatException('الملف فارغ أو غير قابل للقراءة.');
+    throw FormatException(ActiveL10n.current.backupEmptyFile);
   }
   await BackupExportService.restoreFromJsonString(raw, mode: mode);
   return true;
@@ -161,7 +162,7 @@ Future<void> _restoreBackupFromJson(
 }) async {
   final decoded = jsonDecode(raw);
   if (decoded is! Map<String, dynamic>) {
-    throw const FormatException('هيكلة الملف غير صحيحة.');
+    throw FormatException(ActiveL10n.current.backupInvalidSchema);
   }
   await _restoreBackupFromMap(decoded, mode: mode);
 }
@@ -172,19 +173,19 @@ Future<void> _restoreBackupFromMap(
 }) async {
   final v = decoded['version'];
   if (v != 1 && v != 2) {
-    throw const FormatException('إصدار النسخة غير مدعوم.');
+    throw FormatException(ActiveL10n.current.backupUnsupportedVersion);
   }
 
   final settingsRaw = decoded['settingsJson'];
   if (settingsRaw != null && settingsRaw is! String) {
-    throw const FormatException('settingsJson يجب أن يكون نصًا أو null.');
+    throw const FormatException('settingsJson must be a String or null.');
   }
 
   final projectMetaRaw = decoded['projectMeta'];
   final projectMeta = <String, String>{};
   if (projectMetaRaw != null) {
     if (projectMetaRaw is! Map) {
-      throw const FormatException('projectMeta يجب أن يكون كائنًا.');
+      throw const FormatException('projectMeta must be a JSON object.');
     }
     for (final entry in projectMetaRaw.entries) {
       if (entry.value is String) {
@@ -429,7 +430,7 @@ Map<String, String> _parseBackupV1Tasks(Map<String, dynamic> decoded) {
     final t = jsonDecode(tStr) as Map<String, dynamic>;
     final id = t['id']?.toString();
     if (id == null || id.isEmpty) {
-      throw const FormatException('عنصر النسخة الاحتياطية يفتقد حقل id.');
+      throw const FormatException('Backup item is missing required field: id.');
     }
     final act = {
       'id': id,
@@ -465,7 +466,7 @@ Map<String, String> _parseBackupV1Habits(Map<String, dynamic> decoded) {
     final h = jsonDecode(hStr) as Map<String, dynamic>;
     final id = h['id']?.toString();
     if (id == null || id.isEmpty) {
-      throw const FormatException('عنصر النسخة الاحتياطية يفتقد حقل id.');
+      throw const FormatException('Backup item is missing required field: id.');
     }
     final history = h['history'] as List<dynamic>?;
     final act = {
@@ -523,7 +524,7 @@ Map<String, String> _indexByEntityId(List<String> items) {
     final map = jsonDecode(jsonStr) as Map<String, dynamic>;
     final id = map['id']?.toString();
     if (id == null || id.isEmpty) {
-      throw const FormatException('عنصر النسخة الاحتياطية يفتقد حقل id.');
+      throw const FormatException('Backup item is missing required field: id.');
     }
     out[id] = jsonStr;
   }
@@ -532,7 +533,7 @@ Map<String, String> _indexByEntityId(List<String> items) {
 
 List<String> _asBackupStringList(Object? source, {required String key}) {
   if (source is! List) {
-    throw FormatException('$key يجب أن يكون قائمة.');
+    throw FormatException('$key must be a JSON list.');
   }
   final out = <String>[];
   for (final item in source) {
@@ -541,7 +542,7 @@ List<String> _asBackupStringList(Object? source, {required String key}) {
     } else if (item is Map || item is List) {
       out.add(jsonEncode(item));
     } else {
-      throw FormatException('$key يحتوي عنصرًا غير مدعوم.');
+      throw FormatException('$key contains an unsupported item.');
     }
   }
   return out;

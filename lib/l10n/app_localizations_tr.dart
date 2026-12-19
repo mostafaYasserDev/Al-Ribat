@@ -2875,4 +2875,744 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aiApproveAndShare => 'Onayla ve paylaş';
+
+  @override
+  String get aiTyping => 'Yazıyor…';
+
+  @override
+  String get aiReplyCopied => 'Yanıt kopyalandı';
+
+  @override
+  String get aiCopyBtn => 'Kopyala';
+
+  @override
+  String aiToolAddActivity(String title) {
+    return 'Etkinlik ekle: $title';
+  }
+
+  @override
+  String aiToolInProject(String name) {
+    return 'Proje içinde: $name';
+  }
+
+  @override
+  String get aiToolSuggestedByAi => 'Asistan önerisi';
+
+  @override
+  String aiToolEditActivity(String title) {
+    return 'Etkinliği düzenle: $title';
+  }
+
+  @override
+  String aiToolNewName(String name) {
+    return 'Yeni ad: $name';
+  }
+
+  @override
+  String get aiToolUpdateSchedule => 'Zaman veya tekrarı güncelle';
+
+  @override
+  String aiToolDeleteActivity(String title) {
+    return 'Etkinliği sil: $title';
+  }
+
+  @override
+  String get aiToolDeleteRequiresConfirm =>
+      'Kalıcı silmeden önce onayını gerektirir';
+
+  @override
+  String aiToolCreateProject(String name) {
+    return 'Proje oluştur: $name';
+  }
+
+  @override
+  String get aiToolNewProject => 'Yeni proje';
+
+  @override
+  String aiToolIncludesTasks(int count) {
+    return '$count görev içerir';
+  }
+
+  @override
+  String get aiToolIgnore => 'Yoksay';
+
+  @override
+  String get aiToolConfirmAndAdd => 'Onayla ve ekle';
+
+  @override
+  String get aiToolExecuted => 'Başarıyla uygulandı';
+
+  @override
+  String get aiToolDismissed => 'Öneri yoksayıldı';
+
+  @override
+  String aiDlResourceWarning(int sizeMb, String ramGb) {
+    return '⚠️ İndirmeden önce kaynak uyarısı:\n• Gereken depolama: $sizeMb MB\n• Önerilen RAM: $ramGb GB\n• Wi-Fi üzerinden indirilmesi önerilir';
+  }
+
+  @override
+  String aiDlProgressMb(String received, String total) {
+    return '$received / $total MB';
+  }
+
+  @override
+  String aiDlSpeedMb(String speed) {
+    return '$speed MB/sn';
+  }
+
+  @override
+  String get aiDlResumeLater => 'Sonra devam et';
+
+  @override
+  String get aiDlContinueBg => 'Arka planda devam et';
+
+  @override
+  String get aiDlStartBtn => 'İndirmeyi başlat';
+
+  @override
+  String get aiDlCompletedReady => 'İndirme tamamlandı ve kullanıma hazır';
+
+  @override
+  String aiDlPausedAtPct(int pct) {
+    return '%$pct düzeyinde duraklatıldı · Devam için dokun';
+  }
+
+  @override
+  String aiDlSpeedWithPct(int pct, String speed) {
+    return '%$pct · $speed MB/sn';
+  }
+
+  @override
+  String get aiDlResumeBtn => 'Devam';
+
+  @override
+  String get aiDlPauseBtn => 'Duraklat';
+
+  @override
+  String get aiProactiveDismissToday => 'Bugün gizle';
+
+  @override
+  String get aiProactiveDiscussCta => 'Çözüm için asistana danış';
+
+  @override
+  String get actDetailsRepeat => 'Tekrar';
+
+  @override
+  String get actDetailsLinkedPrayer => 'Bağlı namaz';
+
+  @override
+  String get actDetailsProject => 'Proje';
+
+  @override
+  String get actDetailsEdit => 'Düzenle';
+
+  @override
+  String get actDetailsUndoDone => 'Tamamlamayı geri al';
+
+  @override
+  String get actDetailsMarkDone => 'Bugün tamamlandı';
+
+  @override
+  String get actDetailsUndoSkip => 'Atlamayı geri al';
+
+  @override
+  String get actDetailsSkipToday => 'Bugünü atla';
+
+  @override
+  String actDetailsDailyGoal(int target, String unit) {
+    return 'Günlük hedef: $target $unit';
+  }
+
+  @override
+  String actDetailsAchieved(int current, String unit) {
+    return 'Gerçekleşen: $current $unit';
+  }
+
+  @override
+  String get actDetailsLogProgress => 'İlerleme kaydet';
+
+  @override
+  String get actRepeatOnce => 'Bir kez';
+
+  @override
+  String get actRepeatDaily => 'Her gün';
+
+  @override
+  String get actRepeatWeekly => 'Haftalık';
+
+  @override
+  String get actRepeatMonthly => 'Aylık';
+
+  @override
+  String get actRepeatOpenUntilDone => 'Açık (tamamlanana kadar)';
+
+  @override
+  String actProgressTitle(String title) {
+    return 'İlerleme ekle: $title';
+  }
+
+  @override
+  String actProgressCurrent(int current, int target, String unit) {
+    return 'Mevcut: $current / $target $unit';
+  }
+
+  @override
+  String actProgressAmountLabel(String unit) {
+    return 'Eklenecek miktar ($unit)';
+  }
+
+  @override
+  String get actProgressHintExample => 'örn. 10';
+
+  @override
+  String get actProgressSubmit => 'İlerlemeyi kaydet';
+
+  @override
+  String get addActCreateNewProject => 'Yeni proje oluştur';
+
+  @override
+  String get addActGeneralGroup => 'Genel (bölümsüz)';
+
+  @override
+  String get addActAddGroupHint => 'Yeni bölüm ekle…';
+
+  @override
+  String get addActGroupLabel => 'Bölüm';
+
+  @override
+  String get addActGeneralShort => 'Genel';
+
+  @override
+  String get addActFreeLabel => 'Serbest';
+
+  @override
+  String get addActRepeatOnceShort => 'Tek';
+
+  @override
+  String get addActSetExactTime => 'Saat belirle';
+
+  @override
+  String addActTimeAtChange(String time) {
+    return 'Saat $time  (değiştir)';
+  }
+
+  @override
+  String get addActUnitPage => 'sayfa';
+
+  @override
+  String get addActUnitMinute => 'dk';
+
+  @override
+  String get addActUnitTime => 'kez';
+
+  @override
+  String get addActCustomUnitTitle => 'Özel birim';
+
+  @override
+  String get addActCustomUnitHint => 'örn. rekat, ayet, bardak, saat…';
+
+  @override
+  String get addActCustomShort => 'Özel';
+
+  @override
+  String get addActGoalLabel => 'Hedef:';
+
+  @override
+  String get actFreeTasksTitle => 'Serbest görevler (namazsız)';
+
+  @override
+  String actFreeTasksCount(int count) {
+    return '$count etkinlik';
+  }
+
+  @override
+  String get actFreeTasksEmpty => 'Henüz serbest görev yok';
+
+  @override
+  String get projTaskActionsTitle => 'Görev seçenekleri';
+
+  @override
+  String get projTaskScheduleToday => 'Bugüne planla';
+
+  @override
+  String get projTaskDetails => 'Görev ayrıntıları';
+
+  @override
+  String get projTaskEdit => 'Görevi düzenle';
+
+  @override
+  String get projTaskDelete => 'Görevi sil';
+
+  @override
+  String get projTaskMoveGroup => 'Başka bölüme taşı';
+
+  @override
+  String get projTaskDone => 'Tamamlandı';
+
+  @override
+  String get projTaskDeletedSnack => 'Görev silindi';
+
+  @override
+  String get projTaskScheduledSnack => 'Görev bugüne planlandı';
+
+  @override
+  String get projTaskEmptyGroup => 'Boş';
+
+  @override
+  String get projTaskAddTooltip => 'Görev ekle';
+
+  @override
+  String get projTaskAddFirst => 'Bu bölüme ilk görevi ekle';
+
+  @override
+  String get projTaskAddNewTitle => 'Yeni görev ekle';
+
+  @override
+  String projGroupsCount(int count) {
+    return '$count bölüm';
+  }
+
+  @override
+  String get projOverviewTitle => 'Proje Özeti';
+
+  @override
+  String projCountPill(int count) {
+    return '$count proje';
+  }
+
+  @override
+  String projDonePill(int count) {
+    return '$count tamam';
+  }
+
+  @override
+  String projRemainingPill(int count) {
+    return '$count kalan';
+  }
+
+  @override
+  String get projAddFromTemplates => 'Şablonlardan ekle';
+
+  @override
+  String projHeaderStats(int groups, int done, int total) {
+    return '$groups bölüm • $done/$total görev tamam';
+  }
+
+  @override
+  String get locManualTitle => 'Konumu elle ayarla';
+
+  @override
+  String get locNoResults =>
+      'Eşleşen sonuç yok. Şehir veya ülke adı yazmayı dene.';
+
+  @override
+  String get locPopularCities => 'Popüler şehirler:';
+
+  @override
+  String get locOrSearchHint => 'Veya bir şehir ya da ilçe ara:';
+
+  @override
+  String get locSearchExample => 'örn. İstanbul veya Paris';
+
+  @override
+  String prayerRemainingUntilAdhan(String remaining) {
+    return 'Ezana $remaining kaldı';
+  }
+
+  @override
+  String prayerTimeNowEndsAt(String endTime) {
+    return 'Namaz vakti girdi — bitiş $endTime';
+  }
+
+  @override
+  String get prayerTimePassed => 'Bu namaz vakti geçti';
+
+  @override
+  String get welcomeTitle => 'Er-Ribat\'a Hoş Geldin';
+
+  @override
+  String get welcomeLocBody =>
+      'Şehrinin namaz vakitlerini doğru hesaplamak için konum belirleme yöntemini seç:';
+
+  @override
+  String get welcomeLocAuto => 'Otomatik algıla';
+
+  @override
+  String get welcomeLocManual => 'Şehri elle seç';
+
+  @override
+  String get welcomeGpsDisabled =>
+      'Konum (GPS) kapalı. Aç veya şehri elle seç.';
+
+  @override
+  String get welcomeGpsUnavailable =>
+      'Konum hizmeti burada kullanılamıyor. Şehri elle seç.';
+
+  @override
+  String get welcomeGpsPermission =>
+      'Otomatik algılama için konum izni gerekli.';
+
+  @override
+  String welcomeLocSetSnack(String place) {
+    return 'Konum ayarlandı: $place';
+  }
+
+  @override
+  String get appLockReason => 'Er-Ribat\'ı açmak için doğrula';
+
+  @override
+  String get appLockWrongPin => 'Hatalı parola';
+
+  @override
+  String appLockTooMany(int seconds) {
+    return 'Çok fazla deneme. $seconds sn bekle';
+  }
+
+  @override
+  String get appLockAppName => 'Er-Ribat';
+
+  @override
+  String get appLockEnterPin => 'Devam etmek için parolayı gir';
+
+  @override
+  String get iconCatWorship => 'İbadet';
+
+  @override
+  String get iconCatWork => 'İlim ve İş';
+
+  @override
+  String get iconCatHealth => 'Sağlık ve Spor';
+
+  @override
+  String get iconCatLife => 'Yaşam ve Alışkanlık';
+
+  @override
+  String iconSearchCurrent(String name) {
+    return 'Ara (mevcut: $name)…';
+  }
+
+  @override
+  String get iconSearchHint => 'Ada göre simge ara…';
+
+  @override
+  String get iconNoMatch => 'Eşleşen simge yok';
+
+  @override
+  String get timeAmFull => 'ÖÖ';
+
+  @override
+  String get timePmFull => 'ÖS';
+
+  @override
+  String get timePickerTitle => 'Saat seç';
+
+  @override
+  String get timeAmBtn => 'ÖÖ';
+
+  @override
+  String get timePmBtn => 'ÖS';
+
+  @override
+  String get timeConfirmBtn => 'Saati onayla';
+
+  @override
+  String get dayTomorrow => 'Yarın';
+
+  @override
+  String get actionRetry => 'Tekrar dene';
+
+  @override
+  String get failGoogleSha1 =>
+      'Google ile giriş yapılamadı (SHA-1 parmak izini ve Google Play/Firebase ayarlarını kontrol et).';
+
+  @override
+  String get failNoInternet =>
+      'İnternet bağlantısı yok. Ağını kontrol edip tekrar dene.';
+
+  @override
+  String get failInvalidData =>
+      'Geçersiz veri. Dosyayı kontrol edip tekrar dene.';
+
+  @override
+  String get failStorage => 'Veri kaydedilemedi. Lütfen tekrar dene.';
+
+  @override
+  String get failLocation =>
+      'Konum belirlenemedi. Ayarlardan şehrini elle girebilirsin.';
+
+  @override
+  String get failPermission =>
+      'İzin reddedildi. Uygulama ayarlarından açıp tekrar dene.';
+
+  @override
+  String get failNotification =>
+      'Bildirimler ayarlanamadı. Bildirimlerin açık olduğundan emin ol.';
+
+  @override
+  String get failSync =>
+      'Şu an eşitleme yapılamadı. Verilerin cihazda güvende, sonra tekrar dene.';
+
+  @override
+  String get failUnknown => 'Beklenmeyen bir hata oluştu. Lütfen tekrar dene.';
+
+  @override
+  String projTaskDoneSnack(String title) {
+    return '\"$title\" tamamlandı ✓';
+  }
+
+  @override
+  String projTaskUndoDoneSnack(String title) {
+    return '\"$title\" geri alındı';
+  }
+
+  @override
+  String projTaskDeletedTitleSnack(String title) {
+    return '\"$title\" silindi.';
+  }
+
+  @override
+  String projTaskSkippedTitleSnack(String title) {
+    return '\"$title\" bugün atlandı.';
+  }
+
+  @override
+  String projTaskEndedTitleSnack(String title) {
+    return '\"$title\" ileriye dönük durduruldu.';
+  }
+
+  @override
+  String projTaskAddedProgressSnack(String value, String unit, String title) {
+    return '\"$title\" görevine $value $unit eklendi';
+  }
+
+  @override
+  String get syncFirebaseNotConfigured =>
+      'Bu cihazda Firebase yapılandırılmamış.';
+
+  @override
+  String get syncSignInRequired => 'Verileri eşitlemek için önce giriş yap.';
+
+  @override
+  String get syncNoCloudBackup => 'Bu hesap için bulut yedeği bulunamadı.';
+
+  @override
+  String get googleSignInCancelled => 'Google girişi iptal edildi.';
+
+  @override
+  String get googleAccountMismatch =>
+      'Seçilen Google hesabı uygulamadaki hesapla eşleşmiyor. Aynı hesapla giriş yap.';
+
+  @override
+  String get googleScopeDenied => 'Gerekli Google izni verilmedi.';
+
+  @override
+  String driveAccessFailed(int code) {
+    return 'Google Drive\'a erişilemedi ($code).';
+  }
+
+  @override
+  String driveUpdateFailed(int code) {
+    return 'Google Drive yedeği güncellenemedi ($code).';
+  }
+
+  @override
+  String driveUploadFailed(int code) {
+    return 'Google Drive\'a yedek yüklenemedi ($code).';
+  }
+
+  @override
+  String driveDownloadFailed(int code) {
+    return 'Google Drive\'dan yedek indirilemedi ($code).';
+  }
+
+  @override
+  String get gcalTitle => 'Er-Ribat — Namaz Vakitleri';
+
+  @override
+  String get gcalDesc => 'Er-Ribat\'tan namaz vakitleri ve planlı etkinlikler';
+
+  @override
+  String gcalCreateFailed(int code) {
+    return 'Google\'da Er-Ribat takvimi oluşturulamadı ($code).';
+  }
+
+  @override
+  String get gcalMissingId => 'Google yeni takvim kimliğini döndürmedi.';
+
+  @override
+  String get gcalSyncFailed =>
+      'Bugünün etkinlikleri Google Takvim ile eşitlenemedi. Bağlantı ve izinleri kontrol et.';
+
+  @override
+  String icsPrayerSummary(String prayer) {
+    return '$prayer Namazı';
+  }
+
+  @override
+  String icsPrayerDesc(String prayer) {
+    return '$prayer namaz vakti — Er-Ribat';
+  }
+
+  @override
+  String get icsActivityDesc => 'Planlı etkinlik — Er-Ribat';
+
+  @override
+  String get icsShareSubject => 'Er-Ribat Programı (.ics)';
+
+  @override
+  String get icsSaveTitle => 'Bugünün programını dışa aktar (.ics)';
+
+  @override
+  String get backupSaveDialog => 'Yedeği kaydet';
+
+  @override
+  String get backupPickDialog => 'Yedek dosyası seç';
+
+  @override
+  String get backupEmptyFile => 'Dosya boş veya okunamıyor.';
+
+  @override
+  String get backupInvalidSchema => 'Yedek dosyası yapısı geçersiz.';
+
+  @override
+  String get backupUnsupportedVersion => 'Desteklenmeyen yedek sürümü.';
+
+  @override
+  String get autoBackupSaveDialog => 'Otomatik yedeğin kopyasını kaydet';
+
+  @override
+  String get autoBackupMissing => 'Henüz otomatik yedek dosyası yok.';
+
+  @override
+  String get autoBackupEmpty => 'Otomatik yedek dosyası boş.';
+
+  @override
+  String get statsFeedbackGreat =>
+      'Etkinlik ve odaklanma arasında dengeli bir hafta — böyle devam.';
+
+  @override
+  String get statsFeedbackGood =>
+      'İyi bir tempo. Aralara kısa bir odaklanma oturumu eklemeyi dene.';
+
+  @override
+  String get statsFeedbackStart =>
+      'Her namazdan sonra küçük bir adımla başla; istikrar fark yaratır.';
+
+  @override
+  String get statsGeneralNoGroup => 'Genel görevler (bölümsüz)';
+
+  @override
+  String get fgPause => 'Duraklat';
+
+  @override
+  String get fgResume => 'Devam et';
+
+  @override
+  String get fgChannelName => 'Odaklanma Oturumları — Er-Ribat';
+
+  @override
+  String get fgChannelDesc =>
+      'Kalan süreyi ve duraklat, devam, iptal, kaydet düğmelerini gösterir.';
+
+  @override
+  String get fgDefaultTitle => 'Odaklanma oturumu';
+
+  @override
+  String get fgPausedText =>
+      'Duraklatıldı · Devam için Devam et veya Kaydet (10 dk sonra)';
+
+  @override
+  String get fgActiveText =>
+      'Etkin odaklanma · İstediğinde duraklat veya kaydet';
+
+  @override
+  String notifAiDlTitle(String model, int pct) {
+    return '$model indiriliyor (%$pct)';
+  }
+
+  @override
+  String notifAiDlBody(String rec, String tot, String speed) {
+    return '$rec / $tot MB · $speed MB/sn';
+  }
+
+  @override
+  String get notifAiDlChannel => 'RibatAI Model İndirmeleri';
+
+  @override
+  String get notifAiDlChannelDesc =>
+      'Yerel yapay zeka modeli indirme ilerlemesini gösterir.';
+
+  @override
+  String notifAiDlPausedTitle(String model, int pct) {
+    return '$model indirmesi duraklatıldı (%$pct)';
+  }
+
+  @override
+  String notifAiDlPausedBody(String rec) {
+    return '$rec MB kaydedildi · Devam etmek için uygulamayı aç';
+  }
+
+  @override
+  String notifAiDlDoneTitle(String model) {
+    return '$model indirildi';
+  }
+
+  @override
+  String get notifAiDlDoneBody => 'Model çevrimdışı kullanıma hazır.';
+
+  @override
+  String get notifAiAlertsChannel => 'RibatAI Akıllı Uyarılar';
+
+  @override
+  String get notifActsChannel => 'Etkinlik ve Alışkanlık Hatırlatıcıları';
+
+  @override
+  String get notifActsChannelDesc =>
+      'Görev, alışkanlık ve etkinlik zamanları için bildirimler.';
+
+  @override
+  String get notifPrePrayerChannel => 'Namaz Öncesi Hatırlatıcılar';
+
+  @override
+  String get notifPrePrayerChannelDesc =>
+      'Namaz vaktinden önce sakin hazırlık hatırlatıcıları.';
+
+  @override
+  String get notifPostPrayerChannel => 'Namaz Vakitleri ve Gün Dilimleri';
+
+  @override
+  String get notifPostPrayerChannelDesc =>
+      'Namaz sonrası bir sonraki dilimi planlamak için kısa mesajlar.';
+
+  @override
+  String notifPrePrayerTitle(String prayer) {
+    return '$prayer vakti yaklaşıyor';
+  }
+
+  @override
+  String get notifPrePrayerQuietBody =>
+      'Sakin mod açık. İşini toparla ve namaza hazırlan.';
+
+  @override
+  String get notifPrePrayerReadyBody => 'Yaklaşan namaza sakince hazırlan';
+
+  @override
+  String notifPostPrayerTitle(String prayer) {
+    return '$prayer vakti başladı';
+  }
+
+  @override
+  String get notifPostPrayerBody =>
+      'Şimdi hangi görev veya etkinliğe odaklanmak istersin?';
+
+  @override
+  String notifActivityDueTitle(String title) {
+    return 'Etkinlik zamanı: $title';
+  }
+
+  @override
+  String get notifFocusEndedTitle => 'Odaklanma oturumu bitti';
+
+  @override
+  String get notifFocusEndedChannel => 'Odaklanma Bitişi';
 }

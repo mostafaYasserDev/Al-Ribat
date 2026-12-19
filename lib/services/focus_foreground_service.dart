@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:al_ribat/core/errors/error_reporter.dart';
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -122,17 +123,23 @@ abstract final class FocusForegroundPrefs {
 
 const int _focusServiceId = 887766;
 
-const List<NotificationButton> _kFocusNotificationButtons = [
-  NotificationButton(id: 'focus_pause', text: 'إيقاف مؤقت'),
-  NotificationButton(id: 'focus_cancel', text: 'إلغاء'),
-  NotificationButton(id: 'focus_save', text: 'حفظ'),
-];
+List<NotificationButton> get _kFocusNotificationButtons => [
+      NotificationButton(id: 'focus_pause', text: ActiveL10n.current.fgPause),
+      NotificationButton(
+        id: 'focus_cancel',
+        text: ActiveL10n.current.actionCancel,
+      ),
+      NotificationButton(id: 'focus_save', text: ActiveL10n.current.actionSave),
+    ];
 
-const List<NotificationButton> _kFocusPausedNotificationButtons = [
-  NotificationButton(id: 'focus_resume', text: 'استئناف'),
-  NotificationButton(id: 'focus_cancel', text: 'إلغاء'),
-  NotificationButton(id: 'focus_save', text: 'حفظ'),
-];
+List<NotificationButton> get _kFocusPausedNotificationButtons => [
+      NotificationButton(id: 'focus_resume', text: ActiveL10n.current.fgResume),
+      NotificationButton(
+        id: 'focus_cancel',
+        text: ActiveL10n.current.actionCancel,
+      ),
+      NotificationButton(id: 'focus_save', text: ActiveL10n.current.actionSave),
+    ];
 
 bool _pluginInited = false;
 
@@ -141,9 +148,8 @@ Future<void> ensureForegroundTaskPluginInitialized() async {
   FlutterForegroundTask.init(
     androidNotificationOptions: AndroidNotificationOptions(
       channelId: 'focus_session_v2',
-      channelName: 'جلسات التركيز — الرباط',
-      channelDescription:
-          'عرض الوقت المتبقي وأزرار الإيقاف المؤقت والاستئناف والإلغاء والحفظ الجزئي.',
+      channelName: ActiveL10n.current.fgChannelName,
+      channelDescription: ActiveL10n.current.fgChannelDesc,
       channelImportance: NotificationChannelImportance.DEFAULT,
       priority: NotificationPriority.DEFAULT,
       onlyAlertOnce: true,
@@ -171,7 +177,7 @@ void focusCountdownTaskCallback() {
 class FocusCountdownTaskHandler extends TaskHandler {
   bool _loaded = false;
   bool _busy = false;
-  String _title = 'جلسة تركيز';
+  String _title = ActiveL10n.current.fgDefaultTitle;
   int _plannedMin = 25;
   int _startedMs = 0;
   int? _endMs;
@@ -185,7 +191,8 @@ class FocusCountdownTaskHandler extends TaskHandler {
       {bool forceReload = false}) async {
     if (!_loaded || forceReload) {
       await sp.reload();
-      _title = sp.getString(FocusForegroundPrefs.title) ?? 'جلسة تركيز';
+      _title = sp.getString(FocusForegroundPrefs.title) ??
+          ActiveL10n.current.fgDefaultTitle;
       _plannedMin = sp.getInt(FocusForegroundPrefs.plannedMin) ?? 25;
       _startedMs = sp.getInt(FocusForegroundPrefs.startedMs) ??
           DateTime.now().millisecondsSinceEpoch;
@@ -350,8 +357,7 @@ class FocusCountdownTaskHandler extends TaskHandler {
             '${mm.toString().padLeft(2, '0')}:${ss.toString().padLeft(2, '0')}';
         await FlutterForegroundTask.updateService(
           notificationTitle: '⏸ $timeStr · $_title',
-          notificationText:
-              'موقوفة مؤقتاً · اضغط «استئناف» للمتابعة أو «حفظ» (بعد ١٠د)',
+          notificationText: ActiveL10n.current.fgPausedText,
           notificationButtons: _kFocusPausedNotificationButtons,
         );
         FlutterForegroundTask.sendDataToMain(<String, dynamic>{
@@ -418,7 +424,7 @@ class FocusCountdownTaskHandler extends TaskHandler {
           '${mm.toString().padLeft(2, '0')}:${ss.toString().padLeft(2, '0')}';
       await FlutterForegroundTask.updateService(
         notificationTitle: '⏱ $timeStr · $_title',
-        notificationText: 'جلسة تركيز نشطة · يمكنك الإيقاف أو الحفظ مباشرة',
+        notificationText: ActiveL10n.current.fgActiveText,
         notificationButtons: _kFocusNotificationButtons,
       );
       FlutterForegroundTask.sendDataToMain(<String, dynamic>{
@@ -486,7 +492,8 @@ Future<void> _readSessionMeta(
   void Function(String title, int plannedMin, int startedMs) onData,
 ) async {
   final sp = await SharedPreferences.getInstance();
-  final title = sp.getString(FocusForegroundPrefs.title) ?? 'جلسة تركيز';
+  final title = sp.getString(FocusForegroundPrefs.title) ??
+      ActiveL10n.current.fgDefaultTitle;
   final planned = sp.getInt(FocusForegroundPrefs.plannedMin) ?? 25;
   final started = sp.getInt(FocusForegroundPrefs.startedMs) ??
       DateTime.now().millisecondsSinceEpoch;
@@ -497,7 +504,8 @@ Future<Map<String, dynamic>?> _readFullSessionMeta() async {
   final sp = await SharedPreferences.getInstance();
   await sp.reload();
   return <String, dynamic>{
-    'title': sp.getString(FocusForegroundPrefs.title) ?? 'جلسة تركيز',
+    'title': sp.getString(FocusForegroundPrefs.title) ??
+        ActiveL10n.current.fgDefaultTitle,
     'plannedMin': sp.getInt(FocusForegroundPrefs.plannedMin) ?? 25,
     'plannedSec': sp.getInt(FocusForegroundPrefs.plannedSec),
     'startedMs': sp.getInt(FocusForegroundPrefs.startedMs) ??
@@ -659,7 +667,8 @@ Future<bool> _startCountdown(
 
 Future<bool> _startForegroundServiceImpl() async {
   final sp = await SharedPreferences.getInstance();
-  final title = sp.getString(FocusForegroundPrefs.title) ?? 'جلسة تركيز';
+  final title = sp.getString(FocusForegroundPrefs.title) ??
+      ActiveL10n.current.fgDefaultTitle;
   if (await FlutterForegroundTask.isRunningService) {
     await FlutterForegroundTask.stopService();
   }
@@ -720,7 +729,8 @@ Future<bool> _resumePaused({int? remainSec}) async {
 Future<void> _updatePausedNotificationFromMain() async {
   if (!await FlutterForegroundTask.isRunningService) return;
   final sp = await SharedPreferences.getInstance();
-  final title = sp.getString(FocusForegroundPrefs.title) ?? 'جلسة تركيز';
+  final title = sp.getString(FocusForegroundPrefs.title) ??
+      ActiveL10n.current.fgDefaultTitle;
   final rem = sp.getInt(FocusForegroundPrefs.pausedRemainSec) ?? 0;
   if (rem <= 0) return;
   final mm = rem ~/ 60;
@@ -729,8 +739,7 @@ Future<void> _updatePausedNotificationFromMain() async {
       '${mm.toString().padLeft(2, '0')}:${ss.toString().padLeft(2, '0')}';
   await FlutterForegroundTask.updateService(
     notificationTitle: '⏸ $timeStr · $title',
-    notificationText:
-        'موقوفة مؤقتاً · اضغط «استئناف» للمتابعة أو «حفظ» (بعد ١٠د)',
+    notificationText: ActiveL10n.current.fgPausedText,
     notificationButtons: _kFocusPausedNotificationButtons,
   );
 }
@@ -738,14 +747,15 @@ Future<void> _updatePausedNotificationFromMain() async {
 Future<void> _updateRunningNotificationFromMain(int remainSec) async {
   if (!await FlutterForegroundTask.isRunningService) return;
   final sp = await SharedPreferences.getInstance();
-  final title = sp.getString(FocusForegroundPrefs.title) ?? 'جلسة تركيز';
+  final title = sp.getString(FocusForegroundPrefs.title) ??
+      ActiveL10n.current.fgDefaultTitle;
   final mm = remainSec ~/ 60;
   final ss = remainSec % 60;
   final timeStr =
       '${mm.toString().padLeft(2, '0')}:${ss.toString().padLeft(2, '0')}';
   await FlutterForegroundTask.updateService(
     notificationTitle: '⏱ $timeStr · $title',
-    notificationText: 'جلسة تركيز نشطة · يمكنك الإيقاف أو الحفظ مباشرة',
+    notificationText: ActiveL10n.current.fgActiveText,
     notificationButtons: _kFocusNotificationButtons,
   );
 }

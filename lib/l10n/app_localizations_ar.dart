@@ -2844,4 +2844,743 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aiApproveAndShare => 'موافقة ومشاركة';
+
+  @override
+  String get aiTyping => 'يكتب…';
+
+  @override
+  String get aiReplyCopied => 'تم نسخ الرد';
+
+  @override
+  String get aiCopyBtn => 'نسخ';
+
+  @override
+  String aiToolAddActivity(String title) {
+    return 'إضافة نشاط: $title';
+  }
+
+  @override
+  String aiToolInProject(String name) {
+    return 'ضمن مشروع: $name';
+  }
+
+  @override
+  String get aiToolSuggestedByAi => 'مقترح من المساعد';
+
+  @override
+  String aiToolEditActivity(String title) {
+    return 'تعديل نشاط: $title';
+  }
+
+  @override
+  String aiToolNewName(String name) {
+    return 'الاسم الجديد: $name';
+  }
+
+  @override
+  String get aiToolUpdateSchedule => 'تحديث التوقيت أو التكرار';
+
+  @override
+  String aiToolDeleteActivity(String title) {
+    return 'حذف نشاط: $title';
+  }
+
+  @override
+  String get aiToolDeleteRequiresConfirm => 'يتطلب تأكيدك قبل الحذف النهائي';
+
+  @override
+  String aiToolCreateProject(String name) {
+    return 'إنشاء مشروع: $name';
+  }
+
+  @override
+  String get aiToolNewProject => 'مشروع جديد';
+
+  @override
+  String aiToolIncludesTasks(int count) {
+    return 'يتضمن $count مهام';
+  }
+
+  @override
+  String get aiToolIgnore => 'تجاهل';
+
+  @override
+  String get aiToolConfirmAndAdd => 'تأكيد وإضافة';
+
+  @override
+  String get aiToolExecuted => 'تم التنفيذ والإضافة بنجاح';
+
+  @override
+  String get aiToolDismissed => 'تم تجاهل الاقتراح';
+
+  @override
+  String aiDlResourceWarning(int sizeMb, String ramGb) {
+    return '⚠️ تنبيه الموارد قبل التنزيل:\n• مساحة التخزين المطلوبة: $sizeMb ميجابايت\n• الذاكرة العشوائية الموصى بها: $ramGb جيجابايت\n• يُنصح بالتنزيل عبر شبكة واي فاي';
+  }
+
+  @override
+  String aiDlProgressMb(String received, String total) {
+    return '$received / $total ميجابايت';
+  }
+
+  @override
+  String aiDlSpeedMb(String speed) {
+    return '$speed ميجابايت/ث';
+  }
+
+  @override
+  String get aiDlResumeLater => 'إكمال لاحقاً';
+
+  @override
+  String get aiDlContinueBg => 'متابعة في الخلفية';
+
+  @override
+  String get aiDlStartBtn => 'بدء التنزيل';
+
+  @override
+  String get aiDlCompletedReady => 'اكتمل التنزيل وجاهز للاستخدام';
+
+  @override
+  String aiDlPausedAtPct(int pct) {
+    return 'متوقف عند $pct% · اضغط للإكمال';
+  }
+
+  @override
+  String aiDlSpeedWithPct(int pct, String speed) {
+    return '$pct% · $speed ميجابايت/ث';
+  }
+
+  @override
+  String get aiDlResumeBtn => 'إكمال';
+
+  @override
+  String get aiDlPauseBtn => 'إيقاف';
+
+  @override
+  String get aiProactiveDismissToday => 'إخفاء اليوم';
+
+  @override
+  String get aiProactiveDiscussCta => 'ناقش المساعد لحلها';
+
+  @override
+  String get actDetailsRepeat => 'التكرار';
+
+  @override
+  String get actDetailsLinkedPrayer => 'مرتبط بصلاة';
+
+  @override
+  String get actDetailsProject => 'المشروع';
+
+  @override
+  String get actDetailsEdit => 'تعديل';
+
+  @override
+  String get actDetailsUndoDone => 'إلغاء الإنجاز';
+
+  @override
+  String get actDetailsMarkDone => 'تم الإنجاز اليوم';
+
+  @override
+  String get actDetailsUndoSkip => 'إلغاء التخطي';
+
+  @override
+  String get actDetailsSkipToday => 'تخطي اليوم';
+
+  @override
+  String actDetailsDailyGoal(int target, String unit) {
+    return 'الهدف اليومي: $target $unit';
+  }
+
+  @override
+  String actDetailsAchieved(int current, String unit) {
+    return 'المحقق: $current $unit';
+  }
+
+  @override
+  String get actDetailsLogProgress => 'تسجيل تقدم جديد';
+
+  @override
+  String get actRepeatOnce => 'مرة واحدة';
+
+  @override
+  String get actRepeatDaily => 'يومياً';
+
+  @override
+  String get actRepeatWeekly => 'أسبوعياً';
+
+  @override
+  String get actRepeatMonthly => 'شهرياً';
+
+  @override
+  String get actRepeatOpenUntilDone => 'مفتوحة (حتى الإتمام)';
+
+  @override
+  String actProgressTitle(String title) {
+    return 'إضافة تقدم: $title';
+  }
+
+  @override
+  String actProgressCurrent(int current, int target, String unit) {
+    return 'المسجل حالياً: $current من $target $unit';
+  }
+
+  @override
+  String actProgressAmountLabel(String unit) {
+    return 'المقدار المراد إضافته ($unit)';
+  }
+
+  @override
+  String get actProgressHintExample => 'مثال: 10';
+
+  @override
+  String get actProgressSubmit => 'تسجيل التقدم';
+
+  @override
+  String get addActCreateNewProject => 'إنشاء مشروع جديد';
+
+  @override
+  String get addActGeneralGroup => 'عام (بدون جانب محدد)';
+
+  @override
+  String get addActAddGroupHint => 'إضافة جانب جديد…';
+
+  @override
+  String get addActGroupLabel => 'الجانب';
+
+  @override
+  String get addActGeneralShort => 'عام';
+
+  @override
+  String get addActFreeLabel => 'حرة';
+
+  @override
+  String get addActRepeatOnceShort => 'مرة';
+
+  @override
+  String get addActSetExactTime => 'تحديد وقت بالساعة';
+
+  @override
+  String addActTimeAtChange(String time) {
+    return 'الساعة $time  (تغيير)';
+  }
+
+  @override
+  String get addActUnitPage => 'صفحة';
+
+  @override
+  String get addActUnitMinute => 'دقيقة';
+
+  @override
+  String get addActUnitTime => 'مرة';
+
+  @override
+  String get addActCustomUnitTitle => 'وحدة قياس مخصصة';
+
+  @override
+  String get addActCustomUnitHint => 'مثال: ركعة، آية، كوب، ساعة…';
+
+  @override
+  String get addActCustomShort => 'مخصصة';
+
+  @override
+  String get addActGoalLabel => 'الهدف:';
+
+  @override
+  String get actFreeTasksTitle => 'المهام الحرة (بدون صلاة محددة)';
+
+  @override
+  String actFreeTasksCount(int count) {
+    return '$count أنشطة';
+  }
+
+  @override
+  String get actFreeTasksEmpty => 'لا توجد مهام حرة بعد';
+
+  @override
+  String get projTaskActionsTitle => 'خيارات المهمة';
+
+  @override
+  String get projTaskScheduleToday => 'جدولة اليوم';
+
+  @override
+  String get projTaskDetails => 'تفاصيل المهمة';
+
+  @override
+  String get projTaskEdit => 'تعديل المهمة';
+
+  @override
+  String get projTaskDelete => 'حذف المهمة';
+
+  @override
+  String get projTaskMoveGroup => 'نقل إلى جانب آخر';
+
+  @override
+  String get projTaskDone => 'مكتملة';
+
+  @override
+  String get projTaskDeletedSnack => 'تم حذف المهمة';
+
+  @override
+  String get projTaskScheduledSnack => 'تمت جدولة المهمة لليوم';
+
+  @override
+  String get projTaskEmptyGroup => 'فارغة';
+
+  @override
+  String get projTaskAddTooltip => 'إضافة مهمة';
+
+  @override
+  String get projTaskAddFirst => 'أضف أول مهمة في هذا الجانب';
+
+  @override
+  String get projTaskAddNewTitle => 'إضافة مهمة جديدة';
+
+  @override
+  String projGroupsCount(int count) {
+    return '$count مجموعات';
+  }
+
+  @override
+  String get projOverviewTitle => 'لوحة إنجاز المشاريع';
+
+  @override
+  String projCountPill(int count) {
+    return '$count مشاريع';
+  }
+
+  @override
+  String projDonePill(int count) {
+    return '$count منجزة';
+  }
+
+  @override
+  String projRemainingPill(int count) {
+    return '$count متبقية';
+  }
+
+  @override
+  String get projAddFromTemplates => 'إضافة من القوالب';
+
+  @override
+  String projHeaderStats(int groups, int done, int total) {
+    return '$groups مجموعات • $done من $total مهام منجزة';
+  }
+
+  @override
+  String get locManualTitle => 'تحديد الموقع يدوياً';
+
+  @override
+  String get locNoResults =>
+      'لم يُعثر على نتائج مطابقة. جرّب كتابة اسم المدينة أو الدولة.';
+
+  @override
+  String get locPopularCities => 'مدن شائعة للاختيار السريع:';
+
+  @override
+  String get locOrSearchHint => 'أو ابحث عن أي مدينة أو حي:';
+
+  @override
+  String get locSearchExample => 'مثال: أسيوط، مصر أو Paris';
+
+  @override
+  String prayerRemainingUntilAdhan(String remaining) {
+    return 'متبقي $remaining حتى الأذان';
+  }
+
+  @override
+  String prayerTimeNowEndsAt(String endTime) {
+    return 'دخل وقت الصلاة — ينتهي $endTime';
+  }
+
+  @override
+  String get prayerTimePassed => 'انقضى وقت هذه الصلاة';
+
+  @override
+  String get welcomeTitle => 'مرحباً بك في الرباط';
+
+  @override
+  String get welcomeLocBody =>
+      'لضبط مواقيت الصلاة بدقة حسب مدينتك، اختر الطريقة التي تفضلها لتحديد موقعك:';
+
+  @override
+  String get welcomeLocAuto => 'تحديد الموقع تلقائياً';
+
+  @override
+  String get welcomeLocManual => 'اختيار المدينة يدوياً';
+
+  @override
+  String get welcomeGpsDisabled =>
+      'خدمة الموقع (GPS) مغلقة في الجهاز. فعّلها أو اختر المدينة يدوياً.';
+
+  @override
+  String get welcomeGpsUnavailable =>
+      'خدمة الموقع غير متاحة هنا، اختر المدينة يدوياً.';
+
+  @override
+  String get welcomeGpsPermission =>
+      'يلزم منح صلاحية الموقع لاختيار الوضع التلقائي.';
+
+  @override
+  String welcomeLocSetSnack(String place) {
+    return 'تم ضبط الموقع يدوياً: $place';
+  }
+
+  @override
+  String get appLockReason => 'قم بالتحقق لفتح تطبيق الرباط';
+
+  @override
+  String get appLockWrongPin => 'رمز المرور غير صحيح';
+
+  @override
+  String appLockTooMany(int seconds) {
+    return 'محاولات كثيرة، انتظر $seconds ثانية';
+  }
+
+  @override
+  String get appLockAppName => 'تطبيق الرباط';
+
+  @override
+  String get appLockEnterPin => 'أدخل رمز المرور للمتابعة';
+
+  @override
+  String get iconCatWorship => 'العبادات';
+
+  @override
+  String get iconCatWork => 'العلم والعمل';
+
+  @override
+  String get iconCatHealth => 'الصحة والرياضة';
+
+  @override
+  String get iconCatLife => 'الحياة والعادات';
+
+  @override
+  String iconSearchCurrent(String name) {
+    return 'ابحث (الحالية: $name)…';
+  }
+
+  @override
+  String get iconSearchHint => 'ابحث عن أيقونة بالاسم…';
+
+  @override
+  String get iconNoMatch => 'لا توجد أيقونة مطابقة';
+
+  @override
+  String get timeAmFull => 'صباحاً';
+
+  @override
+  String get timePmFull => 'مساءً';
+
+  @override
+  String get timePickerTitle => 'تحديد الوقت';
+
+  @override
+  String get timeAmBtn => 'صباحاً (ص)';
+
+  @override
+  String get timePmBtn => 'مساءً (م)';
+
+  @override
+  String get timeConfirmBtn => 'تأكيد الوقت';
+
+  @override
+  String get dayTomorrow => 'غداً';
+
+  @override
+  String get actionRetry => 'إعادة المحاولة';
+
+  @override
+  String get failGoogleSha1 =>
+      'تعذر تسجيل الدخول بحساب Google (تحقق من بصمة SHA-1 وإعدادات Google Play/Firebase).';
+
+  @override
+  String get failNoInternet =>
+      'لا يوجد اتصال بالإنترنت. تحقق من الشبكة ثم حاول مجدداً.';
+
+  @override
+  String get failInvalidData =>
+      'البيانات غير صالحة. تأكد من الملف وحاول مرة أخرى.';
+
+  @override
+  String get failStorage => 'تعذر حفظ البيانات. حاول مرة أخرى.';
+
+  @override
+  String get failLocation =>
+      'تعذر تحديد الموقع. يمكنك إدخال المدينة يدوياً من الإعدادات.';
+
+  @override
+  String get failPermission =>
+      'الصلاحية مرفوضة. فعّلها من إعدادات التطبيق ثم حاول مرة أخرى.';
+
+  @override
+  String get failNotification =>
+      'تعذر ضبط الإشعارات. تأكد من تفعيل الإشعارات للتطبيق.';
+
+  @override
+  String get failSync =>
+      'تعذرت المزامنة الآن. بياناتك محفوظة محلياً، حاول لاحقاً.';
+
+  @override
+  String get failUnknown => 'حدث خطأ غير متوقع. حاول مرة أخرى.';
+
+  @override
+  String projTaskDoneSnack(String title) {
+    return 'تم إنجاز \"$title\" ✓';
+  }
+
+  @override
+  String projTaskUndoDoneSnack(String title) {
+    return 'تم التراجع عن إنجاز \"$title\"';
+  }
+
+  @override
+  String projTaskDeletedTitleSnack(String title) {
+    return 'تم حذف «$title».';
+  }
+
+  @override
+  String projTaskSkippedTitleSnack(String title) {
+    return 'تم تخطي «$title» لليوم.';
+  }
+
+  @override
+  String projTaskEndedTitleSnack(String title) {
+    return 'تم إيقاف «$title» للمستقبل.';
+  }
+
+  @override
+  String projTaskAddedProgressSnack(String value, String unit, String title) {
+    return 'تمت إضافة $value $unit إلى \"$title\"';
+  }
+
+  @override
+  String get syncFirebaseNotConfigured =>
+      'خدمة Firebase غير مهيأة على هذا الجهاز.';
+
+  @override
+  String get syncSignInRequired => 'يجب تسجيل الدخول أولاً لمزامنة البيانات.';
+
+  @override
+  String get syncNoCloudBackup => 'لا توجد نسخة سحابية محفوظة لهذا الحساب.';
+
+  @override
+  String get googleSignInCancelled => 'تم إلغاء تسجيل الدخول بحساب Google.';
+
+  @override
+  String get googleAccountMismatch =>
+      'حساب Google المختار لا يطابق الحساب المسجّل به في التطبيق. أعد تسجيل الدخول بنفس الحساب.';
+
+  @override
+  String get googleScopeDenied =>
+      'لم يتم منح الصلاحية المطلوبة من حساب Google.';
+
+  @override
+  String driveAccessFailed(int code) {
+    return 'تعذر الوصول إلى Google Drive ($code).';
+  }
+
+  @override
+  String driveUpdateFailed(int code) {
+    return 'فشل تحديث النسخة على Google Drive ($code).';
+  }
+
+  @override
+  String driveUploadFailed(int code) {
+    return 'فشل رفع النسخة إلى Google Drive ($code).';
+  }
+
+  @override
+  String driveDownloadFailed(int code) {
+    return 'تعذر تنزيل النسخة من Google Drive ($code).';
+  }
+
+  @override
+  String get gcalTitle => 'الرباط — أوقات الصلاة';
+
+  @override
+  String get gcalDesc => 'أوقات الصلاة والأنشطة المجدولة من تطبيق الرباط';
+
+  @override
+  String gcalCreateFailed(int code) {
+    return 'تعذر إنشاء تقويم الرباط في Google ($code).';
+  }
+
+  @override
+  String get gcalMissingId => 'لم يُعد Google معرف التقويم الجديد.';
+
+  @override
+  String get gcalSyncFailed =>
+      'تعذرت مزامنة أحداث اليوم مع تقويم Google. تحقق من الاتصال والصلاحيات.';
+
+  @override
+  String icsPrayerSummary(String prayer) {
+    return 'صلاة $prayer';
+  }
+
+  @override
+  String icsPrayerDesc(String prayer) {
+    return 'وقت صلاة $prayer — تطبيق الرباط';
+  }
+
+  @override
+  String get icsActivityDesc => 'نشاط مجدول — تطبيق الرباط';
+
+  @override
+  String get icsShareSubject => 'جدول الرباط (.ics)';
+
+  @override
+  String get icsSaveTitle => 'تصدير جدول اليوم (.ics)';
+
+  @override
+  String get backupSaveDialog => 'حفظ النسخة الاحتياطية';
+
+  @override
+  String get backupPickDialog => 'اختر ملف النسخة الاحتياطية';
+
+  @override
+  String get backupEmptyFile => 'الملف فارغ أو غير قابل للقراءة.';
+
+  @override
+  String get backupInvalidSchema => 'هيكلة الملف غير صحيحة.';
+
+  @override
+  String get backupUnsupportedVersion => 'إصدار النسخة غير مدعوم.';
+
+  @override
+  String get autoBackupSaveDialog => 'حفظ نسخة من الملف التلقائي';
+
+  @override
+  String get autoBackupMissing => 'لا يوجد ملف حفظ تلقائي بعد.';
+
+  @override
+  String get autoBackupEmpty => 'ملف الحفظ التلقائي فارغ.';
+
+  @override
+  String get statsFeedbackGreat =>
+      'أسبوع متوازن بين الأنشطة والتركيز — تابع على هذا المنوال.';
+
+  @override
+  String get statsFeedbackGood =>
+      'إيقاع جيد. حاول إضافة جلسة تركيز قصيرة بين الحصص.';
+
+  @override
+  String get statsFeedbackStart =>
+      'ابدأ بخطوة صغيرة بعد كل صلاة؛ التراكم يصنع الفارق.';
+
+  @override
+  String get statsGeneralNoGroup => 'مهام عامة (بدون جانب)';
+
+  @override
+  String get fgPause => 'إيقاف مؤقت';
+
+  @override
+  String get fgResume => 'استئناف';
+
+  @override
+  String get fgChannelName => 'جلسات التركيز — الرباط';
+
+  @override
+  String get fgChannelDesc =>
+      'عرض الوقت المتبقي وأزرار الإيقاف المؤقت والاستئناف والإلغاء والحفظ الجزئي.';
+
+  @override
+  String get fgDefaultTitle => 'جلسة تركيز';
+
+  @override
+  String get fgPausedText =>
+      'موقوفة مؤقتاً · اضغط «استئناف» للمتابعة أو «حفظ» (بعد ١٠د)';
+
+  @override
+  String get fgActiveText => 'جلسة تركيز نشطة · يمكنك الإيقاف أو الحفظ مباشرة';
+
+  @override
+  String notifAiDlTitle(String model, int pct) {
+    return 'جارٍ تنزيل $model ($pct%)';
+  }
+
+  @override
+  String notifAiDlBody(String rec, String tot, String speed) {
+    return '$rec / $tot ميجابايت · $speed ميجابايت/ث';
+  }
+
+  @override
+  String get notifAiDlChannel => 'تنزيل نماذج RibatAI';
+
+  @override
+  String get notifAiDlChannelDesc =>
+      'متابعة تقدم تنزيل نماذج الذكاء الاصطناعي المحلية.';
+
+  @override
+  String notifAiDlPausedTitle(String model, int pct) {
+    return 'توقف تنزيل $model ($pct%)';
+  }
+
+  @override
+  String notifAiDlPausedBody(String rec) {
+    return 'تم حفظ $rec ميجابايت · افتح التطبيق للإكمال من حيث توقفت';
+  }
+
+  @override
+  String notifAiDlDoneTitle(String model) {
+    return 'اكتمل تنزيل $model';
+  }
+
+  @override
+  String get notifAiDlDoneBody => 'النموذج جاهز الآن للعمل بدون إنترنت.';
+
+  @override
+  String get notifAiAlertsChannel => 'تنبيهات RibatAI الذكية';
+
+  @override
+  String get notifActsChannel => 'تذكيرات الأنشطة والعادات';
+
+  @override
+  String get notifActsChannelDesc =>
+      'تنبيهات لمواعيد أداء المهام والعادات والأنشطة.';
+
+  @override
+  String get notifPrePrayerChannel => 'تنبيهات اقتراب الصلاة';
+
+  @override
+  String get notifPrePrayerChannelDesc =>
+      'تذكيرات بهدوء قبل دخول وقت الصلاة للاستعداد.';
+
+  @override
+  String get notifPostPrayerChannel => 'مراحل اليوم وأوقات الصلاة';
+
+  @override
+  String get notifPostPrayerChannelDesc =>
+      'رسائل تحفيزية بعد الصلاة لتحديد أهداف المرحلة.';
+
+  @override
+  String notifPrePrayerTitle(String prayer) {
+    return 'اقترب وقت $prayer';
+  }
+
+  @override
+  String get notifPrePrayerQuietBody =>
+      'وضع الهدوء مفعل. أنهِ ما لديك واستعد للصلاة.';
+
+  @override
+  String get notifPrePrayerReadyBody => 'استعد بهدوء للصلاة القادمة';
+
+  @override
+  String notifPostPrayerTitle(String prayer) {
+    return 'بدأت مرحلة $prayer';
+  }
+
+  @override
+  String get notifPostPrayerBody =>
+      'ما المهمة أو النشاط الذي تريد إنجازه الآن؟';
+
+  @override
+  String notifActivityDueTitle(String title) {
+    return 'موعد نشاطك: $title';
+  }
+
+  @override
+  String get notifFocusEndedTitle => 'انتهت جلسة التركيز';
+
+  @override
+  String get notifFocusEndedChannel => 'انتهاء جلسة التركيز';
 }

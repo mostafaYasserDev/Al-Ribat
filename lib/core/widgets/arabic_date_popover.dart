@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/features/projects/presentation/widgets/anchored_popover.dart';
 
 /// Opens an Apple / Telegram-inspired Arabic calendar popover anchored to
@@ -44,8 +45,6 @@ class _ArabicCalendarPopoverContentState
     extends State<_ArabicCalendarPopoverContent> {
   late DateTime _visibleMonth;
 
-  static const _weekHeaders = ['س', 'ح', 'ن', 'ث', 'ر', 'خ', 'ج'];
-
   @override
   void initState() {
     super.initState();
@@ -64,6 +63,17 @@ class _ArabicCalendarPopoverContentState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
+    final weekHeaders = [
+      l10n.weekdaySatShort,
+      l10n.weekdaySunShort,
+      l10n.weekdayMonShort,
+      l10n.weekdayTueShort,
+      l10n.weekdayWedShort,
+      l10n.weekdayThuShort,
+      l10n.weekdayFriShort,
+    ];
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final dividerColor = colorScheme.onSurface.withValues(alpha: 0.08);
@@ -94,7 +104,7 @@ class _ArabicCalendarPopoverContentState
           Row(
             children: [
               _QuickDateChip(
-                label: 'أمس',
+                label: l10n.dayYesterday,
                 color: const Color(0xFFD97706),
                 selected: _sameDay(
                   selected,
@@ -110,7 +120,7 @@ class _ArabicCalendarPopoverContentState
               ),
               const SizedBox(width: 6),
               _QuickDateChip(
-                label: 'اليوم',
+                label: l10n.dayToday,
                 color: colorScheme.primary,
                 selected: _sameDay(selected, today),
                 bg: innerBg,
@@ -121,7 +131,7 @@ class _ArabicCalendarPopoverContentState
               ),
               const SizedBox(width: 6),
               _QuickDateChip(
-                label: 'غداً',
+                label: l10n.dayTomorrow,
                 color: const Color(0xFF007AFF),
                 selected: _sameDay(
                   selected,
@@ -167,7 +177,7 @@ class _ArabicCalendarPopoverContentState
               ),
               Expanded(
                 child: Text(
-                  DateFormat('MMMM yyyy', 'ar').format(_visibleMonth),
+                  DateFormat('MMMM yyyy', locale).format(_visibleMonth),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w800,
@@ -201,7 +211,7 @@ class _ArabicCalendarPopoverContentState
 
           // Weekday header (Sat .. Fri)
           Row(
-            children: _weekHeaders
+            children: weekHeaders
                 .map(
                   (d) => Expanded(
                     child: Center(

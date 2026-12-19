@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'package:al_ribat/core/theme/app_icons.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
-import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
+import 'package:al_ribat/features/home/presentation/widgets/home_prayer_hero_card.dart';
 
 class ActivityDetailsSheet extends StatelessWidget {
   const ActivityDetailsSheet({
@@ -26,6 +27,7 @@ class ActivityDetailsSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final isDone = activity.isDoneOn(dateStr);
@@ -92,27 +94,27 @@ class ActivityDetailsSheet extends StatelessWidget {
             _buildDetailRow(
               context,
               icon: Icons.repeat_rounded,
-              label: 'التكرار',
-              value: _repetitionLabel(activity.repetition),
+              label: l10n.actDetailsRepeat,
+              value: _repetitionLabel(l10n, activity.repetition),
             ),
             if (activity.linkedPrayer != null)
               _buildDetailRow(
                 context,
                 icon: Icons.access_time_rounded,
-                label: 'مرتبط بصلاة',
-                value: activity.linkedPrayer!.arabicName,
+                label: l10n.actDetailsLinkedPrayer,
+                value: localizedPrayerName(l10n, activity.linkedPrayer!),
               ),
             if (activity.projectName != null &&
                 activity.projectName!.isNotEmpty)
               _buildDetailRow(
                 context,
                 icon: Icons.folder_open_rounded,
-                label: 'المشروع',
+                label: l10n.actDetailsProject,
                 value: activity.projectName!,
               ),
             if (activity.isMeasurable && activity.targetGoal != null) ...[
               const SizedBox(height: 10),
-              _buildProgressSection(context),
+              _buildProgressSection(context, l10n),
             ],
 
             const SizedBox(height: 20),
@@ -124,7 +126,7 @@ class ActivityDetailsSheet extends StatelessWidget {
                   child: FilledButton.tonalIcon(
                     onPressed: onEdit,
                     icon: const Icon(Icons.edit_outlined, size: 18),
-                    label: const Text('تعديل'),
+                    label: Text(l10n.actDetailsEdit),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -133,8 +135,10 @@ class ActivityDetailsSheet extends StatelessWidget {
                     onPressed: onDelete,
                     icon: const Icon(Icons.delete_outline,
                         color: Colors.red, size: 18),
-                    label:
-                        const Text('حذف', style: TextStyle(color: Colors.red)),
+                    label: Text(
+                      l10n.actionDelete,
+                      style: const TextStyle(color: Colors.red),
+                    ),
                   ),
                 ),
               ],
@@ -149,7 +153,9 @@ class ActivityDetailsSheet extends StatelessWidget {
               icon: Icon(
                   isDone ? Icons.undo_rounded : Icons.check_circle_rounded,
                   size: 20),
-              label: Text(isDone ? 'إلغاء الإنجاز' : 'تم الإنجاز اليوم'),
+              label: Text(
+                isDone ? l10n.actDetailsUndoDone : l10n.actDetailsMarkDone,
+              ),
             ),
             if (!isDone) ...[
               const SizedBox(height: 8),
@@ -159,7 +165,11 @@ class ActivityDetailsSheet extends StatelessWidget {
                 icon: Icon(
                     isSkipped ? Icons.undo_rounded : Icons.skip_next_rounded,
                     size: 18),
-                label: Text(isSkipped ? 'إلغاء التخطي' : 'تخطي اليوم'),
+                label: Text(
+                  isSkipped
+                      ? l10n.actDetailsUndoSkip
+                      : l10n.actDetailsSkipToday,
+                ),
               ),
             ],
           ],
@@ -193,7 +203,7 @@ class ActivityDetailsSheet extends StatelessWidget {
     );
   }
 
-  Widget _buildProgressSection(BuildContext context) {
+  Widget _buildProgressSection(BuildContext context, AppLocalizations l10n) {
     final cur = activity.getProgressOn(dateStr);
     final tgt = activity.targetGoal!;
     final u = activity.goalUnit ?? '';
@@ -214,10 +224,10 @@ class ActivityDetailsSheet extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('الهدف اليومي: ${tgt.toInt()} $u',
+              Text(l10n.actDetailsDailyGoal(tgt.toInt(), u),
                   style: const TextStyle(
                       fontSize: 12.5, fontWeight: FontWeight.bold)),
-              Text('المحقق: ${cur.toInt()} $u',
+              Text(l10n.actDetailsAchieved(cur.toInt(), u),
                   style: TextStyle(
                       fontSize: 12.5,
                       color: cur >= tgt ? Colors.green : null,
@@ -240,25 +250,25 @@ class ActivityDetailsSheet extends StatelessWidget {
           OutlinedButton.icon(
             onPressed: onAddProgress,
             icon: const Icon(Icons.add_circle_outline, size: 16),
-            label: const Text('تسجيل تقدم جديد'),
+            label: Text(l10n.actDetailsLogProgress),
           ),
         ],
       ),
     );
   }
 
-  String _repetitionLabel(ActivityRepetition rep) {
+  String _repetitionLabel(AppLocalizations l10n, ActivityRepetition rep) {
     switch (rep) {
       case ActivityRepetition.once:
-        return 'مرة واحدة';
+        return l10n.actRepeatOnce;
       case ActivityRepetition.daily:
-        return 'يومياً';
+        return l10n.actRepeatDaily;
       case ActivityRepetition.weekly:
-        return 'أسبوعياً';
+        return l10n.actRepeatWeekly;
       case ActivityRepetition.monthly:
-        return 'شهرياً';
+        return l10n.actRepeatMonthly;
       case ActivityRepetition.open:
-        return 'مفتوحة (حتى الإتمام)';
+        return l10n.actRepeatOpenUntilDone;
     }
   }
 }

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../domain/project_aggregate.dart';
 
 class ProjectsOverviewHeader extends StatelessWidget {
@@ -17,6 +18,7 @@ class ProjectsOverviewHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
@@ -95,7 +97,7 @@ class ProjectsOverviewHeader extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'لوحة إنجاز المشاريع',
+                    l10n.projOverviewTitle,
                     style: theme.textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w800,
                       fontSize: 15,
@@ -107,16 +109,16 @@ class ProjectsOverviewHeader extends StatelessWidget {
                     runSpacing: 6,
                     children: [
                       _MiniStatPill(
-                        label: '${projects.length} مشاريع',
+                        label: l10n.projCountPill(projects.length),
                         color: colorScheme.primary,
                       ),
                       _MiniStatPill(
-                        label: '$completedTasks منجزة',
+                        label: l10n.projDonePill(completedTasks),
                         color: const Color(0xFF34C759),
                       ),
                       if (remainingTasks > 0)
                         _MiniStatPill(
-                          label: '$remainingTasks متبقية',
+                          label: l10n.projRemainingPill(remainingTasks),
                           color: colorScheme.onSurface.withValues(alpha: 0.62),
                           neutral: true,
                         ),
@@ -135,7 +137,7 @@ class ProjectsOverviewHeader extends StatelessWidget {
                   onOpenTemplates();
                 },
                 child: Tooltip(
-                  message: 'إضافة من القوالب',
+                  message: l10n.projAddFromTemplates,
                   child: Padding(
                     padding: const EdgeInsets.all(9),
                     child: Icon(

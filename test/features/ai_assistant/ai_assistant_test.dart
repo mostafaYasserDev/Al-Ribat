@@ -1,3 +1,4 @@
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'dart:io';
 
 import 'package:al_ribat/core/constants/prayer_phase.dart';
@@ -274,6 +275,9 @@ void main() {
           ),
         ],
         child: const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Directionality(
             textDirection: TextDirection.rtl,
             child: AiChatScreen(),
@@ -344,6 +348,9 @@ void main() {
           aiProactiveAlertProvider.overrideWith((ref) => testAlert),
         ],
         child: const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: Directionality(
               textDirection: TextDirection.rtl,
@@ -410,6 +417,9 @@ void main() {
           ),
         ],
         child: const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Directionality(
             textDirection: TextDirection.rtl,
             child: AiChatScreen(),
@@ -501,6 +511,9 @@ void main() {
           ),
         ],
         child: const MaterialApp(
+          locale: Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Directionality(
             textDirection: TextDirection.rtl,
             child: Scaffold(

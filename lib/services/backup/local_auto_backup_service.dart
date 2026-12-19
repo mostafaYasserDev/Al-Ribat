@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'dart:io';
 
 import 'package:al_ribat/core/errors/error_reporter.dart';
@@ -274,7 +275,7 @@ abstract final class LocalAutoBackupService {
 
     final parentDir = File(path).parent.path;
     final dest = await FilePicker.platform.saveFile(
-      dialogTitle: 'حفظ نسخة من الملف التلقائي',
+      dialogTitle: ActiveL10n.current.autoBackupSaveDialog,
       fileName: fileName,
       initialDirectory: await Directory(parentDir).exists() ? parentDir : null,
       type: FileType.custom,
@@ -307,11 +308,11 @@ abstract final class LocalAutoBackupService {
     final path = statusNotifier.value.filePath ?? await resolveTargetPath();
     final file = File(path);
     if (!await file.exists()) {
-      throw Exception('لا يوجد ملف حفظ تلقائي بعد.');
+      throw Exception(ActiveL10n.current.autoBackupMissing);
     }
     final raw = await file.readAsString();
     if (raw.trim().isEmpty) {
-      throw const FormatException('ملف الحفظ التلقائي فارغ.');
+      throw FormatException(ActiveL10n.current.autoBackupEmpty);
     }
     await BackupExportService.restoreFromJsonString(raw, mode: mode);
   }

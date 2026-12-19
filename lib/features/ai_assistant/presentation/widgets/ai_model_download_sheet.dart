@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../settings/presentation/widgets/settings_ui_components.dart';
 import '../../application/ai_providers.dart';
 import '../../data/model_download_manager.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../domain/ai_local_model_spec.dart';
 
 Future<bool?> showModelDownloadSheet(
@@ -39,6 +40,7 @@ class _ModelDownloadSheet extends ConsumerWidget {
         : const ModelDownloadProgress(status: ModelDownloadStatus.idle);
     final isDownloading = progress.status == ModelDownloadStatus.downloading;
 
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final receivedMb =
@@ -92,10 +94,7 @@ class _ModelDownloadSheet extends ConsumerWidget {
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Text(
-                  '⚠️ تنبيه الموارد قبل التنزيل:\n'
-                  '• مساحة التخزين المطلوبة: ${spec.sizeMb} ميجابايت\n'
-                  '• الذاكرة العشوائية الموصى بها: $ramGb جيجابايت\n'
-                  '• يُنصح بالتنزيل عبر شبكة واي فاي',
+                  l10n.aiDlResourceWarning(spec.sizeMb, ramGb),
                   style: theme.textTheme.bodySmall?.copyWith(height: 1.55),
                 ),
               ),
@@ -125,13 +124,13 @@ class _ModelDownloadSheet extends ConsumerWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      '$receivedMb / $totalMb ميجابايت',
+                      l10n.aiDlProgressMb(receivedMb, totalMb),
                       style: theme.textTheme.bodySmall?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                     Text(
-                      '$speedMb ميجابايت/ث',
+                      l10n.aiDlSpeedMb(speedMb),
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurface.withValues(alpha: 0.6),
                       ),
@@ -159,10 +158,10 @@ class _ModelDownloadSheet extends ConsumerWidget {
                                 const Color(0xFFFF9500).withValues(alpha: 0.14),
                             borderRadius: BorderRadius.circular(13),
                           ),
-                          child: const Center(
+                          child: Center(
                             child: Text(
-                              'إكمال لاحقاً',
-                              style: TextStyle(
+                              l10n.aiDlResumeLater,
+                              style: const TextStyle(
                                 fontWeight: FontWeight.w700,
                                 color: Color(0xFFFF9500),
                               ),
@@ -185,10 +184,10 @@ class _ModelDownloadSheet extends ConsumerWidget {
                             color: colorScheme.primary,
                             borderRadius: BorderRadius.circular(13),
                           ),
-                          child: const Center(
+                          child: Center(
                             child: Text(
-                              'متابعة في الخلفية',
-                              style: TextStyle(
+                              l10n.aiDlContinueBg,
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -212,10 +211,11 @@ class _ModelDownloadSheet extends ConsumerWidget {
                                 colorScheme.onSurface.withValues(alpha: 0.08),
                             borderRadius: BorderRadius.circular(13),
                           ),
-                          child: const Center(
+                          child: Center(
                             child: Text(
-                              'إغلاق',
-                              style: TextStyle(fontWeight: FontWeight.w700),
+                              l10n.actionClose,
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.w700),
                             ),
                           ),
                         ),
@@ -237,10 +237,10 @@ class _ModelDownloadSheet extends ConsumerWidget {
                             color: colorScheme.primary,
                             borderRadius: BorderRadius.circular(13),
                           ),
-                          child: const Center(
+                          child: Center(
                             child: Text(
-                              'بدء التنزيل',
-                              style: TextStyle(
+                              l10n.aiDlStartBtn,
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.w800,
                               ),

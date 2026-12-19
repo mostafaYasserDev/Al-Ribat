@@ -1108,5 +1108,604 @@
   "aiReflectionReviewTitle": "مراجعة ملخص التأملات قبل المشاركة",
   "aiReflectionReviewBody": "تم تلخيص تأملاتك محلياً بدون إرسال أي نص حرفي. هذا هو النص الذي سيصل للمساعد:",
   "aiDoNotShare": "عدم المشاركة",
-  "aiApproveAndShare": "موافقة ومشاركة"
+  "aiApproveAndShare": "موافقة ومشاركة",
+  "aiTyping": "يكتب…",
+  "aiReplyCopied": "تم نسخ الرد",
+  "aiCopyBtn": "نسخ",
+  "aiToolAddActivity": "إضافة نشاط: {title}",
+  "@aiToolAddActivity": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "aiToolInProject": "ضمن مشروع: {name}",
+  "@aiToolInProject": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiToolSuggestedByAi": "مقترح من المساعد",
+  "aiToolEditActivity": "تعديل نشاط: {title}",
+  "@aiToolEditActivity": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "aiToolNewName": "الاسم الجديد: {name}",
+  "@aiToolNewName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiToolUpdateSchedule": "تحديث التوقيت أو التكرار",
+  "aiToolDeleteActivity": "حذف نشاط: {title}",
+  "@aiToolDeleteActivity": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "aiToolDeleteRequiresConfirm": "يتطلب تأكيدك قبل الحذف النهائي",
+  "aiToolCreateProject": "إنشاء مشروع: {name}",
+  "@aiToolCreateProject": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiToolNewProject": "مشروع جديد",
+  "aiToolIncludesTasks": "يتضمن {count} مهام",
+  "@aiToolIncludesTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiToolIgnore": "تجاهل",
+  "aiToolConfirmAndAdd": "تأكيد وإضافة",
+  "aiToolExecuted": "تم التنفيذ والإضافة بنجاح",
+  "aiToolDismissed": "تم تجاهل الاقتراح",
+  "aiDlResourceWarning": "⚠️ تنبيه الموارد قبل التنزيل:\n• مساحة التخزين المطلوبة: {sizeMb} ميجابايت\n• الذاكرة العشوائية الموصى بها: {ramGb} جيجابايت\n• يُنصح بالتنزيل عبر شبكة واي فاي",
+  "@aiDlResourceWarning": {
+    "placeholders": {
+      "sizeMb": {
+        "type": "int"
+      },
+      "ramGb": {
+        "type": "String"
+      }
+    }
+  },
+  "aiDlProgressMb": "{received} / {total} ميجابايت",
+  "@aiDlProgressMb": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "aiDlSpeedMb": "{speed} ميجابايت/ث",
+  "@aiDlSpeedMb": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "aiDlResumeLater": "إكمال لاحقاً",
+  "aiDlContinueBg": "متابعة في الخلفية",
+  "aiDlStartBtn": "بدء التنزيل",
+  "aiDlCompletedReady": "اكتمل التنزيل وجاهز للاستخدام",
+  "aiDlPausedAtPct": "متوقف عند {pct}% · اضغط للإكمال",
+  "@aiDlPausedAtPct": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "aiDlSpeedWithPct": "{pct}% · {speed} ميجابايت/ث",
+  "@aiDlSpeedWithPct": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      },
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "aiDlResumeBtn": "إكمال",
+  "aiDlPauseBtn": "إيقاف",
+  "aiProactiveDismissToday": "إخفاء اليوم",
+  "aiProactiveDiscussCta": "ناقش المساعد لحلها",
+  "actDetailsRepeat": "التكرار",
+  "actDetailsLinkedPrayer": "مرتبط بصلاة",
+  "actDetailsProject": "المشروع",
+  "actDetailsEdit": "تعديل",
+  "actDetailsUndoDone": "إلغاء الإنجاز",
+  "actDetailsMarkDone": "تم الإنجاز اليوم",
+  "actDetailsUndoSkip": "إلغاء التخطي",
+  "actDetailsSkipToday": "تخطي اليوم",
+  "actDetailsDailyGoal": "الهدف اليومي: {target} {unit}",
+  "@actDetailsDailyGoal": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "actDetailsAchieved": "المحقق: {current} {unit}",
+  "@actDetailsAchieved": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "actDetailsLogProgress": "تسجيل تقدم جديد",
+  "actRepeatOnce": "مرة واحدة",
+  "actRepeatDaily": "يومياً",
+  "actRepeatWeekly": "أسبوعياً",
+  "actRepeatMonthly": "شهرياً",
+  "actRepeatOpenUntilDone": "مفتوحة (حتى الإتمام)",
+  "actProgressTitle": "إضافة تقدم: {title}",
+  "@actProgressTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "actProgressCurrent": "المسجل حالياً: {current} من {target} {unit}",
+  "@actProgressCurrent": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "actProgressAmountLabel": "المقدار المراد إضافته ({unit})",
+  "@actProgressAmountLabel": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "actProgressHintExample": "مثال: 10",
+  "actProgressSubmit": "تسجيل التقدم",
+  "addActCreateNewProject": "إنشاء مشروع جديد",
+  "addActGeneralGroup": "عام (بدون جانب محدد)",
+  "addActAddGroupHint": "إضافة جانب جديد…",
+  "addActGroupLabel": "الجانب",
+  "addActGeneralShort": "عام",
+  "addActFreeLabel": "حرة",
+  "addActRepeatOnceShort": "مرة",
+  "addActSetExactTime": "تحديد وقت بالساعة",
+  "addActTimeAtChange": "الساعة {time}  (تغيير)",
+  "@addActTimeAtChange": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "addActUnitPage": "صفحة",
+  "addActUnitMinute": "دقيقة",
+  "addActUnitTime": "مرة",
+  "addActCustomUnitTitle": "وحدة قياس مخصصة",
+  "addActCustomUnitHint": "مثال: ركعة، آية، كوب، ساعة…",
+  "addActCustomShort": "مخصصة",
+  "addActGoalLabel": "الهدف:",
+  "actFreeTasksTitle": "المهام الحرة (بدون صلاة محددة)",
+  "actFreeTasksCount": "{count} أنشطة",
+  "@actFreeTasksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actFreeTasksEmpty": "لا توجد مهام حرة بعد",
+  "projTaskActionsTitle": "خيارات المهمة",
+  "projTaskScheduleToday": "جدولة اليوم",
+  "projTaskDetails": "تفاصيل المهمة",
+  "projTaskEdit": "تعديل المهمة",
+  "projTaskDelete": "حذف المهمة",
+  "projTaskMoveGroup": "نقل إلى جانب آخر",
+  "projTaskDone": "مكتملة",
+  "projTaskDeletedSnack": "تم حذف المهمة",
+  "projTaskScheduledSnack": "تمت جدولة المهمة لليوم",
+  "projTaskEmptyGroup": "فارغة",
+  "projTaskAddTooltip": "إضافة مهمة",
+  "projTaskAddFirst": "أضف أول مهمة في هذا الجانب",
+  "projTaskAddNewTitle": "إضافة مهمة جديدة",
+  "projGroupsCount": "{count} مجموعات",
+  "@projGroupsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projOverviewTitle": "لوحة إنجاز المشاريع",
+  "projCountPill": "{count} مشاريع",
+  "@projCountPill": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projDonePill": "{count} منجزة",
+  "@projDonePill": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projRemainingPill": "{count} متبقية",
+  "@projRemainingPill": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projAddFromTemplates": "إضافة من القوالب",
+  "projHeaderStats": "{groups} مجموعات • {done} من {total} مهام منجزة",
+  "@projHeaderStats": {
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      },
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "locManualTitle": "تحديد الموقع يدوياً",
+  "locNoResults": "لم يُعثر على نتائج مطابقة. جرّب كتابة اسم المدينة أو الدولة.",
+  "locPopularCities": "مدن شائعة للاختيار السريع:",
+  "locOrSearchHint": "أو ابحث عن أي مدينة أو حي:",
+  "locSearchExample": "مثال: أسيوط، مصر أو Paris",
+  "prayerRemainingUntilAdhan": "متبقي {remaining} حتى الأذان",
+  "@prayerRemainingUntilAdhan": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerTimeNowEndsAt": "دخل وقت الصلاة — ينتهي {endTime}",
+  "@prayerTimeNowEndsAt": {
+    "placeholders": {
+      "endTime": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerTimePassed": "انقضى وقت هذه الصلاة",
+  "welcomeTitle": "مرحباً بك في الرباط",
+  "welcomeLocBody": "لضبط مواقيت الصلاة بدقة حسب مدينتك، اختر الطريقة التي تفضلها لتحديد موقعك:",
+  "welcomeLocAuto": "تحديد الموقع تلقائياً",
+  "welcomeLocManual": "اختيار المدينة يدوياً",
+  "welcomeGpsDisabled": "خدمة الموقع (GPS) مغلقة في الجهاز. فعّلها أو اختر المدينة يدوياً.",
+  "welcomeGpsUnavailable": "خدمة الموقع غير متاحة هنا، اختر المدينة يدوياً.",
+  "welcomeGpsPermission": "يلزم منح صلاحية الموقع لاختيار الوضع التلقائي.",
+  "welcomeLocSetSnack": "تم ضبط الموقع يدوياً: {place}",
+  "@welcomeLocSetSnack": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "appLockReason": "قم بالتحقق لفتح تطبيق الرباط",
+  "appLockWrongPin": "رمز المرور غير صحيح",
+  "appLockTooMany": "محاولات كثيرة، انتظر {seconds} ثانية",
+  "@appLockTooMany": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "appLockAppName": "تطبيق الرباط",
+  "appLockEnterPin": "أدخل رمز المرور للمتابعة",
+  "iconCatWorship": "العبادات",
+  "iconCatWork": "العلم والعمل",
+  "iconCatHealth": "الصحة والرياضة",
+  "iconCatLife": "الحياة والعادات",
+  "iconSearchCurrent": "ابحث (الحالية: {name})…",
+  "@iconSearchCurrent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "iconSearchHint": "ابحث عن أيقونة بالاسم…",
+  "iconNoMatch": "لا توجد أيقونة مطابقة",
+  "timeAmFull": "صباحاً",
+  "timePmFull": "مساءً",
+  "timePickerTitle": "تحديد الوقت",
+  "timeAmBtn": "صباحاً (ص)",
+  "timePmBtn": "مساءً (م)",
+  "timeConfirmBtn": "تأكيد الوقت",
+  "dayTomorrow": "غداً",
+  "actionRetry": "إعادة المحاولة",
+  "failGoogleSha1": "تعذر تسجيل الدخول بحساب Google (تحقق من بصمة SHA-1 وإعدادات Google Play/Firebase).",
+  "failNoInternet": "لا يوجد اتصال بالإنترنت. تحقق من الشبكة ثم حاول مجدداً.",
+  "failInvalidData": "البيانات غير صالحة. تأكد من الملف وحاول مرة أخرى.",
+  "failStorage": "تعذر حفظ البيانات. حاول مرة أخرى.",
+  "failLocation": "تعذر تحديد الموقع. يمكنك إدخال المدينة يدوياً من الإعدادات.",
+  "failPermission": "الصلاحية مرفوضة. فعّلها من إعدادات التطبيق ثم حاول مرة أخرى.",
+  "failNotification": "تعذر ضبط الإشعارات. تأكد من تفعيل الإشعارات للتطبيق.",
+  "failSync": "تعذرت المزامنة الآن. بياناتك محفوظة محلياً، حاول لاحقاً.",
+  "failUnknown": "حدث خطأ غير متوقع. حاول مرة أخرى.",
+  "projTaskDoneSnack": "تم إنجاز \"{title}\" ✓",
+  "@projTaskDoneSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "projTaskUndoDoneSnack": "تم التراجع عن إنجاز \"{title}\"",
+  "@projTaskUndoDoneSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "projTaskDeletedTitleSnack": "تم حذف «{title}».",
+  "@projTaskDeletedTitleSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "projTaskSkippedTitleSnack": "تم تخطي «{title}» لليوم.",
+  "@projTaskSkippedTitleSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "projTaskEndedTitleSnack": "تم إيقاف «{title}» للمستقبل.",
+  "@projTaskEndedTitleSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "projTaskAddedProgressSnack": "تمت إضافة {value} {unit} إلى \"{title}\"",
+  "@projTaskAddedProgressSnack": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "syncFirebaseNotConfigured": "خدمة Firebase غير مهيأة على هذا الجهاز.",
+  "syncSignInRequired": "يجب تسجيل الدخول أولاً لمزامنة البيانات.",
+  "syncNoCloudBackup": "لا توجد نسخة سحابية محفوظة لهذا الحساب.",
+  "googleSignInCancelled": "تم إلغاء تسجيل الدخول بحساب Google.",
+  "googleAccountMismatch": "حساب Google المختار لا يطابق الحساب المسجّل به في التطبيق. أعد تسجيل الدخول بنفس الحساب.",
+  "googleScopeDenied": "لم يتم منح الصلاحية المطلوبة من حساب Google.",
+  "driveAccessFailed": "تعذر الوصول إلى Google Drive ({code}).",
+  "@driveAccessFailed": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "driveUpdateFailed": "فشل تحديث النسخة على Google Drive ({code}).",
+  "@driveUpdateFailed": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "driveUploadFailed": "فشل رفع النسخة إلى Google Drive ({code}).",
+  "@driveUploadFailed": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "driveDownloadFailed": "تعذر تنزيل النسخة من Google Drive ({code}).",
+  "@driveDownloadFailed": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "gcalTitle": "الرباط — أوقات الصلاة",
+  "gcalDesc": "أوقات الصلاة والأنشطة المجدولة من تطبيق الرباط",
+  "gcalCreateFailed": "تعذر إنشاء تقويم الرباط في Google ({code}).",
+  "@gcalCreateFailed": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "gcalMissingId": "لم يُعد Google معرف التقويم الجديد.",
+  "gcalSyncFailed": "تعذرت مزامنة أحداث اليوم مع تقويم Google. تحقق من الاتصال والصلاحيات.",
+  "icsPrayerSummary": "صلاة {prayer}",
+  "@icsPrayerSummary": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "icsPrayerDesc": "وقت صلاة {prayer} — تطبيق الرباط",
+  "@icsPrayerDesc": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "icsActivityDesc": "نشاط مجدول — تطبيق الرباط",
+  "icsShareSubject": "جدول الرباط (.ics)",
+  "icsSaveTitle": "تصدير جدول اليوم (.ics)",
+  "backupSaveDialog": "حفظ النسخة الاحتياطية",
+  "backupPickDialog": "اختر ملف النسخة الاحتياطية",
+  "backupEmptyFile": "الملف فارغ أو غير قابل للقراءة.",
+  "backupInvalidSchema": "هيكلة الملف غير صحيحة.",
+  "backupUnsupportedVersion": "إصدار النسخة غير مدعوم.",
+  "autoBackupSaveDialog": "حفظ نسخة من الملف التلقائي",
+  "autoBackupMissing": "لا يوجد ملف حفظ تلقائي بعد.",
+  "autoBackupEmpty": "ملف الحفظ التلقائي فارغ.",
+  "statsFeedbackGreat": "أسبوع متوازن بين الأنشطة والتركيز — تابع على هذا المنوال.",
+  "statsFeedbackGood": "إيقاع جيد. حاول إضافة جلسة تركيز قصيرة بين الحصص.",
+  "statsFeedbackStart": "ابدأ بخطوة صغيرة بعد كل صلاة؛ التراكم يصنع الفارق.",
+  "statsGeneralNoGroup": "مهام عامة (بدون جانب)",
+  "fgPause": "إيقاف مؤقت",
+  "fgResume": "استئناف",
+  "fgChannelName": "جلسات التركيز — الرباط",
+  "fgChannelDesc": "عرض الوقت المتبقي وأزرار الإيقاف المؤقت والاستئناف والإلغاء والحفظ الجزئي.",
+  "fgDefaultTitle": "جلسة تركيز",
+  "fgPausedText": "موقوفة مؤقتاً · اضغط «استئناف» للمتابعة أو «حفظ» (بعد ١٠د)",
+  "fgActiveText": "جلسة تركيز نشطة · يمكنك الإيقاف أو الحفظ مباشرة",
+  "notifAiDlTitle": "جارٍ تنزيل {model} ({pct}%)",
+  "@notifAiDlTitle": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "notifAiDlBody": "{rec} / {tot} ميجابايت · {speed} ميجابايت/ث",
+  "@notifAiDlBody": {
+    "placeholders": {
+      "rec": {
+        "type": "String"
+      },
+      "tot": {
+        "type": "String"
+      },
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAiDlChannel": "تنزيل نماذج RibatAI",
+  "notifAiDlChannelDesc": "متابعة تقدم تنزيل نماذج الذكاء الاصطناعي المحلية.",
+  "notifAiDlPausedTitle": "توقف تنزيل {model} ({pct}%)",
+  "@notifAiDlPausedTitle": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "notifAiDlPausedBody": "تم حفظ {rec} ميجابايت · افتح التطبيق للإكمال من حيث توقفت",
+  "@notifAiDlPausedBody": {
+    "placeholders": {
+      "rec": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAiDlDoneTitle": "اكتمل تنزيل {model}",
+  "@notifAiDlDoneTitle": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAiDlDoneBody": "النموذج جاهز الآن للعمل بدون إنترنت.",
+  "notifAiAlertsChannel": "تنبيهات RibatAI الذكية",
+  "notifActsChannel": "تذكيرات الأنشطة والعادات",
+  "notifActsChannelDesc": "تنبيهات لمواعيد أداء المهام والعادات والأنشطة.",
+  "notifPrePrayerChannel": "تنبيهات اقتراب الصلاة",
+  "notifPrePrayerChannelDesc": "تذكيرات بهدوء قبل دخول وقت الصلاة للاستعداد.",
+  "notifPostPrayerChannel": "مراحل اليوم وأوقات الصلاة",
+  "notifPostPrayerChannelDesc": "رسائل تحفيزية بعد الصلاة لتحديد أهداف المرحلة.",
+  "notifPrePrayerTitle": "اقترب وقت {prayer}",
+  "@notifPrePrayerTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPrePrayerQuietBody": "وضع الهدوء مفعل. أنهِ ما لديك واستعد للصلاة.",
+  "notifPrePrayerReadyBody": "استعد بهدوء للصلاة القادمة",
+  "notifPostPrayerTitle": "بدأت مرحلة {prayer}",
+  "@notifPostPrayerTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPostPrayerBody": "ما المهمة أو النشاط الذي تريد إنجازه الآن؟",
+  "notifActivityDueTitle": "موعد نشاطك: {title}",
+  "@notifActivityDueTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifFocusEndedTitle": "انتهت جلسة التركيز",
+  "notifFocusEndedChannel": "انتهاء جلسة التركيز"
 }

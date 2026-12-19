@@ -1,3 +1,4 @@
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../errors/app_failure.dart';
@@ -29,7 +30,7 @@ class AppErrorView extends StatelessWidget {
               FilledButton.icon(
                 onPressed: onRetry,
                 icon: const Icon(Icons.refresh_rounded),
-                label: const Text('إعادة المحاولة'),
+                label: Text(AppLocalizations.of(context).actionRetry),
               ),
             ],
           ],

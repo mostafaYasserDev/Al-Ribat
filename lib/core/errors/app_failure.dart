@@ -1,7 +1,9 @@
+import 'package:al_ribat/core/l10n/active_l10n.dart';
+
 /// نموذج أخطاء موحّد لكل طبقات التطبيق.
 ///
 /// الهدف: ألا تظهر رسائل Dart الخام للمستخدم، وأن تكون لكل حالة
-/// رسالة عربية واضحة توضّح ما يمكنه فعله بعدها.
+/// رسالة واضحة بلغة التطبيق توضّح ما يمكنه فعله بعدها.
 sealed class AppFailure implements Exception {
   const AppFailure(this.userMessage, {this.debugMessage});
 
@@ -13,6 +15,7 @@ sealed class AppFailure implements Exception {
 
   factory AppFailure.from(Object error, {String? fallback}) {
     if (error is AppFailure) return error;
+    final l10n = ActiveL10n.current;
     final text = error.toString().toLowerCase();
 
     if (text.contains('location') ||
@@ -33,13 +36,13 @@ sealed class AppFailure implements Exception {
         text.contains('developer_error') ||
         text.contains('sign_in_failed')) {
       return ValidationFailure(
-        'تعذر تسجيل الدخول بحساب Google (تحقق من بصمة SHA-1 وإعدادات Google Play/Firebase).',
+        l10n.failGoogleSha1,
         debugMessage: error.toString(),
       );
     }
     if (text.contains('network_error') || text.contains('socketexception')) {
       return ValidationFailure(
-        'لا يوجد اتصال بالإنترنت. تحقق من الشبكة ثم حاول مجدداً.',
+        l10n.failNoInternet,
         debugMessage: error.toString(),
       );
     }
@@ -55,8 +58,9 @@ sealed class AppFailure implements Exception {
         text.contains('format') ||
         text.contains('صيغة')) {
       return ValidationFailure(
-          'البيانات غير صالحة. تأكد من الملف وحاول مرة أخرى.',
-          debugMessage: error.toString());
+        l10n.failInvalidData,
+        debugMessage: error.toString(),
+      );
     }
 
     return UnknownFailure(fallback: fallback, debugMessage: error.toString());
@@ -64,28 +68,26 @@ sealed class AppFailure implements Exception {
 }
 
 final class StorageFailure extends AppFailure {
-  const StorageFailure({super.debugMessage})
-      : super('تعذر حفظ البيانات. حاول مرة أخرى.');
+  StorageFailure({super.debugMessage}) : super(ActiveL10n.current.failStorage);
 }
 
 final class LocationFailure extends AppFailure {
-  const LocationFailure({super.debugMessage})
-      : super('تعذر تحديد الموقع. يمكنك إدخال المدينة يدوياً من الإعدادات.');
+  LocationFailure({super.debugMessage})
+      : super(ActiveL10n.current.failLocation);
 }
 
 final class PermissionFailure extends AppFailure {
-  const PermissionFailure({super.debugMessage})
-      : super('الصلاحية مرفوضة. فعّلها من إعدادات التطبيق ثم حاول مرة أخرى.');
+  PermissionFailure({super.debugMessage})
+      : super(ActiveL10n.current.failPermission);
 }
 
 final class NotificationFailure extends AppFailure {
-  const NotificationFailure({super.debugMessage})
-      : super('تعذر ضبط الإشعارات. تأكد من تفعيل الإشعارات للتطبيق.');
+  NotificationFailure({super.debugMessage})
+      : super(ActiveL10n.current.failNotification);
 }
 
 final class SyncFailure extends AppFailure {
-  const SyncFailure({super.debugMessage})
-      : super('تعذرت المزامنة الآن. بياناتك محفوظة محلياً، حاول لاحقاً.');
+  SyncFailure({super.debugMessage}) : super(ActiveL10n.current.failSync);
 }
 
 final class ValidationFailure extends AppFailure {
@@ -93,6 +95,6 @@ final class ValidationFailure extends AppFailure {
 }
 
 final class UnknownFailure extends AppFailure {
-  const UnknownFailure({String? fallback, super.debugMessage})
-      : super(fallback ?? 'حدث خطأ غير متوقع. حاول مرة أخرى.');
+  UnknownFailure({String? fallback, super.debugMessage})
+      : super(fallback ?? ActiveL10n.current.failUnknown);
 }

@@ -3,6 +3,7 @@ import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../application/providers.dart';
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import '../core/theme/app_theme.dart';
 import '../core/theme/custom_font_loader.dart';
@@ -81,6 +82,9 @@ class _AlRibatAppState extends ConsumerState<AlRibatApp> {
     final selectedLocale = settings.language.localeCode != null
         ? Locale(settings.language.localeCode!)
         : null;
+    if (selectedLocale != null) {
+      ActiveL10n.setLocaleCode(selectedLocale.languageCode);
+    }
 
     return MaterialApp(
       navigatorKey: AlRibatApp.navigatorKey,

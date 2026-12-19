@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import 'package:al_ribat/core/ui/fast_reorderable_drag_listener.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'project_task_tile.dart';
 
 class ProjectGroupAccordion extends StatefulWidget {
@@ -42,6 +43,7 @@ class _ProjectGroupAccordionState extends State<ProjectGroupAccordion> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
@@ -163,7 +165,7 @@ class _ProjectGroupAccordionState extends State<ProjectGroupAccordion> {
                         ),
                         child: Text(
                           widget.tasks.isEmpty
-                              ? 'فارغة'
+                              ? l10n.projTaskEmptyGroup
                               : '$doneCount/${widget.tasks.length}',
                           style: TextStyle(
                             fontSize: 11,
@@ -180,7 +182,7 @@ class _ProjectGroupAccordionState extends State<ProjectGroupAccordion> {
                           Icons.add_circle_outline_rounded,
                           size: 20,
                         ),
-                        tooltip: 'إضافة مهمة',
+                        tooltip: l10n.projTaskAddTooltip,
                         onPressed: () {
                           HapticFeedback.lightImpact();
                           widget.onAddTask();
@@ -222,7 +224,7 @@ class _ProjectGroupAccordionState extends State<ProjectGroupAccordion> {
                             child: TextButton.icon(
                               onPressed: widget.onAddTask,
                               icon: const Icon(Icons.add_rounded, size: 17),
-                              label: const Text('أضف أول مهمة في هذا الجانب'),
+                              label: Text(l10n.projTaskAddFirst),
                             ),
                           )
                         else if (widget.onReorderTasks != null) ...[
@@ -286,7 +288,7 @@ class _ProjectGroupAccordionState extends State<ProjectGroupAccordion> {
                                   ),
                                   const SizedBox(width: 5),
                                   Text(
-                                    'إضافة مهمة جديدة',
+                                    l10n.projTaskAddNewTitle,
                                     style: TextStyle(
                                       fontSize: 12.5,
                                       fontWeight: FontWeight.w700,

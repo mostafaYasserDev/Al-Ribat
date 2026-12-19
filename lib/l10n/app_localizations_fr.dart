@@ -2894,4 +2894,747 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get aiApproveAndShare => 'Approuver et partager';
+
+  @override
+  String get aiTyping => 'Écrit…';
+
+  @override
+  String get aiReplyCopied => 'Réponse copiée';
+
+  @override
+  String get aiCopyBtn => 'Copier';
+
+  @override
+  String aiToolAddActivity(String title) {
+    return 'Ajouter l\'activité : $title';
+  }
+
+  @override
+  String aiToolInProject(String name) {
+    return 'Dans le projet : $name';
+  }
+
+  @override
+  String get aiToolSuggestedByAi => 'Suggéré par l\'assistant';
+
+  @override
+  String aiToolEditActivity(String title) {
+    return 'Modifier l\'activité : $title';
+  }
+
+  @override
+  String aiToolNewName(String name) {
+    return 'Nouveau nom : $name';
+  }
+
+  @override
+  String get aiToolUpdateSchedule =>
+      'Mettre à jour l\'horaire ou la récurrence';
+
+  @override
+  String aiToolDeleteActivity(String title) {
+    return 'Supprimer l\'activité : $title';
+  }
+
+  @override
+  String get aiToolDeleteRequiresConfirm =>
+      'Confirmation requise avant suppression définitive';
+
+  @override
+  String aiToolCreateProject(String name) {
+    return 'Créer le projet : $name';
+  }
+
+  @override
+  String get aiToolNewProject => 'Nouveau projet';
+
+  @override
+  String aiToolIncludesTasks(int count) {
+    return 'Inclut $count tâches';
+  }
+
+  @override
+  String get aiToolIgnore => 'Ignorer';
+
+  @override
+  String get aiToolConfirmAndAdd => 'Confirmer et ajouter';
+
+  @override
+  String get aiToolExecuted => 'Appliqué avec succès';
+
+  @override
+  String get aiToolDismissed => 'Suggestion ignorée';
+
+  @override
+  String aiDlResourceWarning(int sizeMb, String ramGb) {
+    return '⚠️ Ressources requises avant téléchargement :\n• Stockage nécessaire : $sizeMb Mo\n• RAM recommandée : $ramGb Go\n• Wi-Fi recommandé';
+  }
+
+  @override
+  String aiDlProgressMb(String received, String total) {
+    return '$received / $total Mo';
+  }
+
+  @override
+  String aiDlSpeedMb(String speed) {
+    return '$speed Mo/s';
+  }
+
+  @override
+  String get aiDlResumeLater => 'Reprendre plus tard';
+
+  @override
+  String get aiDlContinueBg => 'Continuer en arrière-plan';
+
+  @override
+  String get aiDlStartBtn => 'Lancer le téléchargement';
+
+  @override
+  String get aiDlCompletedReady => 'Téléchargement terminé et prêt';
+
+  @override
+  String aiDlPausedAtPct(int pct) {
+    return 'En pause à $pct % · Appuie pour reprendre';
+  }
+
+  @override
+  String aiDlSpeedWithPct(int pct, String speed) {
+    return '$pct % · $speed Mo/s';
+  }
+
+  @override
+  String get aiDlResumeBtn => 'Reprendre';
+
+  @override
+  String get aiDlPauseBtn => 'Pause';
+
+  @override
+  String get aiProactiveDismissToday => 'Masquer aujourd\'hui';
+
+  @override
+  String get aiProactiveDiscussCta => 'En discuter avec l\'assistant';
+
+  @override
+  String get actDetailsRepeat => 'Récurrence';
+
+  @override
+  String get actDetailsLinkedPrayer => 'Prière associée';
+
+  @override
+  String get actDetailsProject => 'Projet';
+
+  @override
+  String get actDetailsEdit => 'Modifier';
+
+  @override
+  String get actDetailsUndoDone => 'Annuler';
+
+  @override
+  String get actDetailsMarkDone => 'Marquer fait';
+
+  @override
+  String get actDetailsUndoSkip => 'Annuler le saut';
+
+  @override
+  String get actDetailsSkipToday => 'Passer aujourd\'hui';
+
+  @override
+  String actDetailsDailyGoal(int target, String unit) {
+    return 'Objectif quotidien : $target $unit';
+  }
+
+  @override
+  String actDetailsAchieved(int current, String unit) {
+    return 'Réalisé : $current $unit';
+  }
+
+  @override
+  String get actDetailsLogProgress => 'Noter un progrès';
+
+  @override
+  String get actRepeatOnce => 'Une fois';
+
+  @override
+  String get actRepeatDaily => 'Quotidien';
+
+  @override
+  String get actRepeatWeekly => 'Hebdomadaire';
+
+  @override
+  String get actRepeatMonthly => 'Mensuel';
+
+  @override
+  String get actRepeatOpenUntilDone => 'Ouverte (jusqu\'à réalisation)';
+
+  @override
+  String actProgressTitle(String title) {
+    return 'Ajouter un progrès : $title';
+  }
+
+  @override
+  String actProgressCurrent(int current, int target, String unit) {
+    return 'Actuel : $current sur $target $unit';
+  }
+
+  @override
+  String actProgressAmountLabel(String unit) {
+    return 'Quantité à ajouter ($unit)';
+  }
+
+  @override
+  String get actProgressHintExample => 'ex. 10';
+
+  @override
+  String get actProgressSubmit => 'Enregistrer';
+
+  @override
+  String get addActCreateNewProject => 'Créer un projet';
+
+  @override
+  String get addActGeneralGroup => 'Général (sans section)';
+
+  @override
+  String get addActAddGroupHint => 'Ajouter une section…';
+
+  @override
+  String get addActGroupLabel => 'Section';
+
+  @override
+  String get addActGeneralShort => 'Général';
+
+  @override
+  String get addActFreeLabel => 'Libre';
+
+  @override
+  String get addActRepeatOnceShort => '1 fois';
+
+  @override
+  String get addActSetExactTime => 'Définir une heure';
+
+  @override
+  String addActTimeAtChange(String time) {
+    return '$time  (modifier)';
+  }
+
+  @override
+  String get addActUnitPage => 'page';
+
+  @override
+  String get addActUnitMinute => 'min';
+
+  @override
+  String get addActUnitTime => 'fois';
+
+  @override
+  String get addActCustomUnitTitle => 'Unité personnalisée';
+
+  @override
+  String get addActCustomUnitHint => 'ex. rak\'a, verset, verre, heure…';
+
+  @override
+  String get addActCustomShort => 'Autre';
+
+  @override
+  String get addActGoalLabel => 'Objectif :';
+
+  @override
+  String get actFreeTasksTitle => 'Tâches libres (sans prière)';
+
+  @override
+  String actFreeTasksCount(int count) {
+    return '$count activités';
+  }
+
+  @override
+  String get actFreeTasksEmpty => 'Aucune tâche libre pour l\'instant';
+
+  @override
+  String get projTaskActionsTitle => 'Options de tâche';
+
+  @override
+  String get projTaskScheduleToday => 'Planifier aujourd\'hui';
+
+  @override
+  String get projTaskDetails => 'Détails de la tâche';
+
+  @override
+  String get projTaskEdit => 'Modifier la tâche';
+
+  @override
+  String get projTaskDelete => 'Supprimer la tâche';
+
+  @override
+  String get projTaskMoveGroup => 'Déplacer vers une section';
+
+  @override
+  String get projTaskDone => 'Terminée';
+
+  @override
+  String get projTaskDeletedSnack => 'Tâche supprimée';
+
+  @override
+  String get projTaskScheduledSnack => 'Tâche planifiée pour aujourd\'hui';
+
+  @override
+  String get projTaskEmptyGroup => 'Vide';
+
+  @override
+  String get projTaskAddTooltip => 'Ajouter une tâche';
+
+  @override
+  String get projTaskAddFirst => 'Ajoute la première tâche ici';
+
+  @override
+  String get projTaskAddNewTitle => 'Nouvelle tâche';
+
+  @override
+  String projGroupsCount(int count) {
+    return '$count sections';
+  }
+
+  @override
+  String get projOverviewTitle => 'Aperçu des projets';
+
+  @override
+  String projCountPill(int count) {
+    return '$count projets';
+  }
+
+  @override
+  String projDonePill(int count) {
+    return '$count faites';
+  }
+
+  @override
+  String projRemainingPill(int count) {
+    return '$count restantes';
+  }
+
+  @override
+  String get projAddFromTemplates => 'Ajouter depuis les modèles';
+
+  @override
+  String projHeaderStats(int groups, int done, int total) {
+    return '$groups sections • $done sur $total tâches faites';
+  }
+
+  @override
+  String get locManualTitle => 'Définir le lieu manuellement';
+
+  @override
+  String get locNoResults => 'Aucun résultat. Essaie une ville ou un pays.';
+
+  @override
+  String get locPopularCities => 'Villes populaires :';
+
+  @override
+  String get locOrSearchHint => 'Ou recherche une ville ou un quartier :';
+
+  @override
+  String get locSearchExample => 'ex. Le Caire ou Paris';
+
+  @override
+  String prayerRemainingUntilAdhan(String remaining) {
+    return '$remaining avant l\'adhan';
+  }
+
+  @override
+  String prayerTimeNowEndsAt(String endTime) {
+    return 'Heure de prière — fin à $endTime';
+  }
+
+  @override
+  String get prayerTimePassed => 'Ce créneau de prière est passé';
+
+  @override
+  String get welcomeTitle => 'Bienvenue dans Al-Ribat';
+
+  @override
+  String get welcomeLocBody =>
+      'Pour calculer précisément les prières selon ta ville, choisis comment définir ta position :';
+
+  @override
+  String get welcomeLocAuto => 'Détecter automatiquement';
+
+  @override
+  String get welcomeLocManual => 'Choisir la ville manuellement';
+
+  @override
+  String get welcomeGpsDisabled =>
+      'La localisation (GPS) est désactivée. Active-la ou choisis une ville.';
+
+  @override
+  String get welcomeGpsUnavailable =>
+      'Service de localisation indisponible ici. Choisis une ville.';
+
+  @override
+  String get welcomeGpsPermission =>
+      'L\'autorisation de localisation est requise.';
+
+  @override
+  String welcomeLocSetSnack(String place) {
+    return 'Lieu défini : $place';
+  }
+
+  @override
+  String get appLockReason => 'Vérifie pour déverrouiller Al-Ribat';
+
+  @override
+  String get appLockWrongPin => 'Code incorrect';
+
+  @override
+  String appLockTooMany(int seconds) {
+    return 'Trop d\'essais. Attends $seconds s';
+  }
+
+  @override
+  String get appLockAppName => 'Al-Ribat';
+
+  @override
+  String get appLockEnterPin => 'Saisis le code pour continuer';
+
+  @override
+  String get iconCatWorship => 'Culte';
+
+  @override
+  String get iconCatWork => 'Étude & Travail';
+
+  @override
+  String get iconCatHealth => 'Santé & Sport';
+
+  @override
+  String get iconCatLife => 'Vie & Habitudes';
+
+  @override
+  String iconSearchCurrent(String name) {
+    return 'Rechercher (actuelle : $name)…';
+  }
+
+  @override
+  String get iconSearchHint => 'Rechercher une icône…';
+
+  @override
+  String get iconNoMatch => 'Aucune icône correspondante';
+
+  @override
+  String get timeAmFull => 'AM';
+
+  @override
+  String get timePmFull => 'PM';
+
+  @override
+  String get timePickerTitle => 'Choisir l\'heure';
+
+  @override
+  String get timeAmBtn => 'AM';
+
+  @override
+  String get timePmBtn => 'PM';
+
+  @override
+  String get timeConfirmBtn => 'Confirmer';
+
+  @override
+  String get dayTomorrow => 'Demain';
+
+  @override
+  String get actionRetry => 'Réessayer';
+
+  @override
+  String get failGoogleSha1 =>
+      'Connexion Google impossible (vérifie l\'empreinte SHA-1 et les réglages Google Play/Firebase).';
+
+  @override
+  String get failNoInternet =>
+      'Aucune connexion Internet. Vérifie ton réseau et réessaie.';
+
+  @override
+  String get failInvalidData =>
+      'Données invalides. Vérifie le fichier et réessaie.';
+
+  @override
+  String get failStorage => 'Impossible d\'enregistrer les données. Réessaie.';
+
+  @override
+  String get failLocation =>
+      'Localisation impossible. Tu peux saisir ta ville dans les Réglages.';
+
+  @override
+  String get failPermission =>
+      'Autorisation refusée. Active-la dans les réglages et réessaie.';
+
+  @override
+  String get failNotification =>
+      'Impossible de régler les notifications. Vérifie qu\'elles sont activées.';
+
+  @override
+  String get failSync =>
+      'Synchronisation impossible pour le moment. Tes données sont sûres en local.';
+
+  @override
+  String get failUnknown => 'Une erreur inattendue s\'est produite. Réessaie.';
+
+  @override
+  String projTaskDoneSnack(String title) {
+    return '\"$title\" terminée ✓';
+  }
+
+  @override
+  String projTaskUndoDoneSnack(String title) {
+    return '\"$title\" décochée';
+  }
+
+  @override
+  String projTaskDeletedTitleSnack(String title) {
+    return '\"$title\" supprimée.';
+  }
+
+  @override
+  String projTaskSkippedTitleSnack(String title) {
+    return '\"$title\" passée aujourd\'hui.';
+  }
+
+  @override
+  String projTaskEndedTitleSnack(String title) {
+    return '\"$title\" arrêtée pour la suite.';
+  }
+
+  @override
+  String projTaskAddedProgressSnack(String value, String unit, String title) {
+    return '$value $unit ajouté à \"$title\"';
+  }
+
+  @override
+  String get syncFirebaseNotConfigured =>
+      'Firebase n\'est pas configuré sur cet appareil.';
+
+  @override
+  String get syncSignInRequired => 'Connecte-toi d\'abord pour synchroniser.';
+
+  @override
+  String get syncNoCloudBackup => 'Aucune sauvegarde cloud pour ce compte.';
+
+  @override
+  String get googleSignInCancelled => 'Connexion Google annulée.';
+
+  @override
+  String get googleAccountMismatch =>
+      'Le compte Google choisi ne correspond pas à ton compte connecté.';
+
+  @override
+  String get googleScopeDenied =>
+      'L\'autorisation Google requise n\'a pas été accordée.';
+
+  @override
+  String driveAccessFailed(int code) {
+    return 'Accès à Google Drive impossible ($code).';
+  }
+
+  @override
+  String driveUpdateFailed(int code) {
+    return 'Mise à jour sur Google Drive échouée ($code).';
+  }
+
+  @override
+  String driveUploadFailed(int code) {
+    return 'Envoi vers Google Drive échoué ($code).';
+  }
+
+  @override
+  String driveDownloadFailed(int code) {
+    return 'Téléchargement depuis Google Drive échoué ($code).';
+  }
+
+  @override
+  String get gcalTitle => 'Al-Ribat — Horaires de prière';
+
+  @override
+  String get gcalDesc => 'Horaires de prière et activités depuis Al-Ribat';
+
+  @override
+  String gcalCreateFailed(int code) {
+    return 'Impossible de créer le calendrier Al-Ribat dans Google ($code).';
+  }
+
+  @override
+  String get gcalMissingId => 'Google n\'a pas renvoyé l\'ID du calendrier.';
+
+  @override
+  String get gcalSyncFailed =>
+      'Synchronisation Google Agenda impossible. Vérifie la connexion et les droits.';
+
+  @override
+  String icsPrayerSummary(String prayer) {
+    return 'Prière de $prayer';
+  }
+
+  @override
+  String icsPrayerDesc(String prayer) {
+    return 'Heure de la prière de $prayer — Al-Ribat';
+  }
+
+  @override
+  String get icsActivityDesc => 'Activité planifiée — Al-Ribat';
+
+  @override
+  String get icsShareSubject => 'Planning Al-Ribat (.ics)';
+
+  @override
+  String get icsSaveTitle => 'Exporter le planning du jour (.ics)';
+
+  @override
+  String get backupSaveDialog => 'Enregistrer la sauvegarde';
+
+  @override
+  String get backupPickDialog => 'Choisir le fichier de sauvegarde';
+
+  @override
+  String get backupEmptyFile => 'Fichier vide ou illisible.';
+
+  @override
+  String get backupInvalidSchema => 'Structure de fichier invalide.';
+
+  @override
+  String get backupUnsupportedVersion =>
+      'Version de sauvegarde non prise en charge.';
+
+  @override
+  String get autoBackupSaveDialog => 'Enregistrer une copie auto';
+
+  @override
+  String get autoBackupMissing => 'Aucune sauvegarde auto disponible.';
+
+  @override
+  String get autoBackupEmpty => 'La sauvegarde auto est vide.';
+
+  @override
+  String get statsFeedbackGreat =>
+      'Semaine équilibrée entre tâches et concentration — continue.';
+
+  @override
+  String get statsFeedbackGood =>
+      'Bon rythme. Essaie d\'ajouter une courte session de focus.';
+
+  @override
+  String get statsFeedbackStart =>
+      'Commence par un petit pas après chaque prière ; la régularité fait la différence.';
+
+  @override
+  String get statsGeneralNoGroup => 'Tâches générales (sans section)';
+
+  @override
+  String get fgPause => 'Pause';
+
+  @override
+  String get fgResume => 'Reprendre';
+
+  @override
+  String get fgChannelName => 'Sessions de focus — Al-Ribat';
+
+  @override
+  String get fgChannelDesc =>
+      'Affiche le temps restant avec les boutons pause, reprendre, annuler et enregistrer.';
+
+  @override
+  String get fgDefaultTitle => 'Session de focus';
+
+  @override
+  String get fgPausedText =>
+      'En pause · Appuie sur Reprendre ou Enregistrer (après 10 min)';
+
+  @override
+  String get fgActiveText =>
+      'Session active · Mets en pause ou enregistre à tout moment';
+
+  @override
+  String notifAiDlTitle(String model, int pct) {
+    return 'Téléchargement de $model ($pct %)';
+  }
+
+  @override
+  String notifAiDlBody(String rec, String tot, String speed) {
+    return '$rec / $tot Mo · $speed Mo/s';
+  }
+
+  @override
+  String get notifAiDlChannel => 'Téléchargements RibatAI';
+
+  @override
+  String get notifAiDlChannelDesc =>
+      'Suivre le téléchargement des modèles IA locaux.';
+
+  @override
+  String notifAiDlPausedTitle(String model, int pct) {
+    return 'Téléchargement de $model en pause ($pct %)';
+  }
+
+  @override
+  String notifAiDlPausedBody(String rec) {
+    return '$rec Mo enregistrés · Ouvre l\'app pour reprendre';
+  }
+
+  @override
+  String notifAiDlDoneTitle(String model) {
+    return '$model téléchargé';
+  }
+
+  @override
+  String get notifAiDlDoneBody => 'Le modèle est prêt hors ligne.';
+
+  @override
+  String get notifAiAlertsChannel => 'Alertes intelligentes RibatAI';
+
+  @override
+  String get notifActsChannel => 'Rappels d\'activités et habitudes';
+
+  @override
+  String get notifActsChannelDesc =>
+      'Rappels pour tes tâches, habitudes et activités.';
+
+  @override
+  String get notifPrePrayerChannel => 'Rappels avant la prière';
+
+  @override
+  String get notifPrePrayerChannelDesc =>
+      'Rappels calmes avant l\'heure de la prière.';
+
+  @override
+  String get notifPostPrayerChannel => 'Créneaux de prière et phases';
+
+  @override
+  String get notifPostPrayerChannelDesc =>
+      'Messages après la prière pour planifier la suite.';
+
+  @override
+  String notifPrePrayerTitle(String prayer) {
+    return '$prayer approche';
+  }
+
+  @override
+  String get notifPrePrayerQuietBody =>
+      'Mode calme actif. Termine et prépare-toi pour la prière.';
+
+  @override
+  String get notifPrePrayerReadyBody =>
+      'Prépare-toi calmement pour la prochaine prière';
+
+  @override
+  String notifPostPrayerTitle(String prayer) {
+    return 'Le créneau de $prayer commence';
+  }
+
+  @override
+  String get notifPostPrayerBody =>
+      'Quelle tâche veux-tu accomplir maintenant ?';
+
+  @override
+  String notifActivityDueTitle(String title) {
+    return 'C\'est l\'heure de : $title';
+  }
+
+  @override
+  String get notifFocusEndedTitle => 'Session de focus terminée';
+
+  @override
+  String get notifFocusEndedChannel => 'Fin de session de focus';
 }

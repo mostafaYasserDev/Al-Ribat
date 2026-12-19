@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:al_ribat/core/errors/app_failure.dart';
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/core/security/app_security.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -51,7 +52,7 @@ abstract final class GoogleAccountService {
 
     final auth = _auth;
     if (auth == null) {
-      throw const ValidationFailure('خدمة Firebase غير مهيأة على هذا الجهاز.');
+      throw ValidationFailure(ActiveL10n.current.syncFirebaseNotConfigured);
     }
 
     final googleAuth = await googleUser.authentication;
@@ -83,16 +84,14 @@ abstract final class GoogleAccountService {
     user ??= await _googleSignIn.signInSilently();
     user ??= await AppSecurity.runExternalFlow(() => _googleSignIn.signIn());
     if (user == null) {
-      throw const ValidationFailure('تم إلغاء تسجيل الدخول بحساب Google.');
+      throw ValidationFailure(ActiveL10n.current.googleSignInCancelled);
     }
 
     final fbEmail = currentFirebaseUser?.email?.toLowerCase();
     if (fbEmail != null &&
         fbEmail.isNotEmpty &&
         user.email.toLowerCase() != fbEmail) {
-      throw const ValidationFailure(
-        'حساب Google المختار لا يطابق الحساب المسجّل به في التطبيق. أعد تسجيل الدخول بنفس الحساب.',
-      );
+      throw ValidationFailure(ActiveL10n.current.googleAccountMismatch);
     }
 
     if (scopes.isNotEmpty) {
@@ -103,9 +102,7 @@ abstract final class GoogleAccountService {
           () => _googleSignIn.requestScopes(missing),
         );
         if (!granted) {
-          throw const ValidationFailure(
-            'لم يتم منح الصلاحية المطلوبة من حساب Google.',
-          );
+          throw ValidationFailure(ActiveL10n.current.googleScopeDenied);
         }
         cached.addAll(missing);
       }

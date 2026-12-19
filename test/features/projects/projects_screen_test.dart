@@ -105,7 +105,7 @@ void main() {
     await tester.tap(find.text('حفظ سورة الملك'));
     await tester.pumpAndSettle();
 
-    expect(find.text('تم الإنجاز'), findsOneWidget);
+    expect(find.text('مكتملة'), findsOneWidget);
     expect(find.text('تعديل المهمة'), findsOneWidget);
     expect(find.text('حذف المهمة'), findsOneWidget);
     expect(find.byIcon(Icons.close_rounded), findsOneWidget);

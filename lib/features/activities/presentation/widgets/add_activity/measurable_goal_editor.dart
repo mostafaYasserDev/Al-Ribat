@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/features/projects/presentation/widgets/anchored_popover.dart';
 
 class MeasurableGoalEditor extends StatelessWidget {
@@ -38,6 +39,7 @@ class MeasurableGoalEditor extends StatelessWidget {
       preferAbove: true,
       anchorRadius: 10,
       builder: (popCtx) {
+        final l10n = AppLocalizations.of(popCtx);
         final theme = Theme.of(popCtx);
         final colorScheme = theme.colorScheme;
         return Padding(
@@ -47,7 +49,7 @@ class MeasurableGoalEditor extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'وحدة قياس مخصصة',
+                l10n.addActCustomUnitTitle,
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
@@ -66,7 +68,7 @@ class MeasurableGoalEditor extends StatelessWidget {
                   Navigator.pop(popCtx);
                 },
                 decoration: InputDecoration(
-                  hintText: 'مثال: ركعة، آية، كوب، ساعة…',
+                  hintText: l10n.addActCustomUnitHint,
                   hintStyle: TextStyle(
                     fontSize: 12.5,
                     color: colorScheme.onSurface.withValues(alpha: 0.36),
@@ -93,9 +95,9 @@ class MeasurableGoalEditor extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                child: const Text(
-                  'حفظ',
-                  style: TextStyle(fontWeight: FontWeight.w700),
+                child: Text(
+                  l10n.actionSave,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
             ],
@@ -107,6 +109,7 @@ class MeasurableGoalEditor extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
@@ -123,8 +126,10 @@ class MeasurableGoalEditor extends StatelessWidget {
     final customBtnKey = GlobalKey();
 
     final unitLabels = [
-      ..._defaultUnits,
-      isCustomActive ? currentUnit : 'مخصصة',
+      l10n.addActUnitPage,
+      l10n.addActUnitMinute,
+      l10n.addActUnitTime,
+      isCustomActive ? currentUnit : l10n.addActCustomShort,
     ];
 
     return Padding(
@@ -142,7 +147,7 @@ class MeasurableGoalEditor extends StatelessWidget {
             child: Row(
               children: [
                 Text(
-                  'الهدف:',
+                  l10n.addActGoalLabel,
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,

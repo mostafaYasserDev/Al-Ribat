@@ -1,3 +1,4 @@
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -41,7 +42,7 @@ abstract final class GoogleDriveBackupService {
     );
 
     if (resp.statusCode < 200 || resp.statusCode >= 300) {
-      throw Exception('تعذر الوصول إلى Google Drive (${resp.statusCode}).');
+      throw Exception(ActiveL10n.current.driveAccessFailed(resp.statusCode));
     }
     return parseDriveFileList(resp.body);
   }
@@ -83,8 +84,7 @@ abstract final class GoogleDriveBackupService {
         bodyBytes: utf8.encode(json),
       );
       if (resp.statusCode < 200 || resp.statusCode >= 300) {
-        throw Exception(
-            'فشل تحديث النسخة على Google Drive (${resp.statusCode}).');
+        throw Exception(ActiveL10n.current.driveUpdateFailed(resp.statusCode));
       }
       return;
     }
@@ -110,7 +110,7 @@ abstract final class GoogleDriveBackupService {
       bodyBytes: multipartBytes,
     );
     if (resp.statusCode < 200 || resp.statusCode >= 300) {
-      throw Exception('فشل رفع النسخة إلى Google Drive (${resp.statusCode}).');
+      throw Exception(ActiveL10n.current.driveUploadFailed(resp.statusCode));
     }
   }
 
@@ -153,8 +153,7 @@ abstract final class GoogleDriveBackupService {
       scopes: const [_scope],
     );
     if (resp.statusCode < 200 || resp.statusCode >= 300) {
-      throw Exception(
-          'تعذر تنزيل النسخة من Google Drive (${resp.statusCode}).');
+      throw Exception(ActiveL10n.current.driveDownloadFailed(resp.statusCode));
     }
     await BackupExportService.restoreFromJsonString(resp.body, mode: mode);
     return true;

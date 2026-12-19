@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../settings/presentation/widgets/settings_ui_components.dart';
 import '../../application/ai_proactive_engine.dart';
 import '../../domain/ai_proactive_alert.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../ai_chat_screen.dart';
 
 class AiProactiveBanner extends ConsumerWidget {
@@ -12,6 +13,7 @@ class AiProactiveBanner extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final alert = ref.watch(aiProactiveAlertProvider);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
@@ -91,7 +93,7 @@ class AiProactiveBanner extends ConsumerWidget {
                                 minWidth: 28,
                                 minHeight: 28,
                               ),
-                              tooltip: 'إخفاء اليوم',
+                              tooltip: l10n.aiProactiveDismissToday,
                               onPressed: () {
                                 HapticFeedback.selectionClick();
                                 ref
@@ -131,7 +133,7 @@ class AiProactiveBanner extends ConsumerWidget {
                                     size: 15, color: accent),
                                 const SizedBox(width: 6),
                                 Text(
-                                  'ناقش المساعد لحلها',
+                                  l10n.aiProactiveDiscussCta,
                                   style: TextStyle(
                                     fontSize: 12.5,
                                     fontWeight: FontWeight.w800,
