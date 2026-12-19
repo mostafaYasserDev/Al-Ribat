@@ -4791,4 +4791,159 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get timePmShort => 'م';
+
+  @override
+  String get projShareMenuLabel => 'مشاركة المشروع';
+
+  @override
+  String get projImportTooltip => 'استيراد مشروع مشارَك';
+
+  @override
+  String get projShareSheetTitle => 'مشاركة المشروع';
+
+  @override
+  String projShareSheetSubtitle(String name) {
+    return 'شارك خطة «$name» مع الآخرين ليُثبّتوها على أجهزتهم';
+  }
+
+  @override
+  String projSharePrivacyNotice(int tasks, int groups) {
+    return 'تُشارَك $tasks مهام في $groups مجموعات — بدون سجل إنجازاتك أو تنبيهاتك الشخصية.';
+  }
+
+  @override
+  String get projShareAuthorLabel => 'اسم المُرسِل (اختياري)';
+
+  @override
+  String get projShareAuthorHint => 'اتركه فارغاً للمشاركة كمجهول';
+
+  @override
+  String get projShareNoteLabel => 'ملاحظة أو رسالة تحفيزية (اختياري)';
+
+  @override
+  String get projShareNoteHint => 'مثلاً: خطة متدرجة لحفظ جزء عمّ في شهر';
+
+  @override
+  String get projShareGroupsSection => 'المجموعات المشمولة';
+
+  @override
+  String get projShareGeneralTasks => 'المهام العامة (بدون مجموعة)';
+
+  @override
+  String get projShareAsFile => 'مشاركة كملف (.ribat.json)';
+
+  @override
+  String get projShareCopyCode => 'نسخ كود المشاركة';
+
+  @override
+  String get projShareCodeCopied => 'تم نسخ كود المشاركة إلى الحافظة';
+
+  @override
+  String get projShareQrTitle => 'رمز QR للمشاركة المباشرة';
+
+  @override
+  String get projShareQrTooLarge =>
+      'المشروع كبير جداً لرمز QR — استخدم ملف (.ribat.json) أو كود المشاركة.';
+
+  @override
+  String get projShareNothingSelected =>
+      'اختر مجموعة أو مهاماً واحدة على الأقل للمشاركة';
+
+  @override
+  String get projShareFileError => 'تعذّر إنشاء ملف المشاركة، حاول مجدداً';
+
+  @override
+  String get projImportSheetTitle => 'استيراد مشروع';
+
+  @override
+  String get projImportSheetSubtitle =>
+      'اختر ملف .ribat.json أو الصق كود المشاركة (RIBAT-1:...)';
+
+  @override
+  String get projImportPickFile => 'اختيار ملف (.ribat.json)';
+
+  @override
+  String get projImportPasteCodeLabel => 'أو الصق كود المشاركة هنا';
+
+  @override
+  String get projImportPasteHint => 'RIBAT-1:...';
+
+  @override
+  String get projImportPreviewBtn => 'معاينة المشروع';
+
+  @override
+  String get projImportFromClipboard => 'لصق من الحافظة';
+
+  @override
+  String projImportByAuthor(String author) {
+    return 'من إعداد: $author';
+  }
+
+  @override
+  String get projImportNameLabel => 'اسم المشروع بعد التثبيت';
+
+  @override
+  String get projImportConflictTitle => 'يوجد مشروع بهذا الاسم بالفعل';
+
+  @override
+  String get projImportConflictCopy => 'إنشاء نسخة جديدة';
+
+  @override
+  String get projImportConflictMerge => 'دمج المهام الجديدة فقط';
+
+  @override
+  String projImportSelectTasksTitle(int selected, int total) {
+    return 'المهام المراد تثبيتها ($selected/$total)';
+  }
+
+  @override
+  String get projImportOnceDateHint =>
+      'مهام «مرة واحدة» ستُضبط على تاريخ اليوم تلقائياً.';
+
+  @override
+  String projImportInstallBtn(int count) {
+    return 'تثبيت المشروع ($count)';
+  }
+
+  @override
+  String get projImportBackBtn => 'رجوع';
+
+  @override
+  String projImportSuccess(String name, int count) {
+    return 'تم تثبيت «$name» ($count مهام)';
+  }
+
+  @override
+  String projImportMergeSuccess(int count, String name) {
+    return 'تم دمج $count مهام جديدة في «$name»';
+  }
+
+  @override
+  String get projImportUndone => 'تم التراجع عن استيراد المشروع';
+
+  @override
+  String get projImportErrEmpty =>
+      'المدخل فارغ — اختر ملفاً أو الصق كود مشاركة.';
+
+  @override
+  String get projImportErrTooLarge =>
+      'حجم الملف أو الكود أكبر من الحد المسموح به (512 كيلوبايت).';
+
+  @override
+  String get projImportErrInvalid => 'الملف أو الكود غير صالح أو تالف.';
+
+  @override
+  String get projImportErrVersion =>
+      'إصدار ملف المشاركة غير مدعوم في هذه النسخة من التطبيق.';
+
+  @override
+  String get projImportErrChecksum =>
+      'فشل التحقق من سلامة الملف — يبدو أنه عُدّل أو بُتر.';
+
+  @override
+  String get projImportErrTooMany =>
+      'يحتوي المشروع على عدد مجموعات أو مهام يتجاوز الحد الآمن.';
+
+  @override
+  String get projImportNoTasksSelected => 'اختر مهمة واحدة على الأقل للتثبيت';
 }

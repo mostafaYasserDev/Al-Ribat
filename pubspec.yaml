@@ -43,6 +43,7 @@ dependencies:
   llamadart: ^0.22.0
   flutter_markdown: ^0.7.7+1
   flutter_secure_storage: ^10.3.4
+  qr_flutter: ^4.1.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

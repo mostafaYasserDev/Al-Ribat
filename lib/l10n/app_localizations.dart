@@ -8746,6 +8746,270 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'م'**
   String get timePmShort;
+
+  /// No description provided for @projShareMenuLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة المشروع'**
+  String get projShareMenuLabel;
+
+  /// No description provided for @projImportTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'استيراد مشروع مشارَك'**
+  String get projImportTooltip;
+
+  /// No description provided for @projShareSheetTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة المشروع'**
+  String get projShareSheetTitle;
+
+  /// No description provided for @projShareSheetSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'شارك خطة «{name}» مع الآخرين ليُثبّتوها على أجهزتهم'**
+  String projShareSheetSubtitle(String name);
+
+  /// No description provided for @projSharePrivacyNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُشارَك {tasks} مهام في {groups} مجموعات — بدون سجل إنجازاتك أو تنبيهاتك الشخصية.'**
+  String projSharePrivacyNotice(int tasks, int groups);
+
+  /// No description provided for @projShareAuthorLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المُرسِل (اختياري)'**
+  String get projShareAuthorLabel;
+
+  /// No description provided for @projShareAuthorHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتركه فارغاً للمشاركة كمجهول'**
+  String get projShareAuthorHint;
+
+  /// No description provided for @projShareNoteLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة أو رسالة تحفيزية (اختياري)'**
+  String get projShareNoteLabel;
+
+  /// No description provided for @projShareNoteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلاً: خطة متدرجة لحفظ جزء عمّ في شهر'**
+  String get projShareNoteHint;
+
+  /// No description provided for @projShareGroupsSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'المجموعات المشمولة'**
+  String get projShareGroupsSection;
+
+  /// No description provided for @projShareGeneralTasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهام العامة (بدون مجموعة)'**
+  String get projShareGeneralTasks;
+
+  /// No description provided for @projShareAsFile.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة كملف (.ribat.json)'**
+  String get projShareAsFile;
+
+  /// No description provided for @projShareCopyCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ كود المشاركة'**
+  String get projShareCopyCode;
+
+  /// No description provided for @projShareCodeCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ كود المشاركة إلى الحافظة'**
+  String get projShareCodeCopied;
+
+  /// No description provided for @projShareQrTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز QR للمشاركة المباشرة'**
+  String get projShareQrTitle;
+
+  /// No description provided for @projShareQrTooLarge.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشروع كبير جداً لرمز QR — استخدم ملف (.ribat.json) أو كود المشاركة.'**
+  String get projShareQrTooLarge;
+
+  /// No description provided for @projShareNothingSelected.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر مجموعة أو مهاماً واحدة على الأقل للمشاركة'**
+  String get projShareNothingSelected;
+
+  /// No description provided for @projShareFileError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر إنشاء ملف المشاركة، حاول مجدداً'**
+  String get projShareFileError;
+
+  /// No description provided for @projImportSheetTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'استيراد مشروع'**
+  String get projImportSheetTitle;
+
+  /// No description provided for @projImportSheetSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر ملف .ribat.json أو الصق كود المشاركة (RIBAT-1:...)'**
+  String get projImportSheetSubtitle;
+
+  /// No description provided for @projImportPickFile.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار ملف (.ribat.json)'**
+  String get projImportPickFile;
+
+  /// No description provided for @projImportPasteCodeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'أو الصق كود المشاركة هنا'**
+  String get projImportPasteCodeLabel;
+
+  /// No description provided for @projImportPasteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'RIBAT-1:...'**
+  String get projImportPasteHint;
+
+  /// No description provided for @projImportPreviewBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة المشروع'**
+  String get projImportPreviewBtn;
+
+  /// No description provided for @projImportFromClipboard.
+  ///
+  /// In ar, this message translates to:
+  /// **'لصق من الحافظة'**
+  String get projImportFromClipboard;
+
+  /// No description provided for @projImportByAuthor.
+  ///
+  /// In ar, this message translates to:
+  /// **'من إعداد: {author}'**
+  String projImportByAuthor(String author);
+
+  /// No description provided for @projImportNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المشروع بعد التثبيت'**
+  String get projImportNameLabel;
+
+  /// No description provided for @projImportConflictTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوجد مشروع بهذا الاسم بالفعل'**
+  String get projImportConflictTitle;
+
+  /// No description provided for @projImportConflictCopy.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء نسخة جديدة'**
+  String get projImportConflictCopy;
+
+  /// No description provided for @projImportConflictMerge.
+  ///
+  /// In ar, this message translates to:
+  /// **'دمج المهام الجديدة فقط'**
+  String get projImportConflictMerge;
+
+  /// No description provided for @projImportSelectTasksTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهام المراد تثبيتها ({selected}/{total})'**
+  String projImportSelectTasksTitle(int selected, int total);
+
+  /// No description provided for @projImportOnceDateHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهام «مرة واحدة» ستُضبط على تاريخ اليوم تلقائياً.'**
+  String get projImportOnceDateHint;
+
+  /// No description provided for @projImportInstallBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تثبيت المشروع ({count})'**
+  String projImportInstallBtn(int count);
+
+  /// No description provided for @projImportBackBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get projImportBackBtn;
+
+  /// No description provided for @projImportSuccess.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تثبيت «{name}» ({count} مهام)'**
+  String projImportSuccess(String name, int count);
+
+  /// No description provided for @projImportMergeSuccess.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم دمج {count} مهام جديدة في «{name}»'**
+  String projImportMergeSuccess(int count, String name);
+
+  /// No description provided for @projImportUndone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم التراجع عن استيراد المشروع'**
+  String get projImportUndone;
+
+  /// No description provided for @projImportErrEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدخل فارغ — اختر ملفاً أو الصق كود مشاركة.'**
+  String get projImportErrEmpty;
+
+  /// No description provided for @projImportErrTooLarge.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجم الملف أو الكود أكبر من الحد المسموح به (512 كيلوبايت).'**
+  String get projImportErrTooLarge;
+
+  /// No description provided for @projImportErrInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف أو الكود غير صالح أو تالف.'**
+  String get projImportErrInvalid;
+
+  /// No description provided for @projImportErrVersion.
+  ///
+  /// In ar, this message translates to:
+  /// **'إصدار ملف المشاركة غير مدعوم في هذه النسخة من التطبيق.'**
+  String get projImportErrVersion;
+
+  /// No description provided for @projImportErrChecksum.
+  ///
+  /// In ar, this message translates to:
+  /// **'فشل التحقق من سلامة الملف — يبدو أنه عُدّل أو بُتر.'**
+  String get projImportErrChecksum;
+
+  /// No description provided for @projImportErrTooMany.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتوي المشروع على عدد مجموعات أو مهام يتجاوز الحد الآمن.'**
+  String get projImportErrTooMany;
+
+  /// No description provided for @projImportNoTasksSelected.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر مهمة واحدة على الأقل للتثبيت'**
+  String get projImportNoTasksSelected;
 }
 
 class _AppLocalizationsDelegate

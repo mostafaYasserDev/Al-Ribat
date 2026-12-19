@@ -17,6 +17,7 @@ import 'widgets/project_details_dialogs.dart';
 import 'widgets/project_details_header.dart';
 import 'widgets/project_group_accordion.dart';
 import 'widgets/project_task_actions.dart';
+import 'widgets/share_project_sheet.dart';
 
 class ProjectDetailsScreen extends ConsumerStatefulWidget {
   const ProjectDetailsScreen({super.key, required this.projectName});
@@ -153,6 +154,25 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                                   BulkAssignTasksSheet.open(
                                     context,
                                     initialProjectName: proj.name,
+                                  );
+                                },
+                              ),
+                              Divider(
+                                height: 0.6,
+                                thickness: 0.6,
+                                indent: 52,
+                                color: theme.colorScheme.onSurface
+                                    .withValues(alpha: 0.08),
+                              ),
+                              PopoverActionRow(
+                                icon: Icons.share_rounded,
+                                color: const Color(0xFF34C759),
+                                label: l10n.projShareMenuLabel,
+                                onTap: () {
+                                  Navigator.pop(popCtx);
+                                  ShareProjectSheet.open(
+                                    context,
+                                    project: proj,
                                   );
                                 },
                               ),

@@ -2210,5 +2210,110 @@
   "aiToolActivityNotFound": "لم يُعثر على نشاط باسم \"{title}\".",
   "aiSecureStorageError": "تعذّر الوصول إلى التخزين المشفر لحفظ مفتاح API بأمان. لم يُحفظ المفتاح كنص صريح.",
   "timeAmShort": "ص",
-  "timePmShort": "م"
+  "timePmShort": "م",
+  "projShareMenuLabel": "مشاركة المشروع",
+  "projImportTooltip": "استيراد مشروع مشارَك",
+  "projShareSheetTitle": "مشاركة المشروع",
+  "projShareSheetSubtitle": "شارك خطة «{name}» مع الآخرين ليُثبّتوها على أجهزتهم",
+  "@projShareSheetSubtitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projSharePrivacyNotice": "تُشارَك {tasks} مهام في {groups} مجموعات — بدون سجل إنجازاتك أو تنبيهاتك الشخصية.",
+  "@projSharePrivacyNotice": {
+    "placeholders": {
+      "tasks": {
+        "type": "int"
+      },
+      "groups": {
+        "type": "int"
+      }
+    }
+  },
+  "projShareAuthorLabel": "اسم المُرسِل (اختياري)",
+  "projShareAuthorHint": "اتركه فارغاً للمشاركة كمجهول",
+  "projShareNoteLabel": "ملاحظة أو رسالة تحفيزية (اختياري)",
+  "projShareNoteHint": "مثلاً: خطة متدرجة لحفظ جزء عمّ في شهر",
+  "projShareGroupsSection": "المجموعات المشمولة",
+  "projShareGeneralTasks": "المهام العامة (بدون مجموعة)",
+  "projShareAsFile": "مشاركة كملف (.ribat.json)",
+  "projShareCopyCode": "نسخ كود المشاركة",
+  "projShareCodeCopied": "تم نسخ كود المشاركة إلى الحافظة",
+  "projShareQrTitle": "رمز QR للمشاركة المباشرة",
+  "projShareQrTooLarge": "المشروع كبير جداً لرمز QR — استخدم ملف (.ribat.json) أو كود المشاركة.",
+  "projShareNothingSelected": "اختر مجموعة أو مهاماً واحدة على الأقل للمشاركة",
+  "projShareFileError": "تعذّر إنشاء ملف المشاركة، حاول مجدداً",
+  "projImportSheetTitle": "استيراد مشروع",
+  "projImportSheetSubtitle": "اختر ملف .ribat.json أو الصق كود المشاركة (RIBAT-1:...)",
+  "projImportPickFile": "اختيار ملف (.ribat.json)",
+  "projImportPasteCodeLabel": "أو الصق كود المشاركة هنا",
+  "projImportPasteHint": "RIBAT-1:...",
+  "projImportPreviewBtn": "معاينة المشروع",
+  "projImportFromClipboard": "لصق من الحافظة",
+  "projImportByAuthor": "من إعداد: {author}",
+  "@projImportByAuthor": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "projImportNameLabel": "اسم المشروع بعد التثبيت",
+  "projImportConflictTitle": "يوجد مشروع بهذا الاسم بالفعل",
+  "projImportConflictCopy": "إنشاء نسخة جديدة",
+  "projImportConflictMerge": "دمج المهام الجديدة فقط",
+  "projImportSelectTasksTitle": "المهام المراد تثبيتها ({selected}/{total})",
+  "@projImportSelectTasksTitle": {
+    "placeholders": {
+      "selected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "projImportOnceDateHint": "مهام «مرة واحدة» ستُضبط على تاريخ اليوم تلقائياً.",
+  "projImportInstallBtn": "تثبيت المشروع ({count})",
+  "@projImportInstallBtn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projImportBackBtn": "رجوع",
+  "projImportSuccess": "تم تثبيت «{name}» ({count} مهام)",
+  "@projImportSuccess": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projImportMergeSuccess": "تم دمج {count} مهام جديدة في «{name}»",
+  "@projImportMergeSuccess": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projImportUndone": "تم التراجع عن استيراد المشروع",
+  "projImportErrEmpty": "المدخل فارغ — اختر ملفاً أو الصق كود مشاركة.",
+  "projImportErrTooLarge": "حجم الملف أو الكود أكبر من الحد المسموح به (512 كيلوبايت).",
+  "projImportErrInvalid": "الملف أو الكود غير صالح أو تالف.",
+  "projImportErrVersion": "إصدار ملف المشاركة غير مدعوم في هذه النسخة من التطبيق.",
+  "projImportErrChecksum": "فشل التحقق من سلامة الملف — يبدو أنه عُدّل أو بُتر.",
+  "projImportErrTooMany": "يحتوي المشروع على عدد مجموعات أو مهام يتجاوز الحد الآمن.",
+  "projImportNoTasksSelected": "اختر مهمة واحدة على الأقل للتثبيت"
 }

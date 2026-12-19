@@ -4852,4 +4852,162 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get timePmShort => 'PM';
+
+  @override
+  String get projShareMenuLabel => 'Bagikan Proyek';
+
+  @override
+  String get projImportTooltip => 'Impor Proyek Bersama';
+
+  @override
+  String get projShareSheetTitle => 'Bagikan Proyek';
+
+  @override
+  String projShareSheetSubtitle(String name) {
+    return 'Bagikan rencana \"$name\" agar orang lain dapat memasangnya di perangkat mereka';
+  }
+
+  @override
+  String projSharePrivacyNotice(int tasks, int groups) {
+    return '$tasks tugas dalam $groups grup akan dibagikan — tanpa riwayat pencapaian atau pengingat pribadi Anda.';
+  }
+
+  @override
+  String get projShareAuthorLabel => 'Nama Pengirim (Opsional)';
+
+  @override
+  String get projShareAuthorHint => 'Kosongkan untuk berbagi secara anonim';
+
+  @override
+  String get projShareNoteLabel => 'Catatan atau Pesan Motivasi (Opsional)';
+
+  @override
+  String get projShareNoteHint =>
+      'Misal: Rencana bertahap menghafal Juz \'Amma dalam sebulan';
+
+  @override
+  String get projShareGroupsSection => 'Grup yang Disertakan';
+
+  @override
+  String get projShareGeneralTasks => 'Tugas Umum (Tanpa Grup)';
+
+  @override
+  String get projShareAsFile => 'Bagikan sebagai File (.ribat.json)';
+
+  @override
+  String get projShareCopyCode => 'Salin Kode Berbagi';
+
+  @override
+  String get projShareCodeCopied => 'Kode berbagi disalin ke papan klip';
+
+  @override
+  String get projShareQrTitle => 'Kode QR untuk Berbagi Langsung';
+
+  @override
+  String get projShareQrTooLarge =>
+      'Proyek terlalu besar untuk kode QR — gunakan file (.ribat.json) atau kode berbagi.';
+
+  @override
+  String get projShareNothingSelected =>
+      'Pilih setidaknya satu grup atau tugas untuk dibagikan';
+
+  @override
+  String get projShareFileError =>
+      'Gagal membuat file berbagi, silakan coba lagi';
+
+  @override
+  String get projImportSheetTitle => 'Impor Proyek';
+
+  @override
+  String get projImportSheetSubtitle =>
+      'Pilih file .ribat.json atau tempel kode berbagi (RIBAT-1:...)';
+
+  @override
+  String get projImportPickFile => 'Pilih File (.ribat.json)';
+
+  @override
+  String get projImportPasteCodeLabel => 'Atau tempel kode berbagi di sini';
+
+  @override
+  String get projImportPasteHint => 'RIBAT-1:...';
+
+  @override
+  String get projImportPreviewBtn => 'Pratinjau Proyek';
+
+  @override
+  String get projImportFromClipboard => 'Tempel dari Papan Klip';
+
+  @override
+  String projImportByAuthor(String author) {
+    return 'Disusun oleh: $author';
+  }
+
+  @override
+  String get projImportNameLabel => 'Nama Proyek Setelah Dipasang';
+
+  @override
+  String get projImportConflictTitle => 'Proyek dengan nama ini sudah ada';
+
+  @override
+  String get projImportConflictCopy => 'Buat Salinan Baru';
+
+  @override
+  String get projImportConflictMerge => 'Gabungkan Tugas Baru Saja';
+
+  @override
+  String projImportSelectTasksTitle(int selected, int total) {
+    return 'Tugas untuk Dipasang ($selected/$total)';
+  }
+
+  @override
+  String get projImportOnceDateHint =>
+      'Tugas sekali jalan akan otomatis dijadwalkan untuk hari ini.';
+
+  @override
+  String projImportInstallBtn(int count) {
+    return 'Pasang Proyek ($count)';
+  }
+
+  @override
+  String get projImportBackBtn => 'Kembali';
+
+  @override
+  String projImportSuccess(String name, int count) {
+    return 'Berhasil memasang \"$name\" ($count tugas)';
+  }
+
+  @override
+  String projImportMergeSuccess(int count, String name) {
+    return '$count tugas baru digabungkan ke \"$name\"';
+  }
+
+  @override
+  String get projImportUndone => 'Impor proyek dibatalkan';
+
+  @override
+  String get projImportErrEmpty =>
+      'Masukan kosong — pilih file atau tempel kode berbagi.';
+
+  @override
+  String get projImportErrTooLarge =>
+      'Ukuran file atau kode melebihi batas yang diizinkan (512 KB).';
+
+  @override
+  String get projImportErrInvalid => 'File atau kode tidak valid atau rusak.';
+
+  @override
+  String get projImportErrVersion =>
+      'Versi file berbagi ini tidak didukung oleh versi aplikasi ini.';
+
+  @override
+  String get projImportErrChecksum =>
+      'Pemeriksaan integritas file gagal — tampaknya telah diubah atau terpotong.';
+
+  @override
+  String get projImportErrTooMany =>
+      'Proyek ini melebihi batas aman jumlah grup atau tugas.';
+
+  @override
+  String get projImportNoTasksSelected =>
+      'Pilih setidaknya satu tugas untuk dipasang';
 }

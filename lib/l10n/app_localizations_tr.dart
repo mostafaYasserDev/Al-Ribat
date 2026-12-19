@@ -4835,4 +4835,162 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get timePmShort => 'ÖS';
+
+  @override
+  String get projShareMenuLabel => 'Projeyi Paylaş';
+
+  @override
+  String get projImportTooltip => 'Paylaşılan Projeyi İçe Aktar';
+
+  @override
+  String get projShareSheetTitle => 'Projeyi Paylaş';
+
+  @override
+  String projShareSheetSubtitle(String name) {
+    return 'Başkalarının kendi cihazlarına kurabilmesi için \"$name\" planını paylaşın';
+  }
+
+  @override
+  String projSharePrivacyNotice(int tasks, int groups) {
+    return '$groups gruptaki $tasks görev paylaşılacak — tamamlama geçmişiniz veya kişisel hatırlatmalarınız dahil edilmez.';
+  }
+
+  @override
+  String get projShareAuthorLabel => 'Gönderen Adı (İsteğe bağlı)';
+
+  @override
+  String get projShareAuthorHint => 'Anonim paylaşmak için boş bırakın';
+
+  @override
+  String get projShareNoteLabel => 'Not veya Motivasyon Mesajı (İsteğe bağlı)';
+
+  @override
+  String get projShareNoteHint =>
+      'Örn: Amme Cüzü\'nü bir ayda ezberlemek için aşamalı plan';
+
+  @override
+  String get projShareGroupsSection => 'Dahil Edilen Gruplar';
+
+  @override
+  String get projShareGeneralTasks => 'Genel Görevler (Grupsuz)';
+
+  @override
+  String get projShareAsFile => 'Dosya Olarak Paylaş (.ribat.json)';
+
+  @override
+  String get projShareCopyCode => 'Paylaşım Kodunu Kopyala';
+
+  @override
+  String get projShareCodeCopied => 'Paylaşım kodu panoya kopyalandı';
+
+  @override
+  String get projShareQrTitle => 'Doğrudan Paylaşım için QR Kodu';
+
+  @override
+  String get projShareQrTooLarge =>
+      'Proje QR kodu için çok büyük — (.ribat.json) dosyasını veya paylaşım kodunu kullanın.';
+
+  @override
+  String get projShareNothingSelected =>
+      'Paylaşmak için en az bir grup veya görev seçin';
+
+  @override
+  String get projShareFileError =>
+      'Paylaşım dosyası oluşturulamadı, lütfen tekrar deneyin';
+
+  @override
+  String get projImportSheetTitle => 'Projeyi İçe Aktar';
+
+  @override
+  String get projImportSheetSubtitle =>
+      'Bir .ribat.json dosyası seçin veya paylaşım kodunu yapıştırın (RIBAT-1:...)';
+
+  @override
+  String get projImportPickFile => 'Dosya Seç (.ribat.json)';
+
+  @override
+  String get projImportPasteCodeLabel =>
+      'Veya paylaşım kodunu buraya yapıştırın';
+
+  @override
+  String get projImportPasteHint => 'RIBAT-1:...';
+
+  @override
+  String get projImportPreviewBtn => 'Projeyi Önizle';
+
+  @override
+  String get projImportFromClipboard => 'Panodan Yapıştır';
+
+  @override
+  String projImportByAuthor(String author) {
+    return 'Hazırlayan: $author';
+  }
+
+  @override
+  String get projImportNameLabel => 'Kurulum Sonrası Proje Adı';
+
+  @override
+  String get projImportConflictTitle => 'Bu isimde bir proje zaten var';
+
+  @override
+  String get projImportConflictCopy => 'Yeni Kopya Oluştur';
+
+  @override
+  String get projImportConflictMerge => 'Sadece Yeni Görevleri Birleştir';
+
+  @override
+  String projImportSelectTasksTitle(int selected, int total) {
+    return 'Kurulacak Görevler ($selected/$total)';
+  }
+
+  @override
+  String get projImportOnceDateHint =>
+      'Tek seferlik görevler otomatik olarak bugünün tarihine ayarlanacaktır.';
+
+  @override
+  String projImportInstallBtn(int count) {
+    return 'Projeyi Kur ($count)';
+  }
+
+  @override
+  String get projImportBackBtn => 'Geri';
+
+  @override
+  String projImportSuccess(String name, int count) {
+    return '\"$name\" kuruldu ($count görev)';
+  }
+
+  @override
+  String projImportMergeSuccess(int count, String name) {
+    return '$count yeni görev \"$name\" projesine birleştirildi';
+  }
+
+  @override
+  String get projImportUndone => 'Proje içe aktarma geri alındı';
+
+  @override
+  String get projImportErrEmpty =>
+      'Girdi boş — bir dosya seçin veya paylaşım kodu yapıştırın.';
+
+  @override
+  String get projImportErrTooLarge =>
+      'Dosya veya kod izin verilen boyut sınırını (512 KB) aşıyor.';
+
+  @override
+  String get projImportErrInvalid => 'Dosya veya kod geçersiz ya da bozuk.';
+
+  @override
+  String get projImportErrVersion =>
+      'Bu paylaşım dosyası sürümü bu uygulama sürümünde desteklenmiyor.';
+
+  @override
+  String get projImportErrChecksum =>
+      'Dosya bütünlük doğrulaması başarısız oldu — değiştirilmiş veya kesilmiş görünüyor.';
+
+  @override
+  String get projImportErrTooMany =>
+      'Proje güvenli grup veya görev sınırını aşıyor.';
+
+  @override
+  String get projImportNoTasksSelected => 'Kurmak için en az bir görev seçin';
 }

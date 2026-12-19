@@ -15,6 +15,7 @@ import 'widgets/new_project_dialog.dart';
 import 'widgets/project_task_actions.dart';
 import 'widgets/project_templates_sheet.dart';
 import 'widgets/bulk_assign_tasks_sheet.dart';
+import 'widgets/import_project_sheet.dart';
 import 'widgets/projects_grid_view.dart';
 
 class ProjectsScreen extends ConsumerStatefulWidget {
@@ -89,6 +90,13 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
               backgroundColor: theme.scaffoldBackgroundColor,
               actions: [
                 _HeaderActionButton(
+                  tooltip: l10n.projImportTooltip,
+                  icon: Icons.download_rounded,
+                  isDark: isDark,
+                  onTap: () => ImportProjectSheet.open(context),
+                ),
+                const SizedBox(width: 8),
+                _HeaderActionButton(
                   tooltip: l10n.projectsBulkAssignTooltip,
                   icon: Icons.checklist_rtl_rounded,
                   isDark: isDark,
@@ -112,7 +120,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                 titlePadding: const EdgeInsetsDirectional.only(
                   start: 20,
                   bottom: 14,
-                  end: 108,
+                  end: 152,
                 ),
                 centerTitle: false,
                 title: Text(

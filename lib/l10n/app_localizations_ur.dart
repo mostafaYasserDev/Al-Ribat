@@ -4822,4 +4822,161 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get timePmShort => 'ش';
+
+  @override
+  String get projShareMenuLabel => 'منصوبہ شیئر کریں';
+
+  @override
+  String get projImportTooltip => 'شیئر کردہ منصوبہ درآمد کریں';
+
+  @override
+  String get projShareSheetTitle => 'منصوبہ شیئر کریں';
+
+  @override
+  String projShareSheetSubtitle(String name) {
+    return '«$name» کا منصوبہ دوسروں کے ساتھ شیئر کریں تاکہ وہ اسے اپنے آلے پر نصب کر سکیں';
+  }
+
+  @override
+  String projSharePrivacyNotice(int tasks, int groups) {
+    return '$groups گروپس کے $tasks کام شیئر کیے جائیں گے — آپ کی تکمیل کی تاریخ یا ذاتی یاد دہانیوں کے بغیر۔';
+  }
+
+  @override
+  String get projShareAuthorLabel => 'بھیجنے والے کا نام (اختیاری)';
+
+  @override
+  String get projShareAuthorHint => 'گمنام شیئر کرنے کے لیے خالی چھوڑ دیں';
+
+  @override
+  String get projShareNoteLabel => 'نوٹ یا حوصلہ افزا پیغام (اختیاری)';
+
+  @override
+  String get projShareNoteHint =>
+      'مثلاً: ایک ماہ میں پارہ عمّ حفظ کرنے کا تدریجی منصوبہ';
+
+  @override
+  String get projShareGroupsSection => 'شامل گروپس';
+
+  @override
+  String get projShareGeneralTasks => 'عمومی کام (بغیر گروپ)';
+
+  @override
+  String get projShareAsFile => 'فائل کے طور پر شیئر کریں (.ribat.json)';
+
+  @override
+  String get projShareCopyCode => 'شیئر کوڈ کاپی کریں';
+
+  @override
+  String get projShareCodeCopied => 'شیئر کوڈ کلپ بورڈ پر کاپی ہو گیا';
+
+  @override
+  String get projShareQrTitle => 'براہ راست شیئرنگ کے لیے QR کوڈ';
+
+  @override
+  String get projShareQrTooLarge =>
+      'منصوبہ QR کوڈ کے لیے بہت بڑا ہے — (.ribat.json) فائل یا شیئر کوڈ استعمال کریں۔';
+
+  @override
+  String get projShareNothingSelected =>
+      'شیئر کرنے کے لیے کم از کم ایک گروپ یا کام منتخب کریں';
+
+  @override
+  String get projShareFileError => 'شیئر فائل نہیں بن سکی، دوبارہ کوشش کریں';
+
+  @override
+  String get projImportSheetTitle => 'منصوبہ درآمد کریں';
+
+  @override
+  String get projImportSheetSubtitle =>
+      '.ribat.json فائل منتخب کریں یا شیئر کوڈ چسپاں کریں (RIBAT-1:...)';
+
+  @override
+  String get projImportPickFile => 'فائل منتخب کریں (.ribat.json)';
+
+  @override
+  String get projImportPasteCodeLabel => 'یا شیئر کوڈ یہاں چسپاں کریں';
+
+  @override
+  String get projImportPasteHint => 'RIBAT-1:...';
+
+  @override
+  String get projImportPreviewBtn => 'منصوبے کا پیش نظارہ';
+
+  @override
+  String get projImportFromClipboard => 'کلپ بورڈ سے چسپاں کریں';
+
+  @override
+  String projImportByAuthor(String author) {
+    return 'تیار کردہ: $author';
+  }
+
+  @override
+  String get projImportNameLabel => 'نصب ہونے کے بعد منصوبے کا نام';
+
+  @override
+  String get projImportConflictTitle => 'اس نام کا منصوبہ پہلے سے موجود ہے';
+
+  @override
+  String get projImportConflictCopy => 'نئی نقل بنائیں';
+
+  @override
+  String get projImportConflictMerge => 'صرف نئے کام ضم کریں';
+
+  @override
+  String projImportSelectTasksTitle(int selected, int total) {
+    return 'نصب کرنے کے لیے کام ($selected/$total)';
+  }
+
+  @override
+  String get projImportOnceDateHint =>
+      'ایک بار کے کام خود بخود آج کی تاریخ پر مقرر ہو جائیں گے۔';
+
+  @override
+  String projImportInstallBtn(int count) {
+    return 'منصوبہ نصب کریں ($count)';
+  }
+
+  @override
+  String get projImportBackBtn => 'واپس';
+
+  @override
+  String projImportSuccess(String name, int count) {
+    return '«$name» نصب ہو گیا ($count کام)';
+  }
+
+  @override
+  String projImportMergeSuccess(int count, String name) {
+    return '$count نئے کام «$name» میں ضم ہو گئے';
+  }
+
+  @override
+  String get projImportUndone => 'منصوبے کی درآمد منسوخ کر دی گئی';
+
+  @override
+  String get projImportErrEmpty =>
+      'ان پٹ خالی ہے — فائل منتخب کریں یا شیئر کوڈ چسپاں کریں۔';
+
+  @override
+  String get projImportErrTooLarge =>
+      'فائل یا کوڈ کا حجم مقررہ حد (512 KB) سے زیادہ ہے۔';
+
+  @override
+  String get projImportErrInvalid => 'فائل یا کوڈ غلط یا خراب ہے۔';
+
+  @override
+  String get projImportErrVersion =>
+      'شیئر فائل کا یہ ورژن اس ایپ میں تعاون یافتہ نہیں ہے۔';
+
+  @override
+  String get projImportErrChecksum =>
+      'فائل کی سلامتی کی جانچ ناکام ہو گئی — لگتا ہے اس میں تبدیلی ہوئی ہے یا یہ نامکمل ہے۔';
+
+  @override
+  String get projImportErrTooMany =>
+      'اس منصوبے میں گروپس یا کاموں کی تعداد محفوظ حد سے زیادہ ہے۔';
+
+  @override
+  String get projImportNoTasksSelected =>
+      'نصب کرنے کے لیے کم از کم ایک کام منتخب کریں';
 }

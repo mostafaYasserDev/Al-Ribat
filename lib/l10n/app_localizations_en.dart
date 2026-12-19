@@ -4834,4 +4834,163 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timePmShort => 'PM';
+
+  @override
+  String get projShareMenuLabel => 'Share Project';
+
+  @override
+  String get projImportTooltip => 'Import Shared Project';
+
+  @override
+  String get projShareSheetTitle => 'Share Project';
+
+  @override
+  String projShareSheetSubtitle(String name) {
+    return 'Share the \"$name\" plan so others can install it on their device';
+  }
+
+  @override
+  String projSharePrivacyNotice(int tasks, int groups) {
+    return '$tasks tasks in $groups groups will be shared — without your completion history or personal reminders.';
+  }
+
+  @override
+  String get projShareAuthorLabel => 'Sender Name (Optional)';
+
+  @override
+  String get projShareAuthorHint => 'Leave blank to share anonymously';
+
+  @override
+  String get projShareNoteLabel => 'Note or Encouragement (Optional)';
+
+  @override
+  String get projShareNoteHint =>
+      'e.g., A gradual plan to memorize Juz\' Amma in a month';
+
+  @override
+  String get projShareGroupsSection => 'Included Groups';
+
+  @override
+  String get projShareGeneralTasks => 'General Tasks (No Group)';
+
+  @override
+  String get projShareAsFile => 'Share as File (.ribat.json)';
+
+  @override
+  String get projShareCopyCode => 'Copy Share Code';
+
+  @override
+  String get projShareCodeCopied => 'Share code copied to clipboard';
+
+  @override
+  String get projShareQrTitle => 'QR Code for Direct Sharing';
+
+  @override
+  String get projShareQrTooLarge =>
+      'This project is too large for a QR code — use the (.ribat.json) file or share code.';
+
+  @override
+  String get projShareNothingSelected =>
+      'Select at least one group or task to share';
+
+  @override
+  String get projShareFileError =>
+      'Could not create the share file, please try again';
+
+  @override
+  String get projImportSheetTitle => 'Import Project';
+
+  @override
+  String get projImportSheetSubtitle =>
+      'Pick a .ribat.json file or paste a share code (RIBAT-1:...)';
+
+  @override
+  String get projImportPickFile => 'Choose File (.ribat.json)';
+
+  @override
+  String get projImportPasteCodeLabel => 'Or paste a share code here';
+
+  @override
+  String get projImportPasteHint => 'RIBAT-1:...';
+
+  @override
+  String get projImportPreviewBtn => 'Preview Project';
+
+  @override
+  String get projImportFromClipboard => 'Paste from Clipboard';
+
+  @override
+  String projImportByAuthor(String author) {
+    return 'Created by: $author';
+  }
+
+  @override
+  String get projImportNameLabel => 'Project Name After Install';
+
+  @override
+  String get projImportConflictTitle =>
+      'A project with this name already exists';
+
+  @override
+  String get projImportConflictCopy => 'Create a New Copy';
+
+  @override
+  String get projImportConflictMerge => 'Merge New Tasks Only';
+
+  @override
+  String projImportSelectTasksTitle(int selected, int total) {
+    return 'Tasks to Install ($selected/$total)';
+  }
+
+  @override
+  String get projImportOnceDateHint =>
+      'One-time tasks will automatically be scheduled for today.';
+
+  @override
+  String projImportInstallBtn(int count) {
+    return 'Install Project ($count)';
+  }
+
+  @override
+  String get projImportBackBtn => 'Back';
+
+  @override
+  String projImportSuccess(String name, int count) {
+    return 'Installed \"$name\" ($count tasks)';
+  }
+
+  @override
+  String projImportMergeSuccess(int count, String name) {
+    return 'Merged $count new tasks into \"$name\"';
+  }
+
+  @override
+  String get projImportUndone => 'Project import undone';
+
+  @override
+  String get projImportErrEmpty =>
+      'Input is empty — pick a file or paste a share code.';
+
+  @override
+  String get projImportErrTooLarge =>
+      'The file or code exceeds the allowed size limit (512 KB).';
+
+  @override
+  String get projImportErrInvalid =>
+      'The file or code is invalid or corrupted.';
+
+  @override
+  String get projImportErrVersion =>
+      'This share file version is not supported by this app version.';
+
+  @override
+  String get projImportErrChecksum =>
+      'File integrity check failed — it appears modified or truncated.';
+
+  @override
+  String get projImportErrTooMany =>
+      'This project exceeds the safe limit of groups or tasks.';
+
+  @override
+  String get projImportNoTasksSelected => 'Select at least one task to install';
 }
