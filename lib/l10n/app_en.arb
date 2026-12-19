@@ -1572,5 +1572,13 @@
   "aiQuickAddTaskPrompt": "Add a new task that fits my schedule today",
   "aiQuickNewProjectPrompt": "Suggest a complete project plan with clear tasks",
   "aiQuickFocusPrompt": "Start a 25-minute focus session for me",
-  "aiQuickReflectPrompt": "Help me write a short reflection about my day"
+  "aiQuickReflectPrompt": "Help me write a short reflection about my day",
+  "aiToolBtnStartFocus": "Start Session",
+  "aiToolBtnDelete": "Confirm Delete",
+  "aiToolBtnComplete": "Mark Done",
+  "aiToolBtnSaveReflection": "Save Reflection",
+  "aiToolBtnCreateProject": "Create Project",
+  "aiToolBtnApplyEdit": "Apply Edit",
+  "aiToolBtnApply": "Apply",
+  "aiToolOpenBtn": "Open"
 }

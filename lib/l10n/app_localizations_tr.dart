@@ -5327,4 +5327,28 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get aiQuickReflectPrompt =>
       'Günüm hakkında kısa bir tefekkür yazmama yardım et';
+
+  @override
+  String get aiToolBtnStartFocus => 'Oturumu Başlat';
+
+  @override
+  String get aiToolBtnDelete => 'Silmeyi Onayla';
+
+  @override
+  String get aiToolBtnComplete => 'Tamamla';
+
+  @override
+  String get aiToolBtnSaveReflection => 'Tefekkürü Kaydet';
+
+  @override
+  String get aiToolBtnCreateProject => 'Proje Oluştur';
+
+  @override
+  String get aiToolBtnApplyEdit => 'Düzenlemeyi Uygula';
+
+  @override
+  String get aiToolBtnApply => 'Uygula';
+
+  @override
+  String get aiToolOpenBtn => 'Aç';
 }

@@ -1572,5 +1572,13 @@
   "aiQuickAddTaskPrompt": "Bugünkü programıma uygun yeni bir görev ekle",
   "aiQuickNewProjectPrompt": "Net görevlerle eksiksiz bir proje planı öner",
   "aiQuickFocusPrompt": "Benim için 25 dakikalık bir odak oturumu başlat",
-  "aiQuickReflectPrompt": "Günüm hakkında kısa bir tefekkür yazmama yardım et"
+  "aiQuickReflectPrompt": "Günüm hakkında kısa bir tefekkür yazmama yardım et",
+  "aiToolBtnStartFocus": "Oturumu Başlat",
+  "aiToolBtnDelete": "Silmeyi Onayla",
+  "aiToolBtnComplete": "Tamamla",
+  "aiToolBtnSaveReflection": "Tefekkürü Kaydet",
+  "aiToolBtnCreateProject": "Proje Oluştur",
+  "aiToolBtnApplyEdit": "Düzenlemeyi Uygula",
+  "aiToolBtnApply": "Uygula",
+  "aiToolOpenBtn": "Aç"
 }

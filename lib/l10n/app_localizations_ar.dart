@@ -5272,4 +5272,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aiQuickReflectPrompt => 'ساعدني أكتب تأملاً قصيراً عن يومي';
+
+  @override
+  String get aiToolBtnStartFocus => 'بدء الجلسة';
+
+  @override
+  String get aiToolBtnDelete => 'تأكيد الحذف';
+
+  @override
+  String get aiToolBtnComplete => 'إنجاز الآن';
+
+  @override
+  String get aiToolBtnSaveReflection => 'حفظ التأمل';
+
+  @override
+  String get aiToolBtnCreateProject => 'إنشاء المشروع';
+
+  @override
+  String get aiToolBtnApplyEdit => 'تطبيق التعديل';
+
+  @override
+  String get aiToolBtnApply => 'تطبيق';
+
+  @override
+  String get aiToolOpenBtn => 'فتح';
 }

@@ -5311,4 +5311,28 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get aiQuickReflectPrompt =>
       'آج کے دن پر ایک مختصر تأمل لکھنے میں مدد کریں';
+
+  @override
+  String get aiToolBtnStartFocus => 'سیشن شروع کریں';
+
+  @override
+  String get aiToolBtnDelete => 'حذف کریں';
+
+  @override
+  String get aiToolBtnComplete => 'مکمل کریں';
+
+  @override
+  String get aiToolBtnSaveReflection => 'تأمل محفوظ کریں';
+
+  @override
+  String get aiToolBtnCreateProject => 'منصوبہ بنائیں';
+
+  @override
+  String get aiToolBtnApplyEdit => 'تبدیلی لاگو کریں';
+
+  @override
+  String get aiToolBtnApply => 'لاگو کریں';
+
+  @override
+  String get aiToolOpenBtn => 'کھولیں';
 }

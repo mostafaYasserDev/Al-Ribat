@@ -244,12 +244,16 @@ class _SoftActionButtonState extends State<SoftActionButton> {
                   Icon(widget.icon, size: 18, color: fg),
                   const SizedBox(width: 6),
                 ],
-                Text(
-                  widget.label,
-                  style: TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w700,
-                    color: fg,
+                Flexible(
+                  child: Text(
+                    widget.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w700,
+                      color: fg,
+                    ),
                   ),
                 ),
               ],

@@ -5342,4 +5342,28 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get aiQuickReflectPrompt =>
       'Bantu saya menulis refleksi singkat tentang hari saya';
+
+  @override
+  String get aiToolBtnStartFocus => 'Mulai Sesi';
+
+  @override
+  String get aiToolBtnDelete => 'Konfirmasi Hapus';
+
+  @override
+  String get aiToolBtnComplete => 'Tandai Selesai';
+
+  @override
+  String get aiToolBtnSaveReflection => 'Simpan Refleksi';
+
+  @override
+  String get aiToolBtnCreateProject => 'Buat Proyek';
+
+  @override
+  String get aiToolBtnApplyEdit => 'Terapkan Perubahan';
+
+  @override
+  String get aiToolBtnApply => 'Terapkan';
+
+  @override
+  String get aiToolOpenBtn => 'Buka';
 }

@@ -2529,5 +2529,13 @@
   "aiQuickAddTaskPrompt": "أضف لي مهمة جديدة مناسبة لوقتي اليوم",
   "aiQuickNewProjectPrompt": "اقترح لي خطة مشروع متكاملة بمهام واضحة",
   "aiQuickFocusPrompt": "ابدأ لي جلسة تركيز 25 دقيقة",
-  "aiQuickReflectPrompt": "ساعدني أكتب تأملاً قصيراً عن يومي"
+  "aiQuickReflectPrompt": "ساعدني أكتب تأملاً قصيراً عن يومي",
+  "aiToolBtnStartFocus": "بدء الجلسة",
+  "aiToolBtnDelete": "تأكيد الحذف",
+  "aiToolBtnComplete": "إنجاز الآن",
+  "aiToolBtnSaveReflection": "حفظ التأمل",
+  "aiToolBtnCreateProject": "إنشاء المشروع",
+  "aiToolBtnApplyEdit": "تطبيق التعديل",
+  "aiToolBtnApply": "تطبيق",
+  "aiToolOpenBtn": "فتح"
 }

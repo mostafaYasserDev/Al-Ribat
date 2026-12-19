@@ -6,6 +6,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/core/ui/design_system.dart';
+import 'package:al_ribat/core/ui_feedback.dart';
+import '../../focus/presentation/focus_sessions_screen.dart';
+import '../../projects/presentation/project_details_screen.dart';
 import '../../projects/presentation/widgets/anchored_popover.dart';
 import '../../reflections/presentation/widgets/apple_morph_route.dart';
 import '../../settings/presentation/widgets/settings_ui_components.dart';
@@ -90,6 +93,35 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
         curve: Curves.easeOut,
       );
     });
+  }
+
+  void _handleActionExecuted(AiToolCall call) {
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context);
+    switch (call) {
+      case StartFocusSessionToolCall():
+        Navigator.of(context).push(
+          CupertinoPageRoute<void>(
+            builder: (_) => const FocusSessionsScreen(),
+          ),
+        );
+      case CreateProjectToolCall():
+        appSnack(
+          context,
+          l10n.aiToolCreateProject(call.name),
+          actionLabel: l10n.aiToolOpenBtn,
+          onAction: () {
+            if (!mounted) return;
+            Navigator.of(context).push(
+              CupertinoPageRoute<void>(
+                builder: (_) => ProjectDetailsScreen(projectName: call.name),
+              ),
+            );
+          },
+        );
+      default:
+        appSnack(context, l10n.aiToolExecuted);
+    }
   }
 
   Future<void> _handleSend([String? preset]) async {
@@ -539,6 +571,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
                                     AiToolActionCard(
                                       messageId: msg.id,
                                       action: action,
+                                      onActionExecuted: _handleActionExecuted,
                                       onRequestAdjust: (draft) {
                                         _inputController.text = draft;
                                         _inputController.selection =

@@ -5322,4 +5322,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aiQuickReflectPrompt =>
       'Help me write a short reflection about my day';
+
+  @override
+  String get aiToolBtnStartFocus => 'Start Session';
+
+  @override
+  String get aiToolBtnDelete => 'Confirm Delete';
+
+  @override
+  String get aiToolBtnComplete => 'Mark Done';
+
+  @override
+  String get aiToolBtnSaveReflection => 'Save Reflection';
+
+  @override
+  String get aiToolBtnCreateProject => 'Create Project';
+
+  @override
+  String get aiToolBtnApplyEdit => 'Apply Edit';
+
+  @override
+  String get aiToolBtnApply => 'Apply';
+
+  @override
+  String get aiToolOpenBtn => 'Open';
 }

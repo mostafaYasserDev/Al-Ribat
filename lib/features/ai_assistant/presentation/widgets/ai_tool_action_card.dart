@@ -14,11 +14,13 @@ class AiToolActionCard extends ConsumerWidget {
     required this.messageId,
     required this.action,
     this.onRequestAdjust,
+    this.onActionExecuted,
   });
 
   final String messageId;
   final ProposedToolAction action;
   final ValueChanged<String>? onRequestAdjust;
+  final ValueChanged<AiToolCall>? onActionExecuted;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -28,7 +30,8 @@ class AiToolActionCard extends ConsumerWidget {
     final isDark = theme.brightness == Brightness.dark;
     final call = action.call;
 
-    final (icon, color, title, subtitle, chips, adjustTarget) = switch (call) {
+    final (icon, color, title, subtitle, chips, adjustTarget, confirmLabel) =
+        switch (call) {
       AddActivityToolCall() => (
           Icons.add_task_rounded,
           const Color(0xFF34C759),
@@ -44,6 +47,7 @@ class AiToolActionCard extends ConsumerWidget {
               call.projectName!,
           ],
           call.title,
+          l10n.aiToolConfirmAndAdd,
         ),
       EditActivityToolCall() => (
           Icons.edit_calendar_rounded,
@@ -57,6 +61,7 @@ class AiToolActionCard extends ConsumerWidget {
             if (call.newLinkedPrayer != null) call.newLinkedPrayer!,
           ],
           call.targetTitle,
+          l10n.aiToolBtnApplyEdit,
         ),
       DeleteActivityToolCall() => (
           Icons.delete_outline_rounded,
@@ -65,6 +70,7 @@ class AiToolActionCard extends ConsumerWidget {
           l10n.aiToolDeleteRequiresConfirm,
           const <String>[],
           call.targetTitle,
+          l10n.aiToolBtnDelete,
         ),
       CreateProjectToolCall() => (
           Icons.create_new_folder_rounded,
@@ -75,6 +81,7 @@ class AiToolActionCard extends ConsumerWidget {
               : l10n.aiToolIncludesTasks(call.tasks.length),
           const <String>[],
           call.name,
+          l10n.aiToolBtnCreateProject,
         ),
       CompleteActivityToolCall() => (
           Icons.check_circle_outline_rounded,
@@ -83,14 +90,16 @@ class AiToolActionCard extends ConsumerWidget {
           l10n.aiToolSuggestedByAi,
           const <String>[],
           call.targetTitle,
+          l10n.aiToolBtnComplete,
         ),
       StartFocusSessionToolCall() => (
           Icons.timer_rounded,
           const Color(0xFF5856D6),
           l10n.aiToolStartFocus(call.title),
           l10n.aiToolFocusDuration(call.durationMinutes),
-          <String>[l10n.aiToolFocusDuration(call.durationMinutes)],
+          const <String>[],
           call.title,
+          l10n.aiToolBtnStartFocus,
         ),
       AddReflectionToolCall() => (
           Icons.auto_stories_rounded,
@@ -101,6 +110,7 @@ class AiToolActionCard extends ConsumerWidget {
             if (call.mood != null && call.mood!.isNotEmpty) call.mood!,
           ],
           call.title ?? l10n.aiToolAddReflection,
+          l10n.aiToolBtnSaveReflection,
         ),
       ToggleProjectHomeVisibilityToolCall() => (
           call.visible
@@ -113,6 +123,7 @@ class AiToolActionCard extends ConsumerWidget {
               : l10n.settingsHomeProjectsStatusHidden,
           const <String>[],
           call.projectName,
+          l10n.aiToolBtnApply,
         ),
       UpdateThemeModeToolCall() => (
           Icons.brightness_6_rounded,
@@ -121,6 +132,7 @@ class AiToolActionCard extends ConsumerWidget {
           l10n.aiToolSuggestedByAi,
           <String>[call.mode],
           call.mode,
+          l10n.aiToolBtnApply,
         ),
     };
 
@@ -254,52 +266,57 @@ class AiToolActionCard extends ConsumerWidget {
           AnimatedSwitcher(
             duration: AppDesignTokens.normal,
             child: switch (action.status) {
-              ToolActionStatus.pending => Row(
+              ToolActionStatus.pending => Column(
                   key: const ValueKey('pending'),
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(
-                      child: SoftActionButton(
-                        label: l10n.aiToolIgnore,
-                        color: colorScheme.onSurface.withValues(alpha: 0.6),
-                        height: 38,
-                        onTap: () => ref
+                    SoftActionButton(
+                      label: confirmLabel,
+                      icon: call is StartFocusSessionToolCall
+                          ? Icons.play_arrow_rounded
+                          : Icons.check_rounded,
+                      color: color,
+                      filled: true,
+                      height: 40,
+                      onTap: () async {
+                        HapticFeedback.lightImpact();
+                        await ref
                             .read(aiChatProvider.notifier)
-                            .dismissProposedAction(messageId, action.id),
-                      ),
+                            .executeProposedAction(messageId, action.id);
+                        onActionExecuted?.call(call);
+                      },
                     ),
-                    if (onRequestAdjust != null) ...[
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: SoftActionButton(
-                          label: l10n.aiToolAdjustBtn,
-                          icon: Icons.edit_outlined,
-                          color: color,
-                          height: 38,
-                          onTap: () {
-                            HapticFeedback.selectionClick();
-                            onRequestAdjust!(
-                              l10n.aiToolAdjustPrompt(adjustTarget),
-                            );
-                          },
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        if (onRequestAdjust != null) ...[
+                          Expanded(
+                            child: SoftActionButton(
+                              label: l10n.aiToolAdjustBtn,
+                              icon: Icons.edit_outlined,
+                              color: color,
+                              height: 36,
+                              onTap: () {
+                                HapticFeedback.selectionClick();
+                                onRequestAdjust!(
+                                  l10n.aiToolAdjustPrompt(adjustTarget),
+                                );
+                              },
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                        ],
+                        Expanded(
+                          child: SoftActionButton(
+                            label: l10n.aiToolIgnore,
+                            color: colorScheme.onSurface.withValues(alpha: 0.6),
+                            height: 36,
+                            onTap: () => ref
+                                .read(aiChatProvider.notifier)
+                                .dismissProposedAction(messageId, action.id),
+                          ),
                         ),
-                      ),
-                    ],
-                    const SizedBox(width: 6),
-                    Expanded(
-                      flex: 2,
-                      child: SoftActionButton(
-                        label: l10n.aiToolConfirmAndAdd,
-                        icon: Icons.check_rounded,
-                        color: color,
-                        filled: true,
-                        height: 38,
-                        onTap: () {
-                          HapticFeedback.lightImpact();
-                          ref
-                              .read(aiChatProvider.notifier)
-                              .executeProposedAction(messageId, action.id);
-                        },
-                      ),
+                      ],
                     ),
                   ],
                 ),

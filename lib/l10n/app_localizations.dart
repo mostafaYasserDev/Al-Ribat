@@ -9544,6 +9544,54 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'ساعدني أكتب تأملاً قصيراً عن يومي'**
   String get aiQuickReflectPrompt;
+
+  /// No description provided for @aiToolBtnStartFocus.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدء الجلسة'**
+  String get aiToolBtnStartFocus;
+
+  /// No description provided for @aiToolBtnDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الحذف'**
+  String get aiToolBtnDelete;
+
+  /// No description provided for @aiToolBtnComplete.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنجاز الآن'**
+  String get aiToolBtnComplete;
+
+  /// No description provided for @aiToolBtnSaveReflection.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ التأمل'**
+  String get aiToolBtnSaveReflection;
+
+  /// No description provided for @aiToolBtnCreateProject.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء المشروع'**
+  String get aiToolBtnCreateProject;
+
+  /// No description provided for @aiToolBtnApplyEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تطبيق التعديل'**
+  String get aiToolBtnApplyEdit;
+
+  /// No description provided for @aiToolBtnApply.
+  ///
+  /// In ar, this message translates to:
+  /// **'تطبيق'**
+  String get aiToolBtnApply;
+
+  /// No description provided for @aiToolOpenBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح'**
+  String get aiToolOpenBtn;
 }
 
 class _AppLocalizationsDelegate

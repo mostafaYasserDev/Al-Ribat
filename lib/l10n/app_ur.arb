@@ -1572,5 +1572,13 @@
   "aiQuickAddTaskPrompt": "آج کے شیڈول کے مطابق نیا کام شامل کریں",
   "aiQuickNewProjectPrompt": "واضح کاموں کے ساتھ مکمل منصوبہ تجویز کریں",
   "aiQuickFocusPrompt": "میرے لیے 25 منٹ کا فوکس سیشن شروع کریں",
-  "aiQuickReflectPrompt": "آج کے دن پر ایک مختصر تأمل لکھنے میں مدد کریں"
+  "aiQuickReflectPrompt": "آج کے دن پر ایک مختصر تأمل لکھنے میں مدد کریں",
+  "aiToolBtnStartFocus": "سیشن شروع کریں",
+  "aiToolBtnDelete": "حذف کریں",
+  "aiToolBtnComplete": "مکمل کریں",
+  "aiToolBtnSaveReflection": "تأمل محفوظ کریں",
+  "aiToolBtnCreateProject": "منصوبہ بنائیں",
+  "aiToolBtnApplyEdit": "تبدیلی لاگو کریں",
+  "aiToolBtnApply": "لاگو کریں",
+  "aiToolOpenBtn": "کھولیں"
 }

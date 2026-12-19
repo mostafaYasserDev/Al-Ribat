@@ -1572,5 +1572,13 @@
   "aiQuickAddTaskPrompt": "Ajoute une tâche adaptée à mon planning aujourd'hui",
   "aiQuickNewProjectPrompt": "Propose un plan de projet complet avec des tâches claires",
   "aiQuickFocusPrompt": "Lance une session de concentration de 25 minutes",
-  "aiQuickReflectPrompt": "Aide-moi à écrire une courte réflexion sur ma journée"
+  "aiQuickReflectPrompt": "Aide-moi à écrire une courte réflexion sur ma journée",
+  "aiToolBtnStartFocus": "Démarrer",
+  "aiToolBtnDelete": "Supprimer",
+  "aiToolBtnComplete": "Terminer",
+  "aiToolBtnSaveReflection": "Enregistrer",
+  "aiToolBtnCreateProject": "Créer le projet",
+  "aiToolBtnApplyEdit": "Appliquer",
+  "aiToolBtnApply": "Appliquer",
+  "aiToolOpenBtn": "Ouvrir"
 }
