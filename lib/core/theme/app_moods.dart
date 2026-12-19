@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_localizations.dart';
+
 class MoodOption {
   final String label;
   final IconData icon;
@@ -61,6 +63,26 @@ abstract final class AppMoods {
     }
     return null;
   }
+
+  /// Maps a stored mood key (Arabic) to a localized display label.
+  static String localizedLabel(BuildContext context, String storedLabel) {
+    final l10n = AppLocalizations.of(context);
+    return switch (storedLabel) {
+      'سعيد' => l10n.moodHappy,
+      'هادئ' => l10n.moodCalm,
+      'ممتن' => l10n.moodGrateful,
+      'متحمس' => l10n.moodExcited,
+      'مرهق' => l10n.moodTired,
+      'متوتر' => l10n.moodStressed,
+      'حزين' => l10n.moodSad,
+      'مطمئن' => l10n.moodPeaceful,
+      'خاشع' => l10n.moodReverent,
+      'متفائل' => l10n.moodOptimistic,
+      'مشتت' => l10n.moodDistracted,
+      'نادم' => l10n.moodRegretful,
+      _ => storedLabel,
+    };
+  }
 }
 
 class MoodDisplayChip extends StatelessWidget {
@@ -97,7 +119,7 @@ class MoodDisplayChip extends StatelessWidget {
           Icon(icon, size: dense ? 15 : 18, color: color),
           const SizedBox(width: 5),
           Text(
-            mood,
+            AppMoods.localizedLabel(context, mood),
             style: TextStyle(
               fontSize: dense ? 12 : 13,
               fontWeight: FontWeight.w600,

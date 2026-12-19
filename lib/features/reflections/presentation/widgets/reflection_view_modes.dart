@@ -4,41 +4,34 @@ import 'package:intl/intl.dart' hide TextDirection;
 
 import 'package:al_ribat/core/theme/app_moods.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../../settings/presentation/widgets/settings_action_sheet.dart';
 import '../../../settings/presentation/widgets/settings_ui_components.dart';
 import '../../domain/reflection_entry.dart';
 
 enum ReflectionViewMode {
-  grid(
-    label: 'شبكة',
-    subtitle: 'بطاقات متجاورة بعمودين',
-    icon: Icons.grid_view_rounded,
-  ),
-  list(
-    label: 'قائمة',
-    subtitle: 'بطاقات بعرض كامل مريحة للقراءة',
-    icon: Icons.view_agenda_outlined,
-  ),
-  timeline(
-    label: 'الخط الزمني',
-    subtitle: 'مرتبة حسب الأيام وأوقات الصلاة',
-    icon: Icons.timeline_rounded,
-  ),
-  compact(
-    label: 'مضغوط',
-    subtitle: 'عناوين سريعة في قائمة مجمّعة',
-    icon: Icons.format_list_bulleted_rounded,
-  );
+  grid(icon: Icons.grid_view_rounded),
+  list(icon: Icons.view_agenda_outlined),
+  timeline(icon: Icons.timeline_rounded),
+  compact(icon: Icons.format_list_bulleted_rounded);
 
-  const ReflectionViewMode({
-    required this.label,
-    required this.subtitle,
-    required this.icon,
-  });
+  const ReflectionViewMode({required this.icon});
 
-  final String label;
-  final String subtitle;
   final IconData icon;
+
+  String localizedLabel(AppLocalizations l10n) => switch (this) {
+        ReflectionViewMode.grid => l10n.reflectionViewGrid,
+        ReflectionViewMode.list => l10n.reflectionViewList,
+        ReflectionViewMode.timeline => l10n.reflectionViewTimeline,
+        ReflectionViewMode.compact => l10n.reflectionViewCompact,
+      };
+
+  String localizedSubtitle(AppLocalizations l10n) => switch (this) {
+        ReflectionViewMode.grid => l10n.reflectionViewGridSub,
+        ReflectionViewMode.list => l10n.reflectionViewListSub,
+        ReflectionViewMode.timeline => l10n.reflectionViewTimelineSub,
+        ReflectionViewMode.compact => l10n.reflectionViewCompactSub,
+      };
 }
 
 /// Staggered spring entrance wrapper used when switching view modes.
@@ -131,14 +124,16 @@ class ReflectionTimelineView extends StatelessWidget {
   final void Function(ReflectionEntry entry) onTogglePin;
   final void Function(ReflectionEntry entry) onDelete;
 
-  String _dayLabel(DateTime dt) {
+  String _dayLabel(BuildContext context, DateTime dt) {
+    final l10n = AppLocalizations.of(context);
+    final localeCode = Localizations.localeOf(context).languageCode;
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final date = DateTime(dt.year, dt.month, dt.day);
     final diff = today.difference(date).inDays;
-    if (diff == 0) return 'اليوم';
-    if (diff == 1) return 'أمس';
-    return DateFormat('EEEE، d MMMM', 'ar').format(dt);
+    if (diff == 0) return l10n.dayToday;
+    if (diff == 1) return l10n.dayYesterday;
+    return DateFormat('EEEE, d MMMM', localeCode).format(dt);
   }
 
   @override
@@ -153,7 +148,7 @@ class ReflectionTimelineView extends StatelessWidget {
 
     for (var i = 0; i < entries.length; i++) {
       final entry = entries[i];
-      final day = _dayLabel(entry.createdAt);
+      final day = _dayLabel(context, entry.createdAt);
       if (day != lastDay) {
         lastDay = day;
         children.add(
@@ -184,8 +179,8 @@ class ReflectionTimelineView extends StatelessWidget {
       final primaryMood =
           entry.mood != null ? AppMoods.find(entry.mood!) : null;
       final dotColor = primaryMood?.color ?? theme.colorScheme.primary;
-      final isLastInGroup =
-          i == entries.length - 1 || _dayLabel(entries[i + 1].createdAt) != day;
+      final isLastInGroup = i == entries.length - 1 ||
+          _dayLabel(context, entries[i + 1].createdAt) != day;
 
       children.add(
         StaggeredReflectionItem(
@@ -239,9 +234,10 @@ class _TimelineRowState extends State<_TimelineRow> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final localeCode = Localizations.localeOf(context).languageCode;
     final isDark = theme.brightness == Brightness.dark;
     final entry = widget.entry;
-    final timeStr = DateFormat('h:mm a', 'ar').format(entry.createdAt);
+    final timeStr = DateFormat('h:mm a', localeCode).format(entry.createdAt);
     final hasTitle = entry.title != null && entry.title!.trim().isNotEmpty;
 
     return IntrinsicHeight(
@@ -378,24 +374,27 @@ class _TimelineRowState extends State<_TimelineRow> {
 
   Future<void> _showRowMenu(BuildContext context) async {
     HapticFeedback.mediumImpact();
+    final l10n = AppLocalizations.of(context);
     final entry = widget.entry;
     final action = await showAnchoredSettingsMenu<String>(
       context: context,
       anchorKey: _rowKey,
       title: entry.title?.trim().isNotEmpty == true
           ? entry.title!.trim()
-          : 'خيارات الخاطرة',
+          : l10n.reflectionEntryOptionsTitle,
       options: [
         AnchoredMenuOption(
           value: 'pin',
-          title: entry.isPinned ? 'إلغاء التثبيت' : 'تثبيت الخاطرة',
+          title: entry.isPinned
+              ? l10n.reflectionEntryUnpin
+              : l10n.reflectionEntryPin,
           icon:
               entry.isPinned ? Icons.push_pin_outlined : Icons.push_pin_rounded,
           color: Theme.of(context).colorScheme.primary,
         ),
-        const AnchoredMenuOption(
+        AnchoredMenuOption(
           value: 'delete',
-          title: 'حذف',
+          title: l10n.actionDelete,
           icon: Icons.delete_outline_rounded,
           isDestructive: true,
         ),
@@ -477,6 +476,8 @@ class _CompactReflectionRowState extends State<_CompactReflectionRow> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final localeCode = Localizations.localeOf(context).languageCode;
     final entry = widget.entry;
     final hasTitle = entry.title != null && entry.title!.trim().isNotEmpty;
     final displayText = hasTitle
@@ -484,7 +485,7 @@ class _CompactReflectionRowState extends State<_CompactReflectionRow> {
         : entry.text.trim().replaceAll('\n', ' ');
     final primaryMood = entry.mood != null ? AppMoods.find(entry.mood!) : null;
     final badgeColor = primaryMood?.color ?? theme.colorScheme.primary;
-    final dateStr = DateFormat('d MMM', 'ar').format(entry.createdAt);
+    final dateStr = DateFormat('d MMM', localeCode).format(entry.createdAt);
 
     return KeyedSubtree(
       key: _rowKey,
@@ -498,26 +499,30 @@ class _CompactReflectionRowState extends State<_CompactReflectionRow> {
           final action = await showAnchoredSettingsMenu<String>(
             context: context,
             anchorKey: _rowKey,
-            title: displayText.isEmpty ? 'خيارات الخاطرة' : displayText,
+            title: displayText.isEmpty
+                ? l10n.reflectionEntryOptionsTitle
+                : displayText,
             options: [
               AnchoredMenuOption(
                 value: 'pin',
-                title: entry.isPinned ? 'إلغاء التثبيت' : 'تثبيت الخاطرة',
+                title: entry.isPinned
+                    ? l10n.reflectionEntryUnpin
+                    : l10n.reflectionEntryPin,
                 icon: entry.isPinned
                     ? Icons.push_pin_outlined
                     : Icons.push_pin_rounded,
                 color: theme.colorScheme.primary,
               ),
               if (entry.text.trim().isNotEmpty)
-                const AnchoredMenuOption(
+                AnchoredMenuOption(
                   value: 'copy',
-                  title: 'نسخ النص',
+                  title: l10n.reflectionEntryCopy,
                   icon: Icons.copy_rounded,
-                  color: Color(0xFF007AFF),
+                  color: const Color(0xFF007AFF),
                 ),
-              const AnchoredMenuOption(
+              AnchoredMenuOption(
                 value: 'delete',
-                title: 'حذف',
+                title: l10n.actionDelete,
                 icon: Icons.delete_outline_rounded,
                 isDestructive: true,
               ),
@@ -527,7 +532,7 @@ class _CompactReflectionRowState extends State<_CompactReflectionRow> {
             widget.onTogglePin();
           } else if (action == 'copy') {
             await Clipboard.setData(ClipboardData(text: entry.text.trim()));
-            if (context.mounted) appSnack(context, 'تم نسخ الخاطرة.');
+            if (context.mounted) appSnack(context, l10n.reflectionEntryCopied);
           } else if (action == 'delete') {
             widget.onDelete();
           }
@@ -547,7 +552,9 @@ class _CompactReflectionRowState extends State<_CompactReflectionRow> {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  displayText.isEmpty ? 'خاطرة' : displayText,
+                  displayText.isEmpty
+                      ? l10n.reflectionDefaultLabel
+                      : displayText,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.bodyMedium?.copyWith(

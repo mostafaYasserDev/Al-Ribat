@@ -704,4 +704,210 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectIconColorLabel => 'Icône et couleur';
+
+  @override
+  String get moodHappy => 'Heureux';
+
+  @override
+  String get moodCalm => 'Calme';
+
+  @override
+  String get moodGrateful => 'Reconnaissant';
+
+  @override
+  String get moodExcited => 'Enthousiaste';
+
+  @override
+  String get moodTired => 'Fatigué';
+
+  @override
+  String get moodStressed => 'Tendu';
+
+  @override
+  String get moodSad => 'Triste';
+
+  @override
+  String get moodPeaceful => 'Apaisé';
+
+  @override
+  String get moodReverent => 'Recueilli';
+
+  @override
+  String get moodOptimistic => 'Optimiste';
+
+  @override
+  String get moodDistracted => 'Dispersé';
+
+  @override
+  String get moodRegretful => 'Regrettant';
+
+  @override
+  String get reflectionPrompt1 =>
+      'Pour quel bienfait remercies-tu le plus Allah aujourd\'hui ?';
+
+  @override
+  String get reflectionPrompt2 =>
+      'À quel moment as-tu ressenti le plus de sérénité entre les prières ?';
+
+  @override
+  String get reflectionPrompt3 =>
+      'Qu\'as-tu appris aujourd\'hui que tu veux garder en mémoire ?';
+
+  @override
+  String get reflectionPrompt4 =>
+      'Quelle invocation habite ton cœur ces jours-ci ?';
+
+  @override
+  String get reflectionPrompt5 =>
+      'Comment rendre demain plus proche de la satisfaction d\'Allah ?';
+
+  @override
+  String get reflectionEntryOptionsTitle => 'Options de réflexion';
+
+  @override
+  String get reflectionEntryPin => 'Épingler';
+
+  @override
+  String get reflectionEntryUnpin => 'Désépingler';
+
+  @override
+  String get reflectionEntryCopy => 'Copier le texte';
+
+  @override
+  String get reflectionEntryShare => 'Partager';
+
+  @override
+  String get reflectionEntryCopied => 'Réflexion copiée.';
+
+  @override
+  String get reflectionEntryCopiedForShare =>
+      'Réflexion copiée pour le partage.';
+
+  @override
+  String get reflectionEntryMoodLogOnly => 'Note d\'humeur';
+
+  @override
+  String get reflectionEditorNewAutosave =>
+      'Nouvelle réflexion · Sauvegarde auto';
+
+  @override
+  String reflectionEditorPrayerPrefix(Object phase) {
+    return 'Temps de $phase';
+  }
+
+  @override
+  String get reflectionEditorBackTooltip => 'Retour et enregistrer';
+
+  @override
+  String get reflectionEditorPinTooltip => 'Épingler en haut';
+
+  @override
+  String get reflectionEditorHistorySubtitle => 'Voir les versions précédentes';
+
+  @override
+  String get reflectionEditorDeleteTitle => 'Supprimer la réflexion';
+
+  @override
+  String get reflectionEditorDeleteSubtitle => 'Supprimer définitivement';
+
+  @override
+  String get reflectionEditorDeleted => 'Réflexion supprimée.';
+
+  @override
+  String get reflectionEditorTitleHint => 'Titre (facultatif)';
+
+  @override
+  String get reflectionEditorBodyHint => 'Écris ta réflexion paisiblement…';
+
+  @override
+  String reflectionEditorMoodsCount(Object count) {
+    return 'Humeurs ($count)';
+  }
+
+  @override
+  String get reflectionEditorAddMood => 'Ajouter une humeur';
+
+  @override
+  String get reflectionEditorProjectSelected => 'Projet ✓';
+
+  @override
+  String get reflectionEditorLinkProject => 'Lier un projet';
+
+  @override
+  String get reflectionEditorSaving => 'Enregistrement…';
+
+  @override
+  String get reflectionEditorEditing => 'Modification…';
+
+  @override
+  String get reflectionEditorSaved => 'Enregistré';
+
+  @override
+  String get reflectionHistoryViewModeTitle => 'Mode d\'affichage';
+
+  @override
+  String get reflectionHistorySearchHint =>
+      'Rechercher notes, titres, projets ou prière…';
+
+  @override
+  String reflectionHistorySearchCount(Object count) {
+    return 'Résultats : $count';
+  }
+
+  @override
+  String get reflectionHistoryFilterAll => 'Tout';
+
+  @override
+  String get reflectionHistoryFilterPinned => 'Épinglées';
+
+  @override
+  String get reflectionHistorySectionOther => 'Autres';
+
+  @override
+  String get reflectionHistoryNoResults => 'Aucun résultat correspondant.';
+
+  @override
+  String get reflectionHistoryClearSearch => 'Effacer la recherche';
+
+  @override
+  String get reflectionHistoryEmptyTitle =>
+      'Appuie sur « Écrire une réflexion » pour commencer';
+
+  @override
+  String get reflectionHistoryEmptySubtitle =>
+      'Un espace calme pour tes réflexions quotidiennes autour des prières.';
+
+  @override
+  String get reflectionViewGrid => 'Grille';
+
+  @override
+  String get reflectionViewGridSub => 'Cartes côte à côte sur deux colonnes';
+
+  @override
+  String get reflectionViewList => 'Liste';
+
+  @override
+  String get reflectionViewListSub => 'Cartes pleine largeur faciles à lire';
+
+  @override
+  String get reflectionViewTimeline => 'Chronologie';
+
+  @override
+  String get reflectionViewTimelineSub =>
+      'Classées par jours et horaires de prière';
+
+  @override
+  String get reflectionViewCompact => 'Compact';
+
+  @override
+  String get reflectionViewCompactSub => 'Titres rapides en liste groupée';
+
+  @override
+  String get reflectionDefaultLabel => 'Réflexion';
+
+  @override
+  String get dayToday => 'Aujourd\'hui';
+
+  @override
+  String get dayYesterday => 'Hier';
 }

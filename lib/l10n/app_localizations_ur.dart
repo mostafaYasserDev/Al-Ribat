@@ -42,7 +42,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get actionDelete => 'حذف کریں';
 
   @override
-  String get actionUndo => 'واپس کریں';
+  String get actionUndo => 'واپس';
 
   @override
   String get actionSelectAll => 'سب منتخب کریں';
@@ -698,4 +698,207 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get projectIconColorLabel => 'آئیکن اور رنگ';
+
+  @override
+  String get moodHappy => 'خوش';
+
+  @override
+  String get moodCalm => 'پُرسکون';
+
+  @override
+  String get moodGrateful => 'شکر گزار';
+
+  @override
+  String get moodExcited => 'پُرجوش';
+
+  @override
+  String get moodTired => 'تھکا ہوا';
+
+  @override
+  String get moodStressed => 'ذہنی دباؤ';
+
+  @override
+  String get moodSad => 'اداس';
+
+  @override
+  String get moodPeaceful => 'مطمئن';
+
+  @override
+  String get moodReverent => 'خاشع';
+
+  @override
+  String get moodOptimistic => 'پُرامید';
+
+  @override
+  String get moodDistracted => 'منتشر';
+
+  @override
+  String get moodRegretful => 'نادم';
+
+  @override
+  String get reflectionPrompt1 =>
+      'آج آپ اللہ کی کس نعمت پر سب سے زیادہ شکر گزار ہیں؟';
+
+  @override
+  String get reflectionPrompt2 =>
+      'نمازوں کے درمیان آپ نے سب سے زیادہ سکون کب محسوس کیا؟';
+
+  @override
+  String get reflectionPrompt3 =>
+      'آج آپ نے کیا سیکھا جو ہمیشہ یاد رکھنا چاہتے ہیں؟';
+
+  @override
+  String get reflectionPrompt4 => 'ان دنوں آپ کے دل میں کون سی دعا ہے؟';
+
+  @override
+  String get reflectionPrompt5 =>
+      'آپ کل کو اللہ کی رضا کے قریب تر کیسے بنا سکتے ہیں؟';
+
+  @override
+  String get reflectionEntryOptionsTitle => 'غور و فکر کے اختیارات';
+
+  @override
+  String get reflectionEntryPin => 'پن کریں';
+
+  @override
+  String get reflectionEntryUnpin => 'ان پن کریں';
+
+  @override
+  String get reflectionEntryCopy => 'متن کاپی کریں';
+
+  @override
+  String get reflectionEntryShare => 'شیئر کریں';
+
+  @override
+  String get reflectionEntryCopied => 'تحریر کاپی ہو گئی۔';
+
+  @override
+  String get reflectionEntryCopiedForShare => 'شیئر کرنے کے لیے کاپی ہو گئی۔';
+
+  @override
+  String get reflectionEntryMoodLogOnly => 'مزاج کی کیفیت';
+
+  @override
+  String get reflectionEditorNewAutosave => 'نئی تحریر · خودکار محفوظ';
+
+  @override
+  String reflectionEditorPrayerPrefix(Object phase) {
+    return 'وقتِ $phase';
+  }
+
+  @override
+  String get reflectionEditorBackTooltip => 'واپس جائیں اور محفوظ کریں';
+
+  @override
+  String get reflectionEditorPinTooltip => 'اوپر پن کریں';
+
+  @override
+  String get reflectionEditorHistorySubtitle => 'پچھلے نسخے دیکھیں';
+
+  @override
+  String get reflectionEditorDeleteTitle => 'تحریر حذف کریں';
+
+  @override
+  String get reflectionEditorDeleteSubtitle => 'ہمیشہ کے لیے ختم کریں';
+
+  @override
+  String get reflectionEditorDeleted => 'تحریر حذف ہو گئی۔';
+
+  @override
+  String get reflectionEditorTitleHint => 'عنوان (اختیاری)';
+
+  @override
+  String get reflectionEditorBodyHint => 'اپنا غور و فکر سکون سے لکھیں…';
+
+  @override
+  String reflectionEditorMoodsCount(Object count) {
+    return 'کیفیات ($count)';
+  }
+
+  @override
+  String get reflectionEditorAddMood => 'کیفیت شامل کریں';
+
+  @override
+  String get reflectionEditorProjectSelected => 'منصوبہ ✓';
+
+  @override
+  String get reflectionEditorLinkProject => 'منصوبے سے جوڑیں';
+
+  @override
+  String get reflectionEditorSaving => 'محفوظ ہو رہا ہے…';
+
+  @override
+  String get reflectionEditorEditing => 'ترمیم…';
+
+  @override
+  String get reflectionEditorSaved => 'محفوظ';
+
+  @override
+  String get reflectionHistoryViewModeTitle => 'اندازِ نمایش';
+
+  @override
+  String get reflectionHistorySearchHint =>
+      'تحریروں، عنوانات، منصوبوں یا نماز میں تلاش کریں…';
+
+  @override
+  String reflectionHistorySearchCount(Object count) {
+    return 'نتائج: $count';
+  }
+
+  @override
+  String get reflectionHistoryFilterAll => 'سب';
+
+  @override
+  String get reflectionHistoryFilterPinned => 'پن شدہ';
+
+  @override
+  String get reflectionHistorySectionOther => 'دیگر';
+
+  @override
+  String get reflectionHistoryNoResults =>
+      'تلاش سے مطابقت رکھنے والا کوئی نتیجہ نہیں ملا۔';
+
+  @override
+  String get reflectionHistoryClearSearch => 'تلاش صاف کریں';
+
+  @override
+  String get reflectionHistoryEmptyTitle =>
+      'شروع کرنے کے لیے اوپر «تحریر لکھیں» پر ٹیپ کریں';
+
+  @override
+  String get reflectionHistoryEmptySubtitle =>
+      'نمازوں کے گرد آپ کے یومیہ غور و فکر کے لیے ایک پُرسکون جگہ۔';
+
+  @override
+  String get reflectionViewGrid => 'گرڈ';
+
+  @override
+  String get reflectionViewGridSub => 'دو کالم میں کارڈز';
+
+  @override
+  String get reflectionViewList => 'فہرست';
+
+  @override
+  String get reflectionViewListSub => 'آسان مطالعے کے لیے مکمل چوڑائی کارڈز';
+
+  @override
+  String get reflectionViewTimeline => 'ٹائم لائن';
+
+  @override
+  String get reflectionViewTimelineSub => 'دن اور اوقاتِ نماز کے مطابق ترتیب';
+
+  @override
+  String get reflectionViewCompact => 'مختصر';
+
+  @override
+  String get reflectionViewCompactSub => 'مجموعی فہرست میں تیز عنوانات';
+
+  @override
+  String get reflectionDefaultLabel => 'غور و فکر';
+
+  @override
+  String get dayToday => 'آج';
+
+  @override
+  String get dayYesterday => 'کل';
 }

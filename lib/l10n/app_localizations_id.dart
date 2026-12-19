@@ -704,4 +704,210 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get projectIconColorLabel => 'Ikon & Warna';
+
+  @override
+  String get moodHappy => 'Bahagia';
+
+  @override
+  String get moodCalm => 'Tenang';
+
+  @override
+  String get moodGrateful => 'Bersyukur';
+
+  @override
+  String get moodExcited => 'Bersemangat';
+
+  @override
+  String get moodTired => 'Lelah';
+
+  @override
+  String get moodStressed => 'Tegang';
+
+  @override
+  String get moodSad => 'Sedih';
+
+  @override
+  String get moodPeaceful => 'Tenteram';
+
+  @override
+  String get moodReverent => 'Khusyuk';
+
+  @override
+  String get moodOptimistic => 'Optimis';
+
+  @override
+  String get moodDistracted => 'Terpecah';
+
+  @override
+  String get moodRegretful => 'Menyesal';
+
+  @override
+  String get reflectionPrompt1 =>
+      'Nikmat apa yang paling Anda syukuri kepada Allah hari ini?';
+
+  @override
+  String get reflectionPrompt2 =>
+      'Kapan Anda merasakan ketenangan di antara waktu salat?';
+
+  @override
+  String get reflectionPrompt3 =>
+      'Pelajaran apa hari ini yang ingin selalu Anda ingat?';
+
+  @override
+  String get reflectionPrompt4 =>
+      'Doa apa yang sedang memenuhi hati Anda akhir-akhir ini?';
+
+  @override
+  String get reflectionPrompt5 =>
+      'Bagaimana agar esok hari lebih dekat dengan rida Allah?';
+
+  @override
+  String get reflectionEntryOptionsTitle => 'Opsi refleksi';
+
+  @override
+  String get reflectionEntryPin => 'Sematkan refleksi';
+
+  @override
+  String get reflectionEntryUnpin => 'Lepas sematan';
+
+  @override
+  String get reflectionEntryCopy => 'Salin teks';
+
+  @override
+  String get reflectionEntryShare => 'Bagikan refleksi';
+
+  @override
+  String get reflectionEntryCopied => 'Refleksi disalin.';
+
+  @override
+  String get reflectionEntryCopiedForShare =>
+      'Refleksi disalin untuk dibagikan.';
+
+  @override
+  String get reflectionEntryMoodLogOnly => 'Catatan suasana hati';
+
+  @override
+  String get reflectionEditorNewAutosave => 'Refleksi baru · Simpan otomatis';
+
+  @override
+  String reflectionEditorPrayerPrefix(Object phase) {
+    return 'Waktu $phase';
+  }
+
+  @override
+  String get reflectionEditorBackTooltip => 'Kembali dan simpan';
+
+  @override
+  String get reflectionEditorPinTooltip => 'Sematkan di atas';
+
+  @override
+  String get reflectionEditorHistorySubtitle => 'Lihat versi sebelumnya';
+
+  @override
+  String get reflectionEditorDeleteTitle => 'Hapus refleksi';
+
+  @override
+  String get reflectionEditorDeleteSubtitle => 'Hapus refleksi secara permanen';
+
+  @override
+  String get reflectionEditorDeleted => 'Refleksi dihapus.';
+
+  @override
+  String get reflectionEditorTitleHint => 'Judul (opsional)';
+
+  @override
+  String get reflectionEditorBodyHint =>
+      'Tuliskan refleksi Anda dengan tenang…';
+
+  @override
+  String reflectionEditorMoodsCount(Object count) {
+    return 'Suasana hati ($count)';
+  }
+
+  @override
+  String get reflectionEditorAddMood => 'Tambah suasana';
+
+  @override
+  String get reflectionEditorProjectSelected => 'Proyek ✓';
+
+  @override
+  String get reflectionEditorLinkProject => 'Tautkan proyek';
+
+  @override
+  String get reflectionEditorSaving => 'Menyimpan…';
+
+  @override
+  String get reflectionEditorEditing => 'Mengedit…';
+
+  @override
+  String get reflectionEditorSaved => 'Tersimpan';
+
+  @override
+  String get reflectionHistoryViewModeTitle => 'Tata letak tampilan';
+
+  @override
+  String get reflectionHistorySearchHint =>
+      'Cari catatan, judul, proyek, atau salat…';
+
+  @override
+  String reflectionHistorySearchCount(Object count) {
+    return 'Hasil: $count';
+  }
+
+  @override
+  String get reflectionHistoryFilterAll => 'Semua';
+
+  @override
+  String get reflectionHistoryFilterPinned => 'Disematkan';
+
+  @override
+  String get reflectionHistorySectionOther => 'Lainnya';
+
+  @override
+  String get reflectionHistoryNoResults => 'Tidak ada refleksi yang cocok.';
+
+  @override
+  String get reflectionHistoryClearSearch => 'Hapus pencarian';
+
+  @override
+  String get reflectionHistoryEmptyTitle =>
+      'Ketuk \"Tulis refleksi\" di atas untuk mulai';
+
+  @override
+  String get reflectionHistoryEmptySubtitle =>
+      'Ruang tenang untuk refleksi harian Anda di antara waktu salat.';
+
+  @override
+  String get reflectionViewGrid => 'Kisi';
+
+  @override
+  String get reflectionViewGridSub => 'Kartu berdampingan dua kolom';
+
+  @override
+  String get reflectionViewList => 'Daftar';
+
+  @override
+  String get reflectionViewListSub => 'Kartu lebar penuh yang nyaman dibaca';
+
+  @override
+  String get reflectionViewTimeline => 'Linimasa';
+
+  @override
+  String get reflectionViewTimelineSub =>
+      'Dikelompokkan berdasarkan hari dan salat';
+
+  @override
+  String get reflectionViewCompact => 'Ringkas';
+
+  @override
+  String get reflectionViewCompactSub => 'Judul cepat dalam daftar terkelompok';
+
+  @override
+  String get reflectionDefaultLabel => 'Refleksi';
+
+  @override
+  String get dayToday => 'Hari ini';
+
+  @override
+  String get dayYesterday => 'Kemarin';
 }

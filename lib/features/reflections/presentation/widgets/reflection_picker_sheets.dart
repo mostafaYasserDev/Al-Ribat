@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_moods.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../projects/data/project_metadata_service.dart';
 import '../../../settings/presentation/widgets/settings_action_sheet.dart';
 import '../../../settings/presentation/widgets/settings_ui_components.dart';
@@ -139,6 +140,7 @@ class _MoodPickerCardState extends State<_MoodPickerCard> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final cardBg = isDark
         ? const Color(0xFF162238).withValues(alpha: 0.96)
@@ -178,7 +180,7 @@ class _MoodPickerCardState extends State<_MoodPickerCard> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'اختر مشاعرك',
+                          l10n.reflectionMoodPickerTitle,
                           style: theme.textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.w800,
                             fontSize: 14.5,
@@ -186,8 +188,11 @@ class _MoodPickerCardState extends State<_MoodPickerCard> {
                         ),
                         Text(
                           _selected.isEmpty
-                              ? 'اختر شعوراً أو أكثر'
-                              : 'تم اختيار ${_selected.length} من ${AppMoods.options.length}',
+                              ? l10n.reflectionMoodPickerHint
+                              : l10n.reflectionMoodPickerCount(
+                                  _selected.length,
+                                  AppMoods.options.length,
+                                ),
                           style: theme.textTheme.bodySmall?.copyWith(
                             fontSize: 11.5,
                             color: theme.colorScheme.onSurface
@@ -207,7 +212,10 @@ class _MoodPickerCardState extends State<_MoodPickerCard> {
                         visualDensity: VisualDensity.compact,
                         padding: const EdgeInsets.symmetric(horizontal: 8),
                       ),
-                      child: const Text('مسح', style: TextStyle(fontSize: 12)),
+                      child: Text(
+                        l10n.reflectionMoodPickerClear,
+                        style: const TextStyle(fontSize: 12),
+                      ),
                     ),
                   const SizedBox(width: 4),
                   PressableScale(
@@ -230,7 +238,7 @@ class _MoodPickerCardState extends State<_MoodPickerCard> {
                             vertical: 7,
                           ),
                           child: Text(
-                            'تم',
+                            l10n.actionDone,
                             style: TextStyle(
                               fontSize: 12.5,
                               fontWeight: FontWeight.w800,
@@ -323,7 +331,7 @@ class _CompactMoodTile extends StatelessWidget {
               const SizedBox(width: 5),
               Flexible(
                 child: Text(
-                  option.label,
+                  AppMoods.localizedLabel(context, option.label),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.bodySmall?.copyWith(
@@ -349,6 +357,7 @@ Future<({String? projectTag})?> showProjectPickerSheet(
   String? currentProjectTag,
   GlobalKey? anchorKey,
 }) async {
+  final l10n = AppLocalizations.of(context);
   final options = <AnchoredMenuOption<({String? projectTag})>>[
     for (final proj in projectNames)
       () {
@@ -363,15 +372,15 @@ Future<({String? projectTag})?> showProjectPickerSheet(
         return AnchoredMenuOption<({String? projectTag})>(
           value: (projectTag: 'مشروع: $proj'),
           title: proj,
-          subtitle: isSelected ? 'مرتبط حالياً ✓' : null,
+          subtitle: isSelected ? l10n.reflectionProjectLinkedBadge : null,
           icon: icon,
           color: color,
         );
       }(),
     if (currentProjectTag != null)
-      const AnchoredMenuOption(
+      AnchoredMenuOption(
         value: (projectTag: null),
-        title: 'إلغاء الربط بالمشروع',
+        title: l10n.reflectionProjectUnlink,
         icon: Icons.link_off_rounded,
         isDestructive: true,
       ),
@@ -381,7 +390,7 @@ Future<({String? projectTag})?> showProjectPickerSheet(
   return showAnchoredSettingsMenu<({String? projectTag})>(
     context: context,
     anchorKey: key,
-    title: 'ربط الخاطرة بمشروع',
+    title: l10n.reflectionProjectLinkTitle,
     options: options,
   );
 }

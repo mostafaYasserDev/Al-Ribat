@@ -42,7 +42,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get actionDelete => 'Sil';
 
   @override
-  String get actionUndo => 'Geri Al';
+  String get actionUndo => 'Geri al';
 
   @override
   String get actionSelectAll => 'Tümünü seç';
@@ -705,4 +705,207 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get projectIconColorLabel => 'Simge ve Renk';
+
+  @override
+  String get moodHappy => 'Mutlu';
+
+  @override
+  String get moodCalm => 'Sakin';
+
+  @override
+  String get moodGrateful => 'Şükreden';
+
+  @override
+  String get moodExcited => 'Heyecanlı';
+
+  @override
+  String get moodTired => 'Yorgun';
+
+  @override
+  String get moodStressed => 'Gergin';
+
+  @override
+  String get moodSad => 'Üzgün';
+
+  @override
+  String get moodPeaceful => 'Huzurlu';
+
+  @override
+  String get moodReverent => 'Huşu Dolu';
+
+  @override
+  String get moodOptimistic => 'Umutlu';
+
+  @override
+  String get moodDistracted => 'Dağınık';
+
+  @override
+  String get moodRegretful => 'Pişman';
+
+  @override
+  String get reflectionPrompt1 =>
+      'Bugün Allah\'a en çok şükrettiğin nimet nedir?';
+
+  @override
+  String get reflectionPrompt2 =>
+      'Namazlar arasında en çok huzur bulduğun an hangisiydi?';
+
+  @override
+  String get reflectionPrompt3 =>
+      'Bugün öğrendiğin ve hep hatırlamak istediğin şey nedir?';
+
+  @override
+  String get reflectionPrompt4 => 'Bu günlerde kalbinde en çok hangi dua var?';
+
+  @override
+  String get reflectionPrompt5 =>
+      'Yarını Allah\'ın rızasına nasıl daha yakın kılabilirsin?';
+
+  @override
+  String get reflectionEntryOptionsTitle => 'Tefekkür seçenekleri';
+
+  @override
+  String get reflectionEntryPin => 'Sabitle';
+
+  @override
+  String get reflectionEntryUnpin => 'Sabitlemeyi kaldır';
+
+  @override
+  String get reflectionEntryCopy => 'Metni kopyala';
+
+  @override
+  String get reflectionEntryShare => 'Paylaş';
+
+  @override
+  String get reflectionEntryCopied => 'Tefekkür kopyalandı.';
+
+  @override
+  String get reflectionEntryCopiedForShare => 'Paylaşım için kopyalandı.';
+
+  @override
+  String get reflectionEntryMoodLogOnly => 'Duygu kaydı';
+
+  @override
+  String get reflectionEditorNewAutosave => 'Yeni tefekkür · Otomatik kayıt';
+
+  @override
+  String reflectionEditorPrayerPrefix(Object phase) {
+    return '$phase vakti';
+  }
+
+  @override
+  String get reflectionEditorBackTooltip => 'Geri dön ve kaydet';
+
+  @override
+  String get reflectionEditorPinTooltip => 'Üste sabitle';
+
+  @override
+  String get reflectionEditorHistorySubtitle => 'Önceki sürümleri görüntüle';
+
+  @override
+  String get reflectionEditorDeleteTitle => 'Tefekkürü sil';
+
+  @override
+  String get reflectionEditorDeleteSubtitle => 'Kalıcı olarak kaldır';
+
+  @override
+  String get reflectionEditorDeleted => 'Tefekkür silindi.';
+
+  @override
+  String get reflectionEditorTitleHint => 'Başlık (isteğe bağlı)';
+
+  @override
+  String get reflectionEditorBodyHint => 'Tefekkürünü sakince yaz…';
+
+  @override
+  String reflectionEditorMoodsCount(Object count) {
+    return 'Duygular ($count)';
+  }
+
+  @override
+  String get reflectionEditorAddMood => 'Duygu ekle';
+
+  @override
+  String get reflectionEditorProjectSelected => 'Proje ✓';
+
+  @override
+  String get reflectionEditorLinkProject => 'Proje bağla';
+
+  @override
+  String get reflectionEditorSaving => 'Kaydediliyor…';
+
+  @override
+  String get reflectionEditorEditing => 'Düzenleniyor…';
+
+  @override
+  String get reflectionEditorSaved => 'Kaydedildi';
+
+  @override
+  String get reflectionHistoryViewModeTitle => 'Görünüm düzeni';
+
+  @override
+  String get reflectionHistorySearchHint =>
+      'Notlarda, başlıklarda, projelerde veya namazda ara…';
+
+  @override
+  String reflectionHistorySearchCount(Object count) {
+    return 'Sonuç: $count';
+  }
+
+  @override
+  String get reflectionHistoryFilterAll => 'Tümü';
+
+  @override
+  String get reflectionHistoryFilterPinned => 'Sabitlenen';
+
+  @override
+  String get reflectionHistorySectionOther => 'Diğerleri';
+
+  @override
+  String get reflectionHistoryNoResults => 'Eşleşen sonuç bulunamadı.';
+
+  @override
+  String get reflectionHistoryClearSearch => 'Aramayı temizle';
+
+  @override
+  String get reflectionHistoryEmptyTitle =>
+      'Başlamak için yukarıdan \"Tefekkür yaz\"a dokun';
+
+  @override
+  String get reflectionHistoryEmptySubtitle =>
+      'Namaz vakitlerine bağlı günlük tefekkürlerin için sakin bir alan.';
+
+  @override
+  String get reflectionViewGrid => 'Izgara';
+
+  @override
+  String get reflectionViewGridSub => 'İki sütunlu yan yana kartlar';
+
+  @override
+  String get reflectionViewList => 'Liste';
+
+  @override
+  String get reflectionViewListSub => 'Rahat okuma için tam genişlik kartlar';
+
+  @override
+  String get reflectionViewTimeline => 'Zaman çizelgesi';
+
+  @override
+  String get reflectionViewTimelineSub =>
+      'Günlere ve namaz vakitlerine göre sıralı';
+
+  @override
+  String get reflectionViewCompact => 'Kompakt';
+
+  @override
+  String get reflectionViewCompactSub => 'Gruplanmış listede hızlı başlıklar';
+
+  @override
+  String get reflectionDefaultLabel => 'Tefekkür';
+
+  @override
+  String get dayToday => 'Bugün';
+
+  @override
+  String get dayYesterday => 'Dün';
 }

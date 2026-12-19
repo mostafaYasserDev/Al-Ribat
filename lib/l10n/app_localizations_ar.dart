@@ -702,4 +702,203 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get projectIconColorLabel => 'الأيقونة واللون';
+
+  @override
+  String get moodHappy => 'سعيد';
+
+  @override
+  String get moodCalm => 'هادئ';
+
+  @override
+  String get moodGrateful => 'ممتن';
+
+  @override
+  String get moodExcited => 'متحمس';
+
+  @override
+  String get moodTired => 'مرهق';
+
+  @override
+  String get moodStressed => 'متوتر';
+
+  @override
+  String get moodSad => 'حزين';
+
+  @override
+  String get moodPeaceful => 'مطمئن';
+
+  @override
+  String get moodReverent => 'خاشع';
+
+  @override
+  String get moodOptimistic => 'متفائل';
+
+  @override
+  String get moodDistracted => 'مشتت';
+
+  @override
+  String get moodRegretful => 'نادم';
+
+  @override
+  String get reflectionPrompt1 => 'ما أكثر نعمة تشكر الله عليها اليوم؟';
+
+  @override
+  String get reflectionPrompt2 =>
+      'ما اللحظة التي شعرت فيها بالسكينة بين الصلوات؟';
+
+  @override
+  String get reflectionPrompt3 => 'ما الذي تعلمته اليوم وتود أن تتذكره دائماً؟';
+
+  @override
+  String get reflectionPrompt4 => 'ما الدعاء الذي يشغل قلبك هذه الأيام؟';
+
+  @override
+  String get reflectionPrompt5 => 'كيف يمكنك أن تجعل غدك أقرب لرضى الله؟';
+
+  @override
+  String get reflectionEntryOptionsTitle => 'خيارات الخاطرة';
+
+  @override
+  String get reflectionEntryPin => 'تثبيت الخاطرة';
+
+  @override
+  String get reflectionEntryUnpin => 'إلغاء التثبيت';
+
+  @override
+  String get reflectionEntryCopy => 'نسخ النص';
+
+  @override
+  String get reflectionEntryShare => 'مشاركة الخاطرة';
+
+  @override
+  String get reflectionEntryCopied => 'تم نسخ الخاطرة.';
+
+  @override
+  String get reflectionEntryCopiedForShare => 'تم نسخ الخاطرة للمشاركة.';
+
+  @override
+  String get reflectionEntryMoodLogOnly => 'توثيق حالة مزاجية';
+
+  @override
+  String get reflectionEditorNewAutosave => 'خاطرة جديدة · حفظ تلقائي';
+
+  @override
+  String reflectionEditorPrayerPrefix(Object phase) {
+    return 'رباط $phase';
+  }
+
+  @override
+  String get reflectionEditorBackTooltip => 'رجوع وحفظ';
+
+  @override
+  String get reflectionEditorPinTooltip => 'تثبيت في الأعلى';
+
+  @override
+  String get reflectionEditorHistorySubtitle => 'عرض النسخ السابقة للخاطرة';
+
+  @override
+  String get reflectionEditorDeleteTitle => 'حذف الخاطرة';
+
+  @override
+  String get reflectionEditorDeleteSubtitle => 'إزالة الخاطرة نهائياً';
+
+  @override
+  String get reflectionEditorDeleted => 'تم حذف الخاطرة.';
+
+  @override
+  String get reflectionEditorTitleHint => 'عنوان الخاطرة (اختياري)';
+
+  @override
+  String get reflectionEditorBodyHint => 'دوّن تأملك أو خاطرتك بكل هدوء…';
+
+  @override
+  String reflectionEditorMoodsCount(Object count) {
+    return 'المشاعر ($count)';
+  }
+
+  @override
+  String get reflectionEditorAddMood => 'إضافة شعور';
+
+  @override
+  String get reflectionEditorProjectSelected => 'المشروع ✓';
+
+  @override
+  String get reflectionEditorLinkProject => 'ربط بمشروع';
+
+  @override
+  String get reflectionEditorSaving => 'جاري الحفظ…';
+
+  @override
+  String get reflectionEditorEditing => 'تعديل…';
+
+  @override
+  String get reflectionEditorSaved => 'محفوظ';
+
+  @override
+  String get reflectionHistoryViewModeTitle => 'طريقة عرض التأملات';
+
+  @override
+  String get reflectionHistorySearchHint =>
+      'ابحث في الخواطر، العناوين، المشاريع، أو الصلاة…';
+
+  @override
+  String reflectionHistorySearchCount(Object count) {
+    return 'نتائج البحث: $count';
+  }
+
+  @override
+  String get reflectionHistoryFilterAll => 'الكل';
+
+  @override
+  String get reflectionHistoryFilterPinned => 'مثبتة';
+
+  @override
+  String get reflectionHistorySectionOther => 'أخرى';
+
+  @override
+  String get reflectionHistoryNoResults => 'لا توجد نتائج مطابقة للبحث.';
+
+  @override
+  String get reflectionHistoryClearSearch => 'مسح البحث';
+
+  @override
+  String get reflectionHistoryEmptyTitle =>
+      'اضغط على «دوّن خاطرة» بالأعلى لتبدأ';
+
+  @override
+  String get reflectionHistoryEmptySubtitle =>
+      'مساحة هادئة لخواطرك وتأملاتك اليومية حول الصلوات.';
+
+  @override
+  String get reflectionViewGrid => 'شبكة';
+
+  @override
+  String get reflectionViewGridSub => 'بطاقات متجاورة بعمودين';
+
+  @override
+  String get reflectionViewList => 'قائمة';
+
+  @override
+  String get reflectionViewListSub => 'بطاقات بعرض كامل مريحة للقراءة';
+
+  @override
+  String get reflectionViewTimeline => 'الخط الزمني';
+
+  @override
+  String get reflectionViewTimelineSub => 'مرتبة حسب الأيام وأوقات الصلاة';
+
+  @override
+  String get reflectionViewCompact => 'مضغوط';
+
+  @override
+  String get reflectionViewCompactSub => 'عناوين سريعة في قائمة مجمّعة';
+
+  @override
+  String get reflectionDefaultLabel => 'خاطرة';
+
+  @override
+  String get dayToday => 'اليوم';
+
+  @override
+  String get dayYesterday => 'أمس';
 }

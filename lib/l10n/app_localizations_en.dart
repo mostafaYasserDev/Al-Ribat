@@ -704,4 +704,209 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectIconColorLabel => 'Icon & Color';
+
+  @override
+  String get moodHappy => 'Happy';
+
+  @override
+  String get moodCalm => 'Calm';
+
+  @override
+  String get moodGrateful => 'Grateful';
+
+  @override
+  String get moodExcited => 'Excited';
+
+  @override
+  String get moodTired => 'Tired';
+
+  @override
+  String get moodStressed => 'Stressed';
+
+  @override
+  String get moodSad => 'Sad';
+
+  @override
+  String get moodPeaceful => 'At Peace';
+
+  @override
+  String get moodReverent => 'Humbled';
+
+  @override
+  String get moodOptimistic => 'Hopeful';
+
+  @override
+  String get moodDistracted => 'Scattered';
+
+  @override
+  String get moodRegretful => 'Remorseful';
+
+  @override
+  String get reflectionPrompt1 =>
+      'Which blessing are you most grateful to Allah for today?';
+
+  @override
+  String get reflectionPrompt2 =>
+      'When did you feel the most serenity between prayers?';
+
+  @override
+  String get reflectionPrompt3 =>
+      'What did you learn today that you want to remember?';
+
+  @override
+  String get reflectionPrompt4 =>
+      'What du\'a has been on your heart these days?';
+
+  @override
+  String get reflectionPrompt5 =>
+      'How can you make tomorrow closer to Allah\'s pleasure?';
+
+  @override
+  String get reflectionEntryOptionsTitle => 'Reflection options';
+
+  @override
+  String get reflectionEntryPin => 'Pin reflection';
+
+  @override
+  String get reflectionEntryUnpin => 'Unpin reflection';
+
+  @override
+  String get reflectionEntryCopy => 'Copy text';
+
+  @override
+  String get reflectionEntryShare => 'Share reflection';
+
+  @override
+  String get reflectionEntryCopied => 'Reflection copied.';
+
+  @override
+  String get reflectionEntryCopiedForShare => 'Reflection copied for sharing.';
+
+  @override
+  String get reflectionEntryMoodLogOnly => 'Mood check-in';
+
+  @override
+  String get reflectionEditorNewAutosave => 'New reflection · Auto-save';
+
+  @override
+  String reflectionEditorPrayerPrefix(Object phase) {
+    return '$phase window';
+  }
+
+  @override
+  String get reflectionEditorBackTooltip => 'Back and save';
+
+  @override
+  String get reflectionEditorPinTooltip => 'Pin to top';
+
+  @override
+  String get reflectionEditorHistorySubtitle => 'View previous revisions';
+
+  @override
+  String get reflectionEditorDeleteTitle => 'Delete reflection';
+
+  @override
+  String get reflectionEditorDeleteSubtitle =>
+      'Permanently remove this reflection';
+
+  @override
+  String get reflectionEditorDeleted => 'Reflection deleted.';
+
+  @override
+  String get reflectionEditorTitleHint => 'Title (optional)';
+
+  @override
+  String get reflectionEditorBodyHint => 'Write your reflection calmly…';
+
+  @override
+  String reflectionEditorMoodsCount(Object count) {
+    return 'Moods ($count)';
+  }
+
+  @override
+  String get reflectionEditorAddMood => 'Add mood';
+
+  @override
+  String get reflectionEditorProjectSelected => 'Project ✓';
+
+  @override
+  String get reflectionEditorLinkProject => 'Link project';
+
+  @override
+  String get reflectionEditorSaving => 'Saving…';
+
+  @override
+  String get reflectionEditorEditing => 'Editing…';
+
+  @override
+  String get reflectionEditorSaved => 'Saved';
+
+  @override
+  String get reflectionHistoryViewModeTitle => 'View layout';
+
+  @override
+  String get reflectionHistorySearchHint =>
+      'Search notes, titles, projects, or prayer…';
+
+  @override
+  String reflectionHistorySearchCount(Object count) {
+    return 'Results: $count';
+  }
+
+  @override
+  String get reflectionHistoryFilterAll => 'All';
+
+  @override
+  String get reflectionHistoryFilterPinned => 'Pinned';
+
+  @override
+  String get reflectionHistorySectionOther => 'Others';
+
+  @override
+  String get reflectionHistoryNoResults => 'No matching reflections found.';
+
+  @override
+  String get reflectionHistoryClearSearch => 'Clear search';
+
+  @override
+  String get reflectionHistoryEmptyTitle =>
+      'Tap \"Write a reflection\" above to begin';
+
+  @override
+  String get reflectionHistoryEmptySubtitle =>
+      'A quiet space for your daily reflections anchored to prayer.';
+
+  @override
+  String get reflectionViewGrid => 'Grid';
+
+  @override
+  String get reflectionViewGridSub => 'Two-column side-by-side cards';
+
+  @override
+  String get reflectionViewList => 'List';
+
+  @override
+  String get reflectionViewListSub =>
+      'Full-width cards for comfortable reading';
+
+  @override
+  String get reflectionViewTimeline => 'Timeline';
+
+  @override
+  String get reflectionViewTimelineSub => 'Grouped by days and prayer times';
+
+  @override
+  String get reflectionViewCompact => 'Compact';
+
+  @override
+  String get reflectionViewCompactSub => 'Quick titles in a grouped list';
+
+  @override
+  String get reflectionDefaultLabel => 'Reflection';
+
+  @override
+  String get dayToday => 'Today';
+
+  @override
+  String get dayYesterday => 'Yesterday';
 }

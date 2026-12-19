@@ -11,6 +11,7 @@ import 'package:al_ribat/core/theme/app_icons.dart';
 import 'package:al_ribat/core/theme/app_moods.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../projects/data/project_metadata_service.dart';
 import '../../settings/presentation/widgets/settings_action_sheet.dart';
 import '../../settings/presentation/widgets/settings_ui_components.dart';
@@ -219,7 +220,7 @@ class _ReflectionEditorScreenState
     await ref.read(reflectionsProvider.notifier).delete(existing.id);
     lightSuccessHaptic();
     if (mounted) {
-      appSnack(context, 'تم حذف الخاطرة.');
+      appSnack(context, AppLocalizations.of(context).reflectionEditorDeleted);
       Navigator.of(context).pop();
     }
   }
@@ -253,23 +254,24 @@ class _ReflectionEditorScreenState
 
   Future<void> _showMoreMenu(ReflectionEntry existing) async {
     HapticFeedback.lightImpact();
+    final l10n = AppLocalizations.of(context);
     final action = await showAnchoredSettingsMenu<String>(
       context: context,
       anchorKey: _moreBtnKey,
-      title: 'خيارات الخاطرة',
+      title: l10n.reflectionEntryOptionsTitle,
       options: [
         if (existing.editHistory.isNotEmpty)
-          const AnchoredMenuOption(
+          AnchoredMenuOption(
             value: 'history',
-            title: 'سجل التعديلات',
-            subtitle: 'عرض النسخ السابقة للخاطرة',
+            title: l10n.reflectionEditHistoryTitle,
+            subtitle: l10n.reflectionEditorHistorySubtitle,
             icon: Icons.history_rounded,
-            color: Color(0xFF007AFF),
+            color: const Color(0xFF007AFF),
           ),
-        const AnchoredMenuOption(
+        AnchoredMenuOption(
           value: 'delete',
-          title: 'حذف الخاطرة',
-          subtitle: 'إزالة الخاطرة نهائياً',
+          title: l10n.reflectionEditorDeleteTitle,
+          subtitle: l10n.reflectionEditorDeleteSubtitle,
           icon: Icons.delete_outline_rounded,
           isDestructive: true,
         ),
@@ -286,6 +288,8 @@ class _ReflectionEditorScreenState
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final localeCode = Localizations.localeOf(context).languageCode;
     final colorScheme = theme.colorScheme;
     final bgColor = theme.scaffoldBackgroundColor;
     final existing = _savedEntry ?? widget.entry;
@@ -301,10 +305,10 @@ class _ReflectionEditorScreenState
     final headerSubtitle = existing != null
         ? [
             if (existing.prayerPhaseName != null)
-              'رباط ${existing.prayerPhaseName!}',
-            DateFormat('h:mm a · d MMM', 'ar').format(existing.createdAt),
+              l10n.reflectionEditorPrayerPrefix(existing.prayerPhaseName!),
+            DateFormat('h:mm a · d MMM', localeCode).format(existing.createdAt),
           ].join(' · ')
-        : 'خاطرة جديدة · حفظ تلقائي';
+        : l10n.reflectionEditorNewAutosave;
 
     return PopScope(
       canPop: false,
@@ -331,7 +335,7 @@ class _ReflectionEditorScreenState
             ),
             leading: IconButton(
               icon: const Icon(Icons.arrow_back_rounded),
-              tooltip: 'رجوع وحفظ',
+              tooltip: l10n.reflectionEditorBackTooltip,
               onPressed: _saveAndExit,
             ),
             title: Text(
@@ -352,7 +356,9 @@ class _ReflectionEditorScreenState
                     _persistNow();
                   },
                   child: Tooltip(
-                    message: _isPinned ? 'إلغاء التثبيت' : 'تثبيت في الأعلى',
+                    message: _isPinned
+                        ? l10n.reflectionEntryUnpin
+                        : l10n.reflectionEditorPinTooltip,
                     child: Material(
                       color: _isPinned
                           ? colorScheme.primary.withValues(alpha: 0.14)
@@ -450,7 +456,7 @@ class _ReflectionEditorScreenState
                               ),
                             const SizedBox(width: 4),
                             Text(
-                              'تم',
+                              l10n.actionDone,
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w800,
@@ -483,7 +489,7 @@ class _ReflectionEditorScreenState
                           fontWeight: FontWeight.bold,
                         ),
                         decoration: InputDecoration(
-                          hintText: 'عنوان الخاطرة (اختياري)',
+                          hintText: l10n.reflectionEditorTitleHint,
                           hintStyle: theme.textTheme.headlineSmall?.copyWith(
                             color: colorScheme.onSurfaceVariant
                                 .withValues(alpha: 0.45),
@@ -564,7 +570,7 @@ class _ReflectionEditorScreenState
                           fontSize: 16,
                         ),
                         decoration: InputDecoration(
-                          hintText: 'دوّن تأملك أو خاطرتك بكل هدوء…',
+                          hintText: l10n.reflectionEditorBodyHint,
                           hintStyle: theme.textTheme.bodyLarge?.copyWith(
                             color: colorScheme.onSurfaceVariant
                                 .withValues(alpha: 0.45),
@@ -625,6 +631,7 @@ class _TelegramBottomComposeBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final barBg = (theme.cardTheme.color ??
             (isDark ? const Color(0xFF111B2E) : Colors.white))
@@ -654,8 +661,9 @@ class _TelegramBottomComposeBar extends StatelessWidget {
                     key: moodBtnKey,
                     child: _BottomActionButton(
                       icon: Icons.mood_rounded,
-                      label:
-                          moodCount > 0 ? 'المشاعر ($moodCount)' : 'إضافة شعور',
+                      label: moodCount > 0
+                          ? l10n.reflectionEditorMoodsCount(moodCount)
+                          : l10n.reflectionEditorAddMood,
                       color: theme.colorScheme.primary,
                       isActive: moodCount > 0,
                       onTap: onPickMoods,
@@ -667,7 +675,9 @@ class _TelegramBottomComposeBar extends StatelessWidget {
                       key: projectBtnKey,
                       child: _BottomActionButton(
                         icon: Icons.folder_rounded,
-                        label: hasProject ? 'المشروع ✓' : 'ربط بمشروع',
+                        label: hasProject
+                            ? l10n.reflectionEditorProjectSelected
+                            : l10n.reflectionEditorLinkProject,
                         color: const Color(0xFF007AFF),
                         isActive: hasProject,
                         onTap: onPickProject,
@@ -693,10 +703,10 @@ class _TelegramBottomComposeBar extends StatelessWidget {
                       const SizedBox(width: 5),
                       Text(
                         isSaving
-                            ? 'جاري الحفظ…'
+                            ? l10n.reflectionEditorSaving
                             : hasChanges
-                                ? 'تعديل…'
-                                : 'محفوظ',
+                                ? l10n.reflectionEditorEditing
+                                : l10n.reflectionEditorSaved,
                         style: theme.textTheme.labelSmall?.copyWith(
                           fontSize: 11,
                           color: theme.colorScheme.onSurface

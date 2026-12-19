@@ -1371,6 +1371,384 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الأيقونة واللون'**
   String get projectIconColorLabel;
+
+  /// No description provided for @moodHappy.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعيد'**
+  String get moodHappy;
+
+  /// No description provided for @moodCalm.
+  ///
+  /// In ar, this message translates to:
+  /// **'هادئ'**
+  String get moodCalm;
+
+  /// No description provided for @moodGrateful.
+  ///
+  /// In ar, this message translates to:
+  /// **'ممتن'**
+  String get moodGrateful;
+
+  /// No description provided for @moodExcited.
+  ///
+  /// In ar, this message translates to:
+  /// **'متحمس'**
+  String get moodExcited;
+
+  /// No description provided for @moodTired.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرهق'**
+  String get moodTired;
+
+  /// No description provided for @moodStressed.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوتر'**
+  String get moodStressed;
+
+  /// No description provided for @moodSad.
+  ///
+  /// In ar, this message translates to:
+  /// **'حزين'**
+  String get moodSad;
+
+  /// No description provided for @moodPeaceful.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطمئن'**
+  String get moodPeaceful;
+
+  /// No description provided for @moodReverent.
+  ///
+  /// In ar, this message translates to:
+  /// **'خاشع'**
+  String get moodReverent;
+
+  /// No description provided for @moodOptimistic.
+  ///
+  /// In ar, this message translates to:
+  /// **'متفائل'**
+  String get moodOptimistic;
+
+  /// No description provided for @moodDistracted.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشتت'**
+  String get moodDistracted;
+
+  /// No description provided for @moodRegretful.
+  ///
+  /// In ar, this message translates to:
+  /// **'نادم'**
+  String get moodRegretful;
+
+  /// No description provided for @reflectionPrompt1.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما أكثر نعمة تشكر الله عليها اليوم؟'**
+  String get reflectionPrompt1;
+
+  /// No description provided for @reflectionPrompt2.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما اللحظة التي شعرت فيها بالسكينة بين الصلوات؟'**
+  String get reflectionPrompt2;
+
+  /// No description provided for @reflectionPrompt3.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي تعلمته اليوم وتود أن تتذكره دائماً؟'**
+  String get reflectionPrompt3;
+
+  /// No description provided for @reflectionPrompt4.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الدعاء الذي يشغل قلبك هذه الأيام؟'**
+  String get reflectionPrompt4;
+
+  /// No description provided for @reflectionPrompt5.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف يمكنك أن تجعل غدك أقرب لرضى الله؟'**
+  String get reflectionPrompt5;
+
+  /// No description provided for @reflectionEntryOptionsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خيارات الخاطرة'**
+  String get reflectionEntryOptionsTitle;
+
+  /// No description provided for @reflectionEntryPin.
+  ///
+  /// In ar, this message translates to:
+  /// **'تثبيت الخاطرة'**
+  String get reflectionEntryPin;
+
+  /// No description provided for @reflectionEntryUnpin.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء التثبيت'**
+  String get reflectionEntryUnpin;
+
+  /// No description provided for @reflectionEntryCopy.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ النص'**
+  String get reflectionEntryCopy;
+
+  /// No description provided for @reflectionEntryShare.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة الخاطرة'**
+  String get reflectionEntryShare;
+
+  /// No description provided for @reflectionEntryCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ الخاطرة.'**
+  String get reflectionEntryCopied;
+
+  /// No description provided for @reflectionEntryCopiedForShare.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ الخاطرة للمشاركة.'**
+  String get reflectionEntryCopiedForShare;
+
+  /// No description provided for @reflectionEntryMoodLogOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'توثيق حالة مزاجية'**
+  String get reflectionEntryMoodLogOnly;
+
+  /// No description provided for @reflectionEditorNewAutosave.
+  ///
+  /// In ar, this message translates to:
+  /// **'خاطرة جديدة · حفظ تلقائي'**
+  String get reflectionEditorNewAutosave;
+
+  /// No description provided for @reflectionEditorPrayerPrefix.
+  ///
+  /// In ar, this message translates to:
+  /// **'رباط {phase}'**
+  String reflectionEditorPrayerPrefix(Object phase);
+
+  /// No description provided for @reflectionEditorBackTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع وحفظ'**
+  String get reflectionEditorBackTooltip;
+
+  /// No description provided for @reflectionEditorPinTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تثبيت في الأعلى'**
+  String get reflectionEditorPinTooltip;
+
+  /// No description provided for @reflectionEditorHistorySubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض النسخ السابقة للخاطرة'**
+  String get reflectionEditorHistorySubtitle;
+
+  /// No description provided for @reflectionEditorDeleteTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الخاطرة'**
+  String get reflectionEditorDeleteTitle;
+
+  /// No description provided for @reflectionEditorDeleteSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة الخاطرة نهائياً'**
+  String get reflectionEditorDeleteSubtitle;
+
+  /// No description provided for @reflectionEditorDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف الخاطرة.'**
+  String get reflectionEditorDeleted;
+
+  /// No description provided for @reflectionEditorTitleHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان الخاطرة (اختياري)'**
+  String get reflectionEditorTitleHint;
+
+  /// No description provided for @reflectionEditorBodyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'دوّن تأملك أو خاطرتك بكل هدوء…'**
+  String get reflectionEditorBodyHint;
+
+  /// No description provided for @reflectionEditorMoodsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشاعر ({count})'**
+  String reflectionEditorMoodsCount(Object count);
+
+  /// No description provided for @reflectionEditorAddMood.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة شعور'**
+  String get reflectionEditorAddMood;
+
+  /// No description provided for @reflectionEditorProjectSelected.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشروع ✓'**
+  String get reflectionEditorProjectSelected;
+
+  /// No description provided for @reflectionEditorLinkProject.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربط بمشروع'**
+  String get reflectionEditorLinkProject;
+
+  /// No description provided for @reflectionEditorSaving.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاري الحفظ…'**
+  String get reflectionEditorSaving;
+
+  /// No description provided for @reflectionEditorEditing.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل…'**
+  String get reflectionEditorEditing;
+
+  /// No description provided for @reflectionEditorSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'محفوظ'**
+  String get reflectionEditorSaved;
+
+  /// No description provided for @reflectionHistoryViewModeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طريقة عرض التأملات'**
+  String get reflectionHistoryViewModeTitle;
+
+  /// No description provided for @reflectionHistorySearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث في الخواطر، العناوين، المشاريع، أو الصلاة…'**
+  String get reflectionHistorySearchHint;
+
+  /// No description provided for @reflectionHistorySearchCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'نتائج البحث: {count}'**
+  String reflectionHistorySearchCount(Object count);
+
+  /// No description provided for @reflectionHistoryFilterAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get reflectionHistoryFilterAll;
+
+  /// No description provided for @reflectionHistoryFilterPinned.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثبتة'**
+  String get reflectionHistoryFilterPinned;
+
+  /// No description provided for @reflectionHistorySectionOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخرى'**
+  String get reflectionHistorySectionOther;
+
+  /// No description provided for @reflectionHistoryNoResults.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نتائج مطابقة للبحث.'**
+  String get reflectionHistoryNoResults;
+
+  /// No description provided for @reflectionHistoryClearSearch.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح البحث'**
+  String get reflectionHistoryClearSearch;
+
+  /// No description provided for @reflectionHistoryEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط على «دوّن خاطرة» بالأعلى لتبدأ'**
+  String get reflectionHistoryEmptyTitle;
+
+  /// No description provided for @reflectionHistoryEmptySubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مساحة هادئة لخواطرك وتأملاتك اليومية حول الصلوات.'**
+  String get reflectionHistoryEmptySubtitle;
+
+  /// No description provided for @reflectionViewGrid.
+  ///
+  /// In ar, this message translates to:
+  /// **'شبكة'**
+  String get reflectionViewGrid;
+
+  /// No description provided for @reflectionViewGridSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'بطاقات متجاورة بعمودين'**
+  String get reflectionViewGridSub;
+
+  /// No description provided for @reflectionViewList.
+  ///
+  /// In ar, this message translates to:
+  /// **'قائمة'**
+  String get reflectionViewList;
+
+  /// No description provided for @reflectionViewListSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'بطاقات بعرض كامل مريحة للقراءة'**
+  String get reflectionViewListSub;
+
+  /// No description provided for @reflectionViewTimeline.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخط الزمني'**
+  String get reflectionViewTimeline;
+
+  /// No description provided for @reflectionViewTimelineSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتبة حسب الأيام وأوقات الصلاة'**
+  String get reflectionViewTimelineSub;
+
+  /// No description provided for @reflectionViewCompact.
+  ///
+  /// In ar, this message translates to:
+  /// **'مضغوط'**
+  String get reflectionViewCompact;
+
+  /// No description provided for @reflectionViewCompactSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'عناوين سريعة في قائمة مجمّعة'**
+  String get reflectionViewCompactSub;
+
+  /// No description provided for @reflectionDefaultLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'خاطرة'**
+  String get reflectionDefaultLabel;
+
+  /// No description provided for @dayToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get dayToday;
+
+  /// No description provided for @dayYesterday.
+  ///
+  /// In ar, this message translates to:
+  /// **'أمس'**
+  String get dayYesterday;
 }
 
 class _AppLocalizationsDelegate

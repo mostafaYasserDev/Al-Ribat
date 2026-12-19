@@ -2,14 +2,12 @@
   "@@locale": "ar",
   "appTitle": "الرباط",
   "appTagline": "ثباتٌ بين الصلوات",
-
   "navProjects": "المشاريع",
   "navFocus": "التركيز",
   "navToday": "اليوم",
   "navReflections": "التأملات",
   "navSettings": "الإعدادات",
   "navAddActivity": "إضافة نشاط",
-
   "actionSave": "حفظ",
   "actionCancel": "إلغاء",
   "actionDelete": "حذف",
@@ -19,7 +17,6 @@
   "actionSearch": "بحث...",
   "actionDone": "تم",
   "actionClose": "إغلاق",
-
   "homeYesterday": "أمس",
   "homeTomorrow": "غداً",
   "homeReturnToToday": "العودة لليوم",
@@ -41,25 +38,21 @@
       }
     }
   },
-
   "prayerFajr": "الفجر",
   "prayerDhuhr": "الظهر",
   "prayerAsr": "العصر",
   "prayerMaghrib": "المغرب",
   "prayerIsha": "العشاء",
-
   "brainDumpTitle": "تفريغ الذهن",
   "brainDumpInbox": "صندوق الانتظار",
   "brainDumpQuickCapture": "تفريغ سريع",
   "brainDumpAction": "تفريغ",
-
   "projectsTitle": "المشاريع والأهداف",
   "projectsEmptyTitle": "لا توجد مشاريع مضافة حتى الآن",
   "projectsEmptySubtitle": "قسّم أهدافك الكبرى إلى مراحل ومهام واضحة\nتتابعها يومياً بهدوء وإتقان.",
   "projectsTemplatesButton": "قوالب جاهزة",
   "projectsNewButton": "مشروع جديد",
   "projectsGeneralTasks": "مهام عامة (غير مرتبطة بمشروع)",
-
   "settingsTitle": "الإعدادات",
   "settingsAppearanceSection": "المظهر والواجهة",
   "settingsThemeLight": "فاتح",
@@ -83,7 +76,6 @@
       }
     }
   },
-
   "fontTajawal": "تجوّل — Tajawal",
   "fontCairo": "كايرو — Cairo",
   "fontIbmPlex": "IBM Plex Arabic",
@@ -93,7 +85,6 @@
   "scaleNormal": "عادي",
   "scaleComfortable": "مريح",
   "scaleLarge": "كبير",
-
   "settingsSectionPersonalization": "التخصيص والمظهر",
   "settingsSectionPrayer": "الصلاة والتنبيهات",
   "settingsSectionAi": "الذكاء الاصطناعي",
@@ -135,17 +126,59 @@
   "homeAdd": "إضافة",
   "brainDumpSubtitle": "اكتب أي فكرة أو تواصل بلا ترتيب",
   "homeRibatAfterPrayer": "رباط ما بعد {prayer}",
-  "@homeRibatAfterPrayer": { "placeholders": { "prayer": { "type": "String" } } },
+  "@homeRibatAfterPrayer": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
   "homeRemainingToPrayer": "{remaining} متبقية حتى أذان {prayer}",
-  "@homeRemainingToPrayer": { "placeholders": { "remaining": { "type": "String" }, "prayer": { "type": "String" } } },
+  "@homeRemainingToPrayer": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      },
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
   "homeFromToPrayer": "من {from} إلى {to}: ",
-  "@homeFromToPrayer": { "placeholders": { "from": { "type": "String" }, "to": { "type": "String" } } },
+  "@homeFromToPrayer": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
   "homeRemainingShort": "متبقي {remaining}",
-  "@homeRemainingShort": { "placeholders": { "remaining": { "type": "String" } } },
+  "@homeRemainingShort": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
   "homePrayerWindowTasks": "مهام صلاة {prayer}",
-  "@homePrayerWindowTasks": { "placeholders": { "prayer": { "type": "String" } } },
+  "@homePrayerWindowTasks": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
   "homeAddToPrayer": "إضافة لـ{prayer}",
-  "@homeAddToPrayer": { "placeholders": { "prayer": { "type": "String" } } },
+  "@homeAddToPrayer": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
   "statsTitle": "الإحصائيات",
   "focusFullScreen": "وضع ملء الشاشة",
   "focusHistory": "سجل الجلسات السابقة",
@@ -157,15 +190,33 @@
   "accountTapToConnect": "اضغط لربط حساب Google والمزامنة",
   "homeActivityAdded": "أُضِيف النشاط",
   "homeActivityAddedForDay": "أُضِيف النشاط ليوم {date}",
-  "@homeActivityAddedForDay": { "placeholders": { "date": { "type": "String" } } },
+  "@homeActivityAddedForDay": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "homeNoPrayerData": "لا تتوفر بيانات للصلاة اليوم.",
   "commonRefresh": "تحديث",
   "projectsBulkAssignTooltip": "توزيع المهام على المشاريع",
   "projectsTemplatesTooltip": "قوالب ملهمة",
   "projectsCreatedMessage": "تم إنشاء مشروع «{name}».",
-  "@projectsCreatedMessage": { "placeholders": { "name": { "type": "String" } } },
+  "@projectsCreatedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "deleteActivityTitle": "حذف «{title}»",
-  "@deleteActivityTitle": { "placeholders": { "title": { "type": "String" } } },
+  "@deleteActivityTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "deleteActivitySubtitle": "اختر كيف تريد التعامل مع هذا النشاط:",
   "deleteSkipTodayTitle": "تخطي لليوم فقط",
   "deleteSkipTodaySubtitle": "لن يظهر اليوم، وسيعود غداً",
@@ -189,12 +240,30 @@
   "focusZenPaused": "موقوفة مؤقتاً",
   "focusZenActive": "وضع التركيز",
   "focusZenLinked": "مرتبط بـ: {title}",
-  "@focusZenLinked": { "placeholders": { "title": { "type": "String" } } },
+  "@focusZenLinked": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "focusModeUntilPrayer": "حتى الأذان",
   "focusModeTimer": "مؤقت",
   "focusModeOpen": "مفتوح",
   "focusModeUntilDesc": "الرباط حتى {prayer} ({time}) · متبقي {remaining}",
-  "@focusModeUntilDesc": { "placeholders": { "prayer": { "type": "String" }, "time": { "type": "String" }, "remaining": { "type": "String" } } },
+  "@focusModeUntilDesc": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
   "focusModeUntilFallback": "يضبط المؤقت تلقائياً حتى موعد الصلاة القادمة",
   "focusModeTimerDesc": "اختر مدة جاهزة أو خصّص الساعات والدقائق",
   "focusModeOpenDesc": "عدّ تصاعدي حر بدون حد زمني",
@@ -209,28 +278,82 @@
   "focusFinish": "إنهاء",
   "focusHistoryTitle": "سجل جلسات التركيز",
   "focusHistoryToday": "اليوم: {duration}",
-  "@focusHistoryToday": { "placeholders": { "duration": { "type": "String" } } },
+  "@focusHistoryToday": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "focusHistoryEmptyTitle": "لا توجد جلسات مسجلة بعد",
   "focusHistoryEmptySubtitle": "ابدأ أول جلسة تركيز لتظهر هنا.",
   "focusHistoryDeleted": "تم حذف جلسة «{name}».",
-  "@focusHistoryDeleted": { "placeholders": { "name": { "type": "String" } } },
+  "@focusHistoryDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "focusTileActualPlanned": "منجز: {actual} · مخطط: {planned}",
-  "@focusTileActualPlanned": { "placeholders": { "actual": { "type": "String" }, "planned": { "type": "String" } } },
+  "@focusTileActualPlanned": {
+    "placeholders": {
+      "actual": {
+        "type": "String"
+      },
+      "planned": {
+        "type": "String"
+      }
+    }
+  },
   "focusTileDuration": "المدة: {actual}",
-  "@focusTileDuration": { "placeholders": { "actual": { "type": "String" } } },
+  "@focusTileDuration": {
+    "placeholders": {
+      "actual": {
+        "type": "String"
+      }
+    }
+  },
   "focusTileDeleteTooltip": "حذف الجلسة",
   "focusCompleteAutoNote": "تم إنجاز جلسة تركيز مباركة",
   "focusCompleteContextPrefix": "تركيز: {name}",
-  "@focusCompleteContextPrefix": { "placeholders": { "name": { "type": "String" } } },
+  "@focusCompleteContextPrefix": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "focusCompleteTitleTarget": "مبارك! اكتملت الجلسة بحمد الله",
   "focusCompleteTitleSaved": "تم حفظ الجلسة بنجاح",
   "focusCompleteSummary": "أنجزت {duration} من التركيز في «{name}»",
-  "@focusCompleteSummary": { "placeholders": { "duration": { "type": "String" }, "name": { "type": "String" } } },
+  "@focusCompleteSummary": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "focusCompleteLinkedBadge": "✓ مرتبطة بالمهمة: {title}",
-  "@focusCompleteLinkedBadge": { "placeholders": { "title": { "type": "String" } } },
+  "@focusCompleteLinkedBadge": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "focusCompleteLinkButton": "ربط هذه الجلسة بمهمة من اليوم",
   "focusCompleteMeasurableNote": "ملاحظة: هذه المهمة تُقاس بـ ({unit})؛ يُوثَّق ارتباط الجلسة بها دون تعديل عداد وحداتها.",
-  "@focusCompleteMeasurableNote": { "placeholders": { "unit": { "type": "String" } } },
+  "@focusCompleteMeasurableNote": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "focusCompleteMoodPrompt": "كيف كان شعورك خلال هذه الجلسة؟ (اختياري)",
   "focusCompleteNoteHint": "سجل خاطرة أو فكرة خطرت ببالك أثناء التركيز...",
   "reflectionEditHistoryTitle": "سجل التعديلات",
@@ -245,7 +368,13 @@
   "reflectionCardEdit": "تعديل التأمل",
   "reflectionCardEndOfDayTitle": "تأمل نهاية اليوم",
   "reflectionCardStreak": "سلسلة: {count}",
-  "@reflectionCardStreak": { "placeholders": { "count": { "type": "int" } } },
+  "@reflectionCardStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "reflectionCardMoodPrompt": "كيف تشعر اليوم؟",
   "reflectionCardNotesPrompt": "ماذا أنجزت أو ما هي ملاحظاتك اليوم؟",
   "reflectionCardNotesHint": "اكتب إنجازاتك، لحظات شكرك، أو ما تعلمته اليوم...",
@@ -253,7 +382,16 @@
   "reflectionMoodPickerTitle": "اختر مشاعرك",
   "reflectionMoodPickerHint": "اختر شعوراً أو أكثر",
   "reflectionMoodPickerCount": "تم اختيار {selected} من {total}",
-  "@reflectionMoodPickerCount": { "placeholders": { "selected": { "type": "int" }, "total": { "type": "int" } } },
+  "@reflectionMoodPickerCount": {
+    "placeholders": {
+      "selected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "reflectionMoodPickerClear": "مسح",
   "reflectionProjectLinkTitle": "ربط الخاطرة بمشروع",
   "reflectionProjectUnlink": "إلغاء الربط بالمشروع",
@@ -261,5 +399,68 @@
   "projectCreateAction": "إنشاء",
   "projectNameHint": "اسم المشروع (مثال: ختم القرآن)…",
   "projectDescHint": "وصف المشروع أو هدفه العام (اختياري)",
-  "projectIconColorLabel": "الأيقونة واللون"
+  "projectIconColorLabel": "الأيقونة واللون",
+  "moodHappy": "سعيد",
+  "moodCalm": "هادئ",
+  "moodGrateful": "ممتن",
+  "moodExcited": "متحمس",
+  "moodTired": "مرهق",
+  "moodStressed": "متوتر",
+  "moodSad": "حزين",
+  "moodPeaceful": "مطمئن",
+  "moodReverent": "خاشع",
+  "moodOptimistic": "متفائل",
+  "moodDistracted": "مشتت",
+  "moodRegretful": "نادم",
+  "reflectionPrompt1": "ما أكثر نعمة تشكر الله عليها اليوم؟",
+  "reflectionPrompt2": "ما اللحظة التي شعرت فيها بالسكينة بين الصلوات؟",
+  "reflectionPrompt3": "ما الذي تعلمته اليوم وتود أن تتذكره دائماً؟",
+  "reflectionPrompt4": "ما الدعاء الذي يشغل قلبك هذه الأيام؟",
+  "reflectionPrompt5": "كيف يمكنك أن تجعل غدك أقرب لرضى الله؟",
+  "reflectionEntryOptionsTitle": "خيارات الخاطرة",
+  "reflectionEntryPin": "تثبيت الخاطرة",
+  "reflectionEntryUnpin": "إلغاء التثبيت",
+  "reflectionEntryCopy": "نسخ النص",
+  "reflectionEntryShare": "مشاركة الخاطرة",
+  "reflectionEntryCopied": "تم نسخ الخاطرة.",
+  "reflectionEntryCopiedForShare": "تم نسخ الخاطرة للمشاركة.",
+  "reflectionEntryMoodLogOnly": "توثيق حالة مزاجية",
+  "reflectionEditorNewAutosave": "خاطرة جديدة · حفظ تلقائي",
+  "reflectionEditorPrayerPrefix": "رباط {phase}",
+  "reflectionEditorBackTooltip": "رجوع وحفظ",
+  "reflectionEditorPinTooltip": "تثبيت في الأعلى",
+  "reflectionEditorHistorySubtitle": "عرض النسخ السابقة للخاطرة",
+  "reflectionEditorDeleteTitle": "حذف الخاطرة",
+  "reflectionEditorDeleteSubtitle": "إزالة الخاطرة نهائياً",
+  "reflectionEditorDeleted": "تم حذف الخاطرة.",
+  "reflectionEditorTitleHint": "عنوان الخاطرة (اختياري)",
+  "reflectionEditorBodyHint": "دوّن تأملك أو خاطرتك بكل هدوء…",
+  "reflectionEditorMoodsCount": "المشاعر ({count})",
+  "reflectionEditorAddMood": "إضافة شعور",
+  "reflectionEditorProjectSelected": "المشروع ✓",
+  "reflectionEditorLinkProject": "ربط بمشروع",
+  "reflectionEditorSaving": "جاري الحفظ…",
+  "reflectionEditorEditing": "تعديل…",
+  "reflectionEditorSaved": "محفوظ",
+  "reflectionHistoryViewModeTitle": "طريقة عرض التأملات",
+  "reflectionHistorySearchHint": "ابحث في الخواطر، العناوين، المشاريع، أو الصلاة…",
+  "reflectionHistorySearchCount": "نتائج البحث: {count}",
+  "reflectionHistoryFilterAll": "الكل",
+  "reflectionHistoryFilterPinned": "مثبتة",
+  "reflectionHistorySectionOther": "أخرى",
+  "reflectionHistoryNoResults": "لا توجد نتائج مطابقة للبحث.",
+  "reflectionHistoryClearSearch": "مسح البحث",
+  "reflectionHistoryEmptyTitle": "اضغط على «دوّن خاطرة» بالأعلى لتبدأ",
+  "reflectionHistoryEmptySubtitle": "مساحة هادئة لخواطرك وتأملاتك اليومية حول الصلوات.",
+  "reflectionViewGrid": "شبكة",
+  "reflectionViewGridSub": "بطاقات متجاورة بعمودين",
+  "reflectionViewList": "قائمة",
+  "reflectionViewListSub": "بطاقات بعرض كامل مريحة للقراءة",
+  "reflectionViewTimeline": "الخط الزمني",
+  "reflectionViewTimelineSub": "مرتبة حسب الأيام وأوقات الصلاة",
+  "reflectionViewCompact": "مضغوط",
+  "reflectionViewCompactSub": "عناوين سريعة في قائمة مجمّعة",
+  "reflectionDefaultLabel": "خاطرة",
+  "dayToday": "اليوم",
+  "dayYesterday": "أمس"
 }

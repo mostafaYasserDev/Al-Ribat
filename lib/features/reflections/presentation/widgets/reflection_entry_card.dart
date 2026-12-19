@@ -5,6 +5,7 @@ import 'package:share_plus/share_plus.dart';
 
 import 'package:al_ribat/core/theme/app_moods.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../../settings/presentation/widgets/settings_action_sheet.dart';
 import '../../domain/reflection_entry.dart';
 
@@ -36,6 +37,7 @@ class _ReflectionEntryCardState extends State<ReflectionEntryCard> {
 
   Future<void> _showActionsSheet(BuildContext context) async {
     HapticFeedback.mediumImpact();
+    final l10n = AppLocalizations.of(context);
     final entry = widget.entry;
     final hasText = entry.text.trim().isNotEmpty ||
         (entry.title?.trim().isNotEmpty ?? false);
@@ -45,32 +47,34 @@ class _ReflectionEntryCardState extends State<ReflectionEntryCard> {
       anchorKey: _cardKey,
       title: entry.title?.trim().isNotEmpty == true
           ? entry.title!.trim()
-          : 'خيارات الخاطرة',
+          : l10n.reflectionEntryOptionsTitle,
       options: [
         AnchoredMenuOption(
           value: 'pin',
-          title: entry.isPinned ? 'إلغاء التثبيت' : 'تثبيت الخاطرة',
+          title: entry.isPinned
+              ? l10n.reflectionEntryUnpin
+              : l10n.reflectionEntryPin,
           icon:
               entry.isPinned ? Icons.push_pin_outlined : Icons.push_pin_rounded,
           color: Theme.of(context).colorScheme.primary,
         ),
         if (hasText) ...[
-          const AnchoredMenuOption(
+          AnchoredMenuOption(
             value: 'copy',
-            title: 'نسخ النص',
+            title: l10n.reflectionEntryCopy,
             icon: Icons.copy_rounded,
-            color: Color(0xFF007AFF),
+            color: const Color(0xFF007AFF),
           ),
-          const AnchoredMenuOption(
+          AnchoredMenuOption(
             value: 'share',
-            title: 'مشاركة الخاطرة',
+            title: l10n.reflectionEntryShare,
             icon: Icons.ios_share_rounded,
-            color: Color(0xFF5856D6),
+            color: const Color(0xFF5856D6),
           ),
         ],
-        const AnchoredMenuOption(
+        AnchoredMenuOption(
           value: 'delete',
-          title: 'حذف',
+          title: l10n.actionDelete,
           icon: Icons.delete_outline_rounded,
           isDestructive: true,
         ),
@@ -88,13 +92,15 @@ class _ReflectionEntryCardState extends State<ReflectionEntryCard> {
       widget.onTogglePin();
     } else if (action == 'copy') {
       await Clipboard.setData(ClipboardData(text: fullText));
-      if (context.mounted) appSnack(context, 'تم نسخ الخاطرة.');
+      if (context.mounted) appSnack(context, l10n.reflectionEntryCopied);
     } else if (action == 'share') {
       try {
         await Share.share(fullText);
       } catch (_) {
         await Clipboard.setData(ClipboardData(text: fullText));
-        if (context.mounted) appSnack(context, 'تم نسخ الخاطرة للمشاركة.');
+        if (context.mounted) {
+          appSnack(context, l10n.reflectionEntryCopiedForShare);
+        }
       }
     } else if (action == 'delete') {
       widget.onDelete();
@@ -105,6 +111,8 @@ class _ReflectionEntryCardState extends State<ReflectionEntryCard> {
   Widget build(BuildContext context) {
     final entry = widget.entry;
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final localeCode = Localizations.localeOf(context).languageCode;
     final colorScheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
     final customBg =
@@ -190,7 +198,7 @@ class _ReflectionEntryCardState extends State<ReflectionEntryCard> {
                         entry.text,
                         maxLines: widget.isGrid ? 7 : 4,
                         overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.right,
+                        textAlign: TextAlign.start,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           height: 1.5,
                           fontSize: 13.5,
@@ -198,7 +206,7 @@ class _ReflectionEntryCardState extends State<ReflectionEntryCard> {
                       )
                     else if (!hasTitle)
                       Text(
-                        'توثيق حالة مزاجية',
+                        l10n.reflectionEntryMoodLogOnly,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: colorScheme.onSurfaceVariant,
                           fontStyle: FontStyle.italic,
@@ -238,7 +246,7 @@ class _ReflectionEntryCardState extends State<ReflectionEntryCard> {
                     Row(
                       children: [
                         Text(
-                          DateFormat('h:mm a · d MMM', 'ar')
+                          DateFormat('h:mm a · d MMM', localeCode)
                               .format(entry.createdAt),
                           style: theme.textTheme.labelSmall?.copyWith(
                             fontSize: 10.5,

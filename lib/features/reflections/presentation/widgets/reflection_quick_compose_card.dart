@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../core/theme/app_moods.dart';
+import '../../../../l10n/app_localizations.dart';
 
 /// Quick compose card at the top of Reflections with optional one-tap mood shortcuts.
 class ReflectionQuickComposeCard extends StatefulWidget {
@@ -27,24 +28,28 @@ class _ReflectionQuickComposeCardState
   late int _promptIndex;
 
   static const _quickMoods = ['سعيد', 'هادئ', 'ممتن', 'متحمس'];
-  static const _dailyPrompts = [
-    'ما أكثر نعمة تشكر الله عليها اليوم؟',
-    'ما اللحظة التي شعرت فيها بالسكينة بين الصلوات؟',
-    'ما الذي تعلمته اليوم وتود أن تتذكره دائماً؟',
-    'ما الدعاء الذي يشغل قلبك هذه الأيام؟',
-    'كيف يمكنك أن تجعل غدك أقرب لرضى الله؟',
-  ];
+  static const _promptCount = 5;
 
   @override
   void initState() {
     super.initState();
     final dayOfYear = DateTime.now().difference(DateTime(2026, 1, 1)).inDays;
-    _promptIndex = dayOfYear.abs() % _dailyPrompts.length;
+    _promptIndex = dayOfYear.abs() % _promptCount;
   }
+
+  List<String> _prompts(AppLocalizations l10n) => [
+        l10n.reflectionPrompt1,
+        l10n.reflectionPrompt2,
+        l10n.reflectionPrompt3,
+        l10n.reflectionPrompt4,
+        l10n.reflectionPrompt5,
+      ];
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final dailyPrompts = _prompts(l10n);
     final isDark = theme.brightness == Brightness.dark;
     final cardColor = theme.cardTheme.color ??
         (isDark ? const Color(0xFF111B2E) : Colors.white);
@@ -105,7 +110,7 @@ class _ReflectionQuickComposeCardState
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
-                            'دوّن خاطرة أو تأملاً الآن…',
+                            l10n.reflectionQuickHint,
                             style: theme.textTheme.bodyLarge?.copyWith(
                               fontSize: 15,
                               color: theme.colorScheme.onSurface
@@ -151,7 +156,7 @@ class _ReflectionQuickComposeCardState
                               key: ValueKey(_promptIndex),
                               alignment: AlignmentDirectional.centerStart,
                               child: Text(
-                                _dailyPrompts[_promptIndex],
+                                dailyPrompts[_promptIndex],
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: theme.textTheme.bodySmall?.copyWith(
@@ -170,7 +175,7 @@ class _ReflectionQuickComposeCardState
                           HapticFeedback.selectionClick();
                           setState(() {
                             _promptIndex =
-                                (_promptIndex + 1) % _dailyPrompts.length;
+                                (_promptIndex + 1) % dailyPrompts.length;
                           });
                         },
                         child: Padding(
@@ -225,7 +230,8 @@ class _ReflectionQuickComposeCardState
                                   const SizedBox(width: 4),
                                   Flexible(
                                     child: Text(
-                                      mood.label,
+                                      AppMoods.localizedLabel(
+                                          context, mood.label),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style:

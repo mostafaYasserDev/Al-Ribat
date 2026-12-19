@@ -29,10 +29,13 @@ class ReflectionHistoryScreen extends ConsumerStatefulWidget {
 
 class _ReflectionHistoryScreenState
     extends ConsumerState<ReflectionHistoryScreen> {
+  static const _filterAll = '__all__';
+  static const _filterPinned = '__pinned__';
+
   final _searchController = TextEditingController();
   final _viewModeBtnKey = GlobalKey();
   String _searchQuery = '';
-  String _activeFilter = 'الكل';
+  String _activeFilter = _filterAll;
   ReflectionViewMode _viewMode = ReflectionViewMode.grid;
 
   @override
@@ -74,16 +77,19 @@ class _ReflectionHistoryScreenState
 
   Future<void> _pickViewMode() async {
     HapticFeedback.lightImpact();
+    final l10n = AppLocalizations.of(context);
     final chosen = await showAnchoredSettingsMenu<ReflectionViewMode>(
       context: context,
       anchorKey: _viewModeBtnKey,
-      title: 'طريقة عرض التأملات',
+      title: l10n.reflectionHistoryViewModeTitle,
       options: [
         for (final mode in ReflectionViewMode.values)
           AnchoredMenuOption(
             value: mode,
-            title: mode.label,
-            subtitle: _viewMode == mode ? '${mode.subtitle} ✓' : mode.subtitle,
+            title: mode.localizedLabel(l10n),
+            subtitle: _viewMode == mode
+                ? '${mode.localizedSubtitle(l10n)} ✓'
+                : mode.localizedSubtitle(l10n),
             icon: mode.icon,
             color: _viewMode == mode
                 ? Theme.of(context).colorScheme.primary
@@ -106,13 +112,14 @@ class _ReflectionHistoryScreenState
     await ref.read(reflectionsProvider.notifier).delete(entry.id);
     lightSuccessHaptic();
     if (!mounted) return;
+    final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     messenger.clearSnackBars();
     messenger.showSnackBar(
       SnackBar(
-        content: const Text('تم حذف الخاطرة.'),
+        content: Text(l10n.reflectionEditorDeleted),
         action: SnackBarAction(
-          label: 'تراجع',
+          label: l10n.actionUndo,
           onPressed: () {
             ref.read(reflectionsProvider.notifier).restore(entry);
           },
@@ -160,13 +167,14 @@ class _ReflectionHistoryScreenState
     ThemeData theme,
     bool isDark,
   ) {
+    final l10n = AppLocalizations.of(context);
     final filtered = entries.where((e) {
       if (_searchQuery.isNotEmpty &&
           !ReflectionSearch.matches(e, _searchQuery)) {
         return false;
       }
-      if (_activeFilter == 'مثبتة') return e.isPinned;
-      if (_activeFilter != 'الكل') {
+      if (_activeFilter == _filterPinned) return e.isPinned;
+      if (_activeFilter != _filterAll) {
         return e.moods.contains(_activeFilter);
       }
       return true;
@@ -238,7 +246,7 @@ class _ReflectionHistoryScreenState
                 _buildFilterBar(theme, isDark, entries),
               ],
               const SizedBox(height: 12),
-              if (_searchQuery.isEmpty && _activeFilter == 'الكل') ...[
+              if (_searchQuery.isEmpty && _activeFilter == _filterAll) ...[
                 ReflectionQuickComposeCard(
                   onCompose: (ctx, color, {initialMood}) => _openNewEditor(
                     sourceContext: ctx,
@@ -255,7 +263,8 @@ class _ReflectionHistoryScreenState
                 _buildNoResultsState(theme)
               else ...[
                 if (pinned.isNotEmpty) ...[
-                  _sectionLabel(context, 'مثبتة', pinned.length),
+                  _sectionLabel(context, l10n.reflectionHistoryFilterPinned,
+                      pinned.length),
                   const SizedBox(height: 8),
                   AnimatedSize(
                     duration: const Duration(milliseconds: 340),
@@ -274,7 +283,8 @@ class _ReflectionHistoryScreenState
                 ],
                 if (others.isNotEmpty) ...[
                   if (pinned.isNotEmpty) ...[
-                    _sectionLabel(context, 'أخرى', others.length),
+                    _sectionLabel(context, l10n.reflectionHistorySectionOther,
+                        others.length),
                     const SizedBox(height: 8),
                   ],
                   AnimatedSize(
@@ -300,6 +310,7 @@ class _ReflectionHistoryScreenState
   }
 
   Widget _buildSearchBar(ThemeData theme, bool isDark, int matchCount) {
+    final l10n = AppLocalizations.of(context);
     final fillColor = isDark
         ? const Color(0xFF152036)
         : theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.65);
@@ -310,7 +321,7 @@ class _ReflectionHistoryScreenState
         TextField(
           controller: _searchController,
           decoration: InputDecoration(
-            hintText: 'ابحث في الخواطر، العناوين، المشاريع، أو الصلاة…',
+            hintText: l10n.reflectionHistorySearchHint,
             hintStyle: theme.textTheme.bodyMedium?.copyWith(
               fontSize: 14,
               color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
@@ -349,9 +360,9 @@ class _ReflectionHistoryScreenState
         ),
         if (_searchQuery.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.only(top: 6, right: 6),
+            padding: const EdgeInsetsDirectional.only(top: 6, start: 6),
             child: Text(
-              'نتائج البحث: $matchCount',
+              l10n.reflectionHistorySearchCount(matchCount),
               style: theme.textTheme.bodySmall?.copyWith(
                 fontSize: 12,
                 color: theme.colorScheme.primary,
@@ -368,14 +379,15 @@ class _ReflectionHistoryScreenState
     bool isDark,
     List<ReflectionEntry> entries,
   ) {
+    final l10n = AppLocalizations.of(context);
     final usedMoods = <String>{};
     for (final e in entries) {
       usedMoods.addAll(e.moods);
     }
     final hasPinned = entries.any((e) => e.isPinned);
     final options = <String>[
-      'الكل',
-      if (hasPinned) 'مثبتة',
+      _filterAll,
+      if (hasPinned) _filterPinned,
       ...usedMoods,
     ];
 
@@ -386,16 +398,21 @@ class _ReflectionHistoryScreenState
         itemCount: options.length,
         separatorBuilder: (_, __) => const SizedBox(width: 6),
         itemBuilder: (context, index) {
-          final label = options[index];
-          final selected = _activeFilter == label;
-          final mood = AppMoods.find(label);
+          final key = options[index];
+          final selected = _activeFilter == key;
+          final mood = AppMoods.find(key);
           final accent = mood?.color ?? theme.colorScheme.primary;
+          final displayLabel = switch (key) {
+            _filterAll => l10n.reflectionHistoryFilterAll,
+            _filterPinned => l10n.reflectionHistoryFilterPinned,
+            _ => AppMoods.localizedLabel(context, key),
+          };
 
           return GestureDetector(
             onTap: () {
               if (selected) return;
               HapticFeedback.selectionClick();
-              setState(() => _activeFilter = label);
+              setState(() => _activeFilter = key);
             },
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 180),
@@ -422,7 +439,7 @@ class _ReflectionHistoryScreenState
                   if (mood != null) ...[
                     Icon(mood.icon, size: 14, color: accent),
                     const SizedBox(width: 5),
-                  ] else if (label == 'مثبتة') ...[
+                  ] else if (key == _filterPinned) ...[
                     Icon(
                       Icons.push_pin_rounded,
                       size: 13,
@@ -433,7 +450,7 @@ class _ReflectionHistoryScreenState
                     const SizedBox(width: 4),
                   ],
                   Text(
-                    label,
+                    displayLabel,
                     style: theme.textTheme.bodySmall?.copyWith(
                       fontSize: 12.5,
                       fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
@@ -586,6 +603,7 @@ class _ReflectionHistoryScreenState
   }
 
   Widget _buildNoResultsState(ThemeData theme) {
+    final l10n = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.only(top: 48),
       child: Column(
@@ -597,7 +615,7 @@ class _ReflectionHistoryScreenState
           ),
           const SizedBox(height: 10),
           Text(
-            'لا توجد نتائج مطابقة للبحث.',
+            l10n.reflectionHistoryNoResults,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
             ),
@@ -608,10 +626,10 @@ class _ReflectionHistoryScreenState
               _searchController.clear();
               setState(() {
                 _searchQuery = '';
-                _activeFilter = 'الكل';
+                _activeFilter = _filterAll;
               });
             },
-            child: const Text('مسح البحث'),
+            child: Text(l10n.reflectionHistoryClearSearch),
           ),
         ],
       ),
@@ -619,6 +637,7 @@ class _ReflectionHistoryScreenState
   }
 
   Widget _buildEmptyState(BuildContext context, ThemeData theme) {
+    final l10n = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.only(top: 44),
       child: Column(
@@ -639,7 +658,7 @@ class _ReflectionHistoryScreenState
           ),
           const SizedBox(height: 14),
           Text(
-            'اضغط على «دوّن خاطرة» بالأعلى لتبدأ',
+            l10n.reflectionHistoryEmptyTitle,
             textAlign: TextAlign.center,
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w700,
@@ -647,7 +666,7 @@ class _ReflectionHistoryScreenState
           ),
           const SizedBox(height: 6),
           Text(
-            'مساحة هادئة لخواطرك وتأملاتك اليومية حول الصلوات.',
+            l10n.reflectionHistoryEmptySubtitle,
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
@@ -671,6 +690,8 @@ class _ViewModePill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final viewLabel = viewMode.localizedLabel(l10n);
     final isDark = theme.brightness == Brightness.dark;
     return PressableScale(
       onTap: onTap,
@@ -705,8 +726,8 @@ class _ViewModePill extends StatelessWidget {
                 AnimatedSwitcher(
                   duration: const Duration(milliseconds: 200),
                   child: Text(
-                    viewMode.label,
-                    key: ValueKey(viewMode.label),
+                    viewLabel,
+                    key: ValueKey(viewLabel),
                     style: theme.textTheme.labelSmall?.copyWith(
                       fontWeight: FontWeight.w700,
                       color:
