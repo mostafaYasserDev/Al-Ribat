@@ -544,4 +544,76 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get focusFinish => 'Bitir';
+
+  @override
+  String get focusHistoryTitle => 'Odak Geçmişi';
+
+  @override
+  String focusHistoryToday(String duration) {
+    return 'Bugün: $duration';
+  }
+
+  @override
+  String get focusHistoryEmptyTitle => 'Henüz kayıtlı oturum yok';
+
+  @override
+  String get focusHistoryEmptySubtitle =>
+      'Burada görünmesi için ilk odak oturumunu başlat.';
+
+  @override
+  String focusHistoryDeleted(String name) {
+    return '\"$name\" oturumu silindi.';
+  }
+
+  @override
+  String focusTileActualPlanned(String actual, String planned) {
+    return 'Yapılan: $actual · Planlanan: $planned';
+  }
+
+  @override
+  String focusTileDuration(String actual) {
+    return 'Süre: $actual';
+  }
+
+  @override
+  String get focusTileDeleteTooltip => 'Oturumu sil';
+
+  @override
+  String get focusCompleteAutoNote => 'Verimli bir odak oturumu tamamlandı';
+
+  @override
+  String focusCompleteContextPrefix(String name) {
+    return 'Odak: $name';
+  }
+
+  @override
+  String get focusCompleteTitleTarget => 'Tebrikler! Oturum tamamlandı';
+
+  @override
+  String get focusCompleteTitleSaved => 'Oturum kaydedildi';
+
+  @override
+  String focusCompleteSummary(String duration, String name) {
+    return '\"$name\" üzerinde $duration odaklandın';
+  }
+
+  @override
+  String focusCompleteLinkedBadge(String title) {
+    return '✓ Bağlı: $title';
+  }
+
+  @override
+  String get focusCompleteLinkButton => 'Bugünkü bir göreve bağla';
+
+  @override
+  String focusCompleteMeasurableNote(String unit) {
+    return 'Not: Bu görev $unit ile ölçülür; oturum sayaç değişmeden kaydedilir.';
+  }
+
+  @override
+  String get focusCompleteMoodPrompt =>
+      'Bu oturumda nasıl hissettin? (isteğe bağlı)';
+
+  @override
+  String get focusCompleteNoteHint => 'Aklına gelen kısa bir not yaz...';
 }

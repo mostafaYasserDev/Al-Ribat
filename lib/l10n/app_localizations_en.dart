@@ -545,4 +545,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get focusFinish => 'End';
+
+  @override
+  String get focusHistoryTitle => 'Focus History';
+
+  @override
+  String focusHistoryToday(String duration) {
+    return 'Today: $duration';
+  }
+
+  @override
+  String get focusHistoryEmptyTitle => 'No sessions recorded yet';
+
+  @override
+  String get focusHistoryEmptySubtitle =>
+      'Start your first focus session to see it here.';
+
+  @override
+  String focusHistoryDeleted(String name) {
+    return 'Deleted session \"$name\".';
+  }
+
+  @override
+  String focusTileActualPlanned(String actual, String planned) {
+    return 'Done: $actual · Planned: $planned';
+  }
+
+  @override
+  String focusTileDuration(String actual) {
+    return 'Duration: $actual';
+  }
+
+  @override
+  String get focusTileDeleteTooltip => 'Delete session';
+
+  @override
+  String get focusCompleteAutoNote => 'Completed a calm focus session';
+
+  @override
+  String focusCompleteContextPrefix(String name) {
+    return 'Focus: $name';
+  }
+
+  @override
+  String get focusCompleteTitleTarget => 'Well done! Session completed';
+
+  @override
+  String get focusCompleteTitleSaved => 'Session saved';
+
+  @override
+  String focusCompleteSummary(String duration, String name) {
+    return 'Completed $duration of focus on \"$name\"';
+  }
+
+  @override
+  String focusCompleteLinkedBadge(String title) {
+    return '✓ Linked to: $title';
+  }
+
+  @override
+  String get focusCompleteLinkButton => 'Link to one of today\'s tasks';
+
+  @override
+  String focusCompleteMeasurableNote(String unit) {
+    return 'Note: this task tracks $unit; the session will be logged without changing its counter.';
+  }
+
+  @override
+  String get focusCompleteMoodPrompt => 'How did this session feel? (optional)';
+
+  @override
+  String get focusCompleteNoteHint =>
+      'Capture a quick reflection or thought...';
 }

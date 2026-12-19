@@ -1101,6 +1101,114 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إنهاء'**
   String get focusFinish;
+
+  /// No description provided for @focusHistoryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل جلسات التركيز'**
+  String get focusHistoryTitle;
+
+  /// No description provided for @focusHistoryToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم: {duration}'**
+  String focusHistoryToday(String duration);
+
+  /// No description provided for @focusHistoryEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد جلسات مسجلة بعد'**
+  String get focusHistoryEmptyTitle;
+
+  /// No description provided for @focusHistoryEmptySubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ أول جلسة تركيز لتظهر هنا.'**
+  String get focusHistoryEmptySubtitle;
+
+  /// No description provided for @focusHistoryDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف جلسة «{name}».'**
+  String focusHistoryDeleted(String name);
+
+  /// No description provided for @focusTileActualPlanned.
+  ///
+  /// In ar, this message translates to:
+  /// **'منجز: {actual} · مخطط: {planned}'**
+  String focusTileActualPlanned(String actual, String planned);
+
+  /// No description provided for @focusTileDuration.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدة: {actual}'**
+  String focusTileDuration(String actual);
+
+  /// No description provided for @focusTileDeleteTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الجلسة'**
+  String get focusTileDeleteTooltip;
+
+  /// No description provided for @focusCompleteAutoNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إنجاز جلسة تركيز مباركة'**
+  String get focusCompleteAutoNote;
+
+  /// No description provided for @focusCompleteContextPrefix.
+  ///
+  /// In ar, this message translates to:
+  /// **'تركيز: {name}'**
+  String focusCompleteContextPrefix(String name);
+
+  /// No description provided for @focusCompleteTitleTarget.
+  ///
+  /// In ar, this message translates to:
+  /// **'مبارك! اكتملت الجلسة بحمد الله'**
+  String get focusCompleteTitleTarget;
+
+  /// No description provided for @focusCompleteTitleSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ الجلسة بنجاح'**
+  String get focusCompleteTitleSaved;
+
+  /// No description provided for @focusCompleteSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنجزت {duration} من التركيز في «{name}»'**
+  String focusCompleteSummary(String duration, String name);
+
+  /// No description provided for @focusCompleteLinkedBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'✓ مرتبطة بالمهمة: {title}'**
+  String focusCompleteLinkedBadge(String title);
+
+  /// No description provided for @focusCompleteLinkButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربط هذه الجلسة بمهمة من اليوم'**
+  String get focusCompleteLinkButton;
+
+  /// No description provided for @focusCompleteMeasurableNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة: هذه المهمة تُقاس بـ ({unit})؛ يُوثَّق ارتباط الجلسة بها دون تعديل عداد وحداتها.'**
+  String focusCompleteMeasurableNote(String unit);
+
+  /// No description provided for @focusCompleteMoodPrompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف كان شعورك خلال هذه الجلسة؟ (اختياري)'**
+  String get focusCompleteMoodPrompt;
+
+  /// No description provided for @focusCompleteNoteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل خاطرة أو فكرة خطرت ببالك أثناء التركيز...'**
+  String get focusCompleteNoteHint;
 }
 
 class _AppLocalizationsDelegate

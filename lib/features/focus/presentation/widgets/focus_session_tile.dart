@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
+import 'package:al_ribat/l10n/app_localizations.dart';
+
 import '../../domain/active_focus_state.dart';
 import '../../domain/focus_time_formatter.dart';
 import '../../domain/work_session_item.dart';
@@ -33,9 +35,10 @@ class FocusSessionTile extends StatelessWidget {
     final plannedText =
         FocusTimeFormatter.formatDurationReadable(session.plannedMinutes);
 
+    final l10n = AppLocalizations.of(context);
     final durationInfo = session.plannedMinutes > 0
-        ? 'منجز: $actualText · مخطط: $plannedText'
-        : 'المدة: $actualText';
+        ? l10n.focusTileActualPlanned(actualText, plannedText)
+        : l10n.focusTileDuration(actualText);
     final modeText = _modeLabel(session.sessionMode);
     final badgeColor =
         session.completed ? const Color(0xFF34C759) : const Color(0xFFFF9500);
@@ -112,7 +115,7 @@ class FocusSessionTile extends StatelessWidget {
                 size: 19,
                 color: colorScheme.onSurface.withValues(alpha: 0.45),
               ),
-              tooltip: 'حذف الجلسة',
+              tooltip: l10n.focusTileDeleteTooltip,
               visualDensity: VisualDensity.compact,
               onPressed: () {
                 HapticFeedback.lightImpact();

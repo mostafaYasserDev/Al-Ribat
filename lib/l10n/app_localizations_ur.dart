@@ -539,4 +539,75 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get focusFinish => 'ختم کریں';
+
+  @override
+  String get focusHistoryTitle => 'توجہ سیشنز کا ریکارڈ';
+
+  @override
+  String focusHistoryToday(String duration) {
+    return 'آج: $duration';
+  }
+
+  @override
+  String get focusHistoryEmptyTitle => 'ابھی کوئی سیشن محفوظ نہیں';
+
+  @override
+  String get focusHistoryEmptySubtitle =>
+      'یہاں دیکھنے کے لیے پہلا سیشن شروع کریں۔';
+
+  @override
+  String focusHistoryDeleted(String name) {
+    return 'سیشن «$name» حذف ہو گیا۔';
+  }
+
+  @override
+  String focusTileActualPlanned(String actual, String planned) {
+    return 'مکمل: $actual · طے شدہ: $planned';
+  }
+
+  @override
+  String focusTileDuration(String actual) {
+    return 'دورانیہ: $actual';
+  }
+
+  @override
+  String get focusTileDeleteTooltip => 'سیشن حذف کریں';
+
+  @override
+  String get focusCompleteAutoNote => 'ایک بابرکت توجہ سیشن مکمل ہوا';
+
+  @override
+  String focusCompleteContextPrefix(String name) {
+    return 'توجہ: $name';
+  }
+
+  @override
+  String get focusCompleteTitleTarget => 'مبارک! سیشن مکمل ہو گیا';
+
+  @override
+  String get focusCompleteTitleSaved => 'سیشن محفوظ ہو گیا';
+
+  @override
+  String focusCompleteSummary(String duration, String name) {
+    return '«$name» پر $duration کی توجہ مکمل ہوئی';
+  }
+
+  @override
+  String focusCompleteLinkedBadge(String title) {
+    return '✓ منسلک: $title';
+  }
+
+  @override
+  String get focusCompleteLinkButton => 'آج کے کسی کام سے جوڑیں';
+
+  @override
+  String focusCompleteMeasurableNote(String unit) {
+    return 'نوٹ: یہ کام $unit میں شمار ہوتا ہے؛ سیشن بغیر گنتی بدلے محفوظ ہوگا۔';
+  }
+
+  @override
+  String get focusCompleteMoodPrompt => 'اس سیشن میں کیسا محسوس ہوا؟ (اختیاری)';
+
+  @override
+  String get focusCompleteNoteHint => 'کوئی مختصر خیال یا نوٹ لکھیں...';
 }

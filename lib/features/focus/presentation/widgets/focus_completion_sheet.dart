@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/core/theme/app_moods.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
@@ -57,6 +58,7 @@ class _FocusCompletionSheetState extends ConsumerState<FocusCompletionSheet> {
 
   Future<void> _saveReflection() async {
     if (_saving) return;
+    final l10n = AppLocalizations.of(context);
     setState(() => _saving = true);
     try {
       if (_postLinkedActivity != null &&
@@ -74,10 +76,11 @@ class _FocusCompletionSheetState extends ConsumerState<FocusCompletionSheet> {
         final prayerName =
             ref.read(dayStateProvider).currentPrayerPhase.arabicName;
         await ref.read(reflectionsProvider.notifier).add(
-              text.isEmpty ? 'تم إنجاز جلسة تركيز مباركة' : text,
+              text.isEmpty ? l10n.focusCompleteAutoNote : text,
               mood: _selectedMood,
               prayerPhaseName: prayerName,
-              linkedContextTitle: 'تركيز: ${widget.session.name}',
+              linkedContextTitle:
+                  l10n.focusCompleteContextPrefix(widget.session.name),
             );
       }
       if (mounted) {
@@ -139,15 +142,18 @@ class _FocusCompletionSheetState extends ConsumerState<FocusCompletionSheet> {
                   const SizedBox(height: 12),
                   Text(
                     s.completed
-                        ? 'مبارك! اكتملت الجلسة بحمد الله'
-                        : 'تم حفظ الجلسة بنجاح',
+                        ? AppLocalizations.of(context).focusCompleteTitleTarget
+                        : AppLocalizations.of(context).focusCompleteTitleSaved,
                     style: theme.textTheme.titleLarge
                         ?.copyWith(fontWeight: FontWeight.bold),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'أنجزت $durationLabel من التركيز في "${s.name}"',
+                    AppLocalizations.of(context).focusCompleteSummary(
+                      durationLabel,
+                      s.name,
+                    ),
                     style: TextStyle(
                         color: colorScheme.onSurfaceVariant, fontSize: 13),
                     textAlign: TextAlign.center,
@@ -155,7 +161,9 @@ class _FocusCompletionSheetState extends ConsumerState<FocusCompletionSheet> {
                   if (s.linkedActivityTitle != null) ...[
                     const SizedBox(height: 6),
                     Text(
-                      '✓ مرتبطة بالمهمة: ${s.linkedActivityTitle!}',
+                      AppLocalizations.of(context).focusCompleteLinkedBadge(
+                        s.linkedActivityTitle!,
+                      ),
                       style: const TextStyle(
                           color: Colors.green,
                           fontWeight: FontWeight.bold,
@@ -166,7 +174,8 @@ class _FocusCompletionSheetState extends ConsumerState<FocusCompletionSheet> {
                     const SizedBox(height: 14),
                     FocusLinkedTaskCard(
                       selectedActivity: _postLinkedActivity,
-                      buttonLabel: 'ربط هذه الجلسة بمهمة من اليوم',
+                      buttonLabel:
+                          AppLocalizations.of(context).focusCompleteLinkButton,
                       onSelectActivity: (act) =>
                           setState(() => _postLinkedActivity = act),
                       onClearActivity: () =>
@@ -178,7 +187,10 @@ class _FocusCompletionSheetState extends ConsumerState<FocusCompletionSheet> {
                             _postLinkedActivity!)) ...[
                       const SizedBox(height: 6),
                       Text(
-                        'ملاحظة: هذه المهمة تُقاس بـ (${_postLinkedActivity!.goalUnit ?? "وحدات"})؛ سيتم توثيق ارتباط الجلسة بها في السجل دون تعديل عداد وحداتها.',
+                        AppLocalizations.of(context)
+                            .focusCompleteMeasurableNote(
+                          _postLinkedActivity!.goalUnit ?? '',
+                        ),
                         style: TextStyle(
                           fontSize: 11.5,
                           color: colorScheme.onSurfaceVariant,
@@ -191,7 +203,7 @@ class _FocusCompletionSheetState extends ConsumerState<FocusCompletionSheet> {
                   const Divider(),
                   const SizedBox(height: 10),
                   Text(
-                    'كيف كان شعورك خلال هذه الجلسة؟ (اختياري)',
+                    AppLocalizations.of(context).focusCompleteMoodPrompt,
                     style: theme.textTheme.labelMedium
                         ?.copyWith(fontWeight: FontWeight.bold),
                   ),
@@ -213,9 +225,10 @@ class _FocusCompletionSheetState extends ConsumerState<FocusCompletionSheet> {
                   const SizedBox(height: 12),
                   TextField(
                     controller: _reflectionController,
-                    decoration: const InputDecoration(
-                      hintText: 'سجل خاطرة أو فكرة خطرت ببالك أثناء التركيز...',
-                      prefixIcon: Icon(Icons.edit_note_rounded),
+                    decoration: InputDecoration(
+                      hintText:
+                          AppLocalizations.of(context).focusCompleteNoteHint,
+                      prefixIcon: const Icon(Icons.edit_note_rounded),
                     ),
                     maxLines: 2,
                   ),
@@ -223,7 +236,7 @@ class _FocusCompletionSheetState extends ConsumerState<FocusCompletionSheet> {
                   FilledButton.icon(
                     onPressed: _saveReflection,
                     icon: const Icon(Icons.done_all_rounded, size: 18),
-                    label: const Text('حفظ واكتمال'),
+                    label: Text(AppLocalizations.of(context).focusEndSave),
                   ),
                 ],
               ),

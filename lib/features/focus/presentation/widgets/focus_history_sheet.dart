@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/ui/error_view.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../domain/focus_time_formatter.dart';
 import 'focus_session_tile.dart';
 
@@ -65,7 +66,7 @@ class FocusHistorySheet extends ConsumerWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'سجل جلسات التركيز',
+                          AppLocalizations.of(context).focusHistoryTitle,
                           style: theme.textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w800,
                           ),
@@ -97,7 +98,11 @@ class FocusHistorySheet extends ConsumerWidget {
                                 borderRadius: BorderRadius.circular(20),
                               ),
                               child: Text(
-                                'اليوم: ${FocusTimeFormatter.formatSecondsReadable(todaySeconds)}',
+                                AppLocalizations.of(context).focusHistoryToday(
+                                  FocusTimeFormatter.formatSecondsReadable(
+                                    todaySeconds,
+                                  ),
+                                ),
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: colorScheme.primary,
@@ -140,14 +145,16 @@ class FocusHistorySheet extends ConsumerWidget {
                                 ),
                                 const SizedBox(height: 12),
                                 Text(
-                                  'لا توجد جلسات مسجلة بعد',
+                                  AppLocalizations.of(context)
+                                      .focusHistoryEmptyTitle,
                                   style: theme.textTheme.titleSmall?.copyWith(
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  'ابدأ أول جلسة تركيز لتظهر هنا.',
+                                  AppLocalizations.of(context)
+                                      .focusHistoryEmptySubtitle,
                                   style: theme.textTheme.bodySmall?.copyWith(
                                     color: colorScheme.onSurface
                                         .withValues(alpha: 0.55),
@@ -188,8 +195,13 @@ class FocusHistorySheet extends ConsumerWidget {
                                         if (!context.mounted) return;
                                         appSnack(
                                           context,
-                                          'تم حذف جلسة «${removed.name}».',
-                                          actionLabel: 'تراجع',
+                                          AppLocalizations.of(context)
+                                              .focusHistoryDeleted(
+                                            removed.name,
+                                          ),
+                                          actionLabel:
+                                              AppLocalizations.of(context)
+                                                  .actionUndo,
                                           onAction: () => ref
                                               .read(
                                                 workSessionsProvider.notifier,

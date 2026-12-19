@@ -543,4 +543,76 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get focusFinish => 'إنهاء';
+
+  @override
+  String get focusHistoryTitle => 'سجل جلسات التركيز';
+
+  @override
+  String focusHistoryToday(String duration) {
+    return 'اليوم: $duration';
+  }
+
+  @override
+  String get focusHistoryEmptyTitle => 'لا توجد جلسات مسجلة بعد';
+
+  @override
+  String get focusHistoryEmptySubtitle => 'ابدأ أول جلسة تركيز لتظهر هنا.';
+
+  @override
+  String focusHistoryDeleted(String name) {
+    return 'تم حذف جلسة «$name».';
+  }
+
+  @override
+  String focusTileActualPlanned(String actual, String planned) {
+    return 'منجز: $actual · مخطط: $planned';
+  }
+
+  @override
+  String focusTileDuration(String actual) {
+    return 'المدة: $actual';
+  }
+
+  @override
+  String get focusTileDeleteTooltip => 'حذف الجلسة';
+
+  @override
+  String get focusCompleteAutoNote => 'تم إنجاز جلسة تركيز مباركة';
+
+  @override
+  String focusCompleteContextPrefix(String name) {
+    return 'تركيز: $name';
+  }
+
+  @override
+  String get focusCompleteTitleTarget => 'مبارك! اكتملت الجلسة بحمد الله';
+
+  @override
+  String get focusCompleteTitleSaved => 'تم حفظ الجلسة بنجاح';
+
+  @override
+  String focusCompleteSummary(String duration, String name) {
+    return 'أنجزت $duration من التركيز في «$name»';
+  }
+
+  @override
+  String focusCompleteLinkedBadge(String title) {
+    return '✓ مرتبطة بالمهمة: $title';
+  }
+
+  @override
+  String get focusCompleteLinkButton => 'ربط هذه الجلسة بمهمة من اليوم';
+
+  @override
+  String focusCompleteMeasurableNote(String unit) {
+    return 'ملاحظة: هذه المهمة تُقاس بـ ($unit)؛ يُوثَّق ارتباط الجلسة بها دون تعديل عداد وحداتها.';
+  }
+
+  @override
+  String get focusCompleteMoodPrompt =>
+      'كيف كان شعورك خلال هذه الجلسة؟ (اختياري)';
+
+  @override
+  String get focusCompleteNoteHint =>
+      'سجل خاطرة أو فكرة خطرت ببالك أثناء التركيز...';
 }

@@ -544,4 +544,76 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get focusFinish => 'Selesai';
+
+  @override
+  String get focusHistoryTitle => 'Riwayat Fokus';
+
+  @override
+  String focusHistoryToday(String duration) {
+    return 'Hari ini: $duration';
+  }
+
+  @override
+  String get focusHistoryEmptyTitle => 'Belum ada sesi tercatat';
+
+  @override
+  String get focusHistoryEmptySubtitle =>
+      'Mulai sesi fokus pertamamu agar tampil di sini.';
+
+  @override
+  String focusHistoryDeleted(String name) {
+    return 'Sesi \"$name\" dihapus.';
+  }
+
+  @override
+  String focusTileActualPlanned(String actual, String planned) {
+    return 'Selesai: $actual · Rencana: $planned';
+  }
+
+  @override
+  String focusTileDuration(String actual) {
+    return 'Durasi: $actual';
+  }
+
+  @override
+  String get focusTileDeleteTooltip => 'Hapus sesi';
+
+  @override
+  String get focusCompleteAutoNote => 'Menyelesaikan sesi fokus dengan tenang';
+
+  @override
+  String focusCompleteContextPrefix(String name) {
+    return 'Fokus: $name';
+  }
+
+  @override
+  String get focusCompleteTitleTarget => 'Selamat! Sesi selesai';
+
+  @override
+  String get focusCompleteTitleSaved => 'Sesi tersimpan';
+
+  @override
+  String focusCompleteSummary(String duration, String name) {
+    return 'Kamu fokus selama $duration pada \"$name\"';
+  }
+
+  @override
+  String focusCompleteLinkedBadge(String title) {
+    return '✓ Terkait: $title';
+  }
+
+  @override
+  String get focusCompleteLinkButton => 'Hubungkan ke tugas hari ini';
+
+  @override
+  String focusCompleteMeasurableNote(String unit) {
+    return 'Catatan: tugas ini dihitung dalam $unit; sesi dicatat tanpa mengubah angkanya.';
+  }
+
+  @override
+  String get focusCompleteMoodPrompt =>
+      'Bagaimana perasaanmu selama sesi ini? (opsional)';
+
+  @override
+  String get focusCompleteNoteHint => 'Tulis renungan atau ide singkat...';
 }
