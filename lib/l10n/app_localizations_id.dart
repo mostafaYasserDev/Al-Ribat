@@ -879,6 +879,77 @@ class AppLocalizationsId extends AppLocalizations {
   String get reflectionStarterPrompt3 => 'Doa atau niat di hati Anda saat ini';
 
   @override
+  String get reflectionShareTitle => 'Bagikan refleksi';
+
+  @override
+  String get reflectionShareSubtitle =>
+      'Desain kartu elegan atau salin sebagai teks rapi';
+
+  @override
+  String get reflectionShareStyleCream => 'Kertas Hangat';
+
+  @override
+  String get reflectionShareStyleEmerald => 'Zamrud Ribat';
+
+  @override
+  String get reflectionShareStyleMidnight => 'Malam Tenang';
+
+  @override
+  String get reflectionShareStyleMood => 'Warna Perasaan';
+
+  @override
+  String get reflectionShareStyleMinimal => 'Minimal Murni';
+
+  @override
+  String get reflectionShareRatioAuto => 'Otomatis';
+
+  @override
+  String get reflectionShareRatioSquare => 'Persegi 1:1';
+
+  @override
+  String get reflectionShareRatioStory => 'Story 9:16';
+
+  @override
+  String get reflectionShareShowTitle => 'Judul';
+
+  @override
+  String get reflectionShareShowDate => 'Tanggal';
+
+  @override
+  String get reflectionShareShowPrayer => 'Salat';
+
+  @override
+  String get reflectionShareShowMood => 'Perasaan';
+
+  @override
+  String get reflectionShareShowProject => 'Proyek';
+
+  @override
+  String get reflectionShareShowBrand => 'Tanda Ribat';
+
+  @override
+  String get reflectionShareAsImageBtn => 'Bagikan sebagai gambar PNG';
+
+  @override
+  String get reflectionShareAsTextBtn => 'Bagikan teks';
+
+  @override
+  String get reflectionShareCopyTextBtn => 'Salin teks';
+
+  @override
+  String get reflectionShareImageErr =>
+      'Gagal membuat gambar kartu di perangkat ini.';
+
+  @override
+  String get reflectionSharePreviewSection => 'Pratinjau langsung';
+
+  @override
+  String get reflectionShareTemplateSection => 'Templat & ukuran';
+
+  @override
+  String get reflectionSharePrivacySection => 'Tampilkan saat berbagi';
+
+  @override
   String get reflectionHistoryViewModeTitle => 'Tata letak tampilan';
 
   @override

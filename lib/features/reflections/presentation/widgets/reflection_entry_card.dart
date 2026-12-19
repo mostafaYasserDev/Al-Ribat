@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' hide TextDirection;
-import 'package:share_plus/share_plus.dart';
 
 import 'package:al_ribat/core/theme/app_moods.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../../settings/presentation/widgets/settings_action_sheet.dart';
 import '../../domain/reflection_entry.dart';
+import 'share_reflection_sheet.dart';
 
 import '../reflection_colors_ui.dart';
 
@@ -94,14 +94,7 @@ class _ReflectionEntryCardState extends State<ReflectionEntryCard> {
       await Clipboard.setData(ClipboardData(text: fullText));
       if (context.mounted) appSnack(context, l10n.reflectionEntryCopied);
     } else if (action == 'share') {
-      try {
-        await Share.share(fullText);
-      } catch (_) {
-        await Clipboard.setData(ClipboardData(text: fullText));
-        if (context.mounted) {
-          appSnack(context, l10n.reflectionEntryCopiedForShare);
-        }
-      }
+      await ShareReflectionSheet.show(context, entry);
     } else if (action == 'delete') {
       widget.onDelete();
     }

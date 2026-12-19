@@ -868,6 +868,77 @@ class AppLocalizationsUr extends AppLocalizations {
       'کوئی دعا یا نیت جو اس وقت آپ کے دل میں ہے';
 
   @override
+  String get reflectionShareTitle => 'غور و فکر شیئر کریں';
+
+  @override
+  String get reflectionShareSubtitle =>
+      'خوبصورت کارڈ ڈیزائن کریں یا مرتب متن کاپی کریں';
+
+  @override
+  String get reflectionShareStyleCream => 'گرم کاغذ';
+
+  @override
+  String get reflectionShareStyleEmerald => 'رباط زمرد';
+
+  @override
+  String get reflectionShareStyleMidnight => 'پُرسکون شب';
+
+  @override
+  String get reflectionShareStyleMood => 'مزاج کا رنگ';
+
+  @override
+  String get reflectionShareStyleMinimal => 'سادہ منیمل';
+
+  @override
+  String get reflectionShareRatioAuto => 'خودکار';
+
+  @override
+  String get reflectionShareRatioSquare => 'مربع 1:1';
+
+  @override
+  String get reflectionShareRatioStory => 'اسٹوری 9:16';
+
+  @override
+  String get reflectionShareShowTitle => 'عنوان';
+
+  @override
+  String get reflectionShareShowDate => 'تاریخ';
+
+  @override
+  String get reflectionShareShowPrayer => 'نماز';
+
+  @override
+  String get reflectionShareShowMood => 'مزاج';
+
+  @override
+  String get reflectionShareShowProject => 'منصوبہ';
+
+  @override
+  String get reflectionShareShowBrand => 'الرباط کی علامت';
+
+  @override
+  String get reflectionShareAsImageBtn => 'PNG تصویر کے طور پر شیئر کریں';
+
+  @override
+  String get reflectionShareAsTextBtn => 'متن شیئر کریں';
+
+  @override
+  String get reflectionShareCopyTextBtn => 'متن کاپی کریں';
+
+  @override
+  String get reflectionShareImageErr =>
+      'اس آلے پر کارڈ کی تصویر تیار نہیں ہو سکی۔';
+
+  @override
+  String get reflectionSharePreviewSection => 'لائیو پیش نظارہ';
+
+  @override
+  String get reflectionShareTemplateSection => 'ٹیمپلیٹ اور سائز';
+
+  @override
+  String get reflectionSharePrivacySection => 'شیئر میں دکھائیں';
+
+  @override
   String get reflectionHistoryViewModeTitle => 'اندازِ نمایش';
 
   @override

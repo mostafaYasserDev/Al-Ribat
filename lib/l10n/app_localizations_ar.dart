@@ -867,6 +867,76 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reflectionStarterPrompt3 => 'دعاء أو نية في قلبك الآن';
 
   @override
+  String get reflectionShareTitle => 'مشاركة التأمل';
+
+  @override
+  String get reflectionShareSubtitle => 'صمّم بطاقة أنيقة أو انسخها كنص منسّق';
+
+  @override
+  String get reflectionShareStyleCream => 'ورقي دافئ';
+
+  @override
+  String get reflectionShareStyleEmerald => 'زمردي الرباط';
+
+  @override
+  String get reflectionShareStyleMidnight => 'ليلي هادئ';
+
+  @override
+  String get reflectionShareStyleMood => 'لون الشعور';
+
+  @override
+  String get reflectionShareStyleMinimal => 'بسيط نقي';
+
+  @override
+  String get reflectionShareRatioAuto => 'تلقائي';
+
+  @override
+  String get reflectionShareRatioSquare => 'مربع 1:1';
+
+  @override
+  String get reflectionShareRatioStory => 'ستوري 9:16';
+
+  @override
+  String get reflectionShareShowTitle => 'العنوان';
+
+  @override
+  String get reflectionShareShowDate => 'التاريخ';
+
+  @override
+  String get reflectionShareShowPrayer => 'الصلاة';
+
+  @override
+  String get reflectionShareShowMood => 'الشعور';
+
+  @override
+  String get reflectionShareShowProject => 'المشروع';
+
+  @override
+  String get reflectionShareShowBrand => 'توقيع الرباط';
+
+  @override
+  String get reflectionShareAsImageBtn => 'مشاركة كصورة PNG';
+
+  @override
+  String get reflectionShareAsTextBtn => 'مشاركة كنص';
+
+  @override
+  String get reflectionShareCopyTextBtn => 'نسخ النص';
+
+  @override
+  String get reflectionShareImageErr =>
+      'تعذر تجهيز صورة البطاقة على هذا الجهاز.';
+
+  @override
+  String get reflectionSharePreviewSection => 'المعاينة الحية';
+
+  @override
+  String get reflectionShareTemplateSection => 'القالب والمقاس';
+
+  @override
+  String get reflectionSharePrivacySection => 'إظهار في المشاركة';
+
+  @override
   String get reflectionHistoryViewModeTitle => 'طريقة عرض التأملات';
 
   @override

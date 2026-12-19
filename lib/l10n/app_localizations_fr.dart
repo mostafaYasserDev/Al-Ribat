@@ -879,6 +879,77 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une invocation ou une intention dans votre cœur';
 
   @override
+  String get reflectionShareTitle => 'Partager la réflexion';
+
+  @override
+  String get reflectionShareSubtitle =>
+      'Créez une carte élégante ou copiez en texte mis en forme';
+
+  @override
+  String get reflectionShareStyleCream => 'Papier chaud';
+
+  @override
+  String get reflectionShareStyleEmerald => 'Émeraude Ribat';
+
+  @override
+  String get reflectionShareStyleMidnight => 'Nuit calme';
+
+  @override
+  String get reflectionShareStyleMood => 'Teinte d\'humeur';
+
+  @override
+  String get reflectionShareStyleMinimal => 'Minimal pur';
+
+  @override
+  String get reflectionShareRatioAuto => 'Auto';
+
+  @override
+  String get reflectionShareRatioSquare => 'Carré 1:1';
+
+  @override
+  String get reflectionShareRatioStory => 'Story 9:16';
+
+  @override
+  String get reflectionShareShowTitle => 'Titre';
+
+  @override
+  String get reflectionShareShowDate => 'Date';
+
+  @override
+  String get reflectionShareShowPrayer => 'Prière';
+
+  @override
+  String get reflectionShareShowMood => 'Humeur';
+
+  @override
+  String get reflectionShareShowProject => 'Projet';
+
+  @override
+  String get reflectionShareShowBrand => 'Signature Ribat';
+
+  @override
+  String get reflectionShareAsImageBtn => 'Partager en image PNG';
+
+  @override
+  String get reflectionShareAsTextBtn => 'Partager le texte';
+
+  @override
+  String get reflectionShareCopyTextBtn => 'Copier le texte';
+
+  @override
+  String get reflectionShareImageErr =>
+      'Impossible de générer l\'image sur cet appareil.';
+
+  @override
+  String get reflectionSharePreviewSection => 'Aperçu en direct';
+
+  @override
+  String get reflectionShareTemplateSection => 'Modèle et format';
+
+  @override
+  String get reflectionSharePrivacySection => 'Afficher dans le partage';
+
+  @override
   String get reflectionHistoryViewModeTitle => 'Mode d\'affichage';
 
   @override

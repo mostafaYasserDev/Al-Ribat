@@ -876,6 +876,77 @@ class AppLocalizationsTr extends AppLocalizations {
       'Şu an kalbinizdeki bir dua veya niyet';
 
   @override
+  String get reflectionShareTitle => 'Tefekkürü paylaş';
+
+  @override
+  String get reflectionShareSubtitle =>
+      'Şık bir kart tasarla veya düzenli metin olarak kopyala';
+
+  @override
+  String get reflectionShareStyleCream => 'Sıcak Kâğıt';
+
+  @override
+  String get reflectionShareStyleEmerald => 'Ribat Zümrüt';
+
+  @override
+  String get reflectionShareStyleMidnight => 'Gece Sükûneti';
+
+  @override
+  String get reflectionShareStyleMood => 'Ruh Hali Rengi';
+
+  @override
+  String get reflectionShareStyleMinimal => 'Sade Minimal';
+
+  @override
+  String get reflectionShareRatioAuto => 'Otomatik';
+
+  @override
+  String get reflectionShareRatioSquare => 'Kare 1:1';
+
+  @override
+  String get reflectionShareRatioStory => 'Hikâye 9:16';
+
+  @override
+  String get reflectionShareShowTitle => 'Başlık';
+
+  @override
+  String get reflectionShareShowDate => 'Tarih';
+
+  @override
+  String get reflectionShareShowPrayer => 'Namaz';
+
+  @override
+  String get reflectionShareShowMood => 'Ruh Hali';
+
+  @override
+  String get reflectionShareShowProject => 'Proje';
+
+  @override
+  String get reflectionShareShowBrand => 'Ribat imzası';
+
+  @override
+  String get reflectionShareAsImageBtn => 'PNG görseli olarak paylaş';
+
+  @override
+  String get reflectionShareAsTextBtn => 'Metin paylaş';
+
+  @override
+  String get reflectionShareCopyTextBtn => 'Metni kopyala';
+
+  @override
+  String get reflectionShareImageErr =>
+      'Bu cihazda kart görseli oluşturulamadı.';
+
+  @override
+  String get reflectionSharePreviewSection => 'Canlı önizleme';
+
+  @override
+  String get reflectionShareTemplateSection => 'Şablon ve boyut';
+
+  @override
+  String get reflectionSharePrivacySection => 'Paylaşımda göster';
+
+  @override
   String get reflectionHistoryViewModeTitle => 'Görünüm düzeni';
 
   @override

@@ -878,6 +878,77 @@ class AppLocalizationsEn extends AppLocalizations {
       'A du\'a or intention in your heart right now';
 
   @override
+  String get reflectionShareTitle => 'Share reflection';
+
+  @override
+  String get reflectionShareSubtitle =>
+      'Design an elegant card or copy as formatted text';
+
+  @override
+  String get reflectionShareStyleCream => 'Warm Paper';
+
+  @override
+  String get reflectionShareStyleEmerald => 'Ribat Emerald';
+
+  @override
+  String get reflectionShareStyleMidnight => 'Midnight Calm';
+
+  @override
+  String get reflectionShareStyleMood => 'Mood Tint';
+
+  @override
+  String get reflectionShareStyleMinimal => 'Pure Minimal';
+
+  @override
+  String get reflectionShareRatioAuto => 'Auto';
+
+  @override
+  String get reflectionShareRatioSquare => 'Square 1:1';
+
+  @override
+  String get reflectionShareRatioStory => 'Story 9:16';
+
+  @override
+  String get reflectionShareShowTitle => 'Title';
+
+  @override
+  String get reflectionShareShowDate => 'Date';
+
+  @override
+  String get reflectionShareShowPrayer => 'Prayer';
+
+  @override
+  String get reflectionShareShowMood => 'Mood';
+
+  @override
+  String get reflectionShareShowProject => 'Project';
+
+  @override
+  String get reflectionShareShowBrand => 'Ribat signature';
+
+  @override
+  String get reflectionShareAsImageBtn => 'Share as PNG image';
+
+  @override
+  String get reflectionShareAsTextBtn => 'Share text';
+
+  @override
+  String get reflectionShareCopyTextBtn => 'Copy text';
+
+  @override
+  String get reflectionShareImageErr =>
+      'Could not generate the card image on this device.';
+
+  @override
+  String get reflectionSharePreviewSection => 'Live preview';
+
+  @override
+  String get reflectionShareTemplateSection => 'Template & size';
+
+  @override
+  String get reflectionSharePrivacySection => 'Show in share';
+
+  @override
   String get reflectionHistoryViewModeTitle => 'View layout';
 
   @override

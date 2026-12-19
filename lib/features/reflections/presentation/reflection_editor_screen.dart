@@ -20,6 +20,7 @@ import 'widgets/apple_morph_route.dart';
 import 'widgets/reflection_dialogs.dart';
 import 'widgets/reflection_editor_widgets.dart';
 import 'widgets/reflection_picker_sheets.dart';
+import 'widgets/share_reflection_sheet.dart';
 
 class ReflectionEditorScreen extends ConsumerStatefulWidget {
   const ReflectionEditorScreen({super.key, this.entry, this.initialMood});
@@ -278,6 +279,13 @@ class _ReflectionEditorScreenState
       anchorKey: _moreBtnKey,
       title: l10n.reflectionEntryOptionsTitle,
       options: [
+        AnchoredMenuOption(
+          value: 'share',
+          title: l10n.reflectionEntryShare,
+          subtitle: l10n.reflectionShareSubtitle,
+          icon: Icons.ios_share_rounded,
+          color: const Color(0xFF5856D6),
+        ),
         if (existing.editHistory.isNotEmpty)
           AnchoredMenuOption(
             value: 'history',
@@ -296,7 +304,12 @@ class _ReflectionEditorScreenState
       ],
     );
     if (action == null || !mounted) return;
-    if (action == 'history') {
+    if (action == 'share') {
+      await _persistNow();
+      if (mounted) {
+        await ShareReflectionSheet.show(context, _savedEntry ?? existing);
+      }
+    } else if (action == 'history') {
       ReflectionDialogs.showEditHistory(context, existing);
     } else if (action == 'delete') {
       await _deleteAndExit();

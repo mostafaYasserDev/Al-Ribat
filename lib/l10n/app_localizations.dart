@@ -1678,6 +1678,144 @@ abstract class AppLocalizations {
   /// **'دعاء أو نية في قلبك الآن'**
   String get reflectionStarterPrompt3;
 
+  /// No description provided for @reflectionShareTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة التأمل'**
+  String get reflectionShareTitle;
+
+  /// No description provided for @reflectionShareSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صمّم بطاقة أنيقة أو انسخها كنص منسّق'**
+  String get reflectionShareSubtitle;
+
+  /// No description provided for @reflectionShareStyleCream.
+  ///
+  /// In ar, this message translates to:
+  /// **'ورقي دافئ'**
+  String get reflectionShareStyleCream;
+
+  /// No description provided for @reflectionShareStyleEmerald.
+  ///
+  /// In ar, this message translates to:
+  /// **'زمردي الرباط'**
+  String get reflectionShareStyleEmerald;
+
+  /// No description provided for @reflectionShareStyleMidnight.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليلي هادئ'**
+  String get reflectionShareStyleMidnight;
+
+  /// No description provided for @reflectionShareStyleMood.
+  ///
+  /// In ar, this message translates to:
+  /// **'لون الشعور'**
+  String get reflectionShareStyleMood;
+
+  /// No description provided for @reflectionShareStyleMinimal.
+  ///
+  /// In ar, this message translates to:
+  /// **'بسيط نقي'**
+  String get reflectionShareStyleMinimal;
+
+  /// No description provided for @reflectionShareRatioAuto.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلقائي'**
+  String get reflectionShareRatioAuto;
+
+  /// No description provided for @reflectionShareRatioSquare.
+  ///
+  /// In ar, this message translates to:
+  /// **'مربع 1:1'**
+  String get reflectionShareRatioSquare;
+
+  /// No description provided for @reflectionShareRatioStory.
+  ///
+  /// In ar, this message translates to:
+  /// **'ستوري 9:16'**
+  String get reflectionShareRatioStory;
+
+  /// No description provided for @reflectionShareShowTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان'**
+  String get reflectionShareShowTitle;
+
+  /// No description provided for @reflectionShareShowDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ'**
+  String get reflectionShareShowDate;
+
+  /// No description provided for @reflectionShareShowPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاة'**
+  String get reflectionShareShowPrayer;
+
+  /// No description provided for @reflectionShareShowMood.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشعور'**
+  String get reflectionShareShowMood;
+
+  /// No description provided for @reflectionShareShowProject.
+  ///
+  /// In ar, this message translates to:
+  /// **'المشروع'**
+  String get reflectionShareShowProject;
+
+  /// No description provided for @reflectionShareShowBrand.
+  ///
+  /// In ar, this message translates to:
+  /// **'توقيع الرباط'**
+  String get reflectionShareShowBrand;
+
+  /// No description provided for @reflectionShareAsImageBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة كصورة PNG'**
+  String get reflectionShareAsImageBtn;
+
+  /// No description provided for @reflectionShareAsTextBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة كنص'**
+  String get reflectionShareAsTextBtn;
+
+  /// No description provided for @reflectionShareCopyTextBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ النص'**
+  String get reflectionShareCopyTextBtn;
+
+  /// No description provided for @reflectionShareImageErr.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تجهيز صورة البطاقة على هذا الجهاز.'**
+  String get reflectionShareImageErr;
+
+  /// No description provided for @reflectionSharePreviewSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعاينة الحية'**
+  String get reflectionSharePreviewSection;
+
+  /// No description provided for @reflectionShareTemplateSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'القالب والمقاس'**
+  String get reflectionShareTemplateSection;
+
+  /// No description provided for @reflectionSharePrivacySection.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار في المشاركة'**
+  String get reflectionSharePrivacySection;
+
   /// No description provided for @reflectionHistoryViewModeTitle.
   ///
   /// In ar, this message translates to:
