@@ -311,17 +311,17 @@ class HomePrayerHeroCard extends StatelessWidget {
                                     : Colors.amber.shade200,
                               ),
                             ),
-                            TextSpan(
-                              text: isToday && selectedPhase == currentPhase
-                                  ? '  •  ${l10n.homeRemainingShort(remainingFormatted)}'
-                                  : '  (${DateFormat.jm(localeTag).format(nextOfActive.time)})',
-                              style: TextStyle(
-                                fontSize: 11,
-                                color: light
-                                    ? colorScheme.onSurfaceVariant
-                                    : Colors.white70,
+                            if (!(isToday && selectedPhase == currentPhase))
+                              TextSpan(
+                                text:
+                                    '  (${DateFormat.jm(localeTag).format(nextOfActive.time)})',
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: light
+                                      ? colorScheme.onSurfaceVariant
+                                      : Colors.white70,
+                                ),
                               ),
-                            ),
                           ],
                         ),
                         maxLines: 1,
