@@ -43,11 +43,15 @@ class _AppShellState extends ConsumerState<AppShell>
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await _maybeAskLocationMode();
+      if (mounted) {
+        IncomingProjectFileService.attach(() => context);
+      }
     });
   }
 
   @override
   void dispose() {
+    IncomingProjectFileService.detach();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

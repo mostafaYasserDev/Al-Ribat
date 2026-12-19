@@ -252,7 +252,7 @@ void main() {
       expect(safe.contains('/'), isFalse);
       expect(safe.contains('\\'), isFalse);
       expect(safe.contains('..'), isFalse);
-      expect(safe.endsWith('.ribat.json'), isTrue);
+      expect(safe.endsWith('.ribat'), isTrue);
     });
 
     test('computes unique project names for copy conflict mode', () {

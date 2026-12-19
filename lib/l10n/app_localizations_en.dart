@@ -4874,7 +4874,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projShareGeneralTasks => 'General Tasks (No Group)';
 
   @override
-  String get projShareAsFile => 'Share as File (.ribat.json)';
+  String get projShareAsFile => 'Share as File (.ribat)';
 
   @override
   String get projShareCopyCode => 'Copy Share Code';
@@ -4887,7 +4887,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projShareQrTooLarge =>
-      'This project is too large for a QR code — use the (.ribat.json) file or share code.';
+      'This project is too large for a QR code — use the (.ribat) file or share code.';
 
   @override
   String get projShareNothingSelected =>
@@ -4902,10 +4902,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projImportSheetSubtitle =>
-      'Pick a .ribat.json file or paste a share code (RIBAT-1:...)';
+      'Pick a .ribat file or paste a share code (RIBAT-1:...)';
 
   @override
-  String get projImportPickFile => 'Choose File (.ribat.json)';
+  String get projImportPickFile => 'Choose File (.ribat)';
 
   @override
   String get projImportPasteCodeLabel => 'Or paste a share code here';
@@ -5116,7 +5116,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projCommunityOfflineDesc =>
-      'You can always import any project offline using a .ribat.json file or share code.';
+      'You can always import any project offline using a .ribat file or share code.';
 
   @override
   String get projCommunityImportOfflineBtn => 'Import File or Code';

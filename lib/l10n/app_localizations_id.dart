@@ -4892,7 +4892,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get projShareGeneralTasks => 'Tugas Umum (Tanpa Grup)';
 
   @override
-  String get projShareAsFile => 'Bagikan sebagai File (.ribat.json)';
+  String get projShareAsFile => 'Bagikan sebagai File (.ribat)';
 
   @override
   String get projShareCopyCode => 'Salin Kode Berbagi';
@@ -4905,7 +4905,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get projShareQrTooLarge =>
-      'Proyek terlalu besar untuk kode QR — gunakan file (.ribat.json) atau kode berbagi.';
+      'Proyek terlalu besar untuk kode QR — gunakan file (.ribat) atau kode berbagi.';
 
   @override
   String get projShareNothingSelected =>
@@ -4920,10 +4920,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get projImportSheetSubtitle =>
-      'Pilih file .ribat.json atau tempel kode berbagi (RIBAT-1:...)';
+      'Pilih file .ribat atau tempel kode berbagi (RIBAT-1:...)';
 
   @override
-  String get projImportPickFile => 'Pilih File (.ribat.json)';
+  String get projImportPickFile => 'Pilih File (.ribat)';
 
   @override
   String get projImportPasteCodeLabel => 'Atau tempel kode berbagi di sini';
@@ -5135,7 +5135,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get projCommunityOfflineDesc =>
-      'Anda selalu dapat mengimpor proyek secara offline menggunakan file .ribat.json atau kode berbagi.';
+      'Anda selalu dapat mengimpor proyek secara offline menggunakan file .ribat atau kode berbagi.';
 
   @override
   String get projCommunityImportOfflineBtn => 'Impor File atau Kode';

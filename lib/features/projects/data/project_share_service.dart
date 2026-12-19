@@ -98,20 +98,20 @@ class ProjectShareService {
     await file.writeAsString(package.toJsonString(pretty: true), flush: true);
 
     await Share.shareXFiles(
-      [XFile(file.path, mimeType: 'application/json')],
+      [XFile(file.path, mimeType: ProjectSharePackage.mimeType)],
       subject: package.projectName,
       text: package.projectName,
     );
   }
 
-  /// Opens a file picker restricted to JSON files, enforces the 512 KB cap
+  /// Opens a file picker restricted to `.ribat` files, enforces the 512 KB cap
   /// BEFORE reading the entire file into memory, and validates strictly.
   ///
   /// Returns `null` if the user canceled the picker.
   static Future<ProjectSharePackage?> pickAndDecodeFile() async {
     final result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
-      allowedExtensions: const ['json'],
+      allowedExtensions: const [ProjectSharePackage.fileExtension],
       withData: false,
     );
     if (result == null || result.files.isEmpty) return null;

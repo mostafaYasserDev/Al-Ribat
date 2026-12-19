@@ -4862,7 +4862,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get projShareGeneralTasks => 'عمومی کام (بغیر گروپ)';
 
   @override
-  String get projShareAsFile => 'فائل کے طور پر شیئر کریں (.ribat.json)';
+  String get projShareAsFile => 'فائل کے طور پر شیئر کریں (.ribat)';
 
   @override
   String get projShareCopyCode => 'شیئر کوڈ کاپی کریں';
@@ -4875,7 +4875,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get projShareQrTooLarge =>
-      'منصوبہ QR کوڈ کے لیے بہت بڑا ہے — (.ribat.json) فائل یا شیئر کوڈ استعمال کریں۔';
+      'منصوبہ QR کوڈ کے لیے بہت بڑا ہے — (.ribat) فائل یا شیئر کوڈ استعمال کریں۔';
 
   @override
   String get projShareNothingSelected =>
@@ -4889,10 +4889,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get projImportSheetSubtitle =>
-      '.ribat.json فائل منتخب کریں یا شیئر کوڈ چسپاں کریں (RIBAT-1:...)';
+      '.ribat فائل منتخب کریں یا شیئر کوڈ چسپاں کریں (RIBAT-1:...)';
 
   @override
-  String get projImportPickFile => 'فائل منتخب کریں (.ribat.json)';
+  String get projImportPickFile => 'فائل منتخب کریں (.ribat)';
 
   @override
   String get projImportPasteCodeLabel => 'یا شیئر کوڈ یہاں چسپاں کریں';
@@ -5104,7 +5104,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get projCommunityOfflineDesc =>
-      'آپ کسی بھی منصوبے کو .ribat.json فائل یا شیئر کوڈ سے آف لائن درآمد کر سکتے ہیں۔';
+      'آپ کسی بھی منصوبے کو .ribat فائل یا شیئر کوڈ سے آف لائن درآمد کر سکتے ہیں۔';
 
   @override
   String get projCommunityImportOfflineBtn => 'فائل یا کوڈ درآمد کریں';

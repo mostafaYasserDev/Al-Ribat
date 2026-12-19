@@ -4875,7 +4875,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get projShareGeneralTasks => 'Genel Görevler (Grupsuz)';
 
   @override
-  String get projShareAsFile => 'Dosya Olarak Paylaş (.ribat.json)';
+  String get projShareAsFile => 'Dosya Olarak Paylaş (.ribat)';
 
   @override
   String get projShareCopyCode => 'Paylaşım Kodunu Kopyala';
@@ -4888,7 +4888,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get projShareQrTooLarge =>
-      'Proje QR kodu için çok büyük — (.ribat.json) dosyasını veya paylaşım kodunu kullanın.';
+      'Proje QR kodu için çok büyük — (.ribat) dosyasını veya paylaşım kodunu kullanın.';
 
   @override
   String get projShareNothingSelected =>
@@ -4903,10 +4903,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get projImportSheetSubtitle =>
-      'Bir .ribat.json dosyası seçin veya paylaşım kodunu yapıştırın (RIBAT-1:...)';
+      'Bir .ribat dosyası seçin veya paylaşım kodunu yapıştırın (RIBAT-1:...)';
 
   @override
-  String get projImportPickFile => 'Dosya Seç (.ribat.json)';
+  String get projImportPickFile => 'Dosya Seç (.ribat)';
 
   @override
   String get projImportPasteCodeLabel =>
@@ -5119,7 +5119,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get projCommunityOfflineDesc =>
-      'Herhangi bir projeyi .ribat.json dosyası veya paylaşım koduyla çevrimdışı içe aktarabilirsiniz.';
+      'Herhangi bir projeyi .ribat dosyası veya paylaşım koduyla çevrimdışı içe aktarabilirsiniz.';
 
   @override
   String get projCommunityImportOfflineBtn => 'Dosya veya Kod İçe Aktar';

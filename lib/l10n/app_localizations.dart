@@ -8816,7 +8816,7 @@ abstract class AppLocalizations {
   /// No description provided for @projShareAsFile.
   ///
   /// In ar, this message translates to:
-  /// **'مشاركة كملف (.ribat.json)'**
+  /// **'مشاركة كملف (.ribat)'**
   String get projShareAsFile;
 
   /// No description provided for @projShareCopyCode.
@@ -8840,7 +8840,7 @@ abstract class AppLocalizations {
   /// No description provided for @projShareQrTooLarge.
   ///
   /// In ar, this message translates to:
-  /// **'المشروع كبير جداً لرمز QR — استخدم ملف (.ribat.json) أو كود المشاركة.'**
+  /// **'المشروع كبير جداً لرمز QR — استخدم ملف (.ribat) أو كود المشاركة.'**
   String get projShareQrTooLarge;
 
   /// No description provided for @projShareNothingSelected.
@@ -8864,13 +8864,13 @@ abstract class AppLocalizations {
   /// No description provided for @projImportSheetSubtitle.
   ///
   /// In ar, this message translates to:
-  /// **'اختر ملف .ribat.json أو الصق كود المشاركة (RIBAT-1:...)'**
+  /// **'اختر ملف .ribat أو الصق كود المشاركة (RIBAT-1:...)'**
   String get projImportSheetSubtitle;
 
   /// No description provided for @projImportPickFile.
   ///
   /// In ar, this message translates to:
-  /// **'اختيار ملف (.ribat.json)'**
+  /// **'اختيار ملف (.ribat)'**
   String get projImportPickFile;
 
   /// No description provided for @projImportPasteCodeLabel.
@@ -9206,7 +9206,7 @@ abstract class AppLocalizations {
   /// No description provided for @projCommunityOfflineDesc.
   ///
   /// In ar, this message translates to:
-  /// **'يمكنك دائماً استيراد أي مشروع أوفلاين باستخدام ملف .ribat.json أو كود المشاركة.'**
+  /// **'يمكنك دائماً استيراد أي مشروع أوفلاين باستخدام ملف .ribat أو كود المشاركة.'**
   String get projCommunityOfflineDesc;
 
   /// No description provided for @projCommunityImportOfflineBtn.

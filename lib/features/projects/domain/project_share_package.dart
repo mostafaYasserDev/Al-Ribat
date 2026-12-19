@@ -161,7 +161,8 @@ class ProjectSharePackage {
 
   static const int currentSchemaVersion = 1;
   static const String codePrefix = 'RIBAT-1:';
-  static const String fileExtension = 'ribat.json';
+  static const String fileExtension = 'ribat';
+  static const String mimeType = 'application/vnd.alribat.project';
 
   // Defense-in-depth security caps
   static const int maxRawJsonBytes = 512 * 1024; // 512 KB

@@ -4830,7 +4830,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get projShareGeneralTasks => 'المهام العامة (بدون مجموعة)';
 
   @override
-  String get projShareAsFile => 'مشاركة كملف (.ribat.json)';
+  String get projShareAsFile => 'مشاركة كملف (.ribat)';
 
   @override
   String get projShareCopyCode => 'نسخ كود المشاركة';
@@ -4843,7 +4843,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get projShareQrTooLarge =>
-      'المشروع كبير جداً لرمز QR — استخدم ملف (.ribat.json) أو كود المشاركة.';
+      'المشروع كبير جداً لرمز QR — استخدم ملف (.ribat) أو كود المشاركة.';
 
   @override
   String get projShareNothingSelected =>
@@ -4857,10 +4857,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get projImportSheetSubtitle =>
-      'اختر ملف .ribat.json أو الصق كود المشاركة (RIBAT-1:...)';
+      'اختر ملف .ribat أو الصق كود المشاركة (RIBAT-1:...)';
 
   @override
-  String get projImportPickFile => 'اختيار ملف (.ribat.json)';
+  String get projImportPickFile => 'اختيار ملف (.ribat)';
 
   @override
   String get projImportPasteCodeLabel => 'أو الصق كود المشاركة هنا';
@@ -5068,7 +5068,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get projCommunityOfflineDesc =>
-      'يمكنك دائماً استيراد أي مشروع أوفلاين باستخدام ملف .ribat.json أو كود المشاركة.';
+      'يمكنك دائماً استيراد أي مشروع أوفلاين باستخدام ملف .ribat أو كود المشاركة.';
 
   @override
   String get projCommunityImportOfflineBtn => 'استيراد ملف أو كود';
