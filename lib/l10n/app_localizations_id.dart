@@ -1462,4 +1462,205 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get statsWeeklyNumericProgress => 'Progres angka minggu ini';
+
+  @override
+  String get projectGroupAddTitle => 'Tambah kelompok atau bidang';
+
+  @override
+  String get projectGroupNameLabel => 'Nama kelompok *';
+
+  @override
+  String get projectGroupNameHint => 'Contoh: Teknis, Pemasaran...';
+
+  @override
+  String get projectGroupDescLabel => 'Deskripsi (opsional)';
+
+  @override
+  String get projectGroupDescHint => 'Contoh: Semua terkait pengembangan...';
+
+  @override
+  String get projectGroupAdding => 'Menambahkan…';
+
+  @override
+  String get projectGroupAddBtn => 'Tambah';
+
+  @override
+  String get projectRenameEmptyErr => 'Masukkan nama proyek baru.';
+
+  @override
+  String get projectRenameDuplicateErr => 'Proyek lain sudah memakai nama ini.';
+
+  @override
+  String get projectRenameFailedErr => 'Gagal mengubah nama proyek. Coba lagi.';
+
+  @override
+  String get projectRenameTitle => 'Ubah nama proyek';
+
+  @override
+  String get projectRenameNewLabel => 'Nama baru';
+
+  @override
+  String get projectRenameSaving => 'Menyimpan…';
+
+  @override
+  String get projectDeleteWithTasksDone => 'Proyek dan semua tugasnya dihapus.';
+
+  @override
+  String get projectDeleteKeepTasksDone =>
+      'Proyek dihapus; tugas dijadikan umum.';
+
+  @override
+  String projectDeleteTitle(Object name) {
+    return 'Hapus \"$name\"';
+  }
+
+  @override
+  String get projectDeleteChooseMsg => 'Pilih tindakan untuk tugas proyek ini:';
+
+  @override
+  String get projectDeleteKeepTasksBtn => 'Hapus proyek & simpan tugas';
+
+  @override
+  String get projectDeleteDeleting => 'Menghapus…';
+
+  @override
+  String get projectDeleteAllTasksBtn => 'Hapus proyek beserta semua tugasnya';
+
+  @override
+  String get activityRepOnce => 'Sekali';
+
+  @override
+  String get activityRepOpenLong => 'Terbuka (hingga selesai)';
+
+  @override
+  String get activityUndoDone => 'Batalkan selesai';
+
+  @override
+  String get activityMarkDone => 'Tandai selesai';
+
+  @override
+  String get activityAddProgress => 'Tambah progres';
+
+  @override
+  String get activityUnskip => 'Batal lewati';
+
+  @override
+  String get activitySkipToday => 'Lewati hari ini';
+
+  @override
+  String get activityEdit => 'Ubah aktivitas';
+
+  @override
+  String get activityDelete => 'Hapus aktivitas';
+
+  @override
+  String activityDoneSnack(Object title) {
+    return 'Selesai: \"$title\" ✓';
+  }
+
+  @override
+  String activityUndoneSnack(Object title) {
+    return 'Dibatalkan: \"$title\"';
+  }
+
+  @override
+  String activityProgressAddedSnack(Object title, Object unit, Object value) {
+    return 'Ditambahkan $value $unit ke \"$title\"';
+  }
+
+  @override
+  String activitySkippedTodaySnack(Object title) {
+    return '\"$title\" dilewati hari ini.';
+  }
+
+  @override
+  String activityStoppedFutureSnack(Object title) {
+    return '\"$title\" dihentikan untuk ke depan.';
+  }
+
+  @override
+  String activityDeletedSnack(Object title) {
+    return '\"$title\" dihapus.';
+  }
+
+  @override
+  String get activityFreeTask => 'Aktivitas bebas';
+
+  @override
+  String get activityNewTitle => 'Aktivitas baru';
+
+  @override
+  String get activityTemplatesBtn => 'Templat';
+
+  @override
+  String activityAddPastNotice(Object date) {
+    return 'Aktivitas ini akan dicatat pada $date';
+  }
+
+  @override
+  String activityAddFutureNotice(Object date) {
+    return 'Aktivitas ini akan dimulai pada $date';
+  }
+
+  @override
+  String get activityTitleHint => 'Nama aktivitas atau tugas…';
+
+  @override
+  String get activityNotesHint => 'Catatan tambahan atau niat (opsional)';
+
+  @override
+  String get activitySectionPrayerTime => 'Salat & waktu';
+
+  @override
+  String get activityAfterPrayer => 'Setelah salat';
+
+  @override
+  String get activityBeforePrayer => 'Sebelum salat';
+
+  @override
+  String get activityFreeTimeTitle => 'Waktu aktivitas bebas';
+
+  @override
+  String get activitySectionRepeat => 'Jadwal pengulangan';
+
+  @override
+  String get activitySectionExtra => 'Opsi tambahan';
+
+  @override
+  String get activityMeasurableTitle => 'Target angka terukur';
+
+  @override
+  String get activityMeasurableSub => 'Contoh: 20 halaman, 15 menit';
+
+  @override
+  String get activityCustomReminderTitle => 'Pengingat khusus';
+
+  @override
+  String get activityCustomReminderTimeTitle => 'Waktu pengingat khusus';
+
+  @override
+  String activityCustomReminderValue(Object time) {
+    return 'Pukul $time  (ubah)';
+  }
+
+  @override
+  String get activityLinkProjectTitle => 'Tautkan ke proyek';
+
+  @override
+  String get activityAppearanceTitle => 'Ikon & warna';
+
+  @override
+  String get activityOpenRepeatDesc =>
+      'Tugas terbuka — tampil setiap hari hingga selesai';
+
+  @override
+  String activityOnceRepeatDate(Object date) {
+    return 'Tampil pada: $date';
+  }
+
+  @override
+  String get wordBefore => 'Sebelum';
+
+  @override
+  String get wordAfter => 'Setelah';
 }

@@ -1452,4 +1452,207 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get statsWeeklyNumericProgress => 'اس ہفتے کی عددی پیش رفت';
+
+  @override
+  String get projectGroupAddTitle => 'گروپ یا شعبہ شامل کریں';
+
+  @override
+  String get projectGroupNameLabel => 'گروپ کا نام *';
+
+  @override
+  String get projectGroupNameHint => 'مثال: تکنیکی، مارکیٹنگ...';
+
+  @override
+  String get projectGroupDescLabel => 'تفصیل (اختیاری)';
+
+  @override
+  String get projectGroupDescHint => 'مثال: پروگرامنگ اور ترقی سے متعلق...';
+
+  @override
+  String get projectGroupAdding => 'شامل ہو رہا ہے…';
+
+  @override
+  String get projectGroupAddBtn => 'شامل کریں';
+
+  @override
+  String get projectRenameEmptyErr => 'براہ کرم نیا نام درج کریں۔';
+
+  @override
+  String get projectRenameDuplicateErr =>
+      'اس نام کا ایک منصوبہ پہلے سے موجود ہے۔';
+
+  @override
+  String get projectRenameFailedErr =>
+      'منصوبے کا نام تبدیل نہ ہو سکا۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get projectRenameTitle => 'منصوبے کا نام تبدیل کریں';
+
+  @override
+  String get projectRenameNewLabel => 'نیا نام';
+
+  @override
+  String get projectRenameSaving => 'محفوظ ہو رہا ہے…';
+
+  @override
+  String get projectDeleteWithTasksDone =>
+      'منصوبہ اور اس کے تمام کام حذف کر دیے گئے۔';
+
+  @override
+  String get projectDeleteKeepTasksDone => 'منصوبہ حذف؛ کام عمومی رکھے گئے۔';
+
+  @override
+  String projectDeleteTitle(Object name) {
+    return '«$name» حذف کریں';
+  }
+
+  @override
+  String get projectDeleteChooseMsg => 'اس منصوبے کے کاموں کے لیے انتخاب کریں:';
+
+  @override
+  String get projectDeleteKeepTasksBtn => 'منصوبہ حذف کریں اور کام الگ رکھیں';
+
+  @override
+  String get projectDeleteDeleting => 'حذف ہو رہا ہے…';
+
+  @override
+  String get projectDeleteAllTasksBtn => 'منصوبہ اور اس کے تمام کام حذف کریں';
+
+  @override
+  String get activityRepOnce => 'ایک بار';
+
+  @override
+  String get activityRepOpenLong => 'کھلا (مکمل ہونے تک)';
+
+  @override
+  String get activityUndoDone => 'واپس لیں';
+
+  @override
+  String get activityMarkDone => 'مکمل کریں';
+
+  @override
+  String get activityAddProgress => 'پیش رفت شامل کریں';
+
+  @override
+  String get activityUnskip => 'چھوڑنا ختم کریں';
+
+  @override
+  String get activitySkipToday => 'آج چھوڑیں';
+
+  @override
+  String get activityEdit => 'سرگرمی میں ترمیم';
+
+  @override
+  String get activityDelete => 'سرگرمی حذف کریں';
+
+  @override
+  String activityDoneSnack(Object title) {
+    return '«$title» مکمل ✓';
+  }
+
+  @override
+  String activityUndoneSnack(Object title) {
+    return '«$title» واپس کر دیا گیا';
+  }
+
+  @override
+  String activityProgressAddedSnack(Object title, Object unit, Object value) {
+    return '«$title» میں $value $unit شامل کیے گئے';
+  }
+
+  @override
+  String activitySkippedTodaySnack(Object title) {
+    return '«$title» آج کے لیے چھوڑ دیا گیا۔';
+  }
+
+  @override
+  String activityStoppedFutureSnack(Object title) {
+    return '«$title» آئندہ کے لیے روک دیا گیا۔';
+  }
+
+  @override
+  String activityDeletedSnack(Object title) {
+    return '«$title» حذف کر دیا گیا۔';
+  }
+
+  @override
+  String get activityFreeTask => 'آزاد سرگرمی';
+
+  @override
+  String get activityNewTitle => 'نئی سرگرمی';
+
+  @override
+  String get activityTemplatesBtn => 'سانچے';
+
+  @override
+  String activityAddPastNotice(Object date) {
+    return 'یہ سرگرمی $date کے ریکارڈ میں شامل ہوگی';
+  }
+
+  @override
+  String activityAddFutureNotice(Object date) {
+    return 'یہ سرگرمی $date سے شروع ہوگی';
+  }
+
+  @override
+  String get activityTitleHint => 'سرگرمی یا کام کا نام…';
+
+  @override
+  String get activityNotesHint => 'اضافی نوٹ یا نیت (اختیاری)';
+
+  @override
+  String get activitySectionPrayerTime => 'نماز اور وقت';
+
+  @override
+  String get activityAfterPrayer => 'نماز کے بعد';
+
+  @override
+  String get activityBeforePrayer => 'نماز سے پہلے';
+
+  @override
+  String get activityFreeTimeTitle => 'آزاد سرگرمی کا وقت';
+
+  @override
+  String get activitySectionRepeat => 'تکرار کا نظام';
+
+  @override
+  String get activitySectionExtra => 'مزید اختیارات';
+
+  @override
+  String get activityMeasurableTitle => 'عددی ہدف';
+
+  @override
+  String get activityMeasurableSub => 'مثال: 20 صفحات، 15 منٹ';
+
+  @override
+  String get activityCustomReminderTitle => 'مخصوص یاد دہانی';
+
+  @override
+  String get activityCustomReminderTimeTitle => 'یاد دہانی کا وقت';
+
+  @override
+  String activityCustomReminderValue(Object time) {
+    return 'وقت $time  (ترمیم)';
+  }
+
+  @override
+  String get activityLinkProjectTitle => 'منصوبے سے جوڑیں';
+
+  @override
+  String get activityAppearanceTitle => 'آئیکن اور رنگ';
+
+  @override
+  String get activityOpenRepeatDesc =>
+      'کھلا کام — مکمل ہونے تک روزانہ نظر آتا ہے';
+
+  @override
+  String activityOnceRepeatDate(Object date) {
+    return 'مقررہ تاریخ: $date';
+  }
+
+  @override
+  String get wordBefore => 'پہلے';
+
+  @override
+  String get wordAfter => 'بعد';
 }

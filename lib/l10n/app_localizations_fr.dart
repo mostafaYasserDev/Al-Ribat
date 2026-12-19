@@ -1462,4 +1462,211 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get statsWeeklyNumericProgress => 'Progrès chiffré cette semaine';
+
+  @override
+  String get projectGroupAddTitle => 'Ajouter un groupe ou domaine';
+
+  @override
+  String get projectGroupNameLabel => 'Nom du groupe *';
+
+  @override
+  String get projectGroupNameHint => 'Ex. : Technique, Marketing...';
+
+  @override
+  String get projectGroupDescLabel => 'Description (facultatif)';
+
+  @override
+  String get projectGroupDescHint =>
+      'Ex. : Tout ce qui touche au développement...';
+
+  @override
+  String get projectGroupAdding => 'Ajout…';
+
+  @override
+  String get projectGroupAddBtn => 'Ajouter';
+
+  @override
+  String get projectRenameEmptyErr => 'Saisis le nouveau nom du projet.';
+
+  @override
+  String get projectRenameDuplicateErr => 'Un autre projet porte déjà ce nom.';
+
+  @override
+  String get projectRenameFailedErr =>
+      'Impossible de renommer le projet. Réessaie.';
+
+  @override
+  String get projectRenameTitle => 'Renommer le projet';
+
+  @override
+  String get projectRenameNewLabel => 'Nouveau nom';
+
+  @override
+  String get projectRenameSaving => 'Enregistrement…';
+
+  @override
+  String get projectDeleteWithTasksDone =>
+      'Projet et toutes ses tâches supprimés.';
+
+  @override
+  String get projectDeleteKeepTasksDone =>
+      'Projet supprimé ; tâches conservées.';
+
+  @override
+  String projectDeleteTitle(Object name) {
+    return 'Supprimer « $name »';
+  }
+
+  @override
+  String get projectDeleteChooseMsg =>
+      'Choisis quoi faire des tâches de ce projet :';
+
+  @override
+  String get projectDeleteKeepTasksBtn =>
+      'Supprimer le projet et délier les tâches';
+
+  @override
+  String get projectDeleteDeleting => 'Suppression…';
+
+  @override
+  String get projectDeleteAllTasksBtn =>
+      'Supprimer le projet et toutes ses tâches';
+
+  @override
+  String get activityRepOnce => 'Une fois';
+
+  @override
+  String get activityRepOpenLong => 'Ouverte (jusqu\'à achèvement)';
+
+  @override
+  String get activityUndoDone => 'Annuler';
+
+  @override
+  String get activityMarkDone => 'Terminer';
+
+  @override
+  String get activityAddProgress => 'Ajouter progrès';
+
+  @override
+  String get activityUnskip => 'Ne plus passer';
+
+  @override
+  String get activitySkipToday => 'Passer aujourd\'hui';
+
+  @override
+  String get activityEdit => 'Modifier';
+
+  @override
+  String get activityDelete => 'Supprimer';
+
+  @override
+  String activityDoneSnack(Object title) {
+    return '« $title » terminé ✓';
+  }
+
+  @override
+  String activityUndoneSnack(Object title) {
+    return '« $title » annulé';
+  }
+
+  @override
+  String activityProgressAddedSnack(Object title, Object unit, Object value) {
+    return '$value $unit ajoutés à « $title »';
+  }
+
+  @override
+  String activitySkippedTodaySnack(Object title) {
+    return '« $title » passé pour aujourd\'hui.';
+  }
+
+  @override
+  String activityStoppedFutureSnack(Object title) {
+    return '« $title » arrêté pour la suite.';
+  }
+
+  @override
+  String activityDeletedSnack(Object title) {
+    return '« $title » supprimé.';
+  }
+
+  @override
+  String get activityFreeTask => 'Activité libre';
+
+  @override
+  String get activityNewTitle => 'Nouvelle activité';
+
+  @override
+  String get activityTemplatesBtn => 'Modèles';
+
+  @override
+  String activityAddPastNotice(Object date) {
+    return 'Sera ajoutée au journal du $date';
+  }
+
+  @override
+  String activityAddFutureNotice(Object date) {
+    return 'Débutera le $date';
+  }
+
+  @override
+  String get activityTitleHint => 'Nom de l\'activité ou tâche…';
+
+  @override
+  String get activityNotesHint => 'Notes ou intention (facultatif)';
+
+  @override
+  String get activitySectionPrayerTime => 'Prière et horaire';
+
+  @override
+  String get activityAfterPrayer => 'Après la prière';
+
+  @override
+  String get activityBeforePrayer => 'Avant la prière';
+
+  @override
+  String get activityFreeTimeTitle => 'Horaire de l\'activité';
+
+  @override
+  String get activitySectionRepeat => 'Répétition';
+
+  @override
+  String get activitySectionExtra => 'Options supplémentaires';
+
+  @override
+  String get activityMeasurableTitle => 'Objectif chiffré';
+
+  @override
+  String get activityMeasurableSub => 'Ex. : 20 pages, 15 minutes';
+
+  @override
+  String get activityCustomReminderTitle => 'Rappel personnalisé';
+
+  @override
+  String get activityCustomReminderTimeTitle => 'Heure du rappel';
+
+  @override
+  String activityCustomReminderValue(Object time) {
+    return 'À $time  (modifier)';
+  }
+
+  @override
+  String get activityLinkProjectTitle => 'Lier à un projet';
+
+  @override
+  String get activityAppearanceTitle => 'Icône et couleur';
+
+  @override
+  String get activityOpenRepeatDesc =>
+      'Tâche ouverte — visible chaque jour jusqu\'à la fin';
+
+  @override
+  String activityOnceRepeatDate(Object date) {
+    return 'Prévue le : $date';
+  }
+
+  @override
+  String get wordBefore => 'Avant';
+
+  @override
+  String get wordAfter => 'Après';
 }

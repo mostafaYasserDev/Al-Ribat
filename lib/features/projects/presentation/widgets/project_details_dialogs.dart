@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../data/project_metadata_service.dart';
 
 class ProjectDetailsDialogs {
@@ -11,10 +12,11 @@ class ProjectDetailsDialogs {
     BuildContext context, {
     required WidgetBuilder builder,
   }) {
+    final l10n = AppLocalizations.of(context);
     return showGeneralDialog<T>(
       context: context,
       barrierDismissible: true,
-      barrierLabel: 'إغلاق',
+      barrierLabel: l10n.brainDumpCloseTooltip,
       barrierColor: Colors.black.withValues(alpha: 0.42),
       transitionDuration: const Duration(milliseconds: 220),
       pageBuilder: (dialogCtx, _, __) => builder(dialogCtx),
@@ -137,6 +139,7 @@ class _AddGroupDialogBodyState extends State<_AddGroupDialogBody> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final cardBg = theme.cardTheme.color ??
         (isDark ? const Color(0xFF111B2E) : Colors.white);
@@ -184,7 +187,7 @@ class _AddGroupDialogBodyState extends State<_AddGroupDialogBody> {
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
-                            'إضافة جانب أو مجموعة',
+                            l10n.projectGroupAddTitle,
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w800,
                             ),
@@ -197,9 +200,9 @@ class _AddGroupDialogBodyState extends State<_AddGroupDialogBody> {
                       controller: _nameCtrl,
                       autofocus: true,
                       textInputAction: TextInputAction.next,
-                      decoration: const InputDecoration(
-                        labelText: 'اسم المجموعة *',
-                        hintText: 'مثال: الجانب التقني، التسويق...',
+                      decoration: InputDecoration(
+                        labelText: l10n.projectGroupNameLabel,
+                        hintText: l10n.projectGroupNameHint,
                       ),
                     ),
                     const SizedBox(height: 10),
@@ -207,9 +210,9 @@ class _AddGroupDialogBodyState extends State<_AddGroupDialogBody> {
                       controller: _descCtrl,
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => _submit(),
-                      decoration: const InputDecoration(
-                        labelText: 'الوصف (اختياري)',
-                        hintText: 'مثال: كل ما يتعلق بالبرمجة والتطوير...',
+                      decoration: InputDecoration(
+                        labelText: l10n.projectGroupDescLabel,
+                        hintText: l10n.projectGroupDescHint,
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -219,7 +222,7 @@ class _AddGroupDialogBodyState extends State<_AddGroupDialogBody> {
                           child: TextButton(
                             onPressed:
                                 _saving ? null : () => Navigator.pop(context),
-                            child: const Text('إلغاء'),
+                            child: Text(l10n.actionCancel),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -234,7 +237,9 @@ class _AddGroupDialogBodyState extends State<_AddGroupDialogBody> {
                             ),
                             onPressed: _saving ? null : _submit,
                             child: Text(
-                              _saving ? 'جاري الإضافة…' : 'إضافة',
+                              _saving
+                                  ? l10n.projectGroupAdding
+                                  : l10n.projectGroupAddBtn,
                               style:
                                   const TextStyle(fontWeight: FontWeight.w700),
                             ),
@@ -285,9 +290,10 @@ class _RenameProjectDialogBodyState extends State<_RenameProjectDialogBody> {
   }
 
   Future<void> _submit() async {
+    final l10n = AppLocalizations.of(context);
     final newName = _ctrl.text.trim();
     if (newName.isEmpty) {
-      setState(() => _errorText = 'يرجى إدخال اسم المشروع الجديد.');
+      setState(() => _errorText = l10n.projectRenameEmptyErr);
       return;
     }
     if (newName == widget.oldName.trim()) {
@@ -301,7 +307,7 @@ class _RenameProjectDialogBodyState extends State<_RenameProjectDialogBody> {
         if ((a.projectName ?? '').trim().isNotEmpty) a.projectName!.trim(),
     };
     if (existingNames.contains(newName)) {
-      setState(() => _errorText = 'يوجد مشروع آخر بهذا الاسم بالفعل.');
+      setState(() => _errorText = l10n.projectRenameDuplicateErr);
       return;
     }
 
@@ -318,7 +324,7 @@ class _RenameProjectDialogBodyState extends State<_RenameProjectDialogBody> {
       Navigator.pop<String>(context, newName);
     } catch (e) {
       if (mounted) {
-        setState(() => _errorText = 'تعذر تعديل اسم المشروع. حاول مرة أخرى.');
+        setState(() => _errorText = l10n.projectRenameFailedErr);
         appError(context, e);
       }
     } finally {
@@ -329,6 +335,7 @@ class _RenameProjectDialogBodyState extends State<_RenameProjectDialogBody> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final cardBg = theme.cardTheme.color ??
         (isDark ? const Color(0xFF111B2E) : Colors.white);
@@ -358,7 +365,7 @@ class _RenameProjectDialogBodyState extends State<_RenameProjectDialogBody> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      'تعديل اسم المشروع',
+                      l10n.projectRenameTitle,
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w800,
                       ),
@@ -370,7 +377,7 @@ class _RenameProjectDialogBodyState extends State<_RenameProjectDialogBody> {
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => _submit(),
                       decoration: InputDecoration(
-                        labelText: 'الاسم الجديد',
+                        labelText: l10n.projectRenameNewLabel,
                         errorText: _errorText,
                       ),
                     ),
@@ -381,7 +388,7 @@ class _RenameProjectDialogBodyState extends State<_RenameProjectDialogBody> {
                           child: TextButton(
                             onPressed:
                                 _saving ? null : () => Navigator.pop(context),
-                            child: const Text('إلغاء'),
+                            child: Text(l10n.actionCancel),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -395,7 +402,11 @@ class _RenameProjectDialogBodyState extends State<_RenameProjectDialogBody> {
                               ),
                             ),
                             onPressed: _saving ? null : _submit,
-                            child: Text(_saving ? 'جاري الحفظ…' : 'حفظ'),
+                            child: Text(
+                              _saving
+                                  ? l10n.projectRenameSaving
+                                  : l10n.brainDumpBtnSave,
+                            ),
                           ),
                         ),
                       ],
@@ -430,6 +441,7 @@ class _DeleteProjectDialogBodyState extends State<_DeleteProjectDialogBody> {
 
   Future<void> _delete({required bool deleteActivities}) async {
     if (_deleting) return;
+    final l10n = AppLocalizations.of(context);
     setState(() => _deleting = true);
     final messenger = ScaffoldMessenger.maybeOf(context);
     try {
@@ -444,8 +456,8 @@ class _DeleteProjectDialogBodyState extends State<_DeleteProjectDialogBody> {
         SnackBar(
           content: Text(
             deleteActivities
-                ? 'تم حذف المشروع بجميع مهامه.'
-                : 'تم حذف المشروع والاحتفاظ بمهامه كمهام عامة.',
+                ? l10n.projectDeleteWithTasksDone
+                : l10n.projectDeleteKeepTasksDone,
           ),
         ),
       );
@@ -459,6 +471,7 @@ class _DeleteProjectDialogBodyState extends State<_DeleteProjectDialogBody> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final cardBg = theme.cardTheme.color ??
         (isDark ? const Color(0xFF111B2E) : Colors.white);
@@ -483,14 +496,14 @@ class _DeleteProjectDialogBodyState extends State<_DeleteProjectDialogBody> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      'حذف "${widget.projectName}"',
+                      l10n.projectDeleteTitle(widget.projectName),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w800,
                       ),
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'اختر ما تريد فعله بمهام هذا المشروع:',
+                      l10n.projectDeleteChooseMsg,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color:
                             theme.colorScheme.onSurface.withValues(alpha: 0.65),
@@ -502,9 +515,9 @@ class _DeleteProjectDialogBodyState extends State<_DeleteProjectDialogBody> {
                           ? null
                           : () => _delete(deleteActivities: false),
                       icon: const Icon(Icons.link_off_rounded, size: 19),
-                      label: const Text(
-                        'حذف المشروع وفك ارتباط المهام',
-                        style: TextStyle(fontWeight: FontWeight.w700),
+                      label: Text(
+                        l10n.projectDeleteKeepTasksBtn,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
                       style: FilledButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 12),
@@ -520,7 +533,9 @@ class _DeleteProjectDialogBodyState extends State<_DeleteProjectDialogBody> {
                           : () => _delete(deleteActivities: true),
                       icon: const Icon(Icons.delete_outline_rounded, size: 19),
                       label: Text(
-                        _deleting ? 'جاري الحذف…' : 'حذف المشروع مع جميع مهامه',
+                        _deleting
+                            ? l10n.projectDeleteDeleting
+                            : l10n.projectDeleteAllTasksBtn,
                         style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
                       style: FilledButton.styleFrom(
@@ -539,7 +554,7 @@ class _DeleteProjectDialogBodyState extends State<_DeleteProjectDialogBody> {
                       onPressed: _deleting
                           ? null
                           : () => Navigator.pop(context, false),
-                      child: const Text('إلغاء'),
+                      child: Text(l10n.actionCancel),
                     ),
                   ],
                 ),

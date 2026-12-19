@@ -6,10 +6,11 @@ import 'package:al_ribat/core/ui_confirm.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/core/widgets/arabic_time_picker.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
-import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
+import 'package:al_ribat/features/home/presentation/widgets/home_prayer_hero_card.dart';
 import 'package:al_ribat/features/projects/presentation/widgets/anchored_popover.dart';
 import 'package:al_ribat/features/activities/presentation/widgets/activity_add_progress_sheet.dart';
 import 'package:al_ribat/features/activities/presentation/widgets/add_activity_sheet.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 
 class ActivityActionTile extends StatelessWidget {
   const ActivityActionTile({
@@ -41,23 +42,24 @@ class ActivityActionTile extends StatelessWidget {
     return p == p.toInt() ? p.toInt().toString() : p.toStringAsFixed(1);
   }
 
-  String _repetitionLabel(ActivityRepetition rep) {
+  String _repetitionLabel(AppLocalizations l10n, ActivityRepetition rep) {
     switch (rep) {
       case ActivityRepetition.daily:
-        return 'يومي';
+        return l10n.triageScheduleDaily;
       case ActivityRepetition.weekly:
-        return 'أسبوعي';
+        return l10n.triageScheduleWeekly;
       case ActivityRepetition.monthly:
-        return 'شهري';
+        return l10n.triageScheduleMonthly;
       case ActivityRepetition.once:
-        return 'مرة واحدة';
+        return l10n.activityRepOnce;
       case ActivityRepetition.open:
-        return 'مفتوحة (حتى الإتمام)';
+        return l10n.activityRepOpenLong;
     }
   }
 
   void _showDetailsPopover(BuildContext anchorCtx, BuildContext hostCtx) {
     HapticFeedback.lightImpact();
+    final l10n = AppLocalizations.of(hostCtx);
     final isDone = activity.isDoneOn(dateStr);
     final isSkipped = activity.isSkippedOn(dateStr);
     final theme = Theme.of(hostCtx);
@@ -66,8 +68,9 @@ class ActivityActionTile extends StatelessWidget {
     final iconColor =
         AppIcons.parseColor(activity.colorHex) ?? colorScheme.primary;
     final metaParts = <String>[
-      _repetitionLabel(activity.repetition),
-      if (activity.linkedPrayer != null) activity.linkedPrayer!.arabicName,
+      _repetitionLabel(l10n, activity.repetition),
+      if (activity.linkedPrayer != null)
+        localizedPrayerName(l10n, activity.linkedPrayer!),
       if (activity.isMeasurable && activity.targetGoal != null)
         '${formatProgress(activity.getProgressOn(dateStr))}/${formatProgress(activity.targetGoal!)} ${activity.goalUnit ?? ""}',
     ];
@@ -134,7 +137,7 @@ class ActivityActionTile extends StatelessWidget {
                 ? Icons.undo_rounded
                 : Icons.check_circle_outline_rounded,
             color: isDone ? const Color(0xFFFF9500) : const Color(0xFF34C759),
-            label: isDone ? 'التراجع عن الإنجاز' : 'تم الإنجاز',
+            label: isDone ? l10n.activityUndoDone : l10n.activityMarkDone,
             onTap: () async {
               Navigator.pop(popCtx);
               await _handleToggleDoneDirect(hostCtx);
@@ -150,7 +153,7 @@ class ActivityActionTile extends StatelessWidget {
             PopoverActionRow(
               icon: Icons.add_chart_rounded,
               color: const Color(0xFF007AFF),
-              label: 'إضافة تقدم',
+              label: l10n.activityAddProgress,
               onTap: () {
                 Navigator.pop(popCtx);
                 _showAddProgressDialog(hostCtx);
@@ -167,7 +170,7 @@ class ActivityActionTile extends StatelessWidget {
             PopoverActionRow(
               icon: isSkipped ? Icons.undo_rounded : Icons.skip_next_rounded,
               color: const Color(0xFFFF9500),
-              label: isSkipped ? 'إلغاء التخطي' : 'تخطي اليوم',
+              label: isSkipped ? l10n.activityUnskip : l10n.activitySkipToday,
               onTap: () async {
                 Navigator.pop(popCtx);
                 HapticFeedback.selectionClick();
@@ -184,7 +187,7 @@ class ActivityActionTile extends StatelessWidget {
           PopoverActionRow(
             icon: Icons.edit_outlined,
             color: const Color(0xFF007AFF),
-            label: 'تعديل النشاط',
+            label: l10n.activityEdit,
             onTap: () async {
               Navigator.pop(popCtx);
               await _handleEdit(hostCtx);
@@ -199,7 +202,7 @@ class ActivityActionTile extends StatelessWidget {
           PopoverActionRow(
             icon: Icons.delete_outline_rounded,
             color: const Color(0xFFFF3B30),
-            label: 'حذف النشاط',
+            label: l10n.activityDelete,
             isDestructive: true,
             onTap: () async {
               Navigator.pop(popCtx);
@@ -213,22 +216,24 @@ class ActivityActionTile extends StatelessWidget {
 
   Future<void> _handleToggleDoneDirect(BuildContext context) async {
     HapticFeedback.selectionClick();
+    final l10n = AppLocalizations.of(context);
     final wasDone = activity.isDoneOn(dateStr);
     await onToggleDone(activity, dateStr);
     if (!context.mounted) return;
     if (!wasDone) {
       appSnack(
         context,
-        'تم إنجاز "${activity.title}" ✓',
-        actionLabel: 'تراجع',
+        l10n.activityDoneSnack(activity.title),
+        actionLabel: l10n.actionUndo,
         onAction: () => onToggleDone(activity, dateStr),
       );
     } else {
-      appSnack(context, 'تم التراجع عن إنجاز "${activity.title}"');
+      appSnack(context, l10n.activityUndoneSnack(activity.title));
     }
   }
 
   void _showAddProgressDialog(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     ActivityAddProgressSheet.show(
       context,
       activity: activity,
@@ -236,14 +241,21 @@ class ActivityActionTile extends StatelessWidget {
       onAdd: (val) async {
         onAddProgress(activity, dateStr, val);
         if (context.mounted) {
-          appSnack(context,
-              'تمت إضافة $val ${activity.goalUnit ?? ""} إلى "${activity.title}"');
+          appSnack(
+            context,
+            l10n.activityProgressAddedSnack(
+              formatProgress(val),
+              activity.goalUnit ?? '',
+              activity.title,
+            ),
+          );
         }
       },
     );
   }
 
   Future<void> _handleDelete(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
     final snapshot = activity;
     final option = await showActivityDeleteOptions(context, snapshot.title);
     if (option == null || !context.mounted) return;
@@ -253,8 +265,8 @@ class ActivityActionTile extends StatelessWidget {
         if (context.mounted) {
           appSnack(
             context,
-            'تم تخطي «${snapshot.title}» لليوم.',
-            actionLabel: 'تراجع',
+            l10n.activitySkippedTodaySnack(snapshot.title),
+            actionLabel: l10n.actionUndo,
             onAction: () => onToggleSkip(snapshot, dateStr),
           );
         }
@@ -268,8 +280,8 @@ class ActivityActionTile extends StatelessWidget {
         if (context.mounted) {
           appSnack(
             context,
-            'تم إيقاف «${snapshot.title}» للمستقبل.',
-            actionLabel: 'تراجع',
+            l10n.activityStoppedFutureSnack(snapshot.title),
+            actionLabel: l10n.actionUndo,
             onAction: () => onUpdate(snapshot),
           );
         }
@@ -279,8 +291,8 @@ class ActivityActionTile extends StatelessWidget {
         if (context.mounted) {
           appSnack(
             context,
-            'تم حذف «${snapshot.title}».',
-            actionLabel: 'تراجع',
+            l10n.activityDeletedSnack(snapshot.title),
+            actionLabel: l10n.actionUndo,
             onAction: () {
               final restore = onRestore;
               if (restore != null) {
@@ -307,11 +319,14 @@ class ActivityActionTile extends StatelessWidget {
   }
 
   String _buildSubtitle(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final parts = <String>[];
     if (activity.type != ActivityType.independent &&
         activity.linkedPrayer != null) {
-      final rel = activity.type == ActivityType.beforePrayer ? 'قبل' : 'بعد';
-      parts.add('$rel ${activity.linkedPrayer!.arabicName}');
+      final rel = activity.type == ActivityType.beforePrayer
+          ? l10n.wordBefore
+          : l10n.wordAfter;
+      parts.add('$rel ${localizedPrayerName(l10n, activity.linkedPrayer!)}');
     }
     if (activity.projectName != null && activity.projectName!.isNotEmpty) {
       parts.add('[${activity.projectName}]');
@@ -329,7 +344,7 @@ class ActivityActionTile extends StatelessWidget {
     if (activity.description != null && activity.description!.isNotEmpty) {
       parts.add(activity.description!);
     }
-    return parts.isEmpty ? 'نشاط حر' : parts.join(' · ');
+    return parts.isEmpty ? l10n.activityFreeTask : parts.join(' · ');
   }
 
   Widget _buildCardContent(

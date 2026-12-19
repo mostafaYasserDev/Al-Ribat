@@ -1451,4 +1451,205 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get statsWeeklyNumericProgress => 'التقدم الرقمي هذا الأسبوع';
+
+  @override
+  String get projectGroupAddTitle => 'إضافة جانب أو مجموعة';
+
+  @override
+  String get projectGroupNameLabel => 'اسم المجموعة *';
+
+  @override
+  String get projectGroupNameHint => 'مثال: الجانب التقني، التسويق...';
+
+  @override
+  String get projectGroupDescLabel => 'الوصف (اختياري)';
+
+  @override
+  String get projectGroupDescHint => 'مثال: كل ما يتعلق بالبرمجة والتطوير...';
+
+  @override
+  String get projectGroupAdding => 'جاري الإضافة…';
+
+  @override
+  String get projectGroupAddBtn => 'إضافة';
+
+  @override
+  String get projectRenameEmptyErr => 'يرجى إدخال اسم المشروع الجديد.';
+
+  @override
+  String get projectRenameDuplicateErr => 'يوجد مشروع آخر بهذا الاسم بالفعل.';
+
+  @override
+  String get projectRenameFailedErr => 'تعذر تعديل اسم المشروع. حاول مرة أخرى.';
+
+  @override
+  String get projectRenameTitle => 'تعديل اسم المشروع';
+
+  @override
+  String get projectRenameNewLabel => 'الاسم الجديد';
+
+  @override
+  String get projectRenameSaving => 'جاري الحفظ…';
+
+  @override
+  String get projectDeleteWithTasksDone => 'تم حذف المشروع بجميع مهامه.';
+
+  @override
+  String get projectDeleteKeepTasksDone =>
+      'تم حذف المشروع والاحتفاظ بمهامه كمهام عامة.';
+
+  @override
+  String projectDeleteTitle(Object name) {
+    return 'حذف \"$name\"';
+  }
+
+  @override
+  String get projectDeleteChooseMsg => 'اختر ما تريد فعله بمهام هذا المشروع:';
+
+  @override
+  String get projectDeleteKeepTasksBtn => 'حذف المشروع وفك ارتباط المهام';
+
+  @override
+  String get projectDeleteDeleting => 'جاري الحذف…';
+
+  @override
+  String get projectDeleteAllTasksBtn => 'حذف المشروع مع جميع مهامه';
+
+  @override
+  String get activityRepOnce => 'مرة واحدة';
+
+  @override
+  String get activityRepOpenLong => 'مفتوحة (حتى الإتمام)';
+
+  @override
+  String get activityUndoDone => 'التراجع عن الإنجاز';
+
+  @override
+  String get activityMarkDone => 'تم الإنجاز';
+
+  @override
+  String get activityAddProgress => 'إضافة تقدم';
+
+  @override
+  String get activityUnskip => 'إلغاء التخطي';
+
+  @override
+  String get activitySkipToday => 'تخطي اليوم';
+
+  @override
+  String get activityEdit => 'تعديل النشاط';
+
+  @override
+  String get activityDelete => 'حذف النشاط';
+
+  @override
+  String activityDoneSnack(Object title) {
+    return 'تم إنجاز \"$title\" ✓';
+  }
+
+  @override
+  String activityUndoneSnack(Object title) {
+    return 'تم التراجع عن إنجاز \"$title\"';
+  }
+
+  @override
+  String activityProgressAddedSnack(Object title, Object unit, Object value) {
+    return 'تمت إضافة $value $unit إلى \"$title\"';
+  }
+
+  @override
+  String activitySkippedTodaySnack(Object title) {
+    return 'تم تخطي «$title» لليوم.';
+  }
+
+  @override
+  String activityStoppedFutureSnack(Object title) {
+    return 'تم إيقاف «$title» للمستقبل.';
+  }
+
+  @override
+  String activityDeletedSnack(Object title) {
+    return 'تم حذف «$title».';
+  }
+
+  @override
+  String get activityFreeTask => 'نشاط حر';
+
+  @override
+  String get activityNewTitle => 'نشاط جديد';
+
+  @override
+  String get activityTemplatesBtn => 'قوالب';
+
+  @override
+  String activityAddPastNotice(Object date) {
+    return 'سيُضاف هذا النشاط إلى سجل يوم $date';
+  }
+
+  @override
+  String activityAddFutureNotice(Object date) {
+    return 'سيُضاف هذا النشاط ليبدأ من يوم $date';
+  }
+
+  @override
+  String get activityTitleHint => 'اسم النشاط أو المهمة…';
+
+  @override
+  String get activityNotesHint => 'ملاحظات إضافية أو نية خاصة (اختياري)';
+
+  @override
+  String get activitySectionPrayerTime => 'الصلاة والتوقيت';
+
+  @override
+  String get activityAfterPrayer => 'بعد الصلاة';
+
+  @override
+  String get activityBeforePrayer => 'قبل الصلاة';
+
+  @override
+  String get activityFreeTimeTitle => 'وقت النشاط الحر';
+
+  @override
+  String get activitySectionRepeat => 'معدل التكرار';
+
+  @override
+  String get activitySectionExtra => 'خيارات إضافية';
+
+  @override
+  String get activityMeasurableTitle => 'هدف رقمي قابل للقياس';
+
+  @override
+  String get activityMeasurableSub => 'مثال: 20 صفحة، 15 دقيقة';
+
+  @override
+  String get activityCustomReminderTitle => 'تذكير مخصص';
+
+  @override
+  String get activityCustomReminderTimeTitle => 'وقت التذكير المخصص';
+
+  @override
+  String activityCustomReminderValue(Object time) {
+    return 'الساعة $time  (تعديل)';
+  }
+
+  @override
+  String get activityLinkProjectTitle => 'الربط بمشروع';
+
+  @override
+  String get activityAppearanceTitle => 'الأيقونة واللون';
+
+  @override
+  String get activityOpenRepeatDesc =>
+      'مهمة مفتوحة — تبقى ظاهرة يومياً حتى تُتمّها دون ارتباط بيوم';
+
+  @override
+  String activityOnceRepeatDate(Object date) {
+    return 'سيظهر في: $date';
+  }
+
+  @override
+  String get wordBefore => 'قبل';
+
+  @override
+  String get wordAfter => 'بعد';
 }

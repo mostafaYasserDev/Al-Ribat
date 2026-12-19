@@ -1460,4 +1460,208 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get statsWeeklyNumericProgress => 'Bu haftaki sayısal ilerleme';
+
+  @override
+  String get projectGroupAddTitle => 'Grup veya alan ekle';
+
+  @override
+  String get projectGroupNameLabel => 'Grup adı *';
+
+  @override
+  String get projectGroupNameHint => 'Örn: Teknik, Pazarlama...';
+
+  @override
+  String get projectGroupDescLabel => 'Açıklama (isteğe bağlı)';
+
+  @override
+  String get projectGroupDescHint =>
+      'Örn: Yazılım ve geliştirmeye dair her şey...';
+
+  @override
+  String get projectGroupAdding => 'Ekleniyor…';
+
+  @override
+  String get projectGroupAddBtn => 'Ekle';
+
+  @override
+  String get projectRenameEmptyErr => 'Lütfen yeni proje adını gir.';
+
+  @override
+  String get projectRenameDuplicateErr => 'Bu adda başka bir proje zaten var.';
+
+  @override
+  String get projectRenameFailedErr =>
+      'Proje adı değiştirilemedi. Tekrar dene.';
+
+  @override
+  String get projectRenameTitle => 'Proje adını düzenle';
+
+  @override
+  String get projectRenameNewLabel => 'Yeni ad';
+
+  @override
+  String get projectRenameSaving => 'Kaydediliyor…';
+
+  @override
+  String get projectDeleteWithTasksDone => 'Proje ve tüm görevleri silindi.';
+
+  @override
+  String get projectDeleteKeepTasksDone =>
+      'Proje silindi; görevler genel olarak korundu.';
+
+  @override
+  String projectDeleteTitle(Object name) {
+    return '\"$name\" silinsin mi?';
+  }
+
+  @override
+  String get projectDeleteChooseMsg =>
+      'Bu projenin görevleriyle ne yapılacağını seç:';
+
+  @override
+  String get projectDeleteKeepTasksBtn => 'Projeyi sil ve görevleri ayır';
+
+  @override
+  String get projectDeleteDeleting => 'Siliniyor…';
+
+  @override
+  String get projectDeleteAllTasksBtn => 'Projeyi tüm görevleriyle sil';
+
+  @override
+  String get activityRepOnce => 'Tek sefer';
+
+  @override
+  String get activityRepOpenLong => 'Açık (tamamlanana kadar)';
+
+  @override
+  String get activityUndoDone => 'Tamamlamayı geri al';
+
+  @override
+  String get activityMarkDone => 'Tamamlandı';
+
+  @override
+  String get activityAddProgress => 'İlerleme ekle';
+
+  @override
+  String get activityUnskip => 'Atlamayı geri al';
+
+  @override
+  String get activitySkipToday => 'Bugünü atla';
+
+  @override
+  String get activityEdit => 'Etkinliği düzenle';
+
+  @override
+  String get activityDelete => 'Etkinliği sil';
+
+  @override
+  String activityDoneSnack(Object title) {
+    return '\"$title\" tamamlandı ✓';
+  }
+
+  @override
+  String activityUndoneSnack(Object title) {
+    return '\"$title\" geri alındı';
+  }
+
+  @override
+  String activityProgressAddedSnack(Object title, Object unit, Object value) {
+    return '\"$title\" hedefine $value $unit eklendi';
+  }
+
+  @override
+  String activitySkippedTodaySnack(Object title) {
+    return '«$title» bugünlük atlandı.';
+  }
+
+  @override
+  String activityStoppedFutureSnack(Object title) {
+    return '«$title» sonraki günler için durduruldu.';
+  }
+
+  @override
+  String activityDeletedSnack(Object title) {
+    return '«$title» silindi.';
+  }
+
+  @override
+  String get activityFreeTask => 'Serbest etkinlik';
+
+  @override
+  String get activityNewTitle => 'Yeni etkinlik';
+
+  @override
+  String get activityTemplatesBtn => 'Şablonlar';
+
+  @override
+  String activityAddPastNotice(Object date) {
+    return 'Bu etkinlik $date kaydına eklenecek';
+  }
+
+  @override
+  String activityAddFutureNotice(Object date) {
+    return 'Bu etkinlik $date tarihinde başlayacak';
+  }
+
+  @override
+  String get activityTitleHint => 'Etkinlik veya görev adı…';
+
+  @override
+  String get activityNotesHint => 'Ek not veya niyet (isteğe bağlı)';
+
+  @override
+  String get activitySectionPrayerTime => 'Namaz ve zamanlama';
+
+  @override
+  String get activityAfterPrayer => 'Namazdan sonra';
+
+  @override
+  String get activityBeforePrayer => 'Namazdan önce';
+
+  @override
+  String get activityFreeTimeTitle => 'Serbest etkinlik saati';
+
+  @override
+  String get activitySectionRepeat => 'Tekrar sıklığı';
+
+  @override
+  String get activitySectionExtra => 'Ek seçenekler';
+
+  @override
+  String get activityMeasurableTitle => 'Ölçülebilir sayısal hedef';
+
+  @override
+  String get activityMeasurableSub => 'Örn: 20 sayfa, 15 dakika';
+
+  @override
+  String get activityCustomReminderTitle => 'Özel hatırlatıcı';
+
+  @override
+  String get activityCustomReminderTimeTitle => 'Özel hatırlatıcı saati';
+
+  @override
+  String activityCustomReminderValue(Object time) {
+    return 'Saat $time  (düzenle)';
+  }
+
+  @override
+  String get activityLinkProjectTitle => 'Projeye bağla';
+
+  @override
+  String get activityAppearanceTitle => 'Simge ve renk';
+
+  @override
+  String get activityOpenRepeatDesc =>
+      'Açık görev — tamamlanana kadar her gün görünür';
+
+  @override
+  String activityOnceRepeatDate(Object date) {
+    return 'Görüneceği tarih: $date';
+  }
+
+  @override
+  String get wordBefore => 'Önce';
+
+  @override
+  String get wordAfter => 'Sonra';
 }

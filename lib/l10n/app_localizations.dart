@@ -2685,6 +2685,360 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'التقدم الرقمي هذا الأسبوع'**
   String get statsWeeklyNumericProgress;
+
+  /// No description provided for @projectGroupAddTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة جانب أو مجموعة'**
+  String get projectGroupAddTitle;
+
+  /// No description provided for @projectGroupNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المجموعة *'**
+  String get projectGroupNameLabel;
+
+  /// No description provided for @projectGroupNameHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: الجانب التقني، التسويق...'**
+  String get projectGroupNameHint;
+
+  /// No description provided for @projectGroupDescLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوصف (اختياري)'**
+  String get projectGroupDescLabel;
+
+  /// No description provided for @projectGroupDescHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: كل ما يتعلق بالبرمجة والتطوير...'**
+  String get projectGroupDescHint;
+
+  /// No description provided for @projectGroupAdding.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاري الإضافة…'**
+  String get projectGroupAdding;
+
+  /// No description provided for @projectGroupAddBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة'**
+  String get projectGroupAddBtn;
+
+  /// No description provided for @projectRenameEmptyErr.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى إدخال اسم المشروع الجديد.'**
+  String get projectRenameEmptyErr;
+
+  /// No description provided for @projectRenameDuplicateErr.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوجد مشروع آخر بهذا الاسم بالفعل.'**
+  String get projectRenameDuplicateErr;
+
+  /// No description provided for @projectRenameFailedErr.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تعديل اسم المشروع. حاول مرة أخرى.'**
+  String get projectRenameFailedErr;
+
+  /// No description provided for @projectRenameTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل اسم المشروع'**
+  String get projectRenameTitle;
+
+  /// No description provided for @projectRenameNewLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم الجديد'**
+  String get projectRenameNewLabel;
+
+  /// No description provided for @projectRenameSaving.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاري الحفظ…'**
+  String get projectRenameSaving;
+
+  /// No description provided for @projectDeleteWithTasksDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف المشروع بجميع مهامه.'**
+  String get projectDeleteWithTasksDone;
+
+  /// No description provided for @projectDeleteKeepTasksDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف المشروع والاحتفاظ بمهامه كمهام عامة.'**
+  String get projectDeleteKeepTasksDone;
+
+  /// No description provided for @projectDeleteTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف \"{name}\"'**
+  String projectDeleteTitle(Object name);
+
+  /// No description provided for @projectDeleteChooseMsg.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر ما تريد فعله بمهام هذا المشروع:'**
+  String get projectDeleteChooseMsg;
+
+  /// No description provided for @projectDeleteKeepTasksBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المشروع وفك ارتباط المهام'**
+  String get projectDeleteKeepTasksBtn;
+
+  /// No description provided for @projectDeleteDeleting.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاري الحذف…'**
+  String get projectDeleteDeleting;
+
+  /// No description provided for @projectDeleteAllTasksBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المشروع مع جميع مهامه'**
+  String get projectDeleteAllTasksBtn;
+
+  /// No description provided for @activityRepOnce.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرة واحدة'**
+  String get activityRepOnce;
+
+  /// No description provided for @activityRepOpenLong.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوحة (حتى الإتمام)'**
+  String get activityRepOpenLong;
+
+  /// No description provided for @activityUndoDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'التراجع عن الإنجاز'**
+  String get activityUndoDone;
+
+  /// No description provided for @activityMarkDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الإنجاز'**
+  String get activityMarkDone;
+
+  /// No description provided for @activityAddProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة تقدم'**
+  String get activityAddProgress;
+
+  /// No description provided for @activityUnskip.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء التخطي'**
+  String get activityUnskip;
+
+  /// No description provided for @activitySkipToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخطي اليوم'**
+  String get activitySkipToday;
+
+  /// No description provided for @activityEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل النشاط'**
+  String get activityEdit;
+
+  /// No description provided for @activityDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف النشاط'**
+  String get activityDelete;
+
+  /// No description provided for @activityDoneSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إنجاز \"{title}\" ✓'**
+  String activityDoneSnack(Object title);
+
+  /// No description provided for @activityUndoneSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم التراجع عن إنجاز \"{title}\"'**
+  String activityUndoneSnack(Object title);
+
+  /// No description provided for @activityProgressAddedSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إضافة {value} {unit} إلى \"{title}\"'**
+  String activityProgressAddedSnack(Object title, Object unit, Object value);
+
+  /// No description provided for @activitySkippedTodaySnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تخطي «{title}» لليوم.'**
+  String activitySkippedTodaySnack(Object title);
+
+  /// No description provided for @activityStoppedFutureSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إيقاف «{title}» للمستقبل.'**
+  String activityStoppedFutureSnack(Object title);
+
+  /// No description provided for @activityDeletedSnack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف «{title}».'**
+  String activityDeletedSnack(Object title);
+
+  /// No description provided for @activityFreeTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشاط حر'**
+  String get activityFreeTask;
+
+  /// No description provided for @activityNewTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشاط جديد'**
+  String get activityNewTitle;
+
+  /// No description provided for @activityTemplatesBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'قوالب'**
+  String get activityTemplatesBtn;
+
+  /// No description provided for @activityAddPastNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيُضاف هذا النشاط إلى سجل يوم {date}'**
+  String activityAddPastNotice(Object date);
+
+  /// No description provided for @activityAddFutureNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيُضاف هذا النشاط ليبدأ من يوم {date}'**
+  String activityAddFutureNotice(Object date);
+
+  /// No description provided for @activityTitleHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم النشاط أو المهمة…'**
+  String get activityTitleHint;
+
+  /// No description provided for @activityNotesHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات إضافية أو نية خاصة (اختياري)'**
+  String get activityNotesHint;
+
+  /// No description provided for @activitySectionPrayerTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاة والتوقيت'**
+  String get activitySectionPrayerTime;
+
+  /// No description provided for @activityAfterPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد الصلاة'**
+  String get activityAfterPrayer;
+
+  /// No description provided for @activityBeforePrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبل الصلاة'**
+  String get activityBeforePrayer;
+
+  /// No description provided for @activityFreeTimeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت النشاط الحر'**
+  String get activityFreeTimeTitle;
+
+  /// No description provided for @activitySectionRepeat.
+  ///
+  /// In ar, this message translates to:
+  /// **'معدل التكرار'**
+  String get activitySectionRepeat;
+
+  /// No description provided for @activitySectionExtra.
+  ///
+  /// In ar, this message translates to:
+  /// **'خيارات إضافية'**
+  String get activitySectionExtra;
+
+  /// No description provided for @activityMeasurableTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'هدف رقمي قابل للقياس'**
+  String get activityMeasurableTitle;
+
+  /// No description provided for @activityMeasurableSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: 20 صفحة، 15 دقيقة'**
+  String get activityMeasurableSub;
+
+  /// No description provided for @activityCustomReminderTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير مخصص'**
+  String get activityCustomReminderTitle;
+
+  /// No description provided for @activityCustomReminderTimeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت التذكير المخصص'**
+  String get activityCustomReminderTimeTitle;
+
+  /// No description provided for @activityCustomReminderValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'الساعة {time}  (تعديل)'**
+  String activityCustomReminderValue(Object time);
+
+  /// No description provided for @activityLinkProjectTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الربط بمشروع'**
+  String get activityLinkProjectTitle;
+
+  /// No description provided for @activityAppearanceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيقونة واللون'**
+  String get activityAppearanceTitle;
+
+  /// No description provided for @activityOpenRepeatDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهمة مفتوحة — تبقى ظاهرة يومياً حتى تُتمّها دون ارتباط بيوم'**
+  String get activityOpenRepeatDesc;
+
+  /// No description provided for @activityOnceRepeatDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيظهر في: {date}'**
+  String activityOnceRepeatDate(Object date);
+
+  /// No description provided for @wordBefore.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبل'**
+  String get wordBefore;
+
+  /// No description provided for @wordAfter.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد'**
+  String get wordAfter;
 }
 
 class _AppLocalizationsDelegate

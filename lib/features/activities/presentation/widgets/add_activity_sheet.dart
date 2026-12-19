@@ -11,6 +11,7 @@ import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
 import 'package:al_ribat/features/reflections/presentation/widgets/apple_morph_route.dart';
 import 'package:al_ribat/features/activities/presentation/widgets/templates_sheet.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import 'add_activity/add_activity_common_widgets.dart';
 import 'add_activity/measurable_goal_editor.dart';
 import 'add_activity/project_link_editor.dart';
@@ -287,6 +288,8 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final localeCode = Localizations.localeOf(context).languageCode;
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
     final cardColor = theme.cardTheme.color ??
@@ -306,11 +309,13 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
           scrolledUnderElevation: 0,
           leading: IconButton(
             icon: const Icon(Icons.close_rounded),
-            tooltip: 'إلغاء',
+            tooltip: l10n.actionCancel,
             onPressed: () => Navigator.pop(context),
           ),
           title: Text(
-            widget.initialActivity == null ? 'نشاط جديد' : 'تعديل النشاط',
+            widget.initialActivity == null
+                ? l10n.activityNewTitle
+                : l10n.activityEdit,
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w800,
             ),
@@ -352,7 +357,7 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
                           ),
                           const SizedBox(width: 5),
                           Text(
-                            'قوالب',
+                            l10n.activityTemplatesBtn,
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
@@ -382,9 +387,9 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
                         height: 14,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Text(
-                        'حفظ',
-                        style: TextStyle(fontWeight: FontWeight.w700),
+                    : Text(
+                        l10n.brainDumpBtnSave,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
               ),
             ),
@@ -418,10 +423,10 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
                   final noticeIcon =
                       isPast ? Icons.history_rounded : Icons.upcoming_rounded;
                   final dateLabel =
-                      DateFormat('EEEE d MMMM', 'ar').format(selDay);
+                      DateFormat('EEEE d MMMM', localeCode).format(selDay);
                   final noticeText = isPast
-                      ? 'سيُضاف هذا النشاط إلى سجل يوم $dateLabel'
-                      : 'سيُضاف هذا النشاط ليبدأ من يوم $dateLabel';
+                      ? l10n.activityAddPastNotice(dateLabel)
+                      : l10n.activityAddFutureNotice(dateLabel);
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 12),
                     child: Container(
@@ -488,7 +493,7 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
                             fontWeight: FontWeight.w700,
                           ),
                           decoration: InputDecoration(
-                            hintText: 'اسم النشاط أو المهمة…',
+                            hintText: l10n.activityTitleHint,
                             hintStyle: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w500,
                               color:
@@ -513,7 +518,7 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
                     maxLines: 2,
                     minLines: 1,
                     decoration: InputDecoration(
-                      hintText: 'ملاحظات إضافية أو نية خاصة (اختياري)',
+                      hintText: l10n.activityNotesHint,
                       hintStyle: theme.textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurface.withValues(alpha: 0.45),
                       ),
@@ -528,7 +533,7 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
               ],
             ),
 
-            const SectionLabel('الصلاة والتوقيت'),
+            SectionLabel(l10n.activitySectionPrayerTime),
             GroupedCard(
               cardColor: cardColor,
               dividerColor: dividerColor,
@@ -580,9 +585,9 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
                                 padding: const EdgeInsets.only(top: 10),
                                 child: SlidingTwoOptionBar<ActivityType>(
                                   firstValue: ActivityType.afterPrayer,
-                                  firstLabel: 'بعد الصلاة',
+                                  firstLabel: l10n.activityAfterPrayer,
                                   secondValue: ActivityType.beforePrayer,
-                                  secondLabel: 'قبل الصلاة',
+                                  secondLabel: l10n.activityBeforePrayer,
                                   selected: _type,
                                   onChanged: (v) => setState(() => _type = v),
                                 ),
@@ -599,7 +604,7 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
                                       final picked = await showArabicTimePicker(
                                         context,
                                         initialTime: _reminderTime,
-                                        title: 'وقت النشاط الحر',
+                                        title: l10n.activityFreeTimeTitle,
                                       );
                                       if (picked != null) {
                                         setState(() => _reminderTime = picked);
@@ -610,7 +615,7 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
                                     final picked = await showArabicTimePicker(
                                       context,
                                       initialTime: _reminderTime,
-                                      title: 'وقت النشاط الحر',
+                                      title: l10n.activityFreeTimeTitle,
                                     );
                                     if (picked != null) {
                                       setState(() {
@@ -628,7 +633,7 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
               ],
             ),
 
-            const SectionLabel('معدل التكرار'),
+            SectionLabel(l10n.activitySectionRepeat),
             GroupedCard(
               cardColor: cardColor,
               dividerColor: dividerColor,
@@ -657,7 +662,7 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
               ],
             ),
 
-            const SectionLabel('خيارات إضافية'),
+            SectionLabel(l10n.activitySectionExtra),
             GroupedCard(
               cardColor: cardColor,
               dividerColor: dividerColor,
@@ -670,14 +675,14 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
                     icon: Icons.track_changes_rounded,
                     color: Color(0xFF007AFF),
                   ),
-                  title: const Text(
-                    'هدف رقمي قابل للقياس',
-                    style:
-                        TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5),
+                  title: Text(
+                    l10n.activityMeasurableTitle,
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w600, fontSize: 14.5),
                   ),
-                  subtitle: const Text(
-                    'مثال: 20 صفحة، 15 دقيقة',
-                    style: TextStyle(fontSize: 12),
+                  subtitle: Text(
+                    l10n.activityMeasurableSub,
+                    style: const TextStyle(fontSize: 12),
                   ),
                   value: _isMeasurable,
                   onChanged: (v) {
@@ -711,10 +716,10 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
                     icon: Icons.notifications_active_rounded,
                     color: Color(0xFFFF3B30),
                   ),
-                  title: const Text(
-                    'تذكير مخصص',
-                    style:
-                        TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5),
+                  title: Text(
+                    l10n.activityCustomReminderTitle,
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w600, fontSize: 14.5),
                   ),
                   subtitle: _notificationsEnabled
                       ? InkWell(
@@ -722,7 +727,7 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
                             final p = await showArabicTimePicker(
                               context,
                               initialTime: _reminderTime,
-                              title: 'وقت التذكير المخصص',
+                              title: l10n.activityCustomReminderTimeTitle,
                             );
                             if (p != null) setState(() => _reminderTime = p);
                           },
@@ -730,7 +735,9 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
                           child: Padding(
                             padding: const EdgeInsets.symmetric(vertical: 2),
                             child: Text(
-                              'الساعة ${formatArabicTime(_reminderTime)}  (تعديل)',
+                              l10n.activityCustomReminderValue(
+                                formatArabicTime(_reminderTime),
+                              ),
                               style: TextStyle(
                                 fontSize: 12,
                                 color: colorScheme.primary,
@@ -752,7 +759,7 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
                         final p = await showArabicTimePicker(
                           context,
                           initialTime: _reminderTime,
-                          title: 'وقت التذكير المخصص',
+                          title: l10n.activityCustomReminderTimeTitle,
                         );
                         if (p != null) setState(() => _reminderTime = p);
                       }
@@ -774,10 +781,10 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
                     icon: Icons.folder_rounded,
                     color: Color(0xFFFF9500),
                   ),
-                  title: const Text(
-                    'الربط بمشروع',
-                    style:
-                        TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5),
+                  title: Text(
+                    l10n.activityLinkProjectTitle,
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w600, fontSize: 14.5),
                   ),
                   subtitle: _projectController.text.isNotEmpty
                       ? Text(
@@ -825,10 +832,10 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
                     icon: Icons.palette_rounded,
                     color: previewColor,
                   ),
-                  title: const Text(
-                    'الأيقونة واللون',
-                    style:
-                        TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5),
+                  title: Text(
+                    l10n.activityAppearanceTitle,
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w600, fontSize: 14.5),
                   ),
                   trailing: Icon(
                     _showAppearanceFields
@@ -867,11 +874,12 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
   }
 
   Widget _buildRepetitionDetails(ThemeData theme) {
+    final l10n = AppLocalizations.of(context);
     if (_repetition == ActivityRepetition.open) {
       return Padding(
         padding: const EdgeInsets.only(top: 10),
         child: Text(
-          'مهمة مفتوحة — تبقى ظاهرة يومياً حتى تُتمّها دون ارتباط بيوم',
+          l10n.activityOpenRepeatDesc,
           textAlign: TextAlign.center,
           style: theme.textTheme.bodySmall?.copyWith(
             color: theme.colorScheme.primary.withValues(alpha: 0.85),
@@ -884,7 +892,9 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
       return Padding(
         padding: const EdgeInsets.only(top: 10),
         child: Text(
-          'سيظهر في: ${DateFormat('yyyy/MM/dd').format(ref.watch(selectedDateProvider))}',
+          l10n.activityOnceRepeatDate(
+            DateFormat('yyyy/MM/dd').format(ref.watch(selectedDateProvider)),
+          ),
           textAlign: TextAlign.center,
           style: theme.textTheme.bodySmall?.copyWith(
             color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
@@ -893,7 +903,15 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
       );
     }
     if (_repetition == ActivityRepetition.weekly) {
-      const days = ['إ', 'ث', 'أ', 'خ', 'ج', 'س', 'ح'];
+      final days = [
+        l10n.weekdayMonShort,
+        l10n.weekdayTueShort,
+        l10n.weekdayWedShort,
+        l10n.weekdayThuShort,
+        l10n.weekdayFriShort,
+        l10n.weekdaySatShort,
+        l10n.weekdaySunShort,
+      ];
       return Padding(
         padding: const EdgeInsets.only(top: 10),
         child: Row(
