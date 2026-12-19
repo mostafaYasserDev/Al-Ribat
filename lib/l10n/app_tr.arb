@@ -1605,5 +1605,9 @@
   "aboutFeatFocus": "Odaklanma oturumları, istatistikler ve akıllı raporlar",
   "aboutFeatAi": "RibatAI asistanı (cihaz içi çevrimdışı veya kendi API anahtarınızla bulut)",
   "aboutFeatReflections": "Günlük tefekkür notları ve ruh hali takibi",
-  "aboutFeatCustomize": "6 dil ve özel Arapça yazı tipleri (Thmanyah dahil)"
+  "aboutFeatCustomize": "6 dil ve özel Arapça yazı tipleri (Thmanyah dahil)",
+  "reflectionEditorWordCount": "{count} kelime",
+  "reflectionStarterPrompt1": "Bugün şükrettiğiniz bir nimet nedir?",
+  "reflectionStarterPrompt2": "Bugün dikkatinizi çeken bir ders veya düşünce",
+  "reflectionStarterPrompt3": "Şu an kalbinizdeki bir dua veya niyet"
 }

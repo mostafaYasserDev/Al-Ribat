@@ -1605,5 +1605,9 @@
   "aboutFeatFocus": "Sesi fokus, statistik, dan laporan pintar",
   "aboutFeatAi": "Asisten RibatAI (lokal offline atau cloud dengan kunci API Anda)",
   "aboutFeatReflections": "Refleksi harian dan pelacakan suasana hati",
-  "aboutFeatCustomize": "6 bahasa dan font Arab kustom (termasuk Thmanyah)"
+  "aboutFeatCustomize": "6 bahasa dan font Arab kustom (termasuk Thmanyah)",
+  "reflectionEditorWordCount": "{count} kata",
+  "reflectionStarterPrompt1": "Nikmat apa yang Anda syukuri hari ini?",
+  "reflectionStarterPrompt2": "Pelajaran atau gagasan yang berkesan hari ini",
+  "reflectionStarterPrompt3": "Doa atau niat di hati Anda saat ini"
 }

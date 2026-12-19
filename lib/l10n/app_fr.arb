@@ -1605,5 +1605,9 @@
   "aboutFeatFocus": "Sessions de concentration, statistiques et rapports intelligents",
   "aboutFeatAi": "Assistant RibatAI (local hors ligne ou cloud avec votre clé API)",
   "aboutFeatReflections": "Réflexions quotidiennes et suivi d'humeur",
-  "aboutFeatCustomize": "6 langues et polices arabes personnalisées (dont Thmanyah)"
+  "aboutFeatCustomize": "6 langues et polices arabes personnalisées (dont Thmanyah)",
+  "reflectionEditorWordCount": "{count} mots",
+  "reflectionStarterPrompt1": "Pour quel bienfait êtes-vous reconnaissant aujourd'hui ?",
+  "reflectionStarterPrompt2": "Une leçon ou une pensée marquante d'aujourd'hui",
+  "reflectionStarterPrompt3": "Une invocation ou une intention dans votre cœur"
 }

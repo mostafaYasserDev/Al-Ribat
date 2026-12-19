@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/core/theme/app_design_tokens.dart';
+import 'package:al_ribat/features/home/presentation/widgets/home_prayer_hero_card.dart';
 import 'package:al_ribat/core/theme/app_icons.dart';
 import 'package:al_ribat/core/theme/app_moods.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
@@ -13,13 +15,11 @@ import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../projects/data/project_metadata_service.dart';
 import '../../settings/presentation/widgets/settings_action_sheet.dart';
-import '../../settings/presentation/widgets/settings_ui_components.dart';
 import '../domain/reflection_entry.dart';
 import 'widgets/apple_morph_route.dart';
 import 'widgets/reflection_dialogs.dart';
-import 'widgets/reflection_picker_sheets.dart';
-
 import 'widgets/reflection_editor_widgets.dart';
+import 'widgets/reflection_picker_sheets.dart';
 
 class ReflectionEditorScreen extends ConsumerStatefulWidget {
   const ReflectionEditorScreen({super.key, this.entry, this.initialMood});
@@ -61,6 +61,7 @@ class _ReflectionEditorScreenState
   final _moreBtnKey = GlobalKey();
   final _moodBtnKey = GlobalKey();
   final _projectBtnKey = GlobalKey();
+  final _bodyFocusNode = FocusNode();
   ReflectionEntry? _savedEntry;
   Timer? _autoSaveTimer;
   late bool _isPinned;
@@ -111,7 +112,24 @@ class _ReflectionEditorScreenState
     _bodyController.removeListener(_onTextChanged);
     _titleController.dispose();
     _bodyController.dispose();
+    _bodyFocusNode.dispose();
     super.dispose();
+  }
+
+  int get _wordCount {
+    final text = _bodyController.text.trim();
+    if (text.isEmpty) return 0;
+    return text.split(RegExp(r'\s+')).length;
+  }
+
+  void _applyStarterPrompt(String prompt) {
+    HapticFeedback.selectionClick();
+    final updated = '$prompt\n';
+    _bodyController.value = TextEditingValue(
+      text: updated,
+      selection: TextSelection.collapsed(offset: updated.length),
+    );
+    _bodyFocusNode.requestFocus();
   }
 
   bool get _hasContent {
@@ -289,6 +307,7 @@ class _ReflectionEditorScreenState
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
     final l10n = AppLocalizations.of(context);
     final localeCode = Localizations.localeOf(context).languageCode;
     final colorScheme = theme.colorScheme;
@@ -303,13 +322,32 @@ class _ReflectionEditorScreenState
         .toList()
       ..sort();
 
-    final headerSubtitle = existing != null
+    final currentPhase = ref.watch(dayStateProvider).currentPrayerPhase;
+    final phaseVisual = prayerPhaseVisual(currentPhase);
+    final primaryMoodOpt =
+        _selectedMoods.isNotEmpty ? AppMoods.find(_selectedMoods.first) : null;
+    final ambientColor = primaryMoodOpt?.color ?? phaseVisual.color;
+
+    final contextLabel = existing != null
         ? [
             if (existing.prayerPhaseName != null)
               l10n.reflectionEditorPrayerPrefix(existing.prayerPhaseName!),
-            DateFormat('h:mm a · d MMM', localeCode).format(existing.createdAt),
+            DateFormat('EEE d MMM · h:mm a', localeCode)
+                .format(existing.createdAt),
           ].join(' · ')
-        : l10n.reflectionEditorNewAutosave;
+        : [
+            localizedPrayerName(l10n, currentPhase),
+            DateFormat('EEE d MMM', localeCode).format(DateTime.now()),
+          ].join(' · ');
+
+    final showStarterPrompts =
+        existing == null && _bodyController.text.trim().isEmpty;
+
+    final starterPrompts = [
+      l10n.reflectionStarterPrompt1,
+      l10n.reflectionStarterPrompt2,
+      l10n.reflectionStarterPrompt3,
+    ];
 
     return PopScope(
       canPop: false,
@@ -321,68 +359,50 @@ class _ReflectionEditorScreenState
         textDirection: Directionality.of(context),
         child: Scaffold(
           backgroundColor: bgColor,
+          extendBodyBehindAppBar: true,
           appBar: AppBar(
-            backgroundColor: bgColor,
+            backgroundColor: Colors.transparent,
             elevation: 0,
             scrolledUnderElevation: 0,
             titleSpacing: 0,
-            bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(0.6),
-              child: Divider(
-                height: 0.6,
-                thickness: 0.6,
-                color: colorScheme.outlineVariant.withValues(alpha: 0.35),
+            leading: Padding(
+              padding: const EdgeInsetsDirectional.only(start: 8),
+              child: IconButton(
+                icon: const Icon(Icons.arrow_back_rounded),
+                tooltip: l10n.reflectionEditorBackTooltip,
+                onPressed: _saveAndExit,
               ),
-            ),
-            leading: IconButton(
-              icon: const Icon(Icons.arrow_back_rounded),
-              tooltip: l10n.reflectionEditorBackTooltip,
-              onPressed: _saveAndExit,
-            ),
-            title: Text(
-              headerSubtitle,
-              style: theme.textTheme.labelMedium?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-                fontWeight: FontWeight.w600,
-              ),
-              overflow: TextOverflow.ellipsis,
             ),
             actions: [
               Padding(
-                padding: const EdgeInsetsDirectional.only(end: 4),
-                child: PressableScale(
-                  onTap: () {
-                    HapticFeedback.selectionClick();
-                    setState(() => _isPinned = !_isPinned);
-                    _persistNow();
-                  },
-                  child: Tooltip(
-                    message: _isPinned
-                        ? l10n.reflectionEntryUnpin
-                        : l10n.reflectionEditorPinTooltip,
-                    child: Material(
-                      color: _isPinned
-                          ? colorScheme.primary.withValues(alpha: 0.14)
-                          : colorScheme.onSurface.withValues(alpha: 0.06),
-                      borderRadius: BorderRadius.circular(11),
-                      clipBehavior: Clip.antiAlias,
-                      child: InkWell(
-                        onTap: () {
-                          HapticFeedback.selectionClick();
-                          setState(() => _isPinned = !_isPinned);
-                          _persistNow();
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.all(8),
-                          child: Icon(
-                            _isPinned
-                                ? Icons.push_pin_rounded
-                                : Icons.push_pin_outlined,
-                            size: 18,
-                            color: _isPinned
-                                ? colorScheme.primary
-                                : colorScheme.onSurfaceVariant,
-                          ),
+                padding: const EdgeInsetsDirectional.only(end: 6),
+                child: Tooltip(
+                  message: _isPinned
+                      ? l10n.reflectionEntryUnpin
+                      : l10n.reflectionEditorPinTooltip,
+                  child: Material(
+                    color: _isPinned
+                        ? colorScheme.primary.withValues(alpha: 0.14)
+                        : colorScheme.onSurface
+                            .withValues(alpha: isDark ? 0.08 : 0.05),
+                    borderRadius: BorderRadius.circular(12),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      onTap: () {
+                        HapticFeedback.selectionClick();
+                        setState(() => _isPinned = !_isPinned);
+                        _persistNow();
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.5),
+                        child: Icon(
+                          _isPinned
+                              ? Icons.push_pin_rounded
+                              : Icons.push_pin_outlined,
+                          size: 18,
+                          color: _isPinned
+                              ? colorScheme.primary
+                              : colorScheme.onSurfaceVariant,
                         ),
                       ),
                     ),
@@ -391,24 +411,22 @@ class _ReflectionEditorScreenState
               ),
               if (existing != null)
                 Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 4),
+                  padding: const EdgeInsetsDirectional.only(end: 6),
                   child: KeyedSubtree(
                     key: _moreBtnKey,
-                    child: PressableScale(
-                      onTap: () => _showMoreMenu(existing),
-                      child: Material(
-                        color: colorScheme.onSurface.withValues(alpha: 0.06),
-                        borderRadius: BorderRadius.circular(11),
-                        clipBehavior: Clip.antiAlias,
-                        child: InkWell(
-                          onTap: () => _showMoreMenu(existing),
-                          child: Padding(
-                            padding: const EdgeInsets.all(8),
-                            child: Icon(
-                              Icons.more_horiz_rounded,
-                              size: 18,
-                              color: colorScheme.onSurfaceVariant,
-                            ),
+                    child: Material(
+                      color: colorScheme.onSurface
+                          .withValues(alpha: isDark ? 0.08 : 0.05),
+                      borderRadius: BorderRadius.circular(12),
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: () => _showMoreMenu(existing),
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.5),
+                          child: Icon(
+                            Icons.more_horiz_rounded,
+                            size: 18,
+                            color: colorScheme.onSurfaceVariant,
                           ),
                         ),
                       ),
@@ -416,43 +434,50 @@ class _ReflectionEditorScreenState
                   ),
                 ),
               Padding(
-                padding: const EdgeInsetsDirectional.only(end: 12, start: 2),
-                child: PressableScale(
-                  enabled: !_isSaving,
-                  onTap: _saveAndExit,
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    curve: Curves.easeOutCubic,
-                    decoration: BoxDecoration(
-                      color: _hasChanges
-                          ? colorScheme.primary.withValues(alpha: 0.15)
-                          : colorScheme.onSurface.withValues(alpha: 0.06),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
+                padding: const EdgeInsetsDirectional.only(end: 14),
+                child: AnimatedContainer(
+                  duration: AppDesignTokens.fast,
+                  curve: AppDesignTokens.easeOut,
+                  decoration: BoxDecoration(
+                    color: _hasChanges
+                        ? colorScheme.primary
+                        : colorScheme.onSurface
+                            .withValues(alpha: isDark ? 0.09 : 0.06),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Material(
+                    color: Colors.transparent,
+                    borderRadius: BorderRadius.circular(12),
+                    clipBehavior: Clip.antiAlias,
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(12),
                       onTap: _isSaving ? null : _saveAndExit,
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 7,
+                          horizontal: 13,
+                          vertical: 7.5,
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             if (_isSaving)
-                              const SizedBox(
+                              SizedBox(
                                 width: 14,
                                 height: 14,
-                                child:
-                                    CircularProgressIndicator(strokeWidth: 2),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                    _hasChanges
+                                        ? Colors.white
+                                        : colorScheme.onSurfaceVariant,
+                                  ),
+                                ),
                               )
                             else
                               Icon(
                                 Icons.check_rounded,
                                 size: 16,
                                 color: _hasChanges
-                                    ? colorScheme.primary
+                                    ? Colors.white
                                     : colorScheme.onSurfaceVariant,
                               ),
                             const SizedBox(width: 4),
@@ -462,7 +487,7 @@ class _ReflectionEditorScreenState
                                 fontSize: 13,
                                 fontWeight: FontWeight.w800,
                                 color: _hasChanges
-                                    ? colorScheme.primary
+                                    ? Colors.white
                                     : colorScheme.onSurfaceVariant,
                               ),
                             ),
@@ -475,130 +500,285 @@ class _ReflectionEditorScreenState
               ),
             ],
           ),
-          body: Column(
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      TextField(
-                        controller: _titleController,
-                        style: theme.textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                        decoration: InputDecoration(
-                          hintText: l10n.reflectionEditorTitleHint,
-                          hintStyle: theme.textTheme.headlineSmall?.copyWith(
-                            color: colorScheme.onSurfaceVariant
-                                .withValues(alpha: 0.45),
-                            fontWeight: FontWeight.w500,
-                          ),
-                          border: InputBorder.none,
-                          enabledBorder: InputBorder.none,
-                          focusedBorder: InputBorder.none,
-                          filled: false,
-                          contentPadding: EdgeInsets.zero,
-                        ),
-                        textInputAction: TextInputAction.next,
-                        maxLines: 2,
-                      ),
-                      if (_selectedMoods.isNotEmpty ||
-                          _linkedContextTitle != null) ...[
-                        const SizedBox(height: 10),
-                        Wrap(
-                          spacing: 6,
-                          runSpacing: 6,
-                          children: [
-                            if (_linkedContextTitle != null)
-                              () {
-                                final ctxTitle = _linkedContextTitle!;
-                                IconData badgeIcon =
-                                    ctxTitle.startsWith('تركيز:')
-                                        ? Icons.timer_outlined
-                                        : Icons.folder_outlined;
-                                Color badgeColor = colorScheme.secondary;
-                                if (ctxTitle.startsWith('مشروع: ')) {
-                                  final pName =
-                                      ctxTitle.substring('مشروع: '.length);
-                                  final info =
-                                      ProjectGroupsService.getProjectInfo(
-                                          pName);
-                                  if (info?.iconName != null) {
-                                    badgeIcon =
-                                        AppIcons.getIconData(info!.iconName);
-                                  }
-                                  if (info?.colorHex != null) {
-                                    badgeColor =
-                                        AppIcons.parseColor(info!.colorHex) ??
-                                            colorScheme.secondary;
-                                  }
-                                }
-                                return ReflectionEditorBadge(
-                                  icon: badgeIcon,
-                                  label: ctxTitle,
-                                  color: badgeColor,
-                                  onRemove: () {
-                                    setState(() => _linkedContextTitle = null);
-                                    _persistNow();
-                                  },
-                                );
-                              }(),
-                            for (final mood in _selectedMoods)
-                              MoodDisplayChip(
-                                mood: mood,
-                                dense: true,
-                                onRemove: () {
-                                  HapticFeedback.selectionClick();
-                                  setState(() => _selectedMoods.remove(mood));
-                                  _persistNow();
-                                },
+          body: AnimatedContainer(
+            duration: AppDesignTokens.normal,
+            curve: AppDesignTokens.easeOut,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: const Alignment(0, -0.15),
+                colors: [
+                  ambientColor.withValues(alpha: isDark ? 0.16 : 0.09),
+                  bgColor,
+                ],
+              ),
+            ),
+            child: SafeArea(
+              bottom: false,
+              child: Column(
+                children: [
+                  Expanded(
+                    child: SingleChildScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      padding: const EdgeInsets.fromLTRB(22, 8, 22, 24),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 5,
                               ),
-                          ],
-                        ),
-                      ],
-                      const SizedBox(height: 12),
-                      TextField(
-                        controller: _bodyController,
-                        autofocus: existing == null,
-                        maxLines: null,
-                        minLines: 12,
-                        keyboardType: TextInputType.multiline,
-                        style: theme.textTheme.bodyLarge?.copyWith(
-                          height: 1.7,
-                          fontSize: 16,
-                        ),
-                        decoration: InputDecoration(
-                          hintText: l10n.reflectionEditorBodyHint,
-                          hintStyle: theme.textTheme.bodyLarge?.copyWith(
-                            color: colorScheme.onSurfaceVariant
-                                .withValues(alpha: 0.45),
+                              decoration: BoxDecoration(
+                                color: ambientColor.withValues(
+                                  alpha: isDark ? 0.18 : 0.10,
+                                ),
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    primaryMoodOpt?.icon ?? phaseVisual.icon,
+                                    size: 14,
+                                    color: ambientColor,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    contextLabel,
+                                    style: theme.textTheme.labelSmall?.copyWith(
+                                      color: ambientColor,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
-                          border: InputBorder.none,
-                          enabledBorder: InputBorder.none,
-                          focusedBorder: InputBorder.none,
-                          filled: false,
-                          contentPadding: EdgeInsets.zero,
-                        ),
+                          const SizedBox(height: 16),
+                          TextField(
+                            controller: _titleController,
+                            style: theme.textTheme.headlineSmall?.copyWith(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 22,
+                              letterSpacing: -0.2,
+                            ),
+                            decoration: InputDecoration(
+                              hintText: l10n.reflectionEditorTitleHint,
+                              hintStyle:
+                                  theme.textTheme.headlineSmall?.copyWith(
+                                fontSize: 22,
+                                color: colorScheme.onSurfaceVariant
+                                    .withValues(alpha: 0.36),
+                                fontWeight: FontWeight.w600,
+                              ),
+                              border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
+                              focusedBorder: InputBorder.none,
+                              filled: false,
+                              fillColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              focusColor: Colors.transparent,
+                              contentPadding: EdgeInsets.zero,
+                            ),
+                            textInputAction: TextInputAction.next,
+                            maxLines: 2,
+                          ),
+                          if (_selectedMoods.isNotEmpty ||
+                              _linkedContextTitle != null) ...[
+                            const SizedBox(height: 12),
+                            Wrap(
+                              spacing: 6,
+                              runSpacing: 6,
+                              children: [
+                                if (_linkedContextTitle != null)
+                                  () {
+                                    final ctxTitle = _linkedContextTitle!;
+                                    IconData badgeIcon =
+                                        ctxTitle.startsWith('تركيز:')
+                                            ? Icons.timer_outlined
+                                            : Icons.folder_outlined;
+                                    Color badgeColor = colorScheme.secondary;
+                                    if (ctxTitle.startsWith('مشروع: ')) {
+                                      final pName =
+                                          ctxTitle.substring('مشروع: '.length);
+                                      final info =
+                                          ProjectGroupsService.getProjectInfo(
+                                              pName);
+                                      if (info?.iconName != null) {
+                                        badgeIcon = AppIcons.getIconData(
+                                            info!.iconName);
+                                      }
+                                      if (info?.colorHex != null) {
+                                        badgeColor = AppIcons.parseColor(
+                                                info!.colorHex) ??
+                                            colorScheme.secondary;
+                                      }
+                                    }
+                                    return ReflectionEditorBadge(
+                                      icon: badgeIcon,
+                                      label: ctxTitle,
+                                      color: badgeColor,
+                                      onRemove: () {
+                                        setState(
+                                            () => _linkedContextTitle = null);
+                                        _persistNow();
+                                      },
+                                    );
+                                  }(),
+                                for (final mood in _selectedMoods)
+                                  MoodDisplayChip(
+                                    mood: mood,
+                                    dense: true,
+                                    onRemove: () {
+                                      HapticFeedback.selectionClick();
+                                      setState(
+                                          () => _selectedMoods.remove(mood));
+                                      _persistNow();
+                                    },
+                                  ),
+                              ],
+                            ),
+                          ],
+                          const SizedBox(height: 14),
+                          Divider(
+                            height: 0.7,
+                            thickness: 0.7,
+                            color: colorScheme.outlineVariant
+                                .withValues(alpha: 0.28),
+                          ),
+                          const SizedBox(height: 14),
+                          TextField(
+                            controller: _bodyController,
+                            focusNode: _bodyFocusNode,
+                            autofocus: existing == null,
+                            maxLines: null,
+                            minLines: 8,
+                            keyboardType: TextInputType.multiline,
+                            style: theme.textTheme.bodyLarge?.copyWith(
+                              height: 1.78,
+                              fontSize: 16.5,
+                            ),
+                            decoration: InputDecoration(
+                              hintText: l10n.reflectionEditorBodyHint,
+                              hintStyle: theme.textTheme.bodyLarge?.copyWith(
+                                fontSize: 16.5,
+                                color: colorScheme.onSurfaceVariant
+                                    .withValues(alpha: 0.38),
+                              ),
+                              border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
+                              focusedBorder: InputBorder.none,
+                              filled: false,
+                              fillColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              focusColor: Colors.transparent,
+                              contentPadding: EdgeInsets.zero,
+                            ),
+                          ),
+                          AnimatedSize(
+                            duration: AppDesignTokens.normal,
+                            curve: AppDesignTokens.easeOut,
+                            child: AnimatedOpacity(
+                              opacity: showStarterPrompts ? 1.0 : 0.0,
+                              duration: AppDesignTokens.fast,
+                              child: showStarterPrompts
+                                  ? Padding(
+                                      padding: const EdgeInsets.only(top: 12),
+                                      child: Wrap(
+                                        spacing: 8,
+                                        runSpacing: 8,
+                                        children: [
+                                          for (final prompt in starterPrompts)
+                                            Material(
+                                              color: ambientColor.withValues(
+                                                alpha: isDark ? 0.14 : 0.07,
+                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
+                                              clipBehavior: Clip.antiAlias,
+                                              child: InkWell(
+                                                onTap: () =>
+                                                    _applyStarterPrompt(prompt),
+                                                child: Container(
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                    horizontal: 12,
+                                                    vertical: 8,
+                                                  ),
+                                                  decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            14),
+                                                    border: Border.all(
+                                                      color: ambientColor
+                                                          .withValues(
+                                                        alpha: 0.18,
+                                                      ),
+                                                      width: AppDesignTokens
+                                                          .hairline,
+                                                    ),
+                                                  ),
+                                                  child: Row(
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    children: [
+                                                      Icon(
+                                                        Icons
+                                                            .auto_awesome_rounded,
+                                                        size: 13.5,
+                                                        color: ambientColor,
+                                                      ),
+                                                      const SizedBox(width: 6),
+                                                      Flexible(
+                                                        child: Text(
+                                                          prompt,
+                                                          style: TextStyle(
+                                                            fontSize: 12.5,
+                                                            fontWeight:
+                                                                FontWeight.w600,
+                                                            color: theme
+                                                                .colorScheme
+                                                                .onSurface
+                                                                .withValues(
+                                                              alpha: 0.78,
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                    )
+                                  : const SizedBox.shrink(),
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
-                ),
+                  ReflectionBottomComposeBar(
+                    moodBtnKey: _moodBtnKey,
+                    projectBtnKey: _projectBtnKey,
+                    moodCount: _selectedMoods.length,
+                    moodColor: primaryMoodOpt?.color,
+                    hasProject: _linkedContextTitle != null,
+                    showProjectAction: projectNames.isNotEmpty,
+                    hasChanges: _hasChanges,
+                    isSaving: _isSaving,
+                    wordCount: _wordCount,
+                    onPickMoods: _openMoodPicker,
+                    onPickProject: () => _openProjectPicker(projectNames),
+                  ),
+                ],
               ),
-              ReflectionBottomComposeBar(
-                moodBtnKey: _moodBtnKey,
-                projectBtnKey: _projectBtnKey,
-                moodCount: _selectedMoods.length,
-                hasProject: _linkedContextTitle != null,
-                showProjectAction: projectNames.isNotEmpty,
-                hasChanges: _hasChanges,
-                isSaving: _isSaving,
-                onPickMoods: _openMoodPicker,
-                onPickProject: () => _openProjectPicker(projectNames),
-              ),
-            ],
+            ),
           ),
         ),
       ),

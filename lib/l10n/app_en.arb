@@ -1605,5 +1605,9 @@
   "aboutFeatFocus": "Focus sessions, statistics, and smart reports",
   "aboutFeatAi": "RibatAI assistant (on-device offline or cloud with your API key)",
   "aboutFeatReflections": "Daily reflections and mood tracking",
-  "aboutFeatCustomize": "6 languages and custom Arabic fonts (including Thmanyah)"
+  "aboutFeatCustomize": "6 languages and custom Arabic fonts (including Thmanyah)",
+  "reflectionEditorWordCount": "{count} words",
+  "reflectionStarterPrompt1": "What blessing are you grateful for today?",
+  "reflectionStarterPrompt2": "A lesson or thought that stood out today",
+  "reflectionStarterPrompt3": "A du'a or intention in your heart right now"
 }

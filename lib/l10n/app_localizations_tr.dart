@@ -847,6 +847,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String get reflectionEditorSaved => 'Kaydedildi';
 
   @override
+  String reflectionEditorWordCount(int count) {
+    return '$count kelime';
+  }
+
+  @override
+  String get reflectionStarterPrompt1 => 'Bugün şükrettiğiniz bir nimet nedir?';
+
+  @override
+  String get reflectionStarterPrompt2 =>
+      'Bugün dikkatinizi çeken bir ders veya düşünce';
+
+  @override
+  String get reflectionStarterPrompt3 =>
+      'Şu an kalbinizdeki bir dua veya niyet';
+
+  @override
   String get reflectionHistoryViewModeTitle => 'Görünüm düzeni';
 
   @override

@@ -850,6 +850,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reflectionEditorSaved => 'Enregistré';
 
   @override
+  String reflectionEditorWordCount(int count) {
+    return '$count mots';
+  }
+
+  @override
+  String get reflectionStarterPrompt1 =>
+      'Pour quel bienfait êtes-vous reconnaissant aujourd\'hui ?';
+
+  @override
+  String get reflectionStarterPrompt2 =>
+      'Une leçon ou une pensée marquante d\'aujourd\'hui';
+
+  @override
+  String get reflectionStarterPrompt3 =>
+      'Une invocation ou une intention dans votre cœur';
+
+  @override
   String get reflectionHistoryViewModeTitle => 'Mode d\'affichage';
 
   @override

@@ -850,6 +850,22 @@ class AppLocalizationsId extends AppLocalizations {
   String get reflectionEditorSaved => 'Tersimpan';
 
   @override
+  String reflectionEditorWordCount(int count) {
+    return '$count kata';
+  }
+
+  @override
+  String get reflectionStarterPrompt1 =>
+      'Nikmat apa yang Anda syukuri hari ini?';
+
+  @override
+  String get reflectionStarterPrompt2 =>
+      'Pelajaran atau gagasan yang berkesan hari ini';
+
+  @override
+  String get reflectionStarterPrompt3 => 'Doa atau niat di hati Anda saat ini';
+
+  @override
   String get reflectionHistoryViewModeTitle => 'Tata letak tampilan';
 
   @override

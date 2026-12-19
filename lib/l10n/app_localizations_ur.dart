@@ -840,6 +840,22 @@ class AppLocalizationsUr extends AppLocalizations {
   String get reflectionEditorSaved => 'محفوظ';
 
   @override
+  String reflectionEditorWordCount(int count) {
+    return '$count الفاظ';
+  }
+
+  @override
+  String get reflectionStarterPrompt1 =>
+      'آج آپ اللہ کی کس نعمت پر شکر گزار ہیں؟';
+
+  @override
+  String get reflectionStarterPrompt2 => 'کوئی سبق یا خیال جو آج نمایاں رہا';
+
+  @override
+  String get reflectionStarterPrompt3 =>
+      'کوئی دعا یا نیت جو اس وقت آپ کے دل میں ہے';
+
+  @override
   String get reflectionHistoryViewModeTitle => 'اندازِ نمایش';
 
   @override

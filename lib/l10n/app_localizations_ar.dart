@@ -841,6 +841,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reflectionEditorSaved => 'محفوظ';
 
   @override
+  String reflectionEditorWordCount(int count) {
+    return '$count كلمة';
+  }
+
+  @override
+  String get reflectionStarterPrompt1 => 'ما الذي أنعم الله به عليك اليوم؟';
+
+  @override
+  String get reflectionStarterPrompt2 => 'درس أو فكرة توقفت عندها اليوم';
+
+  @override
+  String get reflectionStarterPrompt3 => 'دعاء أو نية في قلبك الآن';
+
+  @override
   String get reflectionHistoryViewModeTitle => 'طريقة عرض التأملات';
 
   @override

@@ -444,6 +444,17 @@
   "reflectionEditorSaving": "جاري الحفظ…",
   "reflectionEditorEditing": "تعديل…",
   "reflectionEditorSaved": "محفوظ",
+  "reflectionEditorWordCount": "{count} كلمة",
+  "@reflectionEditorWordCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reflectionStarterPrompt1": "ما الذي أنعم الله به عليك اليوم؟",
+  "reflectionStarterPrompt2": "درس أو فكرة توقفت عندها اليوم",
+  "reflectionStarterPrompt3": "دعاء أو نية في قلبك الآن",
   "reflectionHistoryViewModeTitle": "طريقة عرض التأملات",
   "reflectionHistorySearchHint": "ابحث في الخواطر، العناوين، المشاريع، أو الصلاة…",
   "reflectionHistorySearchCount": "نتائج البحث: {count}",

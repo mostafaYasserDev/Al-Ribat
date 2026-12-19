@@ -1605,5 +1605,9 @@
   "aboutFeatFocus": "توجہ کے سیشنز، اعداد و شمار اور سمارٹ رپورٹس",
   "aboutFeatAi": "RibatAI معاون (آف لائن مقامی یا آپ کی API کلید کے ساتھ کلاؤڈ)",
   "aboutFeatReflections": "روزانہ غور و فکر اور مزاج کی نگرانی",
-  "aboutFeatCustomize": "6 زبانیں اور حسب منشا عربی فونٹس (بشمول ثمانیہ)"
+  "aboutFeatCustomize": "6 زبانیں اور حسب منشا عربی فونٹس (بشمول ثمانیہ)",
+  "reflectionEditorWordCount": "{count} الفاظ",
+  "reflectionStarterPrompt1": "آج آپ اللہ کی کس نعمت پر شکر گزار ہیں؟",
+  "reflectionStarterPrompt2": "کوئی سبق یا خیال جو آج نمایاں رہا",
+  "reflectionStarterPrompt3": "کوئی دعا یا نیت جو اس وقت آپ کے دل میں ہے"
 }

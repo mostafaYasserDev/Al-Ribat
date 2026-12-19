@@ -1636,6 +1636,30 @@ abstract class AppLocalizations {
   /// **'محفوظ'**
   String get reflectionEditorSaved;
 
+  /// No description provided for @reflectionEditorWordCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} كلمة'**
+  String reflectionEditorWordCount(int count);
+
+  /// No description provided for @reflectionStarterPrompt1.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي أنعم الله به عليك اليوم؟'**
+  String get reflectionStarterPrompt1;
+
+  /// No description provided for @reflectionStarterPrompt2.
+  ///
+  /// In ar, this message translates to:
+  /// **'درس أو فكرة توقفت عندها اليوم'**
+  String get reflectionStarterPrompt2;
+
+  /// No description provided for @reflectionStarterPrompt3.
+  ///
+  /// In ar, this message translates to:
+  /// **'دعاء أو نية في قلبك الآن'**
+  String get reflectionStarterPrompt3;
+
   /// No description provided for @reflectionHistoryViewModeTitle.
   ///
   /// In ar, this message translates to:
