@@ -8650,6 +8650,102 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'ساعتان للطبيعة أو العائلة أو القراءة الورقية'**
   String get at176;
+
+  /// No description provided for @durPrayerNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخل وقت الصلاة'**
+  String get durPrayerNow;
+
+  /// No description provided for @durLessThanMin.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقل من دقيقة متبقية'**
+  String get durLessThanMin;
+
+  /// No description provided for @durRemainingShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'{time} متبقية'**
+  String durRemainingShort(String time);
+
+  /// No description provided for @durBetweenPrayers.
+  ///
+  /// In ar, this message translates to:
+  /// **'بين أذان {current} و{next}: {duration}'**
+  String durBetweenPrayers(String current, String next, String duration);
+
+  /// No description provided for @aiChatNewTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'محادثة جديدة'**
+  String get aiChatNewTitle;
+
+  /// No description provided for @aiChatPreviousTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'محادثة سابقة'**
+  String get aiChatPreviousTitle;
+
+  /// No description provided for @aiNeedLocalModelFirst.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى تنزيل واختيار نموذج محلي من الإعدادات أولاً لبدء المحادثة.'**
+  String get aiNeedLocalModelFirst;
+
+  /// No description provided for @aiNeedGroqKeyFirst.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى إكمال إعداد مفتاح Groq API أولاً لتتمكن من بدء المحادثة.'**
+  String get aiNeedGroqKeyFirst;
+
+  /// No description provided for @aiGenerationStopped.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إيقاف التوليد.'**
+  String get aiGenerationStopped;
+
+  /// No description provided for @aiEmptyReplyFallback.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يصل رد من المساعد. حاول صياغة طلبك مرة أخرى.'**
+  String get aiEmptyReplyFallback;
+
+  /// No description provided for @aiPreparedActionPrompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'جهّزت لك الإجراء التالي للموافقة:'**
+  String get aiPreparedActionPrompt;
+
+  /// No description provided for @aiToolAmbiguousActivity.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوجد أكثر من نشاط يطابق \"{title}\". حدد الاسم الكامل بدقة.'**
+  String aiToolAmbiguousActivity(String title);
+
+  /// No description provided for @aiToolActivityNotFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُعثر على نشاط باسم \"{title}\".'**
+  String aiToolActivityNotFound(String title);
+
+  /// No description provided for @aiSecureStorageError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الوصول إلى التخزين المشفر لحفظ مفتاح API بأمان. لم يُحفظ المفتاح كنص صريح.'**
+  String get aiSecureStorageError;
+
+  /// No description provided for @timeAmShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'ص'**
+  String get timeAmShort;
+
+  /// No description provided for @timePmShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'م'**
+  String get timePmShort;
 }
 
 class _AppLocalizationsDelegate

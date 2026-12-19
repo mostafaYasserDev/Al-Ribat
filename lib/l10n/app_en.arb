@@ -1423,5 +1423,21 @@
   "at173": "Declutter apps & notifications",
   "at174": "Mute noisy alerts & unfollow distractions",
   "at175": "Weekly offline retreat",
-  "at176": "2 hours for nature, family, or print reading"
+  "at176": "2 hours for nature, family, or print reading",
+  "durPrayerNow": "Prayer time is now",
+  "durLessThanMin": "Less than a minute left",
+  "durRemainingShort": "{time} left",
+  "durBetweenPrayers": "Between {current} & {next}: {duration}",
+  "aiChatNewTitle": "New chat",
+  "aiChatPreviousTitle": "Previous chat",
+  "aiNeedLocalModelFirst": "Please download and select a local model in Settings first.",
+  "aiNeedGroqKeyFirst": "Please add your Groq API key in Settings first to start chatting.",
+  "aiGenerationStopped": "Generation stopped.",
+  "aiEmptyReplyFallback": "No response received. Please try rephrasing your request.",
+  "aiPreparedActionPrompt": "I prepared the following action for your approval:",
+  "aiToolAmbiguousActivity": "More than one activity matches \"{title}\". Please specify the exact name.",
+  "aiToolActivityNotFound": "No activity found named \"{title}\".",
+  "aiSecureStorageError": "Couldn't access encrypted storage to save your API key safely. Nothing was saved in plaintext.",
+  "timeAmShort": "AM",
+  "timePmShort": "PM"
 }

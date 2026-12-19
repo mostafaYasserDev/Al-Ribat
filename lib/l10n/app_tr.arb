@@ -1423,5 +1423,21 @@
   "at173": "Bildirimleri ve uygulamaları temizle",
   "at174": "Dikkat dağıtan bildirimleri kapat",
   "at175": "Haftalık internetsiz mola",
-  "at176": "Doğa, aile veya kitap için 2 saat"
+  "at176": "Doğa, aile veya kitap için 2 saat",
+  "durPrayerNow": "Namaz vakti girdi",
+  "durLessThanMin": "1 dakikadan az kaldı",
+  "durRemainingShort": "{time} kaldı",
+  "durBetweenPrayers": "{current} ile {next} arası: {duration}",
+  "aiChatNewTitle": "Yeni sohbet",
+  "aiChatPreviousTitle": "Önceki sohbet",
+  "aiNeedLocalModelFirst": "Sohbete başlamak için önce Ayarlar'dan yerel bir model indirip seç.",
+  "aiNeedGroqKeyFirst": "Sohbete başlamak için önce Groq API anahtarını ekle.",
+  "aiGenerationStopped": "Yanıt durduruldu.",
+  "aiEmptyReplyFallback": "Yanıt alınamadı. İsteğini yeniden ifade etmeyi dene.",
+  "aiPreparedActionPrompt": "Onayın için şu işlemi hazırladım:",
+  "aiToolAmbiguousActivity": "\"{title}\" ile eşleşen birden fazla etkinlik var. Tam adını yaz.",
+  "aiToolActivityNotFound": "\"{title}\" adlı etkinlik bulunamadı.",
+  "aiSecureStorageError": "API anahtarını güvenle kaydetmek için şifreli depolamaya erişilemedi. Düz metin olarak kaydedilmedi.",
+  "timeAmShort": "ÖÖ",
+  "timePmShort": "ÖS"
 }

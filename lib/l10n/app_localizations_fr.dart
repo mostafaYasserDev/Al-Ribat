@@ -4803,4 +4803,65 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get at176 => '2h pour la nature, la famille ou la lecture';
+
+  @override
+  String get durPrayerNow => 'L\'heure de prière a commencé';
+
+  @override
+  String get durLessThanMin => 'Moins d\'une minute restante';
+
+  @override
+  String durRemainingShort(String time) {
+    return '$time restantes';
+  }
+
+  @override
+  String durBetweenPrayers(String current, String next, String duration) {
+    return 'Entre $current et $next : $duration';
+  }
+
+  @override
+  String get aiChatNewTitle => 'Nouvelle conversation';
+
+  @override
+  String get aiChatPreviousTitle => 'Conversation précédente';
+
+  @override
+  String get aiNeedLocalModelFirst =>
+      'Télécharge et choisis d\'abord un modèle local dans les Réglages.';
+
+  @override
+  String get aiNeedGroqKeyFirst =>
+      'Ajoute d\'abord ta clé API Groq dans les Réglages.';
+
+  @override
+  String get aiGenerationStopped => 'Génération arrêtée.';
+
+  @override
+  String get aiEmptyReplyFallback =>
+      'Aucune réponse reçue. Essaie de reformuler ta demande.';
+
+  @override
+  String get aiPreparedActionPrompt =>
+      'J\'ai préparé l\'action suivante pour ton accord :';
+
+  @override
+  String aiToolAmbiguousActivity(String title) {
+    return 'Plusieurs activités correspondent à \"$title\". Précise le nom exact.';
+  }
+
+  @override
+  String aiToolActivityNotFound(String title) {
+    return 'Aucune activité nommée \"$title\".';
+  }
+
+  @override
+  String get aiSecureStorageError =>
+      'Impossible d\'accéder au stockage chiffré. La clé n\'a pas été enregistrée en clair.';
+
+  @override
+  String get timeAmShort => 'AM';
+
+  @override
+  String get timePmShort => 'PM';
 }

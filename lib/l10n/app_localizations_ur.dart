@@ -4761,4 +4761,65 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get at176 => 'فطرت، خاندان یا کتاب پڑھنے کے لیے دو گھنٹے';
+
+  @override
+  String get durPrayerNow => 'نماز کا وقت شروع ہو گیا';
+
+  @override
+  String get durLessThanMin => 'ایک منٹ سے کم باقی';
+
+  @override
+  String durRemainingShort(String time) {
+    return '$time باقی';
+  }
+
+  @override
+  String durBetweenPrayers(String current, String next, String duration) {
+    return '$current اور $next کے درمیان: $duration';
+  }
+
+  @override
+  String get aiChatNewTitle => 'نئی گفتگو';
+
+  @override
+  String get aiChatPreviousTitle => 'سابقہ گفتگو';
+
+  @override
+  String get aiNeedLocalModelFirst =>
+      'گفتگو شروع کرنے کے لیے پہلے ترتیبات سے مقامی ماڈل ڈاؤن لوڈ اور منتخب کریں۔';
+
+  @override
+  String get aiNeedGroqKeyFirst =>
+      'گفتگو شروع کرنے کے لیے پہلے ترتیبات میں Groq API کلید درج کریں۔';
+
+  @override
+  String get aiGenerationStopped => 'جواب کی تخلیق روک دی گئی۔';
+
+  @override
+  String get aiEmptyReplyFallback =>
+      'کوئی جواب موصول نہیں ہوا۔ براہِ کرم اپنا سوال دوبارہ لکھیں۔';
+
+  @override
+  String get aiPreparedActionPrompt =>
+      'میں نے آپ کی منظوری کے لیے یہ عمل تیار کیا ہے:';
+
+  @override
+  String aiToolAmbiguousActivity(String title) {
+    return '\"$title\" سے ملتی جلتی ایک سے زیادہ سرگرمیاں ہیں۔ مکمل نام بتائیں۔';
+  }
+
+  @override
+  String aiToolActivityNotFound(String title) {
+    return '\"$title\" کے نام سے کوئی سرگرمی نہیں ملی۔';
+  }
+
+  @override
+  String get aiSecureStorageError =>
+      'API کلید محفوظ طریقے سے رکھنے کے لیے انکرپٹڈ اسٹوریج تک رسائی نہیں ہو سکی۔ کلید سادہ متن میں محفوظ نہیں کی گئی۔';
+
+  @override
+  String get timeAmShort => 'ص';
+
+  @override
+  String get timePmShort => 'ش';
 }

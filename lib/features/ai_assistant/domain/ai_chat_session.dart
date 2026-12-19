@@ -1,3 +1,4 @@
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'ai_message.dart';
 
 class AiChatSession {
@@ -37,7 +38,7 @@ class AiChatSession {
     final rawMsgs = json['messages'] as List<dynamic>? ?? const [];
     return AiChatSession(
       id: json['id'] as String? ?? 'default',
-      title: json['title'] as String? ?? 'محادثة جديدة',
+      title: json['title'] as String? ?? ActiveL10n.current.aiChatNewTitle,
       updatedAt: DateTime.tryParse(json['updatedAt'] as String? ?? '') ??
           DateTime.now(),
       messages: rawMsgs

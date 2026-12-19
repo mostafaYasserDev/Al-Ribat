@@ -1,3 +1,4 @@
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -329,7 +330,7 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
     final id = 's_${DateTime.now().microsecondsSinceEpoch}';
     final session = AiChatSession(
       id: id,
-      title: 'محادثة جديدة',
+      title: ActiveL10n.current.aiChatNewTitle,
       updatedAt: DateTime.now(),
     );
     final next = [session, ...ref.read(aiSessionsProvider)];
@@ -359,7 +360,7 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
       activeId = 's_${DateTime.now().microsecondsSinceEpoch}';
       final firstUser =
           messages.where((m) => m.role == AiRole.user).firstOrNull?.content ??
-              'محادثة جديدة';
+              ActiveL10n.current.aiChatNewTitle;
       final title =
           firstUser.length > 34 ? '${firstUser.substring(0, 34)}…' : firstUser;
       sessions = [
@@ -380,7 +381,9 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
         for (final s in sessions)
           if (s.id == activeId)
             s.copyWith(
-              title: (s.title == 'محادثة جديدة' && firstUser != null)
+              title: ((s.title == 'محادثة جديدة' ||
+                          s.title == ActiveL10n.current.aiChatNewTitle) &&
+                      firstUser != null)
                   ? (firstUser.length > 34
                       ? '${firstUser.substring(0, 34)}…'
                       : firstUser)
@@ -473,8 +476,8 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
     if (!config.isConfigured) {
       await _appendSystemNotice(
         config.type == AiProviderType.localLlm
-            ? 'يرجى تنزيل واختيار نموذج محلي من الإعدادات أولاً لبدء المحادثة.'
-            : 'يرجى إكمال إعداد مفتاح Groq API أولاً لتتمكن من بدء المحادثة.',
+            ? ActiveL10n.current.aiNeedLocalModelFirst
+            : ActiveL10n.current.aiNeedGroqKeyFirst,
       );
       return;
     }
@@ -532,10 +535,10 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
       );
       final finalContent = parsed.cleanText.isEmpty && parsed.actions.isEmpty
           ? (_cancelRequested
-              ? 'تم إيقاف التوليد.'
-              : 'لم يصل رد من المساعد. حاول صياغة طلبك مرة أخرى.')
+              ? ActiveL10n.current.aiGenerationStopped
+              : ActiveL10n.current.aiEmptyReplyFallback)
           : (parsed.cleanText.isEmpty
-              ? 'جهّزت لك الإجراء التالي للموافقة:'
+              ? ActiveL10n.current.aiPreparedActionPrompt
               : parsed.cleanText);
       final finalMsg = placeholder.copyWith(
         content: finalContent,

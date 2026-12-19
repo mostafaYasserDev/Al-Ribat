@@ -1,3 +1,4 @@
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../application/providers.dart';
@@ -119,12 +120,13 @@ class AiToolExecutor {
       if (fuzzy.length == 1) return fuzzy.first;
       if (fuzzy.length > 1) {
         throw ValidationFailure(
-          'يوجد أكثر من نشاط يطابق "${title.trim()}". حدد الاسم الكامل بدقة.',
+          ActiveL10n.current.aiToolAmbiguousActivity(title.trim()),
         );
       }
     }
 
-    throw ValidationFailure('لم يُعثر على نشاط باسم "${title.trim()}".');
+    throw ValidationFailure(
+        ActiveL10n.current.aiToolActivityNotFound(title.trim()));
   }
 
   ActivityRepetition _parseRepetition(String value) => switch (value) {

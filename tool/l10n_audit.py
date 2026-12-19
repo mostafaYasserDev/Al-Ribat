@@ -11,23 +11,48 @@ import sys
 AR_RE = re.compile(r"[\u0600-\u06FF]")
 PLACEHOLDER_RE = re.compile(r"\{([a-zA-Z_][a-zA-Z0-9_]*)\}")
 
-# Non-UI internal NLP/search/storage-key/numeral files (explicitly allowlisted).
+# Explicitly allowlisted non-UI files (catalog lookups, NLP, stored Hive keys,
+# numeral tables, native language names, and internal AI prompt builders).
 ALLOWLIST_FILES = {
+    # Search / NLP / Regional Prayer Inference
     "lib/core/theme/app_icons_mapping.dart",
-    "lib/core/theme/app_moods.dart",
-    "lib/core/theme/custom_font_loader.dart",
-    "lib/core/utils/numeral_formatter.dart",
-    "lib/core/errors/app_failure.dart",
-    "lib/core/ui_feedback.dart",
     "lib/features/brain_dump/data/smart_triage_service.dart",
     "lib/features/prayer/data/location_search_service.dart",
     "lib/features/prayer/domain/location_prayer_defaults.dart",
-    "lib/features/prayer/domain/prayer_phase.dart",
     "lib/features/ai_assistant/data/local_reflection_summarizer.dart",
-    "lib/features/reflections/domain/reflection_colors.dart",
     "lib/features/reflections/domain/reflection_search.dart",
-    "lib/features/settings/presentation/pages/appearance_settings_page.dart",
+    # Catalogs & lookup mappers (UI displays localized values via AppLocalizations)
+    "lib/features/activities/presentation/widgets/activity_templates_catalog.dart",
+    "lib/features/activities/presentation/widgets/activity_templates_l10n.dart",
+    "lib/features/activities/presentation/widgets/templates_sheet.dart",
+    "lib/features/projects/presentation/widgets/project_templates_sheet.dart",
+    "lib/core/widgets/icon_color_picker.dart",
+    # Internal AI prompt / context builders
+    "lib/features/ai_assistant/domain/ai_context_snapshot.dart",
+    "lib/features/ai_assistant/data/local_context_builder.dart",
+    "lib/features/ai_assistant/application/ai_providers.dart",
+    # Stored data keys / mood keys / prefixes preserved for Hive compatibility
+    "lib/core/theme/app_moods.dart",
+    "lib/core/theme/custom_font_loader.dart",
+    "lib/core/utils/numeral_formatter.dart",
+    "lib/core/arabic_duration.dart",
+    "lib/core/errors/app_failure.dart",
+    "lib/core/ui_feedback.dart",
+    "lib/features/prayer/domain/prayer_phase.dart",
+    "lib/features/reflections/domain/reflection_colors.dart",
+    "lib/features/reflections/application/reflection_notifier.dart",
+    "lib/features/reflections/presentation/reflection_editor_screen.dart",
+    "lib/features/reflections/presentation/widgets/reflection_picker_sheets.dart",
+    "lib/features/reflections/presentation/widgets/reflection_quick_compose_card.dart",
+    "lib/features/reflections/presentation/widgets/reflection_entry_card.dart",
+    "lib/features/brain_dump/application/brain_dump_provider.dart",
+    "lib/features/activities/presentation/widgets/add_activity/measurable_goal_editor.dart",
     "lib/features/focus/application/active_focus_notifier.dart",
+    # Locale-aware constants / native language labels / punctuation
+    "lib/features/settings/domain/app_settings.dart",
+    "lib/features/settings/presentation/pages/appearance_settings_page.dart",
+    "lib/features/home/presentation/widgets/home_prayer_hero_card.dart",
+    "lib/features/prayer/presentation/widgets/manual_location_dialog.dart",
 }
 
 

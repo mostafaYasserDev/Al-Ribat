@@ -1423,5 +1423,21 @@
   "at173": "اطلاعات اور ایپس کی صفائی",
   "at174": "خلال ڈالنے والی اطلاعات بند کریں",
   "at175": "ہفتہ وار آف لائن وقفہ",
-  "at176": "فطرت، خاندان یا کتاب پڑھنے کے لیے دو گھنٹے"
+  "at176": "فطرت، خاندان یا کتاب پڑھنے کے لیے دو گھنٹے",
+  "durPrayerNow": "نماز کا وقت شروع ہو گیا",
+  "durLessThanMin": "ایک منٹ سے کم باقی",
+  "durRemainingShort": "{time} باقی",
+  "durBetweenPrayers": "{current} اور {next} کے درمیان: {duration}",
+  "aiChatNewTitle": "نئی گفتگو",
+  "aiChatPreviousTitle": "سابقہ گفتگو",
+  "aiNeedLocalModelFirst": "گفتگو شروع کرنے کے لیے پہلے ترتیبات سے مقامی ماڈل ڈاؤن لوڈ اور منتخب کریں۔",
+  "aiNeedGroqKeyFirst": "گفتگو شروع کرنے کے لیے پہلے ترتیبات میں Groq API کلید درج کریں۔",
+  "aiGenerationStopped": "جواب کی تخلیق روک دی گئی۔",
+  "aiEmptyReplyFallback": "کوئی جواب موصول نہیں ہوا۔ براہِ کرم اپنا سوال دوبارہ لکھیں۔",
+  "aiPreparedActionPrompt": "میں نے آپ کی منظوری کے لیے یہ عمل تیار کیا ہے:",
+  "aiToolAmbiguousActivity": "\"{title}\" سے ملتی جلتی ایک سے زیادہ سرگرمیاں ہیں۔ مکمل نام بتائیں۔",
+  "aiToolActivityNotFound": "\"{title}\" کے نام سے کوئی سرگرمی نہیں ملی۔",
+  "aiSecureStorageError": "API کلید محفوظ طریقے سے رکھنے کے لیے انکرپٹڈ اسٹوریج تک رسائی نہیں ہو سکی۔ کلید سادہ متن میں محفوظ نہیں کی گئی۔",
+  "timeAmShort": "ص",
+  "timePmShort": "ش"
 }

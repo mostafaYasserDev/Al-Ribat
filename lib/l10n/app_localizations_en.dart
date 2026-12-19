@@ -4773,4 +4773,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get at176 => '2 hours for nature, family, or print reading';
+
+  @override
+  String get durPrayerNow => 'Prayer time is now';
+
+  @override
+  String get durLessThanMin => 'Less than a minute left';
+
+  @override
+  String durRemainingShort(String time) {
+    return '$time left';
+  }
+
+  @override
+  String durBetweenPrayers(String current, String next, String duration) {
+    return 'Between $current & $next: $duration';
+  }
+
+  @override
+  String get aiChatNewTitle => 'New chat';
+
+  @override
+  String get aiChatPreviousTitle => 'Previous chat';
+
+  @override
+  String get aiNeedLocalModelFirst =>
+      'Please download and select a local model in Settings first.';
+
+  @override
+  String get aiNeedGroqKeyFirst =>
+      'Please add your Groq API key in Settings first to start chatting.';
+
+  @override
+  String get aiGenerationStopped => 'Generation stopped.';
+
+  @override
+  String get aiEmptyReplyFallback =>
+      'No response received. Please try rephrasing your request.';
+
+  @override
+  String get aiPreparedActionPrompt =>
+      'I prepared the following action for your approval:';
+
+  @override
+  String aiToolAmbiguousActivity(String title) {
+    return 'More than one activity matches \"$title\". Please specify the exact name.';
+  }
+
+  @override
+  String aiToolActivityNotFound(String title) {
+    return 'No activity found named \"$title\".';
+  }
+
+  @override
+  String get aiSecureStorageError =>
+      'Couldn\'t access encrypted storage to save your API key safely. Nothing was saved in plaintext.';
+
+  @override
+  String get timeAmShort => 'AM';
+
+  @override
+  String get timePmShort => 'PM';
 }

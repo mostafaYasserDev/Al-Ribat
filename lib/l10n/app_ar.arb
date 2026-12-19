@@ -2160,5 +2160,55 @@
   "at173": "تنظيف الإشعارات والتطبيقات",
   "at174": "إلغاء الإشعارات المشتتة ومتابعة الحسابات المفيدة فقط",
   "at175": "خلوة أسبوعية بلا إنترنت",
-  "at176": "ساعتان للطبيعة أو العائلة أو القراءة الورقية"
+  "at176": "ساعتان للطبيعة أو العائلة أو القراءة الورقية",
+  "@durRemainingShort": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@durBetweenPrayers": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "@aiToolAmbiguousActivity": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@aiToolActivityNotFound": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "durPrayerNow": "دخل وقت الصلاة",
+  "durLessThanMin": "أقل من دقيقة متبقية",
+  "durRemainingShort": "{time} متبقية",
+  "durBetweenPrayers": "بين أذان {current} و{next}: {duration}",
+  "aiChatNewTitle": "محادثة جديدة",
+  "aiChatPreviousTitle": "محادثة سابقة",
+  "aiNeedLocalModelFirst": "يرجى تنزيل واختيار نموذج محلي من الإعدادات أولاً لبدء المحادثة.",
+  "aiNeedGroqKeyFirst": "يرجى إكمال إعداد مفتاح Groq API أولاً لتتمكن من بدء المحادثة.",
+  "aiGenerationStopped": "تم إيقاف التوليد.",
+  "aiEmptyReplyFallback": "لم يصل رد من المساعد. حاول صياغة طلبك مرة أخرى.",
+  "aiPreparedActionPrompt": "جهّزت لك الإجراء التالي للموافقة:",
+  "aiToolAmbiguousActivity": "يوجد أكثر من نشاط يطابق \"{title}\". حدد الاسم الكامل بدقة.",
+  "aiToolActivityNotFound": "لم يُعثر على نشاط باسم \"{title}\".",
+  "aiSecureStorageError": "تعذّر الوصول إلى التخزين المشفر لحفظ مفتاح API بأمان. لم يُحفظ المفتاح كنص صريح.",
+  "timeAmShort": "ص",
+  "timePmShort": "م"
 }

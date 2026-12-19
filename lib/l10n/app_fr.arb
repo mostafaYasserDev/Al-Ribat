@@ -1423,5 +1423,21 @@
   "at173": "Nettoyer les notifications",
   "at174": "Couper les alertes distrayantes",
   "at175": "Pause hors ligne hebdomadaire",
-  "at176": "2h pour la nature, la famille ou la lecture"
+  "at176": "2h pour la nature, la famille ou la lecture",
+  "durPrayerNow": "L'heure de prière a commencé",
+  "durLessThanMin": "Moins d'une minute restante",
+  "durRemainingShort": "{time} restantes",
+  "durBetweenPrayers": "Entre {current} et {next} : {duration}",
+  "aiChatNewTitle": "Nouvelle conversation",
+  "aiChatPreviousTitle": "Conversation précédente",
+  "aiNeedLocalModelFirst": "Télécharge et choisis d'abord un modèle local dans les Réglages.",
+  "aiNeedGroqKeyFirst": "Ajoute d'abord ta clé API Groq dans les Réglages.",
+  "aiGenerationStopped": "Génération arrêtée.",
+  "aiEmptyReplyFallback": "Aucune réponse reçue. Essaie de reformuler ta demande.",
+  "aiPreparedActionPrompt": "J'ai préparé l'action suivante pour ton accord :",
+  "aiToolAmbiguousActivity": "Plusieurs activités correspondent à \"{title}\". Précise le nom exact.",
+  "aiToolActivityNotFound": "Aucune activité nommée \"{title}\".",
+  "aiSecureStorageError": "Impossible d'accéder au stockage chiffré. La clé n'a pas été enregistrée en clair.",
+  "timeAmShort": "AM",
+  "timePmShort": "PM"
 }

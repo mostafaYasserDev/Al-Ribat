@@ -1,4 +1,5 @@
 import 'package:al_ribat/l10n/app_localizations.dart';
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -8,8 +9,10 @@ String formatArabicTime(TimeOfDay time, {bool showPeriodWord = false}) {
   final isPm = time.hour >= 12;
   final hour12 = time.hourOfPeriod == 0 ? 12 : time.hourOfPeriod;
   final minStr = time.minute.toString().padLeft(2, '0');
-  final period =
-      showPeriodWord ? (isPm ? 'مساءً' : 'صباحاً') : (isPm ? 'م' : 'ص');
+  final l10n = ActiveL10n.current;
+  final period = showPeriodWord
+      ? (isPm ? l10n.timePmFull : l10n.timeAmFull)
+      : (isPm ? l10n.timePmShort : l10n.timeAmShort);
   return '$hour12:$minStr $period';
 }
 

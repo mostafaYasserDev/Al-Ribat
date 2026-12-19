@@ -4791,4 +4791,65 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get at176 => 'Dua jam untuk alam, keluarga, atau membaca buku cetak';
+
+  @override
+  String get durPrayerNow => 'Waktu salat telah tiba';
+
+  @override
+  String get durLessThanMin => 'Kurang dari 1 menit lagi';
+
+  @override
+  String durRemainingShort(String time) {
+    return '$time lagi';
+  }
+
+  @override
+  String durBetweenPrayers(String current, String next, String duration) {
+    return 'Antara $current & $next: $duration';
+  }
+
+  @override
+  String get aiChatNewTitle => 'Obrolan baru';
+
+  @override
+  String get aiChatPreviousTitle => 'Obrolan sebelumnya';
+
+  @override
+  String get aiNeedLocalModelFirst =>
+      'Unduh dan pilih model lokal di Pengaturan terlebih dahulu.';
+
+  @override
+  String get aiNeedGroqKeyFirst =>
+      'Lengkapi kunci API Groq di Pengaturan terlebih dahulu.';
+
+  @override
+  String get aiGenerationStopped => 'Pembuatan jawaban dihentikan.';
+
+  @override
+  String get aiEmptyReplyFallback =>
+      'Tidak ada respons. Coba ulangi pertanyaanmu.';
+
+  @override
+  String get aiPreparedActionPrompt =>
+      'Saya siapkan tindakan berikut untuk persetujuanmu:';
+
+  @override
+  String aiToolAmbiguousActivity(String title) {
+    return 'Lebih dari satu aktivitas cocok dengan \"$title\". Sebutkan nama lengkapnya.';
+  }
+
+  @override
+  String aiToolActivityNotFound(String title) {
+    return 'Aktivitas \"$title\" tidak ditemukan.';
+  }
+
+  @override
+  String get aiSecureStorageError =>
+      'Gagal mengakses penyimpanan terenkripsi untuk menyimpan kunci API. Kunci tidak disimpan sebagai teks biasa.';
+
+  @override
+  String get timeAmShort => 'AM';
+
+  @override
+  String get timePmShort => 'PM';
 }

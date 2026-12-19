@@ -90,6 +90,11 @@ const List<String> _zeroHardcodedArabicFiles = [
   'lib/features/ai_assistant/data/model_download_manager.dart',
   'lib/features/focus/domain/focus_time_formatter.dart',
   'lib/features/focus/domain/active_focus_state.dart',
+  'lib/core/widgets/arabic_time_picker.dart',
+  'lib/features/ai_assistant/application/ai_tool_executor.dart',
+  'lib/features/ai_assistant/domain/ai_chat_session.dart',
+  'lib/features/ai_assistant/data/ai_settings_hive_repo.dart',
+  'lib/features/ai_assistant/data/ai_conversation_hive_repo.dart',
 ];
 
 void main() {

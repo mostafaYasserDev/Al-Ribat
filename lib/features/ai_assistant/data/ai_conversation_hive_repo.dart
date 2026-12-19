@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:al_ribat/core/errors/error_reporter.dart';
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import '../domain/ai_chat_session.dart';
@@ -82,7 +83,7 @@ class AiConversationHiveRepo {
     if (legacy.isNotEmpty) {
       final firstUser =
           legacy.where((m) => m.role == AiRole.user).firstOrNull?.content ??
-              'محادثة سابقة';
+              ActiveL10n.current.aiChatPreviousTitle;
       final title =
           firstUser.length > 34 ? '${firstUser.substring(0, 34)}…' : firstUser;
       return [

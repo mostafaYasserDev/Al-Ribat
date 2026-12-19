@@ -4775,4 +4775,64 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get at176 => 'Doğa, aile veya kitap için 2 saat';
+
+  @override
+  String get durPrayerNow => 'Namaz vakti girdi';
+
+  @override
+  String get durLessThanMin => '1 dakikadan az kaldı';
+
+  @override
+  String durRemainingShort(String time) {
+    return '$time kaldı';
+  }
+
+  @override
+  String durBetweenPrayers(String current, String next, String duration) {
+    return '$current ile $next arası: $duration';
+  }
+
+  @override
+  String get aiChatNewTitle => 'Yeni sohbet';
+
+  @override
+  String get aiChatPreviousTitle => 'Önceki sohbet';
+
+  @override
+  String get aiNeedLocalModelFirst =>
+      'Sohbete başlamak için önce Ayarlar\'dan yerel bir model indirip seç.';
+
+  @override
+  String get aiNeedGroqKeyFirst =>
+      'Sohbete başlamak için önce Groq API anahtarını ekle.';
+
+  @override
+  String get aiGenerationStopped => 'Yanıt durduruldu.';
+
+  @override
+  String get aiEmptyReplyFallback =>
+      'Yanıt alınamadı. İsteğini yeniden ifade etmeyi dene.';
+
+  @override
+  String get aiPreparedActionPrompt => 'Onayın için şu işlemi hazırladım:';
+
+  @override
+  String aiToolAmbiguousActivity(String title) {
+    return '\"$title\" ile eşleşen birden fazla etkinlik var. Tam adını yaz.';
+  }
+
+  @override
+  String aiToolActivityNotFound(String title) {
+    return '\"$title\" adlı etkinlik bulunamadı.';
+  }
+
+  @override
+  String get aiSecureStorageError =>
+      'API anahtarını güvenle kaydetmek için şifreli depolamaya erişilemedi. Düz metin olarak kaydedilmedi.';
+
+  @override
+  String get timeAmShort => 'ÖÖ';
+
+  @override
+  String get timePmShort => 'ÖS';
 }

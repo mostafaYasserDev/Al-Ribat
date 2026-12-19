@@ -1423,5 +1423,21 @@
   "at173": "Rapikan notifikasi & aplikasi",
   "at174": "Matikan notifikasi pengganggu & sisakan yang bermanfaat",
   "at175": "Rehat offline mingguan",
-  "at176": "Dua jam untuk alam, keluarga, atau membaca buku cetak"
+  "at176": "Dua jam untuk alam, keluarga, atau membaca buku cetak",
+  "durPrayerNow": "Waktu salat telah tiba",
+  "durLessThanMin": "Kurang dari 1 menit lagi",
+  "durRemainingShort": "{time} lagi",
+  "durBetweenPrayers": "Antara {current} & {next}: {duration}",
+  "aiChatNewTitle": "Obrolan baru",
+  "aiChatPreviousTitle": "Obrolan sebelumnya",
+  "aiNeedLocalModelFirst": "Unduh dan pilih model lokal di Pengaturan terlebih dahulu.",
+  "aiNeedGroqKeyFirst": "Lengkapi kunci API Groq di Pengaturan terlebih dahulu.",
+  "aiGenerationStopped": "Pembuatan jawaban dihentikan.",
+  "aiEmptyReplyFallback": "Tidak ada respons. Coba ulangi pertanyaanmu.",
+  "aiPreparedActionPrompt": "Saya siapkan tindakan berikut untuk persetujuanmu:",
+  "aiToolAmbiguousActivity": "Lebih dari satu aktivitas cocok dengan \"{title}\". Sebutkan nama lengkapnya.",
+  "aiToolActivityNotFound": "Aktivitas \"{title}\" tidak ditemukan.",
+  "aiSecureStorageError": "Gagal mengakses penyimpanan terenkripsi untuk menyimpan kunci API. Kunci tidak disimpan sebagai teks biasa.",
+  "timeAmShort": "AM",
+  "timePmShort": "PM"
 }

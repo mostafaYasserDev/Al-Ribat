@@ -4731,4 +4731,64 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get at176 => 'ساعتان للطبيعة أو العائلة أو القراءة الورقية';
+
+  @override
+  String get durPrayerNow => 'دخل وقت الصلاة';
+
+  @override
+  String get durLessThanMin => 'أقل من دقيقة متبقية';
+
+  @override
+  String durRemainingShort(String time) {
+    return '$time متبقية';
+  }
+
+  @override
+  String durBetweenPrayers(String current, String next, String duration) {
+    return 'بين أذان $current و$next: $duration';
+  }
+
+  @override
+  String get aiChatNewTitle => 'محادثة جديدة';
+
+  @override
+  String get aiChatPreviousTitle => 'محادثة سابقة';
+
+  @override
+  String get aiNeedLocalModelFirst =>
+      'يرجى تنزيل واختيار نموذج محلي من الإعدادات أولاً لبدء المحادثة.';
+
+  @override
+  String get aiNeedGroqKeyFirst =>
+      'يرجى إكمال إعداد مفتاح Groq API أولاً لتتمكن من بدء المحادثة.';
+
+  @override
+  String get aiGenerationStopped => 'تم إيقاف التوليد.';
+
+  @override
+  String get aiEmptyReplyFallback =>
+      'لم يصل رد من المساعد. حاول صياغة طلبك مرة أخرى.';
+
+  @override
+  String get aiPreparedActionPrompt => 'جهّزت لك الإجراء التالي للموافقة:';
+
+  @override
+  String aiToolAmbiguousActivity(String title) {
+    return 'يوجد أكثر من نشاط يطابق \"$title\". حدد الاسم الكامل بدقة.';
+  }
+
+  @override
+  String aiToolActivityNotFound(String title) {
+    return 'لم يُعثر على نشاط باسم \"$title\".';
+  }
+
+  @override
+  String get aiSecureStorageError =>
+      'تعذّر الوصول إلى التخزين المشفر لحفظ مفتاح API بأمان. لم يُحفظ المفتاح كنص صريح.';
+
+  @override
+  String get timeAmShort => 'ص';
+
+  @override
+  String get timePmShort => 'م';
 }
