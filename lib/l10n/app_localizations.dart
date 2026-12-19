@@ -1749,6 +1749,432 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أمس'**
   String get dayYesterday;
+
+  /// No description provided for @brainDumpCloseTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق'**
+  String get brainDumpCloseTooltip;
+
+  /// No description provided for @brainDumpTabCapture.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفريغ سريع'**
+  String get brainDumpTabCapture;
+
+  /// No description provided for @brainDumpTabInbox.
+  ///
+  /// In ar, this message translates to:
+  /// **'صندوق الانتظار'**
+  String get brainDumpTabInbox;
+
+  /// No description provided for @brainDumpTabInboxCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'صندوق الانتظار ({count})'**
+  String brainDumpTabInboxCount(Object count);
+
+  /// No description provided for @brainDumpPromptContact.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصل'**
+  String get brainDumpPromptContact;
+
+  /// No description provided for @brainDumpPromptContactPrefix.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكلم '**
+  String get brainDumpPromptContactPrefix;
+
+  /// No description provided for @brainDumpPromptErrand.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشوار'**
+  String get brainDumpPromptErrand;
+
+  /// No description provided for @brainDumpPromptErrandPrefix.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشتري '**
+  String get brainDumpPromptErrandPrefix;
+
+  /// No description provided for @brainDumpPromptIdea.
+  ///
+  /// In ar, this message translates to:
+  /// **'فكرة'**
+  String get brainDumpPromptIdea;
+
+  /// No description provided for @brainDumpPromptIdeaPrefix.
+  ///
+  /// In ar, this message translates to:
+  /// **'فكرة: '**
+  String get brainDumpPromptIdeaPrefix;
+
+  /// No description provided for @brainDumpPromptResearch.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحث'**
+  String get brainDumpPromptResearch;
+
+  /// No description provided for @brainDumpPromptResearchPrefix.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة وبحث: '**
+  String get brainDumpPromptResearchPrefix;
+
+  /// No description provided for @brainDumpHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفرغ كل ما في ذهنك هنا بلا ترتيب…\nمثال: اكلم أحمد بعد العصر، اشتري شاحن غداً، فكرة فيديو جديد'**
+  String get brainDumpHint;
+
+  /// No description provided for @brainDumpEmptyWarning.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب ما يدور في ذهنك أولاً.'**
+  String get brainDumpEmptyWarning;
+
+  /// No description provided for @brainDumpSavedInbox.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظت في صندوق الانتظار.'**
+  String get brainDumpSavedInbox;
+
+  /// No description provided for @brainDumpTriageEmptyWarning.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب ما في ذهنك أولاً ولو بكلمة واحدة.'**
+  String get brainDumpTriageEmptyWarning;
+
+  /// No description provided for @brainDumpTriageUnclearWarning.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب نصاً واضحاً للفرز.'**
+  String get brainDumpTriageUnclearWarning;
+
+  /// No description provided for @brainDumpAppliedAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم فرز وتوزيع {count} عناصر بنجاح ✨'**
+  String brainDumpAppliedAll(Object count);
+
+  /// No description provided for @brainDumpApprovedSingle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم اعتماد «{title}» ✓'**
+  String brainDumpApprovedSingle(Object title);
+
+  /// No description provided for @brainDumpApprovedCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم اعتماد وتوزيع {count} عناصر ✓'**
+  String brainDumpApprovedCount(Object count);
+
+  /// No description provided for @brainDumpTimeNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآن'**
+  String get brainDumpTimeNow;
+
+  /// No description provided for @brainDumpTimeMinsAgo.
+  ///
+  /// In ar, this message translates to:
+  /// **'منذ {count} د'**
+  String brainDumpTimeMinsAgo(Object count);
+
+  /// No description provided for @brainDumpTimeHoursAgo.
+  ///
+  /// In ar, this message translates to:
+  /// **'منذ {count} س'**
+  String brainDumpTimeHoursAgo(Object count);
+
+  /// No description provided for @brainDumpBtnSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get brainDumpBtnSave;
+
+  /// No description provided for @brainDumpBtnAnalyzing.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاري الفرز…'**
+  String get brainDumpBtnAnalyzing;
+
+  /// No description provided for @brainDumpBtnSmartTriageAi.
+  ///
+  /// In ar, this message translates to:
+  /// **'فرز ذكي (AI)'**
+  String get brainDumpBtnSmartTriageAi;
+
+  /// No description provided for @brainDumpBtnSmartTriage.
+  ///
+  /// In ar, this message translates to:
+  /// **'فرز ذكي'**
+  String get brainDumpBtnSmartTriage;
+
+  /// No description provided for @brainDumpSuggestionsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقترح التوزيع ({count})'**
+  String brainDumpSuggestionsTitle(Object count);
+
+  /// No description provided for @brainDumpSourceAi.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذكاء اصطناعي'**
+  String get brainDumpSourceAi;
+
+  /// No description provided for @brainDumpSourceFallback.
+  ///
+  /// In ar, this message translates to:
+  /// **'محلي (تعذر AI)'**
+  String get brainDumpSourceFallback;
+
+  /// No description provided for @brainDumpSourceLocal.
+  ///
+  /// In ar, this message translates to:
+  /// **'فرز محلي فوري'**
+  String get brainDumpSourceLocal;
+
+  /// No description provided for @brainDumpBtnApplying.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاري التوزيع…'**
+  String get brainDumpBtnApplying;
+
+  /// No description provided for @brainDumpBtnApplyAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتماد وتوزيع الكل ({count})'**
+  String brainDumpBtnApplyAll(Object count);
+
+  /// No description provided for @brainDumpInboxEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صندوق الانتظار فارغ'**
+  String get brainDumpInboxEmptyTitle;
+
+  /// No description provided for @brainDumpInboxEmptySubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل ما تحفظه مؤقتاً من تبويب «تفريغ سريع» سيظهر هنا لتفرزه بهدوء.'**
+  String get brainDumpInboxEmptySubtitle;
+
+  /// No description provided for @brainDumpInboxTriageAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'فرز الكل معاً ({count})'**
+  String brainDumpInboxTriageAll(Object count);
+
+  /// No description provided for @brainDumpInboxDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف العنصر.'**
+  String get brainDumpInboxDeleted;
+
+  /// No description provided for @brainDumpInboxApprove.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتماد'**
+  String get brainDumpInboxApprove;
+
+  /// No description provided for @brainDumpInboxTriage.
+  ///
+  /// In ar, this message translates to:
+  /// **'فرز'**
+  String get brainDumpInboxTriage;
+
+  /// No description provided for @brainDumpEditSavedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل النص المحفوظ'**
+  String get brainDumpEditSavedTitle;
+
+  /// No description provided for @triageKindTask.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهمة'**
+  String get triageKindTask;
+
+  /// No description provided for @triageKindContact.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصل'**
+  String get triageKindContact;
+
+  /// No description provided for @triageKindThought.
+  ///
+  /// In ar, this message translates to:
+  /// **'خاطرة'**
+  String get triageKindThought;
+
+  /// No description provided for @triageKindThoughtFull.
+  ///
+  /// In ar, this message translates to:
+  /// **'خاطرة / تأمل'**
+  String get triageKindThoughtFull;
+
+  /// No description provided for @triageNoPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون صلاة'**
+  String get triageNoPrayer;
+
+  /// No description provided for @triageNoPrayerLong.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون ربط بصلاة'**
+  String get triageNoPrayerLong;
+
+  /// No description provided for @triageBeforePrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبل {phase}'**
+  String triageBeforePrayer(Object phase);
+
+  /// No description provided for @triageAfterPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد {phase}'**
+  String triageAfterPrayer(Object phase);
+
+  /// No description provided for @triageScheduleDaily.
+  ///
+  /// In ar, this message translates to:
+  /// **'يومي'**
+  String get triageScheduleDaily;
+
+  /// No description provided for @triageScheduleWeekly.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوعي'**
+  String get triageScheduleWeekly;
+
+  /// No description provided for @triageScheduleWeeklyCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوعي ({count})'**
+  String triageScheduleWeeklyCount(Object count);
+
+  /// No description provided for @triageScheduleWeeklyPick.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوعي (اختر الأيام)'**
+  String get triageScheduleWeeklyPick;
+
+  /// No description provided for @triageScheduleMonthly.
+  ///
+  /// In ar, this message translates to:
+  /// **'شهري'**
+  String get triageScheduleMonthly;
+
+  /// No description provided for @triageScheduleOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوح'**
+  String get triageScheduleOpen;
+
+  /// No description provided for @triageScheduleOpenLong.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوح (بلا موعد)'**
+  String get triageScheduleOpenLong;
+
+  /// No description provided for @triageScheduleTomorrow.
+  ///
+  /// In ar, this message translates to:
+  /// **'غداً'**
+  String get triageScheduleTomorrow;
+
+  /// No description provided for @triageScheduleTodayOnce.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم (مرة واحدة)'**
+  String get triageScheduleTodayOnce;
+
+  /// No description provided for @triageScheduleTomorrowOnce.
+  ///
+  /// In ar, this message translates to:
+  /// **'غداً (مرة واحدة)'**
+  String get triageScheduleTomorrowOnce;
+
+  /// No description provided for @triageProjectLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشروع'**
+  String get triageProjectLabel;
+
+  /// No description provided for @triageNoProject.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون مشروع'**
+  String get triageNoProject;
+
+  /// No description provided for @triageCreateProject.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء مشروع جديد'**
+  String get triageCreateProject;
+
+  /// No description provided for @triageProjectNameHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المشروع…'**
+  String get triageProjectNameHint;
+
+  /// No description provided for @triageEditTextTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل النص'**
+  String get triageEditTextTitle;
+
+  /// No description provided for @triageEditTextHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب النص…'**
+  String get triageEditTextHint;
+
+  /// No description provided for @weekdaySatShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'س'**
+  String get weekdaySatShort;
+
+  /// No description provided for @weekdaySunShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'ح'**
+  String get weekdaySunShort;
+
+  /// No description provided for @weekdayMonShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'ن'**
+  String get weekdayMonShort;
+
+  /// No description provided for @weekdayTueShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'ث'**
+  String get weekdayTueShort;
+
+  /// No description provided for @weekdayWedShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'ر'**
+  String get weekdayWedShort;
+
+  /// No description provided for @weekdayThuShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'خ'**
+  String get weekdayThuShort;
+
+  /// No description provided for @weekdayFriShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'ج'**
+  String get weekdayFriShort;
 }
 
 class _AppLocalizationsDelegate

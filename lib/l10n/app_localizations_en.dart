@@ -909,4 +909,244 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dayYesterday => 'Yesterday';
+
+  @override
+  String get brainDumpCloseTooltip => 'Close';
+
+  @override
+  String get brainDumpTabCapture => 'Quick capture';
+
+  @override
+  String get brainDumpTabInbox => 'Inbox';
+
+  @override
+  String brainDumpTabInboxCount(Object count) {
+    return 'Inbox ($count)';
+  }
+
+  @override
+  String get brainDumpPromptContact => 'Reach out';
+
+  @override
+  String get brainDumpPromptContactPrefix => 'Call ';
+
+  @override
+  String get brainDumpPromptErrand => 'Errand';
+
+  @override
+  String get brainDumpPromptErrandPrefix => 'Buy ';
+
+  @override
+  String get brainDumpPromptIdea => 'Idea';
+
+  @override
+  String get brainDumpPromptIdeaPrefix => 'Idea: ';
+
+  @override
+  String get brainDumpPromptResearch => 'Read';
+
+  @override
+  String get brainDumpPromptResearchPrefix => 'Read & research: ';
+
+  @override
+  String get brainDumpHint =>
+      'Pour out everything on your mind freely…\ne.g. Call Ahmad after Asr, buy a charger tomorrow, new video idea';
+
+  @override
+  String get brainDumpEmptyWarning => 'Write what is on your mind first.';
+
+  @override
+  String get brainDumpSavedInbox => 'Saved to Inbox.';
+
+  @override
+  String get brainDumpTriageEmptyWarning => 'Write at least a word to sort.';
+
+  @override
+  String get brainDumpTriageUnclearWarning =>
+      'Please write clearer text to sort.';
+
+  @override
+  String brainDumpAppliedAll(Object count) {
+    return 'Sorted and added $count items ✨';
+  }
+
+  @override
+  String brainDumpApprovedSingle(Object title) {
+    return 'Added \"$title\" ✓';
+  }
+
+  @override
+  String brainDumpApprovedCount(Object count) {
+    return 'Added $count items ✓';
+  }
+
+  @override
+  String get brainDumpTimeNow => 'Just now';
+
+  @override
+  String brainDumpTimeMinsAgo(Object count) {
+    return '${count}m ago';
+  }
+
+  @override
+  String brainDumpTimeHoursAgo(Object count) {
+    return '${count}h ago';
+  }
+
+  @override
+  String get brainDumpBtnSave => 'Save';
+
+  @override
+  String get brainDumpBtnAnalyzing => 'Sorting…';
+
+  @override
+  String get brainDumpBtnSmartTriageAi => 'Smart sort (AI)';
+
+  @override
+  String get brainDumpBtnSmartTriage => 'Smart sort';
+
+  @override
+  String brainDumpSuggestionsTitle(Object count) {
+    return 'Suggested plan ($count)';
+  }
+
+  @override
+  String get brainDumpSourceAi => 'AI sorted';
+
+  @override
+  String get brainDumpSourceFallback => 'Local (AI unavailable)';
+
+  @override
+  String get brainDumpSourceLocal => 'Instant local sort';
+
+  @override
+  String get brainDumpBtnApplying => 'Adding…';
+
+  @override
+  String brainDumpBtnApplyAll(Object count) {
+    return 'Approve & add all ($count)';
+  }
+
+  @override
+  String get brainDumpInboxEmptyTitle => 'Inbox is empty';
+
+  @override
+  String get brainDumpInboxEmptySubtitle =>
+      'Anything you save from Quick capture appears here to sort calmly later.';
+
+  @override
+  String brainDumpInboxTriageAll(Object count) {
+    return 'Sort all together ($count)';
+  }
+
+  @override
+  String get brainDumpInboxDeleted => 'Item deleted.';
+
+  @override
+  String get brainDumpInboxApprove => 'Approve';
+
+  @override
+  String get brainDumpInboxTriage => 'Sort';
+
+  @override
+  String get brainDumpEditSavedTitle => 'Edit saved note';
+
+  @override
+  String get triageKindTask => 'Task';
+
+  @override
+  String get triageKindContact => 'Reach out';
+
+  @override
+  String get triageKindThought => 'Reflection';
+
+  @override
+  String get triageKindThoughtFull => 'Reflection / Note';
+
+  @override
+  String get triageNoPrayer => 'No prayer';
+
+  @override
+  String get triageNoPrayerLong => 'Unlinked from prayer';
+
+  @override
+  String triageBeforePrayer(Object phase) {
+    return 'Before $phase';
+  }
+
+  @override
+  String triageAfterPrayer(Object phase) {
+    return 'After $phase';
+  }
+
+  @override
+  String get triageScheduleDaily => 'Daily';
+
+  @override
+  String get triageScheduleWeekly => 'Weekly';
+
+  @override
+  String triageScheduleWeeklyCount(Object count) {
+    return 'Weekly ($count)';
+  }
+
+  @override
+  String get triageScheduleWeeklyPick => 'Weekly (pick days)';
+
+  @override
+  String get triageScheduleMonthly => 'Monthly';
+
+  @override
+  String get triageScheduleOpen => 'Open';
+
+  @override
+  String get triageScheduleOpenLong => 'Open (no date)';
+
+  @override
+  String get triageScheduleTomorrow => 'Tomorrow';
+
+  @override
+  String get triageScheduleTodayOnce => 'Today (once)';
+
+  @override
+  String get triageScheduleTomorrowOnce => 'Tomorrow (once)';
+
+  @override
+  String get triageProjectLabel => 'Project';
+
+  @override
+  String get triageNoProject => 'No project';
+
+  @override
+  String get triageCreateProject => 'Create new project';
+
+  @override
+  String get triageProjectNameHint => 'Project name…';
+
+  @override
+  String get triageEditTextTitle => 'Edit text';
+
+  @override
+  String get triageEditTextHint => 'Write text…';
+
+  @override
+  String get weekdaySatShort => 'S';
+
+  @override
+  String get weekdaySunShort => 'S';
+
+  @override
+  String get weekdayMonShort => 'M';
+
+  @override
+  String get weekdayTueShort => 'T';
+
+  @override
+  String get weekdayWedShort => 'W';
+
+  @override
+  String get weekdayThuShort => 'T';
+
+  @override
+  String get weekdayFriShort => 'F';
 }

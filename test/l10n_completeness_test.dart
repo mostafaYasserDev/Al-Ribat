@@ -27,6 +27,8 @@ const List<String> _zeroHardcodedArabicFiles = [
   'lib/features/projects/presentation/widgets/new_project_dialog.dart',
   'lib/features/reflections/presentation/reflection_history_screen.dart',
   'lib/features/reflections/presentation/widgets/reflection_view_modes.dart',
+  'lib/features/brain_dump/presentation/brain_dump_screen.dart',
+  'lib/features/brain_dump/presentation/widgets/brain_dump_triage_card.dart',
 ];
 
 void main() {

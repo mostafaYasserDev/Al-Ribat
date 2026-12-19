@@ -3,7 +3,9 @@ import 'package:flutter/services.dart';
 
 import 'package:al_ribat/core/constants/prayer_phase.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/features/home/presentation/widgets/home_prayer_hero_card.dart';
 import 'package:al_ribat/features/projects/presentation/widgets/anchored_popover.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../domain/brain_dump_item.dart';
 
 /// Clean Apple/Telegram-style triage card with anchored popovers for editing
@@ -28,19 +30,20 @@ class BrainDumpTriageCard extends StatelessWidget {
   final VoidCallback onRemove;
   final Future<void> Function(String name) onCreateProject;
 
-  static const _weekDays = [
-    (DateTime.saturday, 'س'),
-    (DateTime.sunday, 'ح'),
-    (DateTime.monday, 'ن'),
-    (DateTime.tuesday, 'ث'),
-    (DateTime.wednesday, 'ر'),
-    (DateTime.thursday, 'خ'),
-    (DateTime.friday, 'ج'),
-  ];
+  List<(int, String)> _weekDays(AppLocalizations l10n) => [
+        (DateTime.saturday, l10n.weekdaySatShort),
+        (DateTime.sunday, l10n.weekdaySunShort),
+        (DateTime.monday, l10n.weekdayMonShort),
+        (DateTime.tuesday, l10n.weekdayTueShort),
+        (DateTime.wednesday, l10n.weekdayWedShort),
+        (DateTime.thursday, l10n.weekdayThuShort),
+        (DateTime.friday, l10n.weekdayFriShort),
+      ];
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
     final cardBg = theme.cardTheme.color ??
@@ -48,34 +51,41 @@ class BrainDumpTriageCard extends StatelessWidget {
 
     final (kindLabel, accent, kindIcon) = switch (suggestion.kind) {
       BrainDumpKind.task => (
-          'مهمة',
+          l10n.triageKindTask,
           const Color(0xFF007AFF),
           Icons.check_circle_outline_rounded,
         ),
       BrainDumpKind.contact => (
-          'تواصل',
+          l10n.triageKindContact,
           const Color(0xFFFF9500),
           Icons.phone_in_talk_rounded,
         ),
       BrainDumpKind.thought => (
-          'خاطرة',
+          l10n.triageKindThought,
           const Color(0xFF5856D6),
           Icons.lightbulb_outline_rounded,
         ),
     };
 
     final prayerLabel = suggestion.linkedPrayer == null
-        ? 'بدون صلاة'
-        : '${suggestion.activityType == ActivityType.beforePrayer ? 'قبل' : 'بعد'} ${suggestion.linkedPrayer!.arabicName}';
+        ? l10n.triageNoPrayer
+        : (suggestion.activityType == ActivityType.beforePrayer
+            ? l10n.triageBeforePrayer(
+                localizedPrayerName(l10n, suggestion.linkedPrayer!),
+              )
+            : l10n.triageAfterPrayer(
+                localizedPrayerName(l10n, suggestion.linkedPrayer!),
+              ));
 
     final scheduleLabel = switch (suggestion.repetition) {
-      ActivityRepetition.daily => 'يومي',
+      ActivityRepetition.daily => l10n.triageScheduleDaily,
       ActivityRepetition.weekly => suggestion.repeatDays.isEmpty
-          ? 'أسبوعي'
-          : 'أسبوعي (${suggestion.repeatDays.length})',
-      ActivityRepetition.monthly => 'شهري',
-      ActivityRepetition.open => 'مفتوح',
-      ActivityRepetition.once => suggestion.isTomorrow ? 'غداً' : 'اليوم',
+          ? l10n.triageScheduleWeekly
+          : l10n.triageScheduleWeeklyCount(suggestion.repeatDays.length),
+      ActivityRepetition.monthly => l10n.triageScheduleMonthly,
+      ActivityRepetition.open => l10n.triageScheduleOpen,
+      ActivityRepetition.once =>
+        suggestion.isTomorrow ? l10n.triageScheduleTomorrow : l10n.dayToday,
     };
 
     final isWeekly = suggestion.kind != BrainDumpKind.thought &&
@@ -216,7 +226,7 @@ class BrainDumpTriageCard extends StatelessWidget {
                 Builder(
                   builder: (ctx) => _MetaPill(
                     icon: Icons.folder_outlined,
-                    label: suggestion.projectName ?? 'مشروع',
+                    label: suggestion.projectName ?? l10n.triageProjectLabel,
                     color: suggestion.projectName != null
                         ? const Color(0xFF7C3AED)
                         : colorScheme.onSurface.withValues(alpha: 0.62),
@@ -235,7 +245,7 @@ class BrainDumpTriageCard extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        for (final (weekday, shortLabel) in _weekDays)
+                        for (final (weekday, shortLabel) in _weekDays(l10n))
                           _WeekdayDot(
                             label: shortLabel,
                             selected: suggestion.repeatDays.contains(weekday),
@@ -277,6 +287,7 @@ class BrainDumpTriageCard extends StatelessWidget {
   }
 
   void _openKindPopover(BuildContext anchorCtx) {
+    final l10n = AppLocalizations.of(anchorCtx);
     HapticFeedback.lightImpact();
     showAnchoredPopover<void>(
       anchorCtx,
@@ -289,7 +300,7 @@ class BrainDumpTriageCard extends StatelessWidget {
           PopoverActionRow(
             icon: Icons.check_circle_outline_rounded,
             color: const Color(0xFF007AFF),
-            label: 'مهمة',
+            label: l10n.triageKindTask,
             onTap: () {
               Navigator.pop(popCtx);
               onChanged(suggestion.copyWith(kind: BrainDumpKind.task));
@@ -298,7 +309,7 @@ class BrainDumpTriageCard extends StatelessWidget {
           PopoverActionRow(
             icon: Icons.phone_in_talk_rounded,
             color: const Color(0xFFFF9500),
-            label: 'تواصل',
+            label: l10n.triageKindContact,
             onTap: () {
               Navigator.pop(popCtx);
               onChanged(suggestion.copyWith(kind: BrainDumpKind.contact));
@@ -307,7 +318,7 @@ class BrainDumpTriageCard extends StatelessWidget {
           PopoverActionRow(
             icon: Icons.lightbulb_outline_rounded,
             color: const Color(0xFF5856D6),
-            label: 'خاطرة / تأمل',
+            label: l10n.triageKindThoughtFull,
             onTap: () {
               Navigator.pop(popCtx);
               onChanged(suggestion.copyWith(kind: BrainDumpKind.thought));
@@ -319,6 +330,7 @@ class BrainDumpTriageCard extends StatelessWidget {
   }
 
   void _openPrayerPopover(BuildContext anchorCtx) {
+    final l10n = AppLocalizations.of(anchorCtx);
     HapticFeedback.lightImpact();
     showAnchoredPopover<void>(
       anchorCtx,
@@ -331,7 +343,7 @@ class BrainDumpTriageCard extends StatelessWidget {
           PopoverActionRow(
             icon: Icons.clear_rounded,
             color: Colors.grey,
-            label: 'بدون ربط بصلاة',
+            label: l10n.triageNoPrayerLong,
             onTap: () {
               Navigator.pop(popCtx);
               onChanged(
@@ -346,7 +358,7 @@ class BrainDumpTriageCard extends StatelessWidget {
             PopoverActionRow(
               icon: Icons.wb_twilight_rounded,
               color: const Color(0xFF0D9488),
-              label: 'بعد ${p.arabicName}',
+              label: l10n.triageAfterPrayer(localizedPrayerName(l10n, p)),
               onTap: () {
                 Navigator.pop(popCtx);
                 onChanged(
@@ -360,7 +372,7 @@ class BrainDumpTriageCard extends StatelessWidget {
             PopoverActionRow(
               icon: Icons.schedule_rounded,
               color: const Color(0xFF3B82F6),
-              label: 'قبل ${p.arabicName}',
+              label: l10n.triageBeforePrayer(localizedPrayerName(l10n, p)),
               onTap: () {
                 Navigator.pop(popCtx);
                 onChanged(
@@ -378,6 +390,7 @@ class BrainDumpTriageCard extends StatelessWidget {
   }
 
   void _openSchedulePopover(BuildContext anchorCtx) {
+    final l10n = AppLocalizations.of(anchorCtx);
     HapticFeedback.lightImpact();
     showAnchoredPopover<void>(
       anchorCtx,
@@ -390,7 +403,7 @@ class BrainDumpTriageCard extends StatelessWidget {
           PopoverActionRow(
             icon: Icons.today_rounded,
             color: const Color(0xFF34C759),
-            label: 'اليوم (مرة واحدة)',
+            label: l10n.triageScheduleTodayOnce,
             onTap: () {
               Navigator.pop(popCtx);
               onChanged(
@@ -404,7 +417,7 @@ class BrainDumpTriageCard extends StatelessWidget {
           PopoverActionRow(
             icon: Icons.event_rounded,
             color: const Color(0xFF007AFF),
-            label: 'غداً (مرة واحدة)',
+            label: l10n.triageScheduleTomorrowOnce,
             onTap: () {
               Navigator.pop(popCtx);
               onChanged(
@@ -418,7 +431,7 @@ class BrainDumpTriageCard extends StatelessWidget {
           PopoverActionRow(
             icon: Icons.repeat_rounded,
             color: const Color(0xFF0D9488),
-            label: 'يومي',
+            label: l10n.triageScheduleDaily,
             onTap: () {
               Navigator.pop(popCtx);
               onChanged(
@@ -432,7 +445,7 @@ class BrainDumpTriageCard extends StatelessWidget {
           PopoverActionRow(
             icon: Icons.date_range_rounded,
             color: const Color(0xFF5856D6),
-            label: 'أسبوعي (اختر الأيام)',
+            label: l10n.triageScheduleWeeklyPick,
             onTap: () {
               Navigator.pop(popCtx);
               final defaults = suggestion.repeatDays.isNotEmpty
@@ -450,7 +463,7 @@ class BrainDumpTriageCard extends StatelessWidget {
           PopoverActionRow(
             icon: Icons.all_inclusive_rounded,
             color: const Color(0xFFFF9500),
-            label: 'مفتوح (بلا موعد)',
+            label: l10n.triageScheduleOpenLong,
             onTap: () {
               Navigator.pop(popCtx);
               onChanged(
@@ -618,6 +631,7 @@ class _ProjectPickerPopoverBodyState extends State<_ProjectPickerPopoverBody> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -625,7 +639,7 @@ class _ProjectPickerPopoverBodyState extends State<_ProjectPickerPopoverBody> {
         PopoverActionRow(
           icon: Icons.clear_rounded,
           color: Colors.grey,
-          label: 'بدون مشروع',
+          label: l10n.triageNoProject,
           onTap: () {
             Navigator.pop(context);
             widget.onSelect(null);
@@ -646,7 +660,7 @@ class _ProjectPickerPopoverBodyState extends State<_ProjectPickerPopoverBody> {
           PopoverActionRow(
             icon: Icons.create_new_folder_outlined,
             color: const Color(0xFF7C3AED),
-            label: 'إنشاء مشروع جديد',
+            label: l10n.triageCreateProject,
             onTap: () => setState(() => _creating = true),
           )
         else
@@ -659,8 +673,8 @@ class _ProjectPickerPopoverBodyState extends State<_ProjectPickerPopoverBody> {
                     controller: _newCtrl,
                     autofocus: true,
                     onSubmitted: (_) => _submitNew(),
-                    decoration: const InputDecoration(
-                      hintText: 'اسم المشروع…',
+                    decoration: InputDecoration(
+                      hintText: l10n.triageProjectNameHint,
                       isDense: true,
                     ),
                   ),
@@ -716,6 +730,7 @@ class _EditTitlePopoverBodyState extends State<_EditTitlePopoverBody> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.all(14),
       child: Column(
@@ -723,7 +738,7 @@ class _EditTitlePopoverBodyState extends State<_EditTitlePopoverBody> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'تعديل النص',
+            l10n.triageEditTextTitle,
             style: Theme.of(context).textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
@@ -735,7 +750,7 @@ class _EditTitlePopoverBodyState extends State<_EditTitlePopoverBody> {
             maxLines: 3,
             minLines: 1,
             onSubmitted: (_) => _save(),
-            decoration: const InputDecoration(hintText: 'اكتب النص…'),
+            decoration: InputDecoration(hintText: l10n.triageEditTextHint),
           ),
           const SizedBox(height: 10),
           FilledButton(
@@ -746,9 +761,9 @@ class _EditTitlePopoverBodyState extends State<_EditTitlePopoverBody> {
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
-            child: const Text(
-              'حفظ',
-              style: TextStyle(fontWeight: FontWeight.w700),
+            child: Text(
+              l10n.brainDumpBtnSave,
+              style: const TextStyle(fontWeight: FontWeight.w700),
             ),
           ),
         ],

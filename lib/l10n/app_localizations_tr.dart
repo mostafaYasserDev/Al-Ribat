@@ -100,7 +100,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get prayerIsha => 'Yatsı';
 
   @override
-  String get brainDumpTitle => 'Zihni Boşalt';
+  String get brainDumpTitle => 'Zihin Boşaltma';
 
   @override
   String get brainDumpInbox => 'Gelen Kutusu';
@@ -908,4 +908,244 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dayYesterday => 'Dün';
+
+  @override
+  String get brainDumpCloseTooltip => 'Kapat';
+
+  @override
+  String get brainDumpTabCapture => 'Hızlı not';
+
+  @override
+  String get brainDumpTabInbox => 'Gelen kutusu';
+
+  @override
+  String brainDumpTabInboxCount(Object count) {
+    return 'Gelen kutusu ($count)';
+  }
+
+  @override
+  String get brainDumpPromptContact => 'İletişim';
+
+  @override
+  String get brainDumpPromptContactPrefix => 'Ara: ';
+
+  @override
+  String get brainDumpPromptErrand => 'İş/Alışveriş';
+
+  @override
+  String get brainDumpPromptErrandPrefix => 'Al: ';
+
+  @override
+  String get brainDumpPromptIdea => 'Fikir';
+
+  @override
+  String get brainDumpPromptIdeaPrefix => 'Fikir: ';
+
+  @override
+  String get brainDumpPromptResearch => 'Araştırma';
+
+  @override
+  String get brainDumpPromptResearchPrefix => 'Oku ve araştır: ';
+
+  @override
+  String get brainDumpHint =>
+      'Aklındaki her şeyi düzensizce yaz…\nÖrn: İkindiden sonra Ahmet\'i ara, yarın şarj aleti al, yeni video fikri';
+
+  @override
+  String get brainDumpEmptyWarning => 'Önce aklındakileri yaz.';
+
+  @override
+  String get brainDumpSavedInbox => 'Gelen kutusuna kaydedildi.';
+
+  @override
+  String get brainDumpTriageEmptyWarning =>
+      'Sınıflandırmak için en az bir kelime yaz.';
+
+  @override
+  String get brainDumpTriageUnclearWarning => 'Lütfen daha net bir metin yaz.';
+
+  @override
+  String brainDumpAppliedAll(Object count) {
+    return '$count öğe başarıyla ayrıştırıldı ve eklendi ✨';
+  }
+
+  @override
+  String brainDumpApprovedSingle(Object title) {
+    return '«$title» eklendi ✓';
+  }
+
+  @override
+  String brainDumpApprovedCount(Object count) {
+    return '$count öğe eklendi ✓';
+  }
+
+  @override
+  String get brainDumpTimeNow => 'Şimdi';
+
+  @override
+  String brainDumpTimeMinsAgo(Object count) {
+    return '$count dk önce';
+  }
+
+  @override
+  String brainDumpTimeHoursAgo(Object count) {
+    return '$count sa önce';
+  }
+
+  @override
+  String get brainDumpBtnSave => 'Kaydet';
+
+  @override
+  String get brainDumpBtnAnalyzing => 'Ayrıştırılıyor…';
+
+  @override
+  String get brainDumpBtnSmartTriageAi => 'Akıllı ayrıştır (AI)';
+
+  @override
+  String get brainDumpBtnSmartTriage => 'Akıllı ayrıştır';
+
+  @override
+  String brainDumpSuggestionsTitle(Object count) {
+    return 'Önerilen dağılım ($count)';
+  }
+
+  @override
+  String get brainDumpSourceAi => 'Yapay zekâ';
+
+  @override
+  String get brainDumpSourceFallback => 'Yerel (AI yok)';
+
+  @override
+  String get brainDumpSourceLocal => 'Hızlı yerel ayrıştırma';
+
+  @override
+  String get brainDumpBtnApplying => 'Ekleniyor…';
+
+  @override
+  String brainDumpBtnApplyAll(Object count) {
+    return 'Tümünü onayla ve ekle ($count)';
+  }
+
+  @override
+  String get brainDumpInboxEmptyTitle => 'Gelen kutusu boş';
+
+  @override
+  String get brainDumpInboxEmptySubtitle =>
+      'Hızlı not sekmesinde geçici kaydettiğin her şey burada toplanır.';
+
+  @override
+  String brainDumpInboxTriageAll(Object count) {
+    return 'Tümünü birlikte ayrıştır ($count)';
+  }
+
+  @override
+  String get brainDumpInboxDeleted => 'Öğe silindi.';
+
+  @override
+  String get brainDumpInboxApprove => 'Onayla';
+
+  @override
+  String get brainDumpInboxTriage => 'Ayrıştır';
+
+  @override
+  String get brainDumpEditSavedTitle => 'Kayıtlı metni düzenle';
+
+  @override
+  String get triageKindTask => 'Görev';
+
+  @override
+  String get triageKindContact => 'İletişim';
+
+  @override
+  String get triageKindThought => 'Tefekkür';
+
+  @override
+  String get triageKindThoughtFull => 'Tefekkür / Not';
+
+  @override
+  String get triageNoPrayer => 'Namazsız';
+
+  @override
+  String get triageNoPrayerLong => 'Namaza bağlı değil';
+
+  @override
+  String triageBeforePrayer(Object phase) {
+    return '$phase öncesi';
+  }
+
+  @override
+  String triageAfterPrayer(Object phase) {
+    return '$phase sonrası';
+  }
+
+  @override
+  String get triageScheduleDaily => 'Günlük';
+
+  @override
+  String get triageScheduleWeekly => 'Haftalık';
+
+  @override
+  String triageScheduleWeeklyCount(Object count) {
+    return 'Haftalık ($count)';
+  }
+
+  @override
+  String get triageScheduleWeeklyPick => 'Haftalık (gün seç)';
+
+  @override
+  String get triageScheduleMonthly => 'Aylık';
+
+  @override
+  String get triageScheduleOpen => 'Açık';
+
+  @override
+  String get triageScheduleOpenLong => 'Açık (tarihsiz)';
+
+  @override
+  String get triageScheduleTomorrow => 'Yarın';
+
+  @override
+  String get triageScheduleTodayOnce => 'Bugün (tek sefer)';
+
+  @override
+  String get triageScheduleTomorrowOnce => 'Yarın (tek sefer)';
+
+  @override
+  String get triageProjectLabel => 'Proje';
+
+  @override
+  String get triageNoProject => 'Proje yok';
+
+  @override
+  String get triageCreateProject => 'Yeni proje oluştur';
+
+  @override
+  String get triageProjectNameHint => 'Proje adı…';
+
+  @override
+  String get triageEditTextTitle => 'Metni düzenle';
+
+  @override
+  String get triageEditTextHint => 'Metin yaz…';
+
+  @override
+  String get weekdaySatShort => 'C';
+
+  @override
+  String get weekdaySunShort => 'P';
+
+  @override
+  String get weekdayMonShort => 'P';
+
+  @override
+  String get weekdayTueShort => 'S';
+
+  @override
+  String get weekdayWedShort => 'Ç';
+
+  @override
+  String get weekdayThuShort => 'P';
+
+  @override
+  String get weekdayFriShort => 'C';
 }

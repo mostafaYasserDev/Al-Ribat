@@ -100,7 +100,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get prayerIsha => 'Isya';
 
   @override
-  String get brainDumpTitle => 'Catat Cepat';
+  String get brainDumpTitle => 'Kosongkan Pikiran';
 
   @override
   String get brainDumpInbox => 'Kotak Masuk';
@@ -910,4 +910,245 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dayYesterday => 'Kemarin';
+
+  @override
+  String get brainDumpCloseTooltip => 'Tutup';
+
+  @override
+  String get brainDumpTabCapture => 'Catat cepat';
+
+  @override
+  String get brainDumpTabInbox => 'Kotak masuk';
+
+  @override
+  String brainDumpTabInboxCount(Object count) {
+    return 'Kotak masuk ($count)';
+  }
+
+  @override
+  String get brainDumpPromptContact => 'Hubungi';
+
+  @override
+  String get brainDumpPromptContactPrefix => 'Hubungi ';
+
+  @override
+  String get brainDumpPromptErrand => 'Keperluan';
+
+  @override
+  String get brainDumpPromptErrandPrefix => 'Beli ';
+
+  @override
+  String get brainDumpPromptIdea => 'Ide';
+
+  @override
+  String get brainDumpPromptIdeaPrefix => 'Ide: ';
+
+  @override
+  String get brainDumpPromptResearch => 'Riset';
+
+  @override
+  String get brainDumpPromptResearchPrefix => 'Baca & riset: ';
+
+  @override
+  String get brainDumpHint =>
+      'Tuangkan semua isi pikiran tanpa perlu rapi…\nContoh: Hubungi Ahmad setelah Asar, beli charger besok, ide video baru';
+
+  @override
+  String get brainDumpEmptyWarning => 'Tulis isi pikiran Anda terlebih dahulu.';
+
+  @override
+  String get brainDumpSavedInbox => 'Disimpan ke Kotak masuk.';
+
+  @override
+  String get brainDumpTriageEmptyWarning =>
+      'Tulis setidaknya satu kata untuk dipilah.';
+
+  @override
+  String get brainDumpTriageUnclearWarning =>
+      'Tulis teks yang lebih jelas untuk dipilah.';
+
+  @override
+  String brainDumpAppliedAll(Object count) {
+    return 'Berhasil memilah & menambahkan $count item ✨';
+  }
+
+  @override
+  String brainDumpApprovedSingle(Object title) {
+    return '«$title» ditambahkan ✓';
+  }
+
+  @override
+  String brainDumpApprovedCount(Object count) {
+    return '$count item ditambahkan ✓';
+  }
+
+  @override
+  String get brainDumpTimeNow => 'Baru saja';
+
+  @override
+  String brainDumpTimeMinsAgo(Object count) {
+    return '$count mnt lalu';
+  }
+
+  @override
+  String brainDumpTimeHoursAgo(Object count) {
+    return '$count jam lalu';
+  }
+
+  @override
+  String get brainDumpBtnSave => 'Simpan';
+
+  @override
+  String get brainDumpBtnAnalyzing => 'Memilah…';
+
+  @override
+  String get brainDumpBtnSmartTriageAi => 'Pilah cerdas (AI)';
+
+  @override
+  String get brainDumpBtnSmartTriage => 'Pilah cerdas';
+
+  @override
+  String brainDumpSuggestionsTitle(Object count) {
+    return 'Saran pembagian ($count)';
+  }
+
+  @override
+  String get brainDumpSourceAi => 'AI cerdas';
+
+  @override
+  String get brainDumpSourceFallback => 'Lokal (AI gagal)';
+
+  @override
+  String get brainDumpSourceLocal => 'Pilah lokal cepat';
+
+  @override
+  String get brainDumpBtnApplying => 'Menambahkan…';
+
+  @override
+  String brainDumpBtnApplyAll(Object count) {
+    return 'Setujui & tambah semua ($count)';
+  }
+
+  @override
+  String get brainDumpInboxEmptyTitle => 'Kotak masuk kosong';
+
+  @override
+  String get brainDumpInboxEmptySubtitle =>
+      'Catatan sementara dari Catat cepat akan muncul di sini untuk dipilah dengan tenang.';
+
+  @override
+  String brainDumpInboxTriageAll(Object count) {
+    return 'Pilah semua sekaligus ($count)';
+  }
+
+  @override
+  String get brainDumpInboxDeleted => 'Item dihapus.';
+
+  @override
+  String get brainDumpInboxApprove => 'Setujui';
+
+  @override
+  String get brainDumpInboxTriage => 'Pilah';
+
+  @override
+  String get brainDumpEditSavedTitle => 'Ubah teks tersimpan';
+
+  @override
+  String get triageKindTask => 'Tugas';
+
+  @override
+  String get triageKindContact => 'Hubungi';
+
+  @override
+  String get triageKindThought => 'Refleksi';
+
+  @override
+  String get triageKindThoughtFull => 'Refleksi / Catatan';
+
+  @override
+  String get triageNoPrayer => 'Tanpa salat';
+
+  @override
+  String get triageNoPrayerLong => 'Tidak terkait salat';
+
+  @override
+  String triageBeforePrayer(Object phase) {
+    return 'Sebelum $phase';
+  }
+
+  @override
+  String triageAfterPrayer(Object phase) {
+    return 'Setelah $phase';
+  }
+
+  @override
+  String get triageScheduleDaily => 'Harian';
+
+  @override
+  String get triageScheduleWeekly => 'Mingguan';
+
+  @override
+  String triageScheduleWeeklyCount(Object count) {
+    return 'Mingguan ($count)';
+  }
+
+  @override
+  String get triageScheduleWeeklyPick => 'Mingguan (pilih hari)';
+
+  @override
+  String get triageScheduleMonthly => 'Bulanan';
+
+  @override
+  String get triageScheduleOpen => 'Terbuka';
+
+  @override
+  String get triageScheduleOpenLong => 'Terbuka (tanpa jadwal)';
+
+  @override
+  String get triageScheduleTomorrow => 'Besok';
+
+  @override
+  String get triageScheduleTodayOnce => 'Hari ini (sekali)';
+
+  @override
+  String get triageScheduleTomorrowOnce => 'Besok (sekali)';
+
+  @override
+  String get triageProjectLabel => 'Proyek';
+
+  @override
+  String get triageNoProject => 'Tanpa proyek';
+
+  @override
+  String get triageCreateProject => 'Buat proyek baru';
+
+  @override
+  String get triageProjectNameHint => 'Nama proyek…';
+
+  @override
+  String get triageEditTextTitle => 'Ubah teks';
+
+  @override
+  String get triageEditTextHint => 'Tulis teks…';
+
+  @override
+  String get weekdaySatShort => 'S';
+
+  @override
+  String get weekdaySunShort => 'M';
+
+  @override
+  String get weekdayMonShort => 'S';
+
+  @override
+  String get weekdayTueShort => 'S';
+
+  @override
+  String get weekdayWedShort => 'R';
+
+  @override
+  String get weekdayThuShort => 'K';
+
+  @override
+  String get weekdayFriShort => 'J';
 }

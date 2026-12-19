@@ -11,6 +11,7 @@ import 'package:al_ribat/features/ai_assistant/application/ai_providers.dart';
 import 'package:al_ribat/features/projects/data/project_metadata_service.dart';
 import 'package:al_ribat/features/projects/presentation/widgets/anchored_popover.dart';
 import 'package:al_ribat/features/reflections/presentation/widgets/apple_morph_route.dart';
+import 'package:al_ribat/l10n/app_localizations.dart';
 import '../application/brain_dump_provider.dart';
 import '../data/smart_triage_service.dart';
 import '../domain/brain_dump_item.dart';
@@ -55,12 +56,34 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
   bool _usedAi = false;
   bool _fellBackToOffline = false;
 
-  static const _quickPrompts = [
-    (Icons.phone_in_talk_rounded, 'تواصل', 'اكلم ', Color(0xFFFF9500)),
-    (Icons.shopping_bag_outlined, 'مشوار', 'اشتري ', Color(0xFF007AFF)),
-    (Icons.lightbulb_outline_rounded, 'فكرة', 'فكرة: ', Color(0xFF5856D6)),
-    (Icons.menu_book_rounded, 'بحث', 'قراءة وبحث: ', Color(0xFF0D9488)),
-  ];
+  List<(IconData, String, String, Color)> _quickPrompts(
+          AppLocalizations l10n) =>
+      [
+        (
+          Icons.phone_in_talk_rounded,
+          l10n.brainDumpPromptContact,
+          l10n.brainDumpPromptContactPrefix,
+          const Color(0xFFFF9500),
+        ),
+        (
+          Icons.shopping_bag_outlined,
+          l10n.brainDumpPromptErrand,
+          l10n.brainDumpPromptErrandPrefix,
+          const Color(0xFF007AFF),
+        ),
+        (
+          Icons.lightbulb_outline_rounded,
+          l10n.brainDumpPromptIdea,
+          l10n.brainDumpPromptIdeaPrefix,
+          const Color(0xFF5856D6),
+        ),
+        (
+          Icons.menu_book_rounded,
+          l10n.brainDumpPromptResearch,
+          l10n.brainDumpPromptResearchPrefix,
+          const Color(0xFF0D9488),
+        ),
+      ];
 
   @override
   void initState() {
@@ -98,16 +121,17 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
   }
 
   Future<void> _saveForLater() async {
+    final l10n = AppLocalizations.of(context);
     final clean = _ctrl.text.trim();
     if (clean.isEmpty) {
-      appSnack(context, 'اكتب ما يدور في ذهنك أولاً.');
+      appSnack(context, l10n.brainDumpEmptyWarning);
       return;
     }
     await ref.read(brainDumpProvider.notifier).addDump(clean);
     _ctrl.clear();
     HapticFeedback.lightImpact();
     if (mounted) {
-      appSnack(context, 'حُفظت في صندوق الانتظار.');
+      appSnack(context, l10n.brainDumpSavedInbox);
     }
   }
 
@@ -117,9 +141,10 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
     bool bulkInbox = false,
     bool forceOffline = false,
   }) async {
+    final l10n = AppLocalizations.of(context);
     final clean = raw.trim();
     if (clean.isEmpty) {
-      appSnack(context, 'اكتب ما في ذهنك أولاً ولو بكلمة واحدة.');
+      appSnack(context, l10n.brainDumpTriageEmptyWarning);
       return;
     }
     FocusManager.instance.primaryFocus?.unfocus();
@@ -138,7 +163,7 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
       );
       if (!mounted) return;
       if (result.suggestions.isEmpty) {
-        appSnack(context, 'اكتب نصاً واضحاً للفرز.');
+        appSnack(context, l10n.brainDumpTriageUnclearWarning);
         return;
       }
       HapticFeedback.selectionClick();
@@ -178,7 +203,8 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
         _activeDumpId = null;
         _bulkInboxMode = false;
       });
-      appSnack(context, 'تم فرز وتوزيع $count عناصر بنجاح ✨');
+      final l10n = AppLocalizations.of(context);
+      appSnack(context, l10n.brainDumpAppliedAll(count));
     } finally {
       if (mounted) setState(() => _applying = false);
     }
@@ -208,7 +234,10 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
         _bulkInboxMode = false;
       }
     });
-    appSnack(context, 'تم اعتماد «${item.title}» ✓');
+    appSnack(
+      context,
+      AppLocalizations.of(context).brainDumpApprovedSingle(item.title),
+    );
   }
 
   Future<void> _createProject(String name) async {
@@ -219,17 +248,20 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
     if (mounted) setState(() {});
   }
 
-  String _relativeTime(DateTime dt) {
+  String _relativeTime(BuildContext context, DateTime dt) {
+    final l10n = AppLocalizations.of(context);
+    final localeCode = Localizations.localeOf(context).languageCode;
     final diff = DateTime.now().difference(dt);
-    if (diff.inMinutes < 1) return 'الآن';
-    if (diff.inMinutes < 60) return 'منذ ${diff.inMinutes} د';
-    if (diff.inHours < 24) return 'منذ ${diff.inHours} س';
-    return DateFormat('d MMM', 'ar').format(dt);
+    if (diff.inMinutes < 1) return l10n.brainDumpTimeNow;
+    if (diff.inMinutes < 60) return l10n.brainDumpTimeMinsAgo(diff.inMinutes);
+    if (diff.inHours < 24) return l10n.brainDumpTimeHoursAgo(diff.inHours);
+    return DateFormat('d MMM', localeCode).format(dt);
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
     final inbox = ref.watch(brainDumpProvider);
@@ -249,11 +281,11 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
           scrolledUnderElevation: 0,
           leading: IconButton(
             icon: const Icon(Icons.close_rounded),
-            tooltip: 'إغلاق',
+            tooltip: l10n.brainDumpCloseTooltip,
             onPressed: () => Navigator.of(context).pop(),
           ),
           title: Text(
-            'تفريغ الذهن',
+            l10n.brainDumpTitle,
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w800,
             ),
@@ -276,7 +308,7 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
                         0: Padding(
                           padding: const EdgeInsets.symmetric(vertical: 7),
                           child: Text(
-                            'تفريغ سريع',
+                            l10n.brainDumpTabCapture,
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: _tabIndex == 0
@@ -290,8 +322,8 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
                           padding: const EdgeInsets.symmetric(vertical: 7),
                           child: Text(
                             inbox.isEmpty
-                                ? 'صندوق الانتظار'
-                                : 'صندوق الانتظار (${inbox.length})',
+                                ? l10n.brainDumpTabInbox
+                                : l10n.brainDumpTabInboxCount(inbox.length),
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: _tabIndex == 1
@@ -351,6 +383,7 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
     bool aiConfigured,
     List<String> knownProjects,
   ) {
+    final l10n = AppLocalizations.of(context);
     final hasText = _ctrl.text.trim().isNotEmpty;
     return ListView(
       key: const ValueKey('capture_tab'),
@@ -382,7 +415,7 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
                 child: Row(
                   children: [
                     for (final (icon, label, prefix, color)
-                        in _quickPrompts) ...[
+                        in _quickPrompts(l10n)) ...[
                       Material(
                         color: color.withValues(alpha: 0.11),
                         borderRadius: BorderRadius.circular(10),
@@ -427,8 +460,7 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
                   autofocus: true,
                   style: theme.textTheme.bodyLarge?.copyWith(height: 1.55),
                   decoration: InputDecoration(
-                    hintText:
-                        'أفرغ كل ما في ذهنك هنا بلا ترتيب…\nمثال: اكلم أحمد بعد العصر، اشتري شاحن غداً، فكرة فيديو جديد',
+                    hintText: l10n.brainDumpHint,
                     hintStyle: theme.textTheme.bodyMedium?.copyWith(
                       color: colorScheme.onSurface.withValues(alpha: 0.38),
                       height: 1.5,
@@ -472,7 +504,7 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
                               ),
                               const SizedBox(width: 6),
                               Text(
-                                'حفظ',
+                                l10n.brainDumpBtnSave,
                                 maxLines: 1,
                                 style: TextStyle(
                                   fontWeight: FontWeight.w800,
@@ -511,8 +543,10 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
                               ),
                         label: Text(
                           _analyzing
-                              ? 'جاري الفرز…'
-                              : (aiConfigured ? 'فرز ذكي (AI)' : 'فرز ذكي'),
+                              ? l10n.brainDumpBtnAnalyzing
+                              : (aiConfigured
+                                  ? l10n.brainDumpBtnSmartTriageAi
+                                  : l10n.brainDumpBtnSmartTriage),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(fontWeight: FontWeight.w800),
@@ -546,7 +580,8 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
                       Row(
                         children: [
                           Text(
-                            'مقترح التوزيع (${_suggestions!.length})',
+                            l10n.brainDumpSuggestionsTitle(
+                                _suggestions!.length),
                             style: theme.textTheme.titleSmall?.copyWith(
                               fontWeight: FontWeight.w800,
                             ),
@@ -566,10 +601,10 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
                             ),
                             child: Text(
                               _usedAi
-                                  ? 'ذكاء اصطناعي'
+                                  ? l10n.brainDumpSourceAi
                                   : (_fellBackToOffline
-                                      ? 'محلي (تعذر AI)'
-                                      : 'فرز محلي فوري'),
+                                      ? l10n.brainDumpSourceFallback
+                                      : l10n.brainDumpSourceLocal),
                               style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
@@ -601,8 +636,8 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
                         icon: const Icon(Icons.done_all_rounded, size: 19),
                         label: Text(
                           _applying
-                              ? 'جاري التوزيع…'
-                              : 'اعتماد وتوزيع الكل (${_suggestions!.length})',
+                              ? l10n.brainDumpBtnApplying
+                              : l10n.brainDumpBtnApplyAll(_suggestions!.length),
                           style: const TextStyle(fontWeight: FontWeight.w800),
                         ),
                         style: FilledButton.styleFrom(
@@ -629,6 +664,7 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
     Color dividerColor,
     List<BrainDumpItem> inbox,
   ) {
+    final l10n = AppLocalizations.of(context);
     if (inbox.isEmpty) {
       return Center(
         key: const ValueKey('inbox_empty'),
@@ -652,14 +688,14 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
               ),
               const SizedBox(height: 14),
               Text(
-                'صندوق الانتظار فارغ',
+                l10n.brainDumpInboxEmptyTitle,
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
               ),
               const SizedBox(height: 4),
               Text(
-                'كل ما تحفظه مؤقتاً من تبويب «تفريغ سريع» سيظهر هنا لتفرزه بهدوء.',
+                l10n.brainDumpInboxEmptySubtitle,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurface.withValues(alpha: 0.6),
@@ -690,7 +726,7 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
                       ),
               icon: const Icon(Icons.auto_fix_high_rounded, size: 18),
               label: Text(
-                'فرز الكل معاً (${inbox.length})',
+                l10n.brainDumpInboxTriageAll(inbox.length),
                 style: const TextStyle(fontWeight: FontWeight.w800),
               ),
               style: FilledButton.styleFrom(
@@ -705,7 +741,7 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
           _InboxCard(
             key: ValueKey('inbox_${inbox[i].id}'),
             item: inbox[i],
-            relativeTime: _relativeTime(inbox[i].createdAt),
+            relativeTime: _relativeTime(context, inbox[i].createdAt),
             onApprove: () async {
               final item = inbox[i];
               final suggestions = SmartTriageService.analyzeOffline(
@@ -722,8 +758,8 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
               appSnack(
                 context,
                 suggestions.length == 1
-                    ? 'تم اعتماد «${suggestions.first.title}» ✓'
-                    : 'تم اعتماد وتوزيع ${suggestions.length} عناصر ✓',
+                    ? l10n.brainDumpApprovedSingle(suggestions.first.title)
+                    : l10n.brainDumpApprovedCount(suggestions.length),
               );
             },
             onTriage: () => _runSmartTriage(
@@ -739,8 +775,8 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
               if (!context.mounted) return;
               appSnack(
                 context,
-                'تم حذف العنصر.',
-                actionLabel: 'تراجع',
+                l10n.brainDumpInboxDeleted,
+                actionLabel: l10n.actionUndo,
                 onAction: () =>
                     ref.read(brainDumpProvider.notifier).restoreDump(removed),
               );
@@ -772,6 +808,7 @@ class _InboxCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final colorScheme = theme.colorScheme;
     final cardBg = theme.cardTheme.color ??
@@ -861,7 +898,7 @@ class _InboxCard extends StatelessWidget {
                 Expanded(
                   child: _InboxActionPill(
                     icon: Icons.check_rounded,
-                    label: 'اعتماد',
+                    label: l10n.brainDumpInboxApprove,
                     color: green,
                     onTap: onApprove,
                   ),
@@ -870,7 +907,7 @@ class _InboxCard extends StatelessWidget {
                 Expanded(
                   child: _InboxActionPill(
                     icon: Icons.auto_awesome_rounded,
-                    label: 'فرز',
+                    label: l10n.brainDumpInboxTriage,
                     color: indigo,
                     onTap: onTriage,
                   ),
@@ -879,7 +916,7 @@ class _InboxCard extends StatelessWidget {
                 Expanded(
                   child: _InboxActionPill(
                     icon: Icons.delete_outline_rounded,
-                    label: 'حذف',
+                    label: l10n.actionDelete,
                     color: red,
                     onTap: onDelete,
                   ),
@@ -970,6 +1007,7 @@ class _EditInboxTextPopoverState extends State<_EditInboxTextPopover> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.all(14),
       child: Column(
@@ -977,7 +1015,7 @@ class _EditInboxTextPopoverState extends State<_EditInboxTextPopover> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'تعديل النص المحفوظ',
+            l10n.brainDumpEditSavedTitle,
             style: Theme.of(context).textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
@@ -996,7 +1034,7 @@ class _EditInboxTextPopoverState extends State<_EditInboxTextPopover> {
               if (clean.isNotEmpty) widget.onSave(clean);
               Navigator.pop(context);
             },
-            child: const Text('حفظ'),
+            child: Text(l10n.brainDumpBtnSave),
           ),
         ],
       ),

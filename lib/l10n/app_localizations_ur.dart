@@ -901,4 +901,244 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get dayYesterday => 'کل';
+
+  @override
+  String get brainDumpCloseTooltip => 'بند کریں';
+
+  @override
+  String get brainDumpTabCapture => 'فوری اندراج';
+
+  @override
+  String get brainDumpTabInbox => 'ان باکس';
+
+  @override
+  String brainDumpTabInboxCount(Object count) {
+    return 'ان باکس ($count)';
+  }
+
+  @override
+  String get brainDumpPromptContact => 'رابطہ';
+
+  @override
+  String get brainDumpPromptContactPrefix => 'کال کریں ';
+
+  @override
+  String get brainDumpPromptErrand => 'کام';
+
+  @override
+  String get brainDumpPromptErrandPrefix => 'خریدیں ';
+
+  @override
+  String get brainDumpPromptIdea => 'خیال';
+
+  @override
+  String get brainDumpPromptIdeaPrefix => 'خیال: ';
+
+  @override
+  String get brainDumpPromptResearch => 'مطالعہ';
+
+  @override
+  String get brainDumpPromptResearchPrefix => 'مطالعہ و تحقیق: ';
+
+  @override
+  String get brainDumpHint =>
+      'ذہن میں جو کچھ ہے بے ترتیب لکھ دیں…\nمثال: عصر کے بعد احمد کو کال، کل چارجر خریدنا، نئی ویڈیو کا خیال';
+
+  @override
+  String get brainDumpEmptyWarning => 'پہلے جو ذہن میں ہے وہ لکھیں۔';
+
+  @override
+  String get brainDumpSavedInbox => 'ان باکس میں محفوظ ہو گیا۔';
+
+  @override
+  String get brainDumpTriageEmptyWarning =>
+      'چھانٹنے کے لیے کم از کم ایک لفظ لکھیں۔';
+
+  @override
+  String get brainDumpTriageUnclearWarning => 'براہ کرم واضح متن لکھیں۔';
+
+  @override
+  String brainDumpAppliedAll(Object count) {
+    return '$count آئٹمز کامیابی سے تقسیم ہو گئے ✨';
+  }
+
+  @override
+  String brainDumpApprovedSingle(Object title) {
+    return '«$title» شامل کر دیا گیا ✓';
+  }
+
+  @override
+  String brainDumpApprovedCount(Object count) {
+    return '$count آئٹمز شامل کر دیے گئے ✓';
+  }
+
+  @override
+  String get brainDumpTimeNow => 'ابھی';
+
+  @override
+  String brainDumpTimeMinsAgo(Object count) {
+    return '$count منٹ پہلے';
+  }
+
+  @override
+  String brainDumpTimeHoursAgo(Object count) {
+    return '$count گھنٹے پہلے';
+  }
+
+  @override
+  String get brainDumpBtnSave => 'محفوظ کریں';
+
+  @override
+  String get brainDumpBtnAnalyzing => 'چھانٹ رہا ہے…';
+
+  @override
+  String get brainDumpBtnSmartTriageAi => 'ذہین تقسیم (AI)';
+
+  @override
+  String get brainDumpBtnSmartTriage => 'ذہین تقسیم';
+
+  @override
+  String brainDumpSuggestionsTitle(Object count) {
+    return 'تجویز کردہ تقسیم ($count)';
+  }
+
+  @override
+  String get brainDumpSourceAi => 'مصنوعی ذہانت';
+
+  @override
+  String get brainDumpSourceFallback => 'مقامی (AI دستیاب نہیں)';
+
+  @override
+  String get brainDumpSourceLocal => 'فوری مقامی تقسیم';
+
+  @override
+  String get brainDumpBtnApplying => 'شامل ہو رہا ہے…';
+
+  @override
+  String brainDumpBtnApplyAll(Object count) {
+    return 'سب منظور اور شامل کریں ($count)';
+  }
+
+  @override
+  String get brainDumpInboxEmptyTitle => 'ان باکس خالی ہے';
+
+  @override
+  String get brainDumpInboxEmptySubtitle =>
+      'فوری اندراج سے عارضی محفوظ شدہ تمام نکات یہاں نظر آئیں گے۔';
+
+  @override
+  String brainDumpInboxTriageAll(Object count) {
+    return 'سب کو ایک ساتھ چھانٹیں ($count)';
+  }
+
+  @override
+  String get brainDumpInboxDeleted => 'آئٹم حذف کر دیا گیا۔';
+
+  @override
+  String get brainDumpInboxApprove => 'منظور';
+
+  @override
+  String get brainDumpInboxTriage => 'تقسیم';
+
+  @override
+  String get brainDumpEditSavedTitle => 'محفوظ متن میں ترمیم';
+
+  @override
+  String get triageKindTask => 'کام';
+
+  @override
+  String get triageKindContact => 'رابطہ';
+
+  @override
+  String get triageKindThought => 'خیال';
+
+  @override
+  String get triageKindThoughtFull => 'خیال / غور و فکر';
+
+  @override
+  String get triageNoPrayer => 'بغیر نماز';
+
+  @override
+  String get triageNoPrayerLong => 'نماز سے منسلک نہیں';
+
+  @override
+  String triageBeforePrayer(Object phase) {
+    return '$phase سے پہلے';
+  }
+
+  @override
+  String triageAfterPrayer(Object phase) {
+    return '$phase کے بعد';
+  }
+
+  @override
+  String get triageScheduleDaily => 'روزانہ';
+
+  @override
+  String get triageScheduleWeekly => 'ہفتہ وار';
+
+  @override
+  String triageScheduleWeeklyCount(Object count) {
+    return 'ہفتہ وار ($count)';
+  }
+
+  @override
+  String get triageScheduleWeeklyPick => 'ہفتہ وار (دن منتخب کریں)';
+
+  @override
+  String get triageScheduleMonthly => 'ماہانہ';
+
+  @override
+  String get triageScheduleOpen => 'کھلا';
+
+  @override
+  String get triageScheduleOpenLong => 'کھلا (بغیر تاریخ)';
+
+  @override
+  String get triageScheduleTomorrow => 'کل';
+
+  @override
+  String get triageScheduleTodayOnce => 'آج (ایک بار)';
+
+  @override
+  String get triageScheduleTomorrowOnce => 'کل (ایک بار)';
+
+  @override
+  String get triageProjectLabel => 'منصوبہ';
+
+  @override
+  String get triageNoProject => 'بغیر منصوبہ';
+
+  @override
+  String get triageCreateProject => 'نیا منصوبہ بنائیں';
+
+  @override
+  String get triageProjectNameHint => 'منصوبے کا نام…';
+
+  @override
+  String get triageEditTextTitle => 'متن میں ترمیم';
+
+  @override
+  String get triageEditTextHint => 'متن لکھیں…';
+
+  @override
+  String get weekdaySatShort => 'ہ';
+
+  @override
+  String get weekdaySunShort => 'ا';
+
+  @override
+  String get weekdayMonShort => 'پ';
+
+  @override
+  String get weekdayTueShort => 'م';
+
+  @override
+  String get weekdayWedShort => 'ب';
+
+  @override
+  String get weekdayThuShort => 'ج';
+
+  @override
+  String get weekdayFriShort => 'ج';
 }

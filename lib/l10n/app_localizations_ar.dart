@@ -901,4 +901,244 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dayYesterday => 'أمس';
+
+  @override
+  String get brainDumpCloseTooltip => 'إغلاق';
+
+  @override
+  String get brainDumpTabCapture => 'تفريغ سريع';
+
+  @override
+  String get brainDumpTabInbox => 'صندوق الانتظار';
+
+  @override
+  String brainDumpTabInboxCount(Object count) {
+    return 'صندوق الانتظار ($count)';
+  }
+
+  @override
+  String get brainDumpPromptContact => 'تواصل';
+
+  @override
+  String get brainDumpPromptContactPrefix => 'اكلم ';
+
+  @override
+  String get brainDumpPromptErrand => 'مشوار';
+
+  @override
+  String get brainDumpPromptErrandPrefix => 'اشتري ';
+
+  @override
+  String get brainDumpPromptIdea => 'فكرة';
+
+  @override
+  String get brainDumpPromptIdeaPrefix => 'فكرة: ';
+
+  @override
+  String get brainDumpPromptResearch => 'بحث';
+
+  @override
+  String get brainDumpPromptResearchPrefix => 'قراءة وبحث: ';
+
+  @override
+  String get brainDumpHint =>
+      'أفرغ كل ما في ذهنك هنا بلا ترتيب…\nمثال: اكلم أحمد بعد العصر، اشتري شاحن غداً، فكرة فيديو جديد';
+
+  @override
+  String get brainDumpEmptyWarning => 'اكتب ما يدور في ذهنك أولاً.';
+
+  @override
+  String get brainDumpSavedInbox => 'حُفظت في صندوق الانتظار.';
+
+  @override
+  String get brainDumpTriageEmptyWarning =>
+      'اكتب ما في ذهنك أولاً ولو بكلمة واحدة.';
+
+  @override
+  String get brainDumpTriageUnclearWarning => 'اكتب نصاً واضحاً للفرز.';
+
+  @override
+  String brainDumpAppliedAll(Object count) {
+    return 'تم فرز وتوزيع $count عناصر بنجاح ✨';
+  }
+
+  @override
+  String brainDumpApprovedSingle(Object title) {
+    return 'تم اعتماد «$title» ✓';
+  }
+
+  @override
+  String brainDumpApprovedCount(Object count) {
+    return 'تم اعتماد وتوزيع $count عناصر ✓';
+  }
+
+  @override
+  String get brainDumpTimeNow => 'الآن';
+
+  @override
+  String brainDumpTimeMinsAgo(Object count) {
+    return 'منذ $count د';
+  }
+
+  @override
+  String brainDumpTimeHoursAgo(Object count) {
+    return 'منذ $count س';
+  }
+
+  @override
+  String get brainDumpBtnSave => 'حفظ';
+
+  @override
+  String get brainDumpBtnAnalyzing => 'جاري الفرز…';
+
+  @override
+  String get brainDumpBtnSmartTriageAi => 'فرز ذكي (AI)';
+
+  @override
+  String get brainDumpBtnSmartTriage => 'فرز ذكي';
+
+  @override
+  String brainDumpSuggestionsTitle(Object count) {
+    return 'مقترح التوزيع ($count)';
+  }
+
+  @override
+  String get brainDumpSourceAi => 'ذكاء اصطناعي';
+
+  @override
+  String get brainDumpSourceFallback => 'محلي (تعذر AI)';
+
+  @override
+  String get brainDumpSourceLocal => 'فرز محلي فوري';
+
+  @override
+  String get brainDumpBtnApplying => 'جاري التوزيع…';
+
+  @override
+  String brainDumpBtnApplyAll(Object count) {
+    return 'اعتماد وتوزيع الكل ($count)';
+  }
+
+  @override
+  String get brainDumpInboxEmptyTitle => 'صندوق الانتظار فارغ';
+
+  @override
+  String get brainDumpInboxEmptySubtitle =>
+      'كل ما تحفظه مؤقتاً من تبويب «تفريغ سريع» سيظهر هنا لتفرزه بهدوء.';
+
+  @override
+  String brainDumpInboxTriageAll(Object count) {
+    return 'فرز الكل معاً ($count)';
+  }
+
+  @override
+  String get brainDumpInboxDeleted => 'تم حذف العنصر.';
+
+  @override
+  String get brainDumpInboxApprove => 'اعتماد';
+
+  @override
+  String get brainDumpInboxTriage => 'فرز';
+
+  @override
+  String get brainDumpEditSavedTitle => 'تعديل النص المحفوظ';
+
+  @override
+  String get triageKindTask => 'مهمة';
+
+  @override
+  String get triageKindContact => 'تواصل';
+
+  @override
+  String get triageKindThought => 'خاطرة';
+
+  @override
+  String get triageKindThoughtFull => 'خاطرة / تأمل';
+
+  @override
+  String get triageNoPrayer => 'بدون صلاة';
+
+  @override
+  String get triageNoPrayerLong => 'بدون ربط بصلاة';
+
+  @override
+  String triageBeforePrayer(Object phase) {
+    return 'قبل $phase';
+  }
+
+  @override
+  String triageAfterPrayer(Object phase) {
+    return 'بعد $phase';
+  }
+
+  @override
+  String get triageScheduleDaily => 'يومي';
+
+  @override
+  String get triageScheduleWeekly => 'أسبوعي';
+
+  @override
+  String triageScheduleWeeklyCount(Object count) {
+    return 'أسبوعي ($count)';
+  }
+
+  @override
+  String get triageScheduleWeeklyPick => 'أسبوعي (اختر الأيام)';
+
+  @override
+  String get triageScheduleMonthly => 'شهري';
+
+  @override
+  String get triageScheduleOpen => 'مفتوح';
+
+  @override
+  String get triageScheduleOpenLong => 'مفتوح (بلا موعد)';
+
+  @override
+  String get triageScheduleTomorrow => 'غداً';
+
+  @override
+  String get triageScheduleTodayOnce => 'اليوم (مرة واحدة)';
+
+  @override
+  String get triageScheduleTomorrowOnce => 'غداً (مرة واحدة)';
+
+  @override
+  String get triageProjectLabel => 'مشروع';
+
+  @override
+  String get triageNoProject => 'بدون مشروع';
+
+  @override
+  String get triageCreateProject => 'إنشاء مشروع جديد';
+
+  @override
+  String get triageProjectNameHint => 'اسم المشروع…';
+
+  @override
+  String get triageEditTextTitle => 'تعديل النص';
+
+  @override
+  String get triageEditTextHint => 'اكتب النص…';
+
+  @override
+  String get weekdaySatShort => 'س';
+
+  @override
+  String get weekdaySunShort => 'ح';
+
+  @override
+  String get weekdayMonShort => 'ن';
+
+  @override
+  String get weekdayTueShort => 'ث';
+
+  @override
+  String get weekdayWedShort => 'ر';
+
+  @override
+  String get weekdayThuShort => 'خ';
+
+  @override
+  String get weekdayFriShort => 'ج';
 }
