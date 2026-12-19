@@ -1609,5 +1609,7 @@
   "reflectionEditorWordCount": "{count} kelime",
   "reflectionStarterPrompt1": "Bugün şükrettiğiniz bir nimet nedir?",
   "reflectionStarterPrompt2": "Bugün dikkatinizi çeken bir ders veya düşünce",
-  "reflectionStarterPrompt3": "Şu an kalbinizdeki bir dua veya niyet"
+  "reflectionStarterPrompt3": "Şu an kalbinizdeki bir dua veya niyet",
+  "settingsHubPersonalizationSub": "Dil, yazı tipi, sözler ve proje görünürlüğü",
+  "settingsHubPrayerAlertsSub": "Konum, hesaplama yöntemi ve uyarılar"
 }

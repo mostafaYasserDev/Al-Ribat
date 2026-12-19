@@ -217,6 +217,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsSectionPrayer => 'Salat & Pengingat';
 
   @override
+  String get settingsHubPersonalizationSub =>
+      'Bahasa, font, kutipan, dan visibilitas proyek';
+
+  @override
+  String get settingsHubPrayerAlertsSub =>
+      'Lokasi, metode perhitungan, dan peringatan';
+
+  @override
   String get settingsSectionAi => 'Asisten AI';
 
   @override

@@ -217,6 +217,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSectionPrayer => 'Prayer & Alerts';
 
   @override
+  String get settingsHubPersonalizationSub =>
+      'Language, font, quotes, and project visibility';
+
+  @override
+  String get settingsHubPrayerAlertsSub =>
+      'Location, calculation method, and alerts';
+
+  @override
   String get settingsSectionAi => 'AI Assistant';
 
   @override

@@ -74,9 +74,7 @@ void main() {
 
     expect(find.text('الإعـدادات'), findsOneWidget);
     expect(find.text('التخصيص والمظهر'), findsOneWidget);
-    expect(find.text('الصلاة والموقع'), findsOneWidget);
-    expect(find.text('الإشعارات والتركيز'), findsOneWidget);
-    expect(find.text('المزامنة والنسخ'), findsOneWidget);
+    expect(find.text('الصلاة والتنبيهات'), findsOneWidget);
     expect(find.text('قفل التطبيق'), findsOneWidget);
     expect(find.text('عن التطبيق'), findsOneWidget);
     expect(find.byType(AnimatedSegmentedControl<AppThemeMode>), findsOneWidget);
@@ -97,7 +95,7 @@ void main() {
     await tester.pumpWidget(buildTestApp());
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('الصلاة والموقع'));
+    await tester.tap(find.text('الصلاة والتنبيهات'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('الصلاة والموقع'));
     await tester.pumpAndSettle();
@@ -127,7 +125,7 @@ void main() {
     await tester.pumpWidget(buildTestApp());
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('الإشعارات والتركيز'));
+    await tester.tap(find.text('الصلاة والتنبيهات'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('الإشعارات والتركيز'));
     await tester.pumpAndSettle();

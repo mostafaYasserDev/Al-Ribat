@@ -1609,5 +1609,7 @@
   "reflectionEditorWordCount": "{count} kata",
   "reflectionStarterPrompt1": "Nikmat apa yang Anda syukuri hari ini?",
   "reflectionStarterPrompt2": "Pelajaran atau gagasan yang berkesan hari ini",
-  "reflectionStarterPrompt3": "Doa atau niat di hati Anda saat ini"
+  "reflectionStarterPrompt3": "Doa atau niat di hati Anda saat ini",
+  "settingsHubPersonalizationSub": "Bahasa, font, kutipan, dan visibilitas proyek",
+  "settingsHubPrayerAlertsSub": "Lokasi, metode perhitungan, dan peringatan"
 }

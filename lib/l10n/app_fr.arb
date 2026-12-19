@@ -1609,5 +1609,7 @@
   "reflectionEditorWordCount": "{count} mots",
   "reflectionStarterPrompt1": "Pour quel bienfait êtes-vous reconnaissant aujourd'hui ?",
   "reflectionStarterPrompt2": "Une leçon ou une pensée marquante d'aujourd'hui",
-  "reflectionStarterPrompt3": "Une invocation ou une intention dans votre cœur"
+  "reflectionStarterPrompt3": "Une invocation ou une intention dans votre cœur",
+  "settingsHubPersonalizationSub": "Langue, police, citations et visibilité des projets",
+  "settingsHubPrayerAlertsSub": "Lieu, méthode de calcul et alertes"
 }

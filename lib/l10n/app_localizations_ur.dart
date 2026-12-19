@@ -217,6 +217,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get settingsSectionPrayer => 'نماز اور تنبیہات';
 
   @override
+  String get settingsHubPersonalizationSub =>
+      'زبان، فونٹ، اقوال اور منصوبوں کی نمائش';
+
+  @override
+  String get settingsHubPrayerAlertsSub => 'مقام، حساب کا طریقہ اور تنبیہات';
+
+  @override
   String get settingsSectionAi => 'ذہین معاون';
 
   @override

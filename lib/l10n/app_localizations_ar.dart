@@ -218,6 +218,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsSectionPrayer => 'الصلاة والتنبيهات';
 
   @override
+  String get settingsHubPersonalizationSub =>
+      'اللغة، الخط، العبارات، وظهور المشاريع';
+
+  @override
+  String get settingsHubPrayerAlertsSub => 'الموقع، طريقة الحساب، والتنبيهات';
+
+  @override
   String get settingsSectionAi => 'الذكاء الاصطناعي';
 
   @override

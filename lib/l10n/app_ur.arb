@@ -1609,5 +1609,7 @@
   "reflectionEditorWordCount": "{count} الفاظ",
   "reflectionStarterPrompt1": "آج آپ اللہ کی کس نعمت پر شکر گزار ہیں؟",
   "reflectionStarterPrompt2": "کوئی سبق یا خیال جو آج نمایاں رہا",
-  "reflectionStarterPrompt3": "کوئی دعا یا نیت جو اس وقت آپ کے دل میں ہے"
+  "reflectionStarterPrompt3": "کوئی دعا یا نیت جو اس وقت آپ کے دل میں ہے",
+  "settingsHubPersonalizationSub": "زبان، فونٹ، اقوال اور منصوبوں کی نمائش",
+  "settingsHubPrayerAlertsSub": "مقام، حساب کا طریقہ اور تنبیہات"
 }

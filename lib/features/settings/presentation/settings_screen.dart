@@ -12,12 +12,9 @@ import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../../services/cloud_sync_service.dart';
 import '../../ai_assistant/presentation/ai_settings_page.dart';
 import 'pages/about_app_screen.dart';
-import 'pages/appearance_settings_page.dart';
-import 'pages/home_projects_visibility_page.dart';
-import 'pages/language_settings_page.dart';
-import 'pages/notifications_timing_settings_page.dart';
+import 'pages/personalization_hub_page.dart';
+import 'pages/prayer_alerts_hub_page.dart';
 import 'pages/prayer_location_settings_page.dart';
-import 'pages/quotes_settings_page.dart';
 import 'pages/sync_backup_settings_page.dart';
 import 'widgets/app_lock_sheet.dart';
 import 'widgets/settings_ui_components.dart';
@@ -66,29 +63,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
     );
   }
 
-  String _homeProjectsSummary(AppLocalizations l10n, AppSettings settings) {
-    final projects = ref.watch(projectsProvider).valueOrNull ?? const [];
-    if (projects.isEmpty) {
-      return settings.showProjectTasksOnHome
-          ? l10n.settingsHomeProjectsStatusShown
-          : l10n.settingsHomeProjectsStatusHidden;
-    }
-    final shownCount =
-        projects.where((p) => settings.isProjectVisibleOnHome(p.name)).length;
-    if (shownCount == 0) return l10n.settingsHomeProjectsStatusHidden;
-    if (shownCount == projects.length) {
-      return l10n.settingsHomeProjectsStatusShown;
-    }
-    return l10n.settingsHomeProjectsStatusCustom(shownCount, projects.length);
-  }
-
-  String _locationSummary(AppLocalizations l10n, AppSettings settings) {
-    final loc = settings.prayerLocationMode == PrayerLocationMode.manual
-        ? (settings.manualLocationLabel ?? l10n.locationManual)
-        : l10n.locationAutoGps;
-    return '$loc • ${prayerMethodShortLabel(settings.prayerMethod, l10n)}';
-  }
-
   @override
   Widget build(BuildContext context) {
     final settings =
@@ -123,237 +97,116 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                     onTap: () => _pushPage(const SyncBackupSettingsPage()),
                   ),
                 ),
-                // 1. Personalization & Appearance
+                const SizedBox(height: 12),
                 _StaggeredEntrance(
                   controller: _introController,
                   intervalStart: 0.10,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                  child: SettingsGroupCard(
                     children: [
-                      SettingsSectionHeader(
-                        title: l10n.settingsSectionPersonalization,
-                      ),
-                      SettingsGroupCard(
-                        dividerIndent: 16,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.all(12),
-                            child: AnimatedSegmentedControl<AppThemeMode>(
-                              options: [
-                                SegmentOption(
-                                  value: AppThemeMode.light,
-                                  label: l10n.settingsThemeLight,
-                                  icon: Icons.light_mode_rounded,
-                                ),
-                                SegmentOption(
-                                  value: AppThemeMode.dark,
-                                  label: l10n.settingsThemeDark,
-                                  icon: Icons.dark_mode_rounded,
-                                ),
-                                SegmentOption(
-                                  value: AppThemeMode.system,
-                                  label: l10n.settingsThemeSystem,
-                                  icon: Icons.brightness_auto_rounded,
-                                ),
-                              ],
-                              selected: settings.themeMode,
-                              onChanged: (mode) async {
-                                await ref
-                                    .read(settingsProvider.notifier)
-                                    .updateSettings(
-                                      settings.copyWith(themeMode: mode),
-                                    );
-                              },
+                      Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: AnimatedSegmentedControl<AppThemeMode>(
+                          options: [
+                            SegmentOption(
+                              value: AppThemeMode.light,
+                              label: l10n.settingsThemeLight,
+                              icon: Icons.light_mode_rounded,
                             ),
-                          ),
-                          SettingsNavTile(
-                            icon: Icons.translate_rounded,
-                            iconColor: const Color(0xFF0A84FF),
-                            title: l10n.settingsLanguageLabel,
-                            subtitle: settings.language == AppLanguage.system
-                                ? l10n.settingsLanguageSystem
-                                : settings.language.nativeLabel,
-                            onTap: () =>
-                                _pushPage(const LanguageSettingsPage()),
-                          ),
-                          SettingsNavTile(
-                            icon: Icons.text_fields_rounded,
-                            iconColor: const Color(0xFF5E5CE6),
-                            title: l10n.settingsAppearanceTitle,
-                            subtitle:
-                                '${settings.fontFamily == AppFontFamily.custom ? (settings.customFontName ?? l10n.fontCustom) : settings.fontFamily.arabicLabel} • ${settings.numeralSystem.arabicLabel}',
-                            onTap: () =>
-                                _pushPage(const AppearanceSettingsPage()),
-                          ),
-                          SettingsNavTile(
-                            icon: Icons.format_quote_rounded,
-                            iconColor: const Color(0xFFD4AF37),
-                            title: l10n.settingsQuotesTitle,
-                            subtitle: settings.quoteDisplayMode ==
-                                    QuoteDisplayMode.pinned
-                                ? (settings.pinnedQuote ??
-                                    l10n.settingsQuotesSubtitle)
-                                : l10n.settingsQuotesSubtitle,
-                            onTap: () => _pushPage(const QuotesSettingsPage()),
-                          ),
-                          SettingsNavTile(
-                            icon: settings.showProjectTasksOnHome
-                                ? Icons.visibility_rounded
-                                : Icons.visibility_off_rounded,
-                            iconColor: const Color(0xFF00A86B),
-                            title: l10n.settingsHomeProjectsTitle,
-                            subtitle: l10n.settingsHomeProjectsSubtitle,
-                            trailingWidget: SettingsStatusPill(
-                              label: _homeProjectsSummary(l10n, settings),
-                              color: _homeProjectsSummary(l10n, settings) ==
-                                      l10n.settingsHomeProjectsStatusHidden
-                                  ? theme.colorScheme.onSurface
-                                      .withValues(alpha: 0.45)
-                                  : const Color(0xFF34C759),
+                            SegmentOption(
+                              value: AppThemeMode.dark,
+                              label: l10n.settingsThemeDark,
+                              icon: Icons.dark_mode_rounded,
                             ),
-                            onTap: () =>
-                                _pushPage(const HomeProjectsVisibilityPage()),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                // 2. Prayer & Alerts
-                _StaggeredEntrance(
-                  controller: _introController,
-                  intervalStart: 0.20,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SettingsSectionHeader(title: l10n.settingsSectionPrayer),
-                      SettingsGroupCard(
-                        children: [
-                          SettingsNavTile(
-                            icon: Icons.mosque_rounded,
-                            iconColor: const Color(0xFF1F6F4A),
-                            title: l10n.settingsPrayerLocationTitle,
-                            subtitle: _locationSummary(l10n, settings),
-                            onTap: () =>
-                                _pushPage(const PrayerLocationSettingsPage()),
-                          ),
-                          SettingsNavTile(
-                            icon: Icons.notifications_active_rounded,
-                            iconColor: const Color(0xFFFF3B30),
-                            title: l10n.settingsNotificationsTitle,
-                            subtitle: l10n.settingsNotificationsSubtitle,
-                            trailingWidget: SettingsStatusPill(
-                              label: settings.notificationsEnabled
-                                  ? l10n.statusEnabled
-                                  : l10n.statusDisabled,
-                              color: settings.notificationsEnabled
-                                  ? const Color(0xFF34C759)
-                                  : theme.colorScheme.onSurface
-                                      .withValues(alpha: 0.45),
+                            SegmentOption(
+                              value: AppThemeMode.system,
+                              label: l10n.settingsThemeSystem,
+                              icon: Icons.brightness_auto_rounded,
                             ),
-                            onTap: () => _pushPage(
-                              const NotificationsTimingSettingsPage(),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                // 3. AI Assistant (own dedicated category!)
-                _StaggeredEntrance(
-                  controller: _introController,
-                  intervalStart: 0.30,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SettingsSectionHeader(title: l10n.settingsSectionAi),
-                      SettingsGroupCard(
-                        children: [
-                          SettingsNavTile(
-                            icon: Icons.auto_awesome_rounded,
-                            iconColor: const Color(0xFF7C3AED),
-                            title: l10n.settingsAiTitle,
-                            subtitle: l10n.settingsAiSubtitle,
-                            onTap: () => _pushPage(const AiSettingsPage()),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                // 4. Data & Security
-                _StaggeredEntrance(
-                  controller: _introController,
-                  intervalStart: 0.40,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SettingsSectionHeader(
-                        title: l10n.settingsSectionDataSecurity,
-                      ),
-                      SettingsGroupCard(
-                        children: [
-                          SettingsNavTile(
-                            icon: Icons.cloud_sync_rounded,
-                            iconColor: const Color(0xFF007AFF),
-                            title: l10n.settingsSyncTitle,
-                            subtitle: l10n.settingsSyncSubtitle,
-                            onTap: () =>
-                                _pushPage(const SyncBackupSettingsPage()),
-                          ),
-                          KeyedSubtree(
-                            key: _lockTileKey,
-                            child: SettingsNavTile(
-                              icon: Icons.lock_rounded,
-                              iconColor: const Color(0xFF5856D6),
-                              title: l10n.settingsAppLockTitle,
-                              subtitle: l10n.settingsAppLockSubtitle,
-                              trailingWidget: SettingsStatusPill(
-                                label: _hasPin
-                                    ? l10n.statusActive
-                                    : l10n.statusInactive,
-                                color: _hasPin
-                                    ? const Color(0xFF34C759)
-                                    : theme.colorScheme.onSurface
-                                        .withValues(alpha: 0.45),
-                              ),
-                              onTap: () async {
-                                await showAppLockSheet(
-                                  context,
-                                  anchorKey: _lockTileKey,
+                          ],
+                          selected: settings.themeMode,
+                          onChanged: (mode) async {
+                            await ref
+                                .read(settingsProvider.notifier)
+                                .updateSettings(
+                                  settings.copyWith(themeMode: mode),
                                 );
-                                if (mounted) {
-                                  setState(
-                                    () => _hasPin = AppSecurity.hasPinSet(),
-                                  );
-                                }
-                              },
-                            ),
-                          ),
-                        ],
+                          },
+                        ),
                       ),
                     ],
                   ),
                 ),
-                // 5. About
+                const SizedBox(height: 14),
                 _StaggeredEntrance(
                   controller: _introController,
-                  intervalStart: 0.50,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                  intervalStart: 0.22,
+                  child: SettingsGroupCard(
                     children: [
-                      SettingsSectionHeader(title: l10n.settingsSectionAbout),
-                      SettingsGroupCard(
-                        children: [
-                          SettingsNavTile(
-                            icon: Icons.info_rounded,
-                            iconColor: const Color(0xFF8E8E93),
-                            title: l10n.settingsAboutTitle,
-                            subtitle: l10n.settingsAboutSubtitle,
-                            onTap: () => _pushPage(const AboutAppScreen()),
+                      SettingsNavTile(
+                        icon: Icons.palette_rounded,
+                        iconColor: const Color(0xFF5E5CE6),
+                        title: l10n.settingsSectionPersonalization,
+                        subtitle: l10n.settingsHubPersonalizationSub,
+                        onTap: () => _pushPage(const PersonalizationHubPage()),
+                      ),
+                      SettingsNavTile(
+                        icon: Icons.mosque_rounded,
+                        iconColor: const Color(0xFF1F6F4A),
+                        title: l10n.settingsSectionPrayer,
+                        subtitle: l10n.settingsHubPrayerAlertsSub,
+                        onTap: () => _pushPage(const PrayerAlertsHubPage()),
+                      ),
+                      SettingsNavTile(
+                        icon: Icons.auto_awesome_rounded,
+                        iconColor: const Color(0xFF7C3AED),
+                        title: l10n.settingsAiTitle,
+                        subtitle: l10n.settingsAiSubtitle,
+                        onTap: () => _pushPage(const AiSettingsPage()),
+                      ),
+                      KeyedSubtree(
+                        key: _lockTileKey,
+                        child: SettingsNavTile(
+                          icon: Icons.lock_rounded,
+                          iconColor: const Color(0xFF5856D6),
+                          title: l10n.settingsAppLockTitle,
+                          subtitle: l10n.settingsAppLockSubtitle,
+                          trailingWidget: SettingsStatusPill(
+                            label: _hasPin
+                                ? l10n.statusActive
+                                : l10n.statusInactive,
+                            color: _hasPin
+                                ? const Color(0xFF34C759)
+                                : theme.colorScheme.onSurface
+                                    .withValues(alpha: 0.45),
                           ),
-                        ],
+                          onTap: () async {
+                            await showAppLockSheet(
+                              context,
+                              anchorKey: _lockTileKey,
+                            );
+                            if (mounted) {
+                              setState(
+                                () => _hasPin = AppSecurity.hasPinSet(),
+                              );
+                            }
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 14),
+                _StaggeredEntrance(
+                  controller: _introController,
+                  intervalStart: 0.36,
+                  child: SettingsGroupCard(
+                    children: [
+                      SettingsNavTile(
+                        icon: Icons.info_rounded,
+                        iconColor: const Color(0xFF8E8E93),
+                        title: l10n.settingsAboutTitle,
+                        subtitle: l10n.settingsAboutSubtitle,
+                        onTap: () => _pushPage(const AboutAppScreen()),
                       ),
                     ],
                   ),
@@ -384,8 +237,8 @@ class _AccountHeaderCard extends StatelessWidget {
         return SettingsGroupCard(
           dividerIndent: 16,
           children: [
-            PressableScale(
-              onTap: onTap,
+            Material(
+              color: Colors.transparent,
               child: InkWell(
                 onTap: onTap,
                 child: Padding(

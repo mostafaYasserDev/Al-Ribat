@@ -508,6 +508,18 @@ abstract class AppLocalizations {
   /// **'الصلاة والتنبيهات'**
   String get settingsSectionPrayer;
 
+  /// No description provided for @settingsHubPersonalizationSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللغة، الخط، العبارات، وظهور المشاريع'**
+  String get settingsHubPersonalizationSub;
+
+  /// No description provided for @settingsHubPrayerAlertsSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموقع، طريقة الحساب، والتنبيهات'**
+  String get settingsHubPrayerAlertsSub;
+
   /// No description provided for @settingsSectionAi.
   ///
   /// In ar, this message translates to:

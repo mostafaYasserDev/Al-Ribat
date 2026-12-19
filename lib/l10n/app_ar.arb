@@ -88,6 +88,8 @@
   "scaleLarge": "كبير",
   "settingsSectionPersonalization": "التخصيص والمظهر",
   "settingsSectionPrayer": "الصلاة والتنبيهات",
+  "settingsHubPersonalizationSub": "اللغة، الخط، العبارات، وظهور المشاريع",
+  "settingsHubPrayerAlertsSub": "الموقع، طريقة الحساب، والتنبيهات",
   "settingsSectionAi": "الذكاء الاصطناعي",
   "settingsSectionDataSecurity": "البيانات والأمان",
   "settingsSectionAbout": "حول التطبيق",

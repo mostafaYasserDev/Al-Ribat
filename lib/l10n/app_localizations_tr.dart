@@ -218,6 +218,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsSectionPrayer => 'Namaz ve Bildirimler';
 
   @override
+  String get settingsHubPersonalizationSub =>
+      'Dil, yazı tipi, sözler ve proje görünürlüğü';
+
+  @override
+  String get settingsHubPrayerAlertsSub =>
+      'Konum, hesaplama yöntemi ve uyarılar';
+
+  @override
   String get settingsSectionAi => 'Yapay Zeka';
 
   @override
