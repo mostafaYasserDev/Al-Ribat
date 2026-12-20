@@ -20,7 +20,6 @@ import 'widgets/project_templates_sheet.dart';
 import 'widgets/bulk_assign_tasks_sheet.dart';
 import 'widgets/import_project_sheet.dart';
 import 'widgets/projects_grid_view.dart';
-import 'widgets/projects_overview_header.dart';
 
 class ProjectsScreen extends ConsumerStatefulWidget {
   const ProjectsScreen({super.key});
@@ -106,9 +105,10 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
               child: IgnorePointer(
                 ignoring: !hasProjects,
                 child: Container(
-                  height: 46,
+                  width: 52,
+                  height: 52,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(23),
+                    shape: BoxShape.circle,
                     gradient: LinearGradient(
                       begin: AlignmentDirectional.topStart,
                       end: AlignmentDirectional.bottomEnd,
@@ -116,7 +116,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                         Color.lerp(
                           theme.colorScheme.primary,
                           const Color(0xFF10B981),
-                          0.28,
+                          0.30,
                         )!,
                         theme.colorScheme.primary,
                       ],
@@ -124,49 +124,37 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                     boxShadow: isDark
                         ? [
                             BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.35),
-                              blurRadius: 14,
+                              color: Colors.black.withValues(alpha: 0.36),
+                              blurRadius: 16,
                               offset: const Offset(0, 6),
                             ),
                           ]
                         : [
                             BoxShadow(
                               color: theme.colorScheme.primary
-                                  .withValues(alpha: 0.28),
-                              blurRadius: 16,
-                              offset: const Offset(0, 6),
+                                  .withValues(alpha: 0.30),
+                              blurRadius: 18,
+                              offset: const Offset(0, 7),
                             ),
                           ],
                   ),
-                  child: Material(
-                    color: Colors.transparent,
-                    borderRadius: BorderRadius.circular(23),
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(23),
-                      onTap: () {
-                        HapticFeedback.lightImpact();
-                        _openNewProject(fabCtx);
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 18),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(
-                              Icons.add_rounded,
-                              size: 20,
-                              color: Colors.white,
-                            ),
-                            const SizedBox(width: 6),
-                            Text(
-                              l10n.projectsNewButton,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w800,
-                                fontSize: 13.5,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ],
+                  child: Tooltip(
+                    message: l10n.projectsNewButton,
+                    child: Material(
+                      color: Colors.transparent,
+                      shape: const CircleBorder(),
+                      child: InkWell(
+                        customBorder: const CircleBorder(),
+                        onTap: () {
+                          HapticFeedback.lightImpact();
+                          _openNewProject(fabCtx);
+                        },
+                        child: const Center(
+                          child: Icon(
+                            Icons.add_rounded,
+                            size: 26,
+                            color: Colors.white,
+                          ),
                         ),
                       ),
                     ),
@@ -176,123 +164,158 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
             ),
           ),
         ),
-        body: CustomScrollView(
-          physics: const BouncingScrollPhysics(
-            parent: AlwaysScrollableScrollPhysics(),
-          ),
-          slivers: [
-            SliverAppBar(
-              pinned: true,
-              stretch: true,
-              expandedHeight: 92,
-              elevation: 0,
-              scrolledUnderElevation: 0,
-              backgroundColor: theme.scaffoldBackgroundColor,
-              actions: hasProjects
-                  ? [
-                      Padding(
-                        padding: const EdgeInsetsDirectional.only(end: 16),
-                        child: KeyedSubtree(
-                          key: _menuBtnKey,
-                          child: _HeaderActionButton(
-                            tooltip: l10n.projectsMenuTitle,
-                            icon: Icons.more_horiz_rounded,
-                            isDark: isDark,
-                            onTap: () => _openActionsMenu(
-                              context,
-                              ungroupedCount: general.length,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ]
-                  : null,
-              flexibleSpace: FlexibleSpaceBar(
-                titlePadding: EdgeInsetsDirectional.only(
-                  start: 20,
-                  bottom: 14,
-                  end: hasProjects ? 72 : 20,
-                ),
-                centerTitle: false,
-                title: Text(
-                  AppTypography.kashidaDisplay(
-                    l10n.projectsTitle,
-                    fontFamily:
-                        ref.watch(settingsProvider).valueOrNull?.fontFamily ??
-                            AppFontFamily.thmanyah,
-                    locale: Localizations.localeOf(context),
+        body: Stack(
+          children: [
+            Positioned.fill(
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: RadialGradient(
+                      center: const AlignmentDirectional(-0.85, -0.88),
+                      radius: 1.05,
+                      colors: [
+                        theme.colorScheme.primary
+                            .withValues(alpha: isDark ? 0.11 : 0.06),
+                        Colors.transparent,
+                      ],
+                    ),
                   ),
-                  semanticsLabel: l10n.projectsTitle,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 20,
-                    letterSpacing: -0.2,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              bottom: PreferredSize(
-                preferredSize: const Size.fromHeight(0.6),
-                child: Container(
-                  height: 0.6,
-                  color: theme.colorScheme.onSurface
-                      .withValues(alpha: isDark ? 0.08 : 0.06),
                 ),
               ),
             ),
-            projectsAsync.when(
-              loading: () => const SliverFillRemaining(
-                hasScrollBody: false,
-                child: Center(child: CircularProgressIndicator()),
-              ),
-              error: (err, _) => SliverFillRemaining(
-                hasScrollBody: false,
-                child: AppErrorView(
-                  error: err,
-                  onRetry: () => ref.invalidate(activitiesProvider),
+            Positioned.fill(
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: RadialGradient(
+                      center: const AlignmentDirectional(0.9, 0.72),
+                      radius: 0.95,
+                      colors: [
+                        const Color(0xFF007AFF)
+                            .withValues(alpha: isDark ? 0.06 : 0.035),
+                        Colors.transparent,
+                      ],
+                    ),
+                  ),
                 ),
               ),
-              data: (projects) {
-                return SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 96),
-                  sliver: SliverList(
-                    delegate: SliverChildListDelegate([
-                      if (projects.isNotEmpty) ...[
-                        ProjectsOverviewHeader(
-                          projects: projects,
-                          onOpenTemplates: () => _openTemplates(context),
-                        ),
-                        const SizedBox(height: 16),
-                      ],
-                      ProjectsGridView(
-                        projects: projects,
-                        onSelectProject: (p) => Navigator.push(
-                          context,
-                          CupertinoPageRoute<void>(
-                            builder: (_) =>
-                                ProjectDetailsScreen(projectName: p.name),
+            ),
+            CustomScrollView(
+              physics: const BouncingScrollPhysics(
+                parent: AlwaysScrollableScrollPhysics(),
+              ),
+              slivers: [
+                SliverAppBar(
+                  pinned: true,
+                  stretch: true,
+                  expandedHeight: 92,
+                  elevation: 0,
+                  scrolledUnderElevation: 0,
+                  backgroundColor: Colors.transparent,
+                  actions: hasProjects
+                      ? [
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(end: 16),
+                            child: KeyedSubtree(
+                              key: _menuBtnKey,
+                              child: _HeaderActionButton(
+                                tooltip: l10n.projectsMenuTitle,
+                                icon: Icons.more_horiz_rounded,
+                                isDark: isDark,
+                                onTap: () => _openActionsMenu(
+                                  context,
+                                  ungroupedCount: general.length,
+                                ),
+                              ),
+                            ),
                           ),
-                        ),
-                        onOpenTemplates: () => _openTemplates(context),
-                        onNewProject: () => _openNewProject(context),
-                        onImportProject: () => ImportProjectSheet.open(context),
+                        ]
+                      : null,
+                  flexibleSpace: FlexibleSpaceBar(
+                    titlePadding: EdgeInsetsDirectional.only(
+                      start: 20,
+                      bottom: 14,
+                      end: hasProjects ? 72 : 20,
+                    ),
+                    centerTitle: false,
+                    title: Text(
+                      AppTypography.kashidaDisplay(
+                        l10n.projectsTitle,
+                        fontFamily: ref
+                                .watch(settingsProvider)
+                                .valueOrNull
+                                ?.fontFamily ??
+                            AppFontFamily.thmanyah,
+                        locale: Localizations.localeOf(context),
                       ),
-                      if (general.isNotEmpty) ...[
-                        const SizedBox(height: 16),
-                        GeneralTasksBottomCard(
-                          tasks: general,
-                          onToggleDone: (act) =>
-                              ProjectTaskActions.toggleDone(context, ref, act),
-                          onOpenDetails: (act, anchorCtx) =>
-                              ProjectTaskActions.openDetails(
-                                  anchorCtx, ref, act),
-                        ),
-                      ],
-                    ]),
+                      semanticsLabel: l10n.projectsTitle,
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 20,
+                        letterSpacing: -0.2,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
-                );
-              },
+                  bottom: PreferredSize(
+                    preferredSize: const Size.fromHeight(0.6),
+                    child: Container(
+                      height: 0.6,
+                      color: theme.colorScheme.onSurface
+                          .withValues(alpha: isDark ? 0.08 : 0.06),
+                    ),
+                  ),
+                ),
+                projectsAsync.when(
+                  loading: () => const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Center(child: CircularProgressIndicator()),
+                  ),
+                  error: (err, _) => SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: AppErrorView(
+                      error: err,
+                      onRetry: () => ref.invalidate(activitiesProvider),
+                    ),
+                  ),
+                  data: (projects) {
+                    return SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(16, 14, 16, 96),
+                      sliver: SliverList(
+                        delegate: SliverChildListDelegate([
+                          ProjectsGridView(
+                            projects: projects,
+                            onSelectProject: (p) => Navigator.push(
+                              context,
+                              CupertinoPageRoute<void>(
+                                builder: (_) =>
+                                    ProjectDetailsScreen(projectName: p.name),
+                              ),
+                            ),
+                            onOpenTemplates: () => _openTemplates(context),
+                            onNewProject: () => _openNewProject(context),
+                            onImportProject: () =>
+                                ImportProjectSheet.open(context),
+                          ),
+                          if (general.isNotEmpty) ...[
+                            const SizedBox(height: 16),
+                            GeneralTasksBottomCard(
+                              tasks: general,
+                              onToggleDone: (act) =>
+                                  ProjectTaskActions.toggleDone(
+                                      context, ref, act),
+                              onOpenDetails: (act, anchorCtx) =>
+                                  ProjectTaskActions.openDetails(
+                                      anchorCtx, ref, act),
+                            ),
+                          ],
+                        ]),
+                      ),
+                    );
+                  },
+                ),
+              ],
             ),
           ],
         ),
