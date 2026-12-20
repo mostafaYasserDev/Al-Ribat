@@ -16,6 +16,7 @@ import 'package:al_ribat/features/prayer/presentation/widgets/manual_location_di
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/features/settings/presentation/widgets/settings_ui_components.dart';
+import 'package:al_ribat/services/app_permissions.dart';
 
 Future<void> showLocationModeDialog(BuildContext context, WidgetRef ref) async {
   final box = Hive.box<String>('meta_box');
@@ -74,6 +75,7 @@ class _OnboardingLocationCard extends StatefulWidget {
 class _OnboardingLocationCardState extends State<_OnboardingLocationCard> {
   String? _errorMessage;
   bool _busy = false;
+  bool _enableNotifications = true;
 
   @override
   Widget build(BuildContext context) {
@@ -155,7 +157,48 @@ class _OnboardingLocationCardState extends State<_OnboardingLocationCard> {
                       ),
                     ),
                   ],
-                  const SizedBox(height: 22),
+                  const SizedBox(height: 18),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colorScheme.onSurface.withValues(alpha: 0.05),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.notifications_active_rounded,
+                          size: 18,
+                          color: _enableNotifications
+                              ? const Color(0xFFFF9500)
+                              : colorScheme.onSurface.withValues(alpha: 0.45),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            l10n.onboardingEnableNotif,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 12.5,
+                            ),
+                          ),
+                        ),
+                        Switch.adaptive(
+                          value: _enableNotifications,
+                          onChanged: _busy
+                              ? null
+                              : (v) {
+                                  HapticFeedback.selectionClick();
+                                  setState(() => _enableNotifications = v);
+                                },
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
                   PressableScale(
                     enabled: !_busy,
                     onTap: () => _handleAutomatic(context),
@@ -305,8 +348,19 @@ class _OnboardingLocationCardState extends State<_OnboardingLocationCard> {
       return;
     }
 
+    if (_enableNotifications) {
+      try {
+        await AppPermissions.requestNotificationIfNeeded();
+      } catch (e, st) {
+        reportError('AppShellLocationDialog.notifPermission', e, st);
+      }
+    }
     await widget.ref.read(settingsProvider.notifier).updateSettings(
-          cur.copyWith(prayerLocationMode: PrayerLocationMode.automatic),
+          cur.copyWith(
+            prayerLocationMode: PrayerLocationMode.automatic,
+            notificationsEnabled:
+                _enableNotifications ? true : cur.notificationsEnabled,
+          ),
         );
     await widget.box.put('location_pref_v1', '1');
     if (ctx.mounted) Navigator.pop(ctx);
@@ -324,6 +378,13 @@ class _OnboardingLocationCardState extends State<_OnboardingLocationCard> {
       latitude: picked.$1.latitude,
       longitude: picked.$1.longitude,
     );
+    if (_enableNotifications) {
+      try {
+        await AppPermissions.requestNotificationIfNeeded();
+      } catch (e, st) {
+        reportError('AppShellLocationDialog.notifPermission', e, st);
+      }
+    }
     await widget.ref.read(settingsProvider.notifier).updateSettings(
           cur.copyWith(
             prayerLocationMode: PrayerLocationMode.manual,
@@ -332,6 +393,8 @@ class _OnboardingLocationCardState extends State<_OnboardingLocationCard> {
             manualLocationLabel: picked.$2,
             prayerMethod: smart.method,
             asrMadhab: smart.madhab,
+            notificationsEnabled:
+                _enableNotifications ? true : cur.notificationsEnabled,
           ),
         );
     await widget.box.put('location_pref_v1', '1');

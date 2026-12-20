@@ -5613,28 +5613,35 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get onboardingS1Body =>
-      'Gününüzü düzenlemek, görevlerinizi namaz vakitlerine bağlamak ve huzurla kalıcı alışkanlıklar kurmak için sakin alanınız.';
+      'Namazı gününüzün merkezine koyun; görevlerinizi ezanlar arasında huzur ve netlikle düzenleyin.';
 
   @override
-  String get onboardingS2Title => 'Namazlar arasındaki gününüz';
+  String get onboardingS1Hadith =>
+      '“Bir namazdan sonra diğer namazı beklemek; işte Ribat budur.”';
+
+  @override
+  String get onboardingS2Title => 'Derin odak ve sakin tefekkür';
 
   @override
   String get onboardingS2Body =>
-      'Her namaz net bir duraktır; ezanlar arasındaki vakti sakin ve odaklanmış şekilde değerlendirin.';
+      'Namaz vakitleriyle uyumlu odak oturumları ve tefekkürlerinizi yazıp paylaşabileceğiniz sakin bir alan.';
 
   @override
-  String get onboardingS3Title => 'Derin odak ve düzenli projeler';
+  String get onboardingS3Title => 'Projeler ve kolay paylaşım';
 
   @override
   String get onboardingS3Body =>
-      'Büyük hedefleri küçük adımlara bölün ve namaz vakitleriyle uyumlu odak oturumlarına başlayın.';
+      'Büyük hedefleri gruplara ve görevlere bölün, şablonlarla başlayın veya .ribat / QR ile paylaşın.';
 
   @override
-  String get onboardingS4Title => 'Tefekkürleriniz ve verileriniz sizindir';
+  String get onboardingS3SharePill => '.ribat dosyası · QR';
+
+  @override
+  String get onboardingS4Title => 'Gizli ve size özel';
 
   @override
   String get onboardingS4Body =>
-      'Reklam ve takip olmadan tamamen çevrimdışı çalışır; yerel kilit ve güvenli yedekleme sunar.';
+      'Reklam ve takip olmadan %100 çevrimdışı, 6 dil, açık ve koyu tema ile yerel kilit koruması.';
 
   @override
   String get onboardingPillOffline => '%100 Çevrimdışı';
@@ -5646,17 +5653,26 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onboardingPillPrivate => 'Gizli ve Güvenli';
 
   @override
+  String get onboardingPillLanguages => '6 Dil';
+
+  @override
+  String get onboardingPillTheme => 'Açık & Koyu';
+
+  @override
   String get onboardingS5Title => 'Başlamaya hazırsınız';
 
   @override
   String get onboardingS5Body =>
-      'Doğru vakitler için konumu ve namaz bildirimlerini şimdi açabilir veya daha sonra Ayarlar’dan düzenleyebilirsiniz.';
+      'Doğru vakitler için konumu otomatik veya manuel seçip bildirimleri şimdi açın ya da Ayarlar’dan düzenleyin.';
 
   @override
   String get onboardingEnableLocation => 'Konumu otomatik belirle';
 
   @override
   String get onboardingEnableLocationDone => 'Konum belirlendi';
+
+  @override
+  String get onboardingEnableLocationManual => 'Şehri manuel seç';
 
   @override
   String get onboardingEnableNotif => 'Namaz bildirimlerini aç';

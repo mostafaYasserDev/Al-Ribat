@@ -5628,28 +5628,35 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get onboardingS1Body =>
-      'Ruang tenang untuk menata hari, menautkan tugas ke waktu salat, dan membangun kebiasaan dengan penuh ketenangan.';
+      'Jadikan salat pusat harimu; atur tugas di antara azan dengan tenang dan jelas.';
 
   @override
-  String get onboardingS2Title => 'Harimu di antara waktu salat';
+  String get onboardingS1Hadith =>
+      '“Menunggu salat setelah salat — itulah Ribat.”';
+
+  @override
+  String get onboardingS2Title => 'Fokus mendalam & refleksi tenang';
 
   @override
   String get onboardingS2Body =>
-      'Setiap salat adalah penanda yang jelas; manfaatkan waktu di antara azan dengan tenang tanpa gangguan.';
+      'Sesi fokus selaras waktu salat, ditambah ruang tenang untuk menulis dan berbagi refleksi indah.';
 
   @override
-  String get onboardingS3Title => 'Fokus mendalam & proyek rapi';
+  String get onboardingS3Title => 'Proyek & berbagi dengan mudah';
 
   @override
   String get onboardingS3Body =>
-      'Pecah tujuan besar menjadi langkah ringan, dan mulai sesi fokus yang selaras dengan waktu salat.';
+      'Pecah tujuan besar jadi grup dan tugas jelas, mulai dari templat, atau bagikan lewat file .ribat atau QR.';
 
   @override
-  String get onboardingS4Title => 'Refleksi dan datamu milikmu';
+  String get onboardingS3SharePill => 'File .ribat · QR';
+
+  @override
+  String get onboardingS4Title => 'Privat & sesuai keinginanmu';
 
   @override
   String get onboardingS4Body =>
-      'Berjalan sepenuhnya offline tanpa iklan atau pelacakan, dengan kunci lokal dan cadangan yang aman.';
+      '100% offline tanpa iklan atau pelacakan, 6 bahasa, tema terang & gelap, dan kunci lokal.';
 
   @override
   String get onboardingPillOffline => '100% Offline';
@@ -5661,17 +5668,26 @@ class AppLocalizationsId extends AppLocalizations {
   String get onboardingPillPrivate => 'Aman & Privat';
 
   @override
+  String get onboardingPillLanguages => '6 Bahasa';
+
+  @override
+  String get onboardingPillTheme => 'Terang & Gelap';
+
+  @override
   String get onboardingS5Title => 'Siap memulai';
 
   @override
   String get onboardingS5Body =>
-      'Anda bisa mengaktifkan lokasi dan pengingat salat sekarang, atau mengaturnya nanti di Pengaturan.';
+      'Pilih lokasi otomatis atau manual dan aktifkan pengingat salat sekarang, atau nanti di Pengaturan.';
 
   @override
   String get onboardingEnableLocation => 'Deteksi lokasi otomatis';
 
   @override
   String get onboardingEnableLocationDone => 'Lokasi berhasil dideteksi';
+
+  @override
+  String get onboardingEnableLocationManual => 'Pilih kota secara manual';
 
   @override
   String get onboardingEnableNotif => 'Aktifkan pengingat salat';

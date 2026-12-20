@@ -5548,28 +5548,35 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onboardingS1Body =>
-      'مساحتك الهادئة لتنظيم يومك، ربط مهامك بالصلوات، وبناء عادات ثابتة بسكينة وإتقان.';
+      'اجعل الصلاة مركز يومك؛ قسّم مهامك بين الأذانين واستثمر وقتك بهدوء وإتقان.';
 
   @override
-  String get onboardingS2Title => 'يومك بين الصلوات';
+  String get onboardingS1Hadith =>
+      '«وَانْتِظَارُ الصَّلَاةِ بَعْدَ الصَّلَاةِ فَذَلِكُمُ الرِّبَاطُ»';
+
+  @override
+  String get onboardingS2Title => 'تركيز عميق وتأملات هادئة';
 
   @override
   String get onboardingS2Body =>
-      'كل صلاة محطة واضحة في يومك؛ استثمر الوقت بين الأذانين بوضوح وهدوء بدون تشتّت.';
+      'جلسات تركيز مربوطة بمواقيت الصلاة، ومساحة دافئة لتدوين خواطرك وتأملاتك ومشاركتها بجمال.';
 
   @override
-  String get onboardingS3Title => 'تركيز عميق ومشاريع منظّمة';
+  String get onboardingS3Title => 'مشاريعك ومشاركتها بسهولة';
 
   @override
   String get onboardingS3Body =>
-      'قسّم أهدافك الكبرى إلى خطوات ميسّرة، وانطلق في جلسات تركيز مربوطة بأوقات الصلاة.';
+      'قسّم أهدافك الكبرى إلى مجموعات ومهام واضحة، وابدأ بقوالب جاهزة أو شارك مشروعك بملف .ribat أو رمز QR.';
 
   @override
-  String get onboardingS4Title => 'تأملاتك وبياناتك ملكك';
+  String get onboardingS3SharePill => 'ملف .ribat · QR';
+
+  @override
+  String get onboardingS4Title => 'خصوصيتك وتجربة على مقاسك';
 
   @override
   String get onboardingS4Body =>
-      'يعمل أوفلاين بالكامل، بدون إعلانات أو تتبّع، مع حماية محلية ونسخ احتياطي آمن.';
+      'أوفلاين بالكامل، بدون إعلانات أو تتبّع، مع دعم 6 لغات، الوضع الفاتح والداكن، وقفل محلي لحماية بياناتك.';
 
   @override
   String get onboardingPillOffline => 'أوفلاين بالكامل';
@@ -5581,17 +5588,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingPillPrivate => 'حماية وخصوصية';
 
   @override
+  String get onboardingPillLanguages => '6 لغات';
+
+  @override
+  String get onboardingPillTheme => 'فاتح وداكن';
+
+  @override
   String get onboardingS5Title => 'جاهز للانطلاق';
 
   @override
   String get onboardingS5Body =>
-      'يمكنك تفعيل الموقع والتنبيهات الآن لحساب أوقات الصلاة بدقة، أو ضبطها لاحقاً من الإعدادات.';
+      'اختر موقعك تلقائياً أو يدوياً وفعّل تنبيهات الصلاة الآن لحساب أدق، أو اضبطها لاحقاً من الإعدادات.';
 
   @override
   String get onboardingEnableLocation => 'تحديد الموقع تلقائياً';
 
   @override
   String get onboardingEnableLocationDone => 'تم تحديد الموقع بنجاح';
+
+  @override
+  String get onboardingEnableLocationManual => 'اختيار المدينة يدوياً';
 
   @override
   String get onboardingEnableNotif => 'تفعيل تنبيهات الصلاة';

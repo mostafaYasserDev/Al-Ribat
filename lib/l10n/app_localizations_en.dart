@@ -5606,28 +5606,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingS1Body =>
-      'Your calm space to structure your day, anchor tasks to prayer times, and build steady habits with serenity.';
+      'Make prayer the center of your day; organize tasks between each Adhan with calm and clarity.';
 
   @override
-  String get onboardingS2Title => 'Your day between prayers';
+  String get onboardingS1Hadith =>
+      '“Waiting for the next prayer after a prayer — that is Ribat.”';
+
+  @override
+  String get onboardingS2Title => 'Deep focus & calm reflections';
 
   @override
   String get onboardingS2Body =>
-      'Every prayer is a clear milestone; make the most of the time between each Adhan calmly and without distraction.';
+      'Focus sessions synced with prayer windows, plus a serene space to capture and beautifully share reflections.';
 
   @override
-  String get onboardingS3Title => 'Deep focus & clear projects';
+  String get onboardingS3Title => 'Projects & effortless sharing';
 
   @override
   String get onboardingS3Body =>
-      'Break big goals into manageable steps, and enter focus sessions gracefully synced with your prayer windows.';
+      'Break big goals into clear groups and tasks, start from templates, or share projects via .ribat file or QR code.';
 
   @override
-  String get onboardingS4Title => 'Your reflections stay yours';
+  String get onboardingS3SharePill => '.ribat file · QR';
+
+  @override
+  String get onboardingS4Title => 'Private & tailored to you';
 
   @override
   String get onboardingS4Body =>
-      'Works completely offline with zero ads or tracking, local lock security, and safe private backups.';
+      '100% offline with zero ads or tracking, 6 languages, light & dark themes, and local lock protection.';
 
   @override
   String get onboardingPillOffline => '100% Offline';
@@ -5639,17 +5646,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingPillPrivate => 'Private & Safe';
 
   @override
+  String get onboardingPillLanguages => '6 Languages';
+
+  @override
+  String get onboardingPillTheme => 'Light & Dark';
+
+  @override
   String get onboardingS5Title => 'Ready to begin';
 
   @override
   String get onboardingS5Body =>
-      'You can enable location and prayer alerts now for accurate times, or configure them anytime in Settings.';
+      'Choose automatic or manual location and enable prayer alerts now for accurate times, or anytime in Settings.';
 
   @override
   String get onboardingEnableLocation => 'Detect location automatically';
 
   @override
   String get onboardingEnableLocationDone => 'Location detected';
+
+  @override
+  String get onboardingEnableLocationManual => 'Choose city manually';
 
   @override
   String get onboardingEnableNotif => 'Enable prayer alerts';

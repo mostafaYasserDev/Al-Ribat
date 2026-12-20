@@ -5595,28 +5595,35 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get onboardingS1Body =>
-      'اپنے دن کو منظم کرنے، کاموں کو نمازوں سے جوڑنے اور سکون کے ساتھ پائیدار عادات بنانے کی پرسکون جگہ۔';
+      'نماز کو اپنے دن کا مرکز بنائیں؛ دو اذانوں کے درمیان اپنے کام سکون اور وضاحت کے ساتھ ترتیب دیں۔';
 
   @override
-  String get onboardingS2Title => 'نمازوں کے درمیان آپ کا دن';
+  String get onboardingS1Hadith =>
+      '”ایک نماز کے بعد دوسری نماز کا انتظار کرنا، یہی رباط ہے۔“';
+
+  @override
+  String get onboardingS2Title => 'گہری توجہ اور پرسکون تأملات';
 
   @override
   String get onboardingS2Body =>
-      'ہر نماز آپ کے دن کا ایک واضح سنگ میل ہے؛ دو اذانوں کے درمیان کے وقت کو سکون سے استعمال کریں۔';
+      'نماز کے اوقات سے ہم آہنگ توجہ کے سیشن اور اپنے تأملات لکھنے اور خوبصورتی سے شیئر کرنے کی جگہ۔';
 
   @override
-  String get onboardingS3Title => 'گہری توجہ اور منظم منصوبے';
+  String get onboardingS3Title => 'منصوبے اور آسان شیئرنگ';
 
   @override
   String get onboardingS3Body =>
-      'بڑے اہداف کو آسان مراحل میں تقسیم کریں اور نماز کے اوقات سے ہم آہنگ توجہ کے سیشن شروع کریں۔';
+      'بڑے اہداف کو واضح گروپوں اور کاموں میں تقسیم کریں، ٹیمپلیٹ سے شروع کریں یا .ribat / QR سے شیئر کریں۔';
 
   @override
-  String get onboardingS4Title => 'آپ کے تأملات اور ڈیٹا صرف آپ کے ہیں';
+  String get onboardingS3SharePill => '.ribat فائل · QR';
+
+  @override
+  String get onboardingS4Title => 'نجی اور آپ کی پسند کے مطابق';
 
   @override
   String get onboardingS4Body =>
-      'بغیر اشتہارات یا ٹریکنگ کے مکمل طور پر آف لائن کام کرتا ہے، مقامی لاک اور محفوظ بیک اپ کے ساتھ۔';
+      'مکمل آف لائن، بغیر اشتہارات یا ٹریکنگ کے، 6 زبانیں، لائٹ اور ڈارک تھیم اور مقامی لاک تحفظ۔';
 
   @override
   String get onboardingPillOffline => 'مکمل آف لائن';
@@ -5628,17 +5635,26 @@ class AppLocalizationsUr extends AppLocalizations {
   String get onboardingPillPrivate => 'محفوظ اور نجی';
 
   @override
+  String get onboardingPillLanguages => '6 زبانیں';
+
+  @override
+  String get onboardingPillTheme => 'لائٹ و ڈارک';
+
+  @override
   String get onboardingS5Title => 'شروع کرنے کے لیے تیار';
 
   @override
   String get onboardingS5Body =>
-      'درست اوقات کے لیے آپ ابھی مقام اور نماز کے الرٹ فعال کر سکتے ہیں، یا بعد میں ترتیبات میں سیٹ کریں۔';
+      'درست اوقات کے لیے خودکار یا دستی مقام منتخب کریں اور الرٹ ابھی فعال کریں، یا بعد میں ترتیبات میں۔';
 
   @override
   String get onboardingEnableLocation => 'مقام خودکار طریقے سے معلوم کریں';
 
   @override
   String get onboardingEnableLocationDone => 'مقام معلوم ہو گیا';
+
+  @override
+  String get onboardingEnableLocationManual => 'شہر دستی طور پر منتخب کریں';
 
   @override
   String get onboardingEnableNotif => 'نماز کے الرٹ فعال کریں';

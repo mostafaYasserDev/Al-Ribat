@@ -5646,28 +5646,35 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get onboardingS1Body =>
-      'Votre espace apaisant pour organiser votre journée, lier vos tâches aux prières et cultiver des habitudes stables.';
+      'Placez la prière au centre de votre journée ; organisez vos tâches entre chaque Adhan avec sérénité.';
 
   @override
-  String get onboardingS2Title => 'Votre journée entre les prières';
+  String get onboardingS1Hadith =>
+      '« Attendre la prière après la prière — voilà le Ribat. »';
+
+  @override
+  String get onboardingS2Title => 'Focus profond & réflexions apaisantes';
 
   @override
   String get onboardingS2Body =>
-      'Chaque prière est un repère clair ; profitez calmement du temps entre chaque Adhan sans distraction.';
+      'Des sessions de focus calées sur les prières et un espace apaisant pour écrire et partager vos réflexions.';
 
   @override
-  String get onboardingS3Title => 'Focus profond & projets clairs';
+  String get onboardingS3Title => 'Projets & partage facile';
 
   @override
   String get onboardingS3Body =>
-      'Découpez vos grands objectifs en étapes simples et lancez des sessions de focus calées sur les prières.';
+      'Découpez vos objectifs en groupes et tâches clairs, utilisez un modèle ou partagez via .ribat ou QR.';
 
   @override
-  String get onboardingS4Title => 'Vos réflexions restent à vous';
+  String get onboardingS3SharePill => 'Fichier .ribat · QR';
+
+  @override
+  String get onboardingS4Title => 'Privé & adapté à vous';
 
   @override
   String get onboardingS4Body =>
-      'Fonctionne entièrement hors ligne, sans publicité ni suivi, avec verrouillage local et sauvegardes sûres.';
+      '100 % hors ligne, sans pub ni suivi, 6 langues, thèmes clair & sombre et verrouillage local.';
 
   @override
   String get onboardingPillOffline => '100 % Hors ligne';
@@ -5679,17 +5686,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get onboardingPillPrivate => 'Privé et sûr';
 
   @override
+  String get onboardingPillLanguages => '6 Langues';
+
+  @override
+  String get onboardingPillTheme => 'Clair & Sombre';
+
+  @override
   String get onboardingS5Title => 'Prêt à commencer';
 
   @override
   String get onboardingS5Body =>
-      'Activez la localisation et les alertes de prière maintenant, ou réglez-les plus tard dans les Réglages.';
+      'Choisissez votre position auto ou manuelle et activez les alertes maintenant, ou plus tard dans Réglages.';
 
   @override
   String get onboardingEnableLocation => 'Détecter la position';
 
   @override
   String get onboardingEnableLocationDone => 'Position détectée';
+
+  @override
+  String get onboardingEnableLocationManual => 'Choisir la ville manuellement';
 
   @override
   String get onboardingEnableNotif => 'Activer les alertes de prière';

@@ -249,10 +249,10 @@ class HomePrayerHeroCard extends StatelessWidget {
             const SizedBox(height: 12),
             _CleanProgressBar(
               progress: progress,
-              color: light ? colorScheme.primary : colorScheme.secondary,
-              trackColor: light
-                  ? colorScheme.primary.withValues(alpha: 0.12)
-                  : Colors.white24,
+              color: currentVisual.color,
+              trackColor: currentVisual.color.withValues(
+                alpha: light ? 0.14 : 0.22,
+              ),
             ),
             const SizedBox(height: 12),
             _SlidingPrayerDock(
@@ -832,8 +832,11 @@ class _CleanProgressBarState extends State<_CleanProgressBar>
     final disabled = MediaQuery.disableAnimationsOf(context);
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final peakColor =
-        isDark ? const Color(0xFF34D399) : const Color(0xFF10B981);
+    final peakColor = Color.lerp(
+      widget.color,
+      Colors.white,
+      isDark ? 0.28 : 0.18,
+    )!;
 
     return RepaintBoundary(
       child: TweenAnimationBuilder<double>(

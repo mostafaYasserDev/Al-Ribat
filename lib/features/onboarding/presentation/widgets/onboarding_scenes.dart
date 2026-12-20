@@ -6,7 +6,7 @@ import 'package:al_ribat/core/theme/app_design_tokens.dart';
 import 'package:al_ribat/core/ui/design_system.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 
-/// Scene 1: Breathing geometric halo around the Al-Ribat emblem.
+/// Scene 1: Breathing emblem orbited by the 5 prayer-phase stars + Hadith pill.
 class OnboardingLogoScene extends StatelessWidget {
   const OnboardingLogoScene({
     super.key,
@@ -17,211 +17,138 @@ class OnboardingLogoScene extends StatelessWidget {
   final double pulse;
   final Color accent;
 
-  @override
-  Widget build(BuildContext context) {
-    final breathe = 0.94 + (0.06 * math.sin(pulse * math.pi * 2));
-    final ringAngle = pulse * math.pi * 2;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    return SizedBox(
-      width: 240,
-      height: 240,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Transform.scale(
-            scale: breathe,
-            child: Container(
-              width: 210,
-              height: 210,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: accent.withValues(alpha: isDark ? 0.14 : 0.08),
-              ),
-            ),
-          ),
-          Transform.rotate(
-            angle: ringAngle,
-            child: Container(
-              width: 162,
-              height: 162,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(52),
-                border: Border.all(
-                  color: accent.withValues(alpha: isDark ? 0.30 : 0.20),
-                  width: 1.2,
-                ),
-              ),
-            ),
-          ),
-          Transform.rotate(
-            angle: -ringAngle * 0.6 + math.pi / 4,
-            child: Container(
-              width: 146,
-              height: 146,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(46),
-                border: Border.all(
-                  color: accent.withValues(alpha: isDark ? 0.22 : 0.14),
-                  width: 1.0,
-                ),
-              ),
-            ),
-          ),
-          Container(
-            width: 96,
-            height: 96,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: AlignmentDirectional.topStart,
-                end: AlignmentDirectional.bottomEnd,
-                colors: [
-                  Color.lerp(accent, const Color(0xFF10B981), 0.35)!,
-                  accent,
-                ],
-              ),
-              borderRadius: BorderRadius.circular(28),
-              boxShadow: [
-                BoxShadow(
-                  color: accent.withValues(alpha: isDark ? 0.40 : 0.30),
-                  blurRadius: 28,
-                  offset: const Offset(0, 12),
-                ),
-              ],
-            ),
-            child: const Icon(
-              Icons.mosque_rounded,
-              color: Colors.white,
-              size: 46,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Scene 2: Live animated 5-prayer rhythm card cycling gently through phases.
-class OnboardingPrayerScene extends StatelessWidget {
-  const OnboardingPrayerScene({
-    super.key,
-    required this.pulse,
-  });
-
-  final double pulse;
+  static const _orbitColors = [
+    Color(0xFF3B82F6), // Fajr
+    Color(0xFFF59E0B), // Dhuhr
+    Color(0xFFFF9500), // Asr
+    Color(0xFFF43F5E), // Maghrib
+    Color(0xFF7C3AED), // Isha
+  ];
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final activeIdx = (pulse * 5).floor() % 5;
+    final breathe = 0.94 + (0.06 * math.sin(pulse * math.pi * 2));
+    final ringAngle = pulse * math.pi * 2;
 
-    final phases = [
-      (l10n.prayerFajr, Icons.wb_twilight_rounded, const Color(0xFF0A84FF)),
-      (l10n.prayerDhuhr, Icons.wb_sunny_rounded, const Color(0xFFFF9500)),
-      (l10n.prayerAsr, Icons.light_mode_rounded, const Color(0xFFF59E0B)),
-      (l10n.prayerMaghrib, Icons.nights_stay_rounded, const Color(0xFFF43F5E)),
-      (l10n.prayerIsha, Icons.dark_mode_rounded, const Color(0xFF5856D6)),
-    ];
-
-    final active = phases[activeIdx];
-
-    return InsetGroupedCard(
-      borderRadius: 26,
-      padding: const EdgeInsets.all(18),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(
+          width: 230,
+          height: 230,
+          child: Stack(
+            alignment: Alignment.center,
             children: [
-              SquircleIconBadge(
-                icon: active.$2,
-                color: active.$3,
-                size: 42,
-                iconSize: 21,
+              Transform.scale(
+                scale: breathe,
+                child: Container(
+                  width: 210,
+                  height: 210,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: accent.withValues(alpha: isDark ? 0.14 : 0.08),
+                  ),
+                ),
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      active.$1,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
+              Transform.rotate(
+                angle: ringAngle,
+                child: Container(
+                  width: 162,
+                  height: 162,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(52),
+                    border: Border.all(
+                      color: accent.withValues(alpha: isDark ? 0.28 : 0.18),
+                      width: 1.2,
                     ),
-                    const SizedBox(height: 2),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: ((pulse * 5) % 1.0).clamp(0.08, 1.0),
-                        minHeight: 5,
-                        color: active.$3,
-                        backgroundColor: active.$3.withValues(alpha: 0.14),
-                      ),
+                  ),
+                ),
+              ),
+              // 5 orbiting prayer-phase dots symbolizing prayer at the center
+              for (var i = 0; i < _orbitColors.length; i++)
+                Transform.translate(
+                  offset: Offset(
+                    96 * math.cos(ringAngle + i * (2 * math.pi / 5)),
+                    96 * math.sin(ringAngle + i * (2 * math.pi / 5)),
+                  ),
+                  child: Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: _orbitColors[i],
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: _orbitColors[i].withValues(alpha: 0.45),
+                          blurRadius: 8,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              Container(
+                width: 92,
+                height: 92,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: AlignmentDirectional.topStart,
+                    end: AlignmentDirectional.bottomEnd,
+                    colors: [
+                      Color.lerp(accent, const Color(0xFF10B981), 0.35)!,
+                      accent,
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(28),
+                  boxShadow: [
+                    BoxShadow(
+                      color: accent.withValues(alpha: isDark ? 0.40 : 0.30),
+                      blurRadius: 28,
+                      offset: const Offset(0, 12),
                     ),
                   ],
                 ),
+                child: const Icon(
+                  Icons.mosque_rounded,
+                  color: Colors.white,
+                  size: 44,
+                ),
               ),
             ],
           ),
-          const SizedBox(height: 18),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              for (var i = 0; i < phases.length; i++)
-                AnimatedContainer(
-                  duration: AppDesignTokens.fast,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 9,
-                  ),
-                  decoration: BoxDecoration(
-                    color: i == activeIdx
-                        ? phases[i].$3
-                        : (isDark
-                            ? Colors.white.withValues(alpha: 0.04)
-                            : Colors.black.withValues(alpha: 0.035)),
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        phases[i].$2,
-                        size: 18,
-                        color: i == activeIdx
-                            ? Colors.white
-                            : phases[i].$3.withValues(alpha: 0.78),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        phases[i].$1,
-                        style: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                          color: i == activeIdx
-                              ? Colors.white
-                              : theme.colorScheme.onSurface
-                                  .withValues(alpha: 0.65),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-            ],
+        ),
+        const SizedBox(height: 14),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          decoration: BoxDecoration(
+            color: accent.withValues(alpha: isDark ? 0.16 : 0.09),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: accent.withValues(alpha: isDark ? 0.25 : 0.16),
+              width: 0.7,
+            ),
           ),
-        ],
-      ),
+          child: Text(
+            l10n.onboardingS1Hadith,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall?.copyWith(
+              fontWeight: FontWeight.w700,
+              fontSize: 12,
+              color: isDark ? const Color(0xFF6EE7B7) : accent,
+              height: 1.4,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
 
-/// Scene 3: Overlapping Focus Timer & Project card with real Parallax shift.
-class OnboardingFocusProjectsScene extends StatelessWidget {
-  const OnboardingFocusProjectsScene({
+/// Scene 2: Overlapping Deep Focus Timer + Reflections card with live Parallax.
+class OnboardingFocusAndReflectionsScene extends StatelessWidget {
+  const OnboardingFocusAndReflectionsScene({
     super.key,
     required this.pageDelta,
     required this.pulse,
@@ -235,50 +162,53 @@ class OnboardingFocusProjectsScene extends StatelessWidget {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
     final sec = ((pulse * 60).floor() % 60).toString().padLeft(2, '0');
+    final bob = math.sin(pulse * math.pi * 2) * 5;
 
     return SizedBox(
-      height: 220,
+      height: 230,
       width: double.infinity,
       child: Stack(
         alignment: Alignment.center,
         children: [
           Transform.translate(
-            offset: Offset(pageDelta * 44 - 26, -34),
+            offset: Offset(pageDelta * 40 - 20, -40 + bob * 0.6),
             child: Transform.rotate(
-              angle: -0.05,
+              angle: -0.04,
               child: SizedBox(
-                width: 240,
+                width: 250,
                 child: InsetGroupedCard(
-                  borderRadius: 22,
-                  padding: const EdgeInsets.all(14),
+                  borderRadius: 24,
+                  padding: const EdgeInsets.all(16),
                   child: Row(
                     children: [
                       const SquircleIconBadge(
-                        icon: Icons.folder_special_rounded,
-                        color: Color(0xFF5856D6),
-                        size: 38,
-                        iconSize: 20,
+                        icon: Icons.center_focus_strong_rounded,
+                        color: Color(0xFF1F6F4A),
+                        size: 42,
+                        iconSize: 21,
                       ),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              l10n.projectsTitle,
-                              style: theme.textTheme.titleSmall?.copyWith(
+                              '24:$sec',
+                              textDirection: TextDirection.ltr,
+                              style: theme.textTheme.headlineSmall?.copyWith(
                                 fontWeight: FontWeight.w800,
+                                color: const Color(0xFF1F6F4A),
                               ),
                             ),
-                            const SizedBox(height: 5),
+                            const SizedBox(height: 4),
                             ClipRRect(
                               borderRadius: BorderRadius.circular(4),
-                              child: const LinearProgressIndicator(
-                                value: 0.68,
+                              child: LinearProgressIndicator(
+                                value: ((pulse * 3) % 1.0).clamp(0.15, 1.0),
                                 minHeight: 5,
-                                color: Color(0xFF5856D6),
-                                backgroundColor: Color(0x245856D6),
+                                color: const Color(0xFF1F6F4A),
+                                backgroundColor: const Color(0x221F6F4A),
                               ),
                             ),
                           ],
@@ -291,33 +221,55 @@ class OnboardingFocusProjectsScene extends StatelessWidget {
             ),
           ),
           Transform.translate(
-            offset: Offset(pageDelta * -28 + 22, 34),
+            offset: Offset(pageDelta * -28 + 20, 40 - bob),
             child: Transform.rotate(
               angle: 0.03,
               child: SizedBox(
-                width: 240,
+                width: 250,
                 child: InsetGroupedCard(
                   borderRadius: 24,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+                  padding: const EdgeInsets.all(16),
                   child: Row(
                     children: [
                       const SquircleIconBadge(
-                        icon: Icons.center_focus_strong_rounded,
-                        color: Color(0xFF1F6F4A),
-                        size: 40,
-                        iconSize: 20,
+                        icon: Icons.auto_stories_rounded,
+                        color: Color(0xFF7C3AED),
+                        size: 42,
+                        iconSize: 21,
                       ),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: Text(
-                          '24:$sec',
-                          textDirection: TextDirection.ltr,
-                          style: theme.textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 1.2,
-                            color: const Color(0xFF1F6F4A),
-                          ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.navReflections,
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Container(
+                              height: 6,
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF7C3AED)
+                                    .withValues(alpha: 0.16),
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            Container(
+                              height: 6,
+                              width: 110,
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF7C3AED)
+                                    .withValues(alpha: 0.10),
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
@@ -332,64 +284,219 @@ class OnboardingFocusProjectsScene extends StatelessWidget {
   }
 }
 
-/// Scene 4: Reflection sanctuary card + 3 serene privacy trust pills.
-class OnboardingPrivacyScene extends StatelessWidget {
-  const OnboardingPrivacyScene({super.key});
+/// Scene 3: Projects hierarchy card with animated task checks + `.ribat / QR` badge.
+class OnboardingProjectsShareScene extends StatelessWidget {
+  const OnboardingProjectsShareScene({
+    super.key,
+    required this.pageDelta,
+    required this.pulse,
+  });
+
+  final double pageDelta;
+  final double pulse;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final step = ((pulse * 4).floor() % 4);
+    final floatY = math.sin(pulse * math.pi * 2) * 4;
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        InsetGroupedCard(
-          borderRadius: 24,
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            children: [
-              const SquircleIconBadge(
-                icon: Icons.lock_rounded,
-                color: Color(0xFF7C3AED),
-                size: 56,
-                iconSize: 28,
-              ),
-              const SizedBox(height: 14),
-              Text(
-                l10n.onboardingS4Title,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
+    return SizedBox(
+      height: 230,
+      width: double.infinity,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Transform.translate(
+            offset: Offset(pageDelta * 20, -6),
+            child: SizedBox(
+              width: 270,
+              child: InsetGroupedCard(
+                borderRadius: 24,
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      children: [
+                        const SquircleIconBadge(
+                          icon: Icons.folder_special_rounded,
+                          color: Color(0xFF5856D6),
+                          size: 40,
+                          iconSize: 20,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                l10n.projectsTitle,
+                                style: theme.textTheme.titleSmall?.copyWith(
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              const SizedBox(height: 5),
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(4),
+                                child: LinearProgressIndicator(
+                                  value: (step / 3.0).clamp(0.12, 1.0),
+                                  minHeight: 5,
+                                  color: const Color(0xFF5856D6),
+                                  backgroundColor: const Color(0x225856D6),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                    for (var i = 0; i < 3; i++) ...[
+                      if (i > 0) const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          CircularCheckToggle(
+                            checked: i < step,
+                            color: const Color(0xFF5856D6),
+                            size: 18,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Container(
+                              height: 8,
+                              decoration: BoxDecoration(
+                                color: (i < step
+                                        ? const Color(0xFF5856D6)
+                                        : theme.colorScheme.onSurface)
+                                    .withValues(alpha: i < step ? 0.28 : 0.10),
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ],
                 ),
               ),
-              const SizedBox(height: 14),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                alignment: WrapAlignment.center,
-                children: [
-                  _TrustChip(
-                    icon: Icons.cloud_off_rounded,
-                    label: l10n.onboardingPillOffline,
-                    color: const Color(0xFF10B981),
-                  ),
-                  _TrustChip(
-                    icon: Icons.block_rounded,
-                    label: l10n.onboardingPillNoAds,
-                    color: const Color(0xFF0A84FF),
-                  ),
-                  _TrustChip(
-                    icon: Icons.verified_user_rounded,
-                    label: l10n.onboardingPillPrivate,
-                    color: const Color(0xFF7C3AED),
-                  ),
-                ],
+            ),
+          ),
+          PositionedDirectional(
+            end: 8,
+            bottom: 18 + floatY,
+            child: Transform.translate(
+              offset: Offset(pageDelta * -32, 0),
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF007AFF),
+                  borderRadius: BorderRadius.circular(16),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFF007AFF).withValues(alpha: 0.35),
+                      blurRadius: 16,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.qr_code_2_rounded,
+                      color: Colors.white,
+                      size: 18,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      l10n.onboardingS3SharePill,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Scene 4: Privacy, zero ads, offline, 6 languages, light & dark preview.
+class OnboardingPrivacyScene extends StatelessWidget {
+  const OnboardingPrivacyScene({
+    super.key,
+    required this.pulse,
+  });
+
+  final double pulse;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final showMoon = math.sin(pulse * math.pi * 2) > 0;
+
+    return InsetGroupedCard(
+      borderRadius: 26,
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 350),
+            child: SquircleIconBadge(
+              key: ValueKey(showMoon),
+              icon:
+                  showMoon ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
+              color:
+                  showMoon ? const Color(0xFF7C3AED) : const Color(0xFFF59E0B),
+              size: 56,
+              iconSize: 28,
+            ),
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            alignment: WrapAlignment.center,
+            children: [
+              _TrustChip(
+                icon: Icons.cloud_off_rounded,
+                label: l10n.onboardingPillOffline,
+                color: const Color(0xFF10B981),
+              ),
+              _TrustChip(
+                icon: Icons.block_rounded,
+                label: l10n.onboardingPillNoAds,
+                color: const Color(0xFF0A84FF),
+              ),
+              _TrustChip(
+                icon: Icons.verified_user_rounded,
+                label: l10n.onboardingPillPrivate,
+                color: const Color(0xFF7C3AED),
+              ),
+              _TrustChip(
+                icon: Icons.translate_rounded,
+                label: l10n.onboardingPillLanguages,
+                color: const Color(0xFFFF9500),
+              ),
+              _TrustChip(
+                icon: Icons.contrast_rounded,
+                label: l10n.onboardingPillTheme,
+                color: const Color(0xFF5856D6),
               ),
             ],
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -408,7 +515,7 @@ class _TrustChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.11),
         borderRadius: BorderRadius.circular(12),
@@ -432,19 +539,21 @@ class _TrustChip extends StatelessWidget {
   }
 }
 
-/// Scene 5: Optional quick setup (location & notifications).
+/// Scene 5: Optional quick setup (auto GPS / manual city + notifications).
 class OnboardingSetupScene extends StatelessWidget {
   const OnboardingSetupScene({
     super.key,
     required this.locationDone,
     required this.notifDone,
-    required this.onTapLocation,
+    required this.onTapLocationAuto,
+    required this.onTapLocationManual,
     required this.onTapNotif,
   });
 
   final bool locationDone;
   final bool notifDone;
-  final VoidCallback onTapLocation;
+  final VoidCallback onTapLocationAuto;
+  final VoidCallback onTapLocationManual;
   final VoidCallback onTapNotif;
 
   @override
@@ -466,7 +575,20 @@ class OnboardingSetupScene extends StatelessWidget {
                 ? l10n.onboardingEnableLocationDone
                 : l10n.onboardingEnableLocation,
             done: locationDone,
-            onTap: onTapLocation,
+            onTap: onTapLocationAuto,
+          ),
+          Divider(
+            height: AppDesignTokens.hairline,
+            thickness: AppDesignTokens.hairline,
+            indent: 64,
+            color: AppDesignTokens.hairlineColor(context),
+          ),
+          _SetupActionRow(
+            icon: Icons.location_city_rounded,
+            color: const Color(0xFF5856D6),
+            label: l10n.onboardingEnableLocationManual,
+            done: false,
+            onTap: onTapLocationManual,
           ),
           Divider(
             height: AppDesignTokens.hairline,

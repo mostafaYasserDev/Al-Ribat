@@ -8,6 +8,8 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/theme/app_design_tokens.dart';
 import 'package:al_ribat/core/theme/app_typography.dart';
+import 'package:al_ribat/features/prayer/domain/location_prayer_defaults.dart';
+import 'package:al_ribat/features/prayer/presentation/widgets/manual_location_dialog.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/services/app_permissions.dart';
@@ -138,6 +140,31 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
     if (mounted) setState(() => _locationDone = true);
   }
 
+  Future<void> _pickManualLocation() async {
+    HapticFeedback.selectionClick();
+    final picked = await showManualLocationPickerDialog(context);
+    if (picked == null || !mounted) return;
+    final cur = ref.read(settingsProvider).valueOrNull ?? AppSettings.defaults;
+    final smart = LocationPrayerDefaults.infer(
+      locationLabel: picked.$2,
+      latitude: picked.$1.latitude,
+      longitude: picked.$1.longitude,
+    );
+    await ref.read(settingsProvider.notifier).updateSettings(
+          cur.copyWith(
+            prayerLocationMode: PrayerLocationMode.manual,
+            manualLatitude: picked.$1.latitude,
+            manualLongitude: picked.$1.longitude,
+            manualLocationLabel: picked.$2,
+            prayerMethod: smart.method,
+            asrMadhab: smart.madhab,
+          ),
+        );
+    ref.invalidate(todayPrayerScheduleProvider);
+    ref.invalidate(prayerScheduleProvider);
+    if (mounted) setState(() => _locationDone = true);
+  }
+
   Future<void> _enableNotifications() async {
     HapticFeedback.lightImpact();
     try {
@@ -257,16 +284,20 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                                   pulse: pulse,
                                   accent: pageAccents[0],
                                 ),
-                              1 => OnboardingPrayerScene(pulse: pulse),
-                              2 => OnboardingFocusProjectsScene(
+                              1 => OnboardingFocusAndReflectionsScene(
                                   pageDelta: delta,
                                   pulse: pulse,
                                 ),
-                              3 => const OnboardingPrivacyScene(),
+                              2 => OnboardingProjectsShareScene(
+                                  pageDelta: delta,
+                                  pulse: pulse,
+                                ),
+                              3 => OnboardingPrivacyScene(pulse: pulse),
                               _ => OnboardingSetupScene(
                                   locationDone: _locationDone,
                                   notifDone: _notifDone,
-                                  onTapLocation: _enableLocation,
+                                  onTapLocationAuto: _enableLocation,
+                                  onTapLocationManual: _pickManualLocation,
                                   onTapNotif: _enableNotifications,
                                 ),
                             };

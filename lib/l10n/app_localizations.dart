@@ -10059,43 +10059,55 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingS1Body.
   ///
   /// In ar, this message translates to:
-  /// **'مساحتك الهادئة لتنظيم يومك، ربط مهامك بالصلوات، وبناء عادات ثابتة بسكينة وإتقان.'**
+  /// **'اجعل الصلاة مركز يومك؛ قسّم مهامك بين الأذانين واستثمر وقتك بهدوء وإتقان.'**
   String get onboardingS1Body;
+
+  /// No description provided for @onboardingS1Hadith.
+  ///
+  /// In ar, this message translates to:
+  /// **'«وَانْتِظَارُ الصَّلَاةِ بَعْدَ الصَّلَاةِ فَذَلِكُمُ الرِّبَاطُ»'**
+  String get onboardingS1Hadith;
 
   /// No description provided for @onboardingS2Title.
   ///
   /// In ar, this message translates to:
-  /// **'يومك بين الصلوات'**
+  /// **'تركيز عميق وتأملات هادئة'**
   String get onboardingS2Title;
 
   /// No description provided for @onboardingS2Body.
   ///
   /// In ar, this message translates to:
-  /// **'كل صلاة محطة واضحة في يومك؛ استثمر الوقت بين الأذانين بوضوح وهدوء بدون تشتّت.'**
+  /// **'جلسات تركيز مربوطة بمواقيت الصلاة، ومساحة دافئة لتدوين خواطرك وتأملاتك ومشاركتها بجمال.'**
   String get onboardingS2Body;
 
   /// No description provided for @onboardingS3Title.
   ///
   /// In ar, this message translates to:
-  /// **'تركيز عميق ومشاريع منظّمة'**
+  /// **'مشاريعك ومشاركتها بسهولة'**
   String get onboardingS3Title;
 
   /// No description provided for @onboardingS3Body.
   ///
   /// In ar, this message translates to:
-  /// **'قسّم أهدافك الكبرى إلى خطوات ميسّرة، وانطلق في جلسات تركيز مربوطة بأوقات الصلاة.'**
+  /// **'قسّم أهدافك الكبرى إلى مجموعات ومهام واضحة، وابدأ بقوالب جاهزة أو شارك مشروعك بملف .ribat أو رمز QR.'**
   String get onboardingS3Body;
+
+  /// No description provided for @onboardingS3SharePill.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف .ribat · QR'**
+  String get onboardingS3SharePill;
 
   /// No description provided for @onboardingS4Title.
   ///
   /// In ar, this message translates to:
-  /// **'تأملاتك وبياناتك ملكك'**
+  /// **'خصوصيتك وتجربة على مقاسك'**
   String get onboardingS4Title;
 
   /// No description provided for @onboardingS4Body.
   ///
   /// In ar, this message translates to:
-  /// **'يعمل أوفلاين بالكامل، بدون إعلانات أو تتبّع، مع حماية محلية ونسخ احتياطي آمن.'**
+  /// **'أوفلاين بالكامل، بدون إعلانات أو تتبّع، مع دعم 6 لغات، الوضع الفاتح والداكن، وقفل محلي لحماية بياناتك.'**
   String get onboardingS4Body;
 
   /// No description provided for @onboardingPillOffline.
@@ -10116,6 +10128,18 @@ abstract class AppLocalizations {
   /// **'حماية وخصوصية'**
   String get onboardingPillPrivate;
 
+  /// No description provided for @onboardingPillLanguages.
+  ///
+  /// In ar, this message translates to:
+  /// **'6 لغات'**
+  String get onboardingPillLanguages;
+
+  /// No description provided for @onboardingPillTheme.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاتح وداكن'**
+  String get onboardingPillTheme;
+
   /// No description provided for @onboardingS5Title.
   ///
   /// In ar, this message translates to:
@@ -10125,7 +10149,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingS5Body.
   ///
   /// In ar, this message translates to:
-  /// **'يمكنك تفعيل الموقع والتنبيهات الآن لحساب أوقات الصلاة بدقة، أو ضبطها لاحقاً من الإعدادات.'**
+  /// **'اختر موقعك تلقائياً أو يدوياً وفعّل تنبيهات الصلاة الآن لحساب أدق، أو اضبطها لاحقاً من الإعدادات.'**
   String get onboardingS5Body;
 
   /// No description provided for @onboardingEnableLocation.
@@ -10139,6 +10163,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم تحديد الموقع بنجاح'**
   String get onboardingEnableLocationDone;
+
+  /// No description provided for @onboardingEnableLocationManual.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار المدينة يدوياً'**
+  String get onboardingEnableLocationManual;
 
   /// No description provided for @onboardingEnableNotif.
   ///
