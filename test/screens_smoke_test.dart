@@ -24,7 +24,10 @@ void main() {
   });
 
   Future<void> pumpApp(WidgetTester tester) async {
-    Hive.box<String>('meta_box').put('location_pref_v1', '1');
+    final meta = Hive.box<String>('meta_box');
+    meta.put('location_pref_v1', '1');
+    meta.put('has_seen_onboarding_v1', 'true');
+    meta.put('settings', '{"language":"ar"}');
     await tester.pumpWidget(
       ProviderScope(
         overrides: [

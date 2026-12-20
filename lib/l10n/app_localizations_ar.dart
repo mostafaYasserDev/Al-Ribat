@@ -5527,4 +5527,75 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeHeaderAiLabel => 'مساعد';
+
+  @override
+  String get onboardingSkip => 'تخطي';
+
+  @override
+  String get onboardingNext => 'التالي';
+
+  @override
+  String get onboardingStart => 'ابدأ رحلتك';
+
+  @override
+  String get onboardingReplayTitle => 'إعادة مشاهدة مقدمة التطبيق';
+
+  @override
+  String get onboardingReplaySub => 'استعرض جولة الترحيب ومزايا الرباط من جديد';
+
+  @override
+  String get onboardingS1Title => 'أهلاً بك في الرباط';
+
+  @override
+  String get onboardingS1Body =>
+      'مساحتك الهادئة لتنظيم يومك، ربط مهامك بالصلوات، وبناء عادات ثابتة بسكينة وإتقان.';
+
+  @override
+  String get onboardingS2Title => 'يومك بين الصلوات';
+
+  @override
+  String get onboardingS2Body =>
+      'كل صلاة محطة واضحة في يومك؛ استثمر الوقت بين الأذانين بوضوح وهدوء بدون تشتّت.';
+
+  @override
+  String get onboardingS3Title => 'تركيز عميق ومشاريع منظّمة';
+
+  @override
+  String get onboardingS3Body =>
+      'قسّم أهدافك الكبرى إلى خطوات ميسّرة، وانطلق في جلسات تركيز مربوطة بأوقات الصلاة.';
+
+  @override
+  String get onboardingS4Title => 'تأملاتك وبياناتك ملكك';
+
+  @override
+  String get onboardingS4Body =>
+      'يعمل أوفلاين بالكامل، بدون إعلانات أو تتبّع، مع حماية محلية ونسخ احتياطي آمن.';
+
+  @override
+  String get onboardingPillOffline => 'أوفلاين بالكامل';
+
+  @override
+  String get onboardingPillNoAds => 'بدون إعلانات';
+
+  @override
+  String get onboardingPillPrivate => 'حماية وخصوصية';
+
+  @override
+  String get onboardingS5Title => 'جاهز للانطلاق';
+
+  @override
+  String get onboardingS5Body =>
+      'يمكنك تفعيل الموقع والتنبيهات الآن لحساب أوقات الصلاة بدقة، أو ضبطها لاحقاً من الإعدادات.';
+
+  @override
+  String get onboardingEnableLocation => 'تحديد الموقع تلقائياً';
+
+  @override
+  String get onboardingEnableLocationDone => 'تم تحديد الموقع بنجاح';
+
+  @override
+  String get onboardingEnableNotif => 'تفعيل تنبيهات الصلاة';
+
+  @override
+  String get onboardingEnableNotifDone => 'تم تفعيل التنبيهات';
 }

@@ -8,6 +8,7 @@ import 'package:al_ribat/core/theme/app_design_tokens.dart';
 import 'package:al_ribat/core/theme/app_typography.dart';
 import 'package:al_ribat/core/ui/design_system.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../../../core/ui_feedback.dart';
 import '../widgets/settings_ui_components.dart';
@@ -175,6 +176,23 @@ class AboutAppScreen extends ConsumerWidget {
                   SettingsSectionHeader(title: l10n.aboutSupportHeader),
                   SettingsGroupCard(
                     children: [
+                      SettingsNavTile(
+                        icon: Icons.auto_awesome_rounded,
+                        iconColor: const Color(0xFF1F6F4A),
+                        title: l10n.onboardingReplayTitle,
+                        subtitle: l10n.onboardingReplaySub,
+                        onTap: () {
+                          Navigator.of(context).push(
+                            CupertinoPageRoute<void>(
+                              fullscreenDialog: true,
+                              builder: (introCtx) => OnboardingScreen(
+                                isReplay: true,
+                                onComplete: () => Navigator.of(introCtx).pop(),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
                       SettingsNavTile(
                         icon: Icons.feedback_outlined,
                         iconColor: const Color(0xFF007AFF),

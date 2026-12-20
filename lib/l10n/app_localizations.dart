@@ -10019,6 +10019,138 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مساعد'**
   String get homeHeaderAiLabel;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخطي'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ رحلتك'**
+  String get onboardingStart;
+
+  /// No description provided for @onboardingReplayTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة مشاهدة مقدمة التطبيق'**
+  String get onboardingReplayTitle;
+
+  /// No description provided for @onboardingReplaySub.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعرض جولة الترحيب ومزايا الرباط من جديد'**
+  String get onboardingReplaySub;
+
+  /// No description provided for @onboardingS1Title.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلاً بك في الرباط'**
+  String get onboardingS1Title;
+
+  /// No description provided for @onboardingS1Body.
+  ///
+  /// In ar, this message translates to:
+  /// **'مساحتك الهادئة لتنظيم يومك، ربط مهامك بالصلوات، وبناء عادات ثابتة بسكينة وإتقان.'**
+  String get onboardingS1Body;
+
+  /// No description provided for @onboardingS2Title.
+  ///
+  /// In ar, this message translates to:
+  /// **'يومك بين الصلوات'**
+  String get onboardingS2Title;
+
+  /// No description provided for @onboardingS2Body.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل صلاة محطة واضحة في يومك؛ استثمر الوقت بين الأذانين بوضوح وهدوء بدون تشتّت.'**
+  String get onboardingS2Body;
+
+  /// No description provided for @onboardingS3Title.
+  ///
+  /// In ar, this message translates to:
+  /// **'تركيز عميق ومشاريع منظّمة'**
+  String get onboardingS3Title;
+
+  /// No description provided for @onboardingS3Body.
+  ///
+  /// In ar, this message translates to:
+  /// **'قسّم أهدافك الكبرى إلى خطوات ميسّرة، وانطلق في جلسات تركيز مربوطة بأوقات الصلاة.'**
+  String get onboardingS3Body;
+
+  /// No description provided for @onboardingS4Title.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأملاتك وبياناتك ملكك'**
+  String get onboardingS4Title;
+
+  /// No description provided for @onboardingS4Body.
+  ///
+  /// In ar, this message translates to:
+  /// **'يعمل أوفلاين بالكامل، بدون إعلانات أو تتبّع، مع حماية محلية ونسخ احتياطي آمن.'**
+  String get onboardingS4Body;
+
+  /// No description provided for @onboardingPillOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوفلاين بالكامل'**
+  String get onboardingPillOffline;
+
+  /// No description provided for @onboardingPillNoAds.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون إعلانات'**
+  String get onboardingPillNoAds;
+
+  /// No description provided for @onboardingPillPrivate.
+  ///
+  /// In ar, this message translates to:
+  /// **'حماية وخصوصية'**
+  String get onboardingPillPrivate;
+
+  /// No description provided for @onboardingS5Title.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاهز للانطلاق'**
+  String get onboardingS5Title;
+
+  /// No description provided for @onboardingS5Body.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكنك تفعيل الموقع والتنبيهات الآن لحساب أوقات الصلاة بدقة، أو ضبطها لاحقاً من الإعدادات.'**
+  String get onboardingS5Body;
+
+  /// No description provided for @onboardingEnableLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد الموقع تلقائياً'**
+  String get onboardingEnableLocation;
+
+  /// No description provided for @onboardingEnableLocationDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديد الموقع بنجاح'**
+  String get onboardingEnableLocationDone;
+
+  /// No description provided for @onboardingEnableNotif.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفعيل تنبيهات الصلاة'**
+  String get onboardingEnableNotif;
+
+  /// No description provided for @onboardingEnableNotifDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تفعيل التنبيهات'**
+  String get onboardingEnableNotifDone;
 }
 
 class _AppLocalizationsDelegate

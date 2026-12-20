@@ -5606,4 +5606,76 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get homeHeaderAiLabel => 'AI';
+
+  @override
+  String get onboardingSkip => 'Lewati';
+
+  @override
+  String get onboardingNext => 'Berikutnya';
+
+  @override
+  String get onboardingStart => 'Mulai perjalananmu';
+
+  @override
+  String get onboardingReplayTitle => 'Putar ulang intro aplikasi';
+
+  @override
+  String get onboardingReplaySub =>
+      'Lihat kembali tur sambutan dan fitur utama';
+
+  @override
+  String get onboardingS1Title => 'Selamat datang di Al-Ribat';
+
+  @override
+  String get onboardingS1Body =>
+      'Ruang tenang untuk menata hari, menautkan tugas ke waktu salat, dan membangun kebiasaan dengan penuh ketenangan.';
+
+  @override
+  String get onboardingS2Title => 'Harimu di antara waktu salat';
+
+  @override
+  String get onboardingS2Body =>
+      'Setiap salat adalah penanda yang jelas; manfaatkan waktu di antara azan dengan tenang tanpa gangguan.';
+
+  @override
+  String get onboardingS3Title => 'Fokus mendalam & proyek rapi';
+
+  @override
+  String get onboardingS3Body =>
+      'Pecah tujuan besar menjadi langkah ringan, dan mulai sesi fokus yang selaras dengan waktu salat.';
+
+  @override
+  String get onboardingS4Title => 'Refleksi dan datamu milikmu';
+
+  @override
+  String get onboardingS4Body =>
+      'Berjalan sepenuhnya offline tanpa iklan atau pelacakan, dengan kunci lokal dan cadangan yang aman.';
+
+  @override
+  String get onboardingPillOffline => '100% Offline';
+
+  @override
+  String get onboardingPillNoAds => 'Tanpa Iklan';
+
+  @override
+  String get onboardingPillPrivate => 'Aman & Privat';
+
+  @override
+  String get onboardingS5Title => 'Siap memulai';
+
+  @override
+  String get onboardingS5Body =>
+      'Anda bisa mengaktifkan lokasi dan pengingat salat sekarang, atau mengaturnya nanti di Pengaturan.';
+
+  @override
+  String get onboardingEnableLocation => 'Deteksi lokasi otomatis';
+
+  @override
+  String get onboardingEnableLocationDone => 'Lokasi berhasil dideteksi';
+
+  @override
+  String get onboardingEnableNotif => 'Aktifkan pengingat salat';
+
+  @override
+  String get onboardingEnableNotifDone => 'Pengingat diaktifkan';
 }

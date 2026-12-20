@@ -8,6 +8,7 @@ import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import '../core/theme/app_theme.dart';
 import '../core/theme/custom_font_loader.dart';
 import 'package:al_ribat/app/shell/app_shell.dart';
+import 'package:al_ribat/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:al_ribat/features/settings/presentation/widgets/app_lock_wrapper.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 
@@ -27,6 +28,31 @@ class _AlRibatAppState extends ConsumerState<AlRibatApp> {
   String? _cachedCustomPath;
   ThemeData? _cachedLight;
   ThemeData? _cachedDark;
+  late bool _showOnboarding;
+
+  @override
+  void initState() {
+    super.initState();
+    _showOnboarding = OnboardingStorage.shouldShow();
+  }
+
+  static Locale _resolveDeviceLocale(
+    List<Locale>? deviceLocales,
+    Iterable<Locale> supportedLocales,
+  ) {
+    if (deviceLocales != null) {
+      for (final device in deviceLocales) {
+        for (final supported in supportedLocales) {
+          if (supported.languageCode == device.languageCode) {
+            ActiveL10n.setLocaleCode(supported.languageCode);
+            return supported;
+          }
+        }
+      }
+    }
+    ActiveL10n.setLocaleCode('en');
+    return const Locale('en');
+  }
 
   void _ensureCustomFont(AppSettings settings) {
     if (settings.fontFamily != AppFontFamily.custom) return;
@@ -91,6 +117,7 @@ class _AlRibatAppState extends ConsumerState<AlRibatApp> {
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (ctx) => AppLocalizations.of(ctx).appTitle,
       locale: selectedLocale,
+      localeListResolutionCallback: _resolveDeviceLocale,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       theme: _cachedLight ?? AppTheme.lightTheme,
@@ -110,9 +137,13 @@ class _AlRibatAppState extends ConsumerState<AlRibatApp> {
           ),
         );
       },
-      home: const WithForegroundTask(
-        child: AppShell(),
-      ),
+      home: _showOnboarding
+          ? OnboardingScreen(
+              onComplete: () => setState(() => _showOnboarding = false),
+            )
+          : const WithForegroundTask(
+              child: AppShell(),
+            ),
     );
   }
 }

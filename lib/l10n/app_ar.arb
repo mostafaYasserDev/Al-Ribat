@@ -2659,5 +2659,27 @@
       }
     }
   },
-  "homeHeaderAiLabel": "مساعد"
+  "homeHeaderAiLabel": "مساعد",
+  "onboardingSkip": "تخطي",
+  "onboardingNext": "التالي",
+  "onboardingStart": "ابدأ رحلتك",
+  "onboardingReplayTitle": "إعادة مشاهدة مقدمة التطبيق",
+  "onboardingReplaySub": "استعرض جولة الترحيب ومزايا الرباط من جديد",
+  "onboardingS1Title": "أهلاً بك في الرباط",
+  "onboardingS1Body": "مساحتك الهادئة لتنظيم يومك، ربط مهامك بالصلوات، وبناء عادات ثابتة بسكينة وإتقان.",
+  "onboardingS2Title": "يومك بين الصلوات",
+  "onboardingS2Body": "كل صلاة محطة واضحة في يومك؛ استثمر الوقت بين الأذانين بوضوح وهدوء بدون تشتّت.",
+  "onboardingS3Title": "تركيز عميق ومشاريع منظّمة",
+  "onboardingS3Body": "قسّم أهدافك الكبرى إلى خطوات ميسّرة، وانطلق في جلسات تركيز مربوطة بأوقات الصلاة.",
+  "onboardingS4Title": "تأملاتك وبياناتك ملكك",
+  "onboardingS4Body": "يعمل أوفلاين بالكامل، بدون إعلانات أو تتبّع، مع حماية محلية ونسخ احتياطي آمن.",
+  "onboardingPillOffline": "أوفلاين بالكامل",
+  "onboardingPillNoAds": "بدون إعلانات",
+  "onboardingPillPrivate": "حماية وخصوصية",
+  "onboardingS5Title": "جاهز للانطلاق",
+  "onboardingS5Body": "يمكنك تفعيل الموقع والتنبيهات الآن لحساب أوقات الصلاة بدقة، أو ضبطها لاحقاً من الإعدادات.",
+  "onboardingEnableLocation": "تحديد الموقع تلقائياً",
+  "onboardingEnableLocationDone": "تم تحديد الموقع بنجاح",
+  "onboardingEnableNotif": "تفعيل تنبيهات الصلاة",
+  "onboardingEnableNotifDone": "تم تفعيل التنبيهات"
 }

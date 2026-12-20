@@ -5624,4 +5624,76 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeHeaderAiLabel => 'IA';
+
+  @override
+  String get onboardingSkip => 'Passer';
+
+  @override
+  String get onboardingNext => 'Suivant';
+
+  @override
+  String get onboardingStart => 'Commencer';
+
+  @override
+  String get onboardingReplayTitle => 'Revoir la présentation';
+
+  @override
+  String get onboardingReplaySub =>
+      'Revoir le tour de bienvenue et les fonctionnalités';
+
+  @override
+  String get onboardingS1Title => 'Bienvenue dans Al-Ribat';
+
+  @override
+  String get onboardingS1Body =>
+      'Votre espace apaisant pour organiser votre journée, lier vos tâches aux prières et cultiver des habitudes stables.';
+
+  @override
+  String get onboardingS2Title => 'Votre journée entre les prières';
+
+  @override
+  String get onboardingS2Body =>
+      'Chaque prière est un repère clair ; profitez calmement du temps entre chaque Adhan sans distraction.';
+
+  @override
+  String get onboardingS3Title => 'Focus profond & projets clairs';
+
+  @override
+  String get onboardingS3Body =>
+      'Découpez vos grands objectifs en étapes simples et lancez des sessions de focus calées sur les prières.';
+
+  @override
+  String get onboardingS4Title => 'Vos réflexions restent à vous';
+
+  @override
+  String get onboardingS4Body =>
+      'Fonctionne entièrement hors ligne, sans publicité ni suivi, avec verrouillage local et sauvegardes sûres.';
+
+  @override
+  String get onboardingPillOffline => '100 % Hors ligne';
+
+  @override
+  String get onboardingPillNoAds => 'Zéro pub';
+
+  @override
+  String get onboardingPillPrivate => 'Privé et sûr';
+
+  @override
+  String get onboardingS5Title => 'Prêt à commencer';
+
+  @override
+  String get onboardingS5Body =>
+      'Activez la localisation et les alertes de prière maintenant, ou réglez-les plus tard dans les Réglages.';
+
+  @override
+  String get onboardingEnableLocation => 'Détecter la position';
+
+  @override
+  String get onboardingEnableLocationDone => 'Position détectée';
+
+  @override
+  String get onboardingEnableNotif => 'Activer les alertes de prière';
+
+  @override
+  String get onboardingEnableNotifDone => 'Alertes activées';
 }

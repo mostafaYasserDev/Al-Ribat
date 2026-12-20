@@ -5591,4 +5591,76 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get homeHeaderAiLabel => 'Asistan';
+
+  @override
+  String get onboardingSkip => 'Geç';
+
+  @override
+  String get onboardingNext => 'İleri';
+
+  @override
+  String get onboardingStart => 'Yolculuğa başla';
+
+  @override
+  String get onboardingReplayTitle => 'Uygulama tanıtımını tekrar izle';
+
+  @override
+  String get onboardingReplaySub =>
+      'Hoş geldiniz turunu ve temel özellikleri görüntüle';
+
+  @override
+  String get onboardingS1Title => 'Al-Ribat’a hoş geldiniz';
+
+  @override
+  String get onboardingS1Body =>
+      'Gününüzü düzenlemek, görevlerinizi namaz vakitlerine bağlamak ve huzurla kalıcı alışkanlıklar kurmak için sakin alanınız.';
+
+  @override
+  String get onboardingS2Title => 'Namazlar arasındaki gününüz';
+
+  @override
+  String get onboardingS2Body =>
+      'Her namaz net bir duraktır; ezanlar arasındaki vakti sakin ve odaklanmış şekilde değerlendirin.';
+
+  @override
+  String get onboardingS3Title => 'Derin odak ve düzenli projeler';
+
+  @override
+  String get onboardingS3Body =>
+      'Büyük hedefleri küçük adımlara bölün ve namaz vakitleriyle uyumlu odak oturumlarına başlayın.';
+
+  @override
+  String get onboardingS4Title => 'Tefekkürleriniz ve verileriniz sizindir';
+
+  @override
+  String get onboardingS4Body =>
+      'Reklam ve takip olmadan tamamen çevrimdışı çalışır; yerel kilit ve güvenli yedekleme sunar.';
+
+  @override
+  String get onboardingPillOffline => '%100 Çevrimdışı';
+
+  @override
+  String get onboardingPillNoAds => 'Reklamsız';
+
+  @override
+  String get onboardingPillPrivate => 'Gizli ve Güvenli';
+
+  @override
+  String get onboardingS5Title => 'Başlamaya hazırsınız';
+
+  @override
+  String get onboardingS5Body =>
+      'Doğru vakitler için konumu ve namaz bildirimlerini şimdi açabilir veya daha sonra Ayarlar’dan düzenleyebilirsiniz.';
+
+  @override
+  String get onboardingEnableLocation => 'Konumu otomatik belirle';
+
+  @override
+  String get onboardingEnableLocationDone => 'Konum belirlendi';
+
+  @override
+  String get onboardingEnableNotif => 'Namaz bildirimlerini aç';
+
+  @override
+  String get onboardingEnableNotifDone => 'Bildirimler etkinleştirildi';
 }

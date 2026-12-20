@@ -5573,4 +5573,76 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get homeHeaderAiLabel => 'معاون';
+
+  @override
+  String get onboardingSkip => 'چھوڑیں';
+
+  @override
+  String get onboardingNext => 'اگلا';
+
+  @override
+  String get onboardingStart => 'اپنا سفر شروع کریں';
+
+  @override
+  String get onboardingReplayTitle => 'ایپ کا تعارف دوبارہ دیکھیں';
+
+  @override
+  String get onboardingReplaySub =>
+      'خوش آمدید ٹور اور اہم خصوصیات دوبارہ دیکھیں';
+
+  @override
+  String get onboardingS1Title => 'الرباط میں خوش آمدید';
+
+  @override
+  String get onboardingS1Body =>
+      'اپنے دن کو منظم کرنے، کاموں کو نمازوں سے جوڑنے اور سکون کے ساتھ پائیدار عادات بنانے کی پرسکون جگہ۔';
+
+  @override
+  String get onboardingS2Title => 'نمازوں کے درمیان آپ کا دن';
+
+  @override
+  String get onboardingS2Body =>
+      'ہر نماز آپ کے دن کا ایک واضح سنگ میل ہے؛ دو اذانوں کے درمیان کے وقت کو سکون سے استعمال کریں۔';
+
+  @override
+  String get onboardingS3Title => 'گہری توجہ اور منظم منصوبے';
+
+  @override
+  String get onboardingS3Body =>
+      'بڑے اہداف کو آسان مراحل میں تقسیم کریں اور نماز کے اوقات سے ہم آہنگ توجہ کے سیشن شروع کریں۔';
+
+  @override
+  String get onboardingS4Title => 'آپ کے تأملات اور ڈیٹا صرف آپ کے ہیں';
+
+  @override
+  String get onboardingS4Body =>
+      'بغیر اشتہارات یا ٹریکنگ کے مکمل طور پر آف لائن کام کرتا ہے، مقامی لاک اور محفوظ بیک اپ کے ساتھ۔';
+
+  @override
+  String get onboardingPillOffline => 'مکمل آف لائن';
+
+  @override
+  String get onboardingPillNoAds => 'بغیر اشتہارات';
+
+  @override
+  String get onboardingPillPrivate => 'محفوظ اور نجی';
+
+  @override
+  String get onboardingS5Title => 'شروع کرنے کے لیے تیار';
+
+  @override
+  String get onboardingS5Body =>
+      'درست اوقات کے لیے آپ ابھی مقام اور نماز کے الرٹ فعال کر سکتے ہیں، یا بعد میں ترتیبات میں سیٹ کریں۔';
+
+  @override
+  String get onboardingEnableLocation => 'مقام خودکار طریقے سے معلوم کریں';
+
+  @override
+  String get onboardingEnableLocationDone => 'مقام معلوم ہو گیا';
+
+  @override
+  String get onboardingEnableNotif => 'نماز کے الرٹ فعال کریں';
+
+  @override
+  String get onboardingEnableNotifDone => 'الرٹ فعال ہو گئے';
 }

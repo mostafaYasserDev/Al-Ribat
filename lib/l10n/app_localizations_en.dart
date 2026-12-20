@@ -5585,4 +5585,75 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeHeaderAiLabel => 'AI';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingStart => 'Begin your journey';
+
+  @override
+  String get onboardingReplayTitle => 'Replay app intro';
+
+  @override
+  String get onboardingReplaySub => 'Revisit the welcome tour and key features';
+
+  @override
+  String get onboardingS1Title => 'Welcome to Al-Ribat';
+
+  @override
+  String get onboardingS1Body =>
+      'Your calm space to structure your day, anchor tasks to prayer times, and build steady habits with serenity.';
+
+  @override
+  String get onboardingS2Title => 'Your day between prayers';
+
+  @override
+  String get onboardingS2Body =>
+      'Every prayer is a clear milestone; make the most of the time between each Adhan calmly and without distraction.';
+
+  @override
+  String get onboardingS3Title => 'Deep focus & clear projects';
+
+  @override
+  String get onboardingS3Body =>
+      'Break big goals into manageable steps, and enter focus sessions gracefully synced with your prayer windows.';
+
+  @override
+  String get onboardingS4Title => 'Your reflections stay yours';
+
+  @override
+  String get onboardingS4Body =>
+      'Works completely offline with zero ads or tracking, local lock security, and safe private backups.';
+
+  @override
+  String get onboardingPillOffline => '100% Offline';
+
+  @override
+  String get onboardingPillNoAds => 'Zero Ads';
+
+  @override
+  String get onboardingPillPrivate => 'Private & Safe';
+
+  @override
+  String get onboardingS5Title => 'Ready to begin';
+
+  @override
+  String get onboardingS5Body =>
+      'You can enable location and prayer alerts now for accurate times, or configure them anytime in Settings.';
+
+  @override
+  String get onboardingEnableLocation => 'Detect location automatically';
+
+  @override
+  String get onboardingEnableLocationDone => 'Location detected';
+
+  @override
+  String get onboardingEnableNotif => 'Enable prayer alerts';
+
+  @override
+  String get onboardingEnableNotifDone => 'Alerts enabled';
 }

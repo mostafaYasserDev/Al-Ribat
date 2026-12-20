@@ -248,7 +248,7 @@ class AppSettings {
     textScale: AppTextScale.normal,
     numeralSystem: AppNumeralSystem.western,
     showHijriDate: true,
-    language: AppLanguage.ar,
+    language: AppLanguage.system,
     showProjectTasksOnHome: false,
     projectHomeVisibility: {},
   );
