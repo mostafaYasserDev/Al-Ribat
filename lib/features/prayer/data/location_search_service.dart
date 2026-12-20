@@ -40,6 +40,233 @@ class CityPreset {
 /// Cross-platform location search & IP geolocation fallback service.
 /// Works identically on Linux, Windows, macOS, Android, and iOS.
 abstract final class LocationSearchService {
+  /// Returns a concise, locale-appropriate curated list of 6 popular cities
+  /// so Indonesian, Turkish, French, Urdu, English, and Arabic users each see
+  /// immediately relevant presets.
+  static List<CityPreset> popularCitiesForLocale(String languageCode) {
+    return switch (languageCode) {
+      'id' => const [
+          CityPreset(
+              name: 'Jakarta',
+              country: 'Indonesia',
+              latitude: -6.2088,
+              longitude: 106.8456,
+              aliases: ['جاكرتا']),
+          CityPreset(
+              name: 'Surabaya',
+              country: 'Indonesia',
+              latitude: -7.2575,
+              longitude: 112.7521),
+          CityPreset(
+              name: 'Bandung',
+              country: 'Indonesia',
+              latitude: -6.9175,
+              longitude: 107.6191),
+          CityPreset(
+              name: 'Yogyakarta',
+              country: 'Indonesia',
+              latitude: -7.7956,
+              longitude: 110.3695),
+          CityPreset(
+              name: 'Makkah',
+              country: 'Saudi Arabia',
+              latitude: 21.4225,
+              longitude: 39.8262,
+              aliases: ['مكة', 'mecca']),
+          CityPreset(
+              name: 'Madinah',
+              country: 'Saudi Arabia',
+              latitude: 24.4672,
+              longitude: 39.6111,
+              aliases: ['المدينة', 'medina']),
+        ],
+      'tr' => const [
+          CityPreset(
+              name: 'İstanbul',
+              country: 'Türkiye',
+              latitude: 41.0082,
+              longitude: 28.9784,
+              aliases: ['istanbul', 'إسطنبول']),
+          CityPreset(
+              name: 'Ankara',
+              country: 'Türkiye',
+              latitude: 39.9334,
+              longitude: 32.8597),
+          CityPreset(
+              name: 'İzmir',
+              country: 'Türkiye',
+              latitude: 38.4237,
+              longitude: 27.1428,
+              aliases: ['izmir']),
+          CityPreset(
+              name: 'Bursa',
+              country: 'Türkiye',
+              latitude: 40.1885,
+              longitude: 29.0610),
+          CityPreset(
+              name: 'Mekke',
+              country: 'Suudi Arabistan',
+              latitude: 21.4225,
+              longitude: 39.8262,
+              aliases: ['makkah', 'mecca', 'مكة']),
+          CityPreset(
+              name: 'Medine',
+              country: 'Suudi Arabistan',
+              latitude: 24.4672,
+              longitude: 39.6111,
+              aliases: ['madinah', 'medina', 'المدينة']),
+        ],
+      'fr' => const [
+          CityPreset(
+              name: 'Paris',
+              country: 'France',
+              latitude: 48.8566,
+              longitude: 2.3522,
+              aliases: ['باريس']),
+          CityPreset(
+              name: 'Marseille',
+              country: 'France',
+              latitude: 43.2965,
+              longitude: 5.3698),
+          CityPreset(
+              name: 'Casablanca',
+              country: 'Maroc',
+              latitude: 33.5731,
+              longitude: -7.5898,
+              aliases: ['الدار البيضاء']),
+          CityPreset(
+              name: 'Alger',
+              country: 'Algérie',
+              latitude: 36.7538,
+              longitude: 3.0588,
+              aliases: ['الجزائر']),
+          CityPreset(
+              name: 'Tunis',
+              country: 'Tunisie',
+              latitude: 36.8065,
+              longitude: 10.1815,
+              aliases: ['تونس']),
+          CityPreset(
+              name: 'La Mecque',
+              country: 'Arabie saoudite',
+              latitude: 21.4225,
+              longitude: 39.8262,
+              aliases: ['makkah', 'mecca', 'مكة']),
+        ],
+      'ur' => const [
+          CityPreset(
+              name: 'Karachi',
+              country: 'Pakistan',
+              latitude: 24.8607,
+              longitude: 67.0011,
+              aliases: ['كراتشي']),
+          CityPreset(
+              name: 'Lahore',
+              country: 'Pakistan',
+              latitude: 31.5204,
+              longitude: 74.3587,
+              aliases: ['لاهور']),
+          CityPreset(
+              name: 'Islamabad',
+              country: 'Pakistan',
+              latitude: 33.6844,
+              longitude: 73.0479,
+              aliases: ['إسلام آباد']),
+          CityPreset(
+              name: 'Faisalabad',
+              country: 'Pakistan',
+              latitude: 31.4504,
+              longitude: 73.1350),
+          CityPreset(
+              name: 'Makkah',
+              country: 'Saudi Arabia',
+              latitude: 21.4225,
+              longitude: 39.8262,
+              aliases: ['مكة', 'mecca']),
+          CityPreset(
+              name: 'Madinah',
+              country: 'Saudi Arabia',
+              latitude: 24.4672,
+              longitude: 39.6111,
+              aliases: ['المدينة', 'medina']),
+        ],
+      'en' => const [
+          CityPreset(
+              name: 'London',
+              country: 'United Kingdom',
+              latitude: 51.5072,
+              longitude: -0.1276,
+              aliases: ['لندن']),
+          CityPreset(
+              name: 'New York',
+              country: 'United States',
+              latitude: 40.7128,
+              longitude: -74.0060),
+          CityPreset(
+              name: 'Toronto',
+              country: 'Canada',
+              latitude: 43.6532,
+              longitude: -79.3832),
+          CityPreset(
+              name: 'Cairo',
+              country: 'Egypt',
+              latitude: 30.0444,
+              longitude: 31.2357,
+              aliases: ['القاهرة']),
+          CityPreset(
+              name: 'Makkah',
+              country: 'Saudi Arabia',
+              latitude: 21.4225,
+              longitude: 39.8262,
+              aliases: ['مكة', 'mecca']),
+          CityPreset(
+              name: 'Istanbul',
+              country: 'Türkiye',
+              latitude: 41.0082,
+              longitude: 28.9784,
+              aliases: ['إسطنبول']),
+        ],
+      _ => const [
+          CityPreset(
+              name: 'مكة المكرمة',
+              country: 'السعودية',
+              latitude: 21.4225,
+              longitude: 39.8262,
+              aliases: ['مكة', 'makkah', 'mecca']),
+          CityPreset(
+              name: 'المدينة المنورة',
+              country: 'السعودية',
+              latitude: 24.4672,
+              longitude: 39.6111,
+              aliases: ['المدينة', 'madinah', 'medina']),
+          CityPreset(
+              name: 'القاهرة',
+              country: 'مصر',
+              latitude: 30.0444,
+              longitude: 31.2357,
+              aliases: ['cairo', 'قاهرة']),
+          CityPreset(
+              name: 'الرياض',
+              country: 'السعودية',
+              latitude: 24.7136,
+              longitude: 46.6753,
+              aliases: ['رياض', 'riyadh']),
+          CityPreset(
+              name: 'عمّان',
+              country: 'الأردن',
+              latitude: 31.9454,
+              longitude: 35.9284,
+              aliases: ['عمان', 'amman']),
+          CityPreset(
+              name: 'دبي',
+              country: 'الإمارات',
+              latitude: 25.2048,
+              longitude: 55.2708,
+              aliases: ['dubai']),
+        ],
+    };
+  }
+
   static const List<CityPreset> popularCities = [
     CityPreset(
       name: 'مكة المكرمة',
