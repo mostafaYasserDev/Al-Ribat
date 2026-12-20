@@ -16,6 +16,8 @@ void main() {
     final dir = await Directory.systemTemp.createTemp('al_ribat_widget_');
     Hive.init(dir.path);
     await Hive.openBox<String>('meta_box');
+    await Hive.box<String>('meta_box').put('has_seen_onboarding_v1', 'true');
+    await Hive.box<String>('meta_box').put('settings', '{"language":"ar"}');
     await Hive.openBox<String>('activities_box');
     await Hive.openBox<String>('reflections_box');
     await Hive.openBox<String>('work_sessions_box');

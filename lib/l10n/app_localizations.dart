@@ -6872,7 +6872,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiModelDescLight.
   ///
   /// In ar, this message translates to:
-  /// **'أسرع نموذج يدعم العربية بوضوح ومناسب لمعظم الهواتف.'**
+  /// **'الأصغر والأسرع (نحو 380 ميجابايت)؛ مناسب للهواتف الاقتصادية للمحادثات القصيرة والمهام البسيطة.'**
   String get aiModelDescLight;
 
   /// No description provided for @aiModelBadgeBalanced.
@@ -6884,7 +6884,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiModelDescBalanced.
   ///
   /// In ar, this message translates to:
-  /// **'توازن ممتاز بين السرعة وجودة العربية لمعظم الهواتف.'**
+  /// **'الأنسب لمعظم الهواتف؛ توازن ممتاز بين السرعة وجودة العربية وفهم الأوامر.'**
   String get aiModelDescBalanced;
 
   /// No description provided for @aiModelBadgeSmart.
@@ -6896,7 +6896,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiModelDescSmart.
   ///
   /// In ar, this message translates to:
-  /// **'فهم أعمق وجودة عالية في التخطيط والنقاش، يحتاج جهازاً بذاكرة أكبر.'**
+  /// **'الأقوى في العربية والتخطيط والنقاش؛ يحتاج هاتفاً بذاكرة 6 جيجابايت فأكثر.'**
   String get aiModelDescSmart;
 
   /// No description provided for @aiModelSpeedFast.

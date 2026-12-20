@@ -3876,21 +3876,21 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get aiModelDescLight =>
-      'Model tercepat dan ringan, cocok untuk sebagian besar ponsel.';
+      'Terkecil dan tercepat (~380 MB); cocok untuk ponsel hemat, obrolan singkat, dan tugas sederhana.';
 
   @override
   String get aiModelBadgeBalanced => 'Seimbang';
 
   @override
   String get aiModelDescBalanced =>
-      'Keseimbangan terbaik antara kecepatan dan kualitas bahasa.';
+      'Paling cocok untuk kebanyakan ponsel; seimbang antara kecepatan, kualitas bahasa Arab, dan pemahaman perintah.';
 
   @override
   String get aiModelBadgeSmart => 'Cerdas';
 
   @override
   String get aiModelDescSmart =>
-      'Pemahaman lebih dalam untuk perencanaan; butuh RAM lebih besar.';
+      'Terkuat dalam bahasa Arab, perencanaan, dan diskusi; butuh ponsel dengan RAM 6 GB atau lebih.';
 
   @override
   String get aiModelSpeedFast => 'Cepat';

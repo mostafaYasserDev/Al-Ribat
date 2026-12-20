@@ -3815,21 +3815,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aiModelDescLight =>
-      'أسرع نموذج يدعم العربية بوضوح ومناسب لمعظم الهواتف.';
+      'الأصغر والأسرع (نحو 380 ميجابايت)؛ مناسب للهواتف الاقتصادية للمحادثات القصيرة والمهام البسيطة.';
 
   @override
   String get aiModelBadgeBalanced => 'متوازن';
 
   @override
   String get aiModelDescBalanced =>
-      'توازن ممتاز بين السرعة وجودة العربية لمعظم الهواتف.';
+      'الأنسب لمعظم الهواتف؛ توازن ممتاز بين السرعة وجودة العربية وفهم الأوامر.';
 
   @override
   String get aiModelBadgeSmart => 'ذكي';
 
   @override
   String get aiModelDescSmart =>
-      'فهم أعمق وجودة عالية في التخطيط والنقاش، يحتاج جهازاً بذاكرة أكبر.';
+      'الأقوى في العربية والتخطيط والنقاش؛ يحتاج هاتفاً بذاكرة 6 جيجابايت فأكثر.';
 
   @override
   String get aiModelSpeedFast => 'سريع';

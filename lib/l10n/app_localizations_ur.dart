@@ -3850,20 +3850,21 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get aiModelDescLight =>
-      'تیز ترین اور ہلکا ماڈل، بیشتر فونز کے لیے موزوں۔';
+      'سب سے چھوٹا اور تیز (تقریباً 380 MB)؛ کم قیمت فونز، مختصر گفتگو اور سادہ کاموں کے لیے موزوں۔';
 
   @override
   String get aiModelBadgeBalanced => 'متوازن';
 
   @override
-  String get aiModelDescBalanced => 'رفتار اور معیار کے درمیان بہترین توازن۔';
+  String get aiModelDescBalanced =>
+      'زیادہ تر فونز کے لیے بہترین؛ رفتار، عربی کے معیار اور ہدایات سمجھنے کا شاندار توازن۔';
 
   @override
   String get aiModelBadgeSmart => 'ذہین';
 
   @override
   String get aiModelDescSmart =>
-      'منصوبہ بندی اور گفتگو کے لیے گہری سمجھ؛ زیادہ ریم درکار ہے۔';
+      'عربی، منصوبہ بندی اور گفتگو میں سب سے مضبوط؛ 6 GB یا زیادہ RAM والا فون درکار ہے۔';
 
   @override
   String get aiModelSpeedFast => 'تیز';

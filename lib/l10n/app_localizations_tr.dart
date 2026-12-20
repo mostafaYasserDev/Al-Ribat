@@ -3864,21 +3864,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aiModelDescLight =>
-      'Çoğu telefon için uygun en hızlı hafif model.';
+      'En küçük ve en hızlı (~380 MB); ekonomik telefonlar, kısa sohbetler ve basit görevler için ideal.';
 
   @override
   String get aiModelBadgeBalanced => 'Dengeli';
 
   @override
   String get aiModelDescBalanced =>
-      'Hız ve dil kalitesi arasında mükemmel denge.';
+      'Çoğu telefona en uygun; hız, Arapça kalitesi ve komut anlama arasında mükemmel denge.';
 
   @override
   String get aiModelBadgeSmart => 'Zeki';
 
   @override
   String get aiModelDescSmart =>
-      'Planlama ve sohbet için daha derin anlama; daha fazla RAM ister.';
+      'Arapça, planlama ve sohbette en güçlüsü; 6 GB veya daha fazla RAM’li telefon gerektirir.';
 
   @override
   String get aiModelSpeedFast => 'Hızlı';

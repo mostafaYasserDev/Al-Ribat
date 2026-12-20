@@ -3893,21 +3893,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get aiModelDescLight =>
-      'Modèle le plus rapide et léger, adapté à la plupart des téléphones.';
+      'Le plus petit et le plus rapide (~380 Mo) ; idéal pour les téléphones d’entrée de gamme et les tâches simples.';
 
   @override
   String get aiModelBadgeBalanced => 'Équilibré';
 
   @override
   String get aiModelDescBalanced =>
-      'Excellent équilibre entre vitesse et qualité linguistique.';
+      'Le meilleur choix pour la plupart des téléphones : équilibre idéal entre vitesse, qualité en arabe et compréhension des consignes.';
 
   @override
   String get aiModelBadgeSmart => 'Avancé';
 
   @override
   String get aiModelDescSmart =>
-      'Compréhension approfondie pour planifier ; demande plus de RAM.';
+      'Le plus performant en arabe, en planification et en discussion ; nécessite 6 Go de RAM ou plus.';
 
   @override
   String get aiModelSpeedFast => 'Rapide';

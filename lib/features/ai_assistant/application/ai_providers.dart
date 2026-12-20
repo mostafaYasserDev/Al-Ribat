@@ -1,6 +1,7 @@
 import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'dart:async';
 import 'dart:convert';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -595,6 +596,13 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
       final saved = [...withUser, finalMsg];
       state = AsyncData(saved);
       await _persistMessages(saved);
+      if (!_cancelRequested && !finalMsg.isError) {
+        unawaited(_maybeGenerateSmartTitle(
+          config: config,
+          messages: saved,
+          sessionId: ref.read(aiActiveSessionIdProvider),
+        ));
+      }
     } catch (e) {
       final failure = AppFailure.from(e);
       final errMsg = placeholder.copyWith(
@@ -607,6 +615,98 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
     } finally {
       _cancelRequested = false;
       ref.read(aiIsStreamingProvider.notifier).state = false;
+    }
+  }
+
+  static String _fallbackTitle(String firstUser) =>
+      firstUser.length > 34 ? '${firstUser.substring(0, 34)}…' : firstUser;
+
+  static const _titleInstruction =
+      'Write a very short title (3 to 5 words) that names the topic of this '
+      'conversation. Use the same language as the user. Output only the title: '
+      'no quotes, no punctuation at the end, no explanation.';
+
+  @visibleForTesting
+  static String? sanitizeTitle(String? raw) {
+    if (raw == null) return null;
+    var t = raw
+        .replaceAll(RegExp(r'<think>[\s\S]*?</think>'), '')
+        .replaceAll(RegExp(r'[\r\n]+'), ' ')
+        .replaceAll(RegExp('["“”«»`*#]'), '')
+        .trim();
+    t = t.replaceAll(RegExp(r'[.。:،,;!؟?\s]+$'), '').trim();
+    if (t.length < 2 || t.length > 48) return null;
+    return t;
+  }
+
+  /// Background, best-effort AI title for the first exchange of a session.
+  /// Never blocks chat, never throws, and only replaces the auto fallback title.
+  Future<void> _maybeGenerateSmartTitle({
+    required AiProviderConfig config,
+    required List<AiMessage> messages,
+    required String? sessionId,
+  }) async {
+    try {
+      if (sessionId == null) return;
+      final users = messages.where((m) => m.role == AiRole.user).toList();
+      final assistants = messages
+          .where((m) => m.role == AiRole.assistant && !m.isError)
+          .toList();
+      if (users.length != 1 || assistants.isEmpty) return;
+      final userText = users.first.content;
+      final assistantText = assistants.first.content;
+      final fallback = _fallbackTitle(userText);
+
+      String? raw;
+      if (config.type == AiProviderType.groqCloud) {
+        final buf = StringBuffer();
+        final stream = ref.read(groqClientProvider).streamChat(
+          apiKey: config.groqApiKey!,
+          model: config.groqModel,
+          systemPrompt: _titleInstruction,
+          history: [
+            AiMessage(
+              id: 't_${DateTime.now().microsecondsSinceEpoch}',
+              role: AiRole.user,
+              content:
+                  '${userText.length > 300 ? userText.substring(0, 300) : userText}\n---\n${assistantText.length > 300 ? assistantText.substring(0, 300) : assistantText}',
+              createdAt: DateTime.now(),
+            ),
+          ],
+        );
+        await for (final t in stream.timeout(const Duration(seconds: 12))) {
+          buf.write(t);
+          if (buf.length > 120) break;
+        }
+        raw = buf.toString();
+      } else {
+        // Local models are slow: skip if the user already sent another message.
+        if (ref.read(aiIsStreamingProvider)) return;
+        raw = await ref.read(localLlmClientProvider).generateTitle(
+              modelPath: config.localModelPath!,
+              userText: userText,
+              assistantText: assistantText,
+              instruction: _titleInstruction,
+            );
+      }
+
+      final title = sanitizeTitle(raw);
+      if (title == null) return;
+
+      final sessions = ref.read(aiSessionsProvider);
+      final idx = sessions.indexWhere((s) => s.id == sessionId);
+      if (idx < 0) return;
+      final current = sessions[idx];
+      // Respect any title the session already received (renamed / switched).
+      if (current.title != fallback) return;
+      final next = [
+        for (final s in sessions)
+          if (s.id == sessionId) s.copyWith(title: title) else s,
+      ];
+      ref.read(aiSessionsProvider.notifier).state = next;
+      await ref.read(aiConversationRepoProvider).saveSessions(next);
+    } catch (e, st) {
+      reportError('AiChatNotifier.smartTitle', e, st);
     }
   }
 

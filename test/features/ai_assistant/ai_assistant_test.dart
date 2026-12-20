@@ -48,9 +48,9 @@ void main() {
   test('LocalModelSpec catalog contains exactly 3 curated models', () {
     expect(LocalModelSpec.catalog.length, 3);
     expect(LocalModelSpec.catalog.map((m) => m.id), [
-      'qwen-1.5b-q4',
-      'gemma3-1b-int4',
-      'llama32-3b-q4',
+      'qwen3-0.6b-q4',
+      'qwen3-1.7b-q4',
+      'qwen25-3b-q4',
     ]);
   });
 
@@ -271,7 +271,7 @@ void main() {
       ProviderScope(
         overrides: [
           downloadedModelsProvider.overrideWith(
-            (ref) async => {'gemma3-1b-int4': '/tmp/gemma.gguf'},
+            (ref) async => {'qwen3-1.7b-q4': '/tmp/qwen3.gguf'},
           ),
         ],
         child: const MaterialApp(
@@ -406,8 +406,8 @@ void main() {
       () => AiSettingsHiveRepo(box).saveConfig(
         const AiProviderConfig(
           type: AiProviderType.localLlm,
-          localModelId: 'gemma3-1b-int4',
-          localModelPath: '/tmp/gemma.gguf',
+          localModelId: 'qwen3-1.7b-q4',
+          localModelPath: '/tmp/qwen3.gguf',
           hasCompletedOnboarding: true,
         ),
       ),
@@ -417,7 +417,7 @@ void main() {
       ProviderScope(
         overrides: [
           downloadedModelsProvider.overrideWith(
-            (ref) async => {'gemma3-1b-int4': '/tmp/gemma.gguf'},
+            (ref) async => {'qwen3-1.7b-q4': '/tmp/qwen3.gguf'},
           ),
         ],
         child: const MaterialApp(
@@ -434,10 +434,10 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('محلي · Gemma 3 1B (Q4)'), findsOneWidget);
+    expect(find.text('محلي · Qwen 3 1.7B (Q4)'), findsOneWidget);
     expect(find.text('محلي (قريباً)'), findsNothing);
 
-    await tester.tap(find.text('محلي · Gemma 3 1B (Q4)'));
+    await tester.tap(find.text('محلي · Qwen 3 1.7B (Q4)'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('إدارة النماذج والإعدادات'), findsOneWidget);
