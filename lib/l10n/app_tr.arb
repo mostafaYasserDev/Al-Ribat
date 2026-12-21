@@ -1088,11 +1088,11 @@
   "aiQualityGood": "İyi",
   "aiQualityExcellent": "Mükemmel",
   "aiModelBadgeLight": "Hafif",
-  "aiModelDescLight": "En küçük ve en hızlı (~380 MB); ekonomik telefonlar, kısa sohbetler ve basit görevler için ideal.",
+  "aiModelDescLight": "Orta sınıf telefonlarda tutarlı Arapça kalitesi ve iyi hız için en düşük seviye.",
   "aiModelBadgeBalanced": "Dengeli",
-  "aiModelDescBalanced": "Çoğu telefona en uygun; hız, Arapça kalitesi ve komut anlama arasında mükemmel denge.",
+  "aiModelDescBalanced": "Fasih Arapça, lehçeler ve uzun düşünme olmadan talimat takibinde kararlı ve güçlü.",
   "aiModelBadgeSmart": "Zeki",
-  "aiModelDescSmart": "Arapça, planlama ve sohbette en güçlüsü; 6 GB veya daha fazla RAM’li telefon gerektirir.",
+  "aiModelDescSmart": "Yerelde Arapça, planlama ve doğal sohbette en güçlü; 6 GB veya üzeri RAM gerektirir.",
   "aiModelSpeedFast": "Hızlı",
   "aiModelSpeedMedium": "Orta",
   "aiAlertBusyTitle": "Yoğun program {label}",
@@ -1678,5 +1678,6 @@
   "onboardingS3SharePill": ".ribat dosyası · QR",
   "onboardingPillLanguages": "6 Dil",
   "onboardingPillTheme": "Açık & Koyu",
-  "onboardingEnableLocationManual": "Şehri manuel seç"
+  "onboardingEnableLocationManual": "Şehri manuel seç",
+  "aiLocalLowRamTip": "Cihazınızda 4 GB'tan az RAM varsa, ağır bir yerel model yerine ücretsiz ve hızlı bulut sağlayıcısını (Groq) kullanmanız önerilir."
 }

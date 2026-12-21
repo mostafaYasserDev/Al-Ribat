@@ -6872,7 +6872,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiModelDescLight.
   ///
   /// In ar, this message translates to:
-  /// **'الأصغر والأسرع (نحو 380 ميجابايت)؛ مناسب للهواتف الاقتصادية للمحادثات القصيرة والمهام البسيطة.'**
+  /// **'الحد الأدنى لجودة عربية متماسكة وسرعة جيدة على الهواتف المتوسطة.'**
   String get aiModelDescLight;
 
   /// No description provided for @aiModelBadgeBalanced.
@@ -6884,7 +6884,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiModelDescBalanced.
   ///
   /// In ar, this message translates to:
-  /// **'الأنسب لمعظم الهواتف؛ توازن ممتاز بين السرعة وجودة العربية وفهم الأوامر.'**
+  /// **'مستقر وممتاز في الفصحى واللهجات وتنفيذ التعليمات دون تفكير مطوّل.'**
   String get aiModelDescBalanced;
 
   /// No description provided for @aiModelBadgeSmart.
@@ -6896,8 +6896,14 @@ abstract class AppLocalizations {
   /// No description provided for @aiModelDescSmart.
   ///
   /// In ar, this message translates to:
-  /// **'الأقوى في العربية والتخطيط والنقاش؛ يحتاج هاتفاً بذاكرة 6 جيجابايت فأكثر.'**
+  /// **'الأقوى محلياً في العربية والتخطيط والحوار الطبيعي؛ يحتاج 6 جيجابايت رام فأكثر.'**
   String get aiModelDescSmart;
+
+  /// No description provided for @aiLocalLowRamTip.
+  ///
+  /// In ar, this message translates to:
+  /// **'إذا كان جهازك بذاكرة أقل من 4 جيجابايت، يُنصح باستخدام المزوّد السحابي (Groq) المجاني والسريع بدلاً من نموذج محلي ثقيل.'**
+  String get aiLocalLowRamTip;
 
   /// No description provided for @aiModelSpeedFast.
   ///

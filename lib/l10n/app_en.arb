@@ -1088,11 +1088,11 @@
   "aiQualityGood": "Good",
   "aiQualityExcellent": "Excellent",
   "aiModelBadgeLight": "Light",
-  "aiModelDescLight": "Smallest and fastest (~380 MB); ideal for budget phones, short chats and simple tasks.",
+  "aiModelDescLight": "Minimum tier for coherent Arabic quality and good speed on mid-range phones.",
   "aiModelBadgeBalanced": "Balanced",
-  "aiModelDescBalanced": "Best fit for most phones; an excellent balance of speed, Arabic quality and instruction following.",
+  "aiModelDescBalanced": "Stable and strong in MSA, dialects, and instruction following without lengthy thinking.",
   "aiModelBadgeSmart": "Smart",
-  "aiModelDescSmart": "Strongest in Arabic, planning and discussion; needs a phone with 6 GB RAM or more.",
+  "aiModelDescSmart": "Strongest locally in Arabic, planning, and natural chat; requires 6 GB RAM or more.",
   "aiModelSpeedFast": "Fast",
   "aiModelSpeedMedium": "Medium",
   "aiAlertBusyTitle": "Packed schedule {label}",
@@ -1678,5 +1678,6 @@
   "onboardingS3SharePill": ".ribat file · QR",
   "onboardingPillLanguages": "6 Languages",
   "onboardingPillTheme": "Light & Dark",
-  "onboardingEnableLocationManual": "Choose city manually"
+  "onboardingEnableLocationManual": "Choose city manually",
+  "aiLocalLowRamTip": "If your device has less than 4 GB of RAM, we recommend using the free, fast cloud provider (Groq) instead of a heavy local model."
 }

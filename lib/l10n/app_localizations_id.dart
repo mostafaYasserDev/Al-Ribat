@@ -3876,21 +3876,25 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get aiModelDescLight =>
-      'Terkecil dan tercepat (~380 MB); cocok untuk ponsel hemat, obrolan singkat, dan tugas sederhana.';
+      'Tingkat minimum untuk kualitas bahasa Arab yang padu dan kecepatan baik di ponsel menengah.';
 
   @override
   String get aiModelBadgeBalanced => 'Seimbang';
 
   @override
   String get aiModelDescBalanced =>
-      'Paling cocok untuk kebanyakan ponsel; seimbang antara kecepatan, kualitas bahasa Arab, dan pemahaman perintah.';
+      'Stabil dan kuat dalam bahasa Arab baku, dialek, dan mengikuti instruksi tanpa berpikir panjang.';
 
   @override
   String get aiModelBadgeSmart => 'Cerdas';
 
   @override
   String get aiModelDescSmart =>
-      'Terkuat dalam bahasa Arab, perencanaan, dan diskusi; butuh ponsel dengan RAM 6 GB atau lebih.';
+      'Terkuat secara lokal dalam bahasa Arab, perencanaan, dan obrolan alami; butuh RAM 6 GB atau lebih.';
+
+  @override
+  String get aiLocalLowRamTip =>
+      'Jika perangkat Anda memiliki RAM kurang dari 4 GB, sebaiknya gunakan penyedia cloud gratis dan cepat (Groq) daripada model lokal yang berat.';
 
   @override
   String get aiModelSpeedFast => 'Cepat';

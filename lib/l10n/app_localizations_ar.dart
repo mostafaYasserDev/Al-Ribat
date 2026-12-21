@@ -3815,21 +3815,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aiModelDescLight =>
-      'الأصغر والأسرع (نحو 380 ميجابايت)؛ مناسب للهواتف الاقتصادية للمحادثات القصيرة والمهام البسيطة.';
+      'الحد الأدنى لجودة عربية متماسكة وسرعة جيدة على الهواتف المتوسطة.';
 
   @override
   String get aiModelBadgeBalanced => 'متوازن';
 
   @override
   String get aiModelDescBalanced =>
-      'الأنسب لمعظم الهواتف؛ توازن ممتاز بين السرعة وجودة العربية وفهم الأوامر.';
+      'مستقر وممتاز في الفصحى واللهجات وتنفيذ التعليمات دون تفكير مطوّل.';
 
   @override
   String get aiModelBadgeSmart => 'ذكي';
 
   @override
   String get aiModelDescSmart =>
-      'الأقوى في العربية والتخطيط والنقاش؛ يحتاج هاتفاً بذاكرة 6 جيجابايت فأكثر.';
+      'الأقوى محلياً في العربية والتخطيط والحوار الطبيعي؛ يحتاج 6 جيجابايت رام فأكثر.';
+
+  @override
+  String get aiLocalLowRamTip =>
+      'إذا كان جهازك بذاكرة أقل من 4 جيجابايت، يُنصح باستخدام المزوّد السحابي (Groq) المجاني والسريع بدلاً من نموذج محلي ثقيل.';
 
   @override
   String get aiModelSpeedFast => 'سريع';

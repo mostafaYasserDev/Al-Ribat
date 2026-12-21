@@ -1088,11 +1088,11 @@
   "aiQualityGood": "Baik",
   "aiQualityExcellent": "Sangat baik",
   "aiModelBadgeLight": "Ringan",
-  "aiModelDescLight": "Terkecil dan tercepat (~380 MB); cocok untuk ponsel hemat, obrolan singkat, dan tugas sederhana.",
+  "aiModelDescLight": "Tingkat minimum untuk kualitas bahasa Arab yang padu dan kecepatan baik di ponsel menengah.",
   "aiModelBadgeBalanced": "Seimbang",
-  "aiModelDescBalanced": "Paling cocok untuk kebanyakan ponsel; seimbang antara kecepatan, kualitas bahasa Arab, dan pemahaman perintah.",
+  "aiModelDescBalanced": "Stabil dan kuat dalam bahasa Arab baku, dialek, dan mengikuti instruksi tanpa berpikir panjang.",
   "aiModelBadgeSmart": "Cerdas",
-  "aiModelDescSmart": "Terkuat dalam bahasa Arab, perencanaan, dan diskusi; butuh ponsel dengan RAM 6 GB atau lebih.",
+  "aiModelDescSmart": "Terkuat secara lokal dalam bahasa Arab, perencanaan, dan obrolan alami; butuh RAM 6 GB atau lebih.",
   "aiModelSpeedFast": "Cepat",
   "aiModelSpeedMedium": "Sedang",
   "aiAlertBusyTitle": "Jadwal padat {label}",
@@ -1678,5 +1678,6 @@
   "onboardingS3SharePill": "File .ribat · QR",
   "onboardingPillLanguages": "6 Bahasa",
   "onboardingPillTheme": "Terang & Gelap",
-  "onboardingEnableLocationManual": "Pilih kota secara manual"
+  "onboardingEnableLocationManual": "Pilih kota secara manual",
+  "aiLocalLowRamTip": "Jika perangkat Anda memiliki RAM kurang dari 4 GB, sebaiknya gunakan penyedia cloud gratis dan cepat (Groq) daripada model lokal yang berat."
 }

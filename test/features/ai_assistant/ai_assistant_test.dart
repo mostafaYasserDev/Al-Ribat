@@ -48,9 +48,9 @@ void main() {
   test('LocalModelSpec catalog contains exactly 3 curated models', () {
     expect(LocalModelSpec.catalog.length, 3);
     expect(LocalModelSpec.catalog.map((m) => m.id), [
-      'qwen3-0.6b-q4',
       'qwen3-1.7b-q4',
       'qwen25-3b-q4',
+      'qwen3-4b-2507-q4',
     ]);
   });
 

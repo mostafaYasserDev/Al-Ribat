@@ -3850,21 +3850,25 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get aiModelDescLight =>
-      'سب سے چھوٹا اور تیز (تقریباً 380 MB)؛ کم قیمت فونز، مختصر گفتگو اور سادہ کاموں کے لیے موزوں۔';
+      'درمیانے درجے کے فونز پر معقول عربی معیار اور اچھی رفتار کے لیے کم از کم سطح۔';
 
   @override
   String get aiModelBadgeBalanced => 'متوازن';
 
   @override
   String get aiModelDescBalanced =>
-      'زیادہ تر فونز کے لیے بہترین؛ رفتار، عربی کے معیار اور ہدایات سمجھنے کا شاندار توازن۔';
+      'فصیح عربی، لہجوں اور طویل سوچ کے بغیر ہدایات پر عمل درآمد میں مستحکم اور بہترین۔';
 
   @override
   String get aiModelBadgeSmart => 'ذہین';
 
   @override
   String get aiModelDescSmart =>
-      'عربی، منصوبہ بندی اور گفتگو میں سب سے مضبوط؛ 6 GB یا زیادہ RAM والا فون درکار ہے۔';
+      'عربی، منصوبہ بندی اور قدرتی گفتگو میں مقامی طور پر سب سے طاقتور؛ 6 جی بی یا زیادہ ریم درکار ہے۔';
+
+  @override
+  String get aiLocalLowRamTip =>
+      'اگر آپ کے آلے میں 4 جی بی سے کم ریم ہے تو بھاری مقامی ماڈل کے بجائے مفت اور تیز کلاؤڈ فراہم کنندہ (Groq) استعمال کرنے کا مشورہ دیا جاتا ہے۔';
 
   @override
   String get aiModelSpeedFast => 'تیز';

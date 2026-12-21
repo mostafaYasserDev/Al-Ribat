@@ -3857,21 +3857,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiModelDescLight =>
-      'Smallest and fastest (~380 MB); ideal for budget phones, short chats and simple tasks.';
+      'Minimum tier for coherent Arabic quality and good speed on mid-range phones.';
 
   @override
   String get aiModelBadgeBalanced => 'Balanced';
 
   @override
   String get aiModelDescBalanced =>
-      'Best fit for most phones; an excellent balance of speed, Arabic quality and instruction following.';
+      'Stable and strong in MSA, dialects, and instruction following without lengthy thinking.';
 
   @override
   String get aiModelBadgeSmart => 'Smart';
 
   @override
   String get aiModelDescSmart =>
-      'Strongest in Arabic, planning and discussion; needs a phone with 6 GB RAM or more.';
+      'Strongest locally in Arabic, planning, and natural chat; requires 6 GB RAM or more.';
+
+  @override
+  String get aiLocalLowRamTip =>
+      'If your device has less than 4 GB of RAM, we recommend using the free, fast cloud provider (Groq) instead of a heavy local model.';
 
   @override
   String get aiModelSpeedFast => 'Fast';

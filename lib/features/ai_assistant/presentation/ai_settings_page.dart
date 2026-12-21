@@ -546,6 +546,8 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SettingsSectionHeader(title: l10n.aiLocalModelsSectionTitle),
+        SettingsSectionFooter(text: l10n.aiLocalLowRamTip),
+        const SizedBox(height: 6),
         SettingsGroupCard(
           dividerIndent: 16,
           children: [

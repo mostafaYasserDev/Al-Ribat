@@ -3864,21 +3864,25 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aiModelDescLight =>
-      'En küçük ve en hızlı (~380 MB); ekonomik telefonlar, kısa sohbetler ve basit görevler için ideal.';
+      'Orta sınıf telefonlarda tutarlı Arapça kalitesi ve iyi hız için en düşük seviye.';
 
   @override
   String get aiModelBadgeBalanced => 'Dengeli';
 
   @override
   String get aiModelDescBalanced =>
-      'Çoğu telefona en uygun; hız, Arapça kalitesi ve komut anlama arasında mükemmel denge.';
+      'Fasih Arapça, lehçeler ve uzun düşünme olmadan talimat takibinde kararlı ve güçlü.';
 
   @override
   String get aiModelBadgeSmart => 'Zeki';
 
   @override
   String get aiModelDescSmart =>
-      'Arapça, planlama ve sohbette en güçlüsü; 6 GB veya daha fazla RAM’li telefon gerektirir.';
+      'Yerelde Arapça, planlama ve doğal sohbette en güçlü; 6 GB veya üzeri RAM gerektirir.';
+
+  @override
+  String get aiLocalLowRamTip =>
+      'Cihazınızda 4 GB\'tan az RAM varsa, ağır bir yerel model yerine ücretsiz ve hızlı bulut sağlayıcısını (Groq) kullanmanız önerilir.';
 
   @override
   String get aiModelSpeedFast => 'Hızlı';

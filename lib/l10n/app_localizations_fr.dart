@@ -3893,21 +3893,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get aiModelDescLight =>
-      'Le plus petit et le plus rapide (~380 Mo) ; idéal pour les téléphones d’entrée de gamme et les tâches simples.';
+      'Niveau minimal pour un arabe cohérent et une bonne vitesse sur les téléphones de milieu de gamme.';
 
   @override
   String get aiModelBadgeBalanced => 'Équilibré';
 
   @override
   String get aiModelDescBalanced =>
-      'Le meilleur choix pour la plupart des téléphones : équilibre idéal entre vitesse, qualité en arabe et compréhension des consignes.';
+      'Stable et performant en arabe standard, en dialectes et pour suivre les consignes sans longue réflexion.';
 
   @override
   String get aiModelBadgeSmart => 'Avancé';
 
   @override
   String get aiModelDescSmart =>
-      'Le plus performant en arabe, en planification et en discussion ; nécessite 6 Go de RAM ou plus.';
+      'Le plus puissant localement en arabe, planification et dialogue naturel ; nécessite 6 Go de RAM ou plus.';
+
+  @override
+  String get aiLocalLowRamTip =>
+      'Si votre appareil dispose de moins de 4 Go de RAM, il est recommandé d’utiliser le fournisseur cloud gratuit et rapide (Groq) plutôt qu’un modèle local lourd.';
 
   @override
   String get aiModelSpeedFast => 'Rapide';
