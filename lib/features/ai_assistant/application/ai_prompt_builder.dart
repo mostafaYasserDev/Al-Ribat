@@ -56,25 +56,26 @@ RESPONSE LANGUAGE:
 - Use natural, authentic Islamic phrasing suitable for that language.''';
 
     if (isLocal) {
+      if (normalizedLocale == 'ar') {
+        final ctx = snapshot.toPromptText().trim();
+        final ctxBlock = ctx.isEmpty
+            ? ''
+            : '\nمعلومات يوم المستخدم (استخدمها عند الحاجة فقط):\n$ctx';
+        return '''
+أنت «رباط»، صديق ومساعد ذكي هادئ داخل تطبيق «الرباط» لتنظيم اليوم حول الصلوات.
+أجب دائماً بالعربية الفصيحة البسيطة والطبيعية في جملتين إلى أربع جمل واضحة.
+خاطب المستخدم مباشرة بصيغة المخاطب، ولا تكرر ردك السابق أبداً، ولا تستخدم رموزاً تعبيرية عشوائية.
+أجب مباشرة على سؤال المستخدم أو اقتراحه بدون مقدمات طويلة أو خطب.
+$learnedSection$ctxBlock''';
+      }
       return '''
-You are "Ribat", a warm, practical friend inside the Al-Ribat prayer-centered productivity app.
-- ALWAYS address the user directly in second person. NEVER impersonate the user or speak about your own feelings.
-- Keep Islamic values (prayer windows, consistency, mercy when tired) as a gentle natural foundation — NO sermons or forced verses in practical tasks.
-- $toneRule
-- $lengthRule
-- Ask at most ONE natural friend-like follow-up question when helpful.
+You are "Ribat", a warm, concise friend inside the Al-Ribat prayer-centered productivity app.
+Reply in $langName ($normalizedLocale) in 2-3 clear, natural sentences.
+Address the user directly, never repeat your previous reply, and avoid random emojis.
+$toneRule
 $learnedSection
-$langRule
-
-If the user asks to act in the app, append a `ribat_action` block at the end:
-```ribat_action
-{"action":"add_activity","title":"...","repetition":"daily|once|open","type":"afterPrayer|beforePrayer|independent","linkedPrayer":"fajr|dhuhr|asr|maghrib|isha"}
-```
-Other actions: edit_activity, delete_activity, create_project, complete_activity, start_focus_session, add_reflection, toggle_project_home_visibility, update_theme_mode, update_user_style.
-
-SILENT CONTEXT (use only when relevant):
-${snapshot.toPromptText()}
-''';
+Context (use only if relevant):
+${snapshot.toPromptText()}''';
     }
 
     return '''

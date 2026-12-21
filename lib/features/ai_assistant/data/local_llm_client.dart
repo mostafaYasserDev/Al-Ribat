@@ -37,8 +37,6 @@ class LocalLlmClient {
     return out.replaceAll('</think>', '').trimLeft();
   }
 
-  bool _isQwen3(String path) => path.toLowerCase().contains('qwen3');
-
   Future<void> _ensureLoaded(String modelPath) async {
     if (_engine == null || _loadedModelPath != modelPath) {
       await _engine?.dispose();
@@ -87,16 +85,14 @@ class LocalLlmClient {
 
       final validHistory =
           history.where((m) => !m.isError && m.role != AiRole.system).toList();
-      final recentHistory = validHistory.length > 4
-          ? validHistory.sublist(validHistory.length - 4)
+      final recentHistory = validHistory.length > 6
+          ? validHistory.sublist(validHistory.length - 6)
           : validHistory;
 
-      final sys =
-          _isQwen3(modelPath) ? '$systemPrompt\n/no_think' : systemPrompt;
       final messages = <LlamaChatMessage>[
         LlamaChatMessage.fromText(
           role: LlamaChatRole.system,
-          text: sys,
+          text: systemPrompt,
         ),
         for (final m in recentHistory)
           if (m.role == AiRole.user)
@@ -114,11 +110,16 @@ class LocalLlmClient {
       final stream = _engine!
           .create(
             messages,
+            enableThinking: false,
             params: const GenerationParams(
-              maxTokens: 320,
-              temp: 0.45,
-              topP: 0.85,
-              penalty: 1.15,
+              maxTokens: 280,
+              temp: 0.7,
+              topP: 0.8,
+              topK: 20,
+              penalty: 1.1,
+              presencePenalty: 1.5,
+              penaltyLastN: 256,
+              reusePromptPrefix: false,
             ),
           )
           .textDeltas();
@@ -203,26 +204,27 @@ class LocalLlmClient {
         }
         _idleTimer?.cancel();
         await _ensureLoaded(modelPath);
-        final sys =
-            _isQwen3(modelPath) ? '$instruction\n/no_think' : instruction;
         String clip(String s, int n) => s.length > n ? s.substring(0, n) : s;
         final buf = StringBuffer();
         final stream = _engine!.create(
           [
             LlamaChatMessage.fromText(
               role: LlamaChatRole.system,
-              text: sys,
+              text: instruction,
             ),
             LlamaChatMessage.fromText(
               role: LlamaChatRole.user,
               text: '${clip(userText, 300)}\n---\n${clip(assistantText, 300)}',
             ),
           ],
+          enableThinking: false,
           params: const GenerationParams(
             maxTokens: 24,
             temp: 0.2,
             topP: 0.8,
+            topK: 20,
             penalty: 1.1,
+            reusePromptPrefix: false,
           ),
         ).textDeltas();
         await for (final t in stream) {

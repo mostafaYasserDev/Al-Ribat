@@ -34,11 +34,17 @@ class _ModelDownloadSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final dlState = ref.watch(aiModelDownloadProvider);
+    final downloaded =
+        ref.watch(downloadedModelsProvider).valueOrNull ?? const {};
+    final isDownloaded = downloaded[spec.id] != null;
     final isThisSpec = dlState.activeSpec?.id == spec.id;
     final progress = isThisSpec
         ? dlState.progress
         : const ModelDownloadProgress(status: ModelDownloadStatus.idle);
     final isDownloading = progress.status == ModelDownloadStatus.downloading;
+    final isPaused = progress.status == ModelDownloadStatus.paused;
+    final isCompleted =
+        isDownloaded || progress.status == ModelDownloadStatus.completed;
 
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
@@ -51,6 +57,7 @@ class _ModelDownloadSheet extends ConsumerWidget {
     final speedMb =
         (progress.bytesPerSecond / (1024 * 1024)).toStringAsFixed(1);
     final ramGb = (spec.requiredRamMb / 1000).toStringAsFixed(1);
+    final pct = (progress.fraction * 100).round();
 
     return Directionality(
       textDirection: Directionality.of(context),
@@ -69,9 +76,13 @@ class _ModelDownloadSheet extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  const SettingsIconBadge(
-                    icon: Icons.memory_rounded,
-                    color: Color(0xFF5856D6),
+                  SettingsIconBadge(
+                    icon: isCompleted
+                        ? Icons.check_circle_rounded
+                        : Icons.memory_rounded,
+                    color: isCompleted
+                        ? const Color(0xFF34C759)
+                        : const Color(0xFF5856D6),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -87,59 +98,114 @@ class _ModelDownloadSheet extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: 12),
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFF9500).withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Text(
-                  l10n.aiDlResourceWarning(spec.sizeMb, ramGb),
-                  style: theme.textTheme.bodySmall?.copyWith(height: 1.55),
-                ),
-              ),
-              if (progress.status == ModelDownloadStatus.error &&
-                  progress.errorMessage != null) ...[
-                const SizedBox(height: 10),
-                Text(
-                  progress.errorMessage!,
-                  style: const TextStyle(
-                    color: Color(0xFFFF3B30),
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w700,
+              if (isCompleted)
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF34C759).withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.verified_rounded,
+                        size: 20,
+                        color: Color(0xFF34C759),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          l10n.aiDlCompletedReady,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF1F7A3E),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              else ...[
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFF9500).withValues(alpha: 0.10),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Text(
+                    l10n.aiDlResourceWarning(spec.sizeMb, ramGb),
+                    style: theme.textTheme.bodySmall?.copyWith(height: 1.55),
                   ),
                 ),
-              ],
-              if (isDownloading) ...[
-                const SizedBox(height: 14),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(99),
-                  child: LinearProgressIndicator(
-                    value: progress.totalBytes > 0 ? progress.fraction : null,
-                    minHeight: 7,
+                if (progress.status == ModelDownloadStatus.error &&
+                    progress.errorMessage != null) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    progress.errorMessage!,
+                    style: const TextStyle(
+                      color: Color(0xFFFF3B30),
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      l10n.aiDlProgressMb(receivedMb, totalMb),
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                ],
+                if (isDownloading || isPaused) ...[
+                  const SizedBox(height: 14),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(99),
+                    child: LinearProgressIndicator(
+                      value: progress.totalBytes > 0 ? progress.fraction : null,
+                      minHeight: 7,
                     ),
-                    Text(
-                      l10n.aiDlSpeedMb(speedMb),
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurface.withValues(alpha: 0.6),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        isPaused
+                            ? l10n.aiDlPausedAtPct(pct)
+                            : l10n.aiDlProgressMb(receivedMb, totalMb),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
+                      if (isDownloading)
+                        Text(
+                          l10n.aiDlSpeedMb(speedMb),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colorScheme.onSurface.withValues(alpha: 0.6),
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
               ],
               const SizedBox(height: 16),
-              if (isDownloading)
+              if (isCompleted)
+                PressableScale(
+                  onTap: () {
+                    HapticFeedback.lightImpact();
+                    Navigator.of(context).pop(true);
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    decoration: BoxDecoration(
+                      color: colorScheme.primary,
+                      borderRadius: BorderRadius.circular(13),
+                    ),
+                    child: Center(
+                      child: Text(
+                        l10n.actionDone,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+              else if (isDownloading)
                 Row(
                   children: [
                     Expanded(
@@ -239,7 +305,7 @@ class _ModelDownloadSheet extends ConsumerWidget {
                           ),
                           child: Center(
                             child: Text(
-                              l10n.aiDlStartBtn,
+                              isPaused ? l10n.aiDlResumeBtn : l10n.aiDlStartBtn,
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.w800,

@@ -30,6 +30,7 @@ ALLOWLIST_FILES = {
     # Internal AI prompt / context builders
     "lib/features/ai_assistant/domain/ai_context_snapshot.dart",
     "lib/features/ai_assistant/data/local_context_builder.dart",
+    "lib/features/ai_assistant/application/ai_prompt_builder.dart",
     "lib/features/ai_assistant/application/ai_providers.dart",
     # Stored data keys / mood keys / prefixes preserved for Hive compatibility
     "lib/core/theme/app_moods.dart",
