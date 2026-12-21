@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:llamadart/llamadart.dart';
 
 import '../../../core/errors/app_failure.dart';
+import '../../../core/errors/error_reporter.dart';
 import '../domain/ai_message.dart';
 
 class LocalLlmClient {
@@ -40,13 +41,29 @@ class LocalLlmClient {
   Future<void> _ensureLoaded(String modelPath) async {
     if (_engine == null || _loadedModelPath != modelPath) {
       await _engine?.dispose();
-      _engine = await LlamaEngine.load(
-        LlamaModel(ModelSource.path(modelPath)),
-        params: ModelParams(
-          contextSize: 1536,
-          numberOfThreads: recommendedThreads(),
-        ),
-      );
+      final threads = recommendedThreads();
+      try {
+        _engine = await LlamaEngine.load(
+          LlamaModel(ModelSource.path(modelPath)),
+          params: ModelParams(
+            contextSize: 1536,
+            numberOfThreads: threads,
+            gpuLayers: 0,
+            preferredBackend: GpuBackend.cpu,
+          ),
+        );
+      } catch (e, st) {
+        reportError('LocalLlmClient.loadFallback', e, st);
+        _engine = await LlamaEngine.load(
+          LlamaModel(ModelSource.path(modelPath)),
+          params: ModelParams(
+            contextSize: 1024,
+            numberOfThreads: threads,
+            gpuLayers: 0,
+            preferredBackend: GpuBackend.cpu,
+          ),
+        );
+      }
       _loadedModelPath = modelPath;
     }
   }
@@ -170,7 +187,8 @@ class LocalLlmClient {
       if (carry.isNotEmpty && !inThink && !carry.startsWith('<think')) {
         yield carry;
       }
-    } on LlamaException catch (e) {
+    } on LlamaException catch (e, st) {
+      reportError('LocalLlmClient.streamChat', e, st);
       throw UnknownFailure(
         fallback: ActiveL10n.current.aiErrLocalModelRun,
         debugMessage: e.toString(),
