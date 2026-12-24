@@ -1,46 +1,334 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar" dir="rtl">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="الرباط — نظّم يومك ومهامك ومشاريعك حول مواقيت الصلاة بخصوصية كاملة وبدون إعلانات.">
+  <meta name="theme-color" content="#0F3D2E" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A1612" media="(prefers-color-scheme: dark)">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="al_ribat">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="الرباط">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="icon" type="image/png" href="favicon.png">
 
-  <title>al_ribat</title>
+  <title>الرباط — الصلاة محور يومك</title>
   <link rel="manifest" href="manifest.json">
+
+  <style>
+    @font-face {
+      font-family: 'ThmanyahSans';
+      src: url('fonts/thmanyahsans-Regular.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'ThmanyahSans';
+      src: url('fonts/thmanyahsans-Bold.otf') format('opentype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #F3F6F4;
+      --fg: #0D1F18;
+      --muted: rgba(13, 31, 24, 0.62);
+      --accent: #0F6E4F;
+      --accent-soft: #10B981;
+      --glass: rgba(255, 255, 255, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-shadow: 0 24px 64px rgba(15, 61, 46, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --orb-a: rgba(16, 185, 129, 0.22);
+      --orb-b: rgba(15, 61, 46, 0.16);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #07120E;
+        --fg: #ECFDF5;
+        --muted: rgba(236, 253, 245, 0.64);
+        --accent: #34D399;
+        --accent-soft: #10B981;
+        --glass: rgba(16, 38, 30, 0.56);
+        --glass-border: rgba(255, 255, 255, 0.14);
+        --glass-shadow: 0 28px 72px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        --orb-a: rgba(16, 185, 129, 0.22);
+        --orb-b: rgba(5, 150, 105, 0.16);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'ThmanyahSans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #ribat-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    #ribat-splash.is-hidden {
+      opacity: 0;
+      transform: scale(1.02);
+      pointer-events: none;
+    }
+
+    .aurora {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(72px);
+      pointer-events: none;
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+
+    .aurora-a {
+      width: 340px;
+      height: 340px;
+      top: -90px;
+      inset-inline-start: -70px;
+      background: var(--orb-a);
+    }
+
+    .aurora-b {
+      width: 300px;
+      height: 300px;
+      bottom: -80px;
+      inset-inline-end: -60px;
+      background: var(--orb-b);
+      animation-delay: -5s;
+    }
+
+    .splash-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 36px 40px;
+      min-width: 260px;
+      max-width: calc(100vw - 36px);
+      text-align: center;
+      border-radius: 30px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
+    }
+
+    .splash-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      padding: 4px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      box-shadow: 0 12px 30px rgba(15, 61, 46, 0.18);
+      animation: breathe 2.8s ease-in-out infinite;
+    }
+
+    .splash-logo img {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      display: block;
+    }
+
+    .splash-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .splash-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 240px;
+    }
+
+    .splash-bar {
+      margin-top: 6px;
+      width: 132px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(15, 110, 79, 0.14);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .splash-bar::after {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      width: 44%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+      animation: slide 1.5s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(22px, 18px) scale(1.08); }
+    }
+
+    @keyframes slide {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(260%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora, .splash-logo, .splash-bar::after {
+        animation: none;
+      }
+    }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <div id="ribat-splash" role="status" aria-live="polite">
+    <div class="aurora aurora-a"></div>
+    <div class="aurora aurora-b"></div>
+    <div class="splash-card">
+      <div class="splash-logo">
+        <img src="icons/Icon-192.png" alt="الرباط">
+      </div>
+      <h1 class="splash-title" id="splash-title" aria-label="الرباط">الـــربــــاط</h1>
+      <p class="splash-subtitle" id="splash-subtitle">الصلاة محور يومك</p>
+      <div class="splash-bar" aria-hidden="true"></div>
+    </div>
+  </div>
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <script>
+    (function () {
+      const COPY = {
+        ar: {
+          dir: 'rtl',
+          title: 'الرباط — الصلاة محور يومك',
+          brand: 'الـــربــــاط',
+          aria: 'الرباط',
+          subtitle: 'الصلاة محور يومك',
+          desc: 'الرباط — نظّم يومك ومهامك ومشاريعك حول مواقيت الصلاة بخصوصية كاملة وبدون إعلانات.'
+        },
+        en: {
+          dir: 'ltr',
+          title: 'Al-Ribat — Prayer at the Center of Your Day',
+          brand: 'Al-Ribat',
+          aria: 'Al-Ribat',
+          subtitle: 'Prayer at the center of your day',
+          desc: 'Al-Ribat — Organize your day, tasks, and projects around prayer times with complete privacy and no ads.'
+        },
+        id: {
+          dir: 'ltr',
+          title: 'Al-Ribat — Salat Sebagai Poros Harimu',
+          brand: 'Al-Ribat',
+          aria: 'Al-Ribat',
+          subtitle: 'Salat sebagai poros harimu',
+          desc: 'Al-Ribat — Atur hari, tugas, dan proyekmu di sekitar waktu salat dengan privasi penuh dan tanpa iklan.'
+        },
+        tr: {
+          dir: 'ltr',
+          title: 'El-Ribat — Gününün Merkezinde Namaz',
+          brand: 'El-Ribat',
+          aria: 'El-Ribat',
+          subtitle: 'Gününün merkezinde namaz',
+          desc: 'El-Ribat — Gününü, görevlerini ve projelerini namaz vakitleri etrafında tam gizlilikle ve reklamsız düzenle.'
+        },
+        fr: {
+          dir: 'ltr',
+          title: 'Al-Ribat — La prière au cœur de votre journée',
+          brand: 'Al-Ribat',
+          aria: 'Al-Ribat',
+          subtitle: 'La prière au cœur de votre journée',
+          desc: 'Al-Ribat — Organisez votre journée, vos tâches et vos projets autour des horaires de prière en toute confidentialité.'
+        },
+        ur: {
+          dir: 'rtl',
+          title: 'الرباط — نماز آپ کے دن کا محور',
+          brand: 'الـــربــــاط',
+          aria: 'الرباط',
+          subtitle: 'نماز آپ کے دن کا محور',
+          desc: 'الرباط — اپنے دن، کاموں اور منصوبوں کو نماز کے اوقات کے گرد مکمل رازداری اور بغیر اشتہارات کے منظم کریں۔'
+        }
+      };
+
+      const saved = (function () {
+        try { return localStorage.getItem('ribat_lang'); } catch (_) { return null; }
+      })();
+      const candidates = [];
+      if (saved) candidates.push(saved);
+      if (Array.isArray(navigator.languages)) candidates.push(...navigator.languages);
+      if (navigator.language) candidates.push(navigator.language);
+
+      let lang = 'ar';
+      for (const raw of candidates) {
+        const code = String(raw || '').toLowerCase().split(/[-_]/)[0];
+        if (COPY[code]) {
+          lang = code;
+          break;
+        }
+      }
+
+      const t = COPY[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      document.title = t.title;
+
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', t.desc);
+
+      const titleEl = document.getElementById('splash-title');
+      if (titleEl) {
+        titleEl.textContent = t.brand;
+        titleEl.setAttribute('aria-label', t.aria);
+      }
+      const subEl = document.getElementById('splash-subtitle');
+      if (subEl) subEl.textContent = t.subtitle;
+
+      function hideSplash() {
+        const splash = document.getElementById('ribat-splash');
+        if (!splash || splash.classList.contains('is-hidden')) return;
+        splash.classList.add('is-hidden');
+        setTimeout(() => splash.remove(), 500);
+      }
+
+      window.addEventListener('flutter-first-frame', hideSplash, { once: true });
+      setTimeout(hideSplash, 9000);
+    })();
+  </script>
+
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

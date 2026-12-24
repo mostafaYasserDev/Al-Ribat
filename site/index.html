@@ -6,34 +6,49 @@
   <title>الرباط — الصلاة محور يومك</title>
   <meta name="description" content="لا تتصارع مع الوقت. دع الصلاة ترسم إيقاع يومك. نظام حياة هادئ يجمع عاداتك ومهامك وجلسات تركيزك بين الصلوات الخمس." />
   <link rel="icon" type="image/png" href="assets/icon-512.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/thmanyahsans-Regular.otf" as="font" type="font/otf" crossorigin />
+  <link rel="preload" href="assets/fonts/thmanyahsans-Bold.otf" as="font" type="font/otf" crossorigin />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="islamic-canvas" aria-hidden="true">
+  <div class="ambient-canvas" aria-hidden="true">
     <div class="islamic-pattern"></div>
-    <div class="islamic-arch-glow"></div>
-    <div class="islamic-orb islamic-orb-a"></div>
-    <div class="islamic-orb islamic-orb-b"></div>
+    <div class="aurora-orb orb-a"></div>
+    <div class="aurora-orb orb-b"></div>
+    <div class="aurora-orb orb-c"></div>
   </div>
 
   <div class="nav-wrap">
     <header class="navbar">
       <div class="nav-inner">
-        <a href="index.html" class="brand">
+        <a href="index.html" class="brand" aria-label="الرباط">
           <img src="assets/icon-512.png" alt="شعار تطبيق الرباط" />
-          <span>الرباط</span>
+          <span data-i18n="brand">الـــربــــاط</span>
         </a>
         <nav class="nav-links">
-          <a href="#features">التجربة</a>
-          <a href="#showcase">من الداخل</a>
-          <a href="#testers">المختبرون</a>
-          <a href="#download">التحميل</a>
-          <a href="privacy.html">الخصوصية</a>
+          <a href="#features" data-i18n="navFeatures">التجربة</a>
+          <a href="#showcase" data-i18n="navShowcase">من الداخل</a>
+          <a href="#testers" data-i18n="navTesters">المختبرون</a>
+          <a href="#download" data-i18n="navDownload">التحميل</a>
+          <a href="privacy.html" data-i18n="navPrivacy">الخصوصية</a>
         </nav>
-        <a href="#download" class="nav-cta">حمّل الآن ↓</a>
+        <div class="nav-actions">
+          <div class="lang-menu-wrap">
+            <button type="button" class="glass-icon-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false">
+              <span>🌐</span>&nbsp;<span id="lang-current-label">العربية</span>
+            </button>
+            <div class="lang-dropdown" id="lang-dropdown" role="menu">
+              <button type="button" class="lang-option active" data-lang="ar"><span>العربية</span><span>AR</span></button>
+              <button type="button" class="lang-option" data-lang="en"><span>English</span><span>EN</span></button>
+              <button type="button" class="lang-option" data-lang="id"><span>Bahasa</span><span>ID</span></button>
+              <button type="button" class="lang-option" data-lang="tr"><span>Türkçe</span><span>TR</span></button>
+              <button type="button" class="lang-option" data-lang="fr"><span>Français</span><span>FR</span></button>
+              <button type="button" class="lang-option" data-lang="ur"><span>اردو</span><span>UR</span></button>
+            </div>
+          </div>
+          <button type="button" class="glass-icon-btn" id="theme-btn" aria-label="Toggle theme">🌙</button>
+          <a href="#download" class="nav-cta" data-i18n="navCta">حمّل الآن ↓</a>
+        </div>
       </div>
     </header>
   </div>
@@ -41,31 +56,34 @@
   <main>
     <section class="hero">
       <div class="container">
-        <span class="eyebrow">الرباط ٢.١ • لأندرويد</span>
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span data-i18n="eyebrow">الرباط ٢.٢ • لأندرويد</span>
+        </span>
         <h1>
-          يومك… <span class="gradient-text">كما خُلق ليكون.</span>
+          <span data-i18n="heroH1a">يومك…</span> <span class="gradient-text" data-i18n="heroH1b">كما خُلق ليكون.</span>
         </h1>
-        <p class="hero-lead">
-          لا تتصارع مع الوقت؛ دع الصلاة ترسم إيقاع يومك. من الفجر إلى العشاء، كل ساعةٍ في موضعها، وكل عملٍ في بركته. انضمامك لقائمة المختبرين وتنزيلك للتطبيق من متجر Google Play يدعماننا في إتمام الاختبار ونشر التطبيق علنياً ليصل إلى الجميع.
+        <p class="hero-lead" data-i18n="heroLead">
+          لا تتصارع مع الوقت؛ دع الصلاة ترسم إيقاع يومك. من الفجر إلى العشاء، كل ساعةٍ في موضعها، وكل عملٍ في بركته.
         </p>
 
         <div class="cta-group">
-          <a class="btn btn-primary btn-shimmer" href="https://groups.google.com/g/al-ribat-testers" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-primary btn-shimmer" href="https://groups.google.com/g/al-ribat-testers" target="_blank" rel="noopener noreferrer" data-i18n="ctaJoin">
             ١. انضم لقائمة المختبرين ↗
           </a>
-          <a id="closed-testing-btn" class="btn btn-secondary" href="https://play.google.com/apps/testing/com.mostafayasser.alribat.app" target="_blank" rel="noopener noreferrer">
+          <a id="closed-testing-btn" class="btn btn-secondary" href="https://play.google.com/apps/testing/com.mostafayasser.alribat.app" target="_blank" rel="noopener noreferrer" data-i18n="ctaPlay">
             ٢. فعّل وحمّل من Google Play ↗
           </a>
         </div>
         <div class="cta-sub">
-          <a class="text-link-cta" href="#download">أو التنزيل المباشر لهاتفك ↓</a>
+          <a class="text-link-cta" href="#download" data-i18n="ctaDirect">أو التنزيل المباشر لهاتفك ↓</a>
         </div>
 
         <div class="hero-stage">
           <div class="hero-halo" aria-hidden="true"></div>
-          <div class="float-widget fw-1">🕌 الفجر ٠٥:٠٤</div>
-          <div class="float-widget fw-2">🔥 ثبات ١٤ يوماً</div>
-          <div class="float-widget fw-3">⏱️ خلوة تركيز ٢٥ د</div>
+          <div class="float-widget fw-1" data-i18n="fw1">🕌 الفجر ٠٥:٠٤</div>
+          <div class="float-widget fw-2" data-i18n="fw2">🔥 ثبات ١٤ يوماً</div>
+          <div class="float-widget fw-3" data-i18n="fw3">⏱️ تركيز ٢٥ د</div>
 
           <div class="hero-phone-3d" id="hero-phone">
             <div class="phone-frame">
@@ -79,51 +97,56 @@
     <section id="features" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <h2>سكونٌ في التخطيط. ثباتٌ في الإنجاز.</h2>
-          <p>تتآلف أوقاتك، وعاداتك، وتأملاتك في مساحةٍ واحدة تُشبه صفاء الفجر.</p>
+          <h2 data-i18n="featTitle">سكونٌ في التخطيط. ثباتٌ في الإنجاز.</h2>
+          <p data-i18n="featSub">تتآلف أوقاتك، وعاداتك، وتأملاتك في مساحةٍ واحدة تُشبه صفاء الفجر.</p>
         </div>
 
         <div class="bento-grid">
           <article class="bento-card bento-wide reveal">
             <div>
-              <span class="bento-tag">جوهر الرباط</span>
-              <h3>أوقاتك بين الصلوات الخمس</h3>
-              <p>ينقسم يومك طبيعياً إلى خمس فتراتٍ مباركة؛ فتضع لكل وقتٍ ما يليق به من عبادةٍ وعملٍ وراحة دون ازدحام.</p>
+              <span class="bento-tag" data-i18n="b1Tag">جوهر الرباط</span>
+              <h3 data-i18n="b1Title">أوقاتك بين الصلوات الخمس</h3>
+              <p data-i18n="b1Desc">ينقسم يومك طبيعياً إلى خمس فتراتٍ مباركة؛ فتضع لكل وقتٍ ما يليق به من عبادةٍ وعملٍ وراحة دون ازدحام.</p>
             </div>
-            <div class="prayer-strip" id="prayer-strip">
-              <div class="p-pill active">الفجر</div>
-              <div class="p-pill">الظهر</div>
-              <div class="p-pill">العصر</div>
-              <div class="p-pill">المغرب</div>
-              <div class="p-pill">العشاء</div>
+            <div>
+              <div class="prayer-strip" id="prayer-strip">
+                <div class="p-pill active" data-color="#3b82f6" data-fill="68%" data-i18n="p0">الفجر</div>
+                <div class="p-pill" data-color="#f59e0b" data-fill="46%" data-i18n="p1">الظهر</div>
+                <div class="p-pill" data-color="#ff9500" data-fill="58%" data-i18n="p2">العصر</div>
+                <div class="p-pill" data-color="#f43f5e" data-fill="72%" data-i18n="p3">المغرب</div>
+                <div class="p-pill" data-color="#7c3aed" data-fill="62%" data-i18n="p4">العشاء</div>
+              </div>
+              <div class="prayer-pulse-track" aria-hidden="true">
+                <div class="prayer-pulse-fill" id="prayer-pulse-fill"></div>
+              </div>
             </div>
           </article>
 
           <article class="bento-card bento-med reveal">
             <div>
-              <span class="bento-tag">التركيز العميق</span>
-              <h3>انقطع عمّا يشتتك</h3>
-              <p>جلسات تركيزٍ تبقى متصلةً حتى لو أغلقت الشاشة، لتحفظ لوقتك هيبته ولعملك إتقانه.</p>
+              <span class="bento-tag" data-i18n="b2Tag">التركيز العميق</span>
+              <h3 data-i18n="b2Title">انقطع عمّا يشتتك</h3>
+              <p data-i18n="b2Desc">جلسات تركيزٍ تبقى متصلةً حتى لو أغلقت الشاشة، لتحفظ لوقتك هيبته ولعملك إتقانه.</p>
             </div>
             <div class="focus-ring-wrap">
               <div class="focus-ring"><div class="focus-ring-inner">25:00</div></div>
               <div>
-                <strong style="display:block; font-size:0.98rem;">جلسة نشطة</strong>
-                <span style="font-size:0.85rem; color:var(--text-muted);">تعمل بهدوء في الخلفية</span>
+                <strong style="display:block; font-size:0.98rem;" data-i18n="b2Active">جلسة نشطة</strong>
+                <span style="font-size:0.85rem; color:var(--text-muted);" data-i18n="b2ActiveSub">تعمل بهدوء في الخلفية</span>
               </div>
             </div>
           </article>
 
           <article class="bento-card bento-third reveal">
             <div>
-              <span class="bento-tag">المشاريع والعادات</span>
-              <h3>خطواتٌ صغيرة، وأثرٌ ممتد</h3>
-              <p>رتّب أهدافك القابلة للقياس ومشاريعك اليومية في مجموعاتٍ واضحة وسلاسل التزامٍ متصلة.</p>
+              <span class="bento-tag" data-i18n="b3Tag">المشاريع والعادات</span>
+              <h3 data-i18n="b3Title">خطواتٌ صغيرة، وأثرٌ ممتد</h3>
+              <p data-i18n="b3Desc">رتّب أهدافك القابلة للقياس ومشاريعك اليومية في مجموعاتٍ واضحة مع مشاركة ملفات .ribat وQR.</p>
             </div>
             <div>
-              <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:600; margin-bottom:8px;">
-                <span>إنجاز اليوم</span>
-                <span style="color:var(--primary-accent);">78%</span>
+              <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:700; margin-bottom:8px;">
+                <span data-i18n="b3Today">إنجاز اليوم</span>
+                <span style="color:var(--primary);">78%</span>
               </div>
               <div class="progress-track"><div class="progress-fill"></div></div>
             </div>
@@ -131,9 +154,9 @@
 
           <article class="bento-card bento-third reveal">
             <div>
-              <span class="bento-tag">الإحصاءات</span>
-              <h3>مرآةٌ صادقة ليومك</h3>
-              <p>اكتشف أبرك ساعاتك إنتاجيةً، وتابع وتيرة التزامك الأسبوعية والشهرية بوضوحٍ يبعث على الاستمرار.</p>
+              <span class="bento-tag" data-i18n="b4Tag">الإحصاءات</span>
+              <h3 data-i18n="b4Title">مرآةٌ صادقة ليومك</h3>
+              <p data-i18n="b4Desc">اكتشف أبرك ساعاتك إنتاجيةً، وتابع وتيرة التزامك الأسبوعية والشهرية بوضوح.</p>
             </div>
             <div class="mini-bars" aria-hidden="true">
               <span></span><span></span><span></span><span></span><span></span>
@@ -142,13 +165,13 @@
 
           <article class="bento-card bento-third reveal">
             <div>
-              <span class="bento-tag">الخصوصية والذكاء</span>
-              <h3>بياناتك لك وحدك</h3>
-              <p>تحفظ بياناتك على جهازك وتُصان بالرقم السري أو البصمة، مع مساعدٍ ذكي اختياري يعمل محلياً دون مغادرة هاتفك.</p>
+              <span class="bento-tag" data-i18n="b5Tag">الخصوصية والذكاء</span>
+              <h3 data-i18n="b5Title">بياناتك لك وحدك</h3>
+              <p data-i18n="b5Desc">تحفظ بياناتك محلياً وتُصان بالرقم السري أو البصمة، مع مساعدٍ ذكي اختياري.</p>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <span class="badge" style="margin:0;">🔒 تخزين محلي</span>
-              <span class="badge badge-gold" style="margin:0;">✨ ذكاء على الجهاز</span>
+              <span class="badge" data-i18n="b5Badge1">🔒 تخزين محلي</span>
+              <span class="badge badge-gold" data-i18n="b5Badge2">✨ بدون إعلانات</span>
             </div>
           </article>
         </div>
@@ -158,18 +181,18 @@
     <section id="showcase" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <h2>مصمّمٌ ليرتاح له بصرك وقلبك</h2>
-          <p>تصفّح شاشات الرباط كما تراها تماماً على هاتفك.</p>
+          <h2 data-i18n="scTitle">مصمّمٌ ليرتاح له بصرك وقلبك</h2>
+          <p data-i18n="scSub">تصفّح شاشات الرباط كما تراها تماماً على هاتفك.</p>
         </div>
 
         <div class="showcase-card reveal">
           <div class="tab-pills" role="tablist">
-            <button type="button" class="tab-pill active" data-src="assets/phone-01.png" data-caption="الشاشة الرئيسية: صلاتك القادمة ومهام كل فترة في لمحةٍ واحدة.">اليوم</button>
-            <button type="button" class="tab-pill" data-src="assets/phone-02.png" data-caption="المشاريع والأهداف: مساحات عملٍ مرتبة تتابع فيها تقدمك بسهولة.">المشاريع</button>
-            <button type="button" class="tab-pill" data-src="assets/phone-03.png" data-caption="جلسات التركيز: مؤقتٌ هادئ يحمي وقتك من التشتت.">التركيز</button>
-            <button type="button" class="tab-pill" data-src="assets/phone-04.png" data-caption="التأملات: دوّن خاطرتك ومزاجك وراجع رحلتك الأسبوعية.">التأملات</button>
-            <button type="button" class="tab-pill" data-src="assets/phone-05.png" data-caption="الإحصاءات: قراءةٌ ذكية لسلاسل ثباتك وأفضل أوقاتك.">الإحصاءات</button>
-            <button type="button" class="tab-pill" data-src="assets/phone-06.png" data-caption="الإعدادات: خصوصيةٌ محكمة ونسخٌ احتياطي وتحكمٌ كامل.">الإعدادات</button>
+            <button type="button" class="tab-pill active" data-src="assets/phone-01.png" data-i18n="t0" data-i18n-caption="c0" data-caption="الشاشة الرئيسية: صلاتك القادمة ومهام كل فترة في لمحةٍ واحدة.">اليوم</button>
+            <button type="button" class="tab-pill" data-src="assets/phone-02.png" data-i18n="t1" data-i18n-caption="c1" data-caption="المشاريع: مساحات عملٍ مرتبة ومشاركة عبر ملف .ribat أو QR.">المشاريع</button>
+            <button type="button" class="tab-pill" data-src="assets/phone-03.png" data-i18n="t2" data-i18n-caption="c2" data-caption="جلسات التركيز: مؤقتٌ هادئ يحمي وقتك من التشتت.">التركيز</button>
+            <button type="button" class="tab-pill" data-src="assets/phone-04.png" data-i18n="t3" data-i18n-caption="c3" data-caption="التأملات: دوّن خاطرتك ومزاجك وشاركها كبطاقة أنيقة.">التأملات</button>
+            <button type="button" class="tab-pill" data-src="assets/phone-05.png" data-i18n="t4" data-i18n-caption="c4" data-caption="الإحصاءات: قراءةٌ ذكية لسلاسل ثباتك وأفضل أوقاتك.">الإحصاءات</button>
+            <button type="button" class="tab-pill" data-src="assets/phone-06.png" data-i18n="t5" data-i18n-caption="c5" data-caption="الإعدادات: خصوصيةٌ محكمة ونسخٌ احتياطي وتحكمٌ كامل.">الإعدادات</button>
           </div>
 
           <div class="showcase-stage">
@@ -188,7 +211,7 @@
       <div class="container">
         <div class="testers-banner reveal">
           <div>
-            <span class="bento-tag">ادعمنا في النشر العلني • Google Play</span>
+            <span class="bento-tag">Google Play • Closed Testing</span>
             <h2 style="margin:0 0 10px;">شارك في الاختبار وساعدنا على نشر التطبيق للجميع</h2>
             <p style="color:var(--text-muted); margin:0;">
               انضمامك لقائمة المختبرين وتنزيلك للتطبيق عبر متجر Google Play هو دعمٌ مباشر لنا لاستيفاء متطلبات النشر العلني وإتاحة الرباط لكل المستخدمين مجاناً.
@@ -200,19 +223,19 @@
               </div>
               <div class="step-item">
                 <span class="step-num">٢</span>
-                <span>فعّل دعوة الاختبار ثم افتح صفحة التطبيق في متجر Google Play لتثبيته وتلقي التحديثات تلقائياً.</span>
+                <span>فعّل دعوة الاختبار ثم افتح صفحة التطبيق في متجر Google Play لتثبيته.</span>
               </div>
             </div>
           </div>
           <div style="display:flex; flex-direction:column; gap:10px;">
-            <a class="btn btn-primary btn-shimmer" href="https://groups.google.com/g/al-ribat-testers" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary btn-shimmer" href="https://groups.google.com/g/al-ribat-testers" target="_blank" rel="noopener noreferrer" data-i18n="ctaJoin">
               ١. الانضمام لقائمة المختبرين ↗
             </a>
-            <a class="btn btn-soft" href="https://play.google.com/apps/testing/com.mostafayasser.alribat.app" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-soft" href="https://play.google.com/apps/testing/com.mostafayasser.alribat.app" target="_blank" rel="noopener noreferrer" data-i18n="ctaPlay">
               ٢. تفعيل الاختبار على الويب ↗
             </a>
             <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.mostafayasser.alribat.app" target="_blank" rel="noopener noreferrer">
-              ٣. التنزيل من Google Play ↗
+              ٣. Google Play ↗
             </a>
           </div>
         </div>
@@ -222,23 +245,21 @@
     <section id="download" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <h2>أو ثبّت التطبيق مباشرةً على هاتفك</h2>
-          <p>إن لم تفضّل انتظار المتجر، اختر النسخة المناسبة لهاتفك (أندرويد 7.0 فأحدث).</p>
+          <h2 data-i18n="dlTitle">أو ثبّت التطبيق مباشرةً على هاتفك</h2>
+          <p data-i18n="dlSub">اختر النسخة المناسبة لهاتفك (أندرويد 7.0 فأحدث).</p>
         </div>
 
         <div class="download-grid">
           <article class="dl-card featured reveal">
             <div>
               <div class="dl-top">
-                <h3 class="dl-title">الهواتف الحديثة (arm64)</h3>
-                <span class="size-pill">38 MB</span>
+                <h3 class="dl-title" data-i18n="dl1Title">الهواتف الحديثة (arm64)</h3>
+                <span class="size-pill">arm64</span>
               </div>
-              <span class="badge">الاختيار الأفضل لمعظم الهواتف</span>
-              <p class="dl-desc">
-                مصمّمة للهواتف الحديثة لتمنحك أعلى سلاسةٍ وأقل استهلاكٍ للطاقة.
-              </p>
+              <span class="badge" data-i18n="dl1Badge">الاختيار الأفضل لمعظم الهواتف</span>
+              <p class="dl-desc" data-i18n="dl1Desc">مصمّمة للهواتف الحديثة لتمنحك أعلى سلاسةٍ وأقل استهلاكٍ للطاقة.</p>
             </div>
-            <a class="btn btn-primary" href="https://github.com/mostafaYasserDev/Al-Ribat/releases/download/v2.1.1/Al-Ribat-v2.1.1-release-arm64-v8a.apk">
+            <a class="btn btn-primary" href="https://github.com/mostafaYasserDev/Al-Ribat/releases/download/v2.2.0/Al-Ribat-v2.2.0-release-arm64-v8a.apk" data-i18n="dl1Btn">
               تنزيل arm64-v8a ↓
             </a>
           </article>
@@ -246,110 +267,161 @@
           <article class="dl-card reveal">
             <div>
               <div class="dl-top">
-                <h3 class="dl-title">الأجهزة الضعيفة والقديمة</h3>
-                <span class="size-pill">23 MB</span>
+                <h3 class="dl-title" data-i18n="dl2Title">الأجهزة الضعيفة والقديمة</h3>
+                <span class="size-pill">arm32</span>
               </div>
-              <span class="badge badge-gold">أخف حجماً • أسرع تشغيلاً</span>
-              <p class="dl-desc">
-                مهيّأة للهواتف ذات الموارد المحدودة أو الإصدارات الأقدم من أندرويد.
-              </p>
+              <span class="badge badge-gold" data-i18n="dl2Badge">أخف حجماً • أسرع تشغيلاً</span>
+              <p class="dl-desc" data-i18n="dl2Desc">مهيّأة للهواتف ذات الموارد المحدودة أو الإصدارات الأقدم.</p>
             </div>
-            <a class="btn btn-soft" href="https://github.com/mostafaYasserDev/Al-Ribat/releases/download/v2.1.1/Al-Ribat-v2.1.1-low-end-arm32.apk">
-              تنزيل نسخة الأجهزة الضعيفة ↓
+            <a class="btn btn-soft" href="https://github.com/mostafaYasserDev/Al-Ribat/releases/download/v2.2.0/Al-Ribat-v2.2.0-low-end-arm32.apk" data-i18n="dl2Btn">
+              تنزيل arm32 ↓
             </a>
           </article>
 
           <article class="dl-card reveal">
             <div>
               <div class="dl-top">
-                <h3 class="dl-title">النسخة الشاملة</h3>
-                <span class="size-pill">57 MB</span>
+                <h3 class="dl-title" data-i18n="dl3Title">النسخة الشاملة</h3>
+                <span class="size-pill">universal</span>
               </div>
-              <span class="badge">توافقٌ تام مع كل الهواتف</span>
-              <p class="dl-desc">
-                تجمع جميع المعماريات في ملفٍ واحد لتعمل على أي هاتفٍ دون عناء الاختيار.
-              </p>
+              <span class="badge" data-i18n="dl3Badge">توافقٌ تام مع كل الهواتف</span>
+              <p class="dl-desc" data-i18n="dl3Desc">تجمع جميع المعماريات في ملفٍ واحد دون عناء الاختيار.</p>
             </div>
-            <a class="btn btn-soft" href="https://github.com/mostafaYasserDev/Al-Ribat/releases/download/v2.1.1/Al-Ribat-v2.1.1-release-universal.apk">
+            <a class="btn btn-soft" href="https://github.com/mostafaYasserDev/Al-Ribat/releases/download/v2.2.0/Al-Ribat-v2.2.0-release-universal.apk" data-i18n="dl3Btn">
               تنزيل النسخة الشاملة ↓
             </a>
           </article>
         </div>
-
-        <details class="help-box reveal">
-          <summary>
-            <span>أي نسخة تناسب هاتفي؟</span>
-            <span style="color:var(--text-muted); font-size:0.85rem;">اعرف في ثوانٍ</span>
-          </summary>
-          <p>
-            لمعظم الهواتف الحديثة اختر <strong>الهواتف الحديثة (arm64)</strong>. وإن كان هاتفك قديماً أو ذاكرته محدودة فاختر <strong>الأجهزة الضعيفة</strong>. أما <strong>النسخة الشاملة</strong> فتصلح لجميع الهواتف.
-          </p>
-        </details>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div>© 2026 تطبيق الرباط — الصلاة محور يومك.</div>
+      <div data-i18n="footerCopy">© 2026 تطبيق الرباط — الصلاة محور يومك.</div>
       <div class="footer-links">
-        <a href="privacy.html">سياسة الخصوصية</a>
-        <a href="https://groups.google.com/g/al-ribat-testers" target="_blank" rel="noopener noreferrer">مجموعة المختبرين</a>
-        <a href="https://github.com/mostafaYasserDev/Al-Ribat/releases/tag/v2.1.1" target="_blank" rel="noopener noreferrer">الإصدار v2.1.1</a>
+        <a href="privacy.html" data-i18n="navPrivacy">سياسة الخصوصية</a>
+        <a href="https://mostafayasser.online/feedback/" target="_blank" rel="noopener noreferrer" data-i18n="footerFeedback">الشكاوى والمقترحات</a>
+        <a href="https://github.com/mostafaYasserDev/Al-Ribat/releases/tag/v2.2.0" target="_blank" rel="noopener noreferrer" data-i18n="footerRelease">الإصدار v2.2.0</a>
       </div>
     </div>
   </footer>
 
+  <script src="i18n.js"></script>
   <script>
     (function () {
-      // Scroll reveal with instant viewport check
+      // Theme init & toggle
+      var themeBtn = document.getElementById("theme-btn");
+      function setTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        if (themeBtn) themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
+        try { localStorage.setItem("ribat_theme", t); } catch (_) {}
+      }
+      var savedTheme = null;
+      try { savedTheme = localStorage.getItem("ribat_theme"); } catch (_) {}
+      setTheme(savedTheme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        });
+      }
+
+      // Language auto-detect + switcher
+      if (window.RibatI18n) {
+        window.RibatI18n.applyLang(window.RibatI18n.detectLang(), false);
+      }
+      var langBtn = document.getElementById("lang-btn");
+      var langDrop = document.getElementById("lang-dropdown");
+      if (langBtn && langDrop) {
+        langBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var open = langDrop.classList.toggle("open");
+          langBtn.setAttribute("aria-expanded", String(open));
+        });
+        langDrop.querySelectorAll(".lang-option").forEach(function (opt) {
+          opt.addEventListener("click", function () {
+            if (window.RibatI18n) window.RibatI18n.applyLang(opt.getAttribute("data-lang"), true);
+            langDrop.classList.remove("open");
+            langBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+        document.addEventListener("click", function () {
+          langDrop.classList.remove("open");
+          langBtn.setAttribute("aria-expanded", "false");
+        });
+      }
+
+      // Scroll reveal
       var items = document.querySelectorAll(".reveal");
       function revealInView() {
         items.forEach(function (el) {
-          if (el.getBoundingClientRect().top < window.innerHeight + 60) {
-            el.classList.add("is-visible");
-          }
+          if (el.getBoundingClientRect().top < window.innerHeight + 60) el.classList.add("is-visible");
         });
       }
       if ("IntersectionObserver" in window) {
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); }
           });
         }, { threshold: 0.08 });
         items.forEach(function (el, idx) {
-          el.style.transitionDelay = Math.min((idx % 3) * 70, 210) + "ms";
-          observer.observe(el);
+          el.style.transitionDelay = Math.min((idx % 3) * 65, 195) + "ms";
+          obs.observe(el);
         });
       } else {
         items.forEach(function (el) { el.classList.add("is-visible"); });
       }
       window.addEventListener("load", revealInView);
-      window.addEventListener("hashchange", revealInView);
 
-      // Subtle Apple scroll parallax on hero phone
+      // Liquid Glass cursor sheen on bento cards
+      document.querySelectorAll(".bento-card").forEach(function (card) {
+        card.addEventListener("pointermove", function (e) {
+          var r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+          card.style.setProperty("--my", (e.clientY - r.top) + "px");
+        });
+      });
+
+      // Hero phone 3D tilt + scroll parallax
       var heroPhone = document.getElementById("hero-phone");
-      window.addEventListener("scroll", function () {
-        if (!heroPhone) return;
-        var y = Math.min(window.scrollY, 500);
-        heroPhone.style.transform = "translateY(" + (y * -0.04).toFixed(1) + "px) scale(" + (1 - y * 0.00012).toFixed(4) + ")";
-      }, { passive: true });
-
-      // Animated prayer strip highlight cycle
-      var pills = document.querySelectorAll("#prayer-strip .p-pill");
-      var pIdx = 0;
-      if (pills.length) {
-        setInterval(function () {
-          pills[pIdx].classList.remove("active");
-          pIdx = (pIdx + 1) % pills.length;
-          pills[pIdx].classList.add("active");
-        }, 2200);
+      var scrollShift = 0;
+      if (heroPhone) {
+        window.addEventListener("scroll", function () {
+          scrollShift = Math.min(window.scrollY, 500) * -0.04;
+          heroPhone.style.transform = "translateY(" + scrollShift.toFixed(1) + "px)";
+        }, { passive: true });
+        heroPhone.addEventListener("pointermove", function (e) {
+          var r = heroPhone.getBoundingClientRect();
+          var rx = ((e.clientY - r.top) / r.height - 0.5) * -8;
+          var ry = ((e.clientX - r.left) / r.width - 0.5) * 10;
+          heroPhone.style.transform = "translateY(" + scrollShift.toFixed(1) + "px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+        });
+        heroPhone.addEventListener("pointerleave", function () {
+          heroPhone.style.transform = "translateY(" + scrollShift.toFixed(1) + "px)";
+        });
       }
 
-      // Interactive device showcase tabs
+      // Living phase-colored prayer strip + pulse bar
+      var pills = document.querySelectorAll("#prayer-strip .p-pill");
+      var pulseFill = document.getElementById("prayer-pulse-fill");
+      var pIdx = 0;
+      function activatePrayer(i) {
+        pills.forEach(function (p, idx) { p.classList.toggle("active", idx === i); });
+        var color = pills[i].getAttribute("data-color") || "#3b82f6";
+        var fill = pills[i].getAttribute("data-fill") || "64%";
+        document.documentElement.style.setProperty("--phase-color", color);
+        if (pulseFill) pulseFill.style.width = fill;
+      }
+      if (pills.length) {
+        activatePrayer(0);
+        pills.forEach(function (pill, idx) {
+          pill.style.cursor = "pointer";
+          pill.addEventListener("click", function () { pIdx = idx; activatePrayer(idx); });
+        });
+        setInterval(function () { pIdx = (pIdx + 1) % pills.length; activatePrayer(pIdx); }, 2800);
+      }
+
+      // Showcase tabs
       var tabBtns = document.querySelectorAll(".tab-pill");
       var scImg = document.getElementById("showcase-img");
       var scCap = document.getElementById("showcase-caption");

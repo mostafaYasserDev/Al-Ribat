@@ -1,11 +1,13 @@
 {
-    "name": "al_ribat",
-    "short_name": "al_ribat",
+    "name": "الرباط — الصلاة محور يومك",
+    "short_name": "الرباط",
+    "lang": "ar",
+    "dir": "rtl",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F3F6F4",
+    "theme_color": "#0F3D2E",
+    "description": "نظّم يومك ومهامك ومشاريعك حول مواقيت الصلاة بخصوصية كاملة وبدون إعلانات.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
