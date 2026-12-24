@@ -6896,13 +6896,13 @@ abstract class AppLocalizations {
   /// No description provided for @aiModelDescSmart.
   ///
   /// In ar, this message translates to:
-  /// **'الأقوى محلياً في العربية والتخطيط والحوار الطبيعي؛ يحتاج 6 جيجابايت رام فأكثر.'**
+  /// **'النموذج المحلي الوحيد المعتمد لجودة عربية ممتازة وفهم عميق وتنفيذ الأوامر؛ يحتاج جهازاً قوياً بذاكرة 8 جيجابايت فأكثر.'**
   String get aiModelDescSmart;
 
   /// No description provided for @aiLocalLowRamTip.
   ///
   /// In ar, this message translates to:
-  /// **'إذا كان جهازك بذاكرة أقل من 4 جيجابايت، يُنصح باستخدام المزوّد السحابي (Groq) المجاني والسريع بدلاً من نموذج محلي ثقيل.'**
+  /// **'النماذج المحلية ذات الجودة الموثوقة تحتاج جهازاً قوياً. إن كان جهازك ضعيفاً فاستخدم المزوّد السحابي (Groq) المجاني والسريع مؤقتاً، ونعمل على توفير نموذج خفيف وقوي مستقبلاً.'**
   String get aiLocalLowRamTip;
 
   /// No description provided for @aiModelSpeedFast.

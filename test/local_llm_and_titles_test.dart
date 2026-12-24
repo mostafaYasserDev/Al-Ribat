@@ -12,18 +12,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('catalog is ascending by size with unique ids and GGUF urls', () {
+  test('catalog contains a single strong GGUF model (Qwen 3 4B Q5)', () {
     final c = LocalModelSpec.catalog;
-    expect(c.length, 3);
-    expect(c.map((m) => m.id).toSet().length, 3);
-    for (var i = 1; i < c.length; i++) {
-      expect(c[i].sizeMb, greaterThan(c[i - 1].sizeMb));
-      expect(c[i].requiredRamMb, greaterThan(c[i - 1].requiredRamMb));
-    }
-    for (final m in c) {
-      expect(m.downloadUrl.endsWith('.gguf'), isTrue);
-      expect(m.fileName.endsWith('.gguf'), isTrue);
-    }
+    expect(c.length, 1);
+    expect(c.first.id, 'qwen3-4b-2507-q5');
+    expect(c.first.downloadUrl.endsWith('.gguf'), isTrue);
+    expect(c.first.fileName.endsWith('.gguf'), isTrue);
   });
 
   test('recommendedThreads uses performance cores only (2..4)', () {
@@ -48,7 +42,8 @@ void main() {
     expect(AiChatNotifier.sanitizeTitle('a' * 80), isNull);
   });
 
-  test('AiPromptBuilder uses compact Arabic prompt for local Arabic users', () {
+  test('AiPromptBuilder includes prayer priority and ribat_action for local 4B',
+      () {
     const emptySnapshot = AiContextSnapshot(
       currentTimeLabel: '',
       activitiesLines: [],
@@ -68,8 +63,8 @@ void main() {
       isLocal: true,
     );
     expect(prompt, contains('أنت «رباط»'));
-    expect(prompt, isNot(contains('ribat_action')));
-    expect(prompt.length, lessThan(600));
+    expect(prompt, contains('الصلاة المكتوبة في وقتها'));
+    expect(prompt, contains('ribat_action'));
   });
 
   testWidgets('showModelDownloadSheet shows completed state when downloaded',

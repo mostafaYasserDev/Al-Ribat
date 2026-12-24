@@ -45,12 +45,10 @@ void main() {
     await Hive.box<String>('meta_box').clear();
   });
 
-  test('LocalModelSpec catalog contains exactly 3 curated models', () {
-    expect(LocalModelSpec.catalog.length, 3);
+  test('LocalModelSpec catalog contains the single strong model', () {
+    expect(LocalModelSpec.catalog.length, 1);
     expect(LocalModelSpec.catalog.map((m) => m.id), [
-      'qwen3-1.7b-q4',
-      'qwen25-3b-q4',
-      'qwen3-4b-2507-q4',
+      'qwen3-4b-2507-q5',
     ]);
   });
 
@@ -271,7 +269,7 @@ void main() {
       ProviderScope(
         overrides: [
           downloadedModelsProvider.overrideWith(
-            (ref) async => {'qwen3-1.7b-q4': '/tmp/qwen3.gguf'},
+            (ref) async => {'qwen3-4b-2507-q5': '/tmp/qwen3-4b.gguf'},
           ),
         ],
         child: const MaterialApp(
@@ -406,7 +404,7 @@ void main() {
       () => AiSettingsHiveRepo(box).saveConfig(
         const AiProviderConfig(
           type: AiProviderType.localLlm,
-          localModelId: 'qwen3-1.7b-q4',
+          localModelId: 'qwen3-4b-2507-q5',
           localModelPath: '/tmp/qwen3.gguf',
           hasCompletedOnboarding: true,
         ),
@@ -417,7 +415,7 @@ void main() {
       ProviderScope(
         overrides: [
           downloadedModelsProvider.overrideWith(
-            (ref) async => {'qwen3-1.7b-q4': '/tmp/qwen3.gguf'},
+            (ref) async => {'qwen3-4b-2507-q5': '/tmp/qwen3-4b.gguf'},
           ),
         ],
         child: const MaterialApp(
@@ -434,10 +432,10 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('محلي · Qwen 3 1.7B (Q4)'), findsOneWidget);
+    expect(find.text('محلي · Qwen 3 4B Instruct (Q5)'), findsOneWidget);
     expect(find.text('محلي (قريباً)'), findsNothing);
 
-    await tester.tap(find.text('محلي · Qwen 3 1.7B (Q4)'));
+    await tester.tap(find.text('محلي · Qwen 3 4B Instruct (Q5)'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('إدارة النماذج والإعدادات'), findsOneWidget);

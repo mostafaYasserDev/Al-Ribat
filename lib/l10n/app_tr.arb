@@ -1092,7 +1092,7 @@
   "aiModelBadgeBalanced": "Dengeli",
   "aiModelDescBalanced": "Fasih Arapça, lehçeler ve uzun düşünme olmadan talimat takibinde kararlı ve güçlü.",
   "aiModelBadgeSmart": "Zeki",
-  "aiModelDescSmart": "Yerelde Arapça, planlama ve doğal sohbette en güçlü; 6 GB veya üzeri RAM gerektirir.",
+  "aiModelDescSmart": "Mükemmel Arapça kalitesi, derin anlama ve uygulama eylemleri için tek onaylı yerel model; 8 GB veya üzeri RAM'li güçlü bir cihaz gerektirir.",
   "aiModelSpeedFast": "Hızlı",
   "aiModelSpeedMedium": "Orta",
   "aiAlertBusyTitle": "Yoğun program {label}",
@@ -1679,5 +1679,5 @@
   "onboardingPillLanguages": "6 Dil",
   "onboardingPillTheme": "Açık & Koyu",
   "onboardingEnableLocationManual": "Şehri manuel seç",
-  "aiLocalLowRamTip": "Cihazınızda 4 GB'tan az RAM varsa, ağır bir yerel model yerine ücretsiz ve hızlı bulut sağlayıcısını (Groq) kullanmanız önerilir."
+  "aiLocalLowRamTip": "Güvenilir yerel modeller güçlü bir cihaz gerektirir. Cihazınız düşük donanımlıysa şimdilik ücretsiz ve hızlı bulut sağlayıcısını (Groq) kullanın; hafif ve güçlü bir model üzerinde çalışıyoruz."
 }

@@ -3890,11 +3890,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get aiModelDescSmart =>
-      'Terkuat secara lokal dalam bahasa Arab, perencanaan, dan obrolan alami; butuh RAM 6 GB atau lebih.';
+      'Satu-satunya model lokal terpilih untuk kualitas bahasa Arab unggul, pemahaman mendalam, dan aksi aplikasi; butuh perangkat kuat dengan RAM 8 GB atau lebih.';
 
   @override
   String get aiLocalLowRamTip =>
-      'Jika perangkat Anda memiliki RAM kurang dari 4 GB, sebaiknya gunakan penyedia cloud gratis dan cepat (Groq) daripada model lokal yang berat.';
+      'Model lokal yang andal memerlukan perangkat yang kuat. Jika perangkat Anda terbatas, gunakan penyedia cloud gratis dan cepat (Groq) untuk sementara sembari kami menyiapkan model ringan dan kuat.';
 
   @override
   String get aiModelSpeedFast => 'Cepat';

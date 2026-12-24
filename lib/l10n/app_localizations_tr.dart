@@ -3878,11 +3878,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aiModelDescSmart =>
-      'Yerelde Arapça, planlama ve doğal sohbette en güçlü; 6 GB veya üzeri RAM gerektirir.';
+      'Mükemmel Arapça kalitesi, derin anlama ve uygulama eylemleri için tek onaylı yerel model; 8 GB veya üzeri RAM\'li güçlü bir cihaz gerektirir.';
 
   @override
   String get aiLocalLowRamTip =>
-      'Cihazınızda 4 GB\'tan az RAM varsa, ağır bir yerel model yerine ücretsiz ve hızlı bulut sağlayıcısını (Groq) kullanmanız önerilir.';
+      'Güvenilir yerel modeller güçlü bir cihaz gerektirir. Cihazınız düşük donanımlıysa şimdilik ücretsiz ve hızlı bulut sağlayıcısını (Groq) kullanın; hafif ve güçlü bir model üzerinde çalışıyoruz.';
 
   @override
   String get aiModelSpeedFast => 'Hızlı';

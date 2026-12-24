@@ -1092,7 +1092,7 @@
   "aiModelBadgeBalanced": "Équilibré",
   "aiModelDescBalanced": "Stable et performant en arabe standard, en dialectes et pour suivre les consignes sans longue réflexion.",
   "aiModelBadgeSmart": "Avancé",
-  "aiModelDescSmart": "Le plus puissant localement en arabe, planification et dialogue naturel ; nécessite 6 Go de RAM ou plus.",
+  "aiModelDescSmart": "Le seul modèle local retenu pour une excellente maîtrise de l’arabe, une compréhension fine et les actions de l’application ; nécessite un appareil puissant avec 8 Go de RAM ou plus.",
   "aiModelSpeedFast": "Rapide",
   "aiModelSpeedMedium": "Moyen",
   "aiAlertBusyTitle": "Créneau chargé {label}",
@@ -1679,5 +1679,5 @@
   "onboardingPillLanguages": "6 Langues",
   "onboardingPillTheme": "Clair & Sombre",
   "onboardingEnableLocationManual": "Choisir la ville manuellement",
-  "aiLocalLowRamTip": "Si votre appareil dispose de moins de 4 Go de RAM, il est recommandé d’utiliser le fournisseur cloud gratuit et rapide (Groq) plutôt qu’un modèle local lourd."
+  "aiLocalLowRamTip": "Les modèles locaux fiables nécessitent un appareil puissant. Si votre appareil est modeste, utilisez temporairement le fournisseur cloud gratuit et rapide (Groq) pendant que nous préparons un modèle léger et performant."
 }

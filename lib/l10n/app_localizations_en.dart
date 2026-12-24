@@ -3871,11 +3871,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiModelDescSmart =>
-      'Strongest locally in Arabic, planning, and natural chat; requires 6 GB RAM or more.';
+      'The sole curated local model for excellent Arabic quality, deep understanding, and app actions; requires a powerful device with 8 GB RAM or more.';
 
   @override
   String get aiLocalLowRamTip =>
-      'If your device has less than 4 GB of RAM, we recommend using the free, fast cloud provider (Groq) instead of a heavy local model.';
+      'Reliable local models require a powerful device. If your device is modest, please use the free and fast cloud provider (Groq) for now while we work on a lightweight yet capable model.';
 
   @override
   String get aiModelSpeedFast => 'Fast';
