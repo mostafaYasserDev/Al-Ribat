@@ -4,7 +4,9 @@
 /// through [donationHubUrl] (Option A — Web Hub) rather than direct in-app
 /// third-party checkout buttons to stay compliant with Play Payments Policy.
 abstract final class SupportLinks {
-  static const String donationHubUrl = 'https://mostafayasser.online/donation/';
+  static const String donationHubUrl = 'https://al-ribat.pages.dev/#support';
+  static const String personalDonationUrl =
+      'https://mostafayasser.online/donation/';
   static const String paypalUrl = 'https://paypal.me/mostafayasserdev';
   static const String patreonUrl = 'https://www.patreon.com/mostafayasser';
   static const String instapayUrl =

@@ -1074,6 +1074,10 @@ a {
 }
 
 /* Support section 4-column responsive grid */
+#support {
+  scroll-margin-top: 84px;
+}
+
 .support-grid {
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
 }
