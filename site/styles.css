@@ -489,6 +489,9 @@ button {
 
 .phone-frame img {
   width: 100%;
+  height: auto;
+  aspect-ratio: 390 / 844;
+  object-fit: cover;
   display: block;
   border-radius: 31px;
 }
