@@ -1,5 +1,21 @@
 # ملاحظات الإصدار — Release notes
 
+## v2.3.0 (versionCode 5) — Android
+
+### العربية (أقل من 500 حرف)
+- 10 ويدجتس أصلية للشاشة الرئيسية أبرزها خريطة اليوم والصلاة القادمة وشريط الصلوات.
+- إشعارات جديدة بالكامل: 4 نغمات هادئة وأزرار تأكيد الصلاة من الإشعار وملخصات يومية.
+- إصلاح تسجيل الدخول بحساب Google عبر توحيد إعدادات Firebase وإضافة كل بصمات SHA.
+- إعادة تصميم الإعدادات والتأملات واستوديو مشاركة الخواطر ومؤقت التركيز.
+- خط ثمانية مع السواش الأصلي، وتحسين المشاريع والقوالب (.ribat وQR) والمساعد المحلي، ودعم طوعي آمن للمتجر.
+
+### English (under 500 chars)
+- 10 native Android home-screen widgets including Day Map, Next Prayer, and Prayer Strip.
+- Overhauled notifications: 4 calm original chimes, direct prayer check-in buttons, and daily summaries.
+- Fixed Google Sign-In by registering the exact package name and all SHA fingerprints in Firebase.
+- Redesigned Settings, Reflections, Share Reflection Studio, and Focus timer.
+- ThmanyahSans with native swashes, improved .ribat/QR sharing, local AI upgrades, and Play-safe voluntary support.
+
 ## v2.1.1 (versionCode 3) — Android
 
 ### العربية

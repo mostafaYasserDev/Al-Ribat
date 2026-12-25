@@ -5,7 +5,7 @@
 | البند | القيمة |
 |---|---|
 | اسم الحزمة | `com.mostafayasser.alribat.app` |
-| الإصدار | `2.1.0` (versionCode **2**) |
+| الإصدار | `2.3.0` (versionCode **5**) |
 | نوع البناء | Flutter 3.47.9 · Dart 3.13.7 |
 | أقل إصدار أندرويد | **7.0** (API 24) |
 | targetSdk / compileSdk | **36 / 36** |
@@ -20,14 +20,14 @@
 google play/
 ├── README.md                     ← هذا الملف (التوثيق الكامل)
 ├── releases/                     ← كل ملفات البناء الجاهزة
-│   ├── Al-Ribat-v2.1.0-release-universal.apk      (ARM64 + ARM32)
-│   ├── Al-Ribat-v2.1.0-release-arm64-v8a.apk      (أحدث الهواتف)
-│   ├── Al-Ribat-v2.1.0-release-armeabi-v7a.apk    (هواتف 32-بت)
-│   ├── Al-Ribat-v2.1.0-low-end-arm32.apk          (الأجهزة الضعيفة جدًا)
-│   ├── Al-Ribat-v2.1.0-google-play.aab            (ملف الرفع لجوجل)
-│   ├── Al-Ribat-v2.1.0-debug.apk                  (للاختبار فقط)
-│   ├── Al-Ribat-v2.1.0-native-debug-symbols.zip    (لتحليل الانهيارات في Play)
-│   ├── Al-Ribat-v2.1.0-proguard-mapping.txt        (deobfuscation)
+│   ├── Al-Ribat-v2.3.0-release-universal.apk      (ARM64 + ARM32)
+│   ├── Al-Ribat-v2.3.0-release-arm64-v8a.apk      (أحدث الهواتف)
+│   ├── Al-Ribat-v2.3.0-release-armeabi-v7a.apk    (هواتف 32-بت)
+│   ├── Al-Ribat-v2.3.0-low-end-arm32.apk          (الأجهزة الضعيفة جدًا)
+│   ├── Al-Ribat-v2.3.0-google-play.aab            (ملف الرفع لجوجل)
+│   ├── Al-Ribat-v2.3.0-debug.apk                  (للاختبار فقط)
+│   ├── Al-Ribat-v2.3.0-native-debug-symbols.zip    (لتحليل الانهيارات في Play)
+│   ├── Al-Ribat-v2.3.0-proguard-mapping.txt        (deobfuscation)
 │   └── SHA256SUMS.txt                              (بصمات كل الملفات)
 ├── keystore/                     ← مفتاح التوقيع + كلمة المرور (سري!)
 ├── scripts/
@@ -53,16 +53,16 @@ google play/
 
 | الملف | المعمارية | يُنصح به لـ | الحجم |
 |---|---|---|---|
-| `release-universal.apk` | ARM64 + ARM32 | مشاركة مباشرة تناسب الجميع | 57 MB |
-| `release-arm64-v8a.apk` | 64-بت فقط | معظم الهواتف الحديثة (2017+) | 38 MB |
-| `release-armeabi-v7a.apk` | 32-بت فقط | هواتف أندرويد القديمة | 23 MB |
-| `low-end-arm32.apk` | 32-بت فقط | **الأجهزة الضعيفة جدًا** — أقل حجم ممكن | 23 MB |
-| `google-play.aab` | ARM64 + ARM32 | **الرفع على Google Play** | 56 MB |
-| `debug.apk` | الكل (للمحاكيات أيضًا) | تجربة/اختبار داخلي فقط | 204 MB |
-| `native-debug-symbols.zip` | — | تقارير الانهيارات في Play Console | 10 MB |
+| `release-universal.apk` | ARM64 + ARM32 | مشاركة مباشرة تناسب الجميع | 62 MB |
+| `release-arm64-v8a.apk` | 64-بت فقط | معظم الهواتف الحديثة (2017+) | 40 MB |
+| `release-armeabi-v7a.apk` | 32-بت فقط | هواتف أندرويد القديمة | 26 MB |
+| `low-end-arm32.apk` | 32-بت فقط | **الأجهزة الضعيفة جدًا** — أقل حجم ممكن | 26 MB |
+| `google-play.aab` | ARM64 + ARM32 | **الرفع على Google Play** | 60 MB |
+| `debug.apk` | الكل (للمحاكيات أيضًا) | تجربة/اختبار داخلي فقط | 208 MB |
+| `native-debug-symbols.zip` | — | تقارير الانهيارات في Play Console | 12 MB |
 
 > الأحجام تقديرية وتتغير بضعة ميجابايت حسب إصدار Flutter. استخدم `SHA256SUMS.txt` للتأكد من سلامة الملفات.
-> كل ملفات APK هنا تحمل نفس `versionCode = 2` (لا تعارض عند التبديل بينها أو التحديث من المتجر).
+> كل ملفات APK هنا تحمل نفس `versionCode = 5` (لا تعارض عند التبديل بينها أو التحديث من المتجر).
 > نسخة ARM64 هي الأسرع والأخف تشغيلًا؛ نسخة ARM32 مخصصة للأجهزة القديمة التي لا تدعم 64-بت.
 
 ### ✅ ما تم التحقق منه فعليًا في هذه الحزمة
@@ -71,13 +71,13 @@ google play/
 |---|---|
 | توقيع نسخ الإصدار | ✅ موقّعة بمفتاح `al-ribat` (SHA-1: `70:DB:...:9A:63`) |
 | نسخة الديباج | ✅ موقّعة بمفتاح Android Debug (لا تصلح للنشر) |
-| `versionCode` / `versionName` | ✅ `2` / `2.1.0` في كل الملفات |
+| `versionCode` / `versionName` | ✅ `5` / `2.3.0` في كل الملفات |
 | معماريات ARM64 APK | ✅ `lib/arm64-v8a` فقط (لا 32-بت ولا x86) |
 | معماريات ARM32 APK | ✅ `lib/armeabi-v7a` فقط |
 | حزمة AAB | ✅ `base/lib/arm64-v8a` + `base/lib/armeabi-v7a` فقط |
 | المعماريات الموحّدة | ✅ ARM64 + ARM32 فقط (بدون x86/x86_64) |
-| اختبارات المشروع | ✅ 119 اختبارًا ناجحًا + `flutter analyze` بدون ملاحظات |
-| اختبار على جهاز حقيقي | ⚠️ لم يتم (لا يوجد جهاز متصل بـ ADB أثناء البناء) — راجع [قائمة ما قبل النشر](#-قائمة-ما-قبل-النشر) |
+| اختبارات المشروع | ✅ 217 اختبارًا ناجحًا + `flutter analyze` بدون ملاحظات + `l10n_audit --strict` OK |
+| Firebase & Google Sign-In | ✅ مسجّل `com.mostafayasser.alribat.app` بكل بصمات SHA الـ 6 (Play + Release + Debug) |
 
 ### أي نسخة أختار؟
 
@@ -96,7 +96,7 @@ google play/
 
 ### 1) عبر ADB
 ```bash
-adb install -r "google play/releases/Al-Ribat-v2.1.0-release-arm64-v8a.apk"
+adb install -r "google play/releases/Al-Ribat-v2.3.0-release-arm64-v8a.apk"
 ```
 
 ### 2) عبر نقل الملف
@@ -105,7 +105,7 @@ adb install -r "google play/releases/Al-Ribat-v2.1.0-release-arm64-v8a.apk"
 ### ملاحظات مهمة
 - **نفس التطبيق بتوقيع مختلف لا يُثبَّت فوق القديم.** إذا كان لديك نسخة قديمة موقّعة بمفتاح آخر:
   ```bash
-  adb uninstall com.mostafayasser.alribat
+  adb uninstall com.mostafayasser.alribat.app
   ```
   (سيؤدي ذلك لحذف بيانات التطبيق المحلية — اعمل نسخة احتياطية من داخله أولًا).
 - إذا ظهر «التطبيق غير مثبت» على هاتف قديم، جرّب نسخة `armeabi-v7a` بدل `arm64`.
@@ -120,9 +120,9 @@ adb install -r "google play/releases/Al-Ribat-v2.1.0-release-arm64-v8a.apk"
    - نوع التطبيق: App · مجاني · لا إعلانات
 2. **فعّل Play App Signing** (موصى به بشدة) — المفتاح المحلي يصبح «Upload key».
 3. **ارفع الحزمة**: Testing → Internal testing → Create new release → ارفع
-   `Al-Ribat-v2.1.0-google-play.aab`.
+   `Al-Ribat-v2.3.0-google-play.aab`.
 4. **ارفع رموز التصحيح الأصلية**: نفس شاشة الإصدار → *Native debug symbols* → ارفع
-   `Al-Ribat-v2.1.0-native-debug-symbols.zip` (اختياري لكنه يجعل تقارير الانهيار مقروءة).
+   `Al-Ribat-v2.3.0-native-debug-symbols.zip` (اختياري لكنه يجعل تقارير الانهيار مقروءة).
 5. **أكمل ملفات المتجر** من مجلد `store-listing/`:
    - الأيقونة `graphics/icon-512.png` (512×512 PNG).
    - الغلاف `graphics/feature-graphic-1024x500.png` (1024×500 PNG).
@@ -268,10 +268,10 @@ hooks:
 
 ```bash
 # بصمة التوقيع
-apksigner verify --print-certs "google play/releases/Al-Ribat-v2.1.0-release-arm64-v8a.apk"
+apksigner verify --print-certs "google play/releases/Al-Ribat-v2.3.0-release-arm64-v8a.apk"
 
 # محتوى الحزمة
-bundletool build-apks --bundle="google play/releases/Al-Ribat-v2.1.0-google-play.aab" \
+bundletool build-apks --bundle="google play/releases/Al-Ribat-v2.3.0-google-play.aab" \
   --output=/tmp/al-ribat.apks --mode=universal
 
 # فحص بصمات الملفات
@@ -284,7 +284,7 @@ cd "google play/releases" && sha256sum -c SHA256SUMS.txt
 
 | المشكلة | الحل |
 |---|---|
-| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | نسخة مثبتة بتوقيع مختلف → `adb uninstall com.mostafayasser.alribat` |
+| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | نسخة مثبتة بتوقيع مختلف → `adb uninstall com.mostafayasser.alribat.app` |
 | «التطبيق غير مثبت» | جرّب نسخة `armeabi-v7a`؛ أو تأكد من أن الهاتف يسمح بالتثبيت من مصادر غير معروفة |
 | فشل الرفع: «version code already used» | زِد رقم البناء في `pubspec.yaml` (`2.1.0+3` مثلًا) وأعد البناء |
 | فشل R8: `Missing class com.google.android.play.core...` | مُصلَح مسبقًا في `android/app/proguard-rules.pro` عبر `-dontwarn` |
@@ -296,9 +296,9 @@ cd "google play/releases" && sha256sum -c SHA256SUMS.txt
 
 ## ✅ قائمة ما قبل النشر
 
-- [ ] رقم البناء (`+N`) أكبر من آخر نسخة منشورة.
-- [ ] `Al-Ribat-v2.1.0-google-play.aab` مرفوع وموقّع.
-- [ ] بصمة SHA-1 (رفع + Play App Signing) مسجّلة في Firebase.
+- [x] رقم البناء (`+5`) أكبر من آخر نسخة منشورة.
+- [ ] `Al-Ribat-v2.3.0-google-play.aab` مرفوع وموقّع.
+- [x] بصمة SHA-1 (رفع + Play App Signing + Debug) مسجّلة في Firebase تحت `com.mostafayasser.alribat.app`.
 - [ ] الأيقونة 512 والغلاف 1024×500 ولقطات الشاشة مرفوعة.
 - [ ] Data safety + Content rating + الجمهور المستهدف مكتملة.
 - [ ] رابط سياسة الخصوصية يعمل.

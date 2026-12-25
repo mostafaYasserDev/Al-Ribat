@@ -9,7 +9,7 @@ set -euo pipefail
 
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 OUT_DIR="$APP_DIR/google play/store-listing/screenshots"
-PKG="com.mostafayasser.alribat"
+PKG="com.mostafayasser.alribat.app"
 
 mkdir -p "$OUT_DIR"
 

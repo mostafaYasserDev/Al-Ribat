@@ -18,7 +18,7 @@ import 'support_app_screen.dart';
 class AboutAppScreen extends ConsumerWidget {
   const AboutAppScreen({super.key});
 
-  static const _appVersion = '2.2.0';
+  static const _appVersion = '2.3.0';
   static const _feedbackUrl = 'https://mostafayasser.online/feedback/';
   static const _privacyUrl = 'https://al-ribat.pages.dev/privacy';
 
