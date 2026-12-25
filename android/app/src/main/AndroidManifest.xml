@@ -89,12 +89,52 @@
             </intent-filter>
         </receiver>
 
-        <!-- Home Widget Receiver -->
-        <receiver android:name=".HabitsWidgetProvider" android:exported="true">
+        <!-- Home Widget Receivers (Wave 1: Day Map, Next Prayer, Prayer Strip, Today Tasks) -->
+        <receiver
+            android:name=".widgets.RibatWidgetActionReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".widgets.DayTimelineWidgetProvider"
+            android:exported="true"
+            android:label="خريطة اليوم — الرباط">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider"
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/day_timeline_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".widgets.NextPrayerWidgetProvider"
+            android:exported="true"
+            android:label="الصلاة القادمة — الرباط">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/next_prayer_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".widgets.PrayerStripWidgetProvider"
+            android:exported="true"
+            android:label="صلوات اليوم — الرباط">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/prayer_strip_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".HabitsWidgetProvider"
+            android:exported="true"
+            android:label="مهام اليوم — الرباط">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
                 android:resource="@xml/habits_widget_info" />
         </receiver>
 

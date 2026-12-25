@@ -12,6 +12,7 @@ import 'package:al_ribat/features/prayer/domain/location_prayer_defaults.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/settings/application/settings_notifier.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/services/home_widget_sync_service.dart';
 import 'package:al_ribat/services/notification_service.dart';
 
 Future<void> _syncNotificationsAfterSchedule(
@@ -35,6 +36,11 @@ Future<void> _syncNotificationsAfterSchedule(
     reportError('schedulePrayerNotifications', e, st);
   }
   try {
+    await HomeWidgetSyncService.mergePendingTaskToggles(activityRepo);
+  } catch (e, st) {
+    reportError('HomeWidgetSyncService.mergePendingTaskToggles', e, st);
+  }
+  try {
     final activities = await activityRepo.loadAll();
     await notifier.scheduleActivityNotifications(activities, settings);
     final now = DateTime.now();
@@ -50,6 +56,11 @@ Future<void> _syncNotificationsAfterSchedule(
       completedTasksToday: doneCount,
       focusMinutesToday: 0,
       tomorrowFajr: schedule.tomorrowFajr,
+    );
+    await HomeWidgetSyncService.syncAll(
+      activities: activities,
+      schedule: schedule,
+      settings: settings,
     );
   } catch (e, st) {
     reportError('scheduleActivityNotifications', e, st);

@@ -2819,5 +2819,14 @@
         "type": "int"
       }
     }
-  }
+  },
+  "widgetDayMapTitle": "خريطة اليوم",
+  "widgetPrayersTitle": "صلوات اليوم",
+  "widgetPrayersSubtitle": "اضغط لتأكيد الأداء مباشرة",
+  "widgetTasksTitle": "مهام اليوم",
+  "widgetTasksEmpty": "لا توجد مهام لليوم",
+  "widgetNowBadge": "الآن",
+  "widgetNoTasksLinked": "وقت هادئ للرباط",
+  "widgetNextPrayerLabel": "الصلاة القادمة",
+  "widgetRemainingPrefix": "متبقٍ"
 }

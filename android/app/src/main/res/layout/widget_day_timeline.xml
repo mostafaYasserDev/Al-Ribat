@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/ribat_widget_surface"
+    android:orientation="vertical"
+    android:padding="@dimen/ribat_widget_padding">
+
+    <!-- Top Header: App badge + Day Map title + Live Chronometer pill + Add btn -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="10dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/iv_daymap_title"
+                android:layout_width="wrap_content"
+                android:layout_height="24dp"
+                android:scaleType="fitStart"
+                android:adjustViewBounds="true"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:id="@+id/tv_daymap_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/ribat_widget_muted"
+                android:textSize="11sp"
+                android:maxLines="1"
+                android:ellipsize="end" />
+        </LinearLayout>
+
+        <Chronometer
+            android:id="@+id/chrono_daymap"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:countDown="true"
+            android:background="@drawable/ribat_widget_pill"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            android:textColor="@color/ribat_widget_fg"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btn_daymap_add"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/ribat_widget_circle_btn"
+            android:gravity="center"
+            android:text="+"
+            android:textColor="@color/ribat_widget_fg"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- 5 Timeline Rows -->
+    <LinearLayout android:id="@+id/dm_row_0" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageView android:id="@+id/dm_node_0" android:layout_width="22dp" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@null" />
+        <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="8dp" android:layout_marginTop="2dp" android:layout_marginBottom="2dp">
+            <ImageView android:id="@+id/dm_bg_0" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@null" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="10dp" android:paddingEnd="10dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                        <TextView android:id="@+id/dm_name_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/ribat_widget_fg" android:textSize="13sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/dm_time_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:textColor="@color/ribat_widget_muted" android:textSize="11sp" />
+                    </LinearLayout>
+                    <TextView android:id="@+id/dm_tasks_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:textColor="@color/ribat_widget_muted" android:textSize="11sp" />
+                </LinearLayout>
+                <ImageView android:id="@+id/dm_check_0" android:layout_width="24dp" android:layout_height="24dp" android:contentDescription="@null" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/dm_row_1" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageView android:id="@+id/dm_node_1" android:layout_width="22dp" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@null" />
+        <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="8dp" android:layout_marginTop="2dp" android:layout_marginBottom="2dp">
+            <ImageView android:id="@+id/dm_bg_1" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@null" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="10dp" android:paddingEnd="10dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                        <TextView android:id="@+id/dm_name_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/ribat_widget_fg" android:textSize="13sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/dm_time_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:textColor="@color/ribat_widget_muted" android:textSize="11sp" />
+                    </LinearLayout>
+                    <TextView android:id="@+id/dm_tasks_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:textColor="@color/ribat_widget_muted" android:textSize="11sp" />
+                </LinearLayout>
+                <ImageView android:id="@+id/dm_check_1" android:layout_width="24dp" android:layout_height="24dp" android:contentDescription="@null" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/dm_row_2" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageView android:id="@+id/dm_node_2" android:layout_width="22dp" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@null" />
+        <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="8dp" android:layout_marginTop="2dp" android:layout_marginBottom="2dp">
+            <ImageView android:id="@+id/dm_bg_2" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@null" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="10dp" android:paddingEnd="10dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                        <TextView android:id="@+id/dm_name_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/ribat_widget_fg" android:textSize="13sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/dm_time_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:textColor="@color/ribat_widget_muted" android:textSize="11sp" />
+                    </LinearLayout>
+                    <TextView android:id="@+id/dm_tasks_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:textColor="@color/ribat_widget_muted" android:textSize="11sp" />
+                </LinearLayout>
+                <ImageView android:id="@+id/dm_check_2" android:layout_width="24dp" android:layout_height="24dp" android:contentDescription="@null" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/dm_row_3" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageView android:id="@+id/dm_node_3" android:layout_width="22dp" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@null" />
+        <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="8dp" android:layout_marginTop="2dp" android:layout_marginBottom="2dp">
+            <ImageView android:id="@+id/dm_bg_3" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@null" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="10dp" android:paddingEnd="10dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                        <TextView android:id="@+id/dm_name_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/ribat_widget_fg" android:textSize="13sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/dm_time_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:textColor="@color/ribat_widget_muted" android:textSize="11sp" />
+                    </LinearLayout>
+                    <TextView android:id="@+id/dm_tasks_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:textColor="@color/ribat_widget_muted" android:textSize="11sp" />
+                </LinearLayout>
+                <ImageView android:id="@+id/dm_check_3" android:layout_width="24dp" android:layout_height="24dp" android:contentDescription="@null" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/dm_row_4" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageView android:id="@+id/dm_node_4" android:layout_width="22dp" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@null" />
+        <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="8dp" android:layout_marginTop="2dp" android:layout_marginBottom="2dp">
+            <ImageView android:id="@+id/dm_bg_4" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@null" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="10dp" android:paddingEnd="10dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                        <TextView android:id="@+id/dm_name_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/ribat_widget_fg" android:textSize="13sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/dm_time_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:textColor="@color/ribat_widget_muted" android:textSize="11sp" />
+                    </LinearLayout>
+                    <TextView android:id="@+id/dm_tasks_4" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:textColor="@color/ribat_widget_muted" android:textSize="11sp" />
+                </LinearLayout>
+                <ImageView android:id="@+id/dm_check_4" android:layout_width="24dp" android:layout_height="24dp" android:contentDescription="@null" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

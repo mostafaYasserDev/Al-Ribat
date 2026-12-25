@@ -1732,5 +1732,14 @@
   "notifEveningSummaryTitle": "Gün sonu özeti",
   "notifSummaryTimingTitle": "Zamanlamayı değiştir (sabit / namaz bağlı)",
   "notifAfterFajrSub": "Sabah namazından {minutes} dk sonra",
-  "notifAfterIshaSub": "Yatsı namazından {minutes} dk sonra"
+  "notifAfterIshaSub": "Yatsı namazından {minutes} dk sonra",
+  "widgetDayMapTitle": "Gün Haritası",
+  "widgetNextPrayerLabel": "Sonraki Namaz",
+  "widgetNoTasksLinked": "Ribat için sakin vakit",
+  "widgetNowBadge": "Şimdi",
+  "widgetPrayersSubtitle": "Kıldığınızı onaylamak için dokunun",
+  "widgetPrayersTitle": "Bugünün Namazları",
+  "widgetRemainingPrefix": "Kalan",
+  "widgetTasksEmpty": "Bugün için görev yok",
+  "widgetTasksTitle": "Bugünün Görevleri"
 }

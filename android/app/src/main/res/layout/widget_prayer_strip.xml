@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/ribat_widget_surface"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:padding="@dimen/ribat_widget_padding">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="10dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/iv_strip_title"
+                android:layout_width="wrap_content"
+                android:layout_height="22dp"
+                android:scaleType="fitStart"
+                android:adjustViewBounds="true"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:id="@+id/tv_strip_subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textColor="@color/ribat_widget_muted"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_strip_counter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/ribat_widget_pill"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:textColor="@color/ribat_widget_fg"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- 5 prayer capsules row (each clickable for instant check-in!) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <!-- Slot 0 -->
+        <FrameLayout
+            android:id="@+id/prayer_slot_0"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginEnd="3dp"
+            android:minHeight="64dp">
+            <ImageView android:id="@+id/prayer_bg_0" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@null" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center" android:padding="4dp">
+                <TextView android:id="@+id/prayer_name_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/ribat_widget_fg" android:textSize="11sp" android:textStyle="bold" android:maxLines="1" />
+                <TextView android:id="@+id/prayer_time_0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="@color/ribat_widget_muted" android:textSize="10sp" android:maxLines="1" />
+                <ImageView android:id="@+id/prayer_check_0" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginTop="5dp" android:contentDescription="@null" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Slot 1 -->
+        <FrameLayout
+            android:id="@+id/prayer_slot_1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:minHeight="64dp">
+            <ImageView android:id="@+id/prayer_bg_1" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@null" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center" android:padding="4dp">
+                <TextView android:id="@+id/prayer_name_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/ribat_widget_fg" android:textSize="11sp" android:textStyle="bold" android:maxLines="1" />
+                <TextView android:id="@+id/prayer_time_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="@color/ribat_widget_muted" android:textSize="10sp" android:maxLines="1" />
+                <ImageView android:id="@+id/prayer_check_1" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginTop="5dp" android:contentDescription="@null" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Slot 2 -->
+        <FrameLayout
+            android:id="@+id/prayer_slot_2"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:minHeight="64dp">
+            <ImageView android:id="@+id/prayer_bg_2" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@null" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center" android:padding="4dp">
+                <TextView android:id="@+id/prayer_name_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/ribat_widget_fg" android:textSize="11sp" android:textStyle="bold" android:maxLines="1" />
+                <TextView android:id="@+id/prayer_time_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="@color/ribat_widget_muted" android:textSize="10sp" android:maxLines="1" />
+                <ImageView android:id="@+id/prayer_check_2" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginTop="5dp" android:contentDescription="@null" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Slot 3 -->
+        <FrameLayout
+            android:id="@+id/prayer_slot_3"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:minHeight="64dp">
+            <ImageView android:id="@+id/prayer_bg_3" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@null" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center" android:padding="4dp">
+                <TextView android:id="@+id/prayer_name_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/ribat_widget_fg" android:textSize="11sp" android:textStyle="bold" android:maxLines="1" />
+                <TextView android:id="@+id/prayer_time_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="@color/ribat_widget_muted" android:textSize="10sp" android:maxLines="1" />
+                <ImageView android:id="@+id/prayer_check_3" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginTop="5dp" android:contentDescription="@null" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Slot 4 -->
+        <FrameLayout
+            android:id="@+id/prayer_slot_4"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="3dp"
+            android:minHeight="64dp">
+            <ImageView android:id="@+id/prayer_bg_4" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@null" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center" android:padding="4dp">
+                <TextView android:id="@+id/prayer_name_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/ribat_widget_fg" android:textSize="11sp" android:textStyle="bold" android:maxLines="1" />
+                <TextView android:id="@+id/prayer_time_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="@color/ribat_widget_muted" android:textSize="10sp" android:maxLines="1" />
+                <ImageView android:id="@+id/prayer_check_4" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginTop="5dp" android:contentDescription="@null" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

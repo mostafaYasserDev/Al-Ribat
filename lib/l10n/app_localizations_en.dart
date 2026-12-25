@@ -5861,4 +5861,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifAfterIshaSub(int minutes) {
     return '$minutes min after Isha';
   }
+
+  @override
+  String get widgetDayMapTitle => 'Day Map';
+
+  @override
+  String get widgetPrayersTitle => 'Today\'s Prayers';
+
+  @override
+  String get widgetPrayersSubtitle => 'Tap to confirm you prayed';
+
+  @override
+  String get widgetTasksTitle => 'Today\'s Tasks';
+
+  @override
+  String get widgetTasksEmpty => 'No tasks for today';
+
+  @override
+  String get widgetNowBadge => 'Now';
+
+  @override
+  String get widgetNoTasksLinked => 'Quiet time for Ribat';
+
+  @override
+  String get widgetNextPrayerLabel => 'Next Prayer';
+
+  @override
+  String get widgetRemainingPrefix => 'Left';
 }

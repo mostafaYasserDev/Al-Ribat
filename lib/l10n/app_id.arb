@@ -1732,5 +1732,14 @@
   "notifEveningSummaryTitle": "Ulasan akhir hari",
   "notifSummaryTimingTitle": "Ubah waktu (tetap / terkait salat)",
   "notifAfterFajrSub": "{minutes} menit setelah Subuh",
-  "notifAfterIshaSub": "{minutes} menit setelah Isya"
+  "notifAfterIshaSub": "{minutes} menit setelah Isya",
+  "widgetDayMapTitle": "Peta Hari",
+  "widgetNextPrayerLabel": "Salat Berikutnya",
+  "widgetNoTasksLinked": "Waktu tenang untuk Ribat",
+  "widgetNowBadge": "Sekarang",
+  "widgetPrayersSubtitle": "Ketuk untuk konfirmasi salat",
+  "widgetPrayersTitle": "Salat Hari Ini",
+  "widgetRemainingPrefix": "Tersisa",
+  "widgetTasksEmpty": "Tidak ada tugas hari ini",
+  "widgetTasksTitle": "Tugas Hari Ini"
 }

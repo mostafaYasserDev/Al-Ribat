@@ -5801,4 +5801,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String notifAfterIshaSub(int minutes) {
     return 'بعد العشاء بـ $minutes دقيقة';
   }
+
+  @override
+  String get widgetDayMapTitle => 'خريطة اليوم';
+
+  @override
+  String get widgetPrayersTitle => 'صلوات اليوم';
+
+  @override
+  String get widgetPrayersSubtitle => 'اضغط لتأكيد الأداء مباشرة';
+
+  @override
+  String get widgetTasksTitle => 'مهام اليوم';
+
+  @override
+  String get widgetTasksEmpty => 'لا توجد مهام لليوم';
+
+  @override
+  String get widgetNowBadge => 'الآن';
+
+  @override
+  String get widgetNoTasksLinked => 'وقت هادئ للرباط';
+
+  @override
+  String get widgetNextPrayerLabel => 'الصلاة القادمة';
+
+  @override
+  String get widgetRemainingPrefix => 'متبقٍ';
 }

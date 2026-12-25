@@ -1732,5 +1732,14 @@
   "notifEveningSummaryTitle": "Bilan du soir",
   "notifSummaryTimingTitle": "Modifier l’horaire (fixe / prière)",
   "notifAfterFajrSub": "{minutes} min après Fajr",
-  "notifAfterIshaSub": "{minutes} min après Isha"
+  "notifAfterIshaSub": "{minutes} min après Isha",
+  "widgetDayMapTitle": "Carte du jour",
+  "widgetNextPrayerLabel": "Prochaine prière",
+  "widgetNoTasksLinked": "Instant calme de Ribat",
+  "widgetNowBadge": "Maintenant",
+  "widgetPrayersSubtitle": "Touchez pour confirmer la prière",
+  "widgetPrayersTitle": "Prières du jour",
+  "widgetRemainingPrefix": "Reste",
+  "widgetTasksEmpty": "Aucune tâche aujourd'hui",
+  "widgetTasksTitle": "Tâches du jour"
 }

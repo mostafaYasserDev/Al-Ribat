@@ -5899,4 +5899,31 @@ class AppLocalizationsFr extends AppLocalizations {
   String notifAfterIshaSub(int minutes) {
     return '$minutes min après Isha';
   }
+
+  @override
+  String get widgetDayMapTitle => 'Carte du jour';
+
+  @override
+  String get widgetPrayersTitle => 'Prières du jour';
+
+  @override
+  String get widgetPrayersSubtitle => 'Touchez pour confirmer la prière';
+
+  @override
+  String get widgetTasksTitle => 'Tâches du jour';
+
+  @override
+  String get widgetTasksEmpty => 'Aucune tâche aujourd\'hui';
+
+  @override
+  String get widgetNowBadge => 'Maintenant';
+
+  @override
+  String get widgetNoTasksLinked => 'Instant calme de Ribat';
+
+  @override
+  String get widgetNextPrayerLabel => 'Prochaine prière';
+
+  @override
+  String get widgetRemainingPrefix => 'Reste';
 }

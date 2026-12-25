@@ -1732,5 +1732,14 @@
   "notifEveningSummaryTitle": "دن کے اختتام کا خلاصہ",
   "notifSummaryTimingTitle": "وقت تبدیل کریں (مقررہ / نماز سے منسلک)",
   "notifAfterFajrSub": "فجر کے {minutes} منٹ بعد",
-  "notifAfterIshaSub": "عشاء کے {minutes} منٹ بعد"
+  "notifAfterIshaSub": "عشاء کے {minutes} منٹ بعد",
+  "widgetDayMapTitle": "دن کا نقشہ",
+  "widgetNextPrayerLabel": "اگلی نماز",
+  "widgetNoTasksLinked": "رباط کا پرسکون وقت",
+  "widgetNowBadge": "ابھی",
+  "widgetPrayersSubtitle": "نماز کی تصدیق کے لیے ٹیپ کریں",
+  "widgetPrayersTitle": "آج کی نمازیں",
+  "widgetRemainingPrefix": "باقی",
+  "widgetTasksEmpty": "آج کوئی کام نہیں",
+  "widgetTasksTitle": "آج کے کام"
 }

@@ -5885,4 +5885,31 @@ class AppLocalizationsId extends AppLocalizations {
   String notifAfterIshaSub(int minutes) {
     return '$minutes menit setelah Isya';
   }
+
+  @override
+  String get widgetDayMapTitle => 'Peta Hari';
+
+  @override
+  String get widgetPrayersTitle => 'Salat Hari Ini';
+
+  @override
+  String get widgetPrayersSubtitle => 'Ketuk untuk konfirmasi salat';
+
+  @override
+  String get widgetTasksTitle => 'Tugas Hari Ini';
+
+  @override
+  String get widgetTasksEmpty => 'Tidak ada tugas hari ini';
+
+  @override
+  String get widgetNowBadge => 'Sekarang';
+
+  @override
+  String get widgetNoTasksLinked => 'Waktu tenang untuk Ribat';
+
+  @override
+  String get widgetNextPrayerLabel => 'Salat Berikutnya';
+
+  @override
+  String get widgetRemainingPrefix => 'Tersisa';
 }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ribat_widget_bg">#141F1B</color>
+    <color name="ribat_widget_card">#1D2B26</color>
+    <color name="ribat_widget_stroke">#14FFFFFF</color>
+    <color name="ribat_widget_fg">#F3F7F5</color>
+    <color name="ribat_widget_muted">#94E8F3EE</color>
+    <color name="ribat_widget_ripple">#2834D399</color>
+    <color name="ribat_widget_track">#1AFFFFFF</color>
+</resources>

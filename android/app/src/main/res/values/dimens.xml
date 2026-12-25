@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="ribat_widget_outer_radius">28dp</dimen>
+    <dimen name="ribat_widget_inner_radius">16dp</dimen>
+    <dimen name="ribat_widget_padding">14dp</dimen>
+</resources>

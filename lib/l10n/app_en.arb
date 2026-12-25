@@ -1732,5 +1732,14 @@
   "notifEveningSummaryTitle": "End-of-day review",
   "notifSummaryTimingTitle": "Change timing (fixed / prayer-linked)",
   "notifAfterFajrSub": "{minutes} min after Fajr",
-  "notifAfterIshaSub": "{minutes} min after Isha"
+  "notifAfterIshaSub": "{minutes} min after Isha",
+  "widgetDayMapTitle": "Day Map",
+  "widgetNextPrayerLabel": "Next Prayer",
+  "widgetNoTasksLinked": "Quiet time for Ribat",
+  "widgetNowBadge": "Now",
+  "widgetPrayersSubtitle": "Tap to confirm you prayed",
+  "widgetPrayersTitle": "Today's Prayers",
+  "widgetRemainingPrefix": "Left",
+  "widgetTasksEmpty": "No tasks for today",
+  "widgetTasksTitle": "Today's Tasks"
 }

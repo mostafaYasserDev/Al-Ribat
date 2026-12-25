@@ -5852,4 +5852,31 @@ class AppLocalizationsUr extends AppLocalizations {
   String notifAfterIshaSub(int minutes) {
     return 'عشاء کے $minutes منٹ بعد';
   }
+
+  @override
+  String get widgetDayMapTitle => 'دن کا نقشہ';
+
+  @override
+  String get widgetPrayersTitle => 'آج کی نمازیں';
+
+  @override
+  String get widgetPrayersSubtitle => 'نماز کی تصدیق کے لیے ٹیپ کریں';
+
+  @override
+  String get widgetTasksTitle => 'آج کے کام';
+
+  @override
+  String get widgetTasksEmpty => 'آج کوئی کام نہیں';
+
+  @override
+  String get widgetNowBadge => 'ابھی';
+
+  @override
+  String get widgetNoTasksLinked => 'رباط کا پرسکون وقت';
+
+  @override
+  String get widgetNextPrayerLabel => 'اگلی نماز';
+
+  @override
+  String get widgetRemainingPrefix => 'باقی';
 }

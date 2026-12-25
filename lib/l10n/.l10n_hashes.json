@@ -1730,6 +1730,15 @@
   "welcomeLocManual": "36d44a26",
   "welcomeLocSetSnack": "f244f0e4",
   "welcomeTitle": "ffcf22fd",
+  "widgetDayMapTitle": "ec12ca14",
+  "widgetNextPrayerLabel": "06da6765",
+  "widgetNoTasksLinked": "fed4462f",
+  "widgetNowBadge": "baef96cb",
+  "widgetPrayersSubtitle": "2e3891e2",
+  "widgetPrayersTitle": "4346600e",
+  "widgetRemainingPrefix": "b465144b",
+  "widgetTasksEmpty": "e468ab2b",
+  "widgetTasksTitle": "11cf7a39",
   "wordAfter": "3dc3397b",
   "wordBefore": "52e897d4"
 }

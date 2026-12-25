@@ -1,20 +1,16 @@
 import 'dart:async';
 
-import 'dart:io';
-
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:home_widget/home_widget.dart';
-import 'package:intl/intl.dart';
 
-import 'package:al_ribat/core/activity_schedule.dart';
 import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/core/providers/repository_providers.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/activities/domain/activity_repository.dart';
+import 'package:al_ribat/features/prayer/application/prayer_schedule_provider.dart';
 import 'package:al_ribat/features/projects/application/projects_provider.dart';
 import 'package:al_ribat/features/projects/data/project_metadata_service.dart';
 import 'package:al_ribat/features/stats/application/streak_provider.dart';
+import 'package:al_ribat/services/home_widget_sync_service.dart';
 
 final activitiesProvider =
     AsyncNotifierProvider<ActivitiesNotifier, List<ActivityItem>>(
@@ -40,36 +36,13 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
       reportError('scheduleActivityNotifications', e, st);
     }
 
-    // Update Home Widget
-    final now = DateTime.now();
-    final todayStr = DateFormat('yyyy-MM-dd').format(now);
-    final dateDisplay = DateFormat('yyyy/MM/dd').format(now);
-
-    final dueToday =
-        activities.where((act) => activityVisibleOnDate(act, now)).toList();
-
-    final totalHabits = dueToday.length;
-    final completedHabits = dueToday.where((a) => a.isDoneOn(todayStr)).length;
-
-    final habitsListString = dueToday.map((a) {
-      final isDone = a.isDoneOn(todayStr);
-      return '${isDone ? "[x]" : "[ ]"} ${a.title}';
-    }).join('\n');
-
-    if (kIsWeb || (!Platform.isAndroid && !Platform.isIOS)) return;
-
-    try {
-      await HomeWidget.saveWidgetData<int>('totalHabits', totalHabits);
-      await HomeWidget.saveWidgetData<int>('completedHabits', completedHabits);
-      await HomeWidget.saveWidgetData<String>('currentDate', dateDisplay);
-      await HomeWidget.saveWidgetData<String>('habitsList', habitsListString);
-      await HomeWidget.updateWidget(
-        name: 'HabitsWidgetProvider',
-        iOSName: 'HabitsWidget',
-      );
-    } catch (e, st) {
-      reportError('Error updating home widget', e, st);
-    }
+    // Update all Wave 1 native home-screen widgets
+    final schedule = ref.read(todayPrayerScheduleProvider).valueOrNull;
+    await HomeWidgetSyncService.syncAll(
+      activities: activities,
+      schedule: schedule,
+      settings: settings,
+    );
   }
 
   Future<List<ActivityItem>> _ensureExisting() async {

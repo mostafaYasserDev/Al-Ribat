@@ -5869,4 +5869,31 @@ class AppLocalizationsTr extends AppLocalizations {
   String notifAfterIshaSub(int minutes) {
     return 'Yatsı namazından $minutes dk sonra';
   }
+
+  @override
+  String get widgetDayMapTitle => 'Gün Haritası';
+
+  @override
+  String get widgetPrayersTitle => 'Bugünün Namazları';
+
+  @override
+  String get widgetPrayersSubtitle => 'Kıldığınızı onaylamak için dokunun';
+
+  @override
+  String get widgetTasksTitle => 'Bugünün Görevleri';
+
+  @override
+  String get widgetTasksEmpty => 'Bugün için görev yok';
+
+  @override
+  String get widgetNowBadge => 'Şimdi';
+
+  @override
+  String get widgetNoTasksLinked => 'Ribat için sakin vakit';
+
+  @override
+  String get widgetNextPrayerLabel => 'Sonraki Namaz';
+
+  @override
+  String get widgetRemainingPrefix => 'Kalan';
 }

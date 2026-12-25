@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Inherit native Samsung One UI / Xiaomi HyperOS / Pixel launcher corner radii -->
+    <dimen name="ribat_widget_outer_radius">@android:dimen/system_app_widget_background_radius</dimen>
+    <dimen name="ribat_widget_inner_radius">@android:dimen/system_app_widget_inner_radius</dimen>
+</resources>

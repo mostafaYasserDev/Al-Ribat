@@ -10505,6 +10505,60 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'بعد العشاء بـ {minutes} دقيقة'**
   String notifAfterIshaSub(int minutes);
+
+  /// No description provided for @widgetDayMapTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خريطة اليوم'**
+  String get widgetDayMapTitle;
+
+  /// No description provided for @widgetPrayersTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلوات اليوم'**
+  String get widgetPrayersTitle;
+
+  /// No description provided for @widgetPrayersSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط لتأكيد الأداء مباشرة'**
+  String get widgetPrayersSubtitle;
+
+  /// No description provided for @widgetTasksTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهام اليوم'**
+  String get widgetTasksTitle;
+
+  /// No description provided for @widgetTasksEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مهام لليوم'**
+  String get widgetTasksEmpty;
+
+  /// No description provided for @widgetNowBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآن'**
+  String get widgetNowBadge;
+
+  /// No description provided for @widgetNoTasksLinked.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت هادئ للرباط'**
+  String get widgetNoTasksLinked;
+
+  /// No description provided for @widgetNextPrayerLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاة القادمة'**
+  String get widgetNextPrayerLabel;
+
+  /// No description provided for @widgetRemainingPrefix.
+  ///
+  /// In ar, this message translates to:
+  /// **'متبقٍ'**
+  String get widgetRemainingPrefix;
 }
 
 class _AppLocalizationsDelegate
