@@ -5828,4 +5828,71 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get widgetRemainingPrefix => 'متبقٍ';
+
+  @override
+  String get widgetFocusTitle => 'تركيز';
+
+  @override
+  String get widgetFocusStart25 => 'ابدأ 25 د';
+
+  @override
+  String get widgetFocusRunning => 'جلسة جارية';
+
+  @override
+  String get widgetFocusPaused => 'متوقفة مؤقتاً';
+
+  @override
+  String get widgetRingsTitle => 'توازن اليوم';
+
+  @override
+  String get widgetRingsPrayers => 'الصلوات';
+
+  @override
+  String get widgetRingsTasks => 'المهام';
+
+  @override
+  String get widgetRingsFocus => 'التركيز';
+
+  @override
+  String get widgetRingsMinShort => 'د';
+
+  @override
+  String get widgetHeroPriority => 'الأولوية الآن';
+
+  @override
+  String get widgetHeroStartFocus => 'ابدأ التركيز';
+
+  @override
+  String get widgetHeroDone => 'تمت ✓';
+
+  @override
+  String get widgetHeroAllClear => 'يومك هادئ ومنظّم';
+
+  @override
+  String get widgetGridTitle => 'إيقاع 28 يوماً';
+
+  @override
+  String get widgetGridSubtitle => 'خطوات صغيرة ثابتة';
+
+  @override
+  String get widgetReflectionTitle => 'تأمل اليوم';
+
+  @override
+  String get widgetReflectionMotto => '« فذلكم الرباط »';
+
+  @override
+  String get widgetReflectionWrite => 'دوّن خاطرة';
+
+  @override
+  String get widgetReflectionFallback =>
+      '«ما أعطيته لوقتك بين الصلاتين بصدقٍ وحضور، يبارك الله لك في بقية يومك.»';
+
+  @override
+  String get widgetProjectEmptyTitle => 'ابدأ أول مشروع';
+
+  @override
+  String get widgetProjectEmptySub => 'قسّم هدفك إلى محطات واضحة';
+
+  @override
+  String get widgetProjectContinue => 'متابعة';
 }

@@ -5926,4 +5926,71 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get widgetRemainingPrefix => 'Reste';
+
+  @override
+  String get widgetFocusTitle => 'Focus';
+
+  @override
+  String get widgetFocusStart25 => 'Démarrer 25m';
+
+  @override
+  String get widgetFocusRunning => 'En cours';
+
+  @override
+  String get widgetFocusPaused => 'En pause';
+
+  @override
+  String get widgetRingsTitle => 'Équilibre';
+
+  @override
+  String get widgetRingsPrayers => 'Prières';
+
+  @override
+  String get widgetRingsTasks => 'Tâches';
+
+  @override
+  String get widgetRingsFocus => 'Focus';
+
+  @override
+  String get widgetRingsMinShort => 'min';
+
+  @override
+  String get widgetHeroPriority => 'Priorité';
+
+  @override
+  String get widgetHeroStartFocus => 'Démarrer';
+
+  @override
+  String get widgetHeroDone => 'Fait ✓';
+
+  @override
+  String get widgetHeroAllClear => 'Journée calme et ordonnée';
+
+  @override
+  String get widgetGridTitle => 'Rythme 28 jours';
+
+  @override
+  String get widgetGridSubtitle => 'Petits pas réguliers';
+
+  @override
+  String get widgetReflectionTitle => 'Réflexion du jour';
+
+  @override
+  String get widgetReflectionMotto => '« C’est cela le Ribat »';
+
+  @override
+  String get widgetReflectionWrite => 'Écrire';
+
+  @override
+  String get widgetReflectionFallback =>
+      '« Ce que vous offrez avec sincérité entre deux prières bénit le reste de votre journée. »';
+
+  @override
+  String get widgetProjectEmptyTitle => 'Créer un projet';
+
+  @override
+  String get widgetProjectEmptySub => 'Découpez votre objectif en étapes';
+
+  @override
+  String get widgetProjectContinue => 'Continuer';
 }

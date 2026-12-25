@@ -138,6 +138,74 @@
                 android:resource="@xml/habits_widget_info" />
         </receiver>
 
+        <!-- Wave 2 & 3 Home Widget Receivers -->
+        <receiver
+            android:name=".widgets.FocusOrbWidgetProvider"
+            android:exported="true"
+            android:label="كرة التركيز — الرباط">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/focus_orb_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".widgets.DailyRingsWidgetProvider"
+            android:exported="true"
+            android:label="حلقات التوازن — الرباط">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/daily_rings_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".widgets.ActivePhaseHeroWidgetProvider"
+            android:exported="true"
+            android:label="الفترة النشطة — الرباط">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/active_phase_hero_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".widgets.ConsistencyGridWidgetProvider"
+            android:exported="true"
+            android:label="شبكة الاستمرارية — الرباط">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/consistency_grid_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".widgets.ReflectionWidgetProvider"
+            android:exported="true"
+            android:label="تأمل اليوم — الرباط">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/reflection_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".widgets.ProjectSpotlightWidgetProvider"
+            android:exported="true"
+            android:label="تركيز مشروع — الرباط">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/project_spotlight_widget_info" />
+        </receiver>
+
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

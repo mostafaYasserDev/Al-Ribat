@@ -10559,6 +10559,138 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'متبقٍ'**
   String get widgetRemainingPrefix;
+
+  /// No description provided for @widgetFocusTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تركيز'**
+  String get widgetFocusTitle;
+
+  /// No description provided for @widgetFocusStart25.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ 25 د'**
+  String get widgetFocusStart25;
+
+  /// No description provided for @widgetFocusRunning.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة جارية'**
+  String get widgetFocusRunning;
+
+  /// No description provided for @widgetFocusPaused.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوقفة مؤقتاً'**
+  String get widgetFocusPaused;
+
+  /// No description provided for @widgetRingsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'توازن اليوم'**
+  String get widgetRingsTitle;
+
+  /// No description provided for @widgetRingsPrayers.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلوات'**
+  String get widgetRingsPrayers;
+
+  /// No description provided for @widgetRingsTasks.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهام'**
+  String get widgetRingsTasks;
+
+  /// No description provided for @widgetRingsFocus.
+  ///
+  /// In ar, this message translates to:
+  /// **'التركيز'**
+  String get widgetRingsFocus;
+
+  /// No description provided for @widgetRingsMinShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'د'**
+  String get widgetRingsMinShort;
+
+  /// No description provided for @widgetHeroPriority.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأولوية الآن'**
+  String get widgetHeroPriority;
+
+  /// No description provided for @widgetHeroStartFocus.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ التركيز'**
+  String get widgetHeroStartFocus;
+
+  /// No description provided for @widgetHeroDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت ✓'**
+  String get widgetHeroDone;
+
+  /// No description provided for @widgetHeroAllClear.
+  ///
+  /// In ar, this message translates to:
+  /// **'يومك هادئ ومنظّم'**
+  String get widgetHeroAllClear;
+
+  /// No description provided for @widgetGridTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاع 28 يوماً'**
+  String get widgetGridTitle;
+
+  /// No description provided for @widgetGridSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطوات صغيرة ثابتة'**
+  String get widgetGridSubtitle;
+
+  /// No description provided for @widgetReflectionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأمل اليوم'**
+  String get widgetReflectionTitle;
+
+  /// No description provided for @widgetReflectionMotto.
+  ///
+  /// In ar, this message translates to:
+  /// **'« فذلكم الرباط »'**
+  String get widgetReflectionMotto;
+
+  /// No description provided for @widgetReflectionWrite.
+  ///
+  /// In ar, this message translates to:
+  /// **'دوّن خاطرة'**
+  String get widgetReflectionWrite;
+
+  /// No description provided for @widgetReflectionFallback.
+  ///
+  /// In ar, this message translates to:
+  /// **'«ما أعطيته لوقتك بين الصلاتين بصدقٍ وحضور، يبارك الله لك في بقية يومك.»'**
+  String get widgetReflectionFallback;
+
+  /// No description provided for @widgetProjectEmptyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ أول مشروع'**
+  String get widgetProjectEmptyTitle;
+
+  /// No description provided for @widgetProjectEmptySub.
+  ///
+  /// In ar, this message translates to:
+  /// **'قسّم هدفك إلى محطات واضحة'**
+  String get widgetProjectEmptySub;
+
+  /// No description provided for @widgetProjectContinue.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة'**
+  String get widgetProjectContinue;
 }
 
 class _AppLocalizationsDelegate

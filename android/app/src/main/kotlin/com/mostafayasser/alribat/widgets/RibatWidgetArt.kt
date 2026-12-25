@@ -414,4 +414,179 @@ object RibatWidgetArt {
         }
         canvas.drawPath(path, paint)
     }
+
+    /**
+     * Renders Apple Watch-inspired 3 concentric rounded-cap progress rings
+     * for the Daily Rings widget (#5): Prayers (outer), Tasks (middle), Focus (inner).
+     */
+    fun renderDailyRings(
+        context: Context,
+        prayersProgress: Float,
+        tasksProgress: Float,
+        focusProgress: Float,
+        prayerColor: Int,
+        taskColor: Int,
+        focusColor: Int,
+        trackColor: Int,
+        sizeDp: Float = 88f
+    ): Bitmap {
+        val s = dp(context, sizeDp).toInt().coerceAtLeast(64)
+        val bmp = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        val cx = s / 2f
+        val cy = s / 2f
+        val stroke = dp(context, 7.2f)
+        val gap = dp(context, 2.8f)
+
+        val ringData = listOf(
+            Triple(s * 0.43f, prayerColor, prayersProgress.coerceIn(0f, 1f)),
+            Triple(s * 0.43f - (stroke + gap), taskColor, tasksProgress.coerceIn(0f, 1f)),
+            Triple(s * 0.43f - 2f * (stroke + gap), focusColor, focusProgress.coerceIn(0f, 1f))
+        )
+
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = stroke
+            strokeCap = Paint.Cap.ROUND
+        }
+
+        for ((radius, color, p) in ringData) {
+            if (radius <= 2f) continue
+            val rect = RectF(cx - radius, cy - radius, cx + radius, cy + radius)
+            paint.color = trackColor
+            canvas.drawArc(rect, 0f, 360f, false, paint)
+            if (p > 0.01f) {
+                paint.color = color
+                canvas.drawArc(rect, -90f, 360f * p, false, paint)
+            }
+        }
+        return bmp
+    }
+
+    /**
+     * Renders a luminous circular Focus Orb (#4) with subtle radial glow and crisp play icon.
+     */
+    fun renderFocusOrb(
+        context: Context,
+        accent: Int,
+        deep: Int,
+        progress: Float,
+        isRunning: Boolean,
+        sizeDp: Float = 66f
+    ): Bitmap {
+        val s = dp(context, sizeDp).toInt().coerceAtLeast(48)
+        val bmp = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        val cx = s / 2f
+        val cy = s / 2f
+
+        if (isRunning) {
+            val ringW = dp(context, 4.5f)
+            val r = s * 0.42f
+            val rect = RectF(cx - r, cy - r, cx + r, cy + r)
+            val track = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE
+                strokeWidth = ringW
+                color = trackColor(context)
+            }
+            canvas.drawArc(rect, 0f, 360f, false, track)
+            val prog = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE
+                strokeWidth = ringW
+                strokeCap = Paint.Cap.ROUND
+                color = accent
+            }
+            canvas.drawArc(rect, -90f, 360f * progress.coerceIn(0.03f, 1f), false, prog)
+        } else {
+            // Soft outer aura
+            val aura = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = withAlpha(accent, 0.22f) }
+            canvas.drawCircle(cx, cy, s * 0.48f, aura)
+            val shader = android.graphics.RadialGradient(
+                cx - s * 0.14f,
+                cy - s * 0.14f,
+                s * 0.56f,
+                accent,
+                deep,
+                android.graphics.Shader.TileMode.CLAMP
+            )
+            val orb = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.shader = shader }
+            canvas.drawCircle(cx, cy, s * 0.39f, orb)
+
+            // Play triangle
+            val tri = Path().apply {
+                val ts = s * 0.13f
+                moveTo(cx - ts * 0.55f, cy - ts)
+                lineTo(cx - ts * 0.55f, cy + ts)
+                lineTo(cx + ts * 1.15f, cy)
+                close()
+            }
+            val iconPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
+            canvas.drawPath(tri, iconPaint)
+        }
+        return bmp
+    }
+
+    /**
+     * Renders a gentle 28-day (7x4) consistency heatmap grid (#7).
+     */
+    fun renderConsistencyGrid(
+        context: Context,
+        levels: List<Float>,
+        accent: Int,
+        widthDp: Float = 240f,
+        heightDp: Float = 86f
+    ): Bitmap {
+        val w = dp(context, widthDp).toInt().coerceAtLeast(100)
+        val h = dp(context, heightDp).toInt().coerceAtLeast(48)
+        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        val cols = 7
+        val rows = 4
+        val gap = dp(context, 5f)
+        val cellW = (w - gap * (cols - 1)) / cols.toFloat()
+        val cellH = (h - gap * (rows - 1)) / rows.toFloat()
+        val r = dp(context, 5.5f)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+        for (i in 0 until 28) {
+            val row = i / cols
+            val col = i % cols
+            val x = col * (cellW + gap)
+            val y = row * (cellH + gap)
+            val lv = levels.getOrNull(i)?.coerceIn(0f, 1f) ?: 0f
+            val alpha = 0.14f + lv * 0.86f
+            paint.color = withAlpha(accent, alpha)
+            canvas.drawRoundRect(RectF(x, y, x + cellW, y + cellH), r, r, paint)
+        }
+        return bmp
+    }
+
+    /**
+     * Renders a smooth diagonal gradient hero surface (#6 Active Phase Hero).
+     */
+    fun renderGradientHero(
+        context: Context,
+        startColor: Int,
+        endColor: Int,
+        widthDp: Float = 280f,
+        heightDp: Float = 140f,
+        radiusDp: Float = 26f
+    ): Bitmap {
+        val w = dp(context, widthDp).toInt().coerceAtLeast(80)
+        val h = dp(context, heightDp).toInt().coerceAtLeast(60)
+        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        val shader = android.graphics.LinearGradient(
+            0f, 0f, w.toFloat(), h.toFloat(),
+            startColor, endColor, android.graphics.Shader.TileMode.CLAMP
+        )
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.shader = shader }
+        val r = dp(context, radiusDp)
+        canvas.drawRoundRect(RectF(0f, 0f, w.toFloat(), h.toFloat()), r, r, paint)
+
+        // Subtle luminous sheen orb top-end
+        val sheen = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = withAlpha(Color.WHITE, 0.09f) }
+        canvas.drawCircle(w * 0.85f, h * 0.18f, h * 0.55f, sheen)
+        return bmp
+    }
 }

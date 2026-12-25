@@ -5912,4 +5912,71 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get widgetRemainingPrefix => 'Tersisa';
+
+  @override
+  String get widgetFocusTitle => 'Fokus';
+
+  @override
+  String get widgetFocusStart25 => 'Mulai 25m';
+
+  @override
+  String get widgetFocusRunning => 'Sedang berjalan';
+
+  @override
+  String get widgetFocusPaused => 'Dijeda';
+
+  @override
+  String get widgetRingsTitle => 'Keseimbangan';
+
+  @override
+  String get widgetRingsPrayers => 'Salat';
+
+  @override
+  String get widgetRingsTasks => 'Tugas';
+
+  @override
+  String get widgetRingsFocus => 'Fokus';
+
+  @override
+  String get widgetRingsMinShort => 'm';
+
+  @override
+  String get widgetHeroPriority => 'Prioritas kini';
+
+  @override
+  String get widgetHeroStartFocus => 'Mulai Fokus';
+
+  @override
+  String get widgetHeroDone => 'Selesai ✓';
+
+  @override
+  String get widgetHeroAllClear => 'Hari tenang & teratur';
+
+  @override
+  String get widgetGridTitle => 'Ritme 28 hari';
+
+  @override
+  String get widgetGridSubtitle => 'Langkah kecil konsisten';
+
+  @override
+  String get widgetReflectionTitle => 'Refleksi Hari';
+
+  @override
+  String get widgetReflectionMotto => '“Itulah Ribat”';
+
+  @override
+  String get widgetReflectionWrite => 'Tulis catatan';
+
+  @override
+  String get widgetReflectionFallback =>
+      '“Apa yang kamu berikan dengan tulus di antara dua salat membawa berkah bagi sisa harimu.”';
+
+  @override
+  String get widgetProjectEmptyTitle => 'Mulai proyek pertama';
+
+  @override
+  String get widgetProjectEmptySub => 'Bagi tujuan menjadi langkah jelas';
+
+  @override
+  String get widgetProjectContinue => 'Lanjutkan';
 }

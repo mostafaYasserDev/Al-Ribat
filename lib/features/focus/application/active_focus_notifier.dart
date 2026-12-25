@@ -10,6 +10,7 @@ import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/services/focus_foreground_service.dart';
+import 'package:al_ribat/services/home_widget_sync_service.dart';
 import 'package:al_ribat/services/motivation_quotes.dart';
 import '../domain/active_focus_state.dart';
 import '../domain/work_session_item.dart';
@@ -275,6 +276,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
     }
 
     _startInternalTicker();
+    unawaited(HomeWidgetSyncService.syncFocusState(state));
   }
 
   Future<void> startUntilPrayer({
@@ -433,6 +435,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
         state?.mode != FocusSessionMode.openStopwatch) {
       await FocusForegroundService.pauseFromApp(remainSec: remain);
     }
+    unawaited(HomeWidgetSyncService.syncFocusState(state));
   }
 
   Future<void> resumeSession() async {
@@ -451,6 +454,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
         state?.mode != FocusSessionMode.openStopwatch) {
       await FocusForegroundService.resumePaused(remainSec: remain);
     }
+    unawaited(HomeWidgetSyncService.syncFocusState(state));
   }
 
   Future<void> cancelSession() async {
@@ -462,6 +466,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
       await FocusForegroundService.cancelCompletely();
     }
     state = null;
+    unawaited(HomeWidgetSyncService.syncFocusState(null));
   }
 
   void linkActivity(String id, String title) {

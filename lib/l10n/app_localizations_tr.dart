@@ -5896,4 +5896,71 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get widgetRemainingPrefix => 'Kalan';
+
+  @override
+  String get widgetFocusTitle => 'Odak';
+
+  @override
+  String get widgetFocusStart25 => '25 dk Başlat';
+
+  @override
+  String get widgetFocusRunning => 'Devam ediyor';
+
+  @override
+  String get widgetFocusPaused => 'Duraklatıldı';
+
+  @override
+  String get widgetRingsTitle => 'Gün Dengesi';
+
+  @override
+  String get widgetRingsPrayers => 'Namaz';
+
+  @override
+  String get widgetRingsTasks => 'Görev';
+
+  @override
+  String get widgetRingsFocus => 'Odak';
+
+  @override
+  String get widgetRingsMinShort => 'dk';
+
+  @override
+  String get widgetHeroPriority => 'Şu an öncelik';
+
+  @override
+  String get widgetHeroStartFocus => 'Odağı Başlat';
+
+  @override
+  String get widgetHeroDone => 'Tamam ✓';
+
+  @override
+  String get widgetHeroAllClear => 'Sakin ve düzenli bir gün';
+
+  @override
+  String get widgetGridTitle => '28 günlük ritim';
+
+  @override
+  String get widgetGridSubtitle => 'Küçük istikrarlı adımlar';
+
+  @override
+  String get widgetReflectionTitle => 'Günlük Tefekkür';
+
+  @override
+  String get widgetReflectionMotto => '“İşte bu Ribat’tır”';
+
+  @override
+  String get widgetReflectionWrite => 'Not yaz';
+
+  @override
+  String get widgetReflectionFallback =>
+      '“İki namaz arasına samimiyetle verdiğin vakit, gününün kalanına bereket getirir.”';
+
+  @override
+  String get widgetProjectEmptyTitle => 'İlk projeyi başlat';
+
+  @override
+  String get widgetProjectEmptySub => 'Hedefini net adımlara böl';
+
+  @override
+  String get widgetProjectContinue => 'Devam et';
 }

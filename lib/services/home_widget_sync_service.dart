@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -11,10 +12,13 @@ import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/activities/domain/activity_repository.dart';
+import 'package:al_ribat/features/focus/data/work_session_item_model.dart';
+import 'package:al_ribat/features/focus/domain/active_focus_state.dart';
 import 'package:al_ribat/features/prayer/data/prayer_check_in_store.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
+import 'package:al_ribat/features/reflections/data/reflection_entry_model.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 
@@ -33,11 +37,17 @@ class HomeWidgetSyncService {
 
   static const String _bgTaskTogglesKey = 'ribat_bg_task_toggles_v1';
 
-  static const List<String> wave1Providers = <String>[
+  static const List<String> allProviders = <String>[
     'DayTimelineWidgetProvider',
     'NextPrayerWidgetProvider',
     'PrayerStripWidgetProvider',
     'HabitsWidgetProvider',
+    'FocusOrbWidgetProvider',
+    'DailyRingsWidgetProvider',
+    'ActivePhaseHeroWidgetProvider',
+    'ConsistencyGridWidgetProvider',
+    'ReflectionWidgetProvider',
+    'ProjectSpotlightWidgetProvider',
   ];
 
   static bool get _isSupported =>
@@ -144,11 +154,66 @@ class HomeWidgetSyncService {
     }
   }
 
-  /// Syncs the complete widget payload and requests refresh for all Wave 1 widgets.
+  /// Updates only the live Focus Orb widget when a session starts/pauses/ends.
+  static Future<void> syncFocusState(ActiveFocusState? focus) async {
+    if (!_isSupported) return;
+    try {
+      await _saveFocusPayload(focus);
+      if (Platform.isAndroid) {
+        await HomeWidget.updateWidget(name: 'FocusOrbWidgetProvider');
+        await HomeWidget.updateWidget(name: 'DailyRingsWidgetProvider');
+      }
+    } catch (e, st) {
+      reportError('HomeWidgetSyncService.syncFocusState', e, st);
+    }
+  }
+
+  static Future<void> _saveFocusPayload(ActiveFocusState? focus) async {
+    final l10n = ActiveL10n.current;
+    final hasSession = focus != null;
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    final endEpochMs = hasSession ? nowMs + (focus.remainingSeconds * 1000) : 0;
+    final totalSec = hasSession ? focus.plannedSeconds : 1;
+    final progress = hasSession
+        ? ((totalSec - focus.remainingSeconds) / totalSec).clamp(0.0, 1.0)
+        : 0.0;
+
+    await HomeWidget.saveWidgetData<bool>('focusActive', hasSession);
+    await HomeWidget.saveWidgetData<bool>(
+      'focusPaused',
+      focus?.isPaused ?? false,
+    );
+    await HomeWidget.saveWidgetData<String>('focusTitle', focus?.title ?? '');
+    await HomeWidget.saveWidgetData<int>('focusEndEpochMs', endEpochMs);
+    await HomeWidget.saveWidgetData<int>(
+      'focusRemainingSec',
+      focus?.remainingSeconds ?? 0,
+    );
+    await HomeWidget.saveWidgetData<double>('focusProgress', progress);
+    await HomeWidget.saveWidgetData<String>(
+      'labelFocusTitle',
+      l10n.widgetFocusTitle,
+    );
+    await HomeWidget.saveWidgetData<String>(
+      'labelFocusStart25',
+      l10n.widgetFocusStart25,
+    );
+    await HomeWidget.saveWidgetData<String>(
+      'labelFocusRunning',
+      l10n.widgetFocusRunning,
+    );
+    await HomeWidget.saveWidgetData<String>(
+      'labelFocusPaused',
+      l10n.widgetFocusPaused,
+    );
+  }
+
+  /// Syncs the complete widget payload and requests refresh for all 10 widgets.
   static Future<void> syncAll({
     required List<ActivityItem> activities,
     PrayerSchedule? schedule,
     AppSettings? settings,
+    ActiveFocusState? activeFocus,
   }) async {
     if (!_isSupported) return;
     try {
@@ -227,6 +292,77 @@ class HomeWidgetSyncService {
         'labelRemainingPrefix',
         l10n.widgetRemainingPrefix,
       );
+      await HomeWidget.saveWidgetData<String>(
+        'labelRingsTitle',
+        l10n.widgetRingsTitle,
+      );
+      await HomeWidget.saveWidgetData<String>(
+        'labelRingsPrayers',
+        l10n.widgetRingsPrayers,
+      );
+      await HomeWidget.saveWidgetData<String>(
+        'labelRingsTasks',
+        l10n.widgetRingsTasks,
+      );
+      await HomeWidget.saveWidgetData<String>(
+        'labelRingsFocus',
+        l10n.widgetRingsFocus,
+      );
+      await HomeWidget.saveWidgetData<String>(
+        'labelRingsMinShort',
+        l10n.widgetRingsMinShort,
+      );
+      await HomeWidget.saveWidgetData<String>(
+        'labelHeroPriority',
+        l10n.widgetHeroPriority,
+      );
+      await HomeWidget.saveWidgetData<String>(
+        'labelHeroStartFocus',
+        l10n.widgetHeroStartFocus,
+      );
+      await HomeWidget.saveWidgetData<String>(
+        'labelHeroDone',
+        l10n.widgetHeroDone,
+      );
+      await HomeWidget.saveWidgetData<String>(
+        'labelHeroAllClear',
+        l10n.widgetHeroAllClear,
+      );
+      await HomeWidget.saveWidgetData<String>(
+        'labelGridTitle',
+        l10n.widgetGridTitle,
+      );
+      await HomeWidget.saveWidgetData<String>(
+        'labelGridSubtitle',
+        l10n.widgetGridSubtitle,
+      );
+      await HomeWidget.saveWidgetData<String>(
+        'labelReflectionTitle',
+        l10n.widgetReflectionTitle,
+      );
+      await HomeWidget.saveWidgetData<String>(
+        'labelReflectionMotto',
+        l10n.widgetReflectionMotto,
+      );
+      await HomeWidget.saveWidgetData<String>(
+        'labelReflectionWrite',
+        l10n.widgetReflectionWrite,
+      );
+      await HomeWidget.saveWidgetData<String>(
+        'labelProjectEmptyTitle',
+        l10n.widgetProjectEmptyTitle,
+      );
+      await HomeWidget.saveWidgetData<String>(
+        'labelProjectEmptySub',
+        l10n.widgetProjectEmptySub,
+      );
+      await HomeWidget.saveWidgetData<String>(
+        'labelProjectContinue',
+        l10n.widgetProjectContinue,
+      );
+
+      // Focus Orb payload (#4)
+      await _saveFocusPayload(activeFocus);
 
       // Prayer timeline & active phase
       if (schedule != null && schedule.today.isNotEmpty) {
@@ -335,8 +471,74 @@ class HomeWidgetSyncService {
         jsonEncode(tasksPayload),
       );
 
+      // Active Phase Hero top task (#6)
+      final activePhaseName = schedule != null && schedule.today.isNotEmpty
+          ? _resolveActivePrayer(schedule.today, now)?.phase
+          : null;
+      final heroTask = orderedTasks.firstWhere(
+        (a) => !a.isDoneOn(dayKey) && a.linkedPrayer == activePhaseName,
+        orElse: () => orderedTasks.firstWhere(
+          (a) => !a.isDoneOn(dayKey),
+          orElse: () => ActivityItem(
+            id: '',
+            title: l10n.widgetHeroAllClear,
+            createdAt: now,
+          ),
+        ),
+      );
+      await HomeWidget.saveWidgetData<String>('heroTaskId', heroTask.id);
+      await HomeWidget.saveWidgetData<String>('heroTaskTitle', heroTask.title);
+
+      // Today's focus minutes (#5 Daily Rings)
+      final focusMinutesToday = _readTodayFocusMinutes(now);
+      await HomeWidget.saveWidgetData<int>(
+        'focusMinutesToday',
+        focusMinutesToday,
+      );
+
+      // 28-day consistency grid (#7)
+      final prayedAll = PrayerCheckInStore.readAllFromHive();
+      final gridLevels = <double>[];
+      var totalScore = 0.0;
+      for (var i = 27; i >= 0; i--) {
+        final d = DateTime(now.year, now.month, now.day - i);
+        final key = DateFormat('yyyy-MM-dd').format(d);
+        final pScore = ((prayedAll[key]?.length ?? 0) / 5.0).clamp(0.0, 1.0);
+        final due = activities.where((a) => activityVisibleOnDate(a, d)).length;
+        final done = due == 0
+            ? 0.0
+            : activities.where((a) => a.isDoneOn(key)).length / due;
+        final combined = (pScore * 0.55 + done * 0.45).clamp(0.0, 1.0);
+        gridLevels.add(double.parse(combined.toStringAsFixed(2)));
+        totalScore += combined;
+      }
+      final consistencyPercent = ((totalScore / 28.0) * 100).round();
+      await HomeWidget.saveWidgetData<String>(
+        'gridLevelsJson',
+        jsonEncode(gridLevels),
+      );
+      await HomeWidget.saveWidgetData<int>(
+        'consistencyPercent',
+        consistencyPercent,
+      );
+
+      // Daily Reflection / Pinned Quote (#8)
+      final reflData = _readFeaturedReflection(l10n.widgetReflectionFallback);
+      await HomeWidget.saveWidgetData<String>('reflectionText', reflData.$1);
+      await HomeWidget.saveWidgetData<String>('reflectionDate', reflData.$2);
+
+      // Project Spotlight (#9)
+      final projectData = _readSpotlightProject(activities, dayKey);
+      await HomeWidget.saveWidgetData<bool>('hasProject', projectData.$1);
+      await HomeWidget.saveWidgetData<String>('projectName', projectData.$2);
+      await HomeWidget.saveWidgetData<String>(
+          'projectNextTask', projectData.$3);
+      await HomeWidget.saveWidgetData<int>('projectDone', projectData.$4);
+      await HomeWidget.saveWidgetData<int>('projectTotal', projectData.$5);
+      await HomeWidget.saveWidgetData<int>('projectPercent', projectData.$6);
+
       if (Platform.isAndroid) {
-        for (final provider in wave1Providers) {
+        for (final provider in allProviders) {
           await HomeWidget.updateWidget(name: provider);
         }
       } else if (Platform.isIOS) {
@@ -345,6 +547,79 @@ class HomeWidgetSyncService {
     } catch (e, st) {
       reportError('HomeWidgetSyncService.syncAll', e, st);
     }
+  }
+
+  static int _readTodayFocusMinutes(DateTime now) {
+    if (!Hive.isBoxOpen('work_sessions_box')) return 0;
+    try {
+      final box = Hive.box<String>('work_sessions_box');
+      var minutes = 0;
+      for (final raw in box.values) {
+        final item = WorkSessionItemModel.fromJson(raw);
+        if (item.startedAt.year == now.year &&
+            item.startedAt.month == now.month &&
+            item.startedAt.day == now.day) {
+          final dur = item.endedAt.difference(item.startedAt).inMinutes;
+          minutes += dur > 0 ? dur : item.plannedMinutes;
+        }
+      }
+      return minutes;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  static (String, String) _readFeaturedReflection(String fallback) {
+    if (!Hive.isBoxOpen('reflections_box')) {
+      return (fallback, DateFormat('d MMM').format(DateTime.now()));
+    }
+    try {
+      final box = Hive.box<String>('reflections_box');
+      if (box.isEmpty) {
+        return (fallback, DateFormat('d MMM').format(DateTime.now()));
+      }
+      final entries = <ReflectionEntryModel>[];
+      for (final raw in box.values) {
+        entries.add(ReflectionEntryModel.fromJson(raw));
+      }
+      entries.sort((a, b) {
+        if (a.isPinned != b.isPinned) return a.isPinned ? -1 : 1;
+        return b.createdAt.compareTo(a.createdAt);
+      });
+      final top = entries.first;
+      final cleanText = top.text.trim().isNotEmpty ? top.text.trim() : fallback;
+      final dateLabel = DateFormat('d MMM').format(top.createdAt);
+      return (cleanText, dateLabel);
+    } catch (_) {
+      return (fallback, DateFormat('d MMM').format(DateTime.now()));
+    }
+  }
+
+  static (bool, String, String, int, int, int) _readSpotlightProject(
+    List<ActivityItem> activities,
+    String dayKey,
+  ) {
+    final grouped = <String, List<ActivityItem>>{};
+    for (final a in activities) {
+      final name = a.projectName?.trim() ?? '';
+      if (name.isEmpty) continue;
+      grouped.putIfAbsent(name, () => <ActivityItem>[]).add(a);
+    }
+    if (grouped.isEmpty) {
+      return (false, '', '', 0, 0, 0);
+    }
+    final sorted = grouped.entries.toList()
+      ..sort((a, b) => b.value.length.compareTo(a.value.length));
+    final pick = sorted.first;
+    final total = pick.value.length;
+    final done = pick.value.where((a) => a.isDoneOn(dayKey)).length;
+    final percent = total == 0 ? 0 : ((done / total) * 100).round();
+    final nextTask = pick.value
+            .where((a) => !a.isDoneOn(dayKey))
+            .map((a) => a.title)
+            .firstOrNull ??
+        pick.value.first.title;
+    return (true, pick.key, nextTask, done, total, percent);
   }
 
   static PrayerTime? _resolveActivePrayer(

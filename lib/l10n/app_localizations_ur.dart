@@ -5879,4 +5879,71 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get widgetRemainingPrefix => 'باقی';
+
+  @override
+  String get widgetFocusTitle => 'توجہ';
+
+  @override
+  String get widgetFocusStart25 => '25 منٹ شروع کریں';
+
+  @override
+  String get widgetFocusRunning => 'جاری ہے';
+
+  @override
+  String get widgetFocusPaused => 'موقوف';
+
+  @override
+  String get widgetRingsTitle => 'آج کا توازن';
+
+  @override
+  String get widgetRingsPrayers => 'نمازیں';
+
+  @override
+  String get widgetRingsTasks => 'کام';
+
+  @override
+  String get widgetRingsFocus => 'توجہ';
+
+  @override
+  String get widgetRingsMinShort => 'م';
+
+  @override
+  String get widgetHeroPriority => 'اب کی ترجیح';
+
+  @override
+  String get widgetHeroStartFocus => 'توجہ شروع کریں';
+
+  @override
+  String get widgetHeroDone => 'مکمل ✓';
+
+  @override
+  String get widgetHeroAllClear => 'پرسکون اور منظم دن';
+
+  @override
+  String get widgetGridTitle => '28 دن کا تسلسل';
+
+  @override
+  String get widgetGridSubtitle => 'چھوٹے مستقل قدم';
+
+  @override
+  String get widgetReflectionTitle => 'آج کا تأمل';
+
+  @override
+  String get widgetReflectionMotto => '« یہی رباط ہے »';
+
+  @override
+  String get widgetReflectionWrite => 'لکھیں';
+
+  @override
+  String get widgetReflectionFallback =>
+      '« دو نمازوں کے درمیان جو وقت آپ خلوص سے دیتے ہیں، اللہ باقی دن میں برکت عطا فرماتا ہے۔ »';
+
+  @override
+  String get widgetProjectEmptyTitle => 'پہلا منصوبہ شروع کریں';
+
+  @override
+  String get widgetProjectEmptySub => 'اپنے ہدف کو واضح مراحل میں تقسیم کریں';
+
+  @override
+  String get widgetProjectContinue => 'جاری رکھیں';
 }
