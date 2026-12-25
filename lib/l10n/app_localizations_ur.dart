@@ -5946,4 +5946,60 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get widgetProjectContinue => 'جاری رکھیں';
+
+  @override
+  String get supportRibbonTitle => 'الرباط کی حمایت کریں';
+
+  @override
+  String get supportRibbonSub =>
+      '100% مفت اور بغیر اشتہارات · رضاکارانہ تعاون ترقی میں مدد دیتا ہے';
+
+  @override
+  String get supportScreenTitle => 'الرباط کی حمایت کریں';
+
+  @override
+  String get supportHeroTitle => 'آپ کے لیے مکمل طور پر مفت';
+
+  @override
+  String get supportHeroBadge => 'کوئی اشتہار نہیں · کوئی مقفل فیچر نہیں';
+
+  @override
+  String get supportHeroBody =>
+      'الرباط کو بغیر اشتہارات اور بغیر پے وال کے سب کے لیے مفت بنایا گیا ہے۔ اگر یہ آپ کے لیے مفید رہا ہے اور آپ ترقی میں حصہ لینا چاہتے ہیں تو تہِ دل سے شکریہ۔ بصورتِ دیگر آپ کی دعائیں اور ایپ شیئر کرنا سب سے بڑا تعاون ہے۔';
+
+  @override
+  String get supportOpenHubButton => 'آفیشل سپورٹ صفحے سے تعاون کریں';
+
+  @override
+  String get supportHubMethodsNote =>
+      'پے پال، پیٹریون، انسٹا پے اور ووڈافون کیش شامل ہیں';
+
+  @override
+  String get supportFreeWaysHeader => 'تعاون کے مفت مؤثر طریقے';
+
+  @override
+  String get supportShareTitle => 'الرباط کو اپنے پیاروں کے ساتھ شیئر کریں';
+
+  @override
+  String get supportShareSub => 'آفیشل ویب سائٹ کا لنک کاپی کریں';
+
+  @override
+  String get supportLinkCopied => 'الرباط کا لنک کاپی ہو گیا ✓';
+
+  @override
+  String get supportFeedbackTitle => 'تجویز یا رائے بھیجیں';
+
+  @override
+  String get supportFeedbackSub => 'آپ کی رائے اگلی اپ ڈیٹس کو بہتر بناتی ہے';
+
+  @override
+  String get supportSuggestMethodTitle => 'تعاون کا کوئی اور طریقہ تجویز کریں';
+
+  @override
+  String get supportSuggestMethodSub =>
+      'اپنا آسان ترین ادائیگی کا طریقہ بتائیں';
+
+  @override
+  String get supportClosingNote =>
+      'الرباط استعمال کرنے کا شکریہ — ہر تعاون مکمل طور پر اختیاری ہے اور کسی بھی فیچر کو مقفل یا غیر مقفل نہیں کرتا۔';
 }

@@ -5993,4 +5993,62 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get widgetProjectContinue => 'Continuer';
+
+  @override
+  String get supportRibbonTitle => 'Soutenir Al-Ribat';
+
+  @override
+  String get supportRibbonSub =>
+      '100% gratuit et sans pub · Votre soutien volontaire l\'aide à grandir';
+
+  @override
+  String get supportScreenTitle => 'Soutenir Al-Ribat';
+
+  @override
+  String get supportHeroTitle => 'Entièrement gratuit pour vous';
+
+  @override
+  String get supportHeroBadge => 'Sans pub · Aucune fonction bloquée';
+
+  @override
+  String get supportHeroBody =>
+      'Al-Ribat a été conçu pour rester accessible à tous sans publicité ni abonnement. S\'il vous est utile et que vous souhaitez soutenir son développement, merci chaleureusement. Vos prières et vos partages comptent tout autant.';
+
+  @override
+  String get supportOpenHubButton => 'Contribuer via la page officielle';
+
+  @override
+  String get supportHubMethodsNote =>
+      'Inclut PayPal, Patreon, InstaPay et Vodafone Cash';
+
+  @override
+  String get supportFreeWaysHeader => 'Des façons gratuites d\'aider';
+
+  @override
+  String get supportShareTitle => 'Partager Al-Ribat avec un proche';
+
+  @override
+  String get supportShareSub =>
+      'Copiez le lien du site officiel pour le partager';
+
+  @override
+  String get supportLinkCopied => 'Lien Al-Ribat copié ✓';
+
+  @override
+  String get supportFeedbackTitle => 'Envoyer un avis ou une idée';
+
+  @override
+  String get supportFeedbackSub =>
+      'Vos idées façonnent les prochaines mises à jour';
+
+  @override
+  String get supportSuggestMethodTitle => 'Proposer un autre moyen de soutien';
+
+  @override
+  String get supportSuggestMethodSub =>
+      'Indiquez le moyen de paiement le plus pratique';
+
+  @override
+  String get supportClosingNote =>
+      'Merci d\'utiliser Al-Ribat — tout soutien est entièrement facultatif et ne bloque ni ne débloque aucune fonctionnalité.';
 }

@@ -1763,5 +1763,22 @@
   "widgetReflectionFallback": "« Ce que vous offrez avec sincérité entre deux prières bénit le reste de votre journée. »",
   "widgetProjectEmptyTitle": "Créer un projet",
   "widgetProjectEmptySub": "Découpez votre objectif en étapes",
-  "widgetProjectContinue": "Continuer"
+  "widgetProjectContinue": "Continuer",
+  "supportRibbonTitle": "Soutenir Al-Ribat",
+  "supportRibbonSub": "100% gratuit et sans pub · Votre soutien volontaire l'aide à grandir",
+  "supportScreenTitle": "Soutenir Al-Ribat",
+  "supportHeroTitle": "Entièrement gratuit pour vous",
+  "supportHeroBadge": "Sans pub · Aucune fonction bloquée",
+  "supportHeroBody": "Al-Ribat a été conçu pour rester accessible à tous sans publicité ni abonnement. S'il vous est utile et que vous souhaitez soutenir son développement, merci chaleureusement. Vos prières et vos partages comptent tout autant.",
+  "supportOpenHubButton": "Contribuer via la page officielle",
+  "supportHubMethodsNote": "Inclut PayPal, Patreon, InstaPay et Vodafone Cash",
+  "supportFreeWaysHeader": "Des façons gratuites d'aider",
+  "supportShareTitle": "Partager Al-Ribat avec un proche",
+  "supportShareSub": "Copiez le lien du site officiel pour le partager",
+  "supportLinkCopied": "Lien Al-Ribat copié ✓",
+  "supportFeedbackTitle": "Envoyer un avis ou une idée",
+  "supportFeedbackSub": "Vos idées façonnent les prochaines mises à jour",
+  "supportSuggestMethodTitle": "Proposer un autre moyen de soutien",
+  "supportSuggestMethodSub": "Indiquez le moyen de paiement le plus pratique",
+  "supportClosingNote": "Merci d'utiliser Al-Ribat — tout soutien est entièrement facultatif et ne bloque ni ne débloque aucune fonctionnalité."
 }

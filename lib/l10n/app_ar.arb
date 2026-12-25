@@ -2850,5 +2850,22 @@
   "widgetReflectionFallback": "«ما أعطيته لوقتك بين الصلاتين بصدقٍ وحضور، يبارك الله لك في بقية يومك.»",
   "widgetProjectEmptyTitle": "ابدأ أول مشروع",
   "widgetProjectEmptySub": "قسّم هدفك إلى محطات واضحة",
-  "widgetProjectContinue": "متابعة"
+  "widgetProjectContinue": "متابعة",
+  "supportRibbonTitle": "ادعم استمرار الرباط",
+  "supportRibbonSub": "مجاني 100% وبدون إعلانات · مساهمتك الطوعية تُعين على التطوير",
+  "supportScreenTitle": "ادعم استمرار الرباط",
+  "supportHeroTitle": "تطبيق مجاني بالكامل لك",
+  "supportHeroBadge": "بدون إعلانات · بدون اشتراكات مقفلة",
+  "supportHeroBody": "بُني «الرباط» ليبقى متاحاً للجميع بدون إعلانات أو حجب لأي ميزة. إن نفعك وأردت المساهمة في تغطية تكاليف التطوير والاستمرار، فلك خالص الشكر، وإن لم تتمكن فدعاؤك ومشاركتك للتطبيق أكبر دعم.",
+  "supportOpenHubButton": "المساهمة عبر صفحة الدعم الرسمية",
+  "supportHubMethodsNote": "تشمل PayPal وPatreon وInstaPay وVodafone Cash",
+  "supportFreeWaysHeader": "طرق دعم مجانية لا تقلّ أثراً",
+  "supportShareTitle": "شارك الرباط مع من تحب",
+  "supportShareSub": "انسخ رابط الموقع الرسمي وشاركه مع صديق",
+  "supportLinkCopied": "تم نسخ رابط الرباط ✓",
+  "supportFeedbackTitle": "أرسل اقتراحاً أو ملاحظة",
+  "supportFeedbackSub": "رأيك يساعدنا على تطوير التطبيق باستمرار",
+  "supportSuggestMethodTitle": "اقترح وسيلة دعم أخرى",
+  "supportSuggestMethodSub": "أخبرنا بوسيلة الدفع الأنسب لك",
+  "supportClosingNote": "جزاك الله خيراً على استخدامك للرباط — كل دعم اختياري بالكامل ولا يقفل أو يفتح أي ميزة داخل التطبيق."
 }

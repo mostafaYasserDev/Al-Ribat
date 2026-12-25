@@ -15,6 +15,7 @@ import 'pages/about_app_screen.dart';
 import 'pages/personalization_hub_page.dart';
 import 'pages/prayer_alerts_hub_page.dart';
 import 'pages/prayer_location_settings_page.dart';
+import 'pages/support_app_screen.dart';
 import 'pages/sync_backup_settings_page.dart';
 import 'widgets/app_lock_sheet.dart';
 import 'widgets/settings_ui_components.dart';
@@ -93,8 +94,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen>
                 _StaggeredEntrance(
                   controller: _introController,
                   intervalStart: 0.0,
-                  child: _AccountHeaderCard(
-                    onTap: () => _pushPage(const SyncBackupSettingsPage()),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _AccountHeaderCard(
+                        onTap: () => _pushPage(const SyncBackupSettingsPage()),
+                      ),
+                      _AttachedSupportRibbon(
+                        onTap: () => _pushPage(const SupportAppScreen()),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -371,6 +380,98 @@ class _StaggeredEntrance extends StatelessWidget {
           end: Offset.zero,
         ).animate(anim),
         child: child,
+      ),
+    );
+  }
+}
+
+/// Subtle flowing ribbon visually emerging from beneath [_AccountHeaderCard].
+class _AttachedSupportRibbon extends StatelessWidget {
+  const _AttachedSupportRibbon({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    const rose = Color(0xFFD95370);
+    final primary = theme.colorScheme.primary;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 26),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: const BorderRadius.vertical(
+            bottom: Radius.circular(18),
+          ),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: AlignmentDirectional.centerStart,
+                end: AlignmentDirectional.centerEnd,
+                colors: isDark
+                    ? [
+                        rose.withValues(alpha: 0.16),
+                        primary.withValues(alpha: 0.14),
+                      ]
+                    : [
+                        rose.withValues(alpha: 0.09),
+                        primary.withValues(alpha: 0.08),
+                      ],
+              ),
+              borderRadius: const BorderRadius.vertical(
+                bottom: Radius.circular(18),
+              ),
+              border: Border.all(
+                color: rose.withValues(alpha: isDark ? 0.24 : 0.16),
+              ),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.favorite_rounded,
+                  size: 17,
+                  color: rose.withValues(alpha: isDark ? 0.95 : 0.88),
+                ),
+                const SizedBox(width: 9),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.supportRibbonTitle,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13,
+                        ),
+                      ),
+                      Text(
+                        l10n.supportRibbonSub,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontSize: 11,
+                          color: theme.colorScheme.onSurface
+                              .withValues(alpha: 0.68),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  size: 18,
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.45),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -5979,4 +5979,60 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get widgetProjectContinue => 'Lanjutkan';
+
+  @override
+  String get supportRibbonTitle => 'Dukung Al-Ribat';
+
+  @override
+  String get supportRibbonSub =>
+      '100% gratis & tanpa iklan · Dukungan sukarela membantu pengembangan';
+
+  @override
+  String get supportScreenTitle => 'Dukung Al-Ribat';
+
+  @override
+  String get supportHeroTitle => 'Sepenuhnya gratis untuk Anda';
+
+  @override
+  String get supportHeroBadge => 'Tanpa iklan · Tanpa fitur terkunci';
+
+  @override
+  String get supportHeroBody =>
+      'Al-Ribat dibangun agar tetap terbuka untuk semua tanpa iklan atau batas berbayar. Jika aplikasi ini bermanfaat dan Anda ingin mendukung pengembangannya, terima kasih banyak. Doa dan berbagi aplikasi juga sangat berarti.';
+
+  @override
+  String get supportOpenHubButton => 'Kontribusi via Halaman Dukungan Resmi';
+
+  @override
+  String get supportHubMethodsNote =>
+      'Tersedia PayPal, Patreon, InstaPay & Vodafone Cash';
+
+  @override
+  String get supportFreeWaysHeader => 'Cara gratis yang sangat berarti';
+
+  @override
+  String get supportShareTitle => 'Bagikan Al-Ribat ke orang terdekat';
+
+  @override
+  String get supportShareSub => 'Salin tautan situs resmi untuk dibagikan';
+
+  @override
+  String get supportLinkCopied => 'Tautan Al-Ribat disalin ✓';
+
+  @override
+  String get supportFeedbackTitle => 'Kirim saran atau masukan';
+
+  @override
+  String get supportFeedbackSub => 'Masukan Anda membantu pembaruan berikutnya';
+
+  @override
+  String get supportSuggestMethodTitle => 'Usulkan metode dukungan lain';
+
+  @override
+  String get supportSuggestMethodSub =>
+      'Beri tahu kami metode yang paling mudah untuk Anda';
+
+  @override
+  String get supportClosingNote =>
+      'Terima kasih telah menggunakan Al-Ribat — semua dukungan sepenuhnya sukarela dan tidak mengunci atau membuka fitur apa pun.';
 }

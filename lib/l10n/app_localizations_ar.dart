@@ -5895,4 +5895,59 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get widgetProjectContinue => 'متابعة';
+
+  @override
+  String get supportRibbonTitle => 'ادعم استمرار الرباط';
+
+  @override
+  String get supportRibbonSub =>
+      'مجاني 100% وبدون إعلانات · مساهمتك الطوعية تُعين على التطوير';
+
+  @override
+  String get supportScreenTitle => 'ادعم استمرار الرباط';
+
+  @override
+  String get supportHeroTitle => 'تطبيق مجاني بالكامل لك';
+
+  @override
+  String get supportHeroBadge => 'بدون إعلانات · بدون اشتراكات مقفلة';
+
+  @override
+  String get supportHeroBody =>
+      'بُني «الرباط» ليبقى متاحاً للجميع بدون إعلانات أو حجب لأي ميزة. إن نفعك وأردت المساهمة في تغطية تكاليف التطوير والاستمرار، فلك خالص الشكر، وإن لم تتمكن فدعاؤك ومشاركتك للتطبيق أكبر دعم.';
+
+  @override
+  String get supportOpenHubButton => 'المساهمة عبر صفحة الدعم الرسمية';
+
+  @override
+  String get supportHubMethodsNote =>
+      'تشمل PayPal وPatreon وInstaPay وVodafone Cash';
+
+  @override
+  String get supportFreeWaysHeader => 'طرق دعم مجانية لا تقلّ أثراً';
+
+  @override
+  String get supportShareTitle => 'شارك الرباط مع من تحب';
+
+  @override
+  String get supportShareSub => 'انسخ رابط الموقع الرسمي وشاركه مع صديق';
+
+  @override
+  String get supportLinkCopied => 'تم نسخ رابط الرباط ✓';
+
+  @override
+  String get supportFeedbackTitle => 'أرسل اقتراحاً أو ملاحظة';
+
+  @override
+  String get supportFeedbackSub => 'رأيك يساعدنا على تطوير التطبيق باستمرار';
+
+  @override
+  String get supportSuggestMethodTitle => 'اقترح وسيلة دعم أخرى';
+
+  @override
+  String get supportSuggestMethodSub => 'أخبرنا بوسيلة الدفع الأنسب لك';
+
+  @override
+  String get supportClosingNote =>
+      'جزاك الله خيراً على استخدامك للرباط — كل دعم اختياري بالكامل ولا يقفل أو يفتح أي ميزة داخل التطبيق.';
 }

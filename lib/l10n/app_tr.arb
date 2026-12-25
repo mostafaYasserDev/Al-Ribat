@@ -1763,5 +1763,22 @@
   "widgetReflectionFallback": "“İki namaz arasına samimiyetle verdiğin vakit, gününün kalanına bereket getirir.”",
   "widgetProjectEmptyTitle": "İlk projeyi başlat",
   "widgetProjectEmptySub": "Hedefini net adımlara böl",
-  "widgetProjectContinue": "Devam et"
+  "widgetProjectContinue": "Devam et",
+  "supportRibbonTitle": "Al-Ribat'ı Destekle",
+  "supportRibbonSub": "%100 ücretsiz ve reklamsız · Gönüllü destek gelişimine katkı sağlar",
+  "supportScreenTitle": "Al-Ribat'ı Destekle",
+  "supportHeroTitle": "Sizin için tamamen ücretsiz",
+  "supportHeroBadge": "Reklam yok · Kilitli özellik yok",
+  "supportHeroBody": "Al-Ribat, reklam ve ödeme duvarı olmadan herkese açık kalması için yapıldı. Size faydalı olduysa ve gelişimini desteklemek isterseniz teşekkürler. Duanız ve uygulamayı paylaşmanız da aynı derecede değerlidir.",
+  "supportOpenHubButton": "Resmî Destek Sayfasından Katkı Sağla",
+  "supportHubMethodsNote": "PayPal, Patreon, InstaPay ve Vodafone Cash içerir",
+  "supportFreeWaysHeader": "Destek olmanın ücretsiz yolları",
+  "supportShareTitle": "Al-Ribat'ı sevdiklerinle paylaş",
+  "supportShareSub": "Resmî site bağlantısını kopyalayıp gönder",
+  "supportLinkCopied": "Al-Ribat bağlantısı kopyalandı ✓",
+  "supportFeedbackTitle": "Görüş veya öneri gönder",
+  "supportFeedbackSub": "Fikirleriniz gelecek güncellemeleri şekillendirir",
+  "supportSuggestMethodTitle": "Başka bir destek yöntemi öner",
+  "supportSuggestMethodSub": "Size en kolay ödeme yöntemini bize bildirin",
+  "supportClosingNote": "Al-Ribat'ı kullandığınız için teşekkürler — tüm destek tamamen isteğe bağlıdır ve hiçbir özelliği kilitlemez veya açmaz."
 }

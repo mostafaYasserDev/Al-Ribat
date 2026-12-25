@@ -5955,4 +5955,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get widgetProjectContinue => 'Continue';
+
+  @override
+  String get supportRibbonTitle => 'Support Al-Ribat';
+
+  @override
+  String get supportRibbonSub =>
+      '100% free & ad-free · Voluntary support helps it grow';
+
+  @override
+  String get supportScreenTitle => 'Support Al-Ribat';
+
+  @override
+  String get supportHeroTitle => 'Completely free for you';
+
+  @override
+  String get supportHeroBadge => 'No ads · No locked features';
+
+  @override
+  String get supportHeroBody =>
+      'Al-Ribat was built to stay open to everyone without ads or paywalls. If it has helped you and you wish to support ongoing development, thank you deeply. Otherwise, your prayers and sharing the app mean just as much.';
+
+  @override
+  String get supportOpenHubButton => 'Contribute via Official Support Page';
+
+  @override
+  String get supportHubMethodsNote =>
+      'Includes PayPal, Patreon, InstaPay & Vodafone Cash';
+
+  @override
+  String get supportFreeWaysHeader => 'Meaningful free ways to help';
+
+  @override
+  String get supportShareTitle => 'Share Al-Ribat with someone you love';
+
+  @override
+  String get supportShareSub => 'Copy the official website link and send it';
+
+  @override
+  String get supportLinkCopied => 'Al-Ribat link copied ✓';
+
+  @override
+  String get supportFeedbackTitle => 'Send feedback or an idea';
+
+  @override
+  String get supportFeedbackSub => 'Your thoughts help shape future updates';
+
+  @override
+  String get supportSuggestMethodTitle => 'Suggest another support method';
+
+  @override
+  String get supportSuggestMethodSub =>
+      'Let us know the payment method easiest for you';
+
+  @override
+  String get supportClosingNote =>
+      'Thank you for using Al-Ribat — all support is completely optional and never unlocks or restricts any feature.';
 }

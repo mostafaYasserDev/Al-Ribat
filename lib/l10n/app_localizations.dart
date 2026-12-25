@@ -10691,6 +10691,108 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'متابعة'**
   String get widgetProjectContinue;
+
+  /// No description provided for @supportRibbonTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ادعم استمرار الرباط'**
+  String get supportRibbonTitle;
+
+  /// No description provided for @supportRibbonSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجاني 100% وبدون إعلانات · مساهمتك الطوعية تُعين على التطوير'**
+  String get supportRibbonSub;
+
+  /// No description provided for @supportScreenTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ادعم استمرار الرباط'**
+  String get supportScreenTitle;
+
+  /// No description provided for @supportHeroTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تطبيق مجاني بالكامل لك'**
+  String get supportHeroTitle;
+
+  /// No description provided for @supportHeroBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون إعلانات · بدون اشتراكات مقفلة'**
+  String get supportHeroBadge;
+
+  /// No description provided for @supportHeroBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'بُني «الرباط» ليبقى متاحاً للجميع بدون إعلانات أو حجب لأي ميزة. إن نفعك وأردت المساهمة في تغطية تكاليف التطوير والاستمرار، فلك خالص الشكر، وإن لم تتمكن فدعاؤك ومشاركتك للتطبيق أكبر دعم.'**
+  String get supportHeroBody;
+
+  /// No description provided for @supportOpenHubButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساهمة عبر صفحة الدعم الرسمية'**
+  String get supportOpenHubButton;
+
+  /// No description provided for @supportHubMethodsNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشمل PayPal وPatreon وInstaPay وVodafone Cash'**
+  String get supportHubMethodsNote;
+
+  /// No description provided for @supportFreeWaysHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'طرق دعم مجانية لا تقلّ أثراً'**
+  String get supportFreeWaysHeader;
+
+  /// No description provided for @supportShareTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'شارك الرباط مع من تحب'**
+  String get supportShareTitle;
+
+  /// No description provided for @supportShareSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'انسخ رابط الموقع الرسمي وشاركه مع صديق'**
+  String get supportShareSub;
+
+  /// No description provided for @supportLinkCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ رابط الرباط ✓'**
+  String get supportLinkCopied;
+
+  /// No description provided for @supportFeedbackTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسل اقتراحاً أو ملاحظة'**
+  String get supportFeedbackTitle;
+
+  /// No description provided for @supportFeedbackSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'رأيك يساعدنا على تطوير التطبيق باستمرار'**
+  String get supportFeedbackSub;
+
+  /// No description provided for @supportSuggestMethodTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترح وسيلة دعم أخرى'**
+  String get supportSuggestMethodTitle;
+
+  /// No description provided for @supportSuggestMethodSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخبرنا بوسيلة الدفع الأنسب لك'**
+  String get supportSuggestMethodSub;
+
+  /// No description provided for @supportClosingNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'جزاك الله خيراً على استخدامك للرباط — كل دعم اختياري بالكامل ولا يقفل أو يفتح أي ميزة داخل التطبيق.'**
+  String get supportClosingNote;
 }
 
 class _AppLocalizationsDelegate

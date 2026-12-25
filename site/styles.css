@@ -1072,3 +1072,8 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Support section 4-column responsive grid */
+.support-grid {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}

@@ -8,10 +8,12 @@ import 'package:al_ribat/core/theme/app_design_tokens.dart';
 import 'package:al_ribat/core/theme/app_typography.dart';
 import 'package:al_ribat/core/ui/design_system.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/features/settings/domain/support_links.dart';
 import 'package:al_ribat/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../../../core/ui_feedback.dart';
 import '../widgets/settings_ui_components.dart';
+import 'support_app_screen.dart';
 
 class AboutAppScreen extends ConsumerWidget {
   const AboutAppScreen({super.key});
@@ -194,13 +196,26 @@ class AboutAppScreen extends ConsumerWidget {
                         },
                       ),
                       SettingsNavTile(
+                        icon: Icons.favorite_rounded,
+                        iconColor: const Color(0xFFD95370),
+                        title: l10n.supportScreenTitle,
+                        subtitle: l10n.supportRibbonSub,
+                        onTap: () {
+                          Navigator.of(context).push(
+                            CupertinoPageRoute<void>(
+                              builder: (_) => const SupportAppScreen(),
+                            ),
+                          );
+                        },
+                      ),
+                      SettingsNavTile(
                         icon: Icons.feedback_outlined,
                         iconColor: const Color(0xFF007AFF),
                         title: l10n.aboutFeedbackTitle,
                         subtitle: l10n.aboutFeedbackSub,
                         onTap: () => _openExternalUrl(
                           context,
-                          _feedbackUrl,
+                          SupportLinks.feedbackUrl,
                           l10n.aboutFeedbackOpenErr,
                         ),
                       ),
