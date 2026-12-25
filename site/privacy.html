@@ -1,73 +1,150 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light" data-phase="fajr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سياسة الخصوصية — تطبيق الرباط</title>
-  <meta name="description" content="عهد الخصوصية في تطبيق الرباط: بياناتك لك وحدك، محفوظة على جهازك ومصانة بأعلى معايير الأمان." />
+  <title>سياسة الخصوصية — الرباط</title>
+  <meta name="description" content="عهد الخصوصية في تطبيق الرباط: بياناتك لك وحدك، محفوظة على جهازك، مجاني بالكامل بدون إعلانات أو تتبّع." />
   <link rel="icon" type="image/png" href="assets/icon-512.png" />
   <link rel="preload" href="assets/fonts/thmanyahsans-Regular.otf" as="font" type="font/otf" crossorigin />
   <link rel="preload" href="assets/fonts/thmanyahsans-Bold.otf" as="font" type="font/otf" crossorigin />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="ambient-canvas" aria-hidden="true">
-    <div class="islamic-pattern"></div>
-    <div class="aurora-orb orb-a"></div>
-    <div class="aurora-orb orb-b"></div>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
   </div>
 
   <div class="nav-wrap">
     <header class="navbar">
-      <div class="nav-inner">
-        <a href="index.html" class="brand" aria-label="الرباط">
-          <img src="assets/icon-512.png" alt="شعار تطبيق الرباط" />
-          <span>الـــربــــاط</span>
-        </a>
-        <nav class="nav-links">
-          <a href="index.html">الرئيسية</a>
-          <a href="index.html#testers">المختبرون</a>
-          <a href="index.html#download">التحميل</a>
-        </nav>
-        <div class="nav-actions">
-          <button type="button" class="glass-icon-btn" id="theme-btn" aria-label="Toggle theme">🌙</button>
-          <a href="https://mostafayasser.online/feedback/" target="_blank" rel="noopener noreferrer" class="nav-cta">الشكاوى والمقترحات ↗</a>
-        </div>
+      <a href="index.html" class="brand">
+        <img src="assets/icon-512.png" alt="الرباط" />
+        <span class="swash">الرباط</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html#features">التجربة</a>
+        <a href="index.html#showcase">المعاينة</a>
+        <a href="index.html#download">التحميل</a>
+        <a href="index.html#support">الدعم</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html" class="icon-btn" style="text-decoration:none; font-size:0.86rem; width:auto; padding:0 14px;">الرئيسية</a>
+        <button type="button" class="icon-btn" id="theme-btn" aria-label="Theme">🌙</button>
       </div>
     </header>
   </div>
 
-  <main class="container">
-    <article class="privacy-card">
-      <span class="eyebrow"><span class="eyebrow-dot"></span>تحديث ديسمبر 2026</span>
-      <h1>سياسة الخصوصية</h1>
-      <p style="color:var(--text-muted);">نلتزم في تطبيق <strong>الرباط</strong> بحماية خصوصيتك الكاملة. بياناتك لك وحدك، ولا نبيعها ولا نعرض أي إعلانات أو أدوات تتبّع.</p>
+  <main>
+    <section class="privacy-hero">
+      <div class="container">
+        <span class="privacy-badge">
+          <span class="phase-dot" style="background: var(--phase);"></span>
+          آخر تحديث: ديسمبر 2026
+        </span>
+        <h1 class="swash">
+          <span>خصوصيتك،</span>
+          <span class="accent-word">أمانةٌ قبل كل شيء.</span>
+        </h1>
+        <p class="hero-lead">
+          صُمِّم تطبيق <strong>الرباط</strong> ليعمل محلياً على جهازك أولاً، مجاناً بالكامل وبدون إعلانات أو أدوات تتبّع. بياناتك لك وحدك ولك كامل التحكم فيها.
+        </p>
 
-      <h2>1. التخزين المحلي أولاً</h2>
-      <p>تُحفظ جميع مهامك وعاداتك ومشاريعك وجلسات التركيز والتأملات محلياً على جهازك فقط. يمكنك استخدام التطبيق كاملاً دون إنشاء حساب.</p>
+        <div class="privacy-promises">
+          <div class="promise-card">
+            <div class="promise-icon">📱</div>
+            <strong>محلي أولاً</strong>
+            <span>تُحفظ مهامك وعاداتك وتأملاتك على جهازك مباشرةً بدون إلزامك بحساب.</span>
+          </div>
+          <div class="promise-card">
+            <div class="promise-icon">🚫</div>
+            <strong>بلا إعلانات أو تتبّع</strong>
+            <span>لا توجد إعلانات، ولا تحليلات تتبّع، ولا معرّف إعلاني (<code>AD_ID</code>).</span>
+          </div>
+          <div class="promise-card">
+            <div class="promise-icon">🔐</div>
+            <strong>تحكم كامل</strong>
+            <span>تشفير محلي للأسرار، قفل برمز PIN أو البصمة، وحذف بياناتك في أي وقت.</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <h2>2. المزامنة السحابية الاختيارية</h2>
-      <p>عند اختيارك تسجيل الدخول بحساب Google، تُرفع نسختك الاحتياطية الخاصة إلى مجلد التطبيق المخفي في Google Drive (<code>appDataFolder</code>) فقط ولا يمكن لأي تطبيق آخر الاطلاع عليها.</p>
+    <section class="section" style="padding-top: 12px;">
+      <div class="container privacy-layout">
+        <article class="privacy-section">
+          <div class="privacy-num">01</div>
+          <div>
+            <h2 class="swash">التخزين المحلي أولاً</h2>
+            <p>تُحفظ جميع مهامك وعاداتك ومشاريعك وجلسات التركيز والتأملات محلياً على جهازك عبر قاعدة بيانات محلية (<code>Hive</code>). يمكنك استخدام التطبيق بالكامل دون إنشاء أي حساب أو الاتصال بالإنترنت.</p>
+          </div>
+        </article>
 
-      <h2>3. مشاركة المشاريع (ملف .ribat وQR)</h2>
-      <p>عند مشاركة مشروع، تُصدَّر المهام والعناوين والملاحظات المختارة فقط دون إرسال أي سجل إنجاز شخصي أو تأملات خاصة.</p>
+        <article class="privacy-section">
+          <div class="privacy-num">02</div>
+          <div>
+            <h2 class="swash">الموقع الجغرافي ومواقيت الصلاة</h2>
+            <p>يُستخدم إذن الموقع الجغرافي (التقريبي أو الدقيق) محلياً على جهازك فقط لحساب مواقيت الصلاة بدقة. الإذن اختياري بالكامل، ويمكنك رفضه واختيار مدينتك يدوياً من قائمة المدن في أي وقت، ولا يُشارَك موقعك مع أي طرف ثالث.</p>
+          </div>
+        </article>
 
-      <h2>4. المساعد الذكي الاختياري</h2>
-      <p>عند استخدام المزوّد السحابي (Groq) يُحفظ مفتاح API الخاص بك مشفّراً محلياً. وعند استخدام النموذج المحلي يعمل الذكاء بالكامل على جهازك دون اتصال بالإنترنت.</p>
+        <article class="privacy-section">
+          <div class="privacy-num">03</div>
+          <div>
+            <h2 class="swash">المزامنة السحابية الاختيارية</h2>
+            <p>عند اختيارك تسجيل الدخول بحساب Google، تُرفع نسختك الاحتياطية الخاصة إلى مجلد التطبيق المخفي في Google Drive (<code>appDataFolder</code>) فقط عبر اتصال مشفّر (HTTPS/TLS)، ولا يمكن لأي تطبيق آخر الاطلاع عليها. كما تتوفر مزامنة اختيارية مع Google Calendar عند تفعيلها من الإعدادات.</p>
+          </div>
+        </article>
 
-      <h2>5. الأمان والخصوصية</h2>
-      <p>يوفّر التطبيق قفلاً محلياً برمز PIN أو البصمة، ولا يجمع أي معرّفات إعلانية (<code>AD_ID</code>).</p>
+        <article class="privacy-section">
+          <div class="privacy-num">04</div>
+          <div>
+            <h2 class="swash">مشاركة المشاريع والقوالب (.ribat وQR)</h2>
+            <p>عند تصدير مشروع أو مشاركته عبر ملف <code>.ribat</code> أو رمز QR أو رمز سحابي قصير، تُصدَّر المهام والعناوين والملاحظات المختارة فقط دون إرسال أي سجل إنجاز شخصي أو تأملات خاصة. قوالب المجتمع الاختيارية تخضع للإشراف والمراجعة.</p>
+          </div>
+        </article>
 
-      <h2>6. التواصل والاقتراحات</h2>
-      <p>لأي استفسار أو ملاحظة، تواصل معنا عبر صفحة <a href="https://mostafayasser.online/feedback/" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700;">الشكاوى والمقترحات ↗</a>.</p>
-    </article>
+        <article class="privacy-section">
+          <div class="privacy-num">05</div>
+          <div>
+            <h2 class="swash">المساعد الذكي الاختياري (RibatAI)</h2>
+            <p>عند تفعيل النموذج المحلي على جهازك (نماذج GGUF)، تعمل جميع المحادثات محلياً بالكامل دون إرسال أي بيانات إلى خوادم خارجية. وعند اختيارك استخدام المزوّد السحابي (Groq) بمفتاح API الخاص بك، يُحفظ المفتاح مشفّراً محلياً في مخزن النظام الآمن.</p>
+          </div>
+        </article>
+
+        <article class="privacy-section">
+          <div class="privacy-num">06</div>
+          <div>
+            <h2 class="swash">الأذونات والأمان وحذف البيانات</h2>
+            <p>يوفّر التطبيق قفلاً محلياً برمز PIN (مشفّر بخوارزمية PBKDF2-HMAC-SHA256) أو بالبصمة. يُستخدم إذن الخدمة الأمامية (<code>FOREGROUND_SERVICE_SPECIAL_USE</code>) فقط لإبقاء مؤقت التركيز يعمل عند إغلاق الشاشة. لا يجمع التطبيق أي تحليلات تتبّع أو معرّفات إعلانية (<code>AD_ID</code> محذوف صراحةً)، ويمكنك حذف بياناتك وحسابك في أي وقت من داخل التطبيق أو عبر التواصل معنا.</p>
+          </div>
+        </article>
+
+        <article class="privacy-contact">
+          <div>
+            <h2 class="swash">هل لديك سؤال أو طلب حذف بيانات؟</h2>
+            <p>يسعدنا تواصلك معنا مباشرةً وسنرد عليك في أقرب وقت.</p>
+          </div>
+          <div class="cta-row" style="margin:0;">
+            <a class="btn btn-primary" href="mailto:moustafa0yasser123@gmail.com">راسلنا عبر البريد ↗</a>
+            <a class="btn btn-ghost" href="https://mostafayasser.online/feedback/" target="_blank" rel="noopener noreferrer">الشكاوى والمقترحات</a>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div>© 2026 تطبيق الرباط — الصلاة محور يومك.</div>
+      <div class="footer-brand">
+        <img src="assets/icon-512.png" alt="الرباط" />
+        <span>الرباط — الصلاة محور يومك</span>
+      </div>
       <div class="footer-links">
         <a href="index.html">الرئيسية</a>
+        <a href="index.html#support">الدعم</a>
         <a href="https://mostafayasser.online/feedback/" target="_blank" rel="noopener noreferrer">الشكاوى والمقترحات</a>
       </div>
     </div>
@@ -75,17 +152,23 @@
 
   <script>
     (function () {
+      var html = document.documentElement;
       var btn = document.getElementById("theme-btn");
       function setTheme(t) {
-        document.documentElement.setAttribute("data-theme", t);
+        html.setAttribute("data-theme", t);
         btn.textContent = t === "dark" ? "☀️" : "🌙";
         try { localStorage.setItem("ribat_theme", t); } catch (_) {}
       }
-      var saved = null;
-      try { saved = localStorage.getItem("ribat_theme"); } catch (_) {}
-      setTheme(saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+      var savedTheme = null;
+      var savedPhase = null;
+      try {
+        savedTheme = localStorage.getItem("ribat_theme");
+        savedPhase = localStorage.getItem("ribat_phase");
+      } catch (_) {}
+      if (savedPhase) html.setAttribute("data-phase", savedPhase);
+      setTheme(savedTheme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
       btn.addEventListener("click", function () {
-        setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        setTheme(html.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
     })();
   </script>
