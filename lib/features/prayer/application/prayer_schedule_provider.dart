@@ -6,6 +6,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/core/providers/repository_providers.dart';
 import 'package:al_ribat/features/activities/domain/activity_repository.dart';
+import 'package:al_ribat/features/prayer/data/prayer_check_in_store.dart';
 import 'package:al_ribat/features/prayer/data/prayer_repository_impl.dart';
 import 'package:al_ribat/features/prayer/domain/location_prayer_defaults.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
@@ -20,6 +21,11 @@ Future<void> _syncNotificationsAfterSchedule(
   AppSettings settings,
 ) async {
   try {
+    await PrayerCheckInStore.mergeBackgroundPending();
+  } catch (e, st) {
+    reportError('PrayerCheckInStore.merge', e, st);
+  }
+  try {
     await notifier.schedulePrayerNotifications(
       schedule.today,
       settings,
@@ -31,6 +37,20 @@ Future<void> _syncNotificationsAfterSchedule(
   try {
     final activities = await activityRepo.loadAll();
     await notifier.scheduleActivityNotifications(activities, settings);
+    final now = DateTime.now();
+    final todayKey = PrayerCheckInStore.dateKey(now);
+    final pendingCount = activities
+        .where((a) => !a.isDoneOn(todayKey) && !a.isSkippedOn(todayKey))
+        .length;
+    final doneCount = activities.where((a) => a.isDoneOn(todayKey)).length;
+    await notifier.scheduleDailySummaries(
+      todayPrayers: schedule.today,
+      settings: settings,
+      pendingTasksCount: pendingCount,
+      completedTasksToday: doneCount,
+      focusMinutesToday: 0,
+      tomorrowFajr: schedule.tomorrowFajr,
+    );
   } catch (e, st) {
     reportError('scheduleActivityNotifications', e, st);
   }

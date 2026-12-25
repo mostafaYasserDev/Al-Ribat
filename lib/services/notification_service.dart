@@ -1,24 +1,76 @@
+import 'dart:async';
 import 'dart:io';
 
-import 'package:al_ribat/core/errors/error_reporter.dart';
-import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:timezone/timezone.dart' as tz;
 
-import '../core/constants/prayer_phase.dart';
+import 'package:al_ribat/core/errors/error_reporter.dart';
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
-import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/features/prayer/data/prayer_check_in_store.dart';
+import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
-import 'motivation_quotes.dart';
+import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/features/settings/domain/notification_preferences.dart';
+import 'notification_sound_platform.dart';
+
+/// Top-level background entry point for Android/iOS notification action taps
+/// when `showsUserInterface` is `false`.
+@pragma('vm:entry-point')
+Future<void> ribatNotificationBackgroundCallback(
+  NotificationResponse response,
+) async {
+  final actionId = response.actionId;
+  final payload = response.payload ?? '';
+  if (actionId == NotificationActions.prayerDone &&
+      payload.startsWith('prayer|')) {
+    final parts = payload.split('|');
+    if (parts.length >= 4) {
+      final phaseName = parts[1];
+      final dayKey = parts[2];
+      final followUpId = int.tryParse(parts[3]);
+      await PrayerCheckInStore.recordBackgroundCheckIn(phaseName, dayKey);
+      if (followUpId != null) {
+        final plugin = FlutterLocalNotificationsPlugin();
+        await plugin.cancel(followUpId);
+      }
+    }
+  }
+}
+
+/// Stable action identifiers attached to interactive notification buttons.
+abstract final class NotificationActions {
+  static const prayerDone = 'prayer_done';
+  static const prayerSnooze15 = 'prayer_snooze_15';
+  static const taskDone = 'task_done';
+  static const taskSnooze30 = 'task_snooze_30';
+  static const focusStartBreak = 'focus_start_break';
+  static const focusOpenReflection = 'focus_open_reflection';
+  static const summaryOpenHome = 'summary_open_home';
+  static const summaryOpenReflection = 'summary_open_reflection';
+}
+
+/// Emitted when a user taps a notification or action button in the foreground.
+class NotificationTapEvent {
+  const NotificationTapEvent({this.actionId, this.payload});
+  final String? actionId;
+  final String? payload;
+}
 
 class NotificationService {
-  static const _activityChannelId = 'activity_reminders_v2';
-  static const _prayerChannelId = 'prayer_reminders_v2';
-  static const _phaseChannelId = 'phase_prompts_v2';
-  static const _focusChannelId = 'focus_complete_v2';
-  static const _focusCompleteNotificationId = 971002;
+  static const int focusCompleteNotificationId = 971002;
+  static const int morningSummaryNotificationId = 972001;
+  static const int eveningSummaryNotificationId = 972002;
+  static const int testNotificationId = 972099;
+  static const int _proactiveAiNotificationId = 99001;
+  static const int _modelDownloadNotificationId = 99002;
+  static const String _modelDownloadChannelId = 'ai_model_download_v1';
+
+  /// Global broadcast stream for notification action taps handled in the UI.
+  static final StreamController<NotificationTapEvent> actionStreamController =
+      StreamController<NotificationTapEvent>.broadcast();
 
   NotificationService() {
     _ready = _initializeNotifications(this);
@@ -28,33 +80,98 @@ class NotificationService {
       FlutterLocalNotificationsPlugin();
   late final Future<void> _ready;
   Future<void> _activityScheduleQueue = Future<void>.value();
+  AppSettings? _lastSettings;
+  List<PrayerTime> _lastPrayerWindowRefs = const [];
 
-  /// التنبيهات مدعومة على المنصّات المحمولة فقط؛ معاينة سطح المكتب تتجاهلها
-  /// بهدوء حتى تبقى الشاشات قابلة للعرض والتجربة.
+  /// Desktop previews silently skip OS notification scheduling.
   static bool get _notificationsSupported =>
       Platform.isAndroid || Platform.isIOS || Platform.isMacOS;
 
   Future<void> ensureNotificationPermission() =>
       _ensureNotificationPermission(this);
 
+  Future<void> cancelFollowUpForPrayer(int slotIndex) async {
+    if (!_notificationsSupported) return;
+    await _ready;
+    await _plugin.cancel(100 + slotIndex);
+  }
+
+  /// Syncs dynamic sound-based Android notification channels for all categories.
+  Future<void> syncChannels(AppSettings settings) async {
+    _lastSettings = settings;
+    if (!_notificationsSupported || !Platform.isAndroid) return;
+    await _ready;
+    final l10n = ActiveL10n.current;
+
+    await NotificationSoundPlatform.ensureSoundChannel(
+      channelId: buildNotificationChannelId(
+        NotificationCategory.prayer,
+        settings.prayerSound,
+        customVersion: settings.customPrayerSound?.channelVersion ?? 1,
+      ),
+      channelName: l10n.notifPrePrayerChannel,
+      option: settings.prayerSound,
+      customUri: settings.customPrayerSound?.uri,
+      importance: 4, // HIGH
+    );
+    await NotificationSoundPlatform.ensureSoundChannel(
+      channelId: buildNotificationChannelId(
+        NotificationCategory.focus,
+        settings.focusSound,
+        customVersion: settings.customFocusSound?.channelVersion ?? 1,
+      ),
+      channelName: l10n.notifFocusEndedChannel,
+      option: settings.focusSound,
+      customUri: settings.customFocusSound?.uri,
+      importance: 4, // HIGH
+    );
+    await NotificationSoundPlatform.ensureSoundChannel(
+      channelId: buildNotificationChannelId(
+        NotificationCategory.task,
+        settings.taskSound,
+        customVersion: settings.customTaskSound?.channelVersion ?? 1,
+      ),
+      channelName: l10n.notifActsChannel,
+      option: settings.taskSound,
+      customUri: settings.customTaskSound?.uri,
+      importance: 3, // DEFAULT/HIGH without jarring max popup
+    );
+    await NotificationSoundPlatform.ensureSoundChannel(
+      channelId: buildNotificationChannelId(
+        NotificationCategory.summary,
+        NotificationSoundOption.breeze,
+      ),
+      channelName: l10n.notifSummaryChannelName,
+      option: NotificationSoundOption.breeze,
+      importance: 3,
+    );
+  }
+
   Future<void> schedulePrayerNotifications(
     List<PrayerTime> prayers,
     AppSettings settings, {
     PrayerTime? tomorrowFajr,
     List<PrayerTime>? additionalPrayers,
-  }) =>
-      _schedulePrayerNotifications(
-        this,
-        prayers,
-        settings,
-        tomorrowFajr: tomorrowFajr,
-        additionalPrayers: additionalPrayers,
-      );
+  }) {
+    _lastSettings = settings;
+    _lastPrayerWindowRefs = [
+      ...prayers,
+      if (tomorrowFajr != null) tomorrowFajr,
+    ];
+    return _schedulePrayerNotifications(
+      this,
+      prayers,
+      settings,
+      tomorrowFajr: tomorrowFajr,
+      additionalPrayers: additionalPrayers,
+    );
+  }
 
   Future<void> scheduleActivityNotifications(
     List<ActivityItem> activities,
     AppSettings settings,
   ) {
+    _lastSettings = settings;
     final next = _activityScheduleQueue.then(
       (_) => _scheduleActivityNotifications(this, activities, settings),
     );
@@ -62,19 +179,66 @@ class NotificationService {
     return next;
   }
 
+  Future<void> scheduleDailySummaries({
+    required List<PrayerTime> todayPrayers,
+    required AppSettings settings,
+    required int pendingTasksCount,
+    required int completedTasksToday,
+    required int focusMinutesToday,
+    PrayerTime? tomorrowFajr,
+  }) =>
+      _scheduleDailySummaries(
+        this,
+        todayPrayers: todayPrayers,
+        settings: settings,
+        pendingTasksCount: pendingTasksCount,
+        completedTasksToday: completedTasksToday,
+        focusMinutesToday: focusMinutesToday,
+        tomorrowFajr: tomorrowFajr,
+      );
+
   Future<void> showFocusSessionComplete({
     required String sessionTitle,
     required String body,
+    int? plannedMinutes,
   }) =>
       _showFocusSessionComplete(
         this,
         sessionTitle: sessionTitle,
         body: body,
+        plannedMinutes: plannedMinutes,
       );
 
-  static const int _proactiveAiNotificationId = 99001;
-  static const int _modelDownloadNotificationId = 99002;
-  static const String _modelDownloadChannelId = 'ai_model_download_v1';
+  /// Fires an immediate preview prayer notification so users can hear their
+  /// selected tone and try the interactive check-in buttons on the spot.
+  Future<void> sendTestPrayerNotification(AppSettings settings) async {
+    _lastSettings = settings;
+    if (!_notificationsSupported) return;
+    await _ready;
+    await syncChannels(settings);
+    final l10n = ActiveL10n.current;
+    const phase = PrayerPhase.dhuhr;
+    final localizedPhase = _localizedPrayerName(phase);
+    final channelId = buildNotificationChannelId(
+      NotificationCategory.prayer,
+      settings.prayerSound,
+      customVersion: settings.customPrayerSound?.channelVersion ?? 1,
+    );
+    final todayKey = PrayerCheckInStore.dateKey(DateTime.now());
+
+    await _plugin.show(
+      testNotificationId,
+      l10n.notifPrayerEntryTitle1(localizedPhase),
+      l10n.notifPrayerEntryBody,
+      _prayerDetails(
+        channelId: channelId,
+        channelName: l10n.notifPrePrayerChannel,
+        sound: settings.prayerSound,
+        withActions: true,
+      ),
+      payload: 'prayer|${phase.name}|$todayKey|999',
+    );
+  }
 
   Future<void> showModelDownloadProgress({
     required String modelName,
@@ -161,7 +325,9 @@ class NotificationService {
           priority: Priority.defaultPriority,
         ),
         iOS: const DarwinNotificationDetails(
-            presentAlert: true, presentSound: true),
+          presentAlert: true,
+          presentSound: true,
+        ),
       ),
     );
   }
@@ -210,6 +376,96 @@ class NotificationService {
   }
 }
 
+String _localizedPrayerName(PrayerPhase phase) {
+  final l10n = ActiveL10n.current;
+  return switch (phase) {
+    PrayerPhase.fajr => l10n.prayerFajr,
+    PrayerPhase.dhuhr => l10n.prayerDhuhr,
+    PrayerPhase.asr => l10n.prayerAsr,
+    PrayerPhase.maghrib => l10n.prayerMaghrib,
+    PrayerPhase.isha => l10n.prayerIsha,
+  };
+}
+
+String _prayerEntryTitle(PrayerPhase phase, DateTime date) {
+  final l10n = ActiveL10n.current;
+  final name = _localizedPrayerName(phase);
+  final variant = dailyCopyVariantIndex(
+    date: date,
+    slotSeed: phase.index,
+    variantCount: 3,
+  );
+  return switch (variant) {
+    0 => l10n.notifPrayerEntryTitle1(name),
+    1 => l10n.notifPrayerEntryTitle2(name),
+    _ => l10n.notifPrayerEntryTitle3(name),
+  };
+}
+
+String _prayerFollowUpTitle(PrayerPhase phase, DateTime date) {
+  final l10n = ActiveL10n.current;
+  final name = _localizedPrayerName(phase);
+  final variant = dailyCopyVariantIndex(
+    date: date,
+    slotSeed: phase.index + 5,
+    variantCount: 2,
+  );
+  return variant == 0
+      ? l10n.notifPrayerCheckTitle1(name)
+      : l10n.notifPrayerCheckTitle2(name);
+}
+
+AndroidNotificationSound? _androidSoundFor(NotificationSoundOption option) {
+  final raw = option.rawResourceName;
+  if (raw == null) return null;
+  return RawResourceAndroidNotificationSound(raw);
+}
+
+NotificationDetails _prayerDetails({
+  required String channelId,
+  required String channelName,
+  required NotificationSoundOption sound,
+  required bool withActions,
+}) {
+  final l10n = ActiveL10n.current;
+  final playSound = sound != NotificationSoundOption.silent;
+  return NotificationDetails(
+    android: AndroidNotificationDetails(
+      channelId,
+      channelName,
+      importance: Importance.high,
+      priority: Priority.high,
+      playSound: playSound,
+      sound: sound == NotificationSoundOption.custom
+          ? null
+          : _androidSoundFor(sound),
+      enableVibration: true,
+      category: AndroidNotificationCategory.reminder,
+      actions: withActions
+          ? <AndroidNotificationAction>[
+              AndroidNotificationAction(
+                NotificationActions.prayerDone,
+                l10n.notifActionPrayed,
+                showsUserInterface: false,
+                cancelNotification: true,
+              ),
+              AndroidNotificationAction(
+                NotificationActions.prayerSnooze15,
+                l10n.notifActionSnooze15,
+                showsUserInterface: false,
+                cancelNotification: true,
+              ),
+            ]
+          : null,
+    ),
+    iOS: DarwinNotificationDetails(
+      presentAlert: true,
+      presentBadge: true,
+      presentSound: playSound,
+    ),
+  );
+}
+
 Future<void> _initializeNotifications(NotificationService service) async {
   if (!NotificationService._notificationsSupported) return;
   const android = AndroidInitializationSettings('@mipmap/ic_launcher');
@@ -223,42 +479,78 @@ Future<void> _initializeNotifications(NotificationService service) async {
     iOS: darwin,
     macOS: darwin,
   );
-  await service._plugin.initialize(settings);
+  await service._plugin.initialize(
+    settings,
+    onDidReceiveNotificationResponse: (response) async {
+      await _handleForegroundNotificationResponse(service, response);
+    },
+    onDidReceiveBackgroundNotificationResponse:
+        ribatNotificationBackgroundCallback,
+  );
 
   if (Platform.isAndroid) {
-    final androidPlugin = service._plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
-    if (androidPlugin != null) {
-      await androidPlugin.createNotificationChannel(
-        AndroidNotificationChannel(
-          NotificationService._activityChannelId,
-          ActiveL10n.current.notifActsChannel,
-          description: ActiveL10n.current.notifActsChannelDesc,
-          importance: Importance.max,
-          playSound: true,
-          enableVibration: true,
-        ),
-      );
-      await androidPlugin.createNotificationChannel(
-        AndroidNotificationChannel(
-          NotificationService._prayerChannelId,
-          ActiveL10n.current.notifPrePrayerChannel,
-          description: ActiveL10n.current.notifPrePrayerChannelDesc,
-          importance: Importance.high,
-          playSound: true,
-          enableVibration: true,
-        ),
-      );
-      await androidPlugin.createNotificationChannel(
-        AndroidNotificationChannel(
-          NotificationService._phaseChannelId,
-          ActiveL10n.current.notifPostPrayerChannel,
-          description: ActiveL10n.current.notifPostPrayerChannelDesc,
-          importance: Importance.defaultImportance,
-        ),
-      );
+    const defaults = AppSettings.defaults;
+    await service.syncChannels(defaults);
+  }
+}
+
+Future<void> _handleForegroundNotificationResponse(
+  NotificationService service,
+  NotificationResponse response,
+) async {
+  final actionId = response.actionId;
+  final payload = response.payload ?? '';
+
+  if (actionId == NotificationActions.prayerDone &&
+      payload.startsWith('prayer|')) {
+    final parts = payload.split('|');
+    if (parts.length >= 4) {
+      final phase = PrayerPhase.fromName(parts[1]);
+      final day = DateTime.tryParse(parts[2]) ?? DateTime.now();
+      final followUpId = int.tryParse(parts[3]);
+      if (phase != null) {
+        await PrayerCheckInStore.markPrayed(phase, day);
+      }
+      if (followUpId != null) {
+        await service._plugin.cancel(followUpId);
+      }
+    }
+  } else if (actionId == NotificationActions.prayerSnooze15 &&
+      payload.startsWith('prayer|')) {
+    final parts = payload.split('|');
+    if (parts.length >= 4) {
+      final phase = PrayerPhase.fromName(parts[1]);
+      if (phase != null) {
+        final settings = service._lastSettings ?? AppSettings.defaults;
+        final channelId = buildNotificationChannelId(
+          NotificationCategory.prayer,
+          settings.prayerSound,
+          customVersion: settings.customPrayerSound?.channelVersion ?? 1,
+        );
+        final when = tz.TZDateTime.now(tz.local).add(
+          const Duration(minutes: 15),
+        );
+        await _zonedScheduleWithFallback(
+          service: service,
+          id: 970 + phase.index,
+          title: _prayerFollowUpTitle(phase, when),
+          body: ActiveL10n.current.notifPrayerCheckBody,
+          when: when,
+          details: _prayerDetails(
+            channelId: channelId,
+            channelName: ActiveL10n.current.notifPrePrayerChannel,
+            sound: settings.prayerSound,
+            withActions: true,
+          ),
+          payload: payload,
+        );
+      }
     }
   }
+
+  NotificationService.actionStreamController.add(
+    NotificationTapEvent(actionId: actionId, payload: payload),
+  );
 }
 
 Future<AndroidScheduleMode> _resolveAndroidScheduleMode(
@@ -323,7 +615,13 @@ tz.TZDateTime _nextDartWeekdayOccurrence(
     }
   }
   return tz.TZDateTime(
-      tz.local, now.year, now.month, now.day + 1, hour, minute);
+    tz.local,
+    now.year,
+    now.month,
+    now.day + 1,
+    hour,
+    minute,
+  );
 }
 
 Future<void> _zonedScheduleWithFallback({
@@ -334,6 +632,7 @@ Future<void> _zonedScheduleWithFallback({
   required tz.TZDateTime when,
   required NotificationDetails details,
   DateTimeComponents? matchDateTimeComponents,
+  String? payload,
 }) async {
   final primary = await _resolveAndroidScheduleMode(service);
   final modes = <AndroidScheduleMode>[
@@ -350,6 +649,7 @@ Future<void> _zonedScheduleWithFallback({
         body,
         when,
         details,
+        payload: payload,
         androidScheduleMode: mode,
         uiLocalNotificationDateInterpretation:
             UILocalNotificationDateInterpretation.absoluteTime,
@@ -364,6 +664,25 @@ Future<void> _zonedScheduleWithFallback({
   throw lastError ?? StateError('zonedSchedule failed for id=$id');
 }
 
+DateTime _shiftOutOfPrayerWindow(
+  DateTime candidate,
+  List<PrayerTime> prayers,
+  AppSettings settings,
+) {
+  if (!settings.muteTasksDuringPrayerWindow || prayers.isEmpty) {
+    return candidate;
+  }
+  final windowMin = settings.prayerSlotDurationMinutes.clamp(10, 45);
+  for (final p in prayers) {
+    final start = p.time;
+    final end = p.time.add(Duration(minutes: windowMin));
+    if (!candidate.isBefore(start) && candidate.isBefore(end)) {
+      return end.add(const Duration(minutes: 2));
+    }
+  }
+  return candidate;
+}
+
 Future<void> _schedulePrayerNotifications(
   NotificationService service,
   List<PrayerTime> prayers,
@@ -374,15 +693,13 @@ Future<void> _schedulePrayerNotifications(
   if (!NotificationService._notificationsSupported) return;
   await service._ready;
   if (!settings.notificationsEnabled) {
-    await _cancelPendingWhere(service, (id) => id >= 1 && id < 200);
+    await _cancelPendingWhere(service, (id) => id >= 1 && id < 400);
     return;
   }
   await _ensureNotificationPermission(service);
+  await service.syncChannels(settings);
 
-  await _cancelPendingWhere(
-    service,
-    (id) => id >= 1 && id < 200,
-  );
+  await _cancelPendingWhere(service, (id) => id >= 1 && id < 400);
 
   final combinedPrayers = <PrayerTime>[
     ...prayers,
@@ -390,7 +707,6 @@ Future<void> _schedulePrayerNotifications(
     ...?additionalPrayers,
   ];
 
-  // Deduplicate by identical phase and day
   final seen = <String>{};
   final uniquePrayers = <PrayerTime>[];
   for (final p in combinedPrayers) {
@@ -400,96 +716,282 @@ Future<void> _schedulePrayerNotifications(
     }
   }
 
+  final channelId = buildNotificationChannelId(
+    NotificationCategory.prayer,
+    settings.prayerSound,
+    customVersion: settings.customPrayerSound?.channelVersion ?? 1,
+  );
+  final l10n = ActiveL10n.current;
+  final now = DateTime.now();
+
   for (var i = 0; i < uniquePrayers.length && i < 99; i++) {
     final p = uniquePrayers[i];
-    final scheduled = p.time.subtract(
+    final dayKey = PrayerCheckInStore.dateKey(p.time);
+    final followUpId = 100 + i;
+    final payload = 'prayer|${p.phase.name}|$dayKey|$followUpId';
+    final alreadyPrayed = PrayerCheckInStore.isPrayedOn(p.timePhase, p.time);
+
+    final preTime = p.time.subtract(
       Duration(minutes: settings.focusLeadMinutes),
     );
-    final afterPrayerPrompt = p.time.add(
+    final afterTime = p.time.add(
       Duration(minutes: settings.prayerSlotDurationMinutes),
     );
-    if (scheduled.isBefore(DateTime.now()) &&
-        afterPrayerPrompt.isBefore(DateTime.now())) {
-      continue;
+
+    // 1. Pre-prayer preparation reminder (IDs 1..99)
+    if (settings.focusModeEnabled && preTime.isAfter(now)) {
+      try {
+        await _zonedScheduleWithFallback(
+          service: service,
+          id: i + 1,
+          title: l10n.notifPrePrayerTitle(_localizedPrayerName(p.phase)),
+          body: l10n.notifPrePrayerQuietBody,
+          when: tz.TZDateTime.from(preTime, tz.local),
+          details: _prayerDetails(
+            channelId: channelId,
+            channelName: l10n.notifPrePrayerChannel,
+            sound: settings.prayerSound,
+            withActions: false,
+          ),
+          payload: payload,
+        );
+      } catch (e, st) {
+        reportError('NotificationService.prePrayer', e, st);
+      }
     }
 
-    if (settings.focusModeEnabled) {
-      await _schedulePrayerLead(service, p, i, settings, scheduled);
+    // 2. Actual prayer entry alert with [صليت ✓] / [بعد 15 د] (IDs 300..399)
+    if (settings.prayerEntryNotifEnabled && p.time.isAfter(now)) {
+      try {
+        await _zonedScheduleWithFallback(
+          service: service,
+          id: 300 + i,
+          title: _prayerEntryTitle(p.phase, p.time),
+          body: l10n.notifPrayerEntryBody,
+          when: tz.TZDateTime.from(p.time, tz.local),
+          details: _prayerDetails(
+            channelId: channelId,
+            channelName: l10n.notifPrePrayerChannel,
+            sound: settings.prayerSound,
+            withActions: true,
+          ),
+          payload: payload,
+        );
+      } catch (e, st) {
+        reportError('NotificationService.prayerEntry', e, st);
+      }
     }
-    if (settings.phasePromptsEnabled) {
-      await _schedulePhasePrompt(service, p, i, afterPrayerPrompt);
+
+    // 3. Single gentle "Did you pray?" follow-up (IDs 100..199)
+    // Auto-skipped if already marked prayed, and cancelled immediately when tapped.
+    if (settings.phasePromptsEnabled &&
+        !alreadyPrayed &&
+        afterTime.isAfter(now)) {
+      try {
+        await _zonedScheduleWithFallback(
+          service: service,
+          id: followUpId,
+          title: _prayerFollowUpTitle(p.phase, p.time),
+          body: l10n.notifPrayerCheckBody,
+          when: tz.TZDateTime.from(afterTime, tz.local),
+          details: _prayerDetails(
+            channelId: channelId,
+            channelName: l10n.notifPostPrayerChannel,
+            sound: settings.prayerSound,
+            withActions: true,
+          ),
+          payload: payload,
+        );
+      } catch (e, st) {
+        reportError('NotificationService.prayerFollowUp', e, st);
+      }
     }
   }
 }
 
-Future<void> _schedulePrayerLead(
-  NotificationService service,
-  PrayerTime p,
-  int i,
-  AppSettings settings,
-  DateTime scheduled,
-) async {
-  if (!scheduled.isAfter(DateTime.now())) return;
-  try {
-    await _zonedScheduleWithFallback(
-      service: service,
-      id: i + 1,
-      title: ActiveL10n.current.notifPrePrayerTitle(p.phase.arabicName),
-      body: settings.focusModeEnabled
-          ? ActiveL10n.current.notifPrePrayerQuietBody
-          : ActiveL10n.current.notifPrePrayerReadyBody,
-      when: tz.TZDateTime.from(scheduled, tz.local),
-      details: NotificationDetails(
-        android: AndroidNotificationDetails(
-          NotificationService._prayerChannelId,
-          ActiveL10n.current.notifPrePrayerChannel,
-          importance: Importance.high,
-          priority: Priority.high,
-          playSound: true,
-          enableVibration: true,
-        ),
-        iOS: const DarwinNotificationDetails(
-          presentAlert: true,
-          presentBadge: true,
-          presentSound: true,
-        ),
-      ),
-    );
-  } catch (e, st) {
-    reportError('NotificationService', e, st);
-  }
+extension on PrayerTime {
+  PrayerPhase get timePhase => phase;
 }
 
-Future<void> _schedulePhasePrompt(
-  NotificationService service,
-  PrayerTime p,
-  int i,
-  DateTime afterPrayerPrompt,
-) async {
-  if (!afterPrayerPrompt.isAfter(DateTime.now())) return;
-  try {
-    await _zonedScheduleWithFallback(
-      service: service,
-      id: 100 + i,
-      title: ActiveL10n.current.notifPostPrayerTitle(p.phase.arabicName),
-      body: ActiveL10n.current.notifPostPrayerBody,
-      when: tz.TZDateTime.from(afterPrayerPrompt, tz.local),
-      details: NotificationDetails(
-        android: AndroidNotificationDetails(
-          NotificationService._phaseChannelId,
-          ActiveL10n.current.notifPostPrayerChannel,
-          importance: Importance.defaultImportance,
-          priority: Priority.defaultPriority,
+Future<void> _scheduleDailySummaries(
+  NotificationService service, {
+  required List<PrayerTime> todayPrayers,
+  required AppSettings settings,
+  required int pendingTasksCount,
+  required int completedTasksToday,
+  required int focusMinutesToday,
+  PrayerTime? tomorrowFajr,
+}) async {
+  if (!NotificationService._notificationsSupported) return;
+  await service._ready;
+  await service._plugin
+      .cancel(NotificationService.morningSummaryNotificationId);
+  await service._plugin
+      .cancel(NotificationService.eveningSummaryNotificationId);
+  if (!settings.notificationsEnabled) return;
+
+  final l10n = ActiveL10n.current;
+  final now = DateTime.now();
+  final summaryChannelId = buildNotificationChannelId(
+    NotificationCategory.summary,
+    NotificationSoundOption.breeze,
+  );
+  final detailsMorning = NotificationDetails(
+    android: AndroidNotificationDetails(
+      summaryChannelId,
+      l10n.notifSummaryChannelName,
+      importance: Importance.defaultImportance,
+      priority: Priority.defaultPriority,
+      sound: const RawResourceAndroidNotificationSound('ribat_breeze'),
+      actions: <AndroidNotificationAction>[
+        AndroidNotificationAction(
+          NotificationActions.summaryOpenHome,
+          l10n.notifActionStartDay,
+          showsUserInterface: true,
+          cancelNotification: true,
         ),
-        iOS: const DarwinNotificationDetails(
-          presentAlert: true,
-          presentBadge: true,
-          presentSound: false,
+      ],
+    ),
+    iOS: const DarwinNotificationDetails(
+      presentAlert: true,
+      presentBadge: false,
+      presentSound: true,
+    ),
+  );
+  final detailsEvening = NotificationDetails(
+    android: AndroidNotificationDetails(
+      summaryChannelId,
+      l10n.notifSummaryChannelName,
+      importance: Importance.defaultImportance,
+      priority: Priority.defaultPriority,
+      sound: const RawResourceAndroidNotificationSound('ribat_breeze'),
+      actions: <AndroidNotificationAction>[
+        AndroidNotificationAction(
+          NotificationActions.summaryOpenReflection,
+          l10n.notifActionWriteReflection,
+          showsUserInterface: true,
+          cancelNotification: true,
         ),
-      ),
-    );
-  } catch (e, st) {
-    reportError('NotificationService', e, st);
+      ],
+    ),
+    iOS: const DarwinNotificationDetails(
+      presentAlert: true,
+      presentBadge: false,
+      presentSound: true,
+    ),
+  );
+
+  // Morning Briefing
+  if (settings.morningSummaryEnabled) {
+    DateTime? morningWhen;
+    if (settings.morningSummaryMode == SummaryTimingMode.afterPrayer) {
+      final fajr =
+          todayPrayers.where((p) => p.phase == PrayerPhase.fajr).firstOrNull;
+      final candidate = fajr?.time.add(
+        Duration(minutes: settings.morningSummaryOffsetMinutes),
+      );
+      if (candidate != null && candidate.isAfter(now)) {
+        morningWhen = candidate;
+      } else if (tomorrowFajr != null) {
+        morningWhen = tomorrowFajr.time.add(
+          Duration(minutes: settings.morningSummaryOffsetMinutes),
+        );
+      }
+    } else {
+      var candidate = DateTime(
+        now.year,
+        now.month,
+        now.day,
+        settings.morningSummaryHour,
+        settings.morningSummaryMinute,
+      );
+      if (!candidate.isAfter(now)) {
+        candidate = DateTime(
+          now.year,
+          now.month,
+          now.day + 1,
+          settings.morningSummaryHour,
+          settings.morningSummaryMinute,
+        );
+      }
+      morningWhen = candidate;
+    }
+
+    if (morningWhen != null && morningWhen.isAfter(now)) {
+      final nextPrayer =
+          todayPrayers.where((p) => p.time.isAfter(morningWhen!)).firstOrNull ??
+              tomorrowFajr;
+      final nextLabel = nextPrayer != null
+          ? '${_localizedPrayerName(nextPrayer.phase)} (${DateFormat.jm().format(nextPrayer.time)})'
+          : l10n.prayerFajr;
+      try {
+        await _zonedScheduleWithFallback(
+          service: service,
+          id: NotificationService.morningSummaryNotificationId,
+          title: l10n.notifMorningTitle,
+          body: l10n.notifMorningBody(pendingTasksCount, nextLabel),
+          when: tz.TZDateTime.from(morningWhen, tz.local),
+          details: detailsMorning,
+          payload: 'summary|morning',
+        );
+      } catch (e, st) {
+        reportError('NotificationService.morningSummary', e, st);
+      }
+    }
+  }
+
+  // Evening Review
+  if (settings.eveningSummaryEnabled) {
+    DateTime? eveningWhen;
+    if (settings.eveningSummaryMode == SummaryTimingMode.afterPrayer) {
+      final isha =
+          todayPrayers.where((p) => p.phase == PrayerPhase.isha).firstOrNull;
+      final candidate = isha?.time.add(
+        Duration(minutes: settings.eveningSummaryOffsetMinutes),
+      );
+      if (candidate != null && candidate.isAfter(now)) {
+        eveningWhen = candidate;
+      }
+    } else {
+      var candidate = DateTime(
+        now.year,
+        now.month,
+        now.day,
+        settings.eveningSummaryHour,
+        settings.eveningSummaryMinute,
+      );
+      if (!candidate.isAfter(now)) {
+        candidate = DateTime(
+          now.year,
+          now.month,
+          now.day + 1,
+          settings.eveningSummaryHour,
+          settings.eveningSummaryMinute,
+        );
+      }
+      eveningWhen = candidate;
+    }
+
+    if (eveningWhen != null && eveningWhen.isAfter(now)) {
+      final prayedCount = PrayerCheckInStore.prayedCountOn(now);
+      try {
+        await _zonedScheduleWithFallback(
+          service: service,
+          id: NotificationService.eveningSummaryNotificationId,
+          title: l10n.notifEveningTitle,
+          body: l10n.notifEveningBody(
+            prayedCount,
+            completedTasksToday,
+            focusMinutesToday,
+          ),
+          when: tz.TZDateTime.from(eveningWhen, tz.local),
+          details: detailsEvening,
+          payload: 'summary|evening',
+        );
+      } catch (e, st) {
+        reportError('NotificationService.eveningSummary', e, st);
+      }
+    }
   }
 }
 
@@ -502,13 +1004,20 @@ Future<void> _scheduleActivityNotifications(
   await service._ready;
   await _cancelPendingWhere(service, (id) => id >= 2000 && id < 9900);
 
-  if (!settings.notificationsEnabled) {
+  if (!settings.notificationsEnabled || !settings.taskRemindersEnabled) {
     return;
   }
   await _ensureNotificationPermission(service);
 
   var nid = 2000;
   final todayStr = DateFormat('yyyy-MM-dd').format(DateTime.now());
+  final l10n = ActiveL10n.current;
+  final taskChannelId = buildNotificationChannelId(
+    NotificationCategory.task,
+    settings.taskSound,
+    customVersion: settings.customTaskSound?.channelVersion ?? 1,
+  );
+  final playSound = settings.taskSound != NotificationSoundOption.silent;
 
   for (final act in activities) {
     if (!act.notificationsEnabled ||
@@ -517,23 +1026,43 @@ Future<void> _scheduleActivityNotifications(
       continue;
     }
 
-    final quote = MotivationQuotes.pickFor(act.id);
-    final bodyText =
-        '${act.description?.trim().isNotEmpty == true ? '${act.description} — ' : ''}$quote';
+    // Concise, practical micro-copy (no repetitive motivational quote spam).
+    final desc = act.description?.trim();
+    final proj = act.projectName?.trim();
+    final bodyText = (desc != null && desc.isNotEmpty)
+        ? desc
+        : (proj != null && proj.isNotEmpty ? proj : l10n.notifTaskBodyDefault);
 
     final activityDetails = NotificationDetails(
       android: AndroidNotificationDetails(
-        NotificationService._activityChannelId,
-        ActiveL10n.current.notifActsChannel,
-        importance: Importance.max,
-        priority: Priority.high,
-        playSound: true,
+        taskChannelId,
+        l10n.notifActsChannel,
+        importance: Importance.high,
+        priority: Priority.defaultPriority,
+        playSound: playSound,
+        sound: settings.taskSound == NotificationSoundOption.custom
+            ? null
+            : _androidSoundFor(settings.taskSound),
         enableVibration: true,
+        actions: <AndroidNotificationAction>[
+          AndroidNotificationAction(
+            NotificationActions.taskDone,
+            l10n.notifActionDone,
+            showsUserInterface: true,
+            cancelNotification: true,
+          ),
+          AndroidNotificationAction(
+            NotificationActions.taskSnooze30,
+            l10n.notifActionSnooze30,
+            showsUserInterface: false,
+            cancelNotification: true,
+          ),
+        ],
       ),
-      iOS: const DarwinNotificationDetails(
+      iOS: DarwinNotificationDetails(
         presentAlert: true,
         presentBadge: true,
-        presentSound: true,
+        presentSound: playSound,
       ),
     );
 
@@ -556,6 +1085,7 @@ Future<void> _scheduleActivityNotifications(
         bodyText,
         activityDetails,
         todayStr,
+        settings,
       );
     } else if (act.repetition == ActivityRepetition.daily) {
       nid = await _scheduleDailyActivity(
@@ -565,6 +1095,7 @@ Future<void> _scheduleActivityNotifications(
         bodyText,
         activityDetails,
         todayStr,
+        settings,
       );
     } else if (act.repetition == ActivityRepetition.once) {
       nid = await _scheduleOnceActivity(
@@ -574,6 +1105,7 @@ Future<void> _scheduleActivityNotifications(
         bodyText,
         activityDetails,
         todayStr,
+        settings,
       );
     } else if (act.repetition == ActivityRepetition.open) {
       if (act.historyDates.isEmpty) {
@@ -584,6 +1116,7 @@ Future<void> _scheduleActivityNotifications(
           bodyText,
           activityDetails,
           todayStr,
+          settings,
         );
       }
     } else {
@@ -594,6 +1127,7 @@ Future<void> _scheduleActivityNotifications(
         bodyText,
         activityDetails,
         todayStr,
+        settings,
       );
     }
   }
@@ -606,6 +1140,7 @@ Future<int> _scheduleWeeklyActivity(
   String bodyText,
   NotificationDetails activityDetails,
   String todayStr,
+  AppSettings settings,
 ) async {
   final now = tz.TZDateTime.now(tz.local);
   for (final wd in act.repeatDays) {
@@ -627,15 +1162,21 @@ Future<int> _scheduleWeeklyActivity(
         act.reminderMinute!,
       );
     }
+    final shifted = _shiftOutOfPrayerWindow(
+      when,
+      service._lastPrayerWindowRefs,
+      settings,
+    );
     try {
       await _zonedScheduleWithFallback(
         service: service,
         id: nid,
-        title: ActiveL10n.current.notifActivityDueTitle(act.title),
+        title: act.title,
         body: bodyText,
-        when: when,
+        when: tz.TZDateTime.from(shifted, tz.local),
         details: activityDetails,
         matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime,
+        payload: 'task|${act.id}',
       );
     } catch (e, st) {
       reportError('NotificationService', e, st);
@@ -652,6 +1193,7 @@ Future<int> _scheduleDailyActivity(
   String bodyText,
   NotificationDetails activityDetails,
   String todayStr,
+  AppSettings settings,
 ) async {
   final now = tz.TZDateTime.now(tz.local);
   var when = tz.TZDateTime(
@@ -674,15 +1216,21 @@ Future<int> _scheduleDailyActivity(
       act.reminderMinute!,
     );
   }
+  final shifted = _shiftOutOfPrayerWindow(
+    when,
+    service._lastPrayerWindowRefs,
+    settings,
+  );
   try {
     await _zonedScheduleWithFallback(
       service: service,
       id: nid,
-      title: ActiveL10n.current.notifActivityDueTitle(act.title),
+      title: act.title,
       body: bodyText,
-      when: when,
+      when: tz.TZDateTime.from(shifted, tz.local),
       details: activityDetails,
       matchDateTimeComponents: DateTimeComponents.time,
+      payload: 'task|${act.id}',
     );
   } catch (e, st) {
     reportError('NotificationService', e, st);
@@ -697,6 +1245,7 @@ Future<int> _scheduleOnceActivity(
   String bodyText,
   NotificationDetails activityDetails,
   String todayStr,
+  AppSettings settings,
 ) async {
   final effectiveTarget =
       act.targetDate ?? DateFormat('yyyy-MM-dd').format(act.createdAt);
@@ -715,14 +1264,20 @@ Future<int> _scheduleOnceActivity(
     act.reminderMinute!,
   );
   if (when.isAfter(now)) {
+    final shifted = _shiftOutOfPrayerWindow(
+      when,
+      service._lastPrayerWindowRefs,
+      settings,
+    );
     try {
       await _zonedScheduleWithFallback(
         service: service,
         id: nid,
-        title: ActiveL10n.current.notifActivityDueTitle(act.title),
+        title: act.title,
         body: bodyText,
-        when: when,
+        when: tz.TZDateTime.from(shifted, tz.local),
         details: activityDetails,
+        payload: 'task|${act.id}',
       );
     } catch (e, st) {
       reportError('NotificationService', e, st);
@@ -774,6 +1329,7 @@ Future<int> _scheduleMonthlyActivity(
   String bodyText,
   NotificationDetails activityDetails,
   String todayStr,
+  AppSettings settings,
 ) async {
   final tzNow = tz.TZDateTime.now(tz.local);
   final doneOrSkippedToday =
@@ -797,15 +1353,21 @@ Future<int> _scheduleMonthlyActivity(
         act.reminderMinute!,
       );
     }
+    final shifted = _shiftOutOfPrayerWindow(
+      when,
+      service._lastPrayerWindowRefs,
+      settings,
+    );
     try {
       await _zonedScheduleWithFallback(
         service: service,
         id: nid,
-        title: ActiveL10n.current.notifActivityDueTitle(act.title),
+        title: act.title,
         body: bodyText,
-        when: when,
+        when: tz.TZDateTime.from(shifted, tz.local),
         details: activityDetails,
         matchDateTimeComponents: DateTimeComponents.dayOfMonthAndTime,
+        payload: 'task|${act.id}',
       );
     } catch (e, st) {
       reportError('NotificationService', e, st);
@@ -819,27 +1381,60 @@ Future<void> _showFocusSessionComplete(
   NotificationService service, {
   required String sessionTitle,
   required String body,
+  int? plannedMinutes,
 }) async {
   if (!NotificationService._notificationsSupported) return;
   await service._ready;
+  final settings = service._lastSettings ?? AppSettings.defaults;
+  if (!settings.focusCompleteNotifEnabled) return;
+
+  final l10n = ActiveL10n.current;
+  final focusChannelId = buildNotificationChannelId(
+    NotificationCategory.focus,
+    settings.focusSound,
+    customVersion: settings.customFocusSound?.channelVersion ?? 1,
+  );
+  final playSound = settings.focusSound != NotificationSoundOption.silent;
+  final titleText = plannedMinutes != null && plannedMinutes > 0
+      ? l10n.notifFocusEndedTitleMin(plannedMinutes)
+      : l10n.notifFocusEndedTitle;
+
   await service._plugin.show(
-    NotificationService._focusCompleteNotificationId,
-    ActiveL10n.current.notifFocusEndedTitle,
-    '$sessionTitle\n$body',
+    NotificationService.focusCompleteNotificationId,
+    titleText,
+    body.trim().isEmpty ? sessionTitle : '$sessionTitle — $body',
     NotificationDetails(
       android: AndroidNotificationDetails(
-        NotificationService._focusChannelId,
-        ActiveL10n.current.notifFocusEndedChannel,
-        importance: Importance.max,
+        focusChannelId,
+        l10n.notifFocusEndedChannel,
+        importance: Importance.high,
         priority: Priority.high,
-        playSound: true,
+        playSound: playSound,
+        sound: settings.focusSound == NotificationSoundOption.custom
+            ? null
+            : _androidSoundFor(settings.focusSound),
         enableVibration: true,
+        actions: <AndroidNotificationAction>[
+          AndroidNotificationAction(
+            NotificationActions.focusStartBreak,
+            l10n.notifActionBreak5,
+            showsUserInterface: true,
+            cancelNotification: true,
+          ),
+          AndroidNotificationAction(
+            NotificationActions.focusOpenReflection,
+            l10n.notifActionWriteNote,
+            showsUserInterface: true,
+            cancelNotification: true,
+          ),
+        ],
       ),
-      iOS: const DarwinNotificationDetails(
+      iOS: DarwinNotificationDetails(
         presentAlert: true,
         presentBadge: true,
-        presentSound: true,
+        presentSound: playSound,
       ),
     ),
+    payload: 'focus|complete',
   );
 }

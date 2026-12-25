@@ -5666,4 +5666,190 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get onboardingEnableNotifDone => 'الرٹ فعال ہو گئے';
+
+  @override
+  String get notifSummaryChannelName => 'روزانہ خلاصے';
+
+  @override
+  String notifPrayerEntryTitle1(String prayer) {
+    return 'نمازِ $prayer کا وقت ہو گیا';
+  }
+
+  @override
+  String notifPrayerEntryTitle2(String prayer) {
+    return '$prayer سے سکون پائیں';
+  }
+
+  @override
+  String notifPrayerEntryTitle3(String prayer) {
+    return 'آپ کا اہم ترین لمحہ: $prayer';
+  }
+
+  @override
+  String get notifPrayerEntryBody =>
+      'پرسکون منٹ جو دن کو سنوارتے ہیں؛ فارغ ہو کر تصدیق کریں۔';
+
+  @override
+  String notifPrayerCheckTitle1(String prayer) {
+    return 'کیا آپ نے نمازِ $prayer ادا کی؟';
+  }
+
+  @override
+  String notifPrayerCheckTitle2(String prayer) {
+    return 'نمازِ $prayer کی نرمی سے یاد دہانی';
+  }
+
+  @override
+  String get notifPrayerCheckBody =>
+      'دو پرسکون منٹ کافی ہیں — تصدیق پر فوراً ختم ہو جائے گی۔';
+
+  @override
+  String get notifActionPrayed => 'پڑھ لی ✓';
+
+  @override
+  String get notifActionSnooze15 => '15 منٹ بعد';
+
+  @override
+  String get notifActionDone => 'مکمل ✓';
+
+  @override
+  String get notifActionSnooze30 => '30 منٹ بعد';
+
+  @override
+  String get notifActionBreak5 => '5 منٹ وقفہ';
+
+  @override
+  String get notifActionWriteNote => 'خاطرہ لکھیں';
+
+  @override
+  String get notifActionStartDay => 'دن شروع کریں';
+
+  @override
+  String get notifActionWriteReflection => 'تأمل لکھیں';
+
+  @override
+  String get notifTaskBodyDefault => 'مکمل کرنے یا موخر کرنے کے لیے دبائیں۔';
+
+  @override
+  String notifFocusEndedTitleMin(int minutes) {
+    return 'سیشن مکمل · $minutes منٹ';
+  }
+
+  @override
+  String get notifMorningTitle => 'پرسکون صبح — دن کا آغاز';
+
+  @override
+  String notifMorningBody(int count, String nextPrayer) {
+    return 'آج $count کام · اگلی نماز: $nextPrayer۔';
+  }
+
+  @override
+  String get notifEveningTitle => 'دن کا اختتام — پرسکون جائزہ';
+
+  @override
+  String notifEveningBody(int prayed, int tasks, int focusMin) {
+    return 'نماز $prayed/5 · کام $tasks · توجہ $focusMin منٹ۔';
+  }
+
+  @override
+  String get notifSoundCalm => 'سکون';
+
+  @override
+  String get notifSoundChime => 'صفاء';
+
+  @override
+  String get notifSoundBreeze => 'نسیم';
+
+  @override
+  String get notifSoundResonant => 'وقار';
+
+  @override
+  String get notifSoundSystem => 'سسٹم ٹون';
+
+  @override
+  String get notifSoundSilent => 'خاموش';
+
+  @override
+  String get notifSoundCustom => 'حسبِ منشا آڈیو فائل';
+
+  @override
+  String get notifSoundPickFile => 'فون سے آڈیو فائل منتخب کریں';
+
+  @override
+  String get notifSoundImportFailed =>
+      'آڈیو فائل محفوظ نہ ہو سکی۔ چھوٹی MP3 / OGG / WAV آزمائیں۔';
+
+  @override
+  String get notifSendTestTitle => 'تجرباتی نوٹیفکیشن بھیجیں';
+
+  @override
+  String get notifSendTestSub => 'ٹون سنیں اور «پڑھ لی ✓» بٹن آزمائیں';
+
+  @override
+  String get notifTestSentToast => 'تجرباتی نوٹیفکیشن بھیج دیا گیا';
+
+  @override
+  String get notifPrayerEntryToggleTitle => 'وقتِ نماز شروع ہونے کا الرٹ';
+
+  @override
+  String get notifPrayerEntryToggleSub =>
+      '«پڑھ لی ✓» اور 15 منٹ بعد کے بٹن کے ساتھ';
+
+  @override
+  String get notifPrayerSoundTitle => 'نماز کی ٹون';
+
+  @override
+  String get notifFocusSectionHeader => 'گہری توجہ';
+
+  @override
+  String get notifFocusCompleteToggleTitle => 'توجہ سیشن مکمل ہونے کا الرٹ';
+
+  @override
+  String get notifFocusCompleteToggleSub => 'وقفہ اور فوری نوٹ بٹن کے ساتھ';
+
+  @override
+  String get notifFocusSoundTitle => 'توجہ کی ٹون';
+
+  @override
+  String get notifTasksSectionHeader => 'کام اور عادات';
+
+  @override
+  String get notifTasksToggleTitle => 'کاموں کی یاد دہانیاں';
+
+  @override
+  String get notifTasksToggleSub =>
+      '«مکمل ✓» اور 30 منٹ بعد کے ساتھ مختصر الرٹ';
+
+  @override
+  String get notifMuteInPrayerTitle => 'نماز کے وقفے کا احترام';
+
+  @override
+  String get notifMuteInPrayerSub =>
+      'نماز مکمل ہونے تک کاموں کے الرٹ خودکار آگے کریں';
+
+  @override
+  String get notifTaskSoundTitle => 'کاموں کی ٹون';
+
+  @override
+  String get notifSummarySectionHeader => 'روزانہ خلاصے';
+
+  @override
+  String get notifMorningSummaryTitle => 'دن کے آغاز کا خلاصہ';
+
+  @override
+  String get notifEveningSummaryTitle => 'دن کے اختتام کا خلاصہ';
+
+  @override
+  String get notifSummaryTimingTitle =>
+      'وقت تبدیل کریں (مقررہ / نماز سے منسلک)';
+
+  @override
+  String notifAfterFajrSub(int minutes) {
+    return 'فجر کے $minutes منٹ بعد';
+  }
+
+  @override
+  String notifAfterIshaSub(int minutes) {
+    return 'عشاء کے $minutes منٹ بعد';
+  }
 }

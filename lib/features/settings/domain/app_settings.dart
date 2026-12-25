@@ -1,3 +1,5 @@
+import 'notification_preferences.dart';
+
 enum AppThemeMode { dark, light, system }
 
 enum PrayerCalculationMethod {
@@ -91,6 +93,29 @@ class AppSettings {
     this.language = AppLanguage.ar,
     this.showProjectTasksOnHome = false,
     this.projectHomeVisibility = const {},
+    this.prayerEntryNotifEnabled = true,
+    this.prayerSound = NotificationSoundOption.calm,
+    this.customPrayerSound,
+    this.focusCompleteNotifEnabled = true,
+    this.focusSound = NotificationSoundOption.chime,
+    this.customFocusSound,
+    this.taskRemindersEnabled = true,
+    this.taskSound = NotificationSoundOption.breeze,
+    this.customTaskSound,
+    this.muteTasksDuringPrayerWindow = true,
+    this.morningSummaryEnabled = true,
+    this.morningSummaryMode = SummaryTimingMode.afterPrayer,
+    this.morningSummaryOffsetMinutes = 25,
+    this.morningSummaryHour = 7,
+    this.morningSummaryMinute = 30,
+    this.eveningSummaryEnabled = true,
+    this.eveningSummaryMode = SummaryTimingMode.afterPrayer,
+    this.eveningSummaryOffsetMinutes = 30,
+    this.eveningSummaryHour = 21,
+    this.eveningSummaryMinute = 30,
+    this.quietHoursEnabled = false,
+    this.quietStartHour = 23,
+    this.quietEndHour = 5,
   });
 
   final AppThemeMode themeMode;
@@ -130,6 +155,31 @@ class AppSettings {
 
   /// Optional per-project overrides for Home visibility keyed by trimmed project name.
   final Map<String, bool> projectHomeVisibility;
+
+  // --- Notification & Sound Preferences (v3) ---
+  final bool prayerEntryNotifEnabled;
+  final NotificationSoundOption prayerSound;
+  final CustomNotificationSound? customPrayerSound;
+  final bool focusCompleteNotifEnabled;
+  final NotificationSoundOption focusSound;
+  final CustomNotificationSound? customFocusSound;
+  final bool taskRemindersEnabled;
+  final NotificationSoundOption taskSound;
+  final CustomNotificationSound? customTaskSound;
+  final bool muteTasksDuringPrayerWindow;
+  final bool morningSummaryEnabled;
+  final SummaryTimingMode morningSummaryMode;
+  final int morningSummaryOffsetMinutes;
+  final int morningSummaryHour;
+  final int morningSummaryMinute;
+  final bool eveningSummaryEnabled;
+  final SummaryTimingMode eveningSummaryMode;
+  final int eveningSummaryOffsetMinutes;
+  final int eveningSummaryHour;
+  final int eveningSummaryMinute;
+  final bool quietHoursEnabled;
+  final int quietStartHour;
+  final int quietEndHour;
 
   /// Returns whether tasks belonging to [projectName] should be visible on Home.
   /// General tasks (`null` or blank projectName) are always visible.
@@ -173,6 +223,32 @@ class AppSettings {
     AppLanguage? language,
     bool? showProjectTasksOnHome,
     Map<String, bool>? projectHomeVisibility,
+    bool? prayerEntryNotifEnabled,
+    NotificationSoundOption? prayerSound,
+    CustomNotificationSound? customPrayerSound,
+    bool clearCustomPrayerSound = false,
+    bool? focusCompleteNotifEnabled,
+    NotificationSoundOption? focusSound,
+    CustomNotificationSound? customFocusSound,
+    bool clearCustomFocusSound = false,
+    bool? taskRemindersEnabled,
+    NotificationSoundOption? taskSound,
+    CustomNotificationSound? customTaskSound,
+    bool clearCustomTaskSound = false,
+    bool? muteTasksDuringPrayerWindow,
+    bool? morningSummaryEnabled,
+    SummaryTimingMode? morningSummaryMode,
+    int? morningSummaryOffsetMinutes,
+    int? morningSummaryHour,
+    int? morningSummaryMinute,
+    bool? eveningSummaryEnabled,
+    SummaryTimingMode? eveningSummaryMode,
+    int? eveningSummaryOffsetMinutes,
+    int? eveningSummaryHour,
+    int? eveningSummaryMinute,
+    bool? quietHoursEnabled,
+    int? quietStartHour,
+    int? quietEndHour,
   }) {
     return AppSettings(
       themeMode: themeMode ?? this.themeMode,
@@ -218,6 +294,42 @@ class AppSettings {
           showProjectTasksOnHome ?? this.showProjectTasksOnHome,
       projectHomeVisibility:
           projectHomeVisibility ?? this.projectHomeVisibility,
+      prayerEntryNotifEnabled:
+          prayerEntryNotifEnabled ?? this.prayerEntryNotifEnabled,
+      prayerSound: prayerSound ?? this.prayerSound,
+      customPrayerSound: clearCustomPrayerSound
+          ? null
+          : (customPrayerSound ?? this.customPrayerSound),
+      focusCompleteNotifEnabled:
+          focusCompleteNotifEnabled ?? this.focusCompleteNotifEnabled,
+      focusSound: focusSound ?? this.focusSound,
+      customFocusSound: clearCustomFocusSound
+          ? null
+          : (customFocusSound ?? this.customFocusSound),
+      taskRemindersEnabled: taskRemindersEnabled ?? this.taskRemindersEnabled,
+      taskSound: taskSound ?? this.taskSound,
+      customTaskSound: clearCustomTaskSound
+          ? null
+          : (customTaskSound ?? this.customTaskSound),
+      muteTasksDuringPrayerWindow:
+          muteTasksDuringPrayerWindow ?? this.muteTasksDuringPrayerWindow,
+      morningSummaryEnabled:
+          morningSummaryEnabled ?? this.morningSummaryEnabled,
+      morningSummaryMode: morningSummaryMode ?? this.morningSummaryMode,
+      morningSummaryOffsetMinutes:
+          morningSummaryOffsetMinutes ?? this.morningSummaryOffsetMinutes,
+      morningSummaryHour: morningSummaryHour ?? this.morningSummaryHour,
+      morningSummaryMinute: morningSummaryMinute ?? this.morningSummaryMinute,
+      eveningSummaryEnabled:
+          eveningSummaryEnabled ?? this.eveningSummaryEnabled,
+      eveningSummaryMode: eveningSummaryMode ?? this.eveningSummaryMode,
+      eveningSummaryOffsetMinutes:
+          eveningSummaryOffsetMinutes ?? this.eveningSummaryOffsetMinutes,
+      eveningSummaryHour: eveningSummaryHour ?? this.eveningSummaryHour,
+      eveningSummaryMinute: eveningSummaryMinute ?? this.eveningSummaryMinute,
+      quietHoursEnabled: quietHoursEnabled ?? this.quietHoursEnabled,
+      quietStartHour: quietStartHour ?? this.quietStartHour,
+      quietEndHour: quietEndHour ?? this.quietEndHour,
     );
   }
 
@@ -251,5 +363,28 @@ class AppSettings {
     language: AppLanguage.system,
     showProjectTasksOnHome: false,
     projectHomeVisibility: {},
+    prayerEntryNotifEnabled: true,
+    prayerSound: NotificationSoundOption.calm,
+    customPrayerSound: null,
+    focusCompleteNotifEnabled: true,
+    focusSound: NotificationSoundOption.chime,
+    customFocusSound: null,
+    taskRemindersEnabled: true,
+    taskSound: NotificationSoundOption.breeze,
+    customTaskSound: null,
+    muteTasksDuringPrayerWindow: true,
+    morningSummaryEnabled: true,
+    morningSummaryMode: SummaryTimingMode.afterPrayer,
+    morningSummaryOffsetMinutes: 25,
+    morningSummaryHour: 7,
+    morningSummaryMinute: 30,
+    eveningSummaryEnabled: true,
+    eveningSummaryMode: SummaryTimingMode.afterPrayer,
+    eveningSummaryOffsetMinutes: 30,
+    eveningSummaryHour: 21,
+    eveningSummaryMinute: 30,
+    quietHoursEnabled: false,
+    quietStartHour: 23,
+    quietEndHour: 5,
   );
 }

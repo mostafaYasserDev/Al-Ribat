@@ -5716,4 +5716,187 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get onboardingEnableNotifDone => 'Alertes activées';
+
+  @override
+  String get notifSummaryChannelName => 'Résumés quotidiens';
+
+  @override
+  String notifPrayerEntryTitle1(String prayer) {
+    return 'C’est l’heure de $prayer';
+  }
+
+  @override
+  String notifPrayerEntryTitle2(String prayer) {
+    return 'Trouvez la sérénité dans $prayer';
+  }
+
+  @override
+  String notifPrayerEntryTitle3(String prayer) {
+    return 'Votre moment essentiel : $prayer';
+  }
+
+  @override
+  String get notifPrayerEntryBody =>
+      'Quelques minutes calmes qui ordonnent votre journée.';
+
+  @override
+  String notifPrayerCheckTitle1(String prayer) {
+    return 'Avez-vous accompli $prayer ?';
+  }
+
+  @override
+  String notifPrayerCheckTitle2(String prayer) {
+    return 'Doux rappel pour $prayer';
+  }
+
+  @override
+  String get notifPrayerCheckBody =>
+      'Deux minutes calmes suffisent — effacé dès confirmation.';
+
+  @override
+  String get notifActionPrayed => 'Prié ✓';
+
+  @override
+  String get notifActionSnooze15 => 'Dans 15 min';
+
+  @override
+  String get notifActionDone => 'Fait ✓';
+
+  @override
+  String get notifActionSnooze30 => 'Plus tard 30m';
+
+  @override
+  String get notifActionBreak5 => 'Pause 5 min';
+
+  @override
+  String get notifActionWriteNote => 'Ajouter une note';
+
+  @override
+  String get notifActionStartDay => 'Commencer';
+
+  @override
+  String get notifActionWriteReflection => 'Méditer';
+
+  @override
+  String get notifTaskBodyDefault => 'Touchez pour terminer ou reporter.';
+
+  @override
+  String notifFocusEndedTitleMin(int minutes) {
+    return 'Session terminée · $minutes min';
+  }
+
+  @override
+  String get notifMorningTitle => 'Matin paisible — Début de journée';
+
+  @override
+  String notifMorningBody(int count, String nextPrayer) {
+    return '$count tâches aujourd’hui · Prochaine : $nextPrayer.';
+  }
+
+  @override
+  String get notifEveningTitle => 'Fin de journée — Bilan paisible';
+
+  @override
+  String notifEveningBody(int prayed, int tasks, int focusMin) {
+    return 'Prières $prayed/5 · Tâches $tasks · Focus ${focusMin}m.';
+  }
+
+  @override
+  String get notifSoundCalm => 'Calme';
+
+  @override
+  String get notifSoundChime => 'Clarté';
+
+  @override
+  String get notifSoundBreeze => 'Brise';
+
+  @override
+  String get notifSoundResonant => 'Résonance';
+
+  @override
+  String get notifSoundSystem => 'Son système';
+
+  @override
+  String get notifSoundSilent => 'Silencieux';
+
+  @override
+  String get notifSoundCustom => 'Fichier audio personnalisé';
+
+  @override
+  String get notifSoundPickFile => 'Choisir un fichier audio';
+
+  @override
+  String get notifSoundImportFailed =>
+      'Impossible d’enregistrer le fichier audio. Essayez MP3 / OGG / WAV.';
+
+  @override
+  String get notifSendTestTitle => 'Envoyer un test';
+
+  @override
+  String get notifSendTestSub => 'Écoutez le son et testez Prié ✓ et reporter';
+
+  @override
+  String get notifTestSentToast => 'Notification de test envoyée';
+
+  @override
+  String get notifPrayerEntryToggleTitle => 'Alerte à l’entrée de la prière';
+
+  @override
+  String get notifPrayerEntryToggleSub => 'Avec les boutons Prié ✓ et +15 min';
+
+  @override
+  String get notifPrayerSoundTitle => 'Son de prière';
+
+  @override
+  String get notifFocusSectionHeader => 'Focus profond';
+
+  @override
+  String get notifFocusCompleteToggleTitle => 'Alerte de fin de focus';
+
+  @override
+  String get notifFocusCompleteToggleSub => 'Avec pause et note rapide';
+
+  @override
+  String get notifFocusSoundTitle => 'Son de focus';
+
+  @override
+  String get notifTasksSectionHeader => 'Tâches et habitudes';
+
+  @override
+  String get notifTasksToggleTitle => 'Rappels de tâches';
+
+  @override
+  String get notifTasksToggleSub => 'Alertes concises avec Fait ✓ et +30 min';
+
+  @override
+  String get notifMuteInPrayerTitle => 'Respecter le temps de prière';
+
+  @override
+  String get notifMuteInPrayerSub =>
+      'Décale automatiquement les tâches après la prière';
+
+  @override
+  String get notifTaskSoundTitle => 'Son des tâches';
+
+  @override
+  String get notifSummarySectionHeader => 'Résumés quotidiens';
+
+  @override
+  String get notifMorningSummaryTitle => 'Résumé du matin';
+
+  @override
+  String get notifEveningSummaryTitle => 'Bilan du soir';
+
+  @override
+  String get notifSummaryTimingTitle => 'Modifier l’horaire (fixe / prière)';
+
+  @override
+  String notifAfterFajrSub(int minutes) {
+    return '$minutes min après Fajr';
+  }
+
+  @override
+  String notifAfterIshaSub(int minutes) {
+    return '$minutes min après Isha';
+  }
 }

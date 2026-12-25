@@ -5683,4 +5683,190 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get onboardingEnableNotifDone => 'Bildirimler etkinleştirildi';
+
+  @override
+  String get notifSummaryChannelName => 'Günlük Özetler';
+
+  @override
+  String notifPrayerEntryTitle1(String prayer) {
+    return '$prayer vakti geldi';
+  }
+
+  @override
+  String notifPrayerEntryTitle2(String prayer) {
+    return '$prayer ile huzur bul';
+  }
+
+  @override
+  String notifPrayerEntryTitle3(String prayer) {
+    return 'En önemli anın şimdi: $prayer';
+  }
+
+  @override
+  String get notifPrayerEntryBody =>
+      'Gününü düzenleyen huzurlu dakikalar; kılınca onayla.';
+
+  @override
+  String notifPrayerCheckTitle1(String prayer) {
+    return '$prayer namazını kıldın mı?';
+  }
+
+  @override
+  String notifPrayerCheckTitle2(String prayer) {
+    return '$prayer için nazik bir hatırlatma';
+  }
+
+  @override
+  String get notifPrayerCheckBody =>
+      'İki sakin dakika yeter — onaylayınca hemen kapanır.';
+
+  @override
+  String get notifActionPrayed => 'Kıldım ✓';
+
+  @override
+  String get notifActionSnooze15 => '15 dk sonra';
+
+  @override
+  String get notifActionDone => 'Tamam ✓';
+
+  @override
+  String get notifActionSnooze30 => '30 dk ertele';
+
+  @override
+  String get notifActionBreak5 => '5 dk mola';
+
+  @override
+  String get notifActionWriteNote => 'Not yaz';
+
+  @override
+  String get notifActionStartDay => 'Güne başla';
+
+  @override
+  String get notifActionWriteReflection => 'Tefekkür yaz';
+
+  @override
+  String get notifTaskBodyDefault => 'Tamamlamak veya ertelemek için dokun.';
+
+  @override
+  String notifFocusEndedTitleMin(int minutes) {
+    return 'Oturum tamamlandı · $minutes dk';
+  }
+
+  @override
+  String get notifMorningTitle => 'Huzurlu sabah — Günün başlangıcı';
+
+  @override
+  String notifMorningBody(int count, String nextPrayer) {
+    return 'Bugün $count görev · Sonraki: $nextPrayer.';
+  }
+
+  @override
+  String get notifEveningTitle => 'Gün sonu — Sakin bir özet';
+
+  @override
+  String notifEveningBody(int prayed, int tasks, int focusMin) {
+    return 'Namaz $prayed/5 · Görev $tasks · Odak $focusMin dk.';
+  }
+
+  @override
+  String get notifSoundCalm => 'Sükunet';
+
+  @override
+  String get notifSoundChime => 'Berraklık';
+
+  @override
+  String get notifSoundBreeze => 'Esinti';
+
+  @override
+  String get notifSoundResonant => 'Vakar';
+
+  @override
+  String get notifSoundSystem => 'Sistem sesi';
+
+  @override
+  String get notifSoundSilent => 'Sessiz';
+
+  @override
+  String get notifSoundCustom => 'Özel ses dosyası';
+
+  @override
+  String get notifSoundPickFile => 'Cihazdan ses dosyası seç';
+
+  @override
+  String get notifSoundImportFailed =>
+      'Ses dosyası kaydedilemedi. Daha küçük bir MP3 / OGG / WAV deneyin.';
+
+  @override
+  String get notifSendTestTitle => 'Deneme bildirimi gönder';
+
+  @override
+  String get notifSendTestSub =>
+      'Sesi dinle ve Kıldım ✓ / ertele düğmelerini dene';
+
+  @override
+  String get notifTestSentToast => 'Deneme bildirimi gönderildi';
+
+  @override
+  String get notifPrayerEntryToggleTitle => 'Namaz vakti giriş uyarısı';
+
+  @override
+  String get notifPrayerEntryToggleSub =>
+      'Kıldım ✓ ve 15 dk ertele düğmeleriyle';
+
+  @override
+  String get notifPrayerSoundTitle => 'Namaz sesi';
+
+  @override
+  String get notifFocusSectionHeader => 'Derin Odak';
+
+  @override
+  String get notifFocusCompleteToggleTitle => 'Odak oturumu bitiş uyarısı';
+
+  @override
+  String get notifFocusCompleteToggleSub => 'Mola ve hızlı not düğmeleriyle';
+
+  @override
+  String get notifFocusSoundTitle => 'Odak sesi';
+
+  @override
+  String get notifTasksSectionHeader => 'Görevler ve Alışkanlıklar';
+
+  @override
+  String get notifTasksToggleTitle => 'Görev hatırlatıcıları';
+
+  @override
+  String get notifTasksToggleSub => 'Tamam ✓ ve 30 dk ertele ile kısa uyarılar';
+
+  @override
+  String get notifMuteInPrayerTitle => 'Namaz vaktine saygı göster';
+
+  @override
+  String get notifMuteInPrayerSub =>
+      'Görev uyarılarını namaz bitene kadar otomatik kaydır';
+
+  @override
+  String get notifTaskSoundTitle => 'Görev sesi';
+
+  @override
+  String get notifSummarySectionHeader => 'Günlük Özetler';
+
+  @override
+  String get notifMorningSummaryTitle => 'Güne başlangıç özeti';
+
+  @override
+  String get notifEveningSummaryTitle => 'Gün sonu özeti';
+
+  @override
+  String get notifSummaryTimingTitle =>
+      'Zamanlamayı değiştir (sabit / namaz bağlı)';
+
+  @override
+  String notifAfterFajrSub(int minutes) {
+    return 'Sabah namazından $minutes dk sonra';
+  }
+
+  @override
+  String notifAfterIshaSub(int minutes) {
+    return 'Yatsı namazından $minutes dk sonra';
+  }
 }

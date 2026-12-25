@@ -123,22 +123,38 @@ abstract final class FocusForegroundPrefs {
 
 const int _focusServiceId = 887766;
 
+String _formatTimer(int remainSec) {
+  final safe = remainSec < 0 ? 0 : remainSec;
+  final mm = safe ~/ 60;
+  final ss = safe % 60;
+  return '${mm.toString().padLeft(2, '0')}:${ss.toString().padLeft(2, '0')}';
+}
+
+String _formatProgressBar(int remainSec, int plannedSec) {
+  if (plannedSec <= 0) return '';
+  final ratio = ((plannedSec - remainSec) / plannedSec).clamp(0.0, 1.0);
+  const total = 10;
+  final filled = (ratio * total).round().clamp(0, total);
+  final pct = (ratio * 100).round();
+  return '${'▰' * filled}${'▱' * (total - filled)} $pct%';
+}
+
 List<NotificationButton> get _kFocusNotificationButtons => [
       NotificationButton(id: 'focus_pause', text: ActiveL10n.current.fgPause),
+      NotificationButton(id: 'focus_save', text: ActiveL10n.current.actionSave),
       NotificationButton(
         id: 'focus_cancel',
         text: ActiveL10n.current.actionCancel,
       ),
-      NotificationButton(id: 'focus_save', text: ActiveL10n.current.actionSave),
     ];
 
 List<NotificationButton> get _kFocusPausedNotificationButtons => [
       NotificationButton(id: 'focus_resume', text: ActiveL10n.current.fgResume),
+      NotificationButton(id: 'focus_save', text: ActiveL10n.current.actionSave),
       NotificationButton(
         id: 'focus_cancel',
         text: ActiveL10n.current.actionCancel,
       ),
-      NotificationButton(id: 'focus_save', text: ActiveL10n.current.actionSave),
     ];
 
 bool _pluginInited = false;
@@ -147,11 +163,11 @@ Future<void> ensureForegroundTaskPluginInitialized() async {
   if (_pluginInited) return;
   FlutterForegroundTask.init(
     androidNotificationOptions: AndroidNotificationOptions(
-      channelId: 'focus_session_v2',
+      channelId: 'focus_session_v3',
       channelName: ActiveL10n.current.fgChannelName,
       channelDescription: ActiveL10n.current.fgChannelDesc,
-      channelImportance: NotificationChannelImportance.DEFAULT,
-      priority: NotificationPriority.DEFAULT,
+      channelImportance: NotificationChannelImportance.LOW,
+      priority: NotificationPriority.LOW,
       onlyAlertOnce: true,
     ),
     iosNotificationOptions: const IOSNotificationOptions(
@@ -351,13 +367,11 @@ class FocusCountdownTaskHandler extends TaskHandler {
           await FlutterForegroundTask.stopService();
           return;
         }
-        final mm = rem ~/ 60;
-        final ss = rem % 60;
-        final timeStr =
-            '${mm.toString().padLeft(2, '0')}:${ss.toString().padLeft(2, '0')}';
+        final timeStr = _formatTimer(rem);
+        final bar = _formatProgressBar(rem, _plannedMin * 60);
         await FlutterForegroundTask.updateService(
-          notificationTitle: '⏸ $timeStr · $_title',
-          notificationText: ActiveL10n.current.fgPausedText,
+          notificationTitle: '⏸ $timeStr · ${ActiveL10n.current.fgPausedText}',
+          notificationText: bar.isEmpty ? _title : '$_title\n$bar',
           notificationButtons: _kFocusPausedNotificationButtons,
         );
         FlutterForegroundTask.sendDataToMain(<String, dynamic>{
@@ -418,13 +432,11 @@ class FocusCountdownTaskHandler extends TaskHandler {
         return;
       }
 
-      final mm = remainSec ~/ 60;
-      final ss = remainSec % 60;
-      final timeStr =
-          '${mm.toString().padLeft(2, '0')}:${ss.toString().padLeft(2, '0')}';
+      final timeStr = _formatTimer(remainSec);
+      final bar = _formatProgressBar(remainSec, _plannedMin * 60);
       await FlutterForegroundTask.updateService(
-        notificationTitle: '⏱ $timeStr · $_title',
-        notificationText: ActiveL10n.current.fgActiveText,
+        notificationTitle: '⏱ $timeStr · ${ActiveL10n.current.fgDefaultTitle}',
+        notificationText: bar.isEmpty ? _title : '$_title\n$bar',
         notificationButtons: _kFocusNotificationButtons,
       );
       FlutterForegroundTask.sendDataToMain(<String, dynamic>{
@@ -732,14 +744,13 @@ Future<void> _updatePausedNotificationFromMain() async {
   final title = sp.getString(FocusForegroundPrefs.title) ??
       ActiveL10n.current.fgDefaultTitle;
   final rem = sp.getInt(FocusForegroundPrefs.pausedRemainSec) ?? 0;
+  final plannedMin = sp.getInt(FocusForegroundPrefs.plannedMin) ?? 25;
   if (rem <= 0) return;
-  final mm = rem ~/ 60;
-  final ss = rem % 60;
-  final timeStr =
-      '${mm.toString().padLeft(2, '0')}:${ss.toString().padLeft(2, '0')}';
+  final timeStr = _formatTimer(rem);
+  final bar = _formatProgressBar(rem, plannedMin * 60);
   await FlutterForegroundTask.updateService(
-    notificationTitle: '⏸ $timeStr · $title',
-    notificationText: ActiveL10n.current.fgPausedText,
+    notificationTitle: '⏸ $timeStr · ${ActiveL10n.current.fgPausedText}',
+    notificationText: bar.isEmpty ? title : '$title\n$bar',
     notificationButtons: _kFocusPausedNotificationButtons,
   );
 }
@@ -749,13 +760,12 @@ Future<void> _updateRunningNotificationFromMain(int remainSec) async {
   final sp = await SharedPreferences.getInstance();
   final title = sp.getString(FocusForegroundPrefs.title) ??
       ActiveL10n.current.fgDefaultTitle;
-  final mm = remainSec ~/ 60;
-  final ss = remainSec % 60;
-  final timeStr =
-      '${mm.toString().padLeft(2, '0')}:${ss.toString().padLeft(2, '0')}';
+  final plannedMin = sp.getInt(FocusForegroundPrefs.plannedMin) ?? 25;
+  final timeStr = _formatTimer(remainSec);
+  final bar = _formatProgressBar(remainSec, plannedMin * 60);
   await FlutterForegroundTask.updateService(
-    notificationTitle: '⏱ $timeStr · $title',
-    notificationText: ActiveL10n.current.fgActiveText,
+    notificationTitle: '⏱ $timeStr · ${ActiveL10n.current.fgDefaultTitle}',
+    notificationText: bar.isEmpty ? title : '$title\n$bar',
     notificationButtons: _kFocusNotificationButtons,
   );
 }

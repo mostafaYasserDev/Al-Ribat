@@ -10187,6 +10187,324 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم تفعيل التنبيهات'**
   String get onboardingEnableNotifDone;
+
+  /// No description provided for @notifSummaryChannelName.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخصات اليوم'**
+  String get notifSummaryChannelName;
+
+  /// No description provided for @notifPrayerEntryTitle1.
+  ///
+  /// In ar, this message translates to:
+  /// **'حان وقت صلاة {prayer}'**
+  String notifPrayerEntryTitle1(String prayer);
+
+  /// No description provided for @notifPrayerEntryTitle2.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرحنا بها — وقت {prayer}'**
+  String notifPrayerEntryTitle2(String prayer);
+
+  /// No description provided for @notifPrayerEntryTitle3.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقتك الأهم الآن: {prayer}'**
+  String notifPrayerEntryTitle3(String prayer);
+
+  /// No description provided for @notifPrayerEntryBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'دقائق هادئة تُرتّب يومك؛ اضغط للتأكيد بعد فراغك.'**
+  String get notifPrayerEntryBody;
+
+  /// No description provided for @notifPrayerCheckTitle1.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل أدّيت صلاة {prayer}؟'**
+  String notifPrayerCheckTitle1(String prayer);
+
+  /// No description provided for @notifPrayerCheckTitle2.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير لطيف بصلاة {prayer}'**
+  String notifPrayerCheckTitle2(String prayer);
+
+  /// No description provided for @notifPrayerCheckBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'دقيقتان من السكينة تكفيان — يُلغى فوراً عند التأكيد.'**
+  String get notifPrayerCheckBody;
+
+  /// No description provided for @notifActionPrayed.
+  ///
+  /// In ar, this message translates to:
+  /// **'صليت ✓'**
+  String get notifActionPrayed;
+
+  /// No description provided for @notifActionSnooze15.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد 15 د'**
+  String get notifActionSnooze15;
+
+  /// No description provided for @notifActionDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت ✓'**
+  String get notifActionDone;
+
+  /// No description provided for @notifActionSnooze30.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأجيل 30 د'**
+  String get notifActionSnooze30;
+
+  /// No description provided for @notifActionBreak5.
+  ///
+  /// In ar, this message translates to:
+  /// **'استراحة 5 د'**
+  String get notifActionBreak5;
+
+  /// No description provided for @notifActionWriteNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'دوّن خاطرة'**
+  String get notifActionWriteNote;
+
+  /// No description provided for @notifActionStartDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ يومك'**
+  String get notifActionStartDay;
+
+  /// No description provided for @notifActionWriteReflection.
+  ///
+  /// In ar, this message translates to:
+  /// **'دوّن تأملك'**
+  String get notifActionWriteReflection;
+
+  /// No description provided for @notifTaskBodyDefault.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط لإنجازها أو تأجيلها بهدوء.'**
+  String get notifTaskBodyDefault;
+
+  /// No description provided for @notifFocusEndedTitleMin.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت جلستك · {minutes} د'**
+  String notifFocusEndedTitleMin(int minutes);
+
+  /// No description provided for @notifMorningTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صباح السكينة — أول يومك'**
+  String get notifMorningTitle;
+
+  /// No description provided for @notifMorningBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديك {count} مهام اليوم · القادم: {nextPrayer}.'**
+  String notifMorningBody(int count, String nextPrayer);
+
+  /// No description provided for @notifEveningTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ختام يومك — لمحة هادئة'**
+  String get notifEveningTitle;
+
+  /// No description provided for @notifEveningBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاة {prayed}/5 · المهام {tasks} · التركيز {focusMin} د.'**
+  String notifEveningBody(int prayed, int tasks, int focusMin);
+
+  /// No description provided for @notifSoundCalm.
+  ///
+  /// In ar, this message translates to:
+  /// **'سكون'**
+  String get notifSoundCalm;
+
+  /// No description provided for @notifSoundChime.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفاء'**
+  String get notifSoundChime;
+
+  /// No description provided for @notifSoundBreeze.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسيم'**
+  String get notifSoundBreeze;
+
+  /// No description provided for @notifSoundResonant.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقار'**
+  String get notifSoundResonant;
+
+  /// No description provided for @notifSoundSystem.
+  ///
+  /// In ar, this message translates to:
+  /// **'نغمة النظام'**
+  String get notifSoundSystem;
+
+  /// No description provided for @notifSoundSilent.
+  ///
+  /// In ar, this message translates to:
+  /// **'صامت'**
+  String get notifSoundSilent;
+
+  /// No description provided for @notifSoundCustom.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف صوتي مخصّص'**
+  String get notifSoundCustom;
+
+  /// No description provided for @notifSoundPickFile.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر ملفاً صوتياً من الهاتف'**
+  String get notifSoundPickFile;
+
+  /// No description provided for @notifSoundImportFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر حفظ الملف الصوتي. جرّب ملفاً أصغر (MP3 / OGG / WAV).'**
+  String get notifSoundImportFailed;
+
+  /// No description provided for @notifSendTestTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جرّب إشعاراً الآن'**
+  String get notifSendTestTitle;
+
+  /// No description provided for @notifSendTestSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'استمع للنغمة وجرّب أزرار «صليت ✓» والتأجيل'**
+  String get notifSendTestSub;
+
+  /// No description provided for @notifTestSentToast.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال إشعار تجريبي'**
+  String get notifTestSentToast;
+
+  /// No description provided for @notifPrayerEntryToggleTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعار دخول وقت الصلاة'**
+  String get notifPrayerEntryToggleTitle;
+
+  /// No description provided for @notifPrayerEntryToggleSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'مع أزرار «صليت ✓» وتأجيل 15 دقيقة'**
+  String get notifPrayerEntryToggleSub;
+
+  /// No description provided for @notifPrayerSoundTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نغمة الصلاة'**
+  String get notifPrayerSoundTitle;
+
+  /// No description provided for @notifFocusSectionHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'التركيز العميق'**
+  String get notifFocusSectionHeader;
+
+  /// No description provided for @notifFocusCompleteToggleTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعار انتهاء جلسة التركيز'**
+  String get notifFocusCompleteToggleTitle;
+
+  /// No description provided for @notifFocusCompleteToggleSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'مع أزرار الاستراحة وتدوين خاطرة'**
+  String get notifFocusCompleteToggleSub;
+
+  /// No description provided for @notifFocusSoundTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نغمة التركيز'**
+  String get notifFocusSoundTitle;
+
+  /// No description provided for @notifTasksSectionHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهام والأنشطة'**
+  String get notifTasksSectionHeader;
+
+  /// No description provided for @notifTasksToggleTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكيرات المهام'**
+  String get notifTasksToggleTitle;
+
+  /// No description provided for @notifTasksToggleSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'مختصرة مع أزرار «تمت ✓» وتأجيل 30 دقيقة'**
+  String get notifTasksToggleSub;
+
+  /// No description provided for @notifMuteInPrayerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'احترام نافذة الصلاة'**
+  String get notifMuteInPrayerTitle;
+
+  /// No description provided for @notifMuteInPrayerSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأجيل تذكيرات المهام تلقائياً حتى تنتهي الصلاة'**
+  String get notifMuteInPrayerSub;
+
+  /// No description provided for @notifTaskSoundTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نغمة المهام'**
+  String get notifTaskSoundTitle;
+
+  /// No description provided for @notifSummarySectionHeader.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخصات اليوم'**
+  String get notifSummarySectionHeader;
+
+  /// No description provided for @notifMorningSummaryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص أول اليوم'**
+  String get notifMorningSummaryTitle;
+
+  /// No description provided for @notifEveningSummaryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص نهاية اليوم'**
+  String get notifEveningSummaryTitle;
+
+  /// No description provided for @notifSummaryTimingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير التوقيت (ثابت / مرتبط بالصلاة)'**
+  String get notifSummaryTimingTitle;
+
+  /// No description provided for @notifAfterFajrSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد الفجر بـ {minutes} دقيقة'**
+  String notifAfterFajrSub(int minutes);
+
+  /// No description provided for @notifAfterIshaSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد العشاء بـ {minutes} دقيقة'**
+  String notifAfterIshaSub(int minutes);
 }
 
 class _AppLocalizationsDelegate

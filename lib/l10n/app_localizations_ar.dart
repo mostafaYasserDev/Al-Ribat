@@ -5618,4 +5618,187 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onboardingEnableNotifDone => 'تم تفعيل التنبيهات';
+
+  @override
+  String get notifSummaryChannelName => 'ملخصات اليوم';
+
+  @override
+  String notifPrayerEntryTitle1(String prayer) {
+    return 'حان وقت صلاة $prayer';
+  }
+
+  @override
+  String notifPrayerEntryTitle2(String prayer) {
+    return 'أرحنا بها — وقت $prayer';
+  }
+
+  @override
+  String notifPrayerEntryTitle3(String prayer) {
+    return 'وقتك الأهم الآن: $prayer';
+  }
+
+  @override
+  String get notifPrayerEntryBody =>
+      'دقائق هادئة تُرتّب يومك؛ اضغط للتأكيد بعد فراغك.';
+
+  @override
+  String notifPrayerCheckTitle1(String prayer) {
+    return 'هل أدّيت صلاة $prayer؟';
+  }
+
+  @override
+  String notifPrayerCheckTitle2(String prayer) {
+    return 'تذكير لطيف بصلاة $prayer';
+  }
+
+  @override
+  String get notifPrayerCheckBody =>
+      'دقيقتان من السكينة تكفيان — يُلغى فوراً عند التأكيد.';
+
+  @override
+  String get notifActionPrayed => 'صليت ✓';
+
+  @override
+  String get notifActionSnooze15 => 'بعد 15 د';
+
+  @override
+  String get notifActionDone => 'تمت ✓';
+
+  @override
+  String get notifActionSnooze30 => 'تأجيل 30 د';
+
+  @override
+  String get notifActionBreak5 => 'استراحة 5 د';
+
+  @override
+  String get notifActionWriteNote => 'دوّن خاطرة';
+
+  @override
+  String get notifActionStartDay => 'ابدأ يومك';
+
+  @override
+  String get notifActionWriteReflection => 'دوّن تأملك';
+
+  @override
+  String get notifTaskBodyDefault => 'اضغط لإنجازها أو تأجيلها بهدوء.';
+
+  @override
+  String notifFocusEndedTitleMin(int minutes) {
+    return 'انتهت جلستك · $minutes د';
+  }
+
+  @override
+  String get notifMorningTitle => 'صباح السكينة — أول يومك';
+
+  @override
+  String notifMorningBody(int count, String nextPrayer) {
+    return 'لديك $count مهام اليوم · القادم: $nextPrayer.';
+  }
+
+  @override
+  String get notifEveningTitle => 'ختام يومك — لمحة هادئة';
+
+  @override
+  String notifEveningBody(int prayed, int tasks, int focusMin) {
+    return 'الصلاة $prayed/5 · المهام $tasks · التركيز $focusMin د.';
+  }
+
+  @override
+  String get notifSoundCalm => 'سكون';
+
+  @override
+  String get notifSoundChime => 'صفاء';
+
+  @override
+  String get notifSoundBreeze => 'نسيم';
+
+  @override
+  String get notifSoundResonant => 'وقار';
+
+  @override
+  String get notifSoundSystem => 'نغمة النظام';
+
+  @override
+  String get notifSoundSilent => 'صامت';
+
+  @override
+  String get notifSoundCustom => 'ملف صوتي مخصّص';
+
+  @override
+  String get notifSoundPickFile => 'اختر ملفاً صوتياً من الهاتف';
+
+  @override
+  String get notifSoundImportFailed =>
+      'تعذّر حفظ الملف الصوتي. جرّب ملفاً أصغر (MP3 / OGG / WAV).';
+
+  @override
+  String get notifSendTestTitle => 'جرّب إشعاراً الآن';
+
+  @override
+  String get notifSendTestSub => 'استمع للنغمة وجرّب أزرار «صليت ✓» والتأجيل';
+
+  @override
+  String get notifTestSentToast => 'تم إرسال إشعار تجريبي';
+
+  @override
+  String get notifPrayerEntryToggleTitle => 'إشعار دخول وقت الصلاة';
+
+  @override
+  String get notifPrayerEntryToggleSub => 'مع أزرار «صليت ✓» وتأجيل 15 دقيقة';
+
+  @override
+  String get notifPrayerSoundTitle => 'نغمة الصلاة';
+
+  @override
+  String get notifFocusSectionHeader => 'التركيز العميق';
+
+  @override
+  String get notifFocusCompleteToggleTitle => 'إشعار انتهاء جلسة التركيز';
+
+  @override
+  String get notifFocusCompleteToggleSub => 'مع أزرار الاستراحة وتدوين خاطرة';
+
+  @override
+  String get notifFocusSoundTitle => 'نغمة التركيز';
+
+  @override
+  String get notifTasksSectionHeader => 'المهام والأنشطة';
+
+  @override
+  String get notifTasksToggleTitle => 'تذكيرات المهام';
+
+  @override
+  String get notifTasksToggleSub => 'مختصرة مع أزرار «تمت ✓» وتأجيل 30 دقيقة';
+
+  @override
+  String get notifMuteInPrayerTitle => 'احترام نافذة الصلاة';
+
+  @override
+  String get notifMuteInPrayerSub =>
+      'تأجيل تذكيرات المهام تلقائياً حتى تنتهي الصلاة';
+
+  @override
+  String get notifTaskSoundTitle => 'نغمة المهام';
+
+  @override
+  String get notifSummarySectionHeader => 'ملخصات اليوم';
+
+  @override
+  String get notifMorningSummaryTitle => 'ملخص أول اليوم';
+
+  @override
+  String get notifEveningSummaryTitle => 'ملخص نهاية اليوم';
+
+  @override
+  String get notifSummaryTimingTitle => 'تغيير التوقيت (ثابت / مرتبط بالصلاة)';
+
+  @override
+  String notifAfterFajrSub(int minutes) {
+    return 'بعد الفجر بـ $minutes دقيقة';
+  }
+
+  @override
+  String notifAfterIshaSub(int minutes) {
+    return 'بعد العشاء بـ $minutes دقيقة';
+  }
 }

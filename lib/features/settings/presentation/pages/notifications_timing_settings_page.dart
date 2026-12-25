@@ -10,8 +10,10 @@ import '../../../../application/providers.dart';
 import '../../../../core/errors/error_reporter.dart';
 import '../../../../core/ui_feedback.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
+import 'package:al_ribat/features/settings/domain/notification_preferences.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../../../services/app_permissions.dart';
+import '../widgets/notification_sound_picker_sheet.dart';
 import '../widgets/settings_ui_components.dart';
 
 class NotificationsTimingSettingsPage extends ConsumerStatefulWidget {
@@ -74,15 +76,17 @@ class _NotificationsTimingSettingsPageState
     }
   }
 
+  Future<void> _updateSettings(AppSettings updated) async {
+    await ref.read(settingsProvider.notifier).updateSettings(updated);
+    await ref.read(notificationServiceProvider).syncChannels(updated);
+  }
+
   Future<void> _onNotificationsToggled(
     AppSettings settings,
     bool value,
   ) async {
     if (value && !_isNotificationsSupported) {
-      appSnack(
-        context,
-        AppLocalizations.of(context).notifPlatformUnsupported,
-      );
+      appSnack(context, AppLocalizations.of(context).notifPlatformUnsupported);
       return;
     }
 
@@ -91,18 +95,80 @@ class _NotificationsTimingSettingsPageState
       await _refreshPermissions();
       if (_notifGranted == false) {
         if (mounted) {
-          appSnack(
-            context,
-            AppLocalizations.of(context).notifPermissionNeeded,
-          );
+          appSnack(context, AppLocalizations.of(context).notifPermissionNeeded);
         }
         return;
       }
     }
 
-    await ref.read(settingsProvider.notifier).updateSettings(
-          settings.copyWith(notificationsEnabled: value),
-        );
+    await _updateSettings(settings.copyWith(notificationsEnabled: value));
+  }
+
+  Future<void> _pickSoundForCategory({
+    required AppSettings settings,
+    required NotificationCategory category,
+    required String title,
+    required String channelName,
+  }) async {
+    final currentOption = switch (category) {
+      NotificationCategory.prayer => settings.prayerSound,
+      NotificationCategory.focus => settings.focusSound,
+      NotificationCategory.task => settings.taskSound,
+      NotificationCategory.summary => NotificationSoundOption.breeze,
+    };
+    final currentCustom = switch (category) {
+      NotificationCategory.prayer => settings.customPrayerSound,
+      NotificationCategory.focus => settings.customFocusSound,
+      NotificationCategory.task => settings.customTaskSound,
+      NotificationCategory.summary => null,
+    };
+    final picked = await showNotificationSoundPickerSheet(
+      context,
+      title: title,
+      category: category,
+      currentOption: currentOption,
+      currentCustom: currentCustom,
+      channelName: channelName,
+    );
+    if (picked == null) return;
+
+    final updated = switch (category) {
+      NotificationCategory.prayer => settings.copyWith(
+          prayerSound: picked.option,
+          customPrayerSound: picked.custom,
+        ),
+      NotificationCategory.focus => settings.copyWith(
+          focusSound: picked.option,
+          customFocusSound: picked.custom,
+        ),
+      NotificationCategory.task => settings.copyWith(
+          taskSound: picked.option,
+          customTaskSound: picked.custom,
+        ),
+      NotificationCategory.summary => settings,
+    };
+    await _updateSettings(updated);
+  }
+
+  String _formatTimeOfDay(int hour, int minute) {
+    final hh = hour.toString().padLeft(2, '0');
+    final mm = minute.toString().padLeft(2, '0');
+    return '$hh:$mm';
+  }
+
+  Future<void> _pickFixedTime(
+    BuildContext context, {
+    required int initialHour,
+    required int initialMinute,
+    required Future<void> Function(int hour, int minute) onPicked,
+  }) async {
+    final res = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: initialHour, minute: initialMinute),
+    );
+    if (res != null) {
+      await onPicked(res.hour, res.minute);
+    }
   }
 
   @override
@@ -130,6 +196,7 @@ class _NotificationsTimingSettingsPageState
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  // 1. General Status & Permissions
                   SettingsSectionHeader(
                     title: l10n.notifSectionTitle,
                     padding:
@@ -148,18 +215,23 @@ class _NotificationsTimingSettingsPageState
                         onChanged: (value) =>
                             _onNotificationsToggled(settings, value),
                       ),
-                      SettingsSwitchTile(
-                        icon: Icons.task_alt_rounded,
-                        iconColor: const Color(0xFF34C759),
-                        title: l10n.notifPhasePromptsTitle,
-                        subtitle: l10n.notifPhasePromptsSub,
-                        value: settings.phasePromptsEnabled,
-                        onChanged: (value) async {
+                      SettingsNavTile(
+                        icon: Icons.send_rounded,
+                        iconColor: theme.colorScheme.primary,
+                        title: l10n.notifSendTestTitle,
+                        subtitle: l10n.notifSendTestSub,
+                        onTap: () async {
+                          HapticFeedback.lightImpact();
+                          if (!_isNotificationsSupported) {
+                            appSnack(context, l10n.notifPlatformUnsupported);
+                            return;
+                          }
                           await ref
-                              .read(settingsProvider.notifier)
-                              .updateSettings(
-                                settings.copyWith(phasePromptsEnabled: value),
-                              );
+                              .read(notificationServiceProvider)
+                              .sendTestPrayerNotification(settings);
+                          if (context.mounted) {
+                            appSnack(context, l10n.notifTestSentToast);
+                          }
                         },
                       ),
                       if (_isAndroid) ...[
@@ -207,22 +279,40 @@ class _NotificationsTimingSettingsPageState
                       ],
                     ],
                   ),
+
+                  // 2. Prayer Entry & Check-in
                   SettingsSectionHeader(title: l10n.notifPrepHeader),
                   SettingsGroupCard(
                     children: [
+                      SettingsSwitchTile(
+                        icon: Icons.mosque_rounded,
+                        iconColor: const Color(0xFF10B981),
+                        title: l10n.notifPrayerEntryToggleTitle,
+                        subtitle: l10n.notifPrayerEntryToggleSub,
+                        value: settings.prayerEntryNotifEnabled,
+                        onChanged: (value) => _updateSettings(
+                          settings.copyWith(prayerEntryNotifEnabled: value),
+                        ),
+                      ),
+                      SettingsSwitchTile(
+                        icon: Icons.task_alt_rounded,
+                        iconColor: const Color(0xFF34C759),
+                        title: l10n.notifPhasePromptsTitle,
+                        subtitle: l10n.notifPhasePromptsSub,
+                        value: settings.phasePromptsEnabled,
+                        onChanged: (value) => _updateSettings(
+                          settings.copyWith(phasePromptsEnabled: value),
+                        ),
+                      ),
                       SettingsSwitchTile(
                         icon: Icons.self_improvement_rounded,
                         iconColor: const Color(0xFF5856D6),
                         title: l10n.notifQuietModeTitle,
                         subtitle: l10n.notifQuietModeSub,
                         value: settings.focusModeEnabled,
-                        onChanged: (value) async {
-                          await ref
-                              .read(settingsProvider.notifier)
-                              .updateSettings(
-                                settings.copyWith(focusModeEnabled: value),
-                              );
-                        },
+                        onChanged: (value) => _updateSettings(
+                          settings.copyWith(focusModeEnabled: value),
+                        ),
                       ),
                       AnimatedSize(
                         duration: const Duration(milliseconds: 260),
@@ -230,12 +320,8 @@ class _NotificationsTimingSettingsPageState
                         alignment: Alignment.topCenter,
                         child: settings.focusModeEnabled
                             ? Padding(
-                                padding: const EdgeInsets.fromLTRB(
-                                  16,
-                                  12,
-                                  16,
-                                  16,
-                                ),
+                                padding:
+                                    const EdgeInsets.fromLTRB(16, 12, 16, 16),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -272,14 +358,11 @@ class _NotificationsTimingSettingsPageState
                                               onTap: () async {
                                                 if (selected) return;
                                                 HapticFeedback.selectionClick();
-                                                await ref
-                                                    .read(settingsProvider
-                                                        .notifier)
-                                                    .updateSettings(
-                                                      settings.copyWith(
-                                                        focusLeadMinutes: mins,
-                                                      ),
-                                                    );
+                                                await _updateSettings(
+                                                  settings.copyWith(
+                                                    focusLeadMinutes: mins,
+                                                  ),
+                                                );
                                               },
                                               child: AnimatedContainer(
                                                 duration: const Duration(
@@ -297,7 +380,8 @@ class _NotificationsTimingSettingsPageState
                                                       : theme.colorScheme
                                                           .surfaceContainerHighest
                                                           .withValues(
-                                                              alpha: 0.65),
+                                                          alpha: 0.65,
+                                                        ),
                                                   borderRadius:
                                                       BorderRadius.circular(11),
                                                 ),
@@ -328,8 +412,225 @@ class _NotificationsTimingSettingsPageState
                               )
                             : const SizedBox.shrink(),
                       ),
+                      SettingsNavTile(
+                        icon: Icons.music_note_rounded,
+                        iconColor: const Color(0xFF0EA5E9),
+                        title: l10n.notifPrayerSoundTitle,
+                        subtitle: notificationSoundLabel(
+                          l10n,
+                          settings.prayerSound,
+                          customSound: settings.customPrayerSound,
+                        ),
+                        onTap: () => _pickSoundForCategory(
+                          settings: settings,
+                          category: NotificationCategory.prayer,
+                          title: l10n.notifPrayerSoundTitle,
+                          channelName: l10n.notifPrePrayerChannel,
+                        ),
+                      ),
                     ],
                   ),
+
+                  // 3. Focus Sessions
+                  SettingsSectionHeader(title: l10n.notifFocusSectionHeader),
+                  SettingsGroupCard(
+                    children: [
+                      SettingsSwitchTile(
+                        icon: Icons.timer_rounded,
+                        iconColor: const Color(0xFF38BDF8),
+                        title: l10n.notifFocusCompleteToggleTitle,
+                        subtitle: l10n.notifFocusCompleteToggleSub,
+                        value: settings.focusCompleteNotifEnabled,
+                        onChanged: (value) => _updateSettings(
+                          settings.copyWith(focusCompleteNotifEnabled: value),
+                        ),
+                      ),
+                      SettingsNavTile(
+                        icon: Icons.music_note_rounded,
+                        iconColor: const Color(0xFF6366F1),
+                        title: l10n.notifFocusSoundTitle,
+                        subtitle: notificationSoundLabel(
+                          l10n,
+                          settings.focusSound,
+                          customSound: settings.customFocusSound,
+                        ),
+                        onTap: () => _pickSoundForCategory(
+                          settings: settings,
+                          category: NotificationCategory.focus,
+                          title: l10n.notifFocusSoundTitle,
+                          channelName: l10n.notifFocusEndedChannel,
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  // 4. Tasks & Activities
+                  SettingsSectionHeader(title: l10n.notifTasksSectionHeader),
+                  SettingsGroupCard(
+                    children: [
+                      SettingsSwitchTile(
+                        icon: Icons.checklist_rounded,
+                        iconColor: const Color(0xFFF59E0B),
+                        title: l10n.notifTasksToggleTitle,
+                        subtitle: l10n.notifTasksToggleSub,
+                        value: settings.taskRemindersEnabled,
+                        onChanged: (value) => _updateSettings(
+                          settings.copyWith(taskRemindersEnabled: value),
+                        ),
+                      ),
+                      SettingsSwitchTile(
+                        icon: Icons.volume_off_rounded,
+                        iconColor: const Color(0xFF14B8A6),
+                        title: l10n.notifMuteInPrayerTitle,
+                        subtitle: l10n.notifMuteInPrayerSub,
+                        value: settings.muteTasksDuringPrayerWindow,
+                        onChanged: (value) => _updateSettings(
+                          settings.copyWith(muteTasksDuringPrayerWindow: value),
+                        ),
+                      ),
+                      SettingsNavTile(
+                        icon: Icons.music_note_rounded,
+                        iconColor: const Color(0xFFEC4899),
+                        title: l10n.notifTaskSoundTitle,
+                        subtitle: notificationSoundLabel(
+                          l10n,
+                          settings.taskSound,
+                          customSound: settings.customTaskSound,
+                        ),
+                        onTap: () => _pickSoundForCategory(
+                          settings: settings,
+                          category: NotificationCategory.task,
+                          title: l10n.notifTaskSoundTitle,
+                          channelName: l10n.notifActsChannel,
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  // 5. Daily Summaries
+                  SettingsSectionHeader(title: l10n.notifSummarySectionHeader),
+                  SettingsGroupCard(
+                    children: [
+                      SettingsSwitchTile(
+                        icon: Icons.wb_twilight_rounded,
+                        iconColor: const Color(0xFFF59E0B),
+                        title: l10n.notifMorningSummaryTitle,
+                        subtitle: settings.morningSummaryMode ==
+                                SummaryTimingMode.afterPrayer
+                            ? l10n.notifAfterFajrSub(
+                                settings.morningSummaryOffsetMinutes,
+                              )
+                            : _formatTimeOfDay(
+                                settings.morningSummaryHour,
+                                settings.morningSummaryMinute,
+                              ),
+                        value: settings.morningSummaryEnabled,
+                        onChanged: (value) => _updateSettings(
+                          settings.copyWith(morningSummaryEnabled: value),
+                        ),
+                      ),
+                      if (settings.morningSummaryEnabled)
+                        SettingsNavTile(
+                          icon: Icons.schedule_rounded,
+                          iconColor: const Color(0xFFF59E0B),
+                          title: l10n.notifSummaryTimingTitle,
+                          subtitle: settings.morningSummaryMode ==
+                                  SummaryTimingMode.afterPrayer
+                              ? l10n.notifAfterFajrSub(
+                                  settings.morningSummaryOffsetMinutes,
+                                )
+                              : _formatTimeOfDay(
+                                  settings.morningSummaryHour,
+                                  settings.morningSummaryMinute,
+                                ),
+                          onTap: () async {
+                            if (settings.morningSummaryMode ==
+                                SummaryTimingMode.afterPrayer) {
+                              await _pickFixedTime(
+                                context,
+                                initialHour: settings.morningSummaryHour,
+                                initialMinute: settings.morningSummaryMinute,
+                                onPicked: (h, m) => _updateSettings(
+                                  settings.copyWith(
+                                    morningSummaryMode:
+                                        SummaryTimingMode.fixedTime,
+                                    morningSummaryHour: h,
+                                    morningSummaryMinute: m,
+                                  ),
+                                ),
+                              );
+                            } else {
+                              await _updateSettings(
+                                settings.copyWith(
+                                  morningSummaryMode:
+                                      SummaryTimingMode.afterPrayer,
+                                ),
+                              );
+                            }
+                          },
+                        ),
+                      SettingsSwitchTile(
+                        icon: Icons.nights_stay_rounded,
+                        iconColor: const Color(0xFF8B5CF6),
+                        title: l10n.notifEveningSummaryTitle,
+                        subtitle: settings.eveningSummaryMode ==
+                                SummaryTimingMode.afterPrayer
+                            ? l10n.notifAfterIshaSub(
+                                settings.eveningSummaryOffsetMinutes,
+                              )
+                            : _formatTimeOfDay(
+                                settings.eveningSummaryHour,
+                                settings.eveningSummaryMinute,
+                              ),
+                        value: settings.eveningSummaryEnabled,
+                        onChanged: (value) => _updateSettings(
+                          settings.copyWith(eveningSummaryEnabled: value),
+                        ),
+                      ),
+                      if (settings.eveningSummaryEnabled)
+                        SettingsNavTile(
+                          icon: Icons.schedule_rounded,
+                          iconColor: const Color(0xFF8B5CF6),
+                          title: l10n.notifSummaryTimingTitle,
+                          subtitle: settings.eveningSummaryMode ==
+                                  SummaryTimingMode.afterPrayer
+                              ? l10n.notifAfterIshaSub(
+                                  settings.eveningSummaryOffsetMinutes,
+                                )
+                              : _formatTimeOfDay(
+                                  settings.eveningSummaryHour,
+                                  settings.eveningSummaryMinute,
+                                ),
+                          onTap: () async {
+                            if (settings.eveningSummaryMode ==
+                                SummaryTimingMode.afterPrayer) {
+                              await _pickFixedTime(
+                                context,
+                                initialHour: settings.eveningSummaryHour,
+                                initialMinute: settings.eveningSummaryMinute,
+                                onPicked: (h, m) => _updateSettings(
+                                  settings.copyWith(
+                                    eveningSummaryMode:
+                                        SummaryTimingMode.fixedTime,
+                                    eveningSummaryHour: h,
+                                    eveningSummaryMinute: m,
+                                  ),
+                                ),
+                              );
+                            } else {
+                              await _updateSettings(
+                                settings.copyWith(
+                                  eveningSummaryMode:
+                                      SummaryTimingMode.afterPrayer,
+                                ),
+                              );
+                            }
+                          },
+                        ),
+                    ],
+                  ),
+
+                  // 6. Prayer Window Duration
                   SettingsSectionHeader(title: l10n.notifWindowHeader),
                   SettingsGroupCard(
                     children: [
@@ -384,13 +685,11 @@ class _NotificationsTimingSettingsPageState
                                       settings.prayerSlotDurationMinutes) {
                                     return;
                                   }
-                                  await ref
-                                      .read(settingsProvider.notifier)
-                                      .updateSettings(
-                                        settings.copyWith(
-                                          prayerSlotDurationMinutes: rounded,
-                                        ),
-                                      );
+                                  await _updateSettings(
+                                    settings.copyWith(
+                                      prayerSlotDurationMinutes: rounded,
+                                    ),
+                                  );
                                 },
                               ),
                             ),

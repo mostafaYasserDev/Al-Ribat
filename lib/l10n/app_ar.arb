@@ -2687,5 +2687,137 @@
   "onboardingEnableLocationDone": "تم تحديد الموقع بنجاح",
   "onboardingEnableLocationManual": "اختيار المدينة يدوياً",
   "onboardingEnableNotif": "تفعيل تنبيهات الصلاة",
-  "onboardingEnableNotifDone": "تم تفعيل التنبيهات"
+  "onboardingEnableNotifDone": "تم تفعيل التنبيهات",
+  "notifSummaryChannelName": "ملخصات اليوم",
+  "notifPrayerEntryTitle1": "حان وقت صلاة {prayer}",
+  "@notifPrayerEntryTitle1": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPrayerEntryTitle2": "أرحنا بها — وقت {prayer}",
+  "@notifPrayerEntryTitle2": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPrayerEntryTitle3": "وقتك الأهم الآن: {prayer}",
+  "@notifPrayerEntryTitle3": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPrayerEntryBody": "دقائق هادئة تُرتّب يومك؛ اضغط للتأكيد بعد فراغك.",
+  "notifPrayerCheckTitle1": "هل أدّيت صلاة {prayer}؟",
+  "@notifPrayerCheckTitle1": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPrayerCheckTitle2": "تذكير لطيف بصلاة {prayer}",
+  "@notifPrayerCheckTitle2": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPrayerCheckBody": "دقيقتان من السكينة تكفيان — يُلغى فوراً عند التأكيد.",
+  "notifActionPrayed": "صليت ✓",
+  "notifActionSnooze15": "بعد 15 د",
+  "notifActionDone": "تمت ✓",
+  "notifActionSnooze30": "تأجيل 30 د",
+  "notifActionBreak5": "استراحة 5 د",
+  "notifActionWriteNote": "دوّن خاطرة",
+  "notifActionStartDay": "ابدأ يومك",
+  "notifActionWriteReflection": "دوّن تأملك",
+  "notifTaskBodyDefault": "اضغط لإنجازها أو تأجيلها بهدوء.",
+  "notifFocusEndedTitleMin": "انتهت جلستك · {minutes} د",
+  "@notifFocusEndedTitleMin": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "notifMorningTitle": "صباح السكينة — أول يومك",
+  "notifMorningBody": "لديك {count} مهام اليوم · القادم: {nextPrayer}.",
+  "@notifMorningBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "nextPrayer": {
+        "type": "String"
+      }
+    }
+  },
+  "notifEveningTitle": "ختام يومك — لمحة هادئة",
+  "notifEveningBody": "الصلاة {prayed}/5 · المهام {tasks} · التركيز {focusMin} د.",
+  "@notifEveningBody": {
+    "placeholders": {
+      "prayed": {
+        "type": "int"
+      },
+      "tasks": {
+        "type": "int"
+      },
+      "focusMin": {
+        "type": "int"
+      }
+    }
+  },
+  "notifSoundCalm": "سكون",
+  "notifSoundChime": "صفاء",
+  "notifSoundBreeze": "نسيم",
+  "notifSoundResonant": "وقار",
+  "notifSoundSystem": "نغمة النظام",
+  "notifSoundSilent": "صامت",
+  "notifSoundCustom": "ملف صوتي مخصّص",
+  "notifSoundPickFile": "اختر ملفاً صوتياً من الهاتف",
+  "notifSoundImportFailed": "تعذّر حفظ الملف الصوتي. جرّب ملفاً أصغر (MP3 / OGG / WAV).",
+  "notifSendTestTitle": "جرّب إشعاراً الآن",
+  "notifSendTestSub": "استمع للنغمة وجرّب أزرار «صليت ✓» والتأجيل",
+  "notifTestSentToast": "تم إرسال إشعار تجريبي",
+  "notifPrayerEntryToggleTitle": "إشعار دخول وقت الصلاة",
+  "notifPrayerEntryToggleSub": "مع أزرار «صليت ✓» وتأجيل 15 دقيقة",
+  "notifPrayerSoundTitle": "نغمة الصلاة",
+  "notifFocusSectionHeader": "التركيز العميق",
+  "notifFocusCompleteToggleTitle": "إشعار انتهاء جلسة التركيز",
+  "notifFocusCompleteToggleSub": "مع أزرار الاستراحة وتدوين خاطرة",
+  "notifFocusSoundTitle": "نغمة التركيز",
+  "notifTasksSectionHeader": "المهام والأنشطة",
+  "notifTasksToggleTitle": "تذكيرات المهام",
+  "notifTasksToggleSub": "مختصرة مع أزرار «تمت ✓» وتأجيل 30 دقيقة",
+  "notifMuteInPrayerTitle": "احترام نافذة الصلاة",
+  "notifMuteInPrayerSub": "تأجيل تذكيرات المهام تلقائياً حتى تنتهي الصلاة",
+  "notifTaskSoundTitle": "نغمة المهام",
+  "notifSummarySectionHeader": "ملخصات اليوم",
+  "notifMorningSummaryTitle": "ملخص أول اليوم",
+  "notifEveningSummaryTitle": "ملخص نهاية اليوم",
+  "notifSummaryTimingTitle": "تغيير التوقيت (ثابت / مرتبط بالصلاة)",
+  "notifAfterFajrSub": "بعد الفجر بـ {minutes} دقيقة",
+  "@notifAfterFajrSub": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "notifAfterIshaSub": "بعد العشاء بـ {minutes} دقيقة",
+  "@notifAfterIshaSub": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  }
 }

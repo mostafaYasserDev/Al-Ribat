@@ -73,6 +73,9 @@
 
         <!-- مطلوب من flutter_local_notifications v16+: بدون هذا لا تُعرض الإشعارات المجدولة -->
         <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ActionBroadcastReceiver"
+            android:exported="false" />
+        <receiver
             android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"
             android:exported="false" />
         <receiver

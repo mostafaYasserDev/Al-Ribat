@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../domain/app_settings.dart';
+import '../domain/notification_preferences.dart';
 
 T _parseEnum<T extends Enum>(List<T> values, String? name, T fallback) {
   if (name == null) return fallback;
@@ -52,6 +53,29 @@ class AppSettingsModel extends AppSettings {
     super.language = AppLanguage.ar,
     super.showProjectTasksOnHome = false,
     super.projectHomeVisibility = const {},
+    super.prayerEntryNotifEnabled = true,
+    super.prayerSound = NotificationSoundOption.calm,
+    super.customPrayerSound,
+    super.focusCompleteNotifEnabled = true,
+    super.focusSound = NotificationSoundOption.chime,
+    super.customFocusSound,
+    super.taskRemindersEnabled = true,
+    super.taskSound = NotificationSoundOption.breeze,
+    super.customTaskSound,
+    super.muteTasksDuringPrayerWindow = true,
+    super.morningSummaryEnabled = true,
+    super.morningSummaryMode = SummaryTimingMode.afterPrayer,
+    super.morningSummaryOffsetMinutes = 25,
+    super.morningSummaryHour = 7,
+    super.morningSummaryMinute = 30,
+    super.eveningSummaryEnabled = true,
+    super.eveningSummaryMode = SummaryTimingMode.afterPrayer,
+    super.eveningSummaryOffsetMinutes = 30,
+    super.eveningSummaryHour = 21,
+    super.eveningSummaryMinute = 30,
+    super.quietHoursEnabled = false,
+    super.quietStartHour = 23,
+    super.quietEndHour = 5,
   });
 
   factory AppSettingsModel.fromEntity(AppSettings settings) {
@@ -85,6 +109,29 @@ class AppSettingsModel extends AppSettings {
       language: settings.language,
       showProjectTasksOnHome: settings.showProjectTasksOnHome,
       projectHomeVisibility: settings.projectHomeVisibility,
+      prayerEntryNotifEnabled: settings.prayerEntryNotifEnabled,
+      prayerSound: settings.prayerSound,
+      customPrayerSound: settings.customPrayerSound,
+      focusCompleteNotifEnabled: settings.focusCompleteNotifEnabled,
+      focusSound: settings.focusSound,
+      customFocusSound: settings.customFocusSound,
+      taskRemindersEnabled: settings.taskRemindersEnabled,
+      taskSound: settings.taskSound,
+      customTaskSound: settings.customTaskSound,
+      muteTasksDuringPrayerWindow: settings.muteTasksDuringPrayerWindow,
+      morningSummaryEnabled: settings.morningSummaryEnabled,
+      morningSummaryMode: settings.morningSummaryMode,
+      morningSummaryOffsetMinutes: settings.morningSummaryOffsetMinutes,
+      morningSummaryHour: settings.morningSummaryHour,
+      morningSummaryMinute: settings.morningSummaryMinute,
+      eveningSummaryEnabled: settings.eveningSummaryEnabled,
+      eveningSummaryMode: settings.eveningSummaryMode,
+      eveningSummaryOffsetMinutes: settings.eveningSummaryOffsetMinutes,
+      eveningSummaryHour: settings.eveningSummaryHour,
+      eveningSummaryMinute: settings.eveningSummaryMinute,
+      quietHoursEnabled: settings.quietHoursEnabled,
+      quietStartHour: settings.quietStartHour,
+      quietEndHour: settings.quietEndHour,
     );
   }
 
@@ -171,6 +218,68 @@ class AppSettingsModel extends AppSettings {
       showProjectTasksOnHome: json['showProjectTasksOnHome'] as bool? ??
           defaults.showProjectTasksOnHome,
       projectHomeVisibility: _parseBoolMap(json['projectHomeVisibility']),
+      prayerEntryNotifEnabled: json['prayerEntryNotifEnabled'] as bool? ??
+          defaults.prayerEntryNotifEnabled,
+      prayerSound: _parseEnum(
+        NotificationSoundOption.values,
+        json['prayerSound'] as String?,
+        defaults.prayerSound,
+      ),
+      customPrayerSound:
+          CustomNotificationSound.fromJson(json['customPrayerSound']),
+      focusCompleteNotifEnabled: json['focusCompleteNotifEnabled'] as bool? ??
+          defaults.focusCompleteNotifEnabled,
+      focusSound: _parseEnum(
+        NotificationSoundOption.values,
+        json['focusSound'] as String?,
+        defaults.focusSound,
+      ),
+      customFocusSound:
+          CustomNotificationSound.fromJson(json['customFocusSound']),
+      taskRemindersEnabled: json['taskRemindersEnabled'] as bool? ??
+          defaults.taskRemindersEnabled,
+      taskSound: _parseEnum(
+        NotificationSoundOption.values,
+        json['taskSound'] as String?,
+        defaults.taskSound,
+      ),
+      customTaskSound:
+          CustomNotificationSound.fromJson(json['customTaskSound']),
+      muteTasksDuringPrayerWindow:
+          json['muteTasksDuringPrayerWindow'] as bool? ??
+              defaults.muteTasksDuringPrayerWindow,
+      morningSummaryEnabled: json['morningSummaryEnabled'] as bool? ??
+          defaults.morningSummaryEnabled,
+      morningSummaryMode: _parseEnum(
+        SummaryTimingMode.values,
+        json['morningSummaryMode'] as String?,
+        defaults.morningSummaryMode,
+      ),
+      morningSummaryOffsetMinutes:
+          json['morningSummaryOffsetMinutes'] as int? ??
+              defaults.morningSummaryOffsetMinutes,
+      morningSummaryHour:
+          json['morningSummaryHour'] as int? ?? defaults.morningSummaryHour,
+      morningSummaryMinute:
+          json['morningSummaryMinute'] as int? ?? defaults.morningSummaryMinute,
+      eveningSummaryEnabled: json['eveningSummaryEnabled'] as bool? ??
+          defaults.eveningSummaryEnabled,
+      eveningSummaryMode: _parseEnum(
+        SummaryTimingMode.values,
+        json['eveningSummaryMode'] as String?,
+        defaults.eveningSummaryMode,
+      ),
+      eveningSummaryOffsetMinutes:
+          json['eveningSummaryOffsetMinutes'] as int? ??
+              defaults.eveningSummaryOffsetMinutes,
+      eveningSummaryHour:
+          json['eveningSummaryHour'] as int? ?? defaults.eveningSummaryHour,
+      eveningSummaryMinute:
+          json['eveningSummaryMinute'] as int? ?? defaults.eveningSummaryMinute,
+      quietHoursEnabled:
+          json['quietHoursEnabled'] as bool? ?? defaults.quietHoursEnabled,
+      quietStartHour: json['quietStartHour'] as int? ?? defaults.quietStartHour,
+      quietEndHour: json['quietEndHour'] as int? ?? defaults.quietEndHour,
     );
   }
 
@@ -205,6 +314,29 @@ class AppSettingsModel extends AppSettings {
       'language': language.name,
       'showProjectTasksOnHome': showProjectTasksOnHome,
       'projectHomeVisibility': projectHomeVisibility,
+      'prayerEntryNotifEnabled': prayerEntryNotifEnabled,
+      'prayerSound': prayerSound.name,
+      'customPrayerSound': customPrayerSound?.toJson(),
+      'focusCompleteNotifEnabled': focusCompleteNotifEnabled,
+      'focusSound': focusSound.name,
+      'customFocusSound': customFocusSound?.toJson(),
+      'taskRemindersEnabled': taskRemindersEnabled,
+      'taskSound': taskSound.name,
+      'customTaskSound': customTaskSound?.toJson(),
+      'muteTasksDuringPrayerWindow': muteTasksDuringPrayerWindow,
+      'morningSummaryEnabled': morningSummaryEnabled,
+      'morningSummaryMode': morningSummaryMode.name,
+      'morningSummaryOffsetMinutes': morningSummaryOffsetMinutes,
+      'morningSummaryHour': morningSummaryHour,
+      'morningSummaryMinute': morningSummaryMinute,
+      'eveningSummaryEnabled': eveningSummaryEnabled,
+      'eveningSummaryMode': eveningSummaryMode.name,
+      'eveningSummaryOffsetMinutes': eveningSummaryOffsetMinutes,
+      'eveningSummaryHour': eveningSummaryHour,
+      'eveningSummaryMinute': eveningSummaryMinute,
+      'quietHoursEnabled': quietHoursEnabled,
+      'quietStartHour': quietStartHour,
+      'quietEndHour': quietEndHour,
     });
   }
 }

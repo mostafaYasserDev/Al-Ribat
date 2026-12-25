@@ -560,6 +560,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
         await ref.read(notificationServiceProvider).showFocusSessionComplete(
               sessionTitle: work.title,
               body: ActiveL10n.current.focusShortBreakBody,
+              plannedMinutes: work.plannedMinutes,
             );
       } catch (e, st) {
         reportError('ActiveFocusNotifier.showFocusSessionComplete', e, st);
@@ -725,6 +726,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
         await ref.read(notificationServiceProvider).showFocusSessionComplete(
               sessionTitle: title,
               body: quote,
+              plannedMinutes: planned,
             );
       } catch (e, st) {
         reportError('ActiveFocusNotifier.showFocusSessionCompleteEnd', e, st);

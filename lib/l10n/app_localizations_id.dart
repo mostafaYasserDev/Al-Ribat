@@ -5698,4 +5698,191 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get onboardingEnableNotifDone => 'Pengingat diaktifkan';
+
+  @override
+  String get notifSummaryChannelName => 'Ringkasan Harian';
+
+  @override
+  String notifPrayerEntryTitle1(String prayer) {
+    return 'Waktu salat $prayer telah tiba';
+  }
+
+  @override
+  String notifPrayerEntryTitle2(String prayer) {
+    return 'Tenangkan hati dengan $prayer';
+  }
+
+  @override
+  String notifPrayerEntryTitle3(String prayer) {
+    return 'Momen terpentingmu sekarang: $prayer';
+  }
+
+  @override
+  String get notifPrayerEntryBody =>
+      'Beberapa menit tenang yang menata harimu; ketuk untuk konfirmasi.';
+
+  @override
+  String notifPrayerCheckTitle1(String prayer) {
+    return 'Sudahkah kamu salat $prayer?';
+  }
+
+  @override
+  String notifPrayerCheckTitle2(String prayer) {
+    return 'Pengingat lembut untuk $prayer';
+  }
+
+  @override
+  String get notifPrayerCheckBody =>
+      'Dua menit tenang sudah cukup — langsung hilang saat dikonfirmasi.';
+
+  @override
+  String get notifActionPrayed => 'Sudah ✓';
+
+  @override
+  String get notifActionSnooze15 => '15m lagi';
+
+  @override
+  String get notifActionDone => 'Selesai ✓';
+
+  @override
+  String get notifActionSnooze30 => 'Tunda 30m';
+
+  @override
+  String get notifActionBreak5 => 'Istirahat 5m';
+
+  @override
+  String get notifActionWriteNote => 'Tulis catatan';
+
+  @override
+  String get notifActionStartDay => 'Mulai hari';
+
+  @override
+  String get notifActionWriteReflection => 'Tulis refleksi';
+
+  @override
+  String get notifTaskBodyDefault => 'Ketuk untuk menyelesaikan atau menunda.';
+
+  @override
+  String notifFocusEndedTitleMin(int minutes) {
+    return 'Sesi selesai · ${minutes}m';
+  }
+
+  @override
+  String get notifMorningTitle => 'Pagi penuh tenang — Awal harimu';
+
+  @override
+  String notifMorningBody(int count, String nextPrayer) {
+    return '$count tugas hari ini · Berikutnya: $nextPrayer.';
+  }
+
+  @override
+  String get notifEveningTitle => 'Akhir hari — Ringkasan tenang';
+
+  @override
+  String notifEveningBody(int prayed, int tasks, int focusMin) {
+    return 'Salat $prayed/5 · Tugas $tasks · Fokus ${focusMin}m.';
+  }
+
+  @override
+  String get notifSoundCalm => 'Tenang';
+
+  @override
+  String get notifSoundChime => 'Jernih';
+
+  @override
+  String get notifSoundBreeze => 'Sepoi';
+
+  @override
+  String get notifSoundResonant => 'Khidmat';
+
+  @override
+  String get notifSoundSystem => 'Bawaan sistem';
+
+  @override
+  String get notifSoundSilent => 'Senyap';
+
+  @override
+  String get notifSoundCustom => 'File audio kustom';
+
+  @override
+  String get notifSoundPickFile => 'Pilih file audio dari perangkat';
+
+  @override
+  String get notifSoundImportFailed =>
+      'Gagal menyimpan file audio. Coba MP3 / OGG / WAV yang lebih kecil.';
+
+  @override
+  String get notifSendTestTitle => 'Kirim notifikasi uji';
+
+  @override
+  String get notifSendTestSub =>
+      'Dengar nadanya dan uji tombol Sudah ✓ & tunda';
+
+  @override
+  String get notifTestSentToast => 'Notifikasi uji terkirim';
+
+  @override
+  String get notifPrayerEntryToggleTitle => 'Peringatan masuk waktu salat';
+
+  @override
+  String get notifPrayerEntryToggleSub =>
+      'Dengan tombol Sudah ✓ dan tunda 15 menit';
+
+  @override
+  String get notifPrayerSoundTitle => 'Nada salat';
+
+  @override
+  String get notifFocusSectionHeader => 'Fokus Mendalam';
+
+  @override
+  String get notifFocusCompleteToggleTitle => 'Peringatan selesai fokus';
+
+  @override
+  String get notifFocusCompleteToggleSub =>
+      'Dengan tombol istirahat dan catatan cepat';
+
+  @override
+  String get notifFocusSoundTitle => 'Nada fokus';
+
+  @override
+  String get notifTasksSectionHeader => 'Tugas & Kebiasaan';
+
+  @override
+  String get notifTasksToggleTitle => 'Pengingat tugas';
+
+  @override
+  String get notifTasksToggleSub =>
+      'Ringkas dengan tombol Selesai ✓ dan tunda 30m';
+
+  @override
+  String get notifMuteInPrayerTitle => 'Hormati waktu salat';
+
+  @override
+  String get notifMuteInPrayerSub =>
+      'Geser pengingat tugas otomatis hingga salat selesai';
+
+  @override
+  String get notifTaskSoundTitle => 'Nada tugas';
+
+  @override
+  String get notifSummarySectionHeader => 'Ringkasan Harian';
+
+  @override
+  String get notifMorningSummaryTitle => 'Ringkasan awal hari';
+
+  @override
+  String get notifEveningSummaryTitle => 'Ulasan akhir hari';
+
+  @override
+  String get notifSummaryTimingTitle => 'Ubah waktu (tetap / terkait salat)';
+
+  @override
+  String notifAfterFajrSub(int minutes) {
+    return '$minutes menit setelah Subuh';
+  }
+
+  @override
+  String notifAfterIshaSub(int minutes) {
+    return '$minutes menit setelah Isya';
+  }
 }
