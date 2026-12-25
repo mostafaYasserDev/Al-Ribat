@@ -124,7 +124,7 @@ void main() {
     await tester.pumpWidget(buildTestApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('الـــربــــاط'), findsOneWidget);
+    expect(find.text('الرباط'), findsOneWidget);
     expect(find.byType(HomeDatePill), findsOneWidget);
     expect(find.byType(HomePrayerHeroCard), findsOneWidget);
     expect(find.text('الفجر'), findsOneWidget);

@@ -68,14 +68,15 @@ void main() {
     expect(decoded.fontFamily, AppFontFamily.rubik);
   });
 
-  test('kashidaDisplay applies only for Arabic with Thmanyah font', () {
+  test('kashidaDisplay preserves clean text while swash features are enabled',
+      () {
     expect(
       AppTypography.kashidaDisplay(
         'الرباط',
         fontFamily: AppFontFamily.thmanyah,
         locale: const Locale('ar'),
       ),
-      'الـــربــــاط',
+      'الرباط',
     );
     expect(
       AppTypography.kashidaDisplay(
@@ -83,7 +84,11 @@ void main() {
         fontFamily: AppFontFamily.thmanyah,
         locale: const Locale('ar'),
       ),
-      'المشـاريع',
+      'المشاريع',
+    );
+    expect(
+      AppTypography.thmanyahSwashFeatures.map((f) => f.feature),
+      containsAll(['swsh', 'salt', 'calt', 'liga']),
     );
     expect(
       AppTypography.kashidaDisplay(

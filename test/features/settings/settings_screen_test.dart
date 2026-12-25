@@ -72,7 +72,7 @@ void main() {
     await tester.pumpWidget(buildTestApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('الإعـدادات'), findsOneWidget);
+    expect(find.text('الإعدادات'), findsOneWidget);
     expect(find.text('التخصيص والمظهر'), findsOneWidget);
     expect(find.text('الصلاة والتنبيهات'), findsOneWidget);
     expect(find.text('قفل التطبيق'), findsOneWidget);

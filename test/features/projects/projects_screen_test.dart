@@ -89,7 +89,7 @@ void main() {
     await tester.pumpWidget(buildTestApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('المشـاريع'), findsOneWidget);
+    expect(find.text('المشاريع'), findsOneWidget);
     expect(find.text('ختمة القرآن'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('مهام عامة (غير مرتبطة بمشروع)'),

@@ -1,384 +1,259 @@
 (function () {
   var SUPPORTED = ["ar", "en", "id", "tr", "fr", "ur"];
   var RTL = { ar: true, ur: true };
-
-  var LABELS = {
-    ar: "العربية",
-    en: "English",
-    id: "Bahasa",
-    tr: "Türkçe",
-    fr: "Français",
-    ur: "اردو"
-  };
+  var LABELS = { ar: "العربية", en: "English", id: "Bahasa", tr: "Türkçe", fr: "Français", ur: "اردو" };
 
   var I18N = {
     ar: {
       pageTitle: "الرباط — الصلاة محور يومك",
-      brand: "الـــربــــاط",
-      brandShort: "الرباط",
-      navFeatures: "التجربة",
-      navShowcase: "من الداخل",
-      navTesters: "المختبرون",
-      navDownload: "التحميل",
-      navPrivacy: "الخصوصية",
-      navCta: "حمّل الآن ↓",
-      eyebrow: "الرباط ٢.٢ • لأندرويد",
-      heroH1a: "يومك…",
-      heroH1b: "كما خُلق ليكون.",
-      heroLead: "لا تتصارع مع الوقت؛ دع الصلاة ترسم إيقاع يومك. من الفجر إلى العشاء، كل ساعةٍ في موضعها، وكل عملٍ في بركته.",
-      ctaJoin: "١. انضم لقائمة المختبرين ↗",
-      ctaPlay: "٢. فعّل وحمّل من Google Play ↗",
-      ctaDirect: "أو التنزيل المباشر لهاتفك ↓",
-      fw1: "🕌 الفجر ٠٥:٠٤",
-      fw2: "🔥 ثبات ١٤ يوماً",
-      fw3: "⏱️ تركيز ٢٥ د",
-      featTitle: "سكونٌ في التخطيط. ثباتٌ في الإنجاز.",
-      featSub: "تتآلف أوقاتك، وعاداتك، وتأملاتك في مساحةٍ واحدة تُشبه صفاء الفجر.",
-      b1Tag: "جوهر الرباط",
-      b1Title: "أوقاتك بين الصلوات الخمس",
-      b1Desc: "ينقسم يومك طبيعياً إلى خمس فتراتٍ مباركة؛ فتضع لكل وقتٍ ما يليق به من عبادةٍ وعملٍ وراحة دون ازدحام.",
+      brand: "الرباط",
+      navFeatures: "التجربة", navShowcase: "المعاينة", navDownload: "التحميل", navSupport: "الدعم", navPrivacy: "الخصوصية",
+      heroH1a: "يومك،", heroH1b: "على إيقاع الصلاة.",
+      heroLead: "تطبيق هادئ مجاني بالكامل وبدون إعلانات. يجمع مهامك وجلسات تركيزك ومشاريعك بين الصلوات الخمس.",
+      ctaDownload: "حمّل التطبيق", ctaPlay: "Google Play (مختبرون)",
       p0: "الفجر", p1: "الظهر", p2: "العصر", p3: "المغرب", p4: "العشاء",
-      b2Tag: "التركيز العميق",
-      b2Title: "انقطع عمّا يشتتك",
-      b2Desc: "جلسات تركيزٍ تبقى متصلةً حتى لو أغلقت الشاشة، لتحفظ لوقتك هيبته ولعملك إتقانه.",
-      b2Active: "جلسة نشطة",
-      b2ActiveSub: "تعمل بهدوء في الخلفية",
-      b3Tag: "المشاريع والعادات",
-      b3Title: "خطواتٌ صغيرة، وأثرٌ ممتد",
-      b3Desc: "رتّب أهدافك القابلة للقياس ومشاريعك اليومية في مجموعاتٍ واضحة مع مشاركة ملفات .ribat وQR.",
-      b3Today: "إنجاز اليوم",
-      b4Tag: "الإحصاءات",
-      b4Title: "مرآةٌ صادقة ليومك",
-      b4Desc: "اكتشف أبرك ساعاتك إنتاجيةً، وتابع وتيرة التزامك الأسبوعية والشهرية بوضوح.",
-      b5Tag: "الخصوصية والذكاء",
-      b5Title: "بياناتك لك وحدك",
-      b5Desc: "تحفظ بياناتك محلياً وتُصان بالرقم السري أو البصمة، مع مساعدٍ ذكي اختياري.",
-      b5Badge1: "🔒 تخزين محلي",
-      b5Badge2: "✨ بدون إعلانات",
-      scTitle: "مصمّمٌ ليرتاح له بصرك وقلبك",
-      scSub: "تصفّح شاشات الرباط كما تراها تماماً على هاتفك.",
-      t0: "اليوم", c0: "الشاشة الرئيسية: صلاتك القادمة ومهام كل فترة في لمحةٍ واحدة.",
-      t1: "المشاريع", c1: "المشاريع: مساحات عملٍ مرتبة ومشاركة عبر ملف .ribat أو QR.",
-      t2: "التركيز", c2: "جلسات التركيز: مؤقتٌ هادئ يحمي وقتك من التشتت.",
-      t3: "التأملات", c3: "التأملات: دوّن خاطرتك ومزاجك وشاركها كبطاقة أنيقة.",
-      t4: "الإحصاءات", c4: "الإحصاءات: قراءةٌ ذكية لسلاسل ثباتك وأفضل أوقاتك.",
-      t5: "الإعدادات", c5: "الإعدادات: خصوصيةٌ محكمة ونسخٌ احتياطي وتحكمٌ كامل.",
-      dlTitle: "أو ثبّت التطبيق مباشرةً على هاتفك",
-      dlSub: "اختر النسخة المناسبة لهاتفك (أندرويد 7.0 فأحدث).",
-      dl1Title: "الهواتف الحديثة (arm64)",
-      dl1Badge: "الاختيار الأفضل لمعظم الهواتف",
-      dl1Desc: "مصمّمة للهواتف الحديثة لأعلى سلاسة وأقل استهلاك للطاقة.",
-      dl1Btn: "تنزيل arm64-v8a ↓",
-      dl2Title: "الأجهزة الضعيفة والقديمة",
-      dl2Badge: "أخف حجماً • أسرع تشغيلاً",
-      dl2Desc: "مهيّأة للهواتف ذات الموارد المحدودة أو الإصدارات الأقدم.",
-      dl2Btn: "تنزيل arm32 ↓",
-      dl3Title: "النسخة الشاملة",
-      dl3Badge: "توافقٌ تام مع كل الهواتف",
-      dl3Desc: "تجمع المعماريات في ملفٍ واحد دون عناء الاختيار.",
-      dl3Btn: "تنزيل النسخة الشاملة ↓",
-      footerCopy: "© 2026 تطبيق الرباط — الصلاة محور يومك.",
-      footerFeedback: "الشكاوى والمقترحات",
-      footerRelease: "الإصدار v2.2.0"
+      s1Tag: "جوهر الرباط", s1Title: "خمس فترات، لا زحام.",
+      s1Desc: "بدلاً من قائمة مهام طويلة مرهقة، ينقسم يومك بين الصلوات الخمس بهدوء؛ لكل فترة لونها ومهامها ووقتها المبارك.",
+      s2Tag: "التركيز العميق", s2Title: "احفظ لوقتك هيبته.",
+      s2Desc: "جلسات تركيز حتى الأذان القادم أو لمدة تختارها، تستمر في الخلفية حتى لو أغلقت الشاشة — بدون تشتيت.",
+      s3Tag: "التأمل والخصوصية", s3Title: "مساحتك الخاصة، بلا إعلانات.",
+      s3Desc: "دوّن تأملاتك، تابع إحصاءاتك بهدوء، واحفظ كل بياناتك محلياً على جهازك محميةً برقم سري أو بصمة.",
+      scTitle: "الرباط من الداخل", scSub: "استعرض الشاشات الرئيسية كما ستراها على هاتفك.",
+      t0: "اليوم", c0: "صلاتك القادمة ومهام كل فترة في لمحة واحدة.",
+      t1: "المشاريع", c1: "مساحات عمل منظمة مع مشاركة ملفات .ribat وQR.",
+      t2: "التركيز", c2: "مؤقت هادئ يحمي وقتك من التشتت.",
+      t3: "التأملات", c3: "دوّن خاطرتك ومزاجك وشاركها كبطاقة أنيقة.",
+      t4: "الإحصاءات", c4: "قراءة صادقة لسلاسل ثباتك وأفضل ساعاتك.",
+      t5: "الإعدادات", c5: "خصوصية محكمة ونسخ احتياطي وتحكم كامل.",
+      dlTitle: "ابدأ رحلتك مع الرباط", dlSub: "الإصدار 2.2 لأندرويد — مجاني بالكامل وبدون إعلانات.",
+      dlPrimary: "تنزيل APK (أحدث الهواتف) ↓", dlJoin: "انضم لمختبري Google Play ↗",
+      dlArm32: "الهواتف الأقدم (arm32)", dlUniversal: "النسخة الشاملة (universal)", dlNotes: "ملاحظات الإصدار",
+      supTitle: "ادعم استمرار الرباط",
+      supSub: "كل ميزة مجانية للجميع بلا قيود. إن نفعك وأردت المساهمة الطوعية فلك خالص الشكر، وإن لم تتمكن فدعاؤك ومشاركتك أكبر دعم.",
+      supPatreonDesc: "دعم شهري طوعي ($2 / $5 / $12) لاستمرار التطوير.",
+      supPaypalDesc: "مساهمة مباشرة لمرة واحدة من أي مكان في العالم.",
+      supInstapayDesc: "تحويل فوري داخل مصر — المعرّف: mostafayasserdev",
+      supVfDesc: "دعم سريع عبر المحافظ الإلكترونية داخل مصر.",
+      supOpen: "فتح ↗", supCopy: "نسخ المعرّف",
+      footerCopy: "© 2026 تطبيق الرباط — الصلاة محور يومك.", footerFeedback: "الاقتراحات"
     },
     en: {
       pageTitle: "Al-Ribat — Prayer at the Center of Your Day",
       brand: "Al-Ribat",
-      brandShort: "Al-Ribat",
-      navFeatures: "Experience",
-      navShowcase: "Inside",
-      navTesters: "Testers",
-      navDownload: "Download",
-      navPrivacy: "Privacy",
-      navCta: "Download ↓",
-      eyebrow: "Al-Ribat 2.2 • Android",
-      heroH1a: "Your day…",
-      heroH1b: "as it was meant to be.",
-      heroLead: "Stop fighting time. Let prayer shape the rhythm of your day — from Fajr to Isha, every hour in its place, every deed blessed.",
-      ctaJoin: "1. Join Testers Group ↗",
-      ctaPlay: "2. Install on Google Play ↗",
-      ctaDirect: "Or download APK directly ↓",
-      fw1: "🕌 Fajr 05:04",
-      fw2: "🔥 14-day streak",
-      fw3: "⏱️ Focus 25m",
-      featTitle: "Calm planning. Steady progress.",
-      featSub: "Your prayers, habits, projects, and reflections gathered in one serene space.",
-      b1Tag: "Core of Al-Ribat",
-      b1Title: "Your day between the five prayers",
-      b1Desc: "Your day flows naturally into five blessed windows so worship, work, and rest never collide.",
+      navFeatures: "Experience", navShowcase: "Preview", navDownload: "Download", navSupport: "Support", navPrivacy: "Privacy",
+      heroH1a: "Your day,", heroH1b: "centered on prayer.",
+      heroLead: "A calm, 100% free and ad-free companion organizing your tasks, focus sessions, and projects between the five daily prayers.",
+      ctaDownload: "Download App", ctaPlay: "Google Play (Testers)",
       p0: "Fajr", p1: "Dhuhr", p2: "Asr", p3: "Maghrib", p4: "Isha",
-      b2Tag: "Deep Focus",
-      b2Title: "Step away from distraction",
-      b2Desc: "Persistent focus sessions keep running even when the screen turns off.",
-      b2Active: "Active session",
-      b2ActiveSub: "Runs quietly in background",
-      b3Tag: "Projects & Habits",
-      b3Title: "Small steps, lasting impact",
-      b3Desc: "Organize measurable goals and projects into clean groups with .ribat & QR sharing.",
-      b3Today: "Today's progress",
-      b4Tag: "Analytics",
-      b4Title: "An honest mirror of your day",
-      b4Desc: "Discover your most blessed productive hours and track weekly consistency.",
-      b5Tag: "Privacy & AI",
-      b5Title: "Your data stays yours",
-      b5Desc: "Stored locally with PIN/biometric lock and an optional AI companion.",
-      b5Badge1: "🔒 Local-first",
-      b5Badge2: "✨ Zero ads",
-      scTitle: "Designed to rest your eyes and heart",
-      scSub: "Explore Al-Ribat screens just as they look on your phone.",
-      t0: "Today", c0: "Home: next prayer window and linked tasks at a glance.",
-      t1: "Projects", c1: "Projects: organized workspaces with .ribat & QR sharing.",
-      t2: "Focus", c2: "Focus timer: calm countdown synced with Adhan.",
-      t3: "Reflections", c3: "Reflections: capture moods and share sleek cards.",
-      t4: "Stats", c4: "Stats: smart reading of streaks and prayer windows.",
-      t5: "Settings", c5: "Settings: privacy, backups, and full control.",
-      dlTitle: "Or install directly on your phone",
-      dlSub: "Pick the right build for your device (Android 7.0+).",
-      dl1Title: "Modern Phones (arm64)",
-      dl1Badge: "Best for most phones",
-      dl1Desc: "Tuned for modern Android phones with maximum smoothness.",
-      dl1Btn: "Download arm64-v8a ↓",
-      dl2Title: "Older / Low-end Phones",
-      dl2Badge: "Lighter & faster",
-      dl2Desc: "Optimized for modest hardware and older Android devices.",
-      dl2Btn: "Download arm32 ↓",
-      dl3Title: "Universal Build",
-      dl3Badge: "Works on every device",
-      dl3Desc: "All architectures combined in a single package.",
-      dl3Btn: "Download Universal ↓",
-      footerCopy: "© 2026 Al-Ribat — Prayer at the center of your day.",
-      footerFeedback: "Feedback",
-      footerRelease: "Release v2.2.0"
+      s1Tag: "Core Philosophy", s1Title: "Five windows, zero clutter.",
+      s1Desc: "Instead of an overwhelming endless to-do list, your day flows calmly between the five prayers — each with its own color and focus.",
+      s2Tag: "Deep Focus", s2Title: "Protect the sanctity of your time.",
+      s2Desc: "Run focus sessions until the next adhan or a custom duration. They keep running quietly in the background.",
+      s3Tag: "Reflections & Privacy", s3Title: "Your private space, ad-free.",
+      s3Desc: "Journal daily reflections, view calm progress stats, and keep all your data stored locally protected by PIN or biometrics.",
+      scTitle: "Inside Al-Ribat", scSub: "Explore the core screens exactly as they look on your phone.",
+      t0: "Today", c0: "Your next prayer and each window's tasks at a glance.",
+      t1: "Projects", c1: "Organized workspaces with .ribat file and QR sharing.",
+      t2: "Focus", c2: "A serene timer built to protect your attention.",
+      t3: "Reflections", c3: "Capture thoughts and moods and share as calm cards.",
+      t4: "Stats", c4: "Honest insight into your rhythm and best hours.",
+      t5: "Settings", c5: "Strict privacy, local/cloud backups, and full control.",
+      dlTitle: "Begin your journey with Al-Ribat", dlSub: "Version 2.2 for Android — completely free and ad-free.",
+      dlPrimary: "Download APK (Modern phones) ↓", dlJoin: "Join Google Play Testers ↗",
+      dlArm32: "Older phones (arm32)", dlUniversal: "Universal APK", dlNotes: "Release notes",
+      supTitle: "Support Al-Ribat",
+      supSub: "Every feature is free for everyone with no paywalls. If Al-Ribat helps you and you wish to contribute voluntarily, thank you deeply.",
+      supPatreonDesc: "Voluntary monthly support ($2 / $5 / $12) to sustain development.",
+      supPaypalDesc: "Direct one-time contribution from anywhere in the world.",
+      supInstapayDesc: "Instant bank transfer in Egypt — handle: mostafayasserdev",
+      supVfDesc: "Quick mobile wallet support inside Egypt.",
+      supOpen: "Open ↗", supCopy: "Copy handle",
+      footerCopy: "© 2026 Al-Ribat — Prayer at the center of your day.", footerFeedback: "Feedback"
     },
     id: {
       pageTitle: "Al-Ribat — Salat sebagai Poros Harimu",
       brand: "Al-Ribat",
-      brandShort: "Al-Ribat",
-      navFeatures: "Pengalaman",
-      navShowcase: "Pratinjau",
-      navTesters: "Penguji",
-      navDownload: "Unduh",
-      navPrivacy: "Privasi",
-      navCta: "Unduh ↓",
-      eyebrow: "Al-Ribat 2.2 • Android",
-      heroH1a: "Harimu…",
-      heroH1b: "sebagaimana mestinya.",
-      heroLead: "Jangan melawan waktu. Biarkan salat menata ritme harimu — dari Subuh hingga Isya.",
-      ctaJoin: "1. Gabung Grup Penguji ↗",
-      ctaPlay: "2. Unduh di Google Play ↗",
-      ctaDirect: "Atau unduh APK langsung ↓",
-      fw1: "🕌 Subuh 05:04", fw2: "🔥 Konsisten 14 hari", fw3: "⏱️ Fokus 25m",
-      featTitle: "Tenang dalam rencana. Konsisten dalam amal.",
-      featSub: "Salat, kebiasaan, proyek, dan refleksi dalam satu ruang yang menenangkan.",
-      b1Tag: "Inti Al-Ribat", b1Title: "Harimu di antara lima salat",
-      b1Desc: "Hari terbagi alami menjadi lima waktu penuh berkah.",
-      p0: "Subuh", p1: "Dzuhur", p2: "Ashar", p3: "Maghrib", p4: "Isya",
-      b2Tag: "Fokus Mendalam", b2Title: "Jauh dari gangguan",
-      b2Desc: "Sesi fokus tetap berjalan tenang meski layar mati.",
-      b2Active: "Sesi aktif", b2ActiveSub: "Berjalan di latar belakang",
-      b3Tag: "Proyek & Kebiasaan", b3Title: "Langkah kecil, dampak besar",
-      b3Desc: "Atur target dan proyek dengan fitur berbagi .ribat & QR.",
-      b3Today: "Capaian hari ini",
-      b4Tag: "Statistik", b4Title: "Cermin jujur harimu",
-      b4Desc: "Pantau jam produktif dan konsistensi mingguan dengan jelas.",
-      b5Tag: "Privasi & AI", b5Title: "Datamu milikmu sendiri",
-      b5Desc: "Tersimpan lokal dengan kunci PIN/biometrik dan tanpa iklan.",
-      b5Badge1: "🔒 Lokal", b5Badge2: "✨ Tanpa iklan",
-      scTitle: "Dirancang untuk menyejukkan mata dan hati",
-      scSub: "Jelajahi tampilan Al-Ribat di ponselmu.",
-      t0: "Hari ini", c0: "Beranda: salat berikutnya dan tugas terkait.",
-      t1: "Proyek", c1: "Proyek: ruang kerja rapi dengan berbagi .ribat & QR.",
-      t2: "Fokus", c2: "Fokus: pengatur waktu tenang selaras azan.",
-      t3: "Refleksi", c3: "Refleksi: tulis suasana hati dan bagikan kartu indah.",
-      t4: "Statistik", c4: "Statistik: pembacaan cerdas konsistensi Anda.",
-      t5: "Pengaturan", c5: "Pengaturan: privasi, cadangan, dan kontrol penuh.",
-      dlTitle: "Atau pasang langsung di ponselmu",
-      dlSub: "Pilih versi yang sesuai (Android 7.0+).",
-      dl1Title: "Ponsel Modern (arm64)", dl1Badge: "Terbaik untuk mayoritas ponsel",
-      dl1Desc: "Halus dan hemat daya untuk ponsel modern.", dl1Btn: "Unduh arm64-v8a ↓",
-      dl2Title: "Ponsel Lama / Ringan", dl2Badge: "Lebih ringan & cepat",
-      dl2Desc: "Dioptimalkan untuk perangkat berspesifikasi terbatas.", dl2Btn: "Unduh arm32 ↓",
-      dl3Title: "Versi Universal", dl3Badge: "Kompatibel semua perangkat",
-      dl3Desc: "Semua arsitektur dalam satu berkas.", dl3Btn: "Unduh Universal ↓",
-      footerCopy: "© 2026 Al-Ribat — Salat sebagai poros harimu.",
-      footerFeedback: "Masukan",
-      footerRelease: "Rilis v2.2.0"
+      navFeatures: "Pengalaman", navShowcase: "Pratinjau", navDownload: "Unduh", navSupport: "Dukungan", navPrivacy: "Privasi",
+      heroH1a: "Harimu,", heroH1b: "mengikuti ritme salat.",
+      heroLead: "Aplikasi tenang, 100% gratis dan tanpa iklan untuk mengatur tugas, sesi fokus, dan proyek di antara lima waktu salat.",
+      ctaDownload: "Unduh Aplikasi", ctaPlay: "Google Play (Penguji)",
+      p0: "Subuh", p1: "Zuhur", p2: "Asar", p3: "Magrib", p4: "Isya",
+      s1Tag: "Inti Al-Ribat", s1Title: "Lima jendela, tanpa sesak.",
+      s1Desc: "Alih-alih daftar tugas panjang yang melelahkan, harimu mengalir tenang di antara lima salat dengan warna dan fokusnya masing-masing.",
+      s2Tag: "Fokus Mendalam", s2Title: "Jaga keberkahan waktumu.",
+      s2Desc: "Sesi fokus hingga azan berikutnya atau durasi pilihanmu, tetap berjalan tenang di latar belakang.",
+      s3Tag: "Refleksi & Privasi", s3Title: "Ruang pribadimu, bebas iklan.",
+      s3Desc: "Catat refleksi harian, pantau statistik dengan tenang, dan simpan semua datamu secara lokal dengan PIN atau biometrik.",
+      scTitle: "Di Dalam Al-Ribat", scSub: "Jelajahi layar utama persis seperti di ponselmu.",
+      t0: "Hari Ini", c0: "Salat berikutnya dan tugas setiap waktu sekilas.",
+      t1: "Proyek", c1: "Ruang kerja rapi dengan berbagi file .ribat dan QR.",
+      t2: "Fokus", c2: "Pengatur waktu tenang untuk menjaga perhatianmu.",
+      t3: "Refleksi", c3: "Catat pikiran dan bagikan sebagai kartu elegan.",
+      t4: "Statistik", c4: "Gambaran jujur tentang ritme dan jam terbaikmu.",
+      t5: "Pengaturan", c5: "Privasi ketat, cadangan data, dan kontrol penuh.",
+      dlTitle: "Mulai perjalanan bersama Al-Ribat", dlSub: "Versi 2.2 untuk Android — sepenuhnya gratis dan tanpa iklan.",
+      dlPrimary: "Unduh APK (Ponsel modern) ↓", dlJoin: "Gabung Penguji Google Play ↗",
+      dlArm32: "Ponsel lama (arm32)", dlUniversal: "APK Universal", dlNotes: "Catatan rilis",
+      supTitle: "Dukung Al-Ribat",
+      supSub: "Semua fitur gratis untuk semua orang tanpa batas berbayar. Dukungan sukarela Anda sangat berarti bagi pengembangan.",
+      supPatreonDesc: "Dukungan bulanan sukarela ($2 / $5 / $12).",
+      supPaypalDesc: "Kontribusi langsung dari mana saja di dunia.",
+      supInstapayDesc: "Transfer instan di Mesir — mostafayasserdev",
+      supVfDesc: "Dukungan dompet digital cepat di Mesir.",
+      supOpen: "Buka ↗", supCopy: "Salin ID",
+      footerCopy: "© 2026 Al-Ribat — Salat sebagai poros harimu.", footerFeedback: "Masukan"
     },
     tr: {
-      pageTitle: "Al-Ribat — Namaz Gününüzün Merkezinde",
-      brand: "Al-Ribat", brandShort: "Al-Ribat",
-      navFeatures: "Deneyim", navShowcase: "İçeriden", navTesters: "Test", navDownload: "İndir", navPrivacy: "Gizlilik", navCta: "İndir ↓",
-      eyebrow: "Al-Ribat 2.2 • Android",
-      heroH1a: "Gününüz…", heroH1b: "olması gerektiği gibi.",
-      heroLead: "Zamanla yarışmayın. Bırakın namaz gününüzün ritmini çizsin — sabahtan yatsıya.",
-      ctaJoin: "1. Test Grubuna Katıl ↗", ctaPlay: "2. Google Play’den Yükle ↗", ctaDirect: "Veya APK indir ↓",
-      fw1: "🕌 İmsak 05:04", fw2: "🔥 14 gün seri", fw3: "⏱️ Odak 25 dk",
-      featTitle: "Sakin planlama. Kararlı ilerleyiş.",
-      featSub: "Namazlarınız, alışkanlıklarınız ve tefekkürleriniz tek huzurlu alanda.",
-      b1Tag: "Al-Ribat Özü", b1Title: "Beş vakit arasında gününüz",
-      b1Desc: "Gününüz beş bereketli vakte doğal olarak bölünür.",
-      p0: "Sabah", p1: "Öğle", p2: "İkindi", p3: "Akşam", p4: "Yatsı",
-      b2Tag: "Derin Odak", b2Title: "Dikkat dağınıklığından uzak",
-      b2Desc: "Ekran kapansa bile odak oturumları arka planda devam eder.",
-      b2Active: "Aktif oturum", b2ActiveSub: "Arka planda sakin çalışır",
-      b3Tag: "Projeler", b3Title: "Küçük adımlar, kalıcı iz",
-      b3Desc: "Projelerinizi .ribat ve QR ile kolayca paylaşın.", b3Today: "Bugünkü ilerleme",
-      b4Tag: "İstatistik", b4Title: "Gününüzün dürüst aynası",
-      b4Desc: "En bereketli saatlerinizi ve haftalık istikrarınızı takip edin.",
-      b5Tag: "Gizlilik & AI", b5Title: "Verileriniz yalnızca sizindir",
-      b5Desc: "Yerel depolama, PIN/parmak izi ve reklamsız deneyim.",
-      b5Badge1: "🔒 Yerel", b5Badge2: "✨ Reklamsız",
-      scTitle: "Gözünüzü ve kalbinizi dinlendiren tasarım",
-      scSub: "Uygulama ekranlarını keşfedin.",
-      t0: "Bugün", c0: "Ana ekran: sıradaki vakit ve bağlı görevler.",
-      t1: "Projeler", c1: "Projeler: düzenli çalışma alanları ve .ribat/QR paylaşımı.",
-      t2: "Odak", c2: "Odak sayacı: ezanla uyumlu sakin zamanlayıcı.",
-      t3: "Tefekkür", c3: "Tefekkürler: düşüncelerinizi şık kart olarak paylaşın.",
-      t4: "İstatistik", c4: "İstatistikler: haftalık istikrar özeti.",
-      t5: "Ayarlar", c5: "Ayarlar: gizlilik, yedekleme ve tam kontrol.",
-      dlTitle: "Veya doğrudan telefonunuza kurun", dlSub: "Uygun sürümü seçin (Android 7.0+).",
-      dl1Title: "Modern Telefonlar (arm64)", dl1Badge: "Çoğu telefon için en iyi",
-      dl1Desc: "Yüksek akıcılık ve düşük pil tüketimi.", dl1Btn: "arm64-v8a İndir ↓",
-      dl2Title: "Eski / Düşük Donanım", dl2Badge: "Daha hafif ve hızlı",
-      dl2Desc: "Sınırlı kaynaklı cihazlar için optimize edildi.", dl2Btn: "arm32 İndir ↓",
-      dl3Title: "Evrensel Sürüm", dl3Badge: "Her cihazla uyumlu",
-      dl3Desc: "Tüm mimariler tek pakette.", dl3Btn: "Evrensel İndir ↓",
-      footerCopy: "© 2026 Al-Ribat — Namaz gününüzün merkezinde.",
-      footerFeedback: "Geri bildirim", footerRelease: "Sürüm v2.2.0"
+      pageTitle: "Al-Ribat — Namaz Gününün Merkezinde",
+      brand: "Al-Ribat",
+      navFeatures: "Deneyim", navShowcase: "Önizleme", navDownload: "İndir", navSupport: "Destek", navPrivacy: "Gizlilik",
+      heroH1a: "Günün,", heroH1b: "namaz ritminde.",
+      heroLead: "Görevlerini, odak oturumlarını ve projelerini beş vakit namaz arasına yerleştiren sakin, %100 ücretsiz ve reklamsız bir uygulama.",
+      ctaDownload: "Uygulamayı İndir", ctaPlay: "Google Play (Test)",
+      p0: "İmsak", p1: "Öğle", p2: "İkindi", p3: "Akşam", p4: "Yatsı",
+      s1Tag: "Özü", s1Title: "Beş vakit, sıfır karmaşa.",
+      s1Desc: "Yorucu uzun listeler yerine günün beş namaz arasında huzurla akar; her vaktin kendi rengi ve odağı vardır.",
+      s2Tag: "Derin Odak", s2Title: "Vaktinin kıymetini koru.",
+      s2Desc: "Bir sonraki ezana kadar veya seçtiğin sürede çalışan, arka planda sessizce devam eden odak oturumları.",
+      s3Tag: "Tefekkür & Gizlilik", s3Title: "Sana özel, reklamsız alan.",
+      s3Desc: "Günlük tefekkürlerini yaz, istatistiklerini sakinçe takip et ve verilerini cihazında güvenle sakla.",
+      scTitle: "Al-Ribat İçinden", scSub: "Ana ekranları telefonunda göründüğü gibi keşfet.",
+      t0: "Bugün", c0: "Sonraki namaz ve her vaktin görevleri bir bakışta.",
+      t1: "Projeler", c1: ".ribat dosyası ve QR ile paylaşılan düzenli çalışma alanları.",
+      t2: "Odak", c2: "Dikkatini korumak için tasarlanmış sakin zamanlayıcı.",
+      t3: "Tefekkür", c3: "Düşüncelerini kaydet ve zarif kart olarak paylaş.",
+      t4: "İstatistik", c4: "Ritmin ve en verimli saatlerin için net görünüm.",
+      t5: "Ayarlar", c5: "Güçlü gizlilik, yedekleme ve tam kontrol.",
+      dlTitle: "Al-Ribat ile yolculuğa başla", dlSub: "Android için Sürüm 2.2 — tamamen ücretsiz ve reklamsız.",
+      dlPrimary: "APK İndir (Yeni telefonlar) ↓", dlJoin: "Google Play Test Grubuna Katıl ↗",
+      dlArm32: "Eski telefonlar (arm32)", dlUniversal: "Evrensel APK", dlNotes: "Sürüm notları",
+      supTitle: "Al-Ribat'ı Destekle",
+      supSub: "Tüm özellikler herkes için ücretsizdir. Faydalı olduysa gönüllü desteğiniz gelişime güç katar.",
+      supPatreonDesc: "Gönüllü aylık destek ($2 / $5 / $12).",
+      supPaypalDesc: "Dünyanın her yerinden tek seferlik katkı.",
+      supInstapayDesc: "Mısır içi anında transfer — mostafayasserdev",
+      supVfDesc: "Mısır içi hızlı mobil cüzdan desteği.",
+      supOpen: "Aç ↗", supCopy: "Kopyala",
+      footerCopy: "© 2026 Al-Ribat — Namaz gününün merkezinde.", footerFeedback: "Geri bildirim"
     },
     fr: {
       pageTitle: "Al-Ribat — La prière au cœur de votre journée",
-      brand: "Al-Ribat", brandShort: "Al-Ribat",
-      navFeatures: "Expérience", navShowcase: "Aperçu", navTesters: "Testeurs", navDownload: "Télécharger", navPrivacy: "Confidentialité", navCta: "Télécharger ↓",
-      eyebrow: "Al-Ribat 2.2 • Android",
-      heroH1a: "Votre journée…", heroH1b: "telle qu’elle doit être.",
-      heroLead: "Ne luttez plus contre le temps. Laissez la prière rythmer votre journée — de l’aube à la nuit.",
-      ctaJoin: "1. Rejoindre les testeurs ↗", ctaPlay: "2. Installer sur Google Play ↗", ctaDirect: "Ou télécharger l’APK ↓",
-      fw1: "🕌 Fajr 05:04", fw2: "🔥 Série de 14 j", fw3: "⏱️ Focus 25 min",
-      featTitle: "Planification calme. Progrès constant.",
-      featSub: "Prières, habitudes, projets et réflexions dans un seul espace apaisant.",
-      b1Tag: "Cœur d’Al-Ribat", b1Title: "Votre journée entre les cinq prières",
-      b1Desc: "Cinq fenêtres bénies pour équilibrer adoration, travail et repos.",
+      brand: "Al-Ribat",
+      navFeatures: "Expérience", navShowcase: "Aperçu", navDownload: "Télécharger", navSupport: "Soutenir", navPrivacy: "Confidentialité",
+      heroH1a: "Votre journée,", heroH1b: "rythmée par la prière.",
+      heroLead: "Une application calme, 100% gratuite et sans publicité pour organiser tâches, concentration et projets entre les cinq prières.",
+      ctaDownload: "Télécharger", ctaPlay: "Google Play (Testeurs)",
       p0: "Fajr", p1: "Dhuhr", p2: "Asr", p3: "Maghrib", p4: "Isha",
-      b2Tag: "Focus profond", b2Title: "Loin des distractions",
-      b2Desc: "Les sessions continuent même lorsque l’écran s’éteint.",
-      b2Active: "Session active", b2ActiveSub: "Tourne calmement en arrière-plan",
-      b3Tag: "Projets", b3Title: "Petits pas, grand impact",
-      b3Desc: "Organisez et partagez vos projets via .ribat et QR.", b3Today: "Progrès du jour",
-      b4Tag: "Statistiques", b4Title: "Un miroir sincère",
-      b4Desc: "Découvrez vos heures les plus bénies et votre constance.",
-      b5Tag: "Confidentialité", b5Title: "Vos données restent à vous",
-      b5Desc: "Stockage local protégé par code PIN/biométrie, sans publicité.",
-      b5Badge1: "🔒 Local", b5Badge2: "✨ Zéro pub",
-      scTitle: "Conçu pour apaiser les yeux et le cœur",
-      scSub: "Parcourez les écrans d’Al-Ribat.",
-      t0: "Aujourd’hui", c0: "Accueil : prochaine prière et tâches liées.",
-      t1: "Projets", c1: "Projets : partage facile via .ribat et QR.",
-      t2: "Focus", c2: "Minuteur apaisant synchronisé avec l’Adhan.",
-      t3: "Réflexions", c3: "Écrivez et partagez des cartes élégantes.",
-      t4: "Stats", c4: "Lecture intelligente de votre régularité.",
-      t5: "Réglages", c5: "Confidentialité, sauvegardes et contrôle total.",
-      dlTitle: "Ou installez directement l’APK", dlSub: "Choisissez la version adaptée (Android 7.0+).",
-      dl1Title: "Téléphones récents (arm64)", dl1Badge: "Meilleur choix",
-      dl1Desc: "Fluide et économe en énergie.", dl1Btn: "Télécharger arm64-v8a ↓",
-      dl2Title: "Appareils modestes", dl2Badge: "Plus léger & rapide",
-      dl2Desc: "Optimisé pour les appareils plus anciens.", dl2Btn: "Télécharger arm32 ↓",
-      dl3Title: "Version universelle", dl3Badge: "Compatible partout",
-      dl3Desc: "Toutes les architectures réunies.", dl3Btn: "Télécharger Universel ↓",
-      footerCopy: "© 2026 Al-Ribat — La prière au cœur de votre journée.",
-      footerFeedback: "Retours", footerRelease: "Version v2.2.0"
+      s1Tag: "L'essentiel", s1Title: "Cinq moments, zéro surcharge.",
+      s1Desc: "Au lieu d'une liste interminable, votre journée s'écoule paisiblement entre les cinq prières, chacune avec sa couleur et ses priorités.",
+      s2Tag: "Concentration", s2Title: "Préservez la valeur de votre temps.",
+      s2Desc: "Des sessions de focus jusqu'au prochain adhan ou selon votre durée, actives en arrière-plan sans distraction.",
+      s3Tag: "Réflexions & Vie privée", s3Title: "Votre espace privé, sans pub.",
+      s3Desc: "Notez vos réflexions, suivez vos progrès et gardez vos données localement protégées par code ou biométrie.",
+      scTitle: "Al-Ribat de l'intérieur", scSub: "Découvrez les écrans principaux tels qu'ils apparaissent sur votre téléphone.",
+      t0: "Aujourd'hui", c0: "Prochaine prière et tâches de chaque période en un regard.",
+      t1: "Projets", c1: "Espaces organisés partageables par fichier .ribat et QR.",
+      t2: "Focus", c2: "Un minuteur serein pour protéger votre attention.",
+      t3: "Réflexions", c3: "Capturez vos pensées et partagez-les en belles cartes.",
+      t4: "Statistiques", c4: "Une lecture claire de votre rythme et vos meilleures heures.",
+      t5: "Réglages", c5: "Confidentialité stricte, sauvegardes et contrôle total.",
+      dlTitle: "Commencez avec Al-Ribat", dlSub: "Version 2.2 pour Android — entièrement gratuite et sans pub.",
+      dlPrimary: "Télécharger l'APK ↓", dlJoin: "Rejoindre les testeurs Google Play ↗",
+      dlArm32: "Anciens téléphones (arm32)", dlUniversal: "APK universel", dlNotes: "Notes de version",
+      supTitle: "Soutenir Al-Ribat",
+      supSub: "Toutes les fonctions sont gratuites pour tous. Votre soutien volontaire aide le projet à rester ouvert et sans pub.",
+      supPatreonDesc: "Soutien mensuel volontaire ($2 / $5 / $12).",
+      supPaypalDesc: "Contribution directe partout dans le monde.",
+      supInstapayDesc: "Virement instantané en Égypte — mostafayasserdev",
+      supVfDesc: "Portefeuille mobile rapide en Égypte.",
+      supOpen: "Ouvrir ↗", supCopy: "Copier",
+      footerCopy: "© 2026 Al-Ribat — La prière au cœur de votre journée.", footerFeedback: "Avis"
     },
     ur: {
       pageTitle: "الرباط — نماز آپ کے دن کا محور",
-      brand: "الرباط", brandShort: "الرباط",
-      navFeatures: "تجربہ", navShowcase: "اندرونی منظر", navTesters: "ٹیسٹرز", navDownload: "ڈاؤن لوڈ", navPrivacy: "رازداری", navCta: "ڈاؤن لوڈ ↓",
-      eyebrow: "الرباط 2.2 • اینڈرائیڈ",
-      heroH1a: "آپ کا دن…", heroH1b: "جیسا اسے ہونا چاہیے۔",
-      heroLead: "وقت سے نہ لڑیں؛ نماز کو اپنے دن کی ترتیب بنانے دیں — فجر سے عشاء تک ہر لمحہ بابرکت۔",
-      ctaJoin: "1. ٹیسٹرز گروپ میں شامل ہوں ↗", ctaPlay: "2. Google Play سے انسٹال کریں ↗", ctaDirect: "یا براہ راست APK ڈاؤن لوڈ کریں ↓",
-      fw1: "🕌 فجر 05:04", fw2: "🔥 14 دن تسلسل", fw3: "⏱️ فوکس 25 منٹ",
-      featTitle: "پرسکون منصوبہ بندی، مستقل کامیابی۔",
-      featSub: "آپ کی نمازیں، عادات اور تأملات ایک ہی پرسکون جگہ پر۔",
-      b1Tag: "الرباط کا جوہر", b1Title: "پانچ نمازوں کے درمیان آپ کا دن",
-      b1Desc: "آپ کا دن قدرتی طور پر پانچ بابرکت اوقات میں تقسیم ہو جاتا ہے۔",
+      brand: "الرباط",
+      navFeatures: "تجربہ", navShowcase: "جھلک", navDownload: "ڈاؤن لوڈ", navSupport: "تعاون", navPrivacy: "پرائیویسی",
+      heroH1a: "آپ کا دن،", heroH1b: "نماز کے تسلسل پر۔",
+      heroLead: "ایک پرسکون، 100% مفت اور اشتہارات سے پاک ایپ جو آپ کے کام، توجہ اور منصوبے پانچوں نمازوں کے درمیان ترتیب دیتی ہے۔",
+      ctaDownload: "ایپ ڈاؤن لوڈ کریں", ctaPlay: "Google Play (ٹیسٹرز)",
       p0: "فجر", p1: "ظہر", p2: "عصر", p3: "مغرب", p4: "عشاء",
-      b2Tag: "گہری توجہ", b2Title: "بے توجہی سے نجات",
-      b2Desc: "اسکرین بند ہونے پر بھی فوکس سیشن چلتا رہتا ہے۔",
-      b2Active: "جاری سیشن", b2ActiveSub: "پس منظر میں پرسکون انداز سے",
-      b3Tag: "منصوبے اور عادات", b3Title: "چھوٹے قدم، بڑا اثر",
-      b3Desc: "منصوبوں کو .ribat اور QR کے ذریعے شیئر کریں۔", b3Today: "آج کی پیش رفت",
-      b4Tag: "شماریات", b4Title: "آپ کے دن کا سچا آئینہ",
-      b4Desc: "اپنے بابرکت اوقات اور ہفتہ وار تسلسل کو واضح دیکھیں۔",
-      b5Tag: "رازداری اور AI", b5Title: "آپ کا ڈیٹا صرف آپ کا",
-      b5Desc: "مقامی تحفظ، پن/بائیومیٹرک لاک اور بغیر اشتہارات۔",
-      b5Badge1: "🔒 مقامی", b5Badge2: "✨ بغیر اشتہارات",
-      scTitle: "آنکھوں اور دل کو سکون دینے والا ڈیزائن",
-      scSub: "ایپ کی اسکرینز دیکھیں۔",
-      t0: "آج", c0: "ہوم: اگلی نماز اور متعلقہ کام ایک نظر میں۔",
-      t1: "منصوبے", c1: "منصوبے: منظم ورک سپیس اور .ribat/QR شیئرنگ۔",
-      t2: "توجہ", c2: "فوکس ٹائمر: اذان کے ساتھ ہم آہنگ۔",
-      t3: "تأملات", c3: "تأملات: خیالات لکھیں اور خوبصورت کارڈ شیئر کریں۔",
-      t4: "شماریات", c4: "شماریات: آپ کے تسلسل کا ذہین تجزیہ۔",
-      t5: "ترتیبات", c5: "ترتیبات: رازداری، بیک اپ اور مکمل کنٹرول۔",
-      dlTitle: "یا براہ راست فون میں انسٹال کریں", dlSub: "موزوں ورژن منتخب کریں (Android 7.0+)۔",
-      dl1Title: "جدید فونز (arm64)", dl1Badge: "اکثر فونز کے لیے بہترین",
-      dl1Desc: "جدید فونز کے لیے تیز اور کم بیٹری خرچ۔", dl1Btn: "arm64-v8a ڈاؤن لوڈ ↓",
-      dl2Title: "پرانے / ہلکے فونز", dl2Badge: "ہلکا اور تیز",
-      dl2Desc: "محدود وسائل والے آلات کے لیے موزوں۔", dl2Btn: "arm32 ڈاؤن لوڈ ↓",
-      dl3Title: "یونیورسل ورژن", dl3Badge: "ہر فون کے لیے",
-      dl3Desc: "تمام آرکیٹیکچرز ایک فائل میں۔", dl3Btn: "یونیورسل ڈاؤن لوڈ ↓",
-      footerCopy: "© 2026 الرباط — نماز آپ کے دن کا محور۔",
-      footerFeedback: "تجاویز و شکایات", footerRelease: "ورژن v2.2.0"
+      s1Tag: "روحِ رباط", s1Title: "پانچ اوقات، کوئی ہجوم نہیں۔",
+      s1Desc: "طویل اور تھکا دینے والی فہرست کے بجائے آپ کا دن پانچوں نمازوں کے درمیان سکون سے تقسیم ہوتا ہے — ہر وقت کا اپنا رنگ اور ترجیح۔",
+      s2Tag: "گہری توجہ", s2Title: "اپنے وقت کی قدر محفوظ رکھیں۔",
+      s2Desc: "اگلی اذان تک یا اپنی منتخب مدت کے فوکس سیشن، جو پس منظر میں بھی پرسکون انداز میں جاری رہتے ہیں۔",
+      s3Tag: "تأمل اور پرائیویسی", s3Title: "آپ کی نجی جگہ، بغیر اشتہار۔",
+      s3Desc: "روزانہ کے تأملات لکھیں، اعدادوشمار دیکھیں اور اپنا تمام ڈیٹا محفوظ طریقے سے اپنے آلے پر رکھیں۔",
+      scTitle: "الرباط اندر سے", scSub: "اہم اسکرینیں بالکل ویسی دیکھیں جیسی آپ کے فون پر نظر آتی ہیں۔",
+      t0: "آج", c0: "اگلی نماز اور ہر وقت کے کام ایک نظر میں۔",
+      t1: "منصوبے", c1: ".ribat فائل اور QR کے ساتھ منظم منصوبے۔",
+      t2: "توجہ", c2: "آپ کی توجہ محفوظ رکھنے والا پرسکون ٹائمر۔",
+      t3: "تأملات", c3: "اپنے خیالات لکھیں اور خوبصورت کارڈ میں شیئر کریں۔",
+      t4: "اعدادوشمار", c4: "آپ کے تسلسل اور بہترین اوقات کی واضح جھلک۔",
+      t5: "ترتیبات", c5: "مضبوط پرائیویسی، بیک اپ اور مکمل کنٹرول۔",
+      dlTitle: "الرباط کے ساتھ سفر شروع کریں", dlSub: "اینڈرائیڈ ورژن 2.2 — مکمل مفت اور بغیر اشتہارات۔",
+      dlPrimary: "APK ڈاؤن لوڈ کریں ↓", dlJoin: "Google Play ٹیسٹرز میں شامل ہوں ↗",
+      dlArm32: "پرانے فون (arm32)", dlUniversal: "یونیورسل APK", dlNotes: "ریلیز نوٹس",
+      supTitle: "الرباط کی حمایت کریں",
+      supSub: "ہر فیچر سب کے لیے مکمل مفت ہے۔ اگر ایپ مفید رہے تو رضاکارانہ تعاون پر تہِ دل سے شکریہ، ورنہ آپ کی دعائیں ہی سب سے بڑا سہارا ہیں۔",
+      supPatreonDesc: "رضاکارانہ ماہانہ تعاون ($2 / $5 / $12)۔",
+      supPaypalDesc: "دنیا بھر سے براہِ راست تعاون۔",
+      supInstapayDesc: "مصر میں فوری بینک ٹرانسفر — mostafayasserdev",
+      supVfDesc: "مصر میں موبائل والٹ سے تیز تعاون۔",
+      supOpen: "کھولیں ↗", supCopy: "کاپی کریں",
+      footerCopy: "© 2026 الرباط — نماز آپ کے دن کا محور۔", footerFeedback: "رائے"
     }
   };
 
-  function detectLang() {
-    var saved = null;
-    try { saved = localStorage.getItem("ribat_lang"); } catch (_) {}
-    if (saved && SUPPORTED.indexOf(saved) >= 0) return saved;
-    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "ar"];
-    for (var i = 0; i < langs.length; i++) {
-      var code = String(langs[i]).toLowerCase().split("-")[0];
-      if (SUPPORTED.indexOf(code) >= 0) return code;
-    }
-    return "ar";
+  var currentLang = "ar";
+
+  function applyLang(lang) {
+    if (SUPPORTED.indexOf(lang) === -1) lang = "ar";
+    currentLang = lang;
+    var dict = I18N[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = RTL[lang] ? "rtl" : "ltr";
+    document.title = dict.pageTitle;
+    var lbl = document.getElementById("lang-current-label");
+    if (lbl) lbl.textContent = LABELS[lang];
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      if (dict[k]) el.textContent = dict[k];
+    });
+    document.querySelectorAll(".lang-opt").forEach(function (b) {
+      b.classList.toggle("active", b.dataset.lang === lang);
+    });
+    try { localStorage.setItem("ribat_lang", lang); } catch (e) {}
   }
 
-  function applyLang(code, animate) {
-    if (SUPPORTED.indexOf(code) < 0) code = "ar";
-    var dict = I18N[code];
-    var run = function () {
-      document.documentElement.lang = code;
-      document.documentElement.dir = RTL[code] ? "rtl" : "ltr";
-      document.title = dict.pageTitle;
-      try { localStorage.setItem("ribat_lang", code); } catch (_) {}
-      document.querySelectorAll("[data-i18n]").forEach(function (el) {
-        var key = el.getAttribute("data-i18n");
-        if (dict[key] !== undefined) el.textContent = dict[key];
-      });
-      document.querySelectorAll("[data-i18n-caption]").forEach(function (el) {
-        var key = el.getAttribute("data-i18n-caption");
-        if (dict[key] !== undefined) el.setAttribute("data-caption", dict[key]);
-      });
-      var activeTab = document.querySelector(".tab-pill.active");
-      var capEl = document.getElementById("showcase-caption");
-      if (activeTab && capEl) capEl.textContent = activeTab.getAttribute("data-caption");
-      var curLabel = document.getElementById("lang-current-label");
-      if (curLabel) curLabel.textContent = LABELS[code];
-      document.querySelectorAll(".lang-option").forEach(function (opt) {
-        opt.classList.toggle("active", opt.getAttribute("data-lang") === code);
-      });
-    };
-    if (animate) {
-      document.body.classList.add("i18n-switching");
-      setTimeout(function () {
-        run();
-        document.body.classList.remove("i18n-switching");
-      }, 140);
-    } else {
-      run();
-    }
+  window.__ribatTranslate = function () { applyLang(currentLang); };
+
+  var saved = null;
+  try { saved = localStorage.getItem("ribat_lang"); } catch (e) {}
+  if (saved && SUPPORTED.indexOf(saved) !== -1) {
+    applyLang(saved);
+  } else {
+    var nav = (navigator.language || "ar").slice(0, 2).toLowerCase();
+    applyLang(SUPPORTED.indexOf(nav) !== -1 ? nav : "ar");
   }
 
-  window.RibatI18n = { applyLang: applyLang, detectLang: detectLang, supported: SUPPORTED };
+  var btn = document.getElementById("lang-btn");
+  var menu = document.getElementById("lang-dropdown");
+  if (btn && menu) {
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = menu.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function () {
+      menu.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    });
+    menu.querySelectorAll(".lang-opt").forEach(function (opt) {
+      opt.addEventListener("click", function () {
+        applyLang(opt.dataset.lang);
+        menu.classList.remove("open");
+      });
+    });
+  }
 })();

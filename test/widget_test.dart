@@ -64,6 +64,6 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.text('الـــربــــاط'), findsWidgets);
+    expect(find.text('الرباط'), findsWidgets);
   });
 }

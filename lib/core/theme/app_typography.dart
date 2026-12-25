@@ -12,6 +12,14 @@ import 'custom_font_loader.dart';
 abstract final class AppTypography {
   static const String thmanyahFamily = 'ThmanyahSans';
 
+  /// True OpenType calligraphic swashes bundled natively inside `ThmanyahSans`.
+  static const List<FontFeature> thmanyahSwashFeatures = [
+    FontFeature.enable('swsh'),
+    FontFeature.enable('salt'),
+    FontFeature.enable('calt'),
+    FontFeature.enable('liga'),
+  ];
+
   static TextTheme buildTextTheme({
     required TextTheme base,
     required AppFontFamily fontFamily,
@@ -50,11 +58,21 @@ abstract final class AppTypography {
       displayColor: displayColor,
     );
 
+    final isThmanyah = fontFamily == AppFontFamily.thmanyah;
+    final swash = isThmanyah ? thmanyahSwashFeatures : null;
+
     return themed.copyWith(
+      displayLarge: themed.displayLarge?.copyWith(fontFeatures: swash),
+      displayMedium: themed.displayMedium?.copyWith(fontFeatures: swash),
+      displaySmall: themed.displaySmall?.copyWith(fontFeatures: swash),
+      headlineLarge: themed.headlineLarge?.copyWith(fontFeatures: swash),
+      headlineMedium: themed.headlineMedium?.copyWith(fontFeatures: swash),
+      headlineSmall: themed.headlineSmall?.copyWith(fontFeatures: swash),
       titleLarge: themed.titleLarge?.copyWith(
         fontSize: 22,
         fontWeight: FontWeight.w700,
         color: effectiveTitleColor,
+        fontFeatures: swash,
       ),
       titleMedium: themed.titleMedium?.copyWith(
         fontSize: 17,
@@ -136,29 +154,14 @@ abstract final class AppTypography {
     };
   }
 
-  static const Map<String, String> _arabicKashidaTitles = {
-    'الرباط': 'الـــربــــاط',
-    'المشاريع': 'المشـاريع',
-    'التركيز': 'التركـيز',
-    'التأملات': 'التأمـلات',
-    'الإعدادات': 'الإعـدادات',
-  };
-
-  /// Returns a visually stretched (kashida/tatweel) variant of known Arabic
-  /// app/tab headings when [fontFamily] is [AppFontFamily.thmanyah] and the
-  /// active locale is Arabic. Always pass the original [text] as
-  /// `semanticsLabel` on the [Text] widget for clean screen-reader output.
+  /// Previously stretched headings manually with tatweel (`ـــ`).
+  /// Now `ThmanyahSans` applies native OpenType swashes (`swsh` / `salt`) via
+  /// [thmanyahSwashFeatures] inside [buildTextTheme], keeping underlying text
+  /// clean, copyable, searchable, and screen-reader-safe.
   static String kashidaDisplay(
     String text, {
     required AppFontFamily fontFamily,
     required Locale locale,
-  }) {
-    if (locale.languageCode != 'ar' || fontFamily != AppFontFamily.thmanyah) {
-      return text;
-    }
-    return _arabicKashidaTitles[text] ??
-        (text.startsWith('الرباط ')
-            ? text.replaceFirst('الرباط', _arabicKashidaTitles['الرباط']!)
-            : text);
-  }
+  }) =>
+      text;
 }
