@@ -34,7 +34,9 @@
       supPaypalDesc: "مساهمة مباشرة لمرة واحدة من أي مكان في العالم.",
       supInstapayDesc: "تحويل فوري داخل مصر — المعرّف: mostafayasserdev",
       supVfDesc: "دعم سريع عبر المحافظ الإلكترونية داخل مصر.",
-      supOpen: "فتح ↗", supCopy: "نسخ المعرّف",
+      supOpen: "فتح ↗", supCopy: "نسخ",
+      supBadgeBest: "الأكثر استدامة", supTagGlobal: "عالمي", supTagEgypt: "مصر",
+      supHeartNote: "إن لم تتمكن من الدعم المادي، فدعاؤك ومشاركة التطبيق مع من تحب أكبر دعم لنا.",
       footerCopy: "© 2026 تطبيق الرباط — الصلاة محور يومك.", footerFeedback: "الاقتراحات"
     },
     en: {
@@ -67,7 +69,9 @@
       supPaypalDesc: "Direct one-time contribution from anywhere in the world.",
       supInstapayDesc: "Instant bank transfer in Egypt — handle: mostafayasserdev",
       supVfDesc: "Quick mobile wallet support inside Egypt.",
-      supOpen: "Open ↗", supCopy: "Copy handle",
+      supOpen: "Open ↗", supCopy: "Copy",
+      supBadgeBest: "Most sustainable", supTagGlobal: "Global", supTagEgypt: "Egypt",
+      supHeartNote: "If you can't contribute financially, your prayers and sharing the app mean the most.",
       footerCopy: "© 2026 Al-Ribat — Prayer at the center of your day.", footerFeedback: "Feedback"
     },
     id: {
@@ -100,7 +104,9 @@
       supPaypalDesc: "Kontribusi langsung dari mana saja di dunia.",
       supInstapayDesc: "Transfer instan di Mesir — mostafayasserdev",
       supVfDesc: "Dukungan dompet digital cepat di Mesir.",
-      supOpen: "Buka ↗", supCopy: "Salin ID",
+      supOpen: "Buka ↗", supCopy: "Salin",
+      supBadgeBest: "Paling berkelanjutan", supTagGlobal: "Global", supTagEgypt: "Mesir",
+      supHeartNote: "Jika belum dapat berdonasi, doa dan membagikan aplikasi ini adalah dukungan terbesar.",
       footerCopy: "© 2026 Al-Ribat — Salat sebagai poros harimu.", footerFeedback: "Masukan"
     },
     tr: {
@@ -134,6 +140,8 @@
       supInstapayDesc: "Mısır içi anında transfer — mostafayasserdev",
       supVfDesc: "Mısır içi hızlı mobil cüzdan desteği.",
       supOpen: "Aç ↗", supCopy: "Kopyala",
+      supBadgeBest: "En sürdürülebilir", supTagGlobal: "Küresel", supTagEgypt: "Mısır",
+      supHeartNote: "Maddi destek olamıyorsanız duanız ve uygulamayı paylaşmanız bizim için en büyük destektir.",
       footerCopy: "© 2026 Al-Ribat — Namaz gününün merkezinde.", footerFeedback: "Geri bildirim"
     },
     fr: {
@@ -167,6 +175,8 @@
       supInstapayDesc: "Virement instantané en Égypte — mostafayasserdev",
       supVfDesc: "Portefeuille mobile rapide en Égypte.",
       supOpen: "Ouvrir ↗", supCopy: "Copier",
+      supBadgeBest: "Plus durable", supTagGlobal: "Mondial", supTagEgypt: "Égypte",
+      supHeartNote: "Si vous ne pouvez pas contribuer, vos prières et le partage de l'app sont notre plus grand soutien.",
       footerCopy: "© 2026 Al-Ribat — La prière au cœur de votre journée.", footerFeedback: "Avis"
     },
     ur: {
@@ -199,7 +209,9 @@
       supPaypalDesc: "دنیا بھر سے براہِ راست تعاون۔",
       supInstapayDesc: "مصر میں فوری بینک ٹرانسفر — mostafayasserdev",
       supVfDesc: "مصر میں موبائل والٹ سے تیز تعاون۔",
-      supOpen: "کھولیں ↗", supCopy: "کاپی کریں",
+      supOpen: "کھولیں ↗", supCopy: "کاپی",
+      supBadgeBest: "سب سے پائیدار", supTagGlobal: "عالمی", supTagEgypt: "مصر",
+      supHeartNote: "اگر مالی تعاون ممکن نہ ہو تو آپ کی دعائیں اور ایپ شیئر کرنا ہی سب سے بڑا سہارا ہے۔",
       footerCopy: "© 2026 الرباط — نماز آپ کے دن کا محور۔", footerFeedback: "رائے"
     }
   };
