@@ -1,8 +1,6 @@
 import 'package:al_ribat/core/constants/prayer_phase.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 
-enum BrainDumpKind { task, contact, thought }
-
 class BrainDumpItem {
   const BrainDumpItem({
     required this.id,
@@ -33,7 +31,6 @@ class BrainDumpItem {
 class TriageSuggestion {
   const TriageSuggestion({
     required this.title,
-    required this.kind,
     this.linkedPrayer,
     this.activityType = ActivityType.independent,
     this.repetition = ActivityRepetition.once,
@@ -43,7 +40,6 @@ class TriageSuggestion {
   });
 
   final String title;
-  final BrainDumpKind kind;
   final PrayerPhase? linkedPrayer;
   final ActivityType activityType;
   final ActivityRepetition repetition;
@@ -53,7 +49,6 @@ class TriageSuggestion {
 
   TriageSuggestion copyWith({
     String? title,
-    BrainDumpKind? kind,
     PrayerPhase? linkedPrayer,
     bool clearLinkedPrayer = false,
     ActivityType? activityType,
@@ -65,7 +60,6 @@ class TriageSuggestion {
   }) {
     return TriageSuggestion(
       title: title ?? this.title,
-      kind: kind ?? this.kind,
       linkedPrayer:
           clearLinkedPrayer ? null : (linkedPrayer ?? this.linkedPrayer),
       activityType: activityType ?? this.activityType,

@@ -1032,30 +1032,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get brainDumpPromptContact => 'Reach out';
-
-  @override
-  String get brainDumpPromptContactPrefix => 'Call ';
-
-  @override
-  String get brainDumpPromptErrand => 'Errand';
-
-  @override
-  String get brainDumpPromptErrandPrefix => 'Buy ';
-
-  @override
-  String get brainDumpPromptIdea => 'Idea';
-
-  @override
-  String get brainDumpPromptIdeaPrefix => 'Idea: ';
-
-  @override
-  String get brainDumpPromptResearch => 'Read';
-
-  @override
-  String get brainDumpPromptResearchPrefix => 'Read & research: ';
-
-  @override
   String get brainDumpHint =>
       'Pour out everything on your mind freely…\ne.g. Call Ahmad after Asr, buy a charger tomorrow, new video idea';
 
@@ -1157,18 +1133,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get brainDumpEditSavedTitle => 'Edit saved note';
-
-  @override
-  String get triageKindTask => 'Task';
-
-  @override
-  String get triageKindContact => 'Reach out';
-
-  @override
-  String get triageKindThought => 'Reflection';
-
-  @override
-  String get triageKindThoughtFull => 'Reflection / Note';
 
   @override
   String get triageNoPrayer => 'No prayer';

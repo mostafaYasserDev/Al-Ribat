@@ -5,7 +5,6 @@ import 'package:al_ribat/core/constants/prayer_phase.dart';
 import 'package:al_ribat/core/errors/app_failure.dart';
 import 'package:al_ribat/core/theme/app_theme.dart';
 import 'package:al_ribat/features/brain_dump/data/smart_triage_service.dart';
-import 'package:al_ribat/features/brain_dump/domain/brain_dump_item.dart';
 import 'package:al_ribat/features/activities/application/activities_notifier.dart';
 import 'package:al_ribat/features/activities/data/activity_item_model.dart';
 import 'package:al_ribat/features/activities/data/activity_repository_impl.dart';
@@ -476,18 +475,15 @@ void main() {
     expect(groups.map((g) => g.name).toList(), ['ثانياً', 'أولاً']);
   });
 
-  test('SmartTriageService classifies tasks, contacts, and thoughts offline',
-      () {
+  test('SmartTriageService extracts prayer, schedule, and project offline', () {
     final results = SmartTriageService.analyzeOffline(
       'اكلم أحمد على العصر بكرة، فكرة فيديو جديد، مراجعة جزء عم كل يوم',
       knownProjects: const ['حفظ القرآن'],
     );
     expect(results.length, 3);
-    expect(results[0].kind, BrainDumpKind.contact);
     expect(results[0].linkedPrayer, PrayerPhase.asr);
     expect(results[0].isTomorrow, true);
-    expect(results[1].kind, BrainDumpKind.thought);
-    expect(results[2].kind, BrainDumpKind.task);
+    expect(results[1].title, 'فكرة فيديو جديد');
     expect(results[2].repetition, ActivityRepetition.daily);
 
     final withProj = SmartTriageService.analyzeOffline(

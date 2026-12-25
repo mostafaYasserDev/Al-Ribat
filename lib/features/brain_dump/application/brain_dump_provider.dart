@@ -5,7 +5,6 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:intl/intl.dart';
 
 import 'package:al_ribat/application/providers.dart';
-import 'package:al_ribat/core/constants/prayer_phase.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import '../domain/brain_dump_item.dart';
 
@@ -93,47 +92,35 @@ class BrainDumpNotifier extends Notifier<List<BrainDumpItem>> {
     final tomorrowStr = DateFormat('yyyy-MM-dd').format(tomorrow);
 
     final activitiesNotifier = ref.read(activitiesProvider.notifier);
-    final reflectionsNotifier = ref.read(reflectionsProvider.notifier);
 
     var seq = 0;
     for (final s in suggestions) {
       final title = s.title.trim();
       if (title.isEmpty) continue;
       seq++;
-      if (s.kind == BrainDumpKind.thought) {
-        await reflectionsNotifier.add(
-          title,
-          prayerPhaseName: s.linkedPrayer?.arabicName,
-          linkedContextTitle:
-              s.projectName != null ? 'مشروع: ${s.projectName}' : null,
-        );
-      } else {
-        final targetDate = s.repetition == ActivityRepetition.once
-            ? (s.isTomorrow ? tomorrowStr : todayStr)
-            : null;
-        final repeatDays = s.repetition == ActivityRepetition.weekly
-            ? (s.repeatDays.isNotEmpty ? s.repeatDays : [now.weekday])
-            : const <int>[];
-        final startDate = s.isTomorrow
-            ? DateTime(tomorrow.year, tomorrow.month, tomorrow.day)
-            : now;
+      final targetDate = s.repetition == ActivityRepetition.once
+          ? (s.isTomorrow ? tomorrowStr : todayStr)
+          : null;
+      final repeatDays = s.repetition == ActivityRepetition.weekly
+          ? (s.repeatDays.isNotEmpty ? s.repeatDays : [now.weekday])
+          : const <int>[];
+      final startDate = s.isTomorrow
+          ? DateTime(tomorrow.year, tomorrow.month, tomorrow.day)
+          : now;
 
-        final act = ActivityItem(
-          id: '${DateTime.now().microsecondsSinceEpoch}_$seq',
-          title: title,
-          repetition: s.repetition,
-          targetDate: targetDate,
-          repeatDays: repeatDays,
-          type: s.linkedPrayer != null
-              ? s.activityType
-              : ActivityType.independent,
-          linkedPrayer: s.linkedPrayer,
-          iconName: s.kind == BrainDumpKind.contact ? 'phone' : null,
-          projectName: s.projectName,
-          createdAt: startDate,
-        );
-        await activitiesNotifier.addActivity(act);
-      }
+      final act = ActivityItem(
+        id: '${DateTime.now().microsecondsSinceEpoch}_$seq',
+        title: title,
+        repetition: s.repetition,
+        targetDate: targetDate,
+        repeatDays: repeatDays,
+        type:
+            s.linkedPrayer != null ? s.activityType : ActivityType.independent,
+        linkedPrayer: s.linkedPrayer,
+        projectName: s.projectName,
+        createdAt: startDate,
+      );
+      await activitiesNotifier.addActivity(act);
     }
 
     if (removeDumpId != null) {

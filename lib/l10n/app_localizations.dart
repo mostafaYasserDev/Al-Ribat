@@ -1966,54 +1966,6 @@ abstract class AppLocalizations {
   /// **'صندوق الانتظار ({count})'**
   String brainDumpTabInboxCount(Object count);
 
-  /// No description provided for @brainDumpPromptContact.
-  ///
-  /// In ar, this message translates to:
-  /// **'تواصل'**
-  String get brainDumpPromptContact;
-
-  /// No description provided for @brainDumpPromptContactPrefix.
-  ///
-  /// In ar, this message translates to:
-  /// **'اكلم '**
-  String get brainDumpPromptContactPrefix;
-
-  /// No description provided for @brainDumpPromptErrand.
-  ///
-  /// In ar, this message translates to:
-  /// **'مشوار'**
-  String get brainDumpPromptErrand;
-
-  /// No description provided for @brainDumpPromptErrandPrefix.
-  ///
-  /// In ar, this message translates to:
-  /// **'اشتري '**
-  String get brainDumpPromptErrandPrefix;
-
-  /// No description provided for @brainDumpPromptIdea.
-  ///
-  /// In ar, this message translates to:
-  /// **'فكرة'**
-  String get brainDumpPromptIdea;
-
-  /// No description provided for @brainDumpPromptIdeaPrefix.
-  ///
-  /// In ar, this message translates to:
-  /// **'فكرة: '**
-  String get brainDumpPromptIdeaPrefix;
-
-  /// No description provided for @brainDumpPromptResearch.
-  ///
-  /// In ar, this message translates to:
-  /// **'بحث'**
-  String get brainDumpPromptResearch;
-
-  /// No description provided for @brainDumpPromptResearchPrefix.
-  ///
-  /// In ar, this message translates to:
-  /// **'قراءة وبحث: '**
-  String get brainDumpPromptResearchPrefix;
-
   /// No description provided for @brainDumpHint.
   ///
   /// In ar, this message translates to:
@@ -2181,30 +2133,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعديل النص المحفوظ'**
   String get brainDumpEditSavedTitle;
-
-  /// No description provided for @triageKindTask.
-  ///
-  /// In ar, this message translates to:
-  /// **'مهمة'**
-  String get triageKindTask;
-
-  /// No description provided for @triageKindContact.
-  ///
-  /// In ar, this message translates to:
-  /// **'تواصل'**
-  String get triageKindContact;
-
-  /// No description provided for @triageKindThought.
-  ///
-  /// In ar, this message translates to:
-  /// **'خاطرة'**
-  String get triageKindThought;
-
-  /// No description provided for @triageKindThoughtFull.
-  ///
-  /// In ar, this message translates to:
-  /// **'خاطرة / تأمل'**
-  String get triageKindThoughtFull;
 
   /// No description provided for @triageNoPrayer.
   ///

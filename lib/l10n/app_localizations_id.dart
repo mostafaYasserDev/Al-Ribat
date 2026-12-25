@@ -1033,30 +1033,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get brainDumpPromptContact => 'Hubungi';
-
-  @override
-  String get brainDumpPromptContactPrefix => 'Hubungi ';
-
-  @override
-  String get brainDumpPromptErrand => 'Keperluan';
-
-  @override
-  String get brainDumpPromptErrandPrefix => 'Beli ';
-
-  @override
-  String get brainDumpPromptIdea => 'Ide';
-
-  @override
-  String get brainDumpPromptIdeaPrefix => 'Ide: ';
-
-  @override
-  String get brainDumpPromptResearch => 'Riset';
-
-  @override
-  String get brainDumpPromptResearchPrefix => 'Baca & riset: ';
-
-  @override
   String get brainDumpHint =>
       'Tuangkan semua isi pikiran tanpa perlu rapi…\nContoh: Hubungi Ahmad setelah Asar, beli charger besok, ide video baru';
 
@@ -1159,18 +1135,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get brainDumpEditSavedTitle => 'Ubah teks tersimpan';
-
-  @override
-  String get triageKindTask => 'Tugas';
-
-  @override
-  String get triageKindContact => 'Hubungi';
-
-  @override
-  String get triageKindThought => 'Refleksi';
-
-  @override
-  String get triageKindThoughtFull => 'Refleksi / Catatan';
 
   @override
   String get triageNoPrayer => 'Tanpa salat';

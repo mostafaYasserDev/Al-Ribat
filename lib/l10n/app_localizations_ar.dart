@@ -1019,30 +1019,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get brainDumpPromptContact => 'تواصل';
-
-  @override
-  String get brainDumpPromptContactPrefix => 'اكلم ';
-
-  @override
-  String get brainDumpPromptErrand => 'مشوار';
-
-  @override
-  String get brainDumpPromptErrandPrefix => 'اشتري ';
-
-  @override
-  String get brainDumpPromptIdea => 'فكرة';
-
-  @override
-  String get brainDumpPromptIdeaPrefix => 'فكرة: ';
-
-  @override
-  String get brainDumpPromptResearch => 'بحث';
-
-  @override
-  String get brainDumpPromptResearchPrefix => 'قراءة وبحث: ';
-
-  @override
   String get brainDumpHint =>
       'أفرغ كل ما في ذهنك هنا بلا ترتيب…\nمثال: اكلم أحمد بعد العصر، اشتري شاحن غداً، فكرة فيديو جديد';
 
@@ -1144,18 +1120,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get brainDumpEditSavedTitle => 'تعديل النص المحفوظ';
-
-  @override
-  String get triageKindTask => 'مهمة';
-
-  @override
-  String get triageKindContact => 'تواصل';
-
-  @override
-  String get triageKindThought => 'خاطرة';
-
-  @override
-  String get triageKindThoughtFull => 'خاطرة / تأمل';
 
   @override
   String get triageNoPrayer => 'بدون صلاة';

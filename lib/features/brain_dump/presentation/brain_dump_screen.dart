@@ -58,35 +58,6 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
   bool _usedAi = false;
   AiProviderType? _triagedProviderType;
 
-  List<(IconData, String, String, Color)> _quickPrompts(
-          AppLocalizations l10n) =>
-      [
-        (
-          Icons.phone_in_talk_rounded,
-          l10n.brainDumpPromptContact,
-          l10n.brainDumpPromptContactPrefix,
-          const Color(0xFFFF9500),
-        ),
-        (
-          Icons.shopping_bag_outlined,
-          l10n.brainDumpPromptErrand,
-          l10n.brainDumpPromptErrandPrefix,
-          const Color(0xFF007AFF),
-        ),
-        (
-          Icons.lightbulb_outline_rounded,
-          l10n.brainDumpPromptIdea,
-          l10n.brainDumpPromptIdeaPrefix,
-          const Color(0xFF5856D6),
-        ),
-        (
-          Icons.menu_book_rounded,
-          l10n.brainDumpPromptResearch,
-          l10n.brainDumpPromptResearchPrefix,
-          const Color(0xFF0D9488),
-        ),
-      ];
-
   @override
   void initState() {
     super.initState();
@@ -111,15 +82,6 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
         if ((a.projectName ?? '').trim().isNotEmpty) a.projectName!.trim(),
     }.toList()
       ..sort();
-  }
-
-  void _insertPrefix(String prefix) {
-    final cur = _ctrl.text;
-    final needsNewline = cur.isNotEmpty && !cur.endsWith('\n');
-    final next = '$cur${needsNewline ? '\n' : ''}$prefix';
-    _ctrl.text = next;
-    _ctrl.selection = TextSelection.collapsed(offset: next.length);
-    HapticFeedback.selectionClick();
   }
 
   Future<void> _saveForLater() async {
@@ -442,51 +404,8 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
-                child: Row(
-                  children: [
-                    for (final (icon, label, prefix, color)
-                        in _quickPrompts(l10n)) ...[
-                      Material(
-                        color: color.withValues(alpha: 0.11),
-                        borderRadius: BorderRadius.circular(10),
-                        child: InkWell(
-                          borderRadius: BorderRadius.circular(10),
-                          onTap: () => _insertPrefix(prefix),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 9,
-                              vertical: 5,
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(icon, size: 14, color: color),
-                                const SizedBox(width: 4),
-                                Text(
-                                  label,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                    color: color,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                    ],
-                  ],
-                ),
-              ),
-              Divider(height: 0.6, thickness: 0.6, color: dividerColor),
               Padding(
-                padding: const EdgeInsets.fromLTRB(14, 6, 14, 12),
+                padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
                 child: TextField(
                   controller: _ctrl,
                   minLines: 4,
@@ -781,10 +700,7 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
               final item = inbox[i];
               final cleanTitle = item.rawText.trim();
               if (cleanTitle.isEmpty) return;
-              final suggestion = TriageSuggestion(
-                title: cleanTitle,
-                kind: BrainDumpKind.task,
-              );
+              final suggestion = TriageSuggestion(title: cleanTitle);
               await ref.read(brainDumpProvider.notifier).applySuggestions(
                 [suggestion],
                 removeDumpId: item.id,

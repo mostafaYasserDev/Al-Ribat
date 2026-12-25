@@ -1030,30 +1030,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get brainDumpPromptContact => 'İletişim';
-
-  @override
-  String get brainDumpPromptContactPrefix => 'Ara: ';
-
-  @override
-  String get brainDumpPromptErrand => 'İş/Alışveriş';
-
-  @override
-  String get brainDumpPromptErrandPrefix => 'Al: ';
-
-  @override
-  String get brainDumpPromptIdea => 'Fikir';
-
-  @override
-  String get brainDumpPromptIdeaPrefix => 'Fikir: ';
-
-  @override
-  String get brainDumpPromptResearch => 'Araştırma';
-
-  @override
-  String get brainDumpPromptResearchPrefix => 'Oku ve araştır: ';
-
-  @override
   String get brainDumpHint =>
       'Aklındaki her şeyi düzensizce yaz…\nÖrn: İkindiden sonra Ahmet\'i ara, yarın şarj aleti al, yeni video fikri';
 
@@ -1155,18 +1131,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get brainDumpEditSavedTitle => 'Kayıtlı metni düzenle';
-
-  @override
-  String get triageKindTask => 'Görev';
-
-  @override
-  String get triageKindContact => 'İletişim';
-
-  @override
-  String get triageKindThought => 'Tefekkür';
-
-  @override
-  String get triageKindThoughtFull => 'Tefekkür / Not';
 
   @override
   String get triageNoPrayer => 'Namazsız';

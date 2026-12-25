@@ -32,7 +32,9 @@
 
       <div class="nav-actions">
         <a href="index.html" class="icon-btn" style="text-decoration:none; font-size:0.86rem; width:auto; padding:0 14px;">الرئيسية</a>
-        <button type="button" class="icon-btn" id="theme-btn" aria-label="Theme">🌙</button>
+        <button type="button" class="icon-btn" id="theme-btn" aria-label="Theme">
+          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
       </div>
     </header>
   </div>
@@ -54,17 +56,34 @@
 
         <div class="privacy-promises">
           <div class="promise-card">
-            <div class="promise-icon">📱</div>
+            <div class="promise-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="3"/>
+                <path d="M10.5 18h3"/>
+                <path d="M9.5 7.5h5"/>
+              </svg>
+            </div>
             <strong>محلي أولاً</strong>
             <span>تُحفظ مهامك وعاداتك وتأملاتك على جهازك مباشرةً بدون إلزامك بحساب.</span>
           </div>
           <div class="promise-card">
-            <div class="promise-icon">🚫</div>
+            <div class="promise-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
             <strong>بلا إعلانات أو تتبّع</strong>
             <span>لا توجد إعلانات، ولا تحليلات تتبّع، ولا معرّف إعلاني (<code>AD_ID</code>).</span>
           </div>
           <div class="promise-card">
-            <div class="promise-icon">🔐</div>
+            <div class="promise-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="10" rx="2.5"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                <circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
             <strong>تحكم كامل</strong>
             <span>تشفير محلي للأسرار، قفل برمز PIN أو البصمة، وحذف بياناتك في أي وقت.</span>
           </div>
@@ -154,9 +173,11 @@
     (function () {
       var html = document.documentElement;
       var btn = document.getElementById("theme-btn");
+      var moonSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var sunSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
       function setTheme(t) {
         html.setAttribute("data-theme", t);
-        btn.textContent = t === "dark" ? "☀️" : "🌙";
+        btn.innerHTML = t === "dark" ? sunSvg : moonSvg;
         try { localStorage.setItem("ribat_theme", t); } catch (_) {}
       }
       var savedTheme = null;

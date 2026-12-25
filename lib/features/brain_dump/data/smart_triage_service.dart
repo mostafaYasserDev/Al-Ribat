@@ -31,7 +31,7 @@ typedef TriageResult = ({
 });
 
 /// Fast offline Arabic analyzer + optional RibatAI deep triage that turns messy
-/// brain-dump paragraphs into structured tasks, contacts, and reflections.
+/// brain-dump paragraphs into structured tasks linked to prayers and projects.
 abstract final class SmartTriageService {
   static final _splitPattern = RegExp(r'[\n،,;؛]+');
   static final _thinkTagPattern = RegExp(
@@ -39,43 +39,6 @@ abstract final class SmartTriageService {
     caseSensitive: false,
     multiLine: true,
   );
-
-  static const _contactKeywords = [
-    'اكلم',
-    'أكلم',
-    'كلم',
-    'تكلم',
-    'اتصل',
-    'أتصل',
-    'تتصل',
-    'تواصل',
-    'راسل',
-    'تراسل',
-    'أرسل',
-    'ارسل',
-    'ترسل',
-    'ابعت',
-    'تبعت',
-    'مكالمة',
-    'موعد مع',
-    'رد على',
-  ];
-
-  static const _thoughtKeywords = [
-    'فكرة',
-    'فكره',
-    'خاطرة',
-    'خاطره',
-    'تأمل',
-    'آية',
-    'اية',
-    'حاسس',
-    'أشعر',
-    'اشعر',
-    'متضايق',
-    'الحمد لله',
-    'درس',
-  ];
 
   static const _dailyKeywords = [
     'كل يوم',
@@ -291,7 +254,7 @@ abstract final class SmartTriageService {
 
     final prompt = '''
 حلل النص التالي المستخرج من تفريغ ذهن المستخدم وأعد فقط مصفوفة JSON صالحة (دون أي نص إضافي) بهذا الشكل:
-[{"title":"عنوان مختصر واضح","kind":"task|contact|thought","prayer":"fajr|dhuhr|asr|maghrib|isha|null","activityType":"beforePrayer|afterPrayer|independent","repetition":"once|daily|weekly|open","isTomorrow":false,"project":"اسم المشروع أو null"}]
+[{"title":"عنوان مختصر واضح","prayer":"fajr|dhuhr|asr|maghrib|isha|null","activityType":"beforePrayer|afterPrayer|independent","repetition":"once|daily|weekly|open","isTomorrow":false,"project":"اسم المشروع أو null"}]
 
 $projectsHint
 النص:
@@ -362,12 +325,6 @@ $rawText
       if (item is! Map) continue;
       final title = (item['title'] as String? ?? '').trim();
       if (title.isEmpty) continue;
-      final kindStr = (item['kind'] as String? ?? 'task').toLowerCase();
-      final kind = switch (kindStr) {
-        'contact' => BrainDumpKind.contact,
-        'thought' => BrainDumpKind.thought,
-        _ => BrainDumpKind.task,
-      };
       final prayerStr = (item['prayer'] as String? ?? '').toLowerCase();
       final prayer = PrayerPhase.values
           .where((p) => p.name.toLowerCase() == prayerStr)
@@ -397,7 +354,6 @@ $rawText
       out.add(
         TriageSuggestion(
           title: title,
-          kind: kind,
           linkedPrayer: prayer,
           activityType: actType,
           repetition: rep,
@@ -481,35 +437,8 @@ $rawText
     final isTomorrow = _matchesAny(lower, _tomorrowKeywords);
     final matchedProject = _matchProject(lower, knownProjects);
 
-    if (_matchesAny(lower, _thoughtKeywords)) {
-      return TriageSuggestion(
-        title: chunk,
-        kind: BrainDumpKind.thought,
-        linkedPrayer: prayer,
-        activityType: activityType,
-        repetition: repetition,
-        repeatDays: repeatDays,
-        isTomorrow: isTomorrow,
-        projectName: matchedProject,
-      );
-    }
-
-    if (_matchesAny(lower, _contactKeywords)) {
-      return TriageSuggestion(
-        title: chunk,
-        kind: BrainDumpKind.contact,
-        linkedPrayer: prayer,
-        activityType: activityType,
-        repetition: repetition,
-        repeatDays: repeatDays,
-        isTomorrow: isTomorrow,
-        projectName: matchedProject,
-      );
-    }
-
     return TriageSuggestion(
       title: chunk,
-      kind: BrainDumpKind.task,
       linkedPrayer: prayer,
       activityType: activityType,
       repetition: repetition,

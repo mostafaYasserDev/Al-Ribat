@@ -9,7 +9,7 @@ import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../domain/brain_dump_item.dart';
 
 /// Clean Apple/Telegram-style triage card with anchored popovers for editing
-/// title, kind, linked prayer (before/after), schedule/repetition (with weekday
+/// title, linked prayer (before/after), schedule/repetition (with weekday
 /// picker for weekly), project (with inline new project creation), and instant
 /// single-item approval.
 class BrainDumpTriageCard extends StatelessWidget {
@@ -49,23 +49,8 @@ class BrainDumpTriageCard extends StatelessWidget {
     final cardBg = theme.cardTheme.color ??
         (isDark ? const Color(0xFF111B2E) : Colors.white);
 
-    final (kindLabel, accent, kindIcon) = switch (suggestion.kind) {
-      BrainDumpKind.task => (
-          l10n.triageKindTask,
-          const Color(0xFF007AFF),
-          Icons.check_circle_outline_rounded,
-        ),
-      BrainDumpKind.contact => (
-          l10n.triageKindContact,
-          const Color(0xFFFF9500),
-          Icons.phone_in_talk_rounded,
-        ),
-      BrainDumpKind.thought => (
-          l10n.triageKindThought,
-          const Color(0xFF5856D6),
-          Icons.lightbulb_outline_rounded,
-        ),
-    };
+    const accent = Color(0xFF007AFF);
+    const kindIcon = Icons.check_circle_outline_rounded;
 
     final prayerLabel = suggestion.linkedPrayer == null
         ? l10n.triageNoPrayer
@@ -88,8 +73,7 @@ class BrainDumpTriageCard extends StatelessWidget {
         suggestion.isTomorrow ? l10n.triageScheduleTomorrow : l10n.dayToday,
     };
 
-    final isWeekly = suggestion.kind != BrainDumpKind.thought &&
-        suggestion.repetition == ActivityRepetition.weekly;
+    final isWeekly = suggestion.repetition == ActivityRepetition.weekly;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
@@ -115,7 +99,7 @@ class BrainDumpTriageCard extends StatelessWidget {
                     color: accent.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: Icon(kindIcon, size: 18, color: accent),
+                  child: const Icon(kindIcon, size: 18, color: accent),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -191,37 +175,26 @@ class BrainDumpTriageCard extends StatelessWidget {
               children: [
                 Builder(
                   builder: (ctx) => _MetaPill(
-                    icon: kindIcon,
-                    label: kindLabel,
-                    color: accent,
-                    onTap: () => _openKindPopover(ctx),
+                    icon: Icons.mosque_outlined,
+                    label: prayerLabel,
+                    color: suggestion.linkedPrayer != null
+                        ? const Color(0xFF0D9488)
+                        : colorScheme.onSurface.withValues(alpha: 0.62),
+                    onTap: () => _openPrayerPopover(ctx),
                   ),
                 ),
-                if (suggestion.kind != BrainDumpKind.thought) ...[
-                  const SizedBox(width: 6),
-                  Builder(
-                    builder: (ctx) => _MetaPill(
-                      icon: Icons.mosque_outlined,
-                      label: prayerLabel,
-                      color: suggestion.linkedPrayer != null
-                          ? const Color(0xFF0D9488)
-                          : colorScheme.onSurface.withValues(alpha: 0.62),
-                      onTap: () => _openPrayerPopover(ctx),
-                    ),
+                const SizedBox(width: 6),
+                Builder(
+                  builder: (ctx) => _MetaPill(
+                    icon: Icons.schedule_rounded,
+                    label: scheduleLabel,
+                    color: suggestion.isTomorrow ||
+                            suggestion.repetition != ActivityRepetition.once
+                        ? const Color(0xFF007AFF)
+                        : colorScheme.onSurface.withValues(alpha: 0.62),
+                    onTap: () => _openSchedulePopover(ctx),
                   ),
-                  const SizedBox(width: 6),
-                  Builder(
-                    builder: (ctx) => _MetaPill(
-                      icon: Icons.schedule_rounded,
-                      label: scheduleLabel,
-                      color: suggestion.isTomorrow ||
-                              suggestion.repetition != ActivityRepetition.once
-                          ? const Color(0xFF007AFF)
-                          : colorScheme.onSurface.withValues(alpha: 0.62),
-                      onTap: () => _openSchedulePopover(ctx),
-                    ),
-                  ),
-                ],
+                ),
                 const SizedBox(width: 6),
                 Builder(
                   builder: (ctx) => _MetaPill(
@@ -282,49 +255,6 @@ class BrainDumpTriageCard extends StatelessWidget {
       builder: (_) => _EditTitlePopoverBody(
         initialText: suggestion.title,
         onSave: (text) => onChanged(suggestion.copyWith(title: text)),
-      ),
-    );
-  }
-
-  void _openKindPopover(BuildContext anchorCtx) {
-    final l10n = AppLocalizations.of(anchorCtx);
-    HapticFeedback.lightImpact();
-    showAnchoredPopover<void>(
-      anchorCtx,
-      width: 190,
-      preferAbove: false,
-      anchorRadius: 10,
-      builder: (popCtx) => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          PopoverActionRow(
-            icon: Icons.check_circle_outline_rounded,
-            color: const Color(0xFF007AFF),
-            label: l10n.triageKindTask,
-            onTap: () {
-              Navigator.pop(popCtx);
-              onChanged(suggestion.copyWith(kind: BrainDumpKind.task));
-            },
-          ),
-          PopoverActionRow(
-            icon: Icons.phone_in_talk_rounded,
-            color: const Color(0xFFFF9500),
-            label: l10n.triageKindContact,
-            onTap: () {
-              Navigator.pop(popCtx);
-              onChanged(suggestion.copyWith(kind: BrainDumpKind.contact));
-            },
-          ),
-          PopoverActionRow(
-            icon: Icons.lightbulb_outline_rounded,
-            color: const Color(0xFF5856D6),
-            label: l10n.triageKindThoughtFull,
-            onTap: () {
-              Navigator.pop(popCtx);
-              onChanged(suggestion.copyWith(kind: BrainDumpKind.thought));
-            },
-          ),
-        ],
       ),
     );
   }

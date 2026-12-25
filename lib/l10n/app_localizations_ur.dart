@@ -1022,30 +1022,6 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get brainDumpPromptContact => 'رابطہ';
-
-  @override
-  String get brainDumpPromptContactPrefix => 'کال کریں ';
-
-  @override
-  String get brainDumpPromptErrand => 'کام';
-
-  @override
-  String get brainDumpPromptErrandPrefix => 'خریدیں ';
-
-  @override
-  String get brainDumpPromptIdea => 'خیال';
-
-  @override
-  String get brainDumpPromptIdeaPrefix => 'خیال: ';
-
-  @override
-  String get brainDumpPromptResearch => 'مطالعہ';
-
-  @override
-  String get brainDumpPromptResearchPrefix => 'مطالعہ و تحقیق: ';
-
-  @override
   String get brainDumpHint =>
       'ذہن میں جو کچھ ہے بے ترتیب لکھ دیں…\nمثال: عصر کے بعد احمد کو کال، کل چارجر خریدنا، نئی ویڈیو کا خیال';
 
@@ -1147,18 +1123,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get brainDumpEditSavedTitle => 'محفوظ متن میں ترمیم';
-
-  @override
-  String get triageKindTask => 'کام';
-
-  @override
-  String get triageKindContact => 'رابطہ';
-
-  @override
-  String get triageKindThought => 'خیال';
-
-  @override
-  String get triageKindThoughtFull => 'خیال / غور و فکر';
 
   @override
   String get triageNoPrayer => 'بغیر نماز';
