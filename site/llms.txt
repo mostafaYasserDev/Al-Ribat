@@ -1,0 +1,23 @@
+# Al-Ribat (الرباط)
+
+> Al-Ribat is a calm, 100% free, ad-free Android Muslim productivity app that organizes daily tasks, habits, projects, reflections, and deep focus sessions around the five daily prayers (Fajr, Dhuhr, Asr, Maghrib, Isha).
+
+## Official Links
+- Google Play Store: https://play.google.com/store/apps/details?id=com.mostafayasser.alribat.app
+- Website (Arabic - Default): https://al-ribat.pages.dev/
+- Website (English): https://al-ribat.pages.dev/en/
+- Website (Bahasa Indonesia): https://al-ribat.pages.dev/id/
+- Website (Türkçe): https://al-ribat.pages.dev/tr/
+- Website (Français): https://al-ribat.pages.dev/fr/
+- Website (Urdu): https://al-ribat.pages.dev/ur/
+- Privacy Policy: https://al-ribat.pages.dev/privacy.html
+- Full AI Reference: https://al-ribat.pages.dev/llms-full.txt
+
+## Key Facts
+- Price: 100% free for everyone, no subscriptions or paywalls, optional voluntary support only.
+- Ads & Tracking: Zero ads, zero tracking analytics, no advertising ID (`AD_ID`).
+- Privacy: Offline-first local storage (`Hive`), no account required, PIN (`PBKDF2`) and biometric app lock, local JSON & ICS backups, optional Google Drive & Google Calendar sync.
+- Platform: Android 7.0+ (arm64-v8a & armeabi-v7a via Google Play).
+- Languages: Arabic (`ar`), English (`en`), Indonesian (`id`), Turkish (`tr`), French (`fr`), Urdu (`ur`).
+- Notable Features: Prayer-window timeline, 10 native Android home-screen widgets, deep focus timer until next Adhan (runs in background), projects & templates (`.ribat` files & QR sharing), Reflection Share Studio (PNG cards), and optional on-device AI assistant (`RibatAI` running Qwen GGUF locally).
+- Developer: Mostafa Yasser (`moustafa0yasser123@gmail.com`).

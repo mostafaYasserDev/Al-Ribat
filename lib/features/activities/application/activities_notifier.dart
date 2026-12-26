@@ -11,6 +11,7 @@ import 'package:al_ribat/features/projects/application/projects_provider.dart';
 import 'package:al_ribat/features/projects/data/project_metadata_service.dart';
 import 'package:al_ribat/features/stats/application/streak_provider.dart';
 import 'package:al_ribat/services/home_widget_sync_service.dart';
+import 'package:al_ribat/services/review_prompt_service.dart';
 
 final activitiesProvider =
     AsyncNotifierProvider<ActivitiesNotifier, List<ActivityItem>>(
@@ -162,6 +163,10 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
     ref.invalidate(streakProvider);
     if (!isDone) {
       await updateStreakIfNeeded(ref, date);
+      final streak = await ref.read(streakProvider.future).catchError((_) => 0);
+      unawaited(
+        ReviewPromptService.recordPositiveCompletion(streakDays: streak),
+      );
     }
   }
 

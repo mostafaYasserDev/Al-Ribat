@@ -44,6 +44,7 @@ dependencies:
   flutter_secure_storage: ^10.3.4
   qr_flutter: ^4.1.0
   flutter_markdown_plus: ^1.1.0
+  in_app_review: ^2.0.10
 dev_dependencies:
   flutter_test:
     sdk: flutter

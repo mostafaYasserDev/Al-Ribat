@@ -71,7 +71,16 @@ python3 tool/upload_play_store.py --locales ar,ur --skip-icon --commit
    (already ignored by `google play/.gitignore` — never commit it!).
 4. In **Google Play Console → Users and permissions**, invite the Service Account email and grant **Manage store presence** for `com.mostafayasser.alribat.app`.
 
+## SEO & GEO Static Website Build
+
+After changing `site/i18n.js`, store graphics, or FAQ copy, regenerate all 6 pre-rendered static locale pages (`/`, `/en/`, `/id/`, `/tr/`, `/fr/`, `/ur/`), `sitemap.xml`, `robots.txt`, `manifest.json`, `_headers`, `llms.txt`, `llms-full.txt`, and localized `og-<lang>.png` images:
+
+```bash
+python3 tool/build_site_seo.py
+node --check site/i18n.js
+```
+
 ## Google Play Free Growth Notes
-- **Localized Store Listings** (all 6 languages) & **Custom Store Listings** (by country) are **100% free**.
-- **Promotional Content** (e.g. Ramadan / Shawwal / Dhul-Hijjah events) is **100% free** inside Play Console and earns extra discovery surfaces in the Apps tab.
-- **Store Listing Experiments (A/B tests)** are **100% free** for testing headline/color variants on `phone-01`.
+- **Localized Store Listings** (all 6 languages) & **Custom Store Listings** (by country: EG/SA, ID, TR, PK, FR/GB/US) are **100% free**.
+- **Promotional Content** (seasonal calendar: Sha'ban/Ramadan, Shawwal, Dhul-Hijjah, Hijri New Year) is **100% free** inside Play Console and earns extra discovery surfaces in the Apps tab.
+- **Store Listing Experiments (A/B tests)** are **100% free** — test `phone-01` & title emphasis ("Muslim productivity & daily planner" vs "Calm prayer-centered living") on `ar` and `en-US`.

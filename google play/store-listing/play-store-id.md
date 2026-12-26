@@ -2,12 +2,12 @@
 
 ## App name (max 30 chars)
 ```
-Al-Ribat — Sholat & Tugas
+Al-Ribat: Jadwal Sholat & ToDo
 ```
 
 ## Short description (max 80 chars)
 ```
-Atur tugas & kebiasaan selaras 5 waktu sholat. Fokus tenang, gratis tanpa iklan.
+Jadwal sholat, adzan, tugas & kebiasaan harian. Fokus tenang tanpa iklan.
 ```
 
 ## Full description (max 4000 chars)

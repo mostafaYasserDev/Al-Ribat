@@ -1,0 +1,30 @@
+# Al-Ribat Official Website — Robots & AI Search Crawler Policy
+User-agent: *
+Allow: /
+
+# Explicitly allow major AI / Generative Search crawlers (GEO)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://al-ribat.pages.dev/sitemap.xml

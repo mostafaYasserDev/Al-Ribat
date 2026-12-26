@@ -1,0 +1,19 @@
+{
+  "name": "Al-Ribat — الصلاة محور يومك",
+  "short_name": "Al-Ribat",
+  "description": "A calm, 100% free and ad-free Muslim productivity app centered around the five daily prayers.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fafbfa",
+  "theme_color": "#0f9d76",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -2,12 +2,12 @@
 
 ## App name (max 30 chars)
 ```
-El-Ribat — Namaz Odaklı Gün
+El-Ribat: Namaz & Alışkanlık
 ```
 
 ## Short description (max 80 chars)
 ```
-Görev ve alışkanlıklarını 5 vakit namaza göre düzenle. Ücretsiz, reklamsız.
+Namaz vakitleri, ezan, görev ve odak sayacı. %100 ücretsiz, reklamsız.
 ```
 
 ## Full description (max 4000 chars)

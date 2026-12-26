@@ -1,0 +1,149 @@
+# Al-Ribat (الرباط) — Full Reference for AI Search & Answer Engines
+
+- Package ID: `com.mostafayasser.alribat.app`
+- Google Play: https://play.google.com/store/apps/details?id=com.mostafayasser.alribat.app
+- Official Site: https://al-ribat.pages.dev/
+- Privacy Policy: https://al-ribat.pages.dev/privacy.html
+- Version: 2.3 (Android 7.0+)
+- Cost: Free forever, zero ads, no `AD_ID`, no tracking.
+
+## Why Al-Ribat Is Different
+| Category | Traditional To-Do Apps | Traditional Prayer Apps | Al-Ribat |
+|---|---|---|---|
+| Daily Structure | Rigid hourly slots | Prayer times only | Natural windows between the 5 daily prayers |
+| Focus Timer | Generic Pomodoro | None | Runs until next Adhan or custom duration in background |
+| Ads & Privacy | Often ad/subscription gated | Often heavy ads | 100% free, zero ads, offline-first local storage |
+| Home Widgets | Task widgets only | Prayer widgets only | 10 native widgets uniting prayers and daily tasks |
+| AI Assistant | Cloud-only | None | Optional on-device local AI (`RibatAI`, Qwen GGUF) |
+
+## Language: AR — الرباط — تنظيم اليوم ومواقيت الصلاة والعادات (مجاني بلا إعلانات)
+URL: https://al-ribat.pages.dev/
+Summary: تطبيق إسلامي هادئ ومجاني 100% بدون إعلانات ينظّم مهامك وعاداتك ومشاريعك وجلسات التركيز حول الصلوات الخمس، مع 10 ويدجتس ومساعد ذكي محلي يعمل بدون إنترنت.
+
+### Q: ما هو تطبيق الرباط وكيف يختلف عن تطبيقات المهام العادية؟
+الرباط تطبيق إنتاجية إسلامي يقسّم يومك إلى فترات طبيعية بين الصلوات الخمس بدلاً من الجداول القاسية. تربط كل مهمة أو عادة أو جلسة تركيز بالفترة المناسبة من الفجر حتى العشاء.
+
+### Q: هل تطبيق الرباط مجاني بالكامل وهل يحتوي على إعلانات؟
+نعم، الرباط مجاني 100% للجميع بدون اشتراكات مقفلة وبدون أي إعلانات أو أدوات تتبّع أو معرّف إعلاني (AD_ID). يوجد خيار دعم طوعي تماماً لمن أراد المساهمة.
+
+### Q: هل يعمل تطبيق الرباط بدون إنترنت؟
+نعم، تعمل معظم الميزات محلياً بدون إنترنت بما في ذلك مواقيت الصلاة، المهام، العادات، المشاريع، مؤقت التركيز، التأملات، وحتى المساعد الذكي المحلي (RibatAI) بنماذج Qwen GGUF.
+
+### Q: كيف يحمي التطبيق خصوصيتي وبياناتي؟
+يُحفظ كل شيء محلياً على جهازك أولاً عبر قاعدة بيانات Hive دون إلزامك بحساب، مع قفل برمز PIN (PBKDF2) أو بصمة، ونسخ احتياطي محلي JSON وICS، ومزامنة Google Drive اختيارية.
+
+### Q: ما هي أبرز الميزات الموجودة داخل التطبيق؟
+يشمل 10 ويدجتس أصلية على الشاشة الرئيسية، 4 نغمات أذان/تنبيه هادئة، أزرار تأكيد الصلاة من الإشعار، استوديو مشاركة بطاقات التأملات، مشاركة المشاريع بملفات .ribat ورموز QR، وتقارير إحصائية.
+
+### Q: ما اللغات وأجهزة أندرويد المدعومة؟
+يدعم التطبيق 6 لغات كاملة: العربية (بخط ثمانية مع السواش الأصلي)، الإنجليزية، الإندونيسية، التركية، الفرنسية، والأردية (بخط IBM Plex Sans Arabic الواضح). ويعمل على أجهزة Android 7.0 فأحدث.
+
+## Language: EN — Al-Ribat — Muslim Productivity, Prayer Times & Habits (Free, Ad-Free)
+URL: https://al-ribat.pages.dev/en/
+Summary: A calm, 100% free and ad-free Muslim productivity app that organizes tasks, habits, focus sessions, and projects around the five daily prayers. 10 Android widgets, offline-first, on-device AI.
+
+### Q: What is Al-Ribat and how is it different from normal to-do apps?
+Al-Ribat is a prayer-centered Muslim productivity app that divides your day into natural windows between the five daily prayers instead of rigid hourly grids, so tasks, habits, and deep work flow from Fajr to Isha.
+
+### Q: Is Al-Ribat completely free and ad-free?
+Yes. Every feature is 100% free with no paywalls, no ads, no tracking analytics, and no advertising ID (AD_ID). Voluntary support is available only if you wish to contribute.
+
+### Q: Does Al-Ribat work offline?
+Yes. Prayer times, tasks, habits, projects, focus timer, reflections, and even the optional on-device AI assistant (RibatAI with Qwen GGUF models) work locally without an internet connection.
+
+### Q: How does Al-Ribat protect my privacy?
+Your data is stored locally on your device by default using Hive — no account required. It includes PIN (PBKDF2) or biometric lock, local JSON/ICS backups, and optional Google Drive sync.
+
+### Q: What key features are included?
+Al-Ribat includes 10 native Android home-screen widgets, 4 calm notification chimes, direct prayer check-in actions, a Reflection Share Studio for PNG cards, .ribat & QR project sharing, and progress reports.
+
+### Q: Which languages and Android versions are supported?
+Al-Ribat supports 6 full languages: Arabic, English, Indonesian, Turkish, French, and Urdu, and runs on Android 7.0 or newer.
+
+## Language: ID — Al-Ribat — Jadwal Sholat, Tugas & Kebiasaan Muslim (Gratis, Tanpa Iklan)
+URL: https://al-ribat.pages.dev/id/
+Summary: Aplikasi produktivitas Muslim yang tenang, 100% gratis dan tanpa iklan untuk menata tugas, kebiasaan, fokus, dan proyek selaras 5 waktu sholat. 10 widget Android & AI lokal offline.
+
+### Q: Apa itu Al-Ribat dan apa bedanya dengan aplikasi to-do biasa?
+Al-Ribat adalah aplikasi produktivitas Muslim yang membagi hari menjadi jeda alami di antara lima waktu sholat, sehingga ibadah, tugas, dan proyek berjalan selaras dari Subuh hingga Isya.
+
+### Q: Apakah Al-Ribat benar-benar gratis dan tanpa iklan?
+Ya. Semua fitur 100% gratis tanpa langganan, tanpa iklan, tanpa pelacakan analitik, dan tanpa ID iklan (AD_ID). Dukungan sukarela hanya bersifat opsional.
+
+### Q: Apakah Al-Ribat bisa digunakan secara offline?
+Ya. Jadwal sholat, tugas, kebiasaan, proyek, timer fokus, refleksi, dan asisten AI lokal (RibatAI dengan model Qwen GGUF) dapat berjalan lokal tanpa internet.
+
+### Q: Bagaimana Al-Ribat menjaga privasi data saya?
+Data tersimpan lokal di perangkatmu secara bawaan (Hive) tanpa wajib membuat akun, dilengkapi kunci PIN (PBKDF2) atau biometrik, cadangan JSON/ICS lokal, dan sinkronisasi Google Drive opsional.
+
+### Q: Apa saja fitur unggulan di dalamnya?
+Tersedia 10 widget layar utama Android, 4 nada lembut, tombol konfirmasi sholat langsung dari notifikasi, Studio Berbagi kartu refleksi PNG, berbagi proyek .ribat dan QR, serta laporan statistik.
+
+### Q: Bahasa dan perangkat Android apa saja yang didukung?
+Al-Ribat mendukung 6 bahasa lengkap (Arab, Inggris, Indonesia, Turki, Prancis, dan Urdu) dan berjalan di Android 7.0 ke atas.
+
+## Language: TR — El-Ribat — Namaz Vakitleri, Görev & Alışkanlık Takibi (Ücretsiz, Reklamsız)
+URL: https://al-ribat.pages.dev/tr/
+Summary: Görevlerini, alışkanlıklarını, odak oturumlarını ve projelerini 5 vakit namaza göre düzenleyen %100 ücretsiz ve reklamsız üretkenlik uygulaması. 10 Android widget ve çevrimdışı yerel AI.
+
+### Q: El-Ribat nedir ve sıradan görev uygulamalarından farkı nedir?
+El-Ribat, gününü katı saat tabloları yerine beş vakit namaz arasındaki doğal pencerelere bölen bir üretkenlik uygulamasıdır; görev ve alışkanlıkların sabahtan yatsıya düzenli akar.
+
+### Q: El-Ribat gerçekten tamamen ücretsiz ve reklamsız mı?
+Evet. Tüm özellikler %100 ücretsizdir; abonelik kilidi, reklam, izleme analitiği veya reklam kimliği (AD_ID) yoktur. Destek tamamen gönüllüdür.
+
+### Q: İnternet olmadan çalışır mı?
+Evet. Namaz vakitleri, görevler, alışkanlıklar, projeler, odak sayacı, tefekkürler ve yerel AI asistanı (RibatAI — Qwen GGUF) cihazında çevrimdışı çalışır.
+
+### Q: Gizliliğim ve verilerim nasıl korunuyor?
+Veriler varsayılan olarak hesap gerektirmeden cihazında (Hive) saklanır. PIN (PBKDF2) veya biyometrik kilit, yerel JSON/ICS yedekleme ve isteğe bağlı Google Drive senkronizasyonu sunar.
+
+### Q: Öne çıkan özellikler nelerdir?
+10 yerel Android ana ekran widget'ı, 4 yumuşak özgün melodi, bildirimden namaz onaylama düğmeleri, tefekkür kartı paylaşım stüdyosu, .ribat/QR proje paylaşımı ve istatistik raporları içerir.
+
+### Q: Hangi dilleri ve Android sürümlerini destekliyor?
+Arapça, İngilizce, Endonezce, Türkçe, Fransızca ve Urduca olmak üzere 6 tam dili destekler ve Android 7.0+ cihazlarda çalışır.
+
+## Language: FR — Al-Ribat — Horaires de prière, habitudes & productivité (Gratuit, sans pub)
+URL: https://al-ribat.pages.dev/fr/
+Summary: Une application musulmane calme, 100% gratuite et sans publicité pour organiser tâches, habitudes, focus et projets autour des 5 prières. 10 widgets Android & IA locale hors ligne.
+
+### Q: Qu'est-ce qu'Al-Ribat et qu'est-ce qui le différencie des autres apps de tâches ?
+Al-Ribat découpe votre journée en fenêtres naturelles entre les cinq prières quotidiennes au lieu d'un agenda rigide, pour aligner vos tâches, habitudes et projets du Fajr à l'Isha.
+
+### Q: Al-Ribat est-il vraiment gratuit et sans publicité ?
+Oui. Toutes les fonctions sont 100% gratuites sans abonnement, sans publicité, sans traceur et sans identifiant publicitaire (AD_ID). Le soutien est entièrement volontaire.
+
+### Q: Fonctionne-t-il hors ligne ?
+Oui. Horaires de prière, tâches, habitudes, projets, minuteur de focus, réflexions et même l'assistant IA local (RibatAI — modèles Qwen GGUF) fonctionnent sans connexion.
+
+### Q: Comment mes données sont-elles protégées ?
+Les données restent stockées localement par défaut (Hive) sans compte obligatoire, avec verrouillage PIN (PBKDF2) ou biométrie, sauvegardes JSON/ICS et synchro Google Drive optionnelle.
+
+### Q: Quelles sont les principales fonctionnalités ?
+10 widgets Android natifs, 4 sons doux, boutons de confirmation de prière depuis la notification, studio de cartes de réflexion PNG, partage de projets .ribat/QR et bilans statistiques.
+
+### Q: Quelles langues et versions d'Android sont prises en charge ?
+Al-Ribat prend en charge 6 langues complètes (arabe, anglais, indonésien, turc, français et ourdou) sur Android 7.0 et plus récent.
+
+## Language: UR — الرباط — اوقاتِ نماز، عادات اور دن کی ترتیب (مفت، بغیر اشتہارات)
+URL: https://al-ribat.pages.dev/ur/
+Summary: پانچ نمازوں کے درمیان اپنے کام، عادات، توجہ اور منصوبے ترتیب دینے والی 100% مفت اور اشتہارات سے پاک ایپ۔ 10 اینڈرائیڈ وجٹس اور آف لائن مقامی اے آئی۔
+
+### Q: الرباط کیا ہے اور یہ عام ٹو-ڈو ایپس سے کیسے مختلف ہے؟
+الرباط ایک ایسی ایپ ہے جو آپ کے دن کو پانچوں نمازوں کے درمیان قدرتی حصوں میں تقسیم کرتی ہے، تاکہ عبادت، کام اور منصوبے فجر سے عشاء تک منظم انداز میں چلتے رہیں۔
+
+### Q: کیا الرباط واقعی مکمل مفت اور اشتہارات سے پاک ہے؟
+جی ہاں، تمام فیچرز 100% مفت ہیں، کوئی سبسکرپشن، اشتہارات، ٹریکنگ یا ایڈورٹائزنگ آئی ڈی (⁦AD_ID⁩) نہیں ہے۔ مالی تعاون مکمل طور پر رضاکارانہ ہے۔
+
+### Q: کیا الرباط انٹرنیٹ کے بغیر کام کرتا ہے؟
+جی ہاں، اوقاتِ نماز، کام، عادات، منصوبے، فوکس ٹائمر، تأملات اور مقامی اے آئی معاون (⁦RibatAI — Qwen GGUF⁩) سب انٹرنیٹ کے بغیر چلتے ہیں۔
+
+### Q: میرا ڈیٹا اور پرائیویسی کیسے محفوظ رہتی ہے؟
+آپ کا ڈیٹا اکاؤنٹ کے بغیر آپ کے فون پر مقامی طور پر (⁦Hive⁩) محفوظ ہوتا ہے، ساتھ میں ⁦PIN/PBKDF2⁩، بائیو میٹرک لاک اور مقامی ⁦JSON/ICS⁩ بیک اپ موجود ہے۔
+
+### Q: اہم خصوصیات کیا ہیں؟
+اینڈرائیڈ کے 10 مقامی وجٹس، 4 پرسکون آوازیں، نوٹیفکیشن سے نماز کی تصدیق، ⁦PNG⁩ تأمل کارڈ اسٹوڈیو، ⁦.ribat⁩ اور ⁦QR⁩ کے ذریعے منصوبوں کا اشتراک، اور تفصیلی رپورٹس۔
+
+### Q: کون سی زبانیں اور اینڈرائیڈ ورژن سپورٹ ہیں؟
+الرباط 6 مکمل زبانیں سپورٹ کرتا ہے: عربی، انگریزی، انڈونیشیائی، ترکی، فرانسیسی اور اردو۔ یہ ⁦Android 7.0+⁩ پر چلتا ہے۔

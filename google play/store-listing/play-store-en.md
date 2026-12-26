@@ -2,12 +2,12 @@
 
 ## App name (max 30 chars)
 ```
-Al-Ribat — Prayer-Centered Day
+Al-Ribat: Prayer & Habit Plan
 ```
 
 ## Short description (max 80 chars)
 ```
-Prayer-centered habits, 10 home widgets, calm focus timer, and on-device AI.
+Muslim productivity, Adhan times, tasks, focus timer & 10 widgets. Ad-free.
 ```
 
 ## Full description (max 4000 chars)

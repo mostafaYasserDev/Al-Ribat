@@ -2,12 +2,12 @@
 
 ## App name (max 30 chars)
 ```
-Al-Ribat — Journée & Prières
+Al-Ribat: Prières & Habitudes
 ```
 
 ## Short description (max 80 chars)
 ```
-Organisez tâches et habitudes autour des 5 prières. Gratuit et sans publicité.
+Horaires de prière, adhan, tâches et minuteur focus. Gratuit, sans pub.
 ```
 
 ## Full description (max 4000 chars)
