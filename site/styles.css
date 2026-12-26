@@ -636,26 +636,6 @@ button {
   color: var(--muted);
 }
 
-.alt-downloads {
-  margin-top: 20px;
-  font-size: 0.88rem;
-  color: var(--subtle);
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-
-.alt-downloads a {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  color: var(--muted);
-}
-
-.alt-downloads a:hover {
-  color: var(--fg);
-}
-
 /* ---------- Clean Support Rows (zero noisy cards) ---------- */
 .support-bento {
   max-width: 960px;
@@ -957,6 +937,23 @@ button {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 14px;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.footer-brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: block;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
 .footer-links {

@@ -56,7 +56,7 @@ flutter_launcher_icons:
   ios: true
   image_path: icon.png
   adaptive_icon_foreground: icon.png
-  adaptive_icon_background: "#0F3D2E"
+  adaptive_icon_background: "#FAEACC"
   remove_alpha_ios: true
 
 # Native bundles shipped by llamadart (on-device AI).
