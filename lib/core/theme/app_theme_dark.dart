@@ -6,6 +6,7 @@ import 'app_typography.dart';
 ThemeData buildDarkTheme({
   AppFontFamily fontFamily = AppFontFamily.thmanyah,
   String? customFontPath,
+  String? localeCode,
 }) {
   const base = Color(0xFF0D1321);
   const accent = Color(0xFF76C893);
@@ -19,6 +20,7 @@ ThemeData buildDarkTheme({
     displayColor: const Color(0xFFE8ECF0),
     titleColor: const Color(0xFFF3F6F9),
     customFontPath: customFontPath,
+    localeCode: localeCode,
   );
   return ThemeData(
     useMaterial3: true,

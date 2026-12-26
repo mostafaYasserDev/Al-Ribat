@@ -704,6 +704,11 @@ Future<void> _loadFonts() async {
   ];
   // Load authentic ThmanyahSans first, with TTF Arabic/Urdu fallback on Tajawal.
   await _loadFontFile('ThmanyahSans', thmanyahFiles);
+  await _loadFontFile('IBMPlexSansArabic', [
+    'assets/fonts/IBMPlexSansArabic-Regular.ttf',
+    'assets/fonts/IBMPlexSansArabic-SemiBold.ttf',
+    'assets/fonts/IBMPlexSansArabic-Bold.ttf',
+  ]);
   await _loadFontFile('Tajawal', arFallback);
 
   final materialFonts =

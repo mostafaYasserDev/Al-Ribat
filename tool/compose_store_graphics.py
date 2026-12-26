@@ -154,7 +154,48 @@ FONT_CSS = f"""
   src: url('file://{FONT_DIR / "thmanyahsans-Black.otf"}') format('opentype');
   font-weight: 900;
 }}
+@font-face {{
+  font-family: 'IBMPlexSansArabic';
+  src: url('file://{FONT_DIR / "IBMPlexSansArabic-Regular.ttf"}') format('truetype');
+  font-weight: 400;
+}}
+@font-face {{
+  font-family: 'IBMPlexSansArabic';
+  src: url('file://{FONT_DIR / "IBMPlexSansArabic-SemiBold.ttf"}') format('truetype');
+  font-weight: 600;
+}}
+@font-face {{
+  font-family: 'IBMPlexSansArabic';
+  src: url('file://{FONT_DIR / "IBMPlexSansArabic-Bold.ttf"}') format('truetype');
+  font-weight: 700;
+}}
+@font-face {{
+  font-family: 'NotoSansArabic';
+  src: url('file:///usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf') format('truetype');
+  font-weight: 400;
+}}
+@font-face {{
+  font-family: 'NotoSansArabic';
+  src: url('file:///usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf') format('truetype');
+  font-weight: 700;
+}}
 """
+
+
+def _font_rules(lang: str) -> tuple[str, str, str, str]:
+    if lang == "ur":
+        return (
+            "'IBMPlexSansArabic', 'NotoSansArabic', system-ui, sans-serif",
+            "normal",
+            "1.48",
+            "1.70",
+        )
+    return (
+        "'ThmanyahSans', system-ui, sans-serif",
+        '"swsh" 1, "salt" 1, "calt" 1, "liga" 1',
+        "1.24",
+        "1.45",
+    )
 
 
 def render_html_to_png(html: str, out_png: Path, width: int, height: int, tmp_dir: Path) -> None:
@@ -189,6 +230,9 @@ def build_phone_html(lang: str, idx: int, raw_png: Path) -> str:
     badge, title, sub = meta["screens"][idx]
     is_rtl = meta["dir"] == "rtl"
     title_size = "68px" if is_rtl else ("58px" if len(title) > 26 else "64px")
+    fam, feats, lh_h1, lh_sub = _font_rules(lang)
+    if lang == "ur":
+        title_size = "62px"
 
     return f"""<!DOCTYPE html>
 <html lang="{lang}" dir="{meta['dir']}">
@@ -201,8 +245,8 @@ html, body {{
   width: 1080px;
   height: 1920px;
   overflow: hidden;
-  font-family: 'ThmanyahSans', system-ui, sans-serif;
-  font-feature-settings: "swsh" 1, "salt" 1, "calt" 1, "liga" 1;
+  font-family: {fam};
+  font-feature-settings: {feats};
   background: radial-gradient(980px 720px at 50% 0%, {theme['c1']} 0%, {theme['c2']} 55%, #FFFFFF 100%);
   color: #111D18;
 }}
@@ -252,8 +296,8 @@ html, body {{
 h1 {{
   font-size: {title_size};
   font-weight: 900;
-  font-feature-settings: "swsh" 1, "salt" 1, "calt" 1, "liga" 1;
-  line-height: 1.24;
+  font-feature-settings: {feats};
+  line-height: {lh_h1};
   letter-spacing: -0.02em;
   text-align: center;
   max-width: 940px;
@@ -264,7 +308,7 @@ h1 {{
 .sub {{
   font-size: 31px;
   font-weight: 500;
-  line-height: 1.45;
+  line-height: {lh_sub};
   color: #465B53;
   text-align: center;
   max-width: 860px;
@@ -322,6 +366,7 @@ def build_feature_html(lang: str, raw_home_png: Path, raw_focus_png: Path) -> st
     copy_side = "right: 62px;" if is_rtl else "left: 62px;"
     p1_pos = "left: 24px; top: 72px; transform: rotate(-5deg);" if is_rtl else "right: 24px; top: 72px; transform: rotate(5deg);"
     p2_pos = "left: 196px; top: 118px; transform: rotate(4deg); opacity: 0.94;" if is_rtl else "right: 196px; top: 118px; transform: rotate(-4deg); opacity: 0.94;"
+    fam, feats, lh_h1, lh_sub = _font_rules(lang)
 
     return f"""<!DOCTYPE html>
 <html lang="{lang}" dir="{meta['dir']}">
@@ -329,16 +374,18 @@ def build_feature_html(lang: str, raw_home_png: Path, raw_focus_png: Path) -> st
 <meta charset="utf-8" />
 <style>
 {FONT_CSS}
-* {{ box-sizing: border-box; margin: 0; padding: 0; }}
-html, body {{
-  width: 1024px;
-  height: 500px;
-  overflow: hidden;
-  font-family: 'ThmanyahSans', system-ui, sans-serif;
-  font-feature-settings: "swsh" 1, "salt" 1, "calt" 1, "liga" 1;
-  background: linear-gradient(125deg, #0D3A2D 0%, #0F5A45 48%, #0E2B22 100%);
-  color: #FFFFFF;
-}}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  ::-webkit-scrollbar {{ display: none; width: 0; height: 0; }}
+  html, body {{
+    width: 1024px;
+    height: 500px;
+    overflow: hidden;
+    position: relative;
+    font-family: {fam};
+    font-feature-settings: {feats};
+    background: linear-gradient(125deg, #0D3A2D 0%, #0F5A45 48%, #0E2B22 100%);
+    color: #FFFFFF;
+  }}
 .bg-glow {{
   position: absolute;
   width: 520px;
@@ -349,6 +396,14 @@ html, body {{
   filter: blur(95px);
   top: -120px;
   {"left: 120px;" if is_rtl else "right: 120px;"}
+}}
+.stage {{
+  position: fixed;
+  inset: 0;
+  width: 1024px;
+  height: 500px;
+  overflow: hidden;
+  background: linear-gradient(125deg, #0D3A2D 0%, #0F5A45 48%, #0E2B22 100%);
 }}
 .copy {{
   position: absolute;
@@ -377,17 +432,17 @@ html, body {{
   color: #F6E9C8;
 }}
 h1 {{
-  font-size: {"44px" if is_rtl else "39px"};
+  font-size: {"42px" if lang == "ur" else ("44px" if is_rtl else "39px")};
   font-weight: 900;
-  font-feature-settings: "swsh" 1, "salt" 1, "calt" 1, "liga" 1;
-  line-height: 1.25;
+  font-feature-settings: {feats};
+  line-height: {lh_h1};
   margin-bottom: 14px;
   color: #FFFFFF;
 }}
 .sub {{
   font-size: 18px;
   font-weight: 500;
-  line-height: 1.5;
+  line-height: {lh_sub};
   color: rgba(255,255,255,0.82);
   margin-bottom: 22px;
 }}
@@ -425,6 +480,7 @@ h1 {{
 </style>
 </head>
 <body>
+  <div class="stage">
   <div class="bg-glow"></div>
   <div class="copy">
     <div class="brand-row">
@@ -442,6 +498,7 @@ h1 {{
     <div class="mini-phone" style="{p1_pos}">
       <img src="file://{raw_home_png}" alt="" />
     </div>
+  </div>
   </div>
 </body>
 </html>"""

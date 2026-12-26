@@ -11,6 +11,7 @@ import 'custom_font_loader.dart';
 /// dynamically loaded custom user fonts completely consistent across themes.
 abstract final class AppTypography {
   static const String thmanyahFamily = 'ThmanyahSans';
+  static const String urduFamily = 'IBMPlexSansArabic';
 
   /// Allows automated screenshot generators running under `flutter test` to
   /// render authentic bundled fonts & native OpenType swashes.
@@ -31,12 +32,15 @@ abstract final class AppTypography {
     required Color displayColor,
     Color? titleColor,
     String? customFontPath,
+    String? localeCode,
   }) {
     if (!forceRealFontsInTest &&
         Platform.environment.containsKey('FLUTTER_TEST')) {
       return base.apply(bodyColor: bodyColor, displayColor: displayColor);
     }
 
+    final useUrduFont =
+        localeCode == 'ur' && fontFamily == AppFontFamily.thmanyah;
     final resolvedBase = switch (fontFamily) {
       AppFontFamily.tajawal => GoogleFonts.tajawalTextTheme(base),
       AppFontFamily.cairo => GoogleFonts.cairoTextTheme(base),
@@ -44,8 +48,9 @@ abstract final class AppTypography {
         GoogleFonts.ibmPlexSansArabicTextTheme(base),
       AppFontFamily.rubik => GoogleFonts.rubikTextTheme(base),
       AppFontFamily.thmanyah => base.apply(
-          fontFamily: thmanyahFamily,
-          fontFamilyFallback: const ['Tajawal'],
+          fontFamily: useUrduFont ? urduFamily : thmanyahFamily,
+          fontFamilyFallback:
+              useUrduFont ? const [urduFamily, 'Tajawal'] : const ['Tajawal'],
         ),
       AppFontFamily.custom => (CustomFontLoader.isLoaded &&
               customFontPath != null &&
@@ -63,8 +68,10 @@ abstract final class AppTypography {
       displayColor: displayColor,
     );
 
-    final isThmanyah = fontFamily == AppFontFamily.thmanyah;
+    final isThmanyah = fontFamily == AppFontFamily.thmanyah && !useUrduFont;
     final swash = isThmanyah ? thmanyahSwashFeatures : null;
+    final bodyLineHeight = useUrduFont ? 1.62 : 1.45;
+    final smallLineHeight = useUrduFont ? 1.50 : 1.35;
 
     return themed.copyWith(
       displayLarge: themed.displayLarge?.copyWith(fontFeatures: swash),
@@ -76,32 +83,35 @@ abstract final class AppTypography {
       titleLarge: themed.titleLarge?.copyWith(
         fontSize: 22,
         fontWeight: FontWeight.w700,
+        height: useUrduFont ? 1.45 : null,
         color: effectiveTitleColor,
         fontFeatures: swash,
       ),
       titleMedium: themed.titleMedium?.copyWith(
         fontSize: 17,
         fontWeight: FontWeight.w600,
+        height: useUrduFont ? 1.45 : null,
         color: effectiveTitleColor,
       ),
       titleSmall: themed.titleSmall?.copyWith(
         fontSize: 15,
         fontWeight: FontWeight.w600,
+        height: useUrduFont ? 1.45 : null,
         color: bodyColor,
       ),
       bodyLarge: themed.bodyLarge?.copyWith(
         fontSize: 16,
-        height: 1.45,
+        height: bodyLineHeight,
         color: bodyColor,
       ),
       bodyMedium: themed.bodyMedium?.copyWith(
         fontSize: 15,
-        height: 1.45,
+        height: bodyLineHeight,
         color: bodyColor,
       ),
       bodySmall: themed.bodySmall?.copyWith(
         fontSize: 13,
-        height: 1.35,
+        height: smallLineHeight,
       ),
     );
   }

@@ -155,6 +155,32 @@ body {
   font-feature-settings: "swsh" 1, "salt" 1, "calt" 1, "liga" 1;
 }
 
+/* ---------- Urdu (ur) Typography: Crisp IBM Plex + Noto Sans Arabic ---------- */
+html[lang="ur"] body {
+  font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif;
+  line-height: 1.85;
+}
+
+html[lang="ur"] h1,
+html[lang="ur"] h2,
+html[lang="ur"] .swash {
+  font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif;
+  font-feature-settings: normal;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+html[lang="ur"] .story-kicker {
+  display: inline-block;
+  margin-bottom: 14px;
+}
+
+html[lang="ur"] .story-copy p,
+html[lang="ur"] .hero-lead,
+html[lang="ur"] .support-desc {
+  line-height: 1.9;
+}
+
 a {
   color: inherit;
   text-decoration: none;

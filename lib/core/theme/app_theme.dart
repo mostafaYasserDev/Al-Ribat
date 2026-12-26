@@ -11,18 +11,22 @@ class AppTheme {
   static ThemeData lightFor({
     required AppFontFamily fontFamily,
     String? customFontPath,
+    String? localeCode,
   }) =>
       buildLightTheme(
         fontFamily: fontFamily,
         customFontPath: customFontPath,
+        localeCode: localeCode,
       );
 
   static ThemeData darkFor({
     required AppFontFamily fontFamily,
     String? customFontPath,
+    String? localeCode,
   }) =>
       buildDarkTheme(
         fontFamily: fontFamily,
         customFontPath: customFontPath,
+        localeCode: localeCode,
       );
 }

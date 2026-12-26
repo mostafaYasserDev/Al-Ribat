@@ -6,6 +6,7 @@ import 'app_typography.dart';
 ThemeData buildLightTheme({
   AppFontFamily fontFamily = AppFontFamily.thmanyah,
   String? customFontPath,
+  String? localeCode,
 }) {
   const surface = Color(0xFFF2F4F3);
   const card = Color(0xFFFFFFFF);
@@ -19,6 +20,7 @@ ThemeData buildLightTheme({
     displayColor: const Color(0xFF1A1F24),
     titleColor: const Color(0xFF142018),
     customFontPath: customFontPath,
+    localeCode: localeCode,
   );
   return ThemeData(
     useMaterial3: true,

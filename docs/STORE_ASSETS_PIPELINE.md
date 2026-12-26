@@ -41,6 +41,36 @@ What this runs:
 - Website dynamic screenshot swap: `site/index.html` (`data-screen="01..06"`) + `site/i18n.js` (`applyLang`)
 - Note: `google play/store-listing/raw/` is generated intermediate data and can be recreated anytime.
 
+## One-Command Upload to Google Play Console
+
+Upload all 6 localized listings (title, short & full descriptions), phone screenshots, feature graphics, and the 512×512 app icon automatically via the Google Play Developer API (`androidpublisher v3`):
+
+```bash
+# 1. Local validation only (no credentials required):
+python3 tool/upload_play_store.py --dry-run
+
+# 2. Validate against Play Console without publishing:
+python3 tool/upload_play_store.py
+
+# 3. Upload and commit changes:
+python3 tool/upload_play_store.py --commit
+
+# Optional: update only specific locales or skip icon/text/images:
+python3 tool/upload_play_store.py --locales ar,ur --skip-icon --commit
+```
+
+### One-Time Service Account Setup
+1. Install Python dependencies (if not installed):
+   ```bash
+   pip install --user google-api-python-client google-auth
+   ```
+   (Or use a virtualenv if your system Python is externally managed.)
+2. Create a Service Account in Google Cloud Console with the **Google Play Android Developer API** enabled.
+3. Download its JSON key and save it locally ONLY at:
+   `google play/keystore/service-account.json`
+   (already ignored by `google play/.gitignore` — never commit it!).
+4. In **Google Play Console → Users and permissions**, invite the Service Account email and grant **Manage store presence** for `com.mostafayasser.alribat.app`.
+
 ## Google Play Free Growth Notes
 - **Localized Store Listings** (all 6 languages) & **Custom Store Listings** (by country) are **100% free**.
 - **Promotional Content** (e.g. Ramadan / Shawwal / Dhul-Hijjah events) is **100% free** inside Play Console and earns extra discovery surfaces in the Apps tab.

@@ -26,6 +26,7 @@ class _AlRibatAppState extends ConsumerState<AlRibatApp> {
   String? _checkedFontPath;
   AppFontFamily? _cachedFont;
   String? _cachedCustomPath;
+  String? _cachedLocaleCode;
   ThemeData? _cachedLight;
   ThemeData? _cachedDark;
   late bool _showOnboarding;
@@ -73,22 +74,27 @@ class _AlRibatAppState extends ConsumerState<AlRibatApp> {
         CustomFontLoader.loadedPath == settings.customFontPath;
     final effectiveCustomPath = customReady ? settings.customFontPath : null;
 
+    final localeCode = settings.language.localeCode;
     if (_cachedLight != null &&
         _cachedDark != null &&
         _cachedFont == settings.fontFamily &&
-        _cachedCustomPath == effectiveCustomPath) {
+        _cachedCustomPath == effectiveCustomPath &&
+        _cachedLocaleCode == localeCode) {
       return;
     }
 
     _cachedFont = settings.fontFamily;
     _cachedCustomPath = effectiveCustomPath;
+    _cachedLocaleCode = localeCode;
     _cachedLight = AppTheme.lightFor(
       fontFamily: settings.fontFamily,
       customFontPath: effectiveCustomPath,
+      localeCode: localeCode,
     );
     _cachedDark = AppTheme.darkFor(
       fontFamily: settings.fontFamily,
       customFontPath: effectiveCustomPath,
+      localeCode: localeCode,
     );
   }
 
