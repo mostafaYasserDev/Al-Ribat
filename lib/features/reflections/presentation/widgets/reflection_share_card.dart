@@ -287,19 +287,35 @@ class ReflectionShareCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 6),
-                  Text(
-                    AppTypography.kashidaDisplay(
-                      l10n.appTitle,
-                      fontFamily: fontFamily,
-                      locale: locale,
-                    ),
-                    semanticsLabel: l10n.appTitle,
-                    style: AppTypography.previewStyleFor(
-                      fontFamily,
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w800,
-                      color: p.accentColor,
-                    ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        AppTypography.kashidaDisplay(
+                          l10n.appTitle,
+                          fontFamily: fontFamily,
+                          locale: locale,
+                        ),
+                        semanticsLabel: l10n.appTitle,
+                        style: AppTypography.previewStyleFor(
+                          fontFamily,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w800,
+                          color: p.accentColor,
+                        ),
+                      ),
+                      Text(
+                        'al-ribat.pages.dev',
+                        textDirection: TextDirection.ltr,
+                        style: AppTypography.previewStyleFor(
+                          fontFamily,
+                          fontSize: 8.5,
+                          fontWeight: FontWeight.w500,
+                          color: p.mutedColor.withValues(alpha: 0.78),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ],

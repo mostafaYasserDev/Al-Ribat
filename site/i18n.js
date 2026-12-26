@@ -229,6 +229,10 @@
     document.querySelectorAll(".lang-opt").forEach(function (b) {
       b.classList.toggle("active", b.dataset.lang === lang);
     });
+    document.querySelectorAll("img[data-screen]").forEach(function (im) {
+      var num = im.getAttribute("data-screen");
+      if (num) im.src = "assets/screenshots/" + lang + "/phone-" + num + ".png";
+    });
     try { localStorage.setItem("ribat_lang", lang); } catch (e) {}
   }
 

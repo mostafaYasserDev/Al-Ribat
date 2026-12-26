@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>الرباط — الصلاة محور يومك</title>
   <meta name="description" content="تطبيق هادئ مجاني 100% ينظّم مهامك وتركيزك ومشاريعك حول الصلوات الخمس." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="الرباط — الصلاة محور يومك" />
+  <meta property="og:description" content="تطبيق هادئ مجاني 100% وبدون إعلانات ينظّم مهامك وتركيزك ومشاريعك حول الصلوات الخمس." />
+  <meta property="og:image" content="https://al-ribat.pages.dev/assets/og-ar.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="الرباط — الصلاة محور يومك" />
+  <meta name="twitter:description" content="تطبيق هادئ مجاني 100% وبدون إعلانات ينظّم مهامك وتركيزك ومشاريعك حول الصلوات الخمس." />
+  <meta name="twitter:image" content="https://al-ribat.pages.dev/assets/og-ar.png" />
   <link rel="icon" type="image/png" href="assets/icon-512.png" />
   <link rel="preload" href="assets/fonts/thmanyahsans-Regular.otf" as="font" type="font/otf" crossorigin />
   <link rel="preload" href="assets/fonts/thmanyahsans-Bold.otf" as="font" type="font/otf" crossorigin />
@@ -76,7 +84,7 @@
 
         <div class="hero-phone-wrap reveal in">
           <div class="phone-frame">
-            <img src="assets/phone-01.png" alt="Al-Ribat Home Screen" width="390" height="844" />
+            <img data-screen="01" src="assets/screenshots/ar/phone-01.png" alt="Al-Ribat Home Screen" width="390" height="844" />
           </div>
         </div>
       </div>
@@ -92,7 +100,7 @@
             <p data-i18n="s1Desc">مساحات عمل منظّمة بمهام فرعية وقوالب جاهزة، مع مشاركة سهلة عبر ملفات .ribat ورموز QR.</p>
           </div>
           <div class="story-media">
-            <div class="phone-frame"><img src="assets/phone-02.png" alt="Projects" width="390" height="844" /></div>
+            <div class="phone-frame"><img data-screen="02" src="assets/screenshots/ar/phone-02.png" alt="Projects" width="390" height="844" /></div>
           </div>
         </div>
 
@@ -103,7 +111,7 @@
             <p data-i18n="s2Desc">جلسات تركيز حتى الأذان القادم أو لمدة تختارها، تستمر في الخلفية حتى لو أغلقت الشاشة — بدون تشتيت.</p>
           </div>
           <div class="story-media">
-            <div class="phone-frame"><img src="assets/phone-03.png" alt="Focus Timer" width="390" height="844" /></div>
+            <div class="phone-frame"><img data-screen="03" src="assets/screenshots/ar/phone-03.png" alt="Focus Timer" width="390" height="844" /></div>
           </div>
         </div>
 
@@ -114,7 +122,7 @@
             <p data-i18n="s3Desc">دوّن تأملاتك، تابع إحصاءاتك بهدوء، واحفظ كل بياناتك محلياً على جهازك محميةً برقم سري أو بصمة.</p>
           </div>
           <div class="story-media">
-            <div class="phone-frame"><img src="assets/phone-04.png" alt="Reflections" width="390" height="844" /></div>
+            <div class="phone-frame"><img data-screen="04" src="assets/screenshots/ar/phone-04.png" alt="Reflections" width="390" height="844" /></div>
           </div>
         </div>
       </div>
@@ -129,17 +137,17 @@
         </div>
 
         <div class="tab-strip reveal" role="tablist">
-          <button type="button" class="tab-btn active" data-src="assets/phone-01.png" data-caption-key="c0" data-i18n="t0">اليوم</button>
-          <button type="button" class="tab-btn" data-src="assets/phone-02.png" data-caption-key="c1" data-i18n="t1">المشاريع</button>
-          <button type="button" class="tab-btn" data-src="assets/phone-03.png" data-caption-key="c2" data-i18n="t2">التركيز</button>
-          <button type="button" class="tab-btn" data-src="assets/phone-04.png" data-caption-key="c3" data-i18n="t3">التأملات</button>
-          <button type="button" class="tab-btn" data-src="assets/phone-05.png" data-caption-key="c4" data-i18n="t4">الإحصاءات</button>
-          <button type="button" class="tab-btn" data-src="assets/phone-06.png" data-caption-key="c5" data-i18n="t5">الإعدادات</button>
+          <button type="button" class="tab-btn active" data-screen-tab="01" data-caption-key="c0" data-i18n="t0">اليوم</button>
+          <button type="button" class="tab-btn" data-screen-tab="02" data-caption-key="c1" data-i18n="t1">المشاريع</button>
+          <button type="button" class="tab-btn" data-screen-tab="03" data-caption-key="c2" data-i18n="t2">التركيز</button>
+          <button type="button" class="tab-btn" data-screen-tab="04" data-caption-key="c3" data-i18n="t3">التأملات</button>
+          <button type="button" class="tab-btn" data-screen-tab="05" data-caption-key="c4" data-i18n="t4">الإحصاءات</button>
+          <button type="button" class="tab-btn" data-screen-tab="06" data-caption-key="c5" data-i18n="t5">الإعدادات</button>
         </div>
 
         <div class="showcase-stage reveal">
           <div class="phone-frame">
-            <img id="showcase-img" src="assets/phone-01.png" alt="App Preview" width="390" height="844" />
+            <img id="showcase-img" data-screen="01" src="assets/screenshots/ar/phone-01.png" alt="App Preview" width="390" height="844" />
           </div>
           <p class="showcase-caption" id="showcase-caption" data-i18n="c0">صلاتك القادمة ومهام كل فترة في لمحة واحدة.</p>
         </div>
@@ -342,7 +350,10 @@
         tab.addEventListener("click", function () {
           tabs.forEach(function (t) { t.classList.remove("active"); });
           tab.classList.add("active");
-          img.src = tab.dataset.src;
+          var num = tab.dataset.screenTab || "01";
+          img.setAttribute("data-screen", num);
+          var lang = root.lang || "ar";
+          img.src = "assets/screenshots/" + lang + "/phone-" + num + ".png";
           var key = tab.dataset.captionKey;
           cap.setAttribute("data-i18n", key);
           if (window.__ribatTranslate) window.__ribatTranslate();

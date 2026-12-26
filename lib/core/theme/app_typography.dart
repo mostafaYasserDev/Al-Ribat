@@ -12,6 +12,10 @@ import 'custom_font_loader.dart';
 abstract final class AppTypography {
   static const String thmanyahFamily = 'ThmanyahSans';
 
+  /// Allows automated screenshot generators running under `flutter test` to
+  /// render authentic bundled fonts & native OpenType swashes.
+  static bool forceRealFontsInTest = false;
+
   /// True OpenType calligraphic swashes bundled natively inside `ThmanyahSans`.
   static const List<FontFeature> thmanyahSwashFeatures = [
     FontFeature.enable('swsh'),
@@ -28,7 +32,8 @@ abstract final class AppTypography {
     Color? titleColor,
     String? customFontPath,
   }) {
-    if (Platform.environment.containsKey('FLUTTER_TEST')) {
+    if (!forceRealFontsInTest &&
+        Platform.environment.containsKey('FLUTTER_TEST')) {
       return base.apply(bodyColor: bodyColor, displayColor: displayColor);
     }
 
@@ -108,7 +113,8 @@ abstract final class AppTypography {
     FontWeight fontWeight = FontWeight.w700,
     Color? color,
   }) {
-    if (Platform.environment.containsKey('FLUTTER_TEST')) {
+    if (!forceRealFontsInTest &&
+        Platform.environment.containsKey('FLUTTER_TEST')) {
       return TextStyle(
         fontSize: fontSize,
         fontWeight: fontWeight,

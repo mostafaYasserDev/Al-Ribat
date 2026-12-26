@@ -103,6 +103,9 @@ Follow this visual and interaction standard for all UI additions and edits (mobi
    - `lib/features/projects/presentation/widgets/project_templates_sheet.dart`
    - `lib/features/projects/presentation/widgets/projects_grid_view.dart`
 
+### Store Assets & Localized Screenshots (6 Locales)
+- See [docs/STORE_ASSETS_PIPELINE.md](docs/STORE_ASSETS_PIPELINE.md). Run `bash tool/generate_store_assets.sh` to regenerate all 36 localized Google Play screenshots, 6 feature graphics, and 36 website phone screenshots automatically.
+
 ---
 
 ## 6. Post-Task Delivery

@@ -1,0 +1,47 @@
+# Store Assets & Localized Screenshots Pipeline
+
+Single source of truth for generating all localized Google Play Store screenshots, feature graphics, and website phone mockups across all **6 supported locales**: `ar`, `en`, `id`, `tr`, `fr`, `ur`.
+
+## One-Command Regeneration
+
+Whenever UI screens, copy, or theme polish changes meaningfully, regenerate every store & website asset in one command:
+
+```bash
+bash tool/generate_store_assets.sh
+```
+
+What this runs:
+1. **`flutter test tool/store_screenshots_test.dart --no-pub`**
+   - Loads all bundled `ThmanyahSans` weights + `MaterialIcons` + `CupertinoIcons`.
+   - Seeds Hive with rich, culturally natural sample data for each locale (tasks, streaks, projects, focus sessions, reflections) — **no empty states**.
+   - Captures 6 real screens at `390×844 @ 3x` (`1170×2532` px) into `google play/store-listing/raw/<lang>/phone-01..06.png`:
+     - `phone-01.png`: Today & Prayers (Home)
+     - `phone-02.png`: Projects & Templates
+     - `phone-03.png`: Deep Focus
+     - `phone-04.png`: Reflections
+     - `phone-05.png`: Statistics
+     - `phone-06.png`: Settings & Privacy
+2. **`python3 tool/compose_store_graphics.py`**
+   - Uses headless Google Chrome (`--headless=new`) for pixel-perfect Arabic/Urdu shaping, CSS gradients, and layered phone bezels.
+   - Outputs opaque RGB PNGs (required by Google Play):
+     - `google play/store-listing/screenshots-<lang>/phone-01..06.png` (`1080×1920`)
+     - `google play/store-listing/graphics-<lang>/feature-graphic-1024x500.png` (`1024×500`)
+     - `site/assets/screenshots/<lang>/phone-01..06.png` (`390×844` optimized for fast web load)
+   - Syncs `ar` to legacy folders (`screenshots/`, `graphics/`, and `site/assets/phone-0*.png`) for backwards compatibility.
+
+## Prerequisites
+- Flutter SDK (`~/snap/flutter/common/flutter/...` for `MaterialIcons-Regular.otf`)
+- `google-chrome` (or `chromium`)
+- Python 3 + `Pillow`
+
+## Where Things Live
+- Capture test: `tool/store_screenshots_test.dart` (outside `test/` so normal `flutter test` stays fast)
+- Compositor script: `tool/compose_store_graphics.py` (headlines, badges, prayer-phase palettes)
+- Store listing ASO copy: `google play/store-listing/play-store-{ar,en,id,tr,fr,ur}.md`
+- Website dynamic screenshot swap: `site/index.html` (`data-screen="01..06"`) + `site/i18n.js` (`applyLang`)
+- Note: `google play/store-listing/raw/` is generated intermediate data and can be recreated anytime.
+
+## Google Play Free Growth Notes
+- **Localized Store Listings** (all 6 languages) & **Custom Store Listings** (by country) are **100% free**.
+- **Promotional Content** (e.g. Ramadan / Shawwal / Dhul-Hijjah events) is **100% free** inside Play Console and earns extra discovery surfaces in the Apps tab.
+- **Store Listing Experiments (A/B tests)** are **100% free** for testing headline/color variants on `phone-01`.
