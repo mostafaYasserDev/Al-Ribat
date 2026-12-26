@@ -232,6 +232,7 @@ def render_page(lang: str, d: Dict[str, str]) -> str:
   <meta name="description" content="{e(d["seoDesc"])}" />
   <meta name="keywords" content="{e(d["seoKeywords"])}" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta name="google-site-verification" content="tuU6MXOhQJJcqXo4Chg5-olxv25U5EgZByhxV1c2CJs" />
   <meta name="theme-color" content="#0f9d76" />
   <meta name="author" content="Mostafa Yasser" />
   <link rel="canonical" href="{url}" />
