@@ -15,17 +15,13 @@ struct _MyApplication {
 G_DEFINE_TYPE(MyApplication, my_application, GTK_TYPE_APPLICATION)
 
 // ---------------------------------------------------------------------------
-// معاينة الموبايل على سطح المكتب
-//
-// التطبيق موجّه للموبايل، لكن تشغيل نسخة Linux أسرع بكتير في التطوير (hot
-// reload من غير Gradle ولا محاكي). عشان كده النافذة بتفتح بمقاس شاشة هاتف
-// منطقي شائع (390×844) وبدون تكبير، فيبقى التخطيط اللي بتشوفه هو نفسه اللي
-// هيظهر على الجهاز.
-//
-// لو حبيت تجرب مقاس تاني: 360×800 (شائع في أندرويد) أو 412×915 (Pixel).
-// ---------------------------------------------------------------------------
-static const int kPhonePreviewWidth = 390;
-static const int kPhonePreviewHeight = 844;
+// معاينة متجاوبة على سطح المكتب:
+// يمكنك سحب حواف النافذة لتجربة مقاسات الهاتف (360px+)، التابلت العمودي
+// (600..1023px)، والتابلت الأفقي / سطح المكتب (1024px+).
+static const int kDefaultPreviewWidth = 1024;
+static const int kDefaultPreviewHeight = 720;
+static const int kMinPreviewWidth = 360;
+static const int kMinPreviewHeight = 600;
 
 // Called when first Flutter frame received.
 static void first_frame_cb(MyApplication* self, FlView* view) {
@@ -58,17 +54,17 @@ static void my_application_activate(GApplication* application) {
   if (use_header_bar) {
     GtkHeaderBar* header_bar = GTK_HEADER_BAR(gtk_header_bar_new());
     gtk_widget_show(GTK_WIDGET(header_bar));
-    gtk_header_bar_set_title(header_bar, "الرباط — معاينة موبايل");
+    gtk_header_bar_set_title(header_bar, "الرباط — معاينة متجاوبة");
     gtk_header_bar_set_show_close_button(header_bar, TRUE);
     gtk_window_set_titlebar(window, GTK_WIDGET(header_bar));
   } else {
-    gtk_window_set_title(window, "الرباط — معاينة موبايل");
+    gtk_window_set_title(window, "الرباط — معاينة متجاوبة");
   }
 
-  // الحجم المطلوب هنا = مساحة عرض Flutter نفسها؛ شريط العنوان والظل بيضيفهم GTK.
-  gtk_window_set_default_size(window, kPhonePreviewWidth, kPhonePreviewHeight);
-  // مقاس ثابت: تحجيم النافذة بيغيّر التخطيط وبيخلي المعاينة مضللة.
-  gtk_window_set_resizable(window, FALSE);
+  gtk_window_set_default_size(window, kDefaultPreviewWidth,
+                              kDefaultPreviewHeight);
+  gtk_widget_set_size_request(window, kMinPreviewWidth, kMinPreviewHeight);
+  gtk_window_set_resizable(window, TRUE);
   gtk_window_set_position(window, GTK_WIN_POS_CENTER);
 
   // تعيين أيقونة التطبيق لنافذة لينكس
