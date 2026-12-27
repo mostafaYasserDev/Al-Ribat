@@ -47,33 +47,52 @@ class AiToolExecutor {
 
       case EditActivityToolCall():
         final target = _findByTitle(ref, call.targetTitle, allowFuzzy: true);
-        final newType = call.newType != null ? _parseType(call.newType!) : null;
+        final parsedType =
+            call.newType != null ? _parseType(call.newType!) : null;
         final newRep = call.newRepetition != null
             ? _parseRepetition(call.newRepetition!)
             : null;
+        final effectiveRep = newRep ?? target.repetition;
+        final parsedPrayer = call.newLinkedPrayer != null
+            ? _parsePrayer(call.newLinkedPrayer)
+            : target.linkedPrayer;
+        final rawType = parsedType ?? target.type;
+        final effectiveType =
+            rawType != ActivityType.independent && parsedPrayer == null
+                ? ActivityType.independent
+                : rawType;
         final todayStr =
             '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+        final List<int>? updatedRepeatDays = newRep == null
+            ? null
+            : switch (newRep) {
+                ActivityRepetition.weekly => () {
+                    final valid = target.repeatDays
+                        .where((d) => d >= 1 && d <= 7)
+                        .toList();
+                    return valid.isNotEmpty ? valid : [now.weekday];
+                  }(),
+                ActivityRepetition.monthly => () {
+                    final valid = target.repeatDays
+                        .where((d) => d >= 1 && d <= 31)
+                        .toList();
+                    return valid.isNotEmpty ? valid : [now.day];
+                  }(),
+                _ => const <int>[],
+              };
         final updated = target.copyWith(
           title: call.newTitle?.isNotEmpty == true ? call.newTitle : null,
-          repetition: newRep,
+          repetition: effectiveRep,
           targetDate:
               newRep == ActivityRepetition.once && target.targetDate == null
                   ? todayStr
                   : null,
-          repeatDays: switch (newRep) {
-            ActivityRepetition.weekly when target.repeatDays.isEmpty => [
-                now.weekday
-              ],
-            ActivityRepetition.monthly when target.repeatDays.isEmpty => [
-                now.day
-              ],
-            _ => null,
-          },
-          type: newType,
-          linkedPrayer: call.newLinkedPrayer != null
-              ? _parsePrayer(call.newLinkedPrayer)
-              : null,
-          clearLinkedPrayer: newType == ActivityType.independent,
+          clearTargetDate: newRep != null && newRep != ActivityRepetition.once,
+          repeatDays: updatedRepeatDays,
+          type: effectiveType,
+          linkedPrayer:
+              effectiveType == ActivityType.independent ? null : parsedPrayer,
+          clearLinkedPrayer: effectiveType == ActivityType.independent,
         );
         await ref.read(activitiesProvider.notifier).updateActivity(updated);
 

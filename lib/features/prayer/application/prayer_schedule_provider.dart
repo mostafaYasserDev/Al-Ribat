@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
+import 'package:al_ribat/core/activity_schedule.dart';
 import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/core/providers/repository_providers.dart';
 import 'package:al_ribat/features/activities/domain/activity_repository.dart';
@@ -45,16 +46,19 @@ Future<void> _syncNotificationsAfterSchedule(
     await notifier.scheduleActivityNotifications(activities, settings);
     final now = DateTime.now();
     final todayKey = PrayerCheckInStore.dateKey(now);
-    final pendingCount = activities
+    final dueToday =
+        activities.where((a) => activityVisibleOnDate(a, now)).toList();
+    final pendingCount = dueToday
         .where((a) => !a.isDoneOn(todayKey) && !a.isSkippedOn(todayKey))
         .length;
-    final doneCount = activities.where((a) => a.isDoneOn(todayKey)).length;
+    final doneCount = dueToday.where((a) => a.isDoneOn(todayKey)).length;
+    final focusMinutesToday = HomeWidgetSyncService.readTodayFocusMinutes(now);
     await notifier.scheduleDailySummaries(
       todayPrayers: schedule.today,
       settings: settings,
       pendingTasksCount: pendingCount,
       completedTasksToday: doneCount,
-      focusMinutesToday: 0,
+      focusMinutesToday: focusMinutesToday,
       tomorrowFajr: schedule.tomorrowFajr,
     );
     await HomeWidgetSyncService.syncAll(

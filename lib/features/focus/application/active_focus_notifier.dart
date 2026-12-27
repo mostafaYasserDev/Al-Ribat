@@ -30,6 +30,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
   DateTime? _segmentStartedAt;
   int _accumulatedElapsedSec = 0;
   bool _isCompleting = false;
+  bool _disposed = false;
 
   bool get _isIgnoringBackgroundTicks =>
       _ignoreBackgroundSyncUntil != null &&
@@ -37,9 +38,11 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
 
   @override
   ActiveFocusState? build() {
+    _disposed = false;
     _checkExistingForegroundSession();
     FlutterForegroundTask.addTaskDataCallback(_onForegroundTaskData);
     ref.onDispose(() {
+      _disposed = true;
       _ticker?.cancel();
       FlutterForegroundTask.removeTaskDataCallback(_onForegroundTaskData);
     });
@@ -47,67 +50,78 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
   }
 
   Future<void> _checkExistingForegroundSession() async {
-    final pending = await FocusForegroundService.consumePendingCompletion();
-    if (pending != null && state == null) {
-      final startedMs =
-          pending['startedMs'] as int? ?? DateTime.now().millisecondsSinceEpoch;
-      final endedMs =
-          pending['endedMs'] as int? ?? DateTime.now().millisecondsSinceEpoch;
-      final elapsedSec = ((endedMs - startedMs) / 1000).round().clamp(1, 86400);
-      final session = await _saveSessionRecord(
-        title: pending['title'] as String? ?? ActiveL10n.current.fgDefaultTitle,
-        plannedMinutes: pending['plannedMin'] as int? ?? 25,
-        startedAt: DateTime.fromMillisecondsSinceEpoch(startedMs),
-        elapsedSeconds: elapsedSec,
-        completed: true,
-        linkedActivityId: pending['linkedActivityId'] as String?,
-        linkedActivityTitle: pending['linkedActivityTitle'] as String?,
-        mode: pending['mode'] as String?,
-      );
-      ref.read(lastCompletedSessionProvider.notifier).state = session;
-      return;
-    }
-
-    final remain = await FocusForegroundService.remainingSecondsIfAny();
-    final isPaused = await FocusForegroundService.isPausedAsync();
-    if (remain != null && remain > 0) {
-      final meta = await FocusForegroundService.readFullSessionMeta();
-      if (state != null) return; // User already started a new session.
-      final title =
-          meta?['title'] as String? ?? ActiveL10n.current.fgDefaultTitle;
-      final planned = meta?['plannedMin'] as int? ?? 25;
-      final plannedSec = meta?['plannedSec'] as int? ?? (planned * 60);
-      final startedMs =
-          meta?['startedMs'] as int? ?? DateTime.now().millisecondsSinceEpoch;
-      final modeName = meta?['mode'] as String?;
-      final mode = FocusSessionMode.values.firstWhere(
-        (m) => m.name == modeName,
-        orElse: () => FocusSessionMode.customTimer,
-      );
-      final elapsed = (plannedSec - remain).clamp(0, 86400);
-
-      _accumulatedElapsedSec = elapsed;
-      _segmentStartedAt = isPaused ? null : DateTime.now();
-      _targetEndAt =
-          isPaused ? null : DateTime.now().add(Duration(seconds: remain));
-
-      state = ActiveFocusState(
-        title: title,
-        plannedMinutes: planned,
-        plannedSeconds: plannedSec,
-        startedAt: DateTime.fromMillisecondsSinceEpoch(startedMs),
-        remainingSeconds: remain,
-        elapsedSeconds: elapsed,
-        isPaused: isPaused,
-        mode: mode,
-        linkedActivityId: meta?['linkedActivityId'] as String?,
-        linkedActivityTitle: meta?['linkedActivityTitle'] as String?,
-        projectName: meta?['projectName'] as String?,
-      );
-
-      if (!isPaused) {
-        _startInternalTicker();
+    try {
+      final pending = await FocusForegroundService.consumePendingCompletion();
+      if (_disposed) return;
+      if (pending != null && state == null) {
+        final startedMs = pending['startedMs'] as int? ??
+            DateTime.now().millisecondsSinceEpoch;
+        final endedMs =
+            pending['endedMs'] as int? ?? DateTime.now().millisecondsSinceEpoch;
+        final elapsedSec =
+            ((endedMs - startedMs) / 1000).round().clamp(1, 86400);
+        final session = await _saveSessionRecord(
+          title:
+              pending['title'] as String? ?? ActiveL10n.current.fgDefaultTitle,
+          plannedMinutes: pending['plannedMin'] as int? ?? 25,
+          startedAt: DateTime.fromMillisecondsSinceEpoch(startedMs),
+          elapsedSeconds: elapsedSec,
+          completed: true,
+          linkedActivityId: pending['linkedActivityId'] as String?,
+          linkedActivityTitle: pending['linkedActivityTitle'] as String?,
+          mode: pending['mode'] as String?,
+        );
+        if (_disposed) return;
+        ref.read(lastCompletedSessionProvider.notifier).state = session;
+        return;
       }
+
+      final remain = await FocusForegroundService.remainingSecondsIfAny();
+      final isPaused = await FocusForegroundService.isPausedAsync();
+      if (_disposed) return;
+      if (remain != null && remain > 0) {
+        final meta = await FocusForegroundService.readFullSessionMeta();
+        if (_disposed || state != null) {
+          return; // Disposed or user started new session.
+        }
+        final title =
+            meta?['title'] as String? ?? ActiveL10n.current.fgDefaultTitle;
+        final planned = meta?['plannedMin'] as int? ?? 25;
+        final plannedSec = meta?['plannedSec'] as int? ?? (planned * 60);
+        final startedMs =
+            meta?['startedMs'] as int? ?? DateTime.now().millisecondsSinceEpoch;
+        final modeName = meta?['mode'] as String?;
+        final mode = FocusSessionMode.values.firstWhere(
+          (m) => m.name == modeName,
+          orElse: () => FocusSessionMode.customTimer,
+        );
+        final elapsed = (plannedSec - remain).clamp(0, 86400);
+
+        _accumulatedElapsedSec = elapsed;
+        _segmentStartedAt = isPaused ? null : DateTime.now();
+        _targetEndAt =
+            isPaused ? null : DateTime.now().add(Duration(seconds: remain));
+
+        state = ActiveFocusState(
+          title: title,
+          plannedMinutes: planned,
+          plannedSeconds: plannedSec,
+          startedAt: DateTime.fromMillisecondsSinceEpoch(startedMs),
+          remainingSeconds: remain,
+          elapsedSeconds: elapsed,
+          isPaused: isPaused,
+          mode: mode,
+          linkedActivityId: meta?['linkedActivityId'] as String?,
+          linkedActivityTitle: meta?['linkedActivityTitle'] as String?,
+          projectName: meta?['projectName'] as String?,
+        );
+
+        if (!isPaused) {
+          _startInternalTicker();
+        }
+      }
+    } catch (e, st) {
+      reportError('ActiveFocusNotifier.checkExistingForegroundSession', e, st);
     }
   }
 

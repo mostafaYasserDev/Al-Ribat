@@ -6,6 +6,7 @@ import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/core/providers/repository_providers.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/activities/domain/activity_repository.dart';
+import 'package:al_ribat/features/focus/application/active_focus_notifier.dart';
 import 'package:al_ribat/features/prayer/application/prayer_schedule_provider.dart';
 import 'package:al_ribat/features/projects/application/projects_provider.dart';
 import 'package:al_ribat/features/projects/data/project_metadata_service.dart';
@@ -44,10 +45,12 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
 
       // Update all Wave 1 native home-screen widgets
       final schedule = ref.read(todayPrayerScheduleProvider).valueOrNull;
+      final activeFocus = ref.read(activeFocusProvider);
       await HomeWidgetSyncService.syncAll(
         activities: activities,
         schedule: schedule,
         settings: settings,
+        activeFocus: activeFocus,
       );
     } catch (e, st) {
       reportError('_syncActivityNotifications', e, st);

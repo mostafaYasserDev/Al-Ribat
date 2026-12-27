@@ -61,10 +61,17 @@ String formatPrayerInterval(
   DateTime end, {
   String languageCode = 'ar',
 }) {
-  var diff = end.difference(start);
-  if (diff.isNegative) {
-    diff += const Duration(days: 1);
-  }
+  final effectiveEnd = end.isBefore(start)
+      ? DateTime(
+          end.year,
+          end.month,
+          end.day + 1,
+          end.hour,
+          end.minute,
+          end.second,
+        )
+      : end;
+  final diff = effectiveEnd.difference(start);
   final hours = diff.inHours;
   final minutes = diff.inMinutes.remainder(60);
   final isRtlScript = languageCode == 'ar' || languageCode == 'ur';

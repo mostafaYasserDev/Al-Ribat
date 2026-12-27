@@ -139,14 +139,14 @@ StatsSnapshot buildStatsSnapshot(Ref ref) {
   final wsWeek =
       workSessions.where((e) => !e.startedAt.isBefore(weekStart)).toList();
   final workSessionsThisWeek = wsWeek.where((e) => e.completed).length;
-  final focusMinutesThisWeek = wsWeek.where((e) => e.completed).fold<int>(
-        0,
-        (a, b) =>
-            a +
-            (b.plannedMinutes > 0
-                ? b.actualMinutes.clamp(0, b.plannedMinutes + 5)
-                : b.actualMinutes),
-      );
+  final focusMinutesThisWeek = wsWeek.fold<int>(
+    0,
+    (a, b) =>
+        a +
+        (b.plannedMinutes > 0
+            ? b.actualMinutes.clamp(0, b.plannedMinutes + 5)
+            : b.actualMinutes),
+  );
 
   return StatsSnapshot(
     weeklyCompleted: weekly,

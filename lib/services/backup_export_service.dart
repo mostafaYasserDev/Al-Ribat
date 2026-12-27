@@ -117,6 +117,8 @@ Future<String> _buildBackupJson() async {
     if (aiSessions.isNotEmpty) 'aiSessions': aiSessions,
     if (meta.get('brain_dump_v1') != null)
       'brainDump': meta.get('brain_dump_v1'),
+    if (meta.get('prayer_checkins_v1') != null)
+      'prayerCheckIns': meta.get('prayer_checkins_v1'),
   };
   return const JsonEncoder.withIndent('  ').convert(payload);
 }
@@ -417,7 +419,47 @@ Future<void> _restoreBackupFromMap(
                 if (!existingIds.contains(inc['id'])) inc,
             ];
             await meta.put('brain_dump_v1', jsonEncode(merged));
-          } catch (_) {}
+          } catch (e, st) {
+            reportError('BackupExportService.mergeBrainDump', e, st);
+          }
+        }
+      }
+
+      final prayerCheckInsRaw = decoded['prayerCheckIns'];
+      if (mode == BackupRestoreMode.replace) {
+        if (prayerCheckInsRaw is String && prayerCheckInsRaw.isNotEmpty) {
+          await meta.put('prayer_checkins_v1', prayerCheckInsRaw);
+        } else {
+          await meta.delete('prayer_checkins_v1');
+        }
+      } else if (prayerCheckInsRaw is String && prayerCheckInsRaw.isNotEmpty) {
+        final existingRaw = meta.get('prayer_checkins_v1');
+        if (existingRaw == null || existingRaw.isEmpty) {
+          await meta.put('prayer_checkins_v1', prayerCheckInsRaw);
+        } else {
+          try {
+            final existingMap = jsonDecode(existingRaw);
+            final incomingMap = jsonDecode(prayerCheckInsRaw);
+            if (existingMap is Map && incomingMap is Map) {
+              final merged = <String, Set<String>>{};
+              for (final map in [existingMap, incomingMap]) {
+                map.forEach((k, v) {
+                  if (k is String && v is List) {
+                    merged
+                        .putIfAbsent(k, () => <String>{})
+                        .addAll(v.whereType<String>());
+                  }
+                });
+              }
+              final encoded = <String, List<String>>{
+                for (final e in merged.entries)
+                  e.key: (e.value.toList()..sort())
+              };
+              await meta.put('prayer_checkins_v1', jsonEncode(encoded));
+            }
+          } catch (e, st) {
+            reportError('BackupExportService.mergePrayerCheckIns', e, st);
+          }
         }
       }
 
@@ -445,14 +487,20 @@ Future<void> _restoreBackupFromMap(
         final aiConfig = decoded['aiProviderConfig'];
         if (aiConfig is String && aiConfig.isNotEmpty) {
           await meta.put('ai_provider_config_v1', aiConfig);
+        } else {
+          await meta.delete('ai_provider_config_v1');
         }
         final aiCloudPerms = decoded['aiCloudPermissions'];
         if (aiCloudPerms is String && aiCloudPerms.isNotEmpty) {
           await meta.put('ai_permissions_cloud_v1', aiCloudPerms);
+        } else {
+          await meta.delete('ai_permissions_cloud_v1');
         }
         final aiLocalPerms = decoded['aiLocalPermissions'];
         if (aiLocalPerms is String && aiLocalPerms.isNotEmpty) {
           await meta.put('ai_permissions_local_v1', aiLocalPerms);
+        } else {
+          await meta.delete('ai_permissions_local_v1');
         }
         final aiStyleProfile = decoded['aiUserStyleProfile'];
         if (aiStyleProfile is String && aiStyleProfile.isNotEmpty) {

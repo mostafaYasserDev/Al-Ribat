@@ -490,7 +490,7 @@ class HomeWidgetSyncService {
       await HomeWidget.saveWidgetData<String>('heroTaskTitle', heroTask.title);
 
       // Today's focus minutes (#5 Daily Rings)
-      final focusMinutesToday = _readTodayFocusMinutes(now);
+      final focusMinutesToday = readTodayFocusMinutes(now);
       await HomeWidget.saveWidgetData<int>(
         'focusMinutesToday',
         focusMinutesToday,
@@ -504,10 +504,13 @@ class HomeWidgetSyncService {
         final d = DateTime(now.year, now.month, now.day - i);
         final key = DateFormat('yyyy-MM-dd').format(d);
         final pScore = ((prayedAll[key]?.length ?? 0) / 5.0).clamp(0.0, 1.0);
-        final due = activities.where((a) => activityVisibleOnDate(a, d)).length;
+        final dueList =
+            activities.where((a) => activityVisibleOnDate(a, d)).toList();
+        final due = dueList.length;
         final done = due == 0
             ? 0.0
-            : activities.where((a) => a.isDoneOn(key)).length / due;
+            : (dueList.where((a) => a.isDoneOn(key)).length / due)
+                .clamp(0.0, 1.0);
         final combined = (pScore * 0.55 + done * 0.45).clamp(0.0, 1.0);
         gridLevels.add(double.parse(combined.toStringAsFixed(2)));
         totalScore += combined;
@@ -549,7 +552,8 @@ class HomeWidgetSyncService {
     }
   }
 
-  static int _readTodayFocusMinutes(DateTime now) {
+  /// Returns actual focus minutes logged on [now]'s calendar day.
+  static int readTodayFocusMinutes(DateTime now) {
     if (!Hive.isBoxOpen('work_sessions_box')) return 0;
     try {
       final box = Hive.box<String>('work_sessions_box');
@@ -560,7 +564,7 @@ class HomeWidgetSyncService {
             item.startedAt.month == now.month &&
             item.startedAt.day == now.day) {
           final dur = item.endedAt.difference(item.startedAt).inMinutes;
-          minutes += dur > 0 ? dur : item.plannedMinutes;
+          if (dur > 0) minutes += dur;
         }
       }
       return minutes;
