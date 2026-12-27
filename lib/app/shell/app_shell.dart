@@ -33,7 +33,13 @@ class _AppShellState extends ConsumerState<AppShell>
   late final List<Widget> _screens = [
     const ProjectsScreen(),
     const FocusSessionsScreen(),
-    HomeScreen(key: _homeKey),
+    HomeScreen(
+      key: _homeKey,
+      onSwitchTab: (index) {
+        if (!mounted || index == _index) return;
+        setState(() => _index = index);
+      },
+    ),
     const ReflectionHistoryScreen(),
     const SettingsScreen(),
   ];

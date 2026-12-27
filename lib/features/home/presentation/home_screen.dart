@@ -13,7 +13,6 @@ import '../../../core/ui/responsive_layout.dart';
 import '../../../core/ui_feedback.dart';
 import '../../../core/widgets/arabic_date_popover.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
-import 'package:al_ribat/features/focus/application/active_focus_notifier.dart';
 import 'package:al_ribat/features/home/domain/day_state.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
@@ -32,7 +31,10 @@ import 'widgets/home_date_pill.dart';
 import 'widgets/home_prayer_hero_card.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, this.onSwitchTab});
+
+  /// Optional callback provided by [AppShell] to switch main navigation tabs.
+  final ValueChanged<int>? onSwitchTab;
 
   @override
   ConsumerState<HomeScreen> createState() => HomeScreenState();
@@ -483,31 +485,22 @@ class HomeScreenState extends ConsumerState<HomeScreen>
                                 reflectionTitle: l10n.widgetReflectionWrite,
                                 reflectionSubtitle: l10n.navReflections,
                                 onStartFocus: () {
-                                  HapticFeedback.mediumImpact();
-                                  ref
-                                      .read(activeFocusProvider.notifier)
-                                      .startUntilPrayer(
-                                        title: l10n.focusModeRibat,
-                                        nextPrayerTime: nextPrayer.time,
-                                      );
-                                  appSnack(
-                                    context,
-                                    l10n.focusStartUntilPrayerTitle(
-                                      localizedPrayerName(
-                                        l10n,
-                                        nextPrayer.phase,
-                                      ),
-                                    ),
-                                  );
+                                  HapticFeedback.selectionClick();
+                                  widget.onSwitchTab?.call(1);
                                 },
                                 onWriteReflection: () {
                                   HapticFeedback.lightImpact();
-                                  Navigator.of(context).push(
-                                    MaterialPageRoute<void>(
-                                      builder: (_) =>
-                                          const ReflectionEditorScreen(),
-                                    ),
-                                  );
+                                  widget.onSwitchTab?.call(3);
+                                  WidgetsBinding.instance
+                                      .addPostFrameCallback((_) {
+                                    if (!mounted) return;
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute<void>(
+                                        builder: (_) =>
+                                            const ReflectionEditorScreen(),
+                                      ),
+                                    );
+                                  });
                                 },
                               ),
                             ],
@@ -528,6 +521,15 @@ class HomeScreenState extends ConsumerState<HomeScreen>
                             independentSection,
                             const SizedBox(height: 16),
                             brainDumpBar,
+                            const SizedBox(height: 14),
+                            _TabletActiveProjectCard(
+                              activities: activities,
+                              todayStr: todayStr,
+                              onTap: () {
+                                HapticFeedback.selectionClick();
+                                widget.onSwitchTab?.call(0);
+                              },
+                            ),
                           ],
                         ),
                       ),
@@ -604,6 +606,145 @@ class HomeScreenState extends ConsumerState<HomeScreen>
           ),
         ),
       ],
+    );
+  }
+}
+
+class _TabletActiveProjectCard extends StatelessWidget {
+  const _TabletActiveProjectCard({
+    required this.activities,
+    required this.todayStr,
+    required this.onTap,
+  });
+
+  final List<ActivityItem> activities;
+  final String todayStr;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final cardColor = theme.cardTheme.color ??
+        (isDark ? const Color(0xFF111B2E) : Colors.white);
+    const accent = Color(0xFF007AFF);
+
+    final grouped = <String, List<ActivityItem>>{};
+    for (final a in activities) {
+      final p = a.projectName?.trim() ?? '';
+      if (p.isEmpty) continue;
+      grouped.putIfAbsent(p, () => <ActivityItem>[]).add(a);
+    }
+
+    String title = l10n.widgetProjectEmptyTitle;
+    String subtitle = l10n.widgetProjectEmptySub;
+    double? progress;
+    if (grouped.isNotEmpty) {
+      final sorted = grouped.entries.toList()
+        ..sort((a, b) => b.value.length.compareTo(a.value.length));
+      final pick = sorted.first;
+      final total = pick.value.length;
+      final done = pick.value.where((a) => a.isDoneOn(todayStr)).length;
+      title = pick.key;
+      subtitle = '$done / $total';
+      progress = total == 0 ? 0.0 : (done / total).clamp(0.0, 1.0);
+    }
+
+    return Material(
+      color: cardColor,
+      borderRadius: BorderRadius.circular(18),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(
+              color: theme.colorScheme.onSurface
+                  .withValues(alpha: isDark ? 0.08 : 0.07),
+              width: 0.7,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  const SquircleIconBadge(
+                    icon: Icons.folder_rounded,
+                    color: accent,
+                    size: 38,
+                    iconSize: 20,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          subtitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            fontSize: 11.5,
+                            color: theme.colorScheme.onSurface
+                                .withValues(alpha: 0.58),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: accent.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      grouped.isEmpty
+                          ? l10n.navProjects
+                          : l10n.widgetProjectContinue,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: accent,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              if (progress != null) ...[
+                const SizedBox(height: 12),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: LinearProgressIndicator(
+                    value: progress,
+                    minHeight: 6,
+                    backgroundColor: accent.withValues(alpha: 0.12),
+                    valueColor: const AlwaysStoppedAnimation<Color>(accent),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
