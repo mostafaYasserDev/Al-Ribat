@@ -63,7 +63,8 @@ static void my_application_activate(GApplication* application) {
 
   gtk_window_set_default_size(window, kDefaultPreviewWidth,
                               kDefaultPreviewHeight);
-  gtk_widget_set_size_request(window, kMinPreviewWidth, kMinPreviewHeight);
+  gtk_widget_set_size_request(GTK_WIDGET(window), kMinPreviewWidth,
+                              kMinPreviewHeight);
   gtk_window_set_resizable(window, TRUE);
   gtk_window_set_position(window, GTK_WIN_POS_CENTER);
 
