@@ -114,78 +114,92 @@ class HomeDatePill extends StatelessWidget {
                       onPreviousDay();
                     },
                   ),
-                  GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () {
-                      HapticFeedback.lightImpact();
-                      onPickDate(pillCtx);
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 6),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            leadingIcon,
-                            size: 15,
-                            color: accentColor,
-                          ),
-                          const SizedBox(width: 7),
-                          AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 200),
-                            transitionBuilder: (child, anim) => FadeTransition(
-                              opacity: anim,
-                              child: SlideTransition(
-                                position: Tween<Offset>(
-                                  begin: const Offset(0, 0.12),
-                                  end: Offset.zero,
-                                ).animate(anim),
-                                child: child,
-                              ),
+                  Flexible(
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () {
+                        HapticFeedback.lightImpact();
+                        onPickDate(pillCtx);
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 6),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              leadingIcon,
+                              size: 15,
+                              color: accentColor,
                             ),
-                            child: Column(
-                              key: ValueKey(
-                                '${selectedDate.year}-${selectedDate.month}-${selectedDate.day}-${numeralSystem.name}-$showHijriDate',
-                              ),
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  NumeralFormatter.format(
-                                    DateFormat(
-                                      'EEEE · d MMMM yyyy',
-                                      Localizations.localeOf(context)
-                                          .toLanguageTag(),
-                                    ).format(selectedDate),
-                                    numeralSystem,
-                                  ),
-                                  style: theme.textTheme.titleSmall?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 13.5,
+                            const SizedBox(width: 6),
+                            Flexible(
+                              child: AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 200),
+                                transitionBuilder: (child, anim) =>
+                                    FadeTransition(
+                                  opacity: anim,
+                                  child: SlideTransition(
+                                    position: Tween<Offset>(
+                                      begin: const Offset(0, 0.12),
+                                      end: Offset.zero,
+                                    ).animate(anim),
+                                    child: child,
                                   ),
                                 ),
-                                if (showHijriDate) ...[
-                                  const SizedBox(height: 1),
-                                  Text(
-                                    HijriDate.fromGregorian(selectedDate)
-                                        .formatLocalized(
-                                      languageCode:
-                                          Localizations.localeOf(context)
-                                              .languageCode,
-                                      numerals: numeralSystem,
-                                    ),
-                                    style: TextStyle(
-                                      fontSize: 10.5,
-                                      fontWeight: FontWeight.w600,
-                                      color: colorScheme.onSurface
-                                          .withValues(alpha: 0.56),
-                                    ),
+                                child: Column(
+                                  key: ValueKey(
+                                    '${selectedDate.year}-${selectedDate.month}-${selectedDate.day}-${numeralSystem.name}-$showHijriDate',
                                   ),
-                                ],
-                              ],
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Text(
+                                        NumeralFormatter.format(
+                                          DateFormat(
+                                            'EEEE · d MMMM yyyy',
+                                            Localizations.localeOf(context)
+                                                .toLanguageTag(),
+                                          ).format(selectedDate),
+                                          numeralSystem,
+                                        ),
+                                        maxLines: 1,
+                                        style: theme.textTheme.titleSmall
+                                            ?.copyWith(
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 13.5,
+                                        ),
+                                      ),
+                                    ),
+                                    if (showHijriDate) ...[
+                                      const SizedBox(height: 1),
+                                      FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          HijriDate.fromGregorian(selectedDate)
+                                              .formatLocalized(
+                                            languageCode:
+                                                Localizations.localeOf(context)
+                                                    .languageCode,
+                                            numerals: numeralSystem,
+                                          ),
+                                          maxLines: 1,
+                                          style: TextStyle(
+                                            fontSize: 10.5,
+                                            fontWeight: FontWeight.w600,
+                                            color: colorScheme.onSurface
+                                                .withValues(alpha: 0.56),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),

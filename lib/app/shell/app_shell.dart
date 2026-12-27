@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:al_ribat/core/ui/responsive_layout.dart';
 import 'package:al_ribat/features/ai_assistant/presentation/widgets/ai_download_floating_pill.dart';
 import 'package:al_ribat/features/brain_dump/presentation/brain_dump_sheet.dart';
 import 'package:al_ribat/features/focus/application/active_focus_notifier.dart';
@@ -70,6 +71,97 @@ class _AppShellState extends ConsumerState<AppShell>
       }
     });
 
+    final isTablet = ResponsiveBreakpoints.isTabletOrLarger(context);
+    final isExpanded = ResponsiveBreakpoints.isExpanded(context);
+
+    final bottomOverlay = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const AiDownloadFloatingPill(),
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 340),
+          switchInCurve: Curves.easeOutBack,
+          switchOutCurve: Curves.easeInCubic,
+          transitionBuilder: (child, anim) {
+            return SizeTransition(
+              sizeFactor: anim,
+              alignment: AlignmentDirectional.topCenter,
+              child: FadeTransition(
+                opacity: anim,
+                child: SlideTransition(
+                  position: Tween<Offset>(
+                    begin: const Offset(0, 0.35),
+                    end: Offset.zero,
+                  ).animate(anim),
+                  child: child,
+                ),
+              ),
+            );
+          },
+          child: _index != 1
+              ? (isTablet
+                  ? Center(
+                      key: const ValueKey('mini_player'),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 520),
+                        child: const FocusMiniPlayer(),
+                      ),
+                    )
+                  : const FocusMiniPlayer(key: ValueKey('mini_player')))
+              : const SizedBox.shrink(key: ValueKey('mini_player_hidden')),
+        ),
+      ],
+    );
+
+    void onTabSelected(int value) {
+      if (value != _index) {
+        HapticFeedback.selectionClick();
+        setState(() => _index = value);
+      }
+    }
+
+    void onCenterAdd(BuildContext orbContext) {
+      HapticFeedback.lightImpact();
+      _homeKey.currentState?.openAddActivityFromShell(
+        sourceContext: orbContext,
+        sourceColor: Theme.of(context).colorScheme.primary,
+        sourceRadius: 27,
+      );
+    }
+
+    if (isTablet) {
+      return Scaffold(
+        body: Row(
+          children: [
+            _TabletNavigationRail(
+              selectedIndex: _index,
+              isExpanded: isExpanded,
+              onSelect: onTabSelected,
+              onCenterAddTap: onCenterAdd,
+            ),
+            Expanded(
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: IndexedStack(
+                      index: _index,
+                      children: _screens,
+                    ),
+                  ),
+                  Positioned(
+                    left: 16,
+                    right: 16,
+                    bottom: 12,
+                    child: bottomOverlay,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
     return Scaffold(
       body: IndexedStack(
         index: _index,
@@ -78,47 +170,11 @@ class _AppShellState extends ConsumerState<AppShell>
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const AiDownloadFloatingPill(),
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 340),
-            switchInCurve: Curves.easeOutBack,
-            switchOutCurve: Curves.easeInCubic,
-            transitionBuilder: (child, anim) {
-              return SizeTransition(
-                sizeFactor: anim,
-                alignment: AlignmentDirectional.topCenter,
-                child: FadeTransition(
-                  opacity: anim,
-                  child: SlideTransition(
-                    position: Tween<Offset>(
-                      begin: const Offset(0, 0.35),
-                      end: Offset.zero,
-                    ).animate(anim),
-                    child: child,
-                  ),
-                ),
-              );
-            },
-            child: _index != 1
-                ? const FocusMiniPlayer(key: ValueKey('mini_player'))
-                : const SizedBox.shrink(key: ValueKey('mini_player_hidden')),
-          ),
+          bottomOverlay,
           _FloatingNotchedNavBar(
             selectedIndex: _index,
-            onSelect: (value) {
-              if (value != _index) {
-                HapticFeedback.selectionClick();
-                setState(() => _index = value);
-              }
-            },
-            onCenterAddTap: (orbContext) {
-              HapticFeedback.lightImpact();
-              _homeKey.currentState?.openAddActivityFromShell(
-                sourceContext: orbContext,
-                sourceColor: Theme.of(context).colorScheme.primary,
-                sourceRadius: 27,
-              );
-            },
+            onSelect: onTabSelected,
+            onCenterAddTap: onCenterAdd,
           ),
         ],
       ),
@@ -136,6 +192,137 @@ class _NavTabItem {
   final IconData icon;
   final IconData selectedIcon;
   final String label;
+}
+
+class _TabletNavigationRail extends StatelessWidget {
+  const _TabletNavigationRail({
+    required this.selectedIndex,
+    required this.isExpanded,
+    required this.onSelect,
+    required this.onCenterAddTap,
+  });
+
+  final int selectedIndex;
+  final bool isExpanded;
+  final ValueChanged<int> onSelect;
+  final void Function(BuildContext orbContext) onCenterAddTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final colorScheme = theme.colorScheme;
+    final railBg = isDark ? const Color(0xFF0E1728) : Colors.white;
+    final borderColor =
+        colorScheme.onSurface.withValues(alpha: isDark ? 0.10 : 0.07);
+    final inactiveColor = colorScheme.onSurface.withValues(alpha: 0.56);
+    final isHomeSelected = selectedIndex == 2;
+
+    final homeItem = _NavTabItem(
+      icon: Icons.home_outlined,
+      selectedIcon: Icons.home_rounded,
+      label: l10n.navToday,
+    );
+    final items = [
+      (
+        index: 0,
+        item: _NavTabItem(
+          icon: Icons.folder_outlined,
+          selectedIcon: Icons.folder_rounded,
+          label: l10n.navProjects,
+        ),
+      ),
+      (
+        index: 1,
+        item: _NavTabItem(
+          icon: Icons.center_focus_strong_outlined,
+          selectedIcon: Icons.center_focus_strong_rounded,
+          label: l10n.navFocus,
+        ),
+      ),
+      (
+        index: 3,
+        item: _NavTabItem(
+          icon: Icons.menu_book_outlined,
+          selectedIcon: Icons.menu_book_rounded,
+          label: l10n.navReflections,
+        ),
+      ),
+      (
+        index: 4,
+        item: _NavTabItem(
+          icon: Icons.settings_outlined,
+          selectedIcon: Icons.settings_rounded,
+          label: l10n.navSettings,
+        ),
+      ),
+    ];
+
+    return Container(
+      width: isExpanded ? 102 : 86,
+      decoration: BoxDecoration(
+        color: railBg,
+        border: BorderDirectional(
+          end: BorderSide(color: borderColor, width: 0.8),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: isDark ? 0.28 : 0.05),
+            blurRadius: 16,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: SafeArea(
+        right: false,
+        left: false,
+        child: Column(
+          children: [
+            const SizedBox(height: 18),
+            _CenterOrbButton(
+              isHomeSelected: isHomeSelected,
+              homeIcon: homeItem.icon,
+              homeLabel: homeItem.label,
+              inactiveColor: inactiveColor,
+              onTap: (orbCtx) =>
+                  isHomeSelected ? onCenterAddTap(orbCtx) : onSelect(2),
+              onLongPressBrainDump: (orbCtx) {
+                BrainDumpSheet.open(
+                  context,
+                  sourceContext: orbCtx,
+                  sourceColor: const Color(0xFF5856D6),
+                  sourceRadius: 27,
+                );
+              },
+            ),
+            const SizedBox(height: 18),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Column(
+                  children: [
+                    for (final entry in items)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: _SideNavTab(
+                          item: entry.item,
+                          selected: selectedIndex == entry.index,
+                          activeColor: colorScheme.primary,
+                          inactiveColor: inactiveColor,
+                          onTap: () => onSelect(entry.index),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _FloatingNotchedNavBar extends StatelessWidget {

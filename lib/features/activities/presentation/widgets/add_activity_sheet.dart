@@ -8,6 +8,7 @@ import 'package:al_ribat/core/errors/app_failure.dart';
 import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/core/theme/app_icons.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
+import 'package:al_ribat/core/ui/responsive_layout.dart';
 import 'package:al_ribat/core/widgets/arabic_time_picker.dart';
 import 'package:al_ribat/core/widgets/icon_color_picker.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
@@ -407,475 +408,481 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
             child: Container(height: 0.6, color: dividerColor),
           ),
         ),
-        body: ListView(
-          physics: const BouncingScrollPhysics(),
-          padding: EdgeInsets.fromLTRB(
-            16,
-            14,
-            16,
-            MediaQuery.of(context).viewInsets.bottom + 36,
-          ),
-          children: [
-            if (widget.initialActivity == null)
-              Builder(
-                builder: (context) {
-                  final sel = ref.watch(selectedDateProvider);
-                  final now = DateTime.now();
-                  final selDay = DateTime(sel.year, sel.month, sel.day);
-                  final today = DateTime(now.year, now.month, now.day);
-                  if (selDay == today) return const SizedBox.shrink();
-                  final isPast = selDay.isBefore(today);
-                  final noticeColor = isPast
-                      ? const Color(0xFFD97706)
-                      : const Color(0xFF007AFF);
-                  final noticeIcon =
-                      isPast ? Icons.history_rounded : Icons.upcoming_rounded;
-                  final dateLabel =
-                      DateFormat('EEEE d MMMM', localeCode).format(selDay);
-                  final noticeText = isPast
-                      ? l10n.activityAddPastNotice(dateLabel)
-                      : l10n.activityAddFutureNotice(dateLabel);
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 10,
-                      ),
-                      decoration: BoxDecoration(
-                        color: noticeColor.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(
-                          color: noticeColor.withValues(alpha: 0.28),
-                          width: 0.8,
+        body: ResponsiveCenterFrame(
+          maxWidth: 640,
+          child: ListView(
+            physics: const BouncingScrollPhysics(),
+            padding: EdgeInsets.fromLTRB(
+              16,
+              14,
+              16,
+              MediaQuery.of(context).viewInsets.bottom + 36,
+            ),
+            children: [
+              if (widget.initialActivity == null)
+                Builder(
+                  builder: (context) {
+                    final sel = ref.watch(selectedDateProvider);
+                    final now = DateTime.now();
+                    final selDay = DateTime(sel.year, sel.month, sel.day);
+                    final today = DateTime(now.year, now.month, now.day);
+                    if (selDay == today) return const SizedBox.shrink();
+                    final isPast = selDay.isBefore(today);
+                    final noticeColor = isPast
+                        ? const Color(0xFFD97706)
+                        : const Color(0xFF007AFF);
+                    final noticeIcon =
+                        isPast ? Icons.history_rounded : Icons.upcoming_rounded;
+                    final dateLabel =
+                        DateFormat('EEEE d MMMM', localeCode).format(selDay);
+                    final noticeText = isPast
+                        ? l10n.activityAddPastNotice(dateLabel)
+                        : l10n.activityAddFutureNotice(dateLabel);
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 10,
                         ),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(noticeIcon, size: 17, color: noticeColor),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              noticeText,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: noticeColor,
+                        decoration: BoxDecoration(
+                          color: noticeColor.withValues(alpha: 0.1),
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(
+                            color: noticeColor.withValues(alpha: 0.28),
+                            width: 0.8,
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(noticeIcon, size: 17, color: noticeColor),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                noticeText,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: noticeColor,
+                                ),
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
-            // 1. Basic Info Card
-            GroupedCard(
-              cardColor: cardColor,
-              dividerColor: dividerColor,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: previewColor.withValues(alpha: 0.14),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Icon(
-                          AppIcons.getIconData(_selectedIcon),
-                          color: previewColor,
-                          size: 21,
+                          ],
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: TextField(
-                          controller: _titleController,
-                          autofocus: widget.initialActivity == null,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w700,
+                    );
+                  },
+                ),
+              // 1. Basic Info Card
+              GroupedCard(
+                cardColor: cardColor,
+                dividerColor: dividerColor,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: previewColor.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(12),
                           ),
-                          decoration: InputDecoration(
-                            hintText: l10n.activityTitleHint,
-                            hintStyle: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w500,
-                              color:
-                                  colorScheme.onSurface.withValues(alpha: 0.36),
+                          child: Icon(
+                            AppIcons.getIconData(_selectedIcon),
+                            color: previewColor,
+                            size: 21,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: TextField(
+                            controller: _titleController,
+                            autofocus: widget.initialActivity == null,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
                             ),
-                            border: InputBorder.none,
-                            enabledBorder: InputBorder.none,
-                            focusedBorder: InputBorder.none,
-                            filled: false,
-                            contentPadding: EdgeInsets.zero,
+                            decoration: InputDecoration(
+                              hintText: l10n.activityTitleHint,
+                              hintStyle: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w500,
+                                color: colorScheme.onSurface
+                                    .withValues(alpha: 0.36),
+                              ),
+                              border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
+                              focusedBorder: InputBorder.none,
+                              filled: false,
+                              contentPadding: EdgeInsets.zero,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-                Divider(height: 0.6, thickness: 0.6, color: dividerColor),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
-                  child: TextField(
-                    controller: _descriptionController,
-                    maxLines: 2,
-                    minLines: 1,
-                    decoration: InputDecoration(
-                      hintText: l10n.activityNotesHint,
-                      hintStyle: theme.textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurface.withValues(alpha: 0.45),
-                      ),
-                      border: InputBorder.none,
-                      enabledBorder: InputBorder.none,
-                      focusedBorder: InputBorder.none,
-                      filled: false,
-                      contentPadding: EdgeInsets.zero,
+                      ],
                     ),
                   ),
-                ),
-              ],
-            ),
+                  Divider(height: 0.6, thickness: 0.6, color: dividerColor),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
+                    child: TextField(
+                      controller: _descriptionController,
+                      maxLines: 2,
+                      minLines: 1,
+                      decoration: InputDecoration(
+                        hintText: l10n.activityNotesHint,
+                        hintStyle: theme.textTheme.bodySmall?.copyWith(
+                          color: colorScheme.onSurface.withValues(alpha: 0.45),
+                        ),
+                        border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        filled: false,
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
 
-            SectionLabel(l10n.activitySectionPrayerTime),
-            GroupedCard(
-              cardColor: cardColor,
-              dividerColor: dividerColor,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Row(
-                        children: [
-                          for (final phase in PrayerPhase.values)
+              SectionLabel(l10n.activitySectionPrayerTime),
+              GroupedCard(
+                cardColor: cardColor,
+                dividerColor: dividerColor,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          children: [
+                            for (final phase in PrayerPhase.values)
+                              Expanded(
+                                child: PrayerOptionChip(
+                                  phase: phase,
+                                  isSelected:
+                                      _type != ActivityType.independent &&
+                                          _linkedPrayer == phase,
+                                  onTap: () {
+                                    HapticFeedback.selectionClick();
+                                    setState(() {
+                                      if (_type == ActivityType.independent) {
+                                        _type = ActivityType.afterPrayer;
+                                      }
+                                      _linkedPrayer = phase;
+                                    });
+                                  },
+                                ),
+                              ),
                             Expanded(
-                              child: PrayerOptionChip(
-                                phase: phase,
-                                isSelected: _type != ActivityType.independent &&
-                                    _linkedPrayer == phase,
+                              child: FreeTaskChip(
+                                isSelected: _type == ActivityType.independent,
                                 onTap: () {
                                   HapticFeedback.selectionClick();
                                   setState(() {
-                                    if (_type == ActivityType.independent) {
-                                      _type = ActivityType.afterPrayer;
-                                    }
-                                    _linkedPrayer = phase;
+                                    _type = ActivityType.independent;
+                                    _linkedPrayer = null;
                                   });
                                 },
                               ),
                             ),
-                          Expanded(
-                            child: FreeTaskChip(
-                              isSelected: _type == ActivityType.independent,
-                              onTap: () {
-                                HapticFeedback.selectionClick();
-                                setState(() {
-                                  _type = ActivityType.independent;
-                                  _linkedPrayer = null;
-                                });
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
-                      AnimatedSize(
-                        duration: const Duration(milliseconds: 220),
-                        curve: Curves.easeOutCubic,
-                        alignment: Alignment.topCenter,
-                        child: _type != ActivityType.independent
-                            ? Padding(
-                                padding: const EdgeInsets.only(top: 10),
-                                child: SlidingTwoOptionBar<ActivityType>(
-                                  firstValue: ActivityType.afterPrayer,
-                                  firstLabel: l10n.activityAfterPrayer,
-                                  secondValue: ActivityType.beforePrayer,
-                                  secondLabel: l10n.activityBeforePrayer,
-                                  selected: _type,
-                                  onChanged: (v) => setState(() => _type = v),
-                                ),
-                              )
-                            : Padding(
-                                padding: const EdgeInsets.only(top: 10),
-                                child: IndependentTimeRow(
-                                  enabled: _notificationsEnabled,
-                                  time: _reminderTime,
-                                  onToggle: (v) async {
-                                    HapticFeedback.selectionClick();
-                                    setState(() => _notificationsEnabled = v);
-                                    if (v && context.mounted) {
+                          ],
+                        ),
+                        AnimatedSize(
+                          duration: const Duration(milliseconds: 220),
+                          curve: Curves.easeOutCubic,
+                          alignment: Alignment.topCenter,
+                          child: _type != ActivityType.independent
+                              ? Padding(
+                                  padding: const EdgeInsets.only(top: 10),
+                                  child: SlidingTwoOptionBar<ActivityType>(
+                                    firstValue: ActivityType.afterPrayer,
+                                    firstLabel: l10n.activityAfterPrayer,
+                                    secondValue: ActivityType.beforePrayer,
+                                    secondLabel: l10n.activityBeforePrayer,
+                                    selected: _type,
+                                    onChanged: (v) => setState(() => _type = v),
+                                  ),
+                                )
+                              : Padding(
+                                  padding: const EdgeInsets.only(top: 10),
+                                  child: IndependentTimeRow(
+                                    enabled: _notificationsEnabled,
+                                    time: _reminderTime,
+                                    onToggle: (v) async {
+                                      HapticFeedback.selectionClick();
+                                      setState(() => _notificationsEnabled = v);
+                                      if (v && context.mounted) {
+                                        final picked =
+                                            await showArabicTimePicker(
+                                          context,
+                                          initialTime: _reminderTime,
+                                          title: l10n.activityFreeTimeTitle,
+                                        );
+                                        if (picked != null) {
+                                          setState(
+                                              () => _reminderTime = picked);
+                                        }
+                                      }
+                                    },
+                                    onPickTime: () async {
                                       final picked = await showArabicTimePicker(
                                         context,
                                         initialTime: _reminderTime,
                                         title: l10n.activityFreeTimeTitle,
                                       );
                                       if (picked != null) {
-                                        setState(() => _reminderTime = picked);
+                                        setState(() {
+                                          _notificationsEnabled = true;
+                                          _reminderTime = picked;
+                                        });
                                       }
-                                    }
-                                  },
-                                  onPickTime: () async {
-                                    final picked = await showArabicTimePicker(
-                                      context,
-                                      initialTime: _reminderTime,
-                                      title: l10n.activityFreeTimeTitle,
-                                    );
-                                    if (picked != null) {
-                                      setState(() {
-                                        _notificationsEnabled = true;
-                                        _reminderTime = picked;
-                                      });
-                                    }
-                                  },
+                                    },
+                                  ),
+                                ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+
+              SectionLabel(l10n.activitySectionRepeat),
+              GroupedCard(
+                cardColor: cardColor,
+                dividerColor: dividerColor,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        RepetitionSegmentedBar(
+                          selected: _repetition,
+                          onChanged: (rep) {
+                            HapticFeedback.selectionClick();
+                            setState(() => _repetition = rep);
+                          },
+                        ),
+                        AnimatedSize(
+                          duration: const Duration(milliseconds: 220),
+                          curve: Curves.easeOutCubic,
+                          alignment: Alignment.topCenter,
+                          child: _buildRepetitionDetails(theme),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+
+              SectionLabel(l10n.activitySectionExtra),
+              GroupedCard(
+                cardColor: cardColor,
+                dividerColor: dividerColor,
+                children: [
+                  // Measurable goal
+                  SwitchListTile.adaptive(
+                    contentPadding:
+                        const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+                    secondary: const SquircleIcon(
+                      icon: Icons.track_changes_rounded,
+                      color: Color(0xFF007AFF),
+                    ),
+                    title: Text(
+                      l10n.activityMeasurableTitle,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w600, fontSize: 14.5),
+                    ),
+                    subtitle: Text(
+                      l10n.activityMeasurableSub,
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                    value: _isMeasurable,
+                    onChanged: (v) {
+                      HapticFeedback.selectionClick();
+                      setState(() => _isMeasurable = v);
+                    },
+                  ),
+                  AnimatedSize(
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeOutCubic,
+                    child: _isMeasurable
+                        ? MeasurableGoalEditor(
+                            targetController: _targetGoalController,
+                            unitController: _goalUnitController,
+                            onChanged: () => setState(() {}),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+                  Divider(
+                    height: 0.6,
+                    thickness: 0.6,
+                    indent: 56,
+                    color: dividerColor,
+                  ),
+
+                  // Reminder toggle
+                  SwitchListTile.adaptive(
+                    contentPadding:
+                        const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+                    secondary: const SquircleIcon(
+                      icon: Icons.notifications_active_rounded,
+                      color: Color(0xFFFF3B30),
+                    ),
+                    title: Text(
+                      l10n.activityCustomReminderTitle,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w600, fontSize: 14.5),
+                    ),
+                    subtitle: _notificationsEnabled
+                        ? InkWell(
+                            onTap: () async {
+                              final p = await showArabicTimePicker(
+                                context,
+                                initialTime: _reminderTime,
+                                title: l10n.activityCustomReminderTimeTitle,
+                              );
+                              if (p != null) setState(() => _reminderTime = p);
+                            },
+                            borderRadius: BorderRadius.circular(8),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 2),
+                              child: Text(
+                                l10n.activityCustomReminderValue(
+                                  formatArabicTime(_reminderTime),
+                                ),
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: colorScheme.primary,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-
-            SectionLabel(l10n.activitySectionRepeat),
-            GroupedCard(
-              cardColor: cardColor,
-              dividerColor: dividerColor,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      RepetitionSegmentedBar(
-                        selected: _repetition,
-                        onChanged: (rep) {
-                          HapticFeedback.selectionClick();
-                          setState(() => _repetition = rep);
-                        },
-                      ),
-                      AnimatedSize(
-                        duration: const Duration(milliseconds: 220),
-                        curve: Curves.easeOutCubic,
-                        alignment: Alignment.topCenter,
-                        child: _buildRepetitionDetails(theme),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-
-            SectionLabel(l10n.activitySectionExtra),
-            GroupedCard(
-              cardColor: cardColor,
-              dividerColor: dividerColor,
-              children: [
-                // Measurable goal
-                SwitchListTile.adaptive(
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
-                  secondary: const SquircleIcon(
-                    icon: Icons.track_changes_rounded,
-                    color: Color(0xFF007AFF),
-                  ),
-                  title: Text(
-                    l10n.activityMeasurableTitle,
-                    style: const TextStyle(
-                        fontWeight: FontWeight.w600, fontSize: 14.5),
-                  ),
-                  subtitle: Text(
-                    l10n.activityMeasurableSub,
-                    style: const TextStyle(fontSize: 12),
-                  ),
-                  value: _isMeasurable,
-                  onChanged: (v) {
-                    HapticFeedback.selectionClick();
-                    setState(() => _isMeasurable = v);
-                  },
-                ),
-                AnimatedSize(
-                  duration: const Duration(milliseconds: 220),
-                  curve: Curves.easeOutCubic,
-                  child: _isMeasurable
-                      ? MeasurableGoalEditor(
-                          targetController: _targetGoalController,
-                          unitController: _goalUnitController,
-                          onChanged: () => setState(() {}),
-                        )
-                      : const SizedBox.shrink(),
-                ),
-                Divider(
-                  height: 0.6,
-                  thickness: 0.6,
-                  indent: 56,
-                  color: dividerColor,
-                ),
-
-                // Reminder toggle
-                SwitchListTile.adaptive(
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
-                  secondary: const SquircleIcon(
-                    icon: Icons.notifications_active_rounded,
-                    color: Color(0xFFFF3B30),
-                  ),
-                  title: Text(
-                    l10n.activityCustomReminderTitle,
-                    style: const TextStyle(
-                        fontWeight: FontWeight.w600, fontSize: 14.5),
-                  ),
-                  subtitle: _notificationsEnabled
-                      ? InkWell(
-                          onTap: () async {
-                            final p = await showArabicTimePicker(
-                              context,
-                              initialTime: _reminderTime,
-                              title: l10n.activityCustomReminderTimeTitle,
-                            );
-                            if (p != null) setState(() => _reminderTime = p);
-                          },
-                          borderRadius: BorderRadius.circular(8),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 2),
-                            child: Text(
-                              l10n.activityCustomReminderValue(
-                                formatArabicTime(_reminderTime),
-                              ),
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: colorScheme.primary,
-                                fontWeight: FontWeight.w700,
-                              ),
                             ),
-                          ),
-                        )
-                      : null,
-                  value: _notificationsEnabled,
-                  onChanged: (v) async {
-                    HapticFeedback.selectionClick();
-                    setState(() => _notificationsEnabled = v);
-                    if (v) {
-                      await ref
-                          .read(notificationServiceProvider)
-                          .ensureNotificationPermission();
-                      if (context.mounted) {
-                        final p = await showArabicTimePicker(
-                          context,
-                          initialTime: _reminderTime,
-                          title: l10n.activityCustomReminderTimeTitle,
-                        );
-                        if (p != null) setState(() => _reminderTime = p);
+                          )
+                        : null,
+                    value: _notificationsEnabled,
+                    onChanged: (v) async {
+                      HapticFeedback.selectionClick();
+                      setState(() => _notificationsEnabled = v);
+                      if (v) {
+                        await ref
+                            .read(notificationServiceProvider)
+                            .ensureNotificationPermission();
+                        if (context.mounted) {
+                          final p = await showArabicTimePicker(
+                            context,
+                            initialTime: _reminderTime,
+                            title: l10n.activityCustomReminderTimeTitle,
+                          );
+                          if (p != null) setState(() => _reminderTime = p);
+                        }
                       }
-                    }
-                  },
-                ),
-                Divider(
-                  height: 0.6,
-                  thickness: 0.6,
-                  indent: 56,
-                  color: dividerColor,
-                ),
+                    },
+                  ),
+                  Divider(
+                    height: 0.6,
+                    thickness: 0.6,
+                    indent: 56,
+                    color: dividerColor,
+                  ),
 
-                // Project & Group
-                ListTile(
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
-                  leading: const SquircleIcon(
-                    icon: Icons.folder_rounded,
-                    color: Color(0xFFFF9500),
+                  // Project & Group
+                  ListTile(
+                    contentPadding:
+                        const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+                    leading: const SquircleIcon(
+                      icon: Icons.folder_rounded,
+                      color: Color(0xFFFF9500),
+                    ),
+                    title: Text(
+                      l10n.activityLinkProjectTitle,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w600, fontSize: 14.5),
+                    ),
+                    subtitle: _projectController.text.isNotEmpty
+                        ? Text(
+                            _groupController.text.isNotEmpty
+                                ? '${_projectController.text} • ${_groupController.text}'
+                                : _projectController.text,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: colorScheme.primary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          )
+                        : null,
+                    trailing: Icon(
+                      _showProjectFields
+                          ? Icons.keyboard_arrow_up_rounded
+                          : Icons.keyboard_arrow_down_rounded,
+                    ),
+                    onTap: () => setState(
+                        () => _showProjectFields = !_showProjectFields),
                   ),
-                  title: Text(
-                    l10n.activityLinkProjectTitle,
-                    style: const TextStyle(
-                        fontWeight: FontWeight.w600, fontSize: 14.5),
+                  AnimatedSize(
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeOutCubic,
+                    child: _showProjectFields
+                        ? ProjectLinkEditor(
+                            projectController: _projectController,
+                            groupController: _groupController,
+                            onChanged: () => setState(() {}),
+                          )
+                        : const SizedBox.shrink(),
                   ),
-                  subtitle: _projectController.text.isNotEmpty
-                      ? Text(
-                          _groupController.text.isNotEmpty
-                              ? '${_projectController.text} • ${_groupController.text}'
-                              : _projectController.text,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: colorScheme.primary,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        )
-                      : null,
-                  trailing: Icon(
-                    _showProjectFields
-                        ? Icons.keyboard_arrow_up_rounded
-                        : Icons.keyboard_arrow_down_rounded,
+                  Divider(
+                    height: 0.6,
+                    thickness: 0.6,
+                    indent: 56,
+                    color: dividerColor,
                   ),
-                  onTap: () =>
-                      setState(() => _showProjectFields = !_showProjectFields),
-                ),
-                AnimatedSize(
-                  duration: const Duration(milliseconds: 220),
-                  curve: Curves.easeOutCubic,
-                  child: _showProjectFields
-                      ? ProjectLinkEditor(
-                          projectController: _projectController,
-                          groupController: _groupController,
-                          onChanged: () => setState(() {}),
-                        )
-                      : const SizedBox.shrink(),
-                ),
-                Divider(
-                  height: 0.6,
-                  thickness: 0.6,
-                  indent: 56,
-                  color: dividerColor,
-                ),
 
-                // Appearance
-                ListTile(
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
-                  leading: SquircleIcon(
-                    icon: Icons.palette_rounded,
-                    color: previewColor,
+                  // Appearance
+                  ListTile(
+                    contentPadding:
+                        const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+                    leading: SquircleIcon(
+                      icon: Icons.palette_rounded,
+                      color: previewColor,
+                    ),
+                    title: Text(
+                      l10n.activityAppearanceTitle,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w600, fontSize: 14.5),
+                    ),
+                    trailing: Icon(
+                      _showAppearanceFields
+                          ? Icons.keyboard_arrow_up_rounded
+                          : Icons.keyboard_arrow_down_rounded,
+                    ),
+                    onTap: () => setState(
+                        () => _showAppearanceFields = !_showAppearanceFields),
                   ),
-                  title: Text(
-                    l10n.activityAppearanceTitle,
-                    style: const TextStyle(
-                        fontWeight: FontWeight.w600, fontSize: 14.5),
+                  AnimatedSize(
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeOutCubic,
+                    child: _showAppearanceFields
+                        ? Padding(
+                            padding: const EdgeInsets.fromLTRB(14, 4, 14, 14),
+                            child: IconColorPickerWidget(
+                              selectedIcon: _selectedIcon,
+                              selectedColor: _selectedColor,
+                              colors: _activityColors,
+                              quickIcons: _activityIcons,
+                              fallbackColor: previewColor,
+                              onIconSelected: (icon) =>
+                                  setState(() => _selectedIcon = icon),
+                              onColorSelected: (hex) =>
+                                  setState(() => _selectedColor = hex),
+                            ),
+                          )
+                        : const SizedBox.shrink(),
                   ),
-                  trailing: Icon(
-                    _showAppearanceFields
-                        ? Icons.keyboard_arrow_up_rounded
-                        : Icons.keyboard_arrow_down_rounded,
-                  ),
-                  onTap: () => setState(
-                      () => _showAppearanceFields = !_showAppearanceFields),
-                ),
-                AnimatedSize(
-                  duration: const Duration(milliseconds: 220),
-                  curve: Curves.easeOutCubic,
-                  child: _showAppearanceFields
-                      ? Padding(
-                          padding: const EdgeInsets.fromLTRB(14, 4, 14, 14),
-                          child: IconColorPickerWidget(
-                            selectedIcon: _selectedIcon,
-                            selectedColor: _selectedColor,
-                            colors: _activityColors,
-                            quickIcons: _activityIcons,
-                            fallbackColor: previewColor,
-                            onIconSelected: (icon) =>
-                                setState(() => _selectedIcon = icon),
-                            onColorSelected: (hex) =>
-                                setState(() => _selectedColor = hex),
-                          ),
-                        )
-                      : const SizedBox.shrink(),
-                ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

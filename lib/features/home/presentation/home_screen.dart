@@ -8,6 +8,7 @@ import 'package:intl/intl.dart' show DateFormat;
 import '../../../application/providers.dart';
 import '../../../core/constants/prayer_phase.dart';
 import '../../../core/ui/error_view.dart';
+import '../../../core/ui/responsive_layout.dart';
 import '../../../core/ui_feedback.dart';
 import '../../../core/widgets/arabic_date_popover.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
@@ -343,8 +344,157 @@ class HomeScreenState extends ConsumerState<HomeScreen>
         SliverToBoxAdapter(
           child: LayoutBuilder(
             builder: (context, constraints) {
+              final isSplit =
+                  constraints.maxWidth >= ResponsiveBreakpoints.splitHome;
+              final datePill = HomeDatePill(
+                selectedDate: selectedDate,
+                showHijriDate:
+                    ref.watch(settingsProvider).valueOrNull?.showHijriDate ??
+                        true,
+                numeralSystem:
+                    ref.watch(settingsProvider).valueOrNull?.numeralSystem ??
+                        AppNumeralSystem.western,
+                onPreviousDay: () {
+                  ref.read(selectedDateProvider.notifier).state = DateTime(
+                    selectedDate.year,
+                    selectedDate.month,
+                    selectedDate.day - 1,
+                  );
+                },
+                onNextDay: () {
+                  ref.read(selectedDateProvider.notifier).state = DateTime(
+                    selectedDate.year,
+                    selectedDate.month,
+                    selectedDate.day + 1,
+                  );
+                },
+                onReturnToToday: () {
+                  ref.read(selectedDateProvider.notifier).state =
+                      DateTime.now();
+                },
+                onPickDate: (anchorCtx) {
+                  showArabicDatePopover(
+                    anchorCtx,
+                    initialDate: selectedDate,
+                    onSelected: (date) {
+                      ref.read(selectedDateProvider.notifier).state = date;
+                    },
+                  );
+                },
+              );
+              final showQuote = ref
+                      .watch(settingsProvider)
+                      .valueOrNull
+                      ?.showHomeQuoteBanner ==
+                  true;
+              final quoteWidget = showQuote
+                  ? Padding(
+                      padding: const EdgeInsets.only(top: 10),
+                      child: _HomeQuoteBanner(
+                        quote: MotivationQuotes.resolveForSettings(
+                          ref.watch(settingsProvider).valueOrNull!,
+                          seed: todayStr,
+                        ),
+                      ),
+                    )
+                  : const SizedBox.shrink();
+              final prayerHero = HomePrayerHeroCard(
+                schedule: schedule,
+                currentPrayer: currentPrayer,
+                nextPrayer: nextPrayer,
+                currentPhase: dayState.currentPrayerPhase,
+                selectedPhase: activePhase,
+                activities: activities,
+                selectedDate: selectedDate,
+                todayStr: todayStr,
+                onSelectPhase: (phase) {
+                  setState(() => _selectedPhase = phase);
+                },
+              );
+              final phaseSection = HomePhaseActivitiesSection(
+                ref: ref,
+                activities: activities,
+                selectedDate: selectedDate,
+                todayStr: todayStr,
+                selectedPhase: activePhase,
+                onAddForPhase: (phase) =>
+                    _showAddActivitySheet(initialPhase: phase),
+              );
+              final independentSection = HomeIndependentActivitiesSection(
+                ref: ref,
+                activities: activities,
+                selectedDate: selectedDate,
+                todayStr: todayStr,
+                onAddIndependent: () =>
+                    _showAddActivitySheet(isIndependent: true),
+              );
+              final brainDumpBar = Builder(
+                builder: (barCtx) => _HomeBrainDumpBar(
+                  pendingCount: ref.watch(brainDumpProvider).length,
+                  onTapCapture: () {
+                    HapticFeedback.lightImpact();
+                    BrainDumpSheet.open(
+                      context,
+                      initialTab: 0,
+                      sourceContext: barCtx,
+                      sourceColor: const Color(0xFF5856D6),
+                    );
+                  },
+                  onTapInbox: () {
+                    HapticFeedback.lightImpact();
+                    BrainDumpSheet.open(
+                      context,
+                      initialTab: 1,
+                      sourceContext: barCtx,
+                      sourceColor: const Color(0xFF5856D6),
+                    );
+                  },
+                ),
+              );
+
+              if (isSplit) {
+                return Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1180),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(24, 16, 24, 96),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            flex: 5,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                datePill,
+                                quoteWidget,
+                                const SizedBox(height: 12),
+                                prayerHero,
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 24),
+                          Expanded(
+                            flex: 6,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                phaseSection,
+                                independentSection,
+                                const SizedBox(height: 16),
+                                brainDumpBar,
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              }
+
               final maxContentWidth =
-                  constraints.maxWidth > 650 ? 650.0 : constraints.maxWidth;
+                  constraints.maxWidth > 720 ? 720.0 : constraints.maxWidth;
               return Center(
                 child: SizedBox(
                   width: maxContentWidth,
@@ -353,118 +503,15 @@ class HomeScreenState extends ConsumerState<HomeScreen>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        HomeDatePill(
-                          selectedDate: selectedDate,
-                          showHijriDate: ref
-                                  .watch(settingsProvider)
-                                  .valueOrNull
-                                  ?.showHijriDate ??
-                              true,
-                          numeralSystem: ref
-                                  .watch(settingsProvider)
-                                  .valueOrNull
-                                  ?.numeralSystem ??
-                              AppNumeralSystem.western,
-                          onPreviousDay: () {
-                            ref.read(selectedDateProvider.notifier).state =
-                                DateTime(
-                              selectedDate.year,
-                              selectedDate.month,
-                              selectedDate.day - 1,
-                            );
-                          },
-                          onNextDay: () {
-                            ref.read(selectedDateProvider.notifier).state =
-                                DateTime(
-                              selectedDate.year,
-                              selectedDate.month,
-                              selectedDate.day + 1,
-                            );
-                          },
-                          onReturnToToday: () {
-                            ref.read(selectedDateProvider.notifier).state =
-                                DateTime.now();
-                          },
-                          onPickDate: (anchorCtx) {
-                            showArabicDatePopover(
-                              anchorCtx,
-                              initialDate: selectedDate,
-                              onSelected: (date) {
-                                ref.read(selectedDateProvider.notifier).state =
-                                    date;
-                              },
-                            );
-                          },
-                        ),
-                        if (ref
-                                .watch(settingsProvider)
-                                .valueOrNull
-                                ?.showHomeQuoteBanner ==
-                            true) ...[
-                          const SizedBox(height: 10),
-                          _HomeQuoteBanner(
-                            quote: MotivationQuotes.resolveForSettings(
-                              ref.watch(settingsProvider).valueOrNull!,
-                              seed: todayStr,
-                            ),
-                          ),
-                        ],
+                        datePill,
+                        quoteWidget,
                         const SizedBox(height: 12),
-                        HomePrayerHeroCard(
-                          schedule: schedule,
-                          currentPrayer: currentPrayer,
-                          nextPrayer: nextPrayer,
-                          currentPhase: dayState.currentPrayerPhase,
-                          selectedPhase: activePhase,
-                          activities: activities,
-                          selectedDate: selectedDate,
-                          todayStr: todayStr,
-                          onSelectPhase: (phase) {
-                            setState(() => _selectedPhase = phase);
-                          },
-                        ),
+                        prayerHero,
                         const SizedBox(height: 18),
-                        HomePhaseActivitiesSection(
-                          ref: ref,
-                          activities: activities,
-                          selectedDate: selectedDate,
-                          todayStr: todayStr,
-                          selectedPhase: activePhase,
-                          onAddForPhase: (phase) =>
-                              _showAddActivitySheet(initialPhase: phase),
-                        ),
-                        HomeIndependentActivitiesSection(
-                          ref: ref,
-                          activities: activities,
-                          selectedDate: selectedDate,
-                          todayStr: todayStr,
-                          onAddIndependent: () =>
-                              _showAddActivitySheet(isIndependent: true),
-                        ),
+                        phaseSection,
+                        independentSection,
                         const SizedBox(height: 16),
-                        Builder(
-                          builder: (barCtx) => _HomeBrainDumpBar(
-                            pendingCount: ref.watch(brainDumpProvider).length,
-                            onTapCapture: () {
-                              HapticFeedback.lightImpact();
-                              BrainDumpSheet.open(
-                                context,
-                                initialTab: 0,
-                                sourceContext: barCtx,
-                                sourceColor: const Color(0xFF5856D6),
-                              );
-                            },
-                            onTapInbox: () {
-                              HapticFeedback.lightImpact();
-                              BrainDumpSheet.open(
-                                context,
-                                initialTab: 1,
-                                sourceContext: barCtx,
-                                sourceColor: const Color(0xFF5856D6),
-                              );
-                            },
-                          ),
-                        ),
+                        brainDumpBar,
                       ],
                     ),
                   ),

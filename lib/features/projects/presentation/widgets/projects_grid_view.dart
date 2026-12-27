@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:al_ribat/core/theme/app_design_tokens.dart';
 import 'package:al_ribat/core/theme/app_icons.dart';
 import 'package:al_ribat/core/ui/design_system.dart';
+import 'package:al_ribat/core/ui/responsive_layout.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../domain/project_aggregate.dart';
 import 'project_grid_card.dart';
@@ -31,33 +32,39 @@ class ProjectsGridView extends StatelessWidget {
       return _buildEmptyState(context);
     }
 
-    final showAddCard = projects.length.isOdd;
-    final totalItems = projects.length + (showAddCard ? 1 : 0);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columns =
+            ResponsiveBreakpoints.projectsGridColumns(constraints.maxWidth);
+        final showAddCard = projects.length % columns != 0;
+        final totalItems = projects.length + (showAddCard ? 1 : 0);
 
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: totalItems,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: 12,
-        mainAxisSpacing: 12,
-        childAspectRatio: 1.04,
-      ),
-      itemBuilder: (context, index) {
-        if (showAddCard && index == projects.length) {
-          return _StaggeredGridEntry(
-            index: index,
-            child: _AddProjectGridCard(onTap: onNewProject),
-          );
-        }
-        final proj = projects[index];
-        return _StaggeredGridEntry(
-          index: index,
-          child: ProjectGridCard(
-            project: proj,
-            onTap: () => onSelectProject(proj),
+        return GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: totalItems,
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: columns,
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
+            childAspectRatio: columns >= 4 ? 1.10 : 1.04,
           ),
+          itemBuilder: (context, index) {
+            if (showAddCard && index == projects.length) {
+              return _StaggeredGridEntry(
+                index: index,
+                child: _AddProjectGridCard(onTap: onNewProject),
+              );
+            }
+            final proj = projects[index];
+            return _StaggeredGridEntry(
+              index: index,
+              child: ProjectGridCard(
+                project: proj,
+                onTap: () => onSelectProject(proj),
+              ),
+            );
+          },
         );
       },
     );
