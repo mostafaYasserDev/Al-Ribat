@@ -7,14 +7,17 @@ import 'package:intl/intl.dart' show DateFormat;
 
 import '../../../application/providers.dart';
 import '../../../core/constants/prayer_phase.dart';
+import '../../../core/ui/design_system.dart';
 import '../../../core/ui/error_view.dart';
 import '../../../core/ui/responsive_layout.dart';
 import '../../../core/ui_feedback.dart';
 import '../../../core/widgets/arabic_date_popover.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/features/focus/application/active_focus_notifier.dart';
 import 'package:al_ribat/features/home/domain/day_state.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
+import 'package:al_ribat/features/reflections/presentation/reflection_editor_screen.dart';
 import 'package:al_ribat/core/theme/app_typography.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
@@ -413,6 +416,12 @@ class HomeScreenState extends ConsumerState<HomeScreen>
         theme.colorScheme.onSurface.withValues(alpha: isDark ? 0.08 : 0.06);
 
     if (isWideTablet) {
+      final settings =
+          ref.watch(settingsProvider).valueOrNull ?? AppSettings.defaults;
+      final dailyQuote =
+          MotivationQuotes.resolveForSettings(settings, seed: todayStr);
+      final l10n = AppLocalizations.of(context);
+
       return Column(
         children: [
           // Unified single top bar aligned with the split panes below
@@ -462,9 +471,45 @@ class HomeScreenState extends ConsumerState<HomeScreen>
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               prayerHero,
-                              if (showQuote) quoteWidget,
-                              const SizedBox(height: 16),
-                              brainDumpBar,
+                              const SizedBox(height: 14),
+                              _TabletQuoteCard(
+                                quote: dailyQuote,
+                                motto: l10n.widgetReflectionMotto,
+                              ),
+                              const SizedBox(height: 14),
+                              _TabletQuickShortcutsRow(
+                                focusTitle: l10n.widgetHeroStartFocus,
+                                focusSubtitle: l10n.focusModeRibat,
+                                reflectionTitle: l10n.widgetReflectionWrite,
+                                reflectionSubtitle: l10n.navReflections,
+                                onStartFocus: () {
+                                  HapticFeedback.mediumImpact();
+                                  ref
+                                      .read(activeFocusProvider.notifier)
+                                      .startUntilPrayer(
+                                        title: l10n.focusModeRibat,
+                                        nextPrayerTime: nextPrayer.time,
+                                      );
+                                  appSnack(
+                                    context,
+                                    l10n.focusStartUntilPrayerTitle(
+                                      localizedPrayerName(
+                                        l10n,
+                                        nextPrayer.phase,
+                                      ),
+                                    ),
+                                  );
+                                },
+                                onWriteReflection: () {
+                                  HapticFeedback.lightImpact();
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) =>
+                                          const ReflectionEditorScreen(),
+                                    ),
+                                  );
+                                },
+                              ),
                             ],
                           ),
                         ),
@@ -481,6 +526,8 @@ class HomeScreenState extends ConsumerState<HomeScreen>
                           children: [
                             phaseSection,
                             independentSection,
+                            const SizedBox(height: 16),
+                            brainDumpBar,
                           ],
                         ),
                       ),
@@ -557,6 +604,197 @@ class HomeScreenState extends ConsumerState<HomeScreen>
           ),
         ),
       ],
+    );
+  }
+}
+
+class _TabletQuoteCard extends StatelessWidget {
+  const _TabletQuoteCard({
+    required this.quote,
+    required this.motto,
+  });
+
+  final String quote;
+  final String motto;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final primary = theme.colorScheme.primary;
+    final cardColor = theme.cardTheme.color ??
+        (isDark ? const Color(0xFF111B2E) : Colors.white);
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+      decoration: BoxDecoration(
+        color: cardColor,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: primary.withValues(alpha: isDark ? 0.22 : 0.14),
+          width: 0.8,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: isDark ? 0.22 : 0.03),
+            blurRadius: 14,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              const SquircleIconBadge(
+                icon: Icons.format_quote_rounded,
+                color: Color(0xFF1F6F4A),
+                size: 30,
+                iconSize: 17,
+              ),
+              const SizedBox(width: 10),
+              Text(
+                motto,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: primary.withValues(alpha: isDark ? 0.90 : 0.82),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            quote,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              height: 1.55,
+              fontWeight: FontWeight.w600,
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.86),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TabletQuickShortcutsRow extends StatelessWidget {
+  const _TabletQuickShortcutsRow({
+    required this.focusTitle,
+    required this.focusSubtitle,
+    required this.reflectionTitle,
+    required this.reflectionSubtitle,
+    required this.onStartFocus,
+    required this.onWriteReflection,
+  });
+
+  final String focusTitle;
+  final String focusSubtitle;
+  final String reflectionTitle;
+  final String reflectionSubtitle;
+  final VoidCallback onStartFocus;
+  final VoidCallback onWriteReflection;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: _TabletShortcutTile(
+            icon: Icons.center_focus_strong_rounded,
+            color: const Color(0xFFFF9500),
+            title: focusTitle,
+            subtitle: focusSubtitle,
+            onTap: onStartFocus,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: _TabletShortcutTile(
+            icon: Icons.edit_note_rounded,
+            color: const Color(0xFF5856D6),
+            title: reflectionTitle,
+            subtitle: reflectionSubtitle,
+            onTap: onWriteReflection,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _TabletShortcutTile extends StatelessWidget {
+  const _TabletShortcutTile({
+    required this.icon,
+    required this.color,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final Color color;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final cardColor = theme.cardTheme.color ??
+        (isDark ? const Color(0xFF111B2E) : Colors.white);
+
+    return Material(
+      color: cardColor,
+      borderRadius: BorderRadius.circular(18),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18),
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(
+              color: theme.colorScheme.onSurface
+                  .withValues(alpha: isDark ? 0.08 : 0.07),
+              width: 0.7,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SquircleIconBadge(
+                icon: icon,
+                color: color,
+                size: 36,
+                iconSize: 19,
+              ),
+              const SizedBox(height: 10),
+              Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 13.5,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                subtitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  fontSize: 11,
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.56),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
