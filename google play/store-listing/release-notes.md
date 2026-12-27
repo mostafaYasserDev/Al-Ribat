@@ -16,6 +16,34 @@
 - New responsive tablet layout (7" & 10") with split-pane Home and floating dock.
 - Fixed compact-screen date pill overflow and bottom scrolling clearance across Settings and tabs.
 
+### Bahasa Indonesia (`id`, under 500 chars)
+- Memperbaiki macetnya penambahan aktivitas di Android (deadlock notifikasi diatasi & simpan lebih cepat).
+- Menyertakan riwayat konfirmasi sholat harian dalam cadangan & pemulihan.
+- Meningkatkan akurasi statistik, ringkasan harian, dan widget (widget Fokus tetap aktif).
+- Tata letak tablet baru yang responsif (7" & 10") dengan dua kolom dan dok mengambang.
+- Memperbaiki tampilan tanggal di layar kecil dan ruang gulir di Pengaturan serta tab lain.
+
+### Türkçe (`tr-TR`, under 500 chars)
+- Android'de etkinlik eklerken oluşan takılma giderildi (bildirim kilitlenmesi çözüldü ve kaydetme hızlandırıldı).
+- Günlük namaz onay geçmişi yedekleme ve geri yüklemeye dahil edildi.
+- Haftalık istatistikler, günlük özetler ve ana ekran widget'ları iyileştirildi (canlı Odak widget'ı korunuyor).
+- 7" ve 10" tabletler için bağımsız iki sütunlu ve yüzen alt çubuklu yeni duyarlı düzen.
+- Küçük ekranlarda tarih taşması ve Ayarlar ile diğer sekmelerdeki alt kaydırma boşluğu düzeltildi.
+
+### Français (`fr-FR`, under 500 chars)
+- Correction du blocage à l'ajout d'activités sur Android (deadlock résolu et sauvegarde accélérée).
+- Historique des prières validées inclus dans la sauvegarde et la restauration.
+- Statistiques, résumés et widgets plus précis (le widget Focus actif reste affiché).
+- Nouvelle interface tablette (7" et 10") à deux colonnes avec barre flottante.
+- Correction de l'affichage de la date sur petits écrans et de la marge de défilement.
+
+### اردو (`ur`, under 500 chars)
+- اینڈرائیڈ پر سرگرمی شامل کرتے وقت رکاوٹ کا مسئلہ حل کیا گیا (نوٹیفیکیشن Deadlock دور اور محفوظ کرنے کا عمل تیز)۔
+- روزانہ نماز کی توثیق کا ریکارڈ بیک اپ اور بحالی میں شامل کر دیا گیا۔
+- ہفتہ وار اعداد و شمار، روزانہ خلاصہ اور ہوم اسکرین ویجٹس کو مزید درست بنایا گیا (لائیو فوکس ویجٹ برقرار رہتا ہے)۔
+- 7" اور 10" ٹیبلیٹ کے لیے نیا دو کالم والا ڈیزائن اور تیرتا ہوا نیویگیشن ڈوک۔
+- چھوٹی اسکرینوں پر تاریخ کے اوور فلو اور سیٹنگز سمیت تمام ٹیبز کی اسکرولنگ کا مسئلہ حل کیا گیا۔
+
 ## v2.3.0 (versionCode 5) — Android
 
 ### العربية (أقل من 500 حرف)
