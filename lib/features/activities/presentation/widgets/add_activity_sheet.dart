@@ -4,7 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/core/errors/app_failure.dart';
+import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/core/theme/app_icons.dart';
+import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/core/widgets/arabic_time_picker.dart';
 import 'package:al_ribat/core/widgets/icon_color_picker.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
@@ -280,6 +283,11 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
 
       final ok = await widget.onSave(act);
       if (ok && mounted) Navigator.pop(context, act);
+    } catch (e, st) {
+      reportError('AddActivitySheet._save', e, st);
+      if (mounted) {
+        appSnack(context, AppFailure.from(e).userMessage, isError: true);
+      }
     } finally {
       if (mounted) setState(() => _saving = false);
     }

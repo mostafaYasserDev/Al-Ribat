@@ -56,7 +56,10 @@ class HomeScreenState extends ConsumerState<HomeScreen>
     );
   }
 
-  DateTime _lastTickDay = DateTime.now();
+  DateTime _lastTickDay = () {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day);
+  }();
 
   @override
   void initState() {
@@ -65,16 +68,15 @@ class HomeScreenState extends ConsumerState<HomeScreen>
     _uiTicker = Timer.periodic(const Duration(seconds: 30), (_) {
       if (!mounted) return;
       final now = DateTime.now();
-      if (now.year != _lastTickDay.year ||
-          now.month != _lastTickDay.month ||
-          now.day != _lastTickDay.day) {
+      final today = DateTime(now.year, now.month, now.day);
+      if (today != _lastTickDay) {
         final curSelected = ref.read(selectedDateProvider);
         if (curSelected.year == _lastTickDay.year &&
             curSelected.month == _lastTickDay.month &&
             curSelected.day == _lastTickDay.day) {
-          ref.read(selectedDateProvider.notifier).state = now;
+          ref.read(selectedDateProvider.notifier).state = today;
         }
-        _lastTickDay = now;
+        _lastTickDay = today;
         ref.invalidate(todayPrayerScheduleProvider);
         ref.invalidate(prayerScheduleProvider);
       }

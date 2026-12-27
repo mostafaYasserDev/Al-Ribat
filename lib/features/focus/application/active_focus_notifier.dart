@@ -264,15 +264,19 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
 
     if (FocusForegroundService.isAndroidForegroundSupported &&
         mode != FocusSessionMode.openStopwatch) {
-      await FocusForegroundService.startCountdown(
-        title: state!.title,
-        plannedMinutes: effectiveMinutes,
-        plannedSeconds: totalSeconds,
-        mode: mode.name,
-        linkedActivityId: linkedActivityId,
-        linkedActivityTitle: linkedActivityTitle,
-        projectName: projectName,
-      );
+      try {
+        await FocusForegroundService.startCountdown(
+          title: state!.title,
+          plannedMinutes: effectiveMinutes,
+          plannedSeconds: totalSeconds,
+          mode: mode.name,
+          linkedActivityId: linkedActivityId,
+          linkedActivityTitle: linkedActivityTitle,
+          projectName: projectName,
+        );
+      } catch (e, st) {
+        reportError('ActiveFocusNotifier.startCountdown', e, st);
+      }
     }
 
     _startInternalTicker();

@@ -101,6 +101,14 @@ class NotificationService {
     _lastSettings = settings;
     if (!_notificationsSupported || !Platform.isAndroid) return;
     await _ready;
+    await _syncChannelsInternal(settings);
+  }
+
+  /// Internal channel sync helper safe to call during [_initializeNotifications]
+  /// without awaiting [_ready] (prevents self-deadlock on Android).
+  Future<void> _syncChannelsInternal(AppSettings settings) async {
+    _lastSettings = settings;
+    if (!_notificationsSupported || !Platform.isAndroid) return;
     final l10n = ActiveL10n.current;
 
     await NotificationSoundPlatform.ensureSoundChannel(
@@ -489,8 +497,12 @@ Future<void> _initializeNotifications(NotificationService service) async {
   );
 
   if (Platform.isAndroid) {
-    const defaults = AppSettings.defaults;
-    await service.syncChannels(defaults);
+    try {
+      const defaults = AppSettings.defaults;
+      await service._syncChannelsInternal(defaults);
+    } catch (e, st) {
+      reportError('NotificationService.initChannels', e, st);
+    }
   }
 }
 

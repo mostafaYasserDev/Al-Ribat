@@ -26,24 +26,32 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
     return ref.watch(activityRepositoryProvider).loadAll();
   }
 
-  Future<void> _syncActivityNotifications() async {
-    final settings = await ref.read(settingsRepositoryProvider).load();
-    final activities = state.valueOrNull ?? await _repository.loadAll();
-    try {
-      await ref
-          .read(notificationServiceProvider)
-          .scheduleActivityNotifications(activities, settings);
-    } catch (e, st) {
-      reportError('scheduleActivityNotifications', e, st);
-    }
+  void _scheduleSync() {
+    unawaited(_syncActivityNotifications());
+  }
 
-    // Update all Wave 1 native home-screen widgets
-    final schedule = ref.read(todayPrayerScheduleProvider).valueOrNull;
-    await HomeWidgetSyncService.syncAll(
-      activities: activities,
-      schedule: schedule,
-      settings: settings,
-    );
+  Future<void> _syncActivityNotifications() async {
+    try {
+      final settings = await ref.read(settingsRepositoryProvider).load();
+      final activities = state.valueOrNull ?? await _repository.loadAll();
+      try {
+        await ref
+            .read(notificationServiceProvider)
+            .scheduleActivityNotifications(activities, settings);
+      } catch (e, st) {
+        reportError('scheduleActivityNotifications', e, st);
+      }
+
+      // Update all Wave 1 native home-screen widgets
+      final schedule = ref.read(todayPrayerScheduleProvider).valueOrNull;
+      await HomeWidgetSyncService.syncAll(
+        activities: activities,
+        schedule: schedule,
+        settings: settings,
+      );
+    } catch (e, st) {
+      reportError('_syncActivityNotifications', e, st);
+    }
   }
 
   Future<List<ActivityItem>> _ensureExisting() async {
@@ -60,7 +68,7 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
         : activity;
     await _repository.save(toSave);
     state = AsyncData([...existing, toSave]);
-    await _syncActivityNotifications();
+    _scheduleSync();
   }
 
   Future<void> updateActivity(ActivityItem activity) async {
@@ -69,14 +77,14 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
     state = AsyncData(
       existing.map((e) => e.id == activity.id ? activity : e).toList(),
     );
-    await _syncActivityNotifications();
+    _scheduleSync();
   }
 
   Future<void> deleteActivity(String id) async {
     await _repository.delete(id);
     final existing = await _ensureExisting();
     state = AsyncData(existing.where((e) => e.id != id).toList());
-    await _syncActivityNotifications();
+    _scheduleSync();
   }
 
   /// Restores a previously deleted activity preserving its exact id, history, and orderIndex.
@@ -87,7 +95,7 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
     final next = [...existing, activity]
       ..sort((a, b) => a.orderIndex.compareTo(b.orderIndex));
     state = AsyncData(next);
-    await _syncActivityNotifications();
+    _scheduleSync();
   }
 
   Future<void> reorder(
@@ -122,7 +130,7 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
     all.sort((a, b) => a.orderIndex.compareTo(b.orderIndex));
     state = AsyncData(all);
     await _repository.reorder(all);
-    await _syncActivityNotifications();
+    _scheduleSync();
   }
 
   Future<void> toggleDone(ActivityItem activity, String date) async {
@@ -274,7 +282,7 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
     await ProjectGroupsService.renameProjectMeta(cleanOld, cleanNew);
     ref.read(projectsMetadataRevisionProvider.notifier).state++;
     state = AsyncData(updated);
-    await _syncActivityNotifications();
+    _scheduleSync();
   }
 
   /// إعادة تسمية مجموعة داخل مشروع دفعة واحدة
@@ -307,7 +315,7 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
     }
     ref.read(projectsMetadataRevisionProvider.notifier).state++;
     state = AsyncData(updated);
-    await _syncActivityNotifications();
+    _scheduleSync();
   }
 
   /// حذف مجموعة داخل مشروع: إما بحذف مهامها أو بنقلها إلى المهام العامة للمشروع
@@ -351,7 +359,7 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
     }
     await ProjectGroupsService.deleteGroup(cleanProj, cleanGroup);
     ref.read(projectsMetadataRevisionProvider.notifier).state++;
-    await _syncActivityNotifications();
+    _scheduleSync();
   }
 
   /// حذف مشروع: إما بحذف أنشطته كلياً أو بفك ارتباطها وجعلها عامة
@@ -386,7 +394,7 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
     }
     await ProjectGroupsService.deleteProjectMeta(cleanProj);
     ref.read(projectsMetadataRevisionProvider.notifier).state++;
-    await _syncActivityNotifications();
+    _scheduleSync();
   }
 
   /// إضافة مجموعة أنشطة معاً (لقوالب المشاريع)
@@ -405,7 +413,7 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
       indexed.add(toSave);
     }
     state = AsyncData([...existing, ...indexed]);
-    await _syncActivityNotifications();
+    _scheduleSync();
   }
 
   /// نقل مجموعة مهام موجودة إلى مشروع (ومجموعة اختيارية) دفعة واحدة مع الحفاظ على سجلها.
@@ -421,7 +429,7 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
         ? null
         : groupName.trim();
 
-    final existing = state.valueOrNull ?? const <ActivityItem>[];
+    final existing = await _ensureExisting();
     final updated = <ActivityItem>[];
     for (final act in existing) {
       if (activityIds.contains(act.id)) {
@@ -437,6 +445,6 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
       }
     }
     state = AsyncData(updated);
-    await _syncActivityNotifications();
+    _scheduleSync();
   }
 }
