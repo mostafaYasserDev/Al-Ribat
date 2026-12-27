@@ -16,6 +16,7 @@ import 'package:al_ribat/features/settings/presentation/settings_screen.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 
 import 'app_shell_location_dialog.dart';
+import 'diagnostic_opt_in_dialog.dart';
 
 class AppShell extends ConsumerStatefulWidget {
   const AppShell({super.key});
@@ -59,6 +60,8 @@ class _AppShellState extends ConsumerState<AppShell>
   Future<void> _maybeAskLocationMode() async {
     if (!mounted) return;
     await showLocationModeDialog(context, ref);
+    if (!mounted) return;
+    await showDiagnosticOptInDialog(context, ref);
   }
 
   @override

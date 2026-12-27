@@ -5975,4 +5975,65 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get supportClosingNote =>
       'Thank you for using Al-Ribat — all support is completely optional and never unlocks or restricts any feature.';
+
+  @override
+  String get diagPromptTitle => 'Help Improve Al-Ribat';
+
+  @override
+  String get diagPromptBody =>
+      'Would you like to save technical error logs locally on your device? This is completely optional with zero tracking or automatic uploads.';
+
+  @override
+  String get diagPromptIncluded =>
+      'Saved only: error type, timestamp, app version, and OS platform.';
+
+  @override
+  String get diagPromptExcluded =>
+      'Never saved: your activities, reflections, location, or any personal data.';
+
+  @override
+  String get diagPromptEnable => 'Enable (Optional)';
+
+  @override
+  String get diagPromptSkip => 'Not Now';
+
+  @override
+  String get diagSettingsTitle => 'Diagnostic Logs';
+
+  @override
+  String get diagSettingsSub => 'Optional · Local-only with zero tracking';
+
+  @override
+  String get diagToggleTitle => 'Save Error Logs Locally';
+
+  @override
+  String get diagToggleSub =>
+      'Kept on your device only so you can share them manually when reporting an issue';
+
+  @override
+  String diagEntriesCount(int count) {
+    return 'Saved log entries: $count';
+  }
+
+  @override
+  String get diagShareBtn => 'Share Log File (.txt)';
+
+  @override
+  String get diagTelegramBtn => 'Send via Al-Ribat Community (Telegram)';
+
+  @override
+  String get diagTelegramHint =>
+      'You can attach the log file in messages or comments on the official channel to help us fix the issue.';
+
+  @override
+  String get diagClearBtn => 'Clear Logs';
+
+  @override
+  String get diagClearedSnack => 'Diagnostic logs cleared';
+
+  @override
+  String get diagEmptyPreview => 'No error logs saved right now.';
+
+  @override
+  String get diagPreviewHeader => 'Recent Logs Preview';
 }

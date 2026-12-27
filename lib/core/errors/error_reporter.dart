@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'package:al_ribat/services/diagnostic_log_service.dart';
+
 /// Optional log sink used by QA entrypoints (e.g. Marionette `PrintLogCollector`)
 /// to capture reported errors without changing release behavior.
 void Function(String message)? errorLogSink;
@@ -16,4 +18,5 @@ void reportError(String context, Object error, [StackTrace? stack]) {
     debugPrint(stackText);
     errorLogSink?.call(stackText);
   }
+  DiagnosticLogService.record(context, error, stack);
 }

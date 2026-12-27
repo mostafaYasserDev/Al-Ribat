@@ -11,6 +11,7 @@ import 'app/app.dart';
 import 'core/app_startup.dart';
 import 'core/bootstrap.dart';
 import 'core/errors/error_reporter.dart';
+import 'services/diagnostic_log_service.dart';
 import 'services/focus_foreground_service.dart';
 
 Future<void> main() async {
@@ -22,6 +23,23 @@ Future<void> main() async {
 Future<void> launchAlRibatApp() async {
   FlutterForegroundTask.initCommunicationPort();
   await bootstrap();
+  final prevFlutterError = FlutterError.onError;
+  FlutterError.onError = (details) {
+    DiagnosticLogService.record(
+      'FlutterError',
+      details.exception,
+      details.stack,
+    );
+    if (prevFlutterError != null) {
+      prevFlutterError(details);
+    } else {
+      FlutterError.presentError(details);
+    }
+  };
+  PlatformDispatcher.instance.onError = (error, stack) {
+    DiagnosticLogService.record('PlatformDispatcher', error, stack);
+    return false;
+  };
   runApp(const ProviderScope(child: AlRibatApp()));
   unawaited(_postLaunchInit());
 }

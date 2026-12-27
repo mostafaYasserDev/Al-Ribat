@@ -6015,4 +6015,66 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get supportClosingNote =>
       'Merci d\'utiliser Al-Ribat — tout soutien est entièrement facultatif et ne bloque ni ne débloque aucune fonctionnalité.';
+
+  @override
+  String get diagPromptTitle => 'Aider à améliorer Al-Ribat';
+
+  @override
+  String get diagPromptBody =>
+      'Souhaitez-vous enregistrer les journaux d\'erreurs techniques localement sur votre appareil ? C\'est totalement facultatif, sans suivi ni envoi automatique.';
+
+  @override
+  String get diagPromptIncluded =>
+      'Enregistré uniquement : type d\'erreur, horodatage, version de l\'application et système.';
+
+  @override
+  String get diagPromptExcluded =>
+      'Jamais enregistré : vos activités, réflexions, position ou toute donnée personnelle.';
+
+  @override
+  String get diagPromptEnable => 'Activer (facultatif)';
+
+  @override
+  String get diagPromptSkip => 'Pas maintenant';
+
+  @override
+  String get diagSettingsTitle => 'Journaux de diagnostic';
+
+  @override
+  String get diagSettingsSub => 'Facultatif · Local uniquement, sans suivi';
+
+  @override
+  String get diagToggleTitle => 'Enregistrer les journaux localement';
+
+  @override
+  String get diagToggleSub =>
+      'Conservés uniquement sur votre appareil pour les partager manuellement en cas de problème';
+
+  @override
+  String diagEntriesCount(int count) {
+    return 'Entrées de journal enregistrées : $count';
+  }
+
+  @override
+  String get diagShareBtn => 'Partager le fichier journal (.txt)';
+
+  @override
+  String get diagTelegramBtn => 'Envoyer via la communauté Al-Ribat (Telegram)';
+
+  @override
+  String get diagTelegramHint =>
+      'Vous pouvez joindre le fichier journal dans les messages ou commentaires du canal officiel pour nous aider à corriger le problème.';
+
+  @override
+  String get diagClearBtn => 'Effacer les journaux';
+
+  @override
+  String get diagClearedSnack => 'Journaux de diagnostic effacés';
+
+  @override
+  String get diagEmptyPreview =>
+      'Aucun journal d\'erreur enregistré pour le moment.';
+
+  @override
+  String get diagPreviewHeader => 'Aperçu des journaux récents';
 }

@@ -5966,4 +5966,65 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get supportClosingNote =>
       'الرباط استعمال کرنے کا شکریہ — ہر تعاون مکمل طور پر اختیاری ہے اور کسی بھی فیچر کو مقفل یا غیر مقفل نہیں کرتا۔';
+
+  @override
+  String get diagPromptTitle => 'الرباط کو بہتر بنانے میں مدد کریں';
+
+  @override
+  String get diagPromptBody =>
+      'کیا آپ تکنیکی خرابیوں کے لاگز اپنے آلے پر مقامی طور پر محفوظ کرنا چاہتے ہیں؟ یہ مکمل طور پر اختیاری ہے اور اس میں کوئی ٹریکنگ یا خودکار اپ لوڈ نہیں ہے۔';
+
+  @override
+  String get diagPromptIncluded =>
+      'صرف محفوظ کیا جاتا ہے: خرابی کی قسم، وقت، ایپ ورژن اور آپریٹنگ سسٹم۔';
+
+  @override
+  String get diagPromptExcluded =>
+      'کبھی محفوظ نہیں ہوتا: آپ کی سرگرمیاں، تأملات، مقام، یا کوئی ذاتی ڈیٹا۔';
+
+  @override
+  String get diagPromptEnable => 'فعال کریں (اختیاری)';
+
+  @override
+  String get diagPromptSkip => 'ابھی نہیں';
+
+  @override
+  String get diagSettingsTitle => 'تشخیصی لاگز';
+
+  @override
+  String get diagSettingsSub => 'اختیاری · مکمل مقامی اور بغیر ٹریکنگ کے';
+
+  @override
+  String get diagToggleTitle => 'خرابی کے لاگز مقامی طور پر محفوظ کریں';
+
+  @override
+  String get diagToggleSub =>
+      'صرف آپ کے آلے پر محفوظ رہتے ہیں تاکہ مسئلہ بتاتے وقت آپ خود شیئر کر سکیں';
+
+  @override
+  String diagEntriesCount(int count) {
+    return 'محفوظ شدہ لاگز کی تعداد: $count';
+  }
+
+  @override
+  String get diagShareBtn => 'لاگ فائل شیئر کریں (.txt)';
+
+  @override
+  String get diagTelegramBtn => 'الرباط کمیونٹی کے ذریعے بھیجیں (ٹیلی گرام)';
+
+  @override
+  String get diagTelegramHint =>
+      'مسئلہ حل کرنے میں مدد کے لیے آپ لاگ فائل آفیشل چینل کے پیغامات یا تبصروں میں منسلک کر سکتے ہیں۔';
+
+  @override
+  String get diagClearBtn => 'لاگز صاف کریں';
+
+  @override
+  String get diagClearedSnack => 'تشخیصی لاگز صاف کر دیے گئے';
+
+  @override
+  String get diagEmptyPreview => 'فی الحال کوئی خرابی کا لاگ محفوظ نہیں ہے۔';
+
+  @override
+  String get diagPreviewHeader => 'حالیہ لاگز کا پیش نظارہ';
 }
