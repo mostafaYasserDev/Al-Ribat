@@ -116,7 +116,6 @@ class AppSettings {
     this.quietHoursEnabled = false,
     this.quietStartHour = 23,
     this.quietEndHour = 5,
-    this.diagnosticLoggingEnabled = false,
   });
 
   final AppThemeMode themeMode;
@@ -181,7 +180,6 @@ class AppSettings {
   final bool quietHoursEnabled;
   final int quietStartHour;
   final int quietEndHour;
-  final bool diagnosticLoggingEnabled;
 
   /// Returns whether tasks belonging to [projectName] should be visible on Home.
   /// General tasks (`null` or blank projectName) are always visible.
@@ -251,7 +249,6 @@ class AppSettings {
     bool? quietHoursEnabled,
     int? quietStartHour,
     int? quietEndHour,
-    bool? diagnosticLoggingEnabled,
   }) {
     return AppSettings(
       themeMode: themeMode ?? this.themeMode,
@@ -333,8 +330,6 @@ class AppSettings {
       quietHoursEnabled: quietHoursEnabled ?? this.quietHoursEnabled,
       quietStartHour: quietStartHour ?? this.quietStartHour,
       quietEndHour: quietEndHour ?? this.quietEndHour,
-      diagnosticLoggingEnabled:
-          diagnosticLoggingEnabled ?? this.diagnosticLoggingEnabled,
     );
   }
 
@@ -391,6 +386,5 @@ class AppSettings {
     quietHoursEnabled: false,
     quietStartHour: 23,
     quietEndHour: 5,
-    diagnosticLoggingEnabled: false,
   );
 }

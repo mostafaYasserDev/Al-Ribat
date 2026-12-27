@@ -76,7 +76,6 @@ class AppSettingsModel extends AppSettings {
     super.quietHoursEnabled = false,
     super.quietStartHour = 23,
     super.quietEndHour = 5,
-    super.diagnosticLoggingEnabled = false,
   });
 
   factory AppSettingsModel.fromEntity(AppSettings settings) {
@@ -133,7 +132,6 @@ class AppSettingsModel extends AppSettings {
       quietHoursEnabled: settings.quietHoursEnabled,
       quietStartHour: settings.quietStartHour,
       quietEndHour: settings.quietEndHour,
-      diagnosticLoggingEnabled: settings.diagnosticLoggingEnabled,
     );
   }
 
@@ -282,8 +280,6 @@ class AppSettingsModel extends AppSettings {
           json['quietHoursEnabled'] as bool? ?? defaults.quietHoursEnabled,
       quietStartHour: json['quietStartHour'] as int? ?? defaults.quietStartHour,
       quietEndHour: json['quietEndHour'] as int? ?? defaults.quietEndHour,
-      diagnosticLoggingEnabled: json['diagnosticLoggingEnabled'] as bool? ??
-          defaults.diagnosticLoggingEnabled,
     );
   }
 
@@ -341,7 +337,6 @@ class AppSettingsModel extends AppSettings {
       'quietHoursEnabled': quietHoursEnabled,
       'quietStartHour': quietStartHour,
       'quietEndHour': quietEndHour,
-      'diagnosticLoggingEnabled': diagnosticLoggingEnabled,
     });
   }
 }

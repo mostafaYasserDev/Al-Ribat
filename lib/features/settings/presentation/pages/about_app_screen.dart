@@ -13,7 +13,6 @@ import 'package:al_ribat/features/onboarding/presentation/onboarding_screen.dart
 import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../../../core/ui_feedback.dart';
 import '../widgets/settings_ui_components.dart';
-import 'diagnostics_settings_page.dart';
 import 'support_app_screen.dart';
 
 class AboutAppScreen extends ConsumerWidget {
@@ -219,36 +218,6 @@ class AboutAppScreen extends ConsumerWidget {
                           SupportLinks.feedbackUrl,
                           l10n.aboutFeedbackOpenErr,
                         ),
-                      ),
-                      SettingsNavTile(
-                        icon: Icons.bug_report_outlined,
-                        iconColor: const Color(0xFF007AFF),
-                        title: l10n.diagSettingsTitle,
-                        subtitle: l10n.diagSettingsSub,
-                        trailingWidget: SettingsStatusPill(
-                          label: (ref
-                                      .watch(settingsProvider)
-                                      .valueOrNull
-                                      ?.diagnosticLoggingEnabled ??
-                                  false)
-                              ? l10n.statusActive
-                              : l10n.statusInactive,
-                          color: (ref
-                                      .watch(settingsProvider)
-                                      .valueOrNull
-                                      ?.diagnosticLoggingEnabled ??
-                                  false)
-                              ? const Color(0xFF34C759)
-                              : theme.colorScheme.onSurface
-                                  .withValues(alpha: 0.45),
-                        ),
-                        onTap: () {
-                          Navigator.of(context).push(
-                            CupertinoPageRoute<void>(
-                              builder: (_) => const DiagnosticsSettingsPage(),
-                            ),
-                          );
-                        },
                       ),
                       SettingsNavTile(
                         icon: Icons.privacy_tip_outlined,
