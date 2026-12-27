@@ -171,6 +171,20 @@ def collect_assets(locales: List[str]) -> Tuple[Dict[str, dict], List[str]]:
             if err:
                 errors.append(err)
 
+        tablet7_dir = STORE_DIR / f"screenshots-tablet7-{lang}"
+        tablet7_shots = sorted(tablet7_dir.glob("tablet7-*.png")) if tablet7_dir.is_dir() else []
+        for shot in tablet7_shots:
+            err = validate_image(shot, (1200, 1920))
+            if err:
+                errors.append(err)
+
+        tablet10_dir = STORE_DIR / f"screenshots-tablet10-{lang}"
+        tablet10_shots = sorted(tablet10_dir.glob("tablet10-*.png")) if tablet10_dir.is_dir() else []
+        for shot in tablet10_shots:
+            err = validate_image(shot, (1920, 1200))
+            if err:
+                errors.append(err)
+
         feature_path = STORE_DIR / f"graphics-{lang}" / "feature-graphic-1024x500.png"
         feat_err = validate_image(feature_path, (1024, 500))
         if feat_err:
@@ -181,6 +195,8 @@ def collect_assets(locales: List[str]) -> Tuple[Dict[str, dict], List[str]]:
             "md_path": md_path,
             "listing": listing,
             "screenshots": screenshots,
+            "tablet7_screenshots": tablet7_shots,
+            "tablet10_screenshots": tablet10_shots,
             "feature_graphic": feature_path,
             "icon": icon_path,
         }
@@ -198,7 +214,9 @@ def print_summary(bundle: Dict[str, dict]) -> None:
             f"\n  Title ({len(lst['title'])}/30): {lst['title']}"
             f"\n  Short ({len(lst['short_description'])}/80): {lst['short_description']}"
             f"\n  Full  ({len(lst['full_description'])}/4000 chars)"
-            f"\n  Screenshots: {len(data['screenshots'])} files"
+            f"\n  Screenshots: {len(data['screenshots'])} phone, "
+            f"{len(data['tablet7_screenshots'])} tablet7, "
+            f"{len(data['tablet10_screenshots'])} tablet10"
             f"\n  Feature Graphic: {data['feature_graphic'].relative_to(ROOT)}"
         )
 
@@ -214,6 +232,10 @@ def upload_to_play_store(
     skip_images: bool,
     skip_icon: bool,
     icon_locale: str,
+    aab_path: Path | None = None,
+    track: str = "production",
+    release_name: str | None = None,
+    release_notes: List[Dict[str, str]] | None = None,
 ) -> int:
     try:
         from google.oauth2 import service_account
@@ -290,6 +312,32 @@ def upload_to_play_store(
                         media_body=media,
                     ).execute()
 
+                for image_type, key in [
+                    ("sevenInchScreenshots", "tablet7_screenshots"),
+                    ("tenInchScreenshots", "tablet10_screenshots"),
+                ]:
+                    t_shots = data.get(key) or []
+                    if t_shots:
+                        print(
+                            f"  -> Replacing {len(t_shots)} {image_type} "
+                            f"[{play_locale}] ..."
+                        )
+                        service.edits().images().deleteall(
+                            packageName=package_name,
+                            editId=edit_id,
+                            language=play_locale,
+                            imageType=image_type,
+                        ).execute()
+                        for shot in t_shots:
+                            media = MediaFileUpload(str(shot), mimetype="image/png", resumable=False)
+                            service.edits().images().upload(
+                                packageName=package_name,
+                                editId=edit_id,
+                                language=play_locale,
+                                imageType=image_type,
+                                media_body=media,
+                            ).execute()
+
                 # Replace feature graphic
                 print(f"  -> Replacing featureGraphic [{play_locale}] ...")
                 service.edits().images().deleteall(
@@ -329,6 +377,49 @@ def upload_to_play_store(
                     imageType="icon",
                     media_body=icon_media,
                 ).execute()
+
+        if aab_path is not None:
+            if not aab_path.is_file():
+                raise FileNotFoundError(f"AAB not found: {aab_path}")
+            print(
+                f"  -> Uploading App Bundle {aab_path.name} "
+                f"({aab_path.stat().st_size / (1024 * 1024):.1f} MB) ..."
+            )
+            bundle_media = MediaFileUpload(
+                str(aab_path),
+                mimetype="application/octet-stream",
+                resumable=True,
+                chunksize=4 * 1024 * 1024,
+            )
+            uploaded_bundle = (
+                service.edits()
+                .bundles()
+                .upload(
+                    packageName=package_name,
+                    editId=edit_id,
+                    media_body=bundle_media,
+                )
+                .execute()
+            )
+            version_code = str(uploaded_bundle["versionCode"])
+            print(f"     Uploaded versionCode={version_code}")
+
+            release_body: Dict[str, object] = {
+                "versionCodes": [version_code],
+                "status": "completed",
+            }
+            if release_name:
+                release_body["name"] = release_name
+            if release_notes:
+                release_body["releaseNotes"] = release_notes
+
+            print(f"  -> Updating track '{track}' with versionCode={version_code} ...")
+            service.edits().tracks().update(
+                packageName=package_name,
+                editId=edit_id,
+                track=track,
+                body={"track": track, "releases": [release_body]},
+            ).execute()
 
         print("\nValidating edit ...")
         service.edits().validate(packageName=package_name, editId=edit_id).execute()
@@ -405,6 +496,32 @@ def main() -> int:
         help="Skip phone screenshots and feature graphics.",
     )
     parser.add_argument("--skip-icon", action="store_true", help="Skip 512x512 app icon.")
+    parser.add_argument(
+        "--aab",
+        type=Path,
+        default=None,
+        help="Optional path to signed .aab bundle to upload and release on --track.",
+    )
+    parser.add_argument(
+        "--track",
+        default="production",
+        help="Release track for --aab (default: production).",
+    )
+    parser.add_argument(
+        "--release-name",
+        default=None,
+        help="Optional release name (e.g. '2.3.1 (6)').",
+    )
+    parser.add_argument(
+        "--release-notes-ar",
+        default=None,
+        help="Optional Arabic release notes text (<=500 chars).",
+    )
+    parser.add_argument(
+        "--release-notes-en",
+        default=None,
+        help="Optional English (en-US) release notes text (<=500 chars).",
+    )
 
     args = parser.parse_args()
     locales = [x.strip() for x in args.locales.split(",") if x.strip()]
@@ -423,6 +540,12 @@ def main() -> int:
     if args.dry_run:
         return 0
 
+    release_notes: List[Dict[str, str]] = []
+    if args.release_notes_ar:
+        release_notes.append({"language": "ar", "text": args.release_notes_ar})
+    if args.release_notes_en:
+        release_notes.append({"language": "en-US", "text": args.release_notes_en})
+
     return upload_to_play_store(
         bundle,
         args.package,
@@ -433,6 +556,10 @@ def main() -> int:
         skip_images=args.skip_images,
         skip_icon=args.skip_icon,
         icon_locale=args.icon_locale,
+        aab_path=args.aab,
+        track=args.track,
+        release_name=args.release_name,
+        release_notes=release_notes or None,
     )
 
 

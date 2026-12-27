@@ -182,19 +182,19 @@ final _locales = <_SampleLocaleData>[
       _SampleReflection(
         title: 'بركة البداية مع الفجر',
         text: 'حين بدأت يومي بهدوء بعد صلاة الفجر، أنجزت أهم مهامي قبل الظهر بلا توتر ولا تشتّت.',
-        moods: ['peaceful', 'grateful'],
+        moods: ['مطمئن', 'ممتن'],
         phase: 'fajr',
       ),
       _SampleReflection(
         title: 'التركيز بين الصلوات',
         text: 'تقسيم اليوم إلى فواصل واضحة بين الأذان والآخر جعلني أحفظ وقتي وأشعر بطمأنينة أكبر.',
-        moods: ['focused'],
+        moods: ['هادئ'],
         phase: 'dhuhr',
       ),
       _SampleReflection(
         title: 'لحظة امتنان مسائية',
         text: 'الحمد لله على التوفيق اليوم. خطوات صغيرة ثابتة خير من انقطاع طويل.',
-        moods: ['grateful'],
+        moods: ['ممتن'],
         phase: 'maghrib',
       ),
     ],
@@ -274,19 +274,19 @@ final _locales = <_SampleLocaleData>[
       _SampleReflection(
         title: 'Blessing of an early Fajr start',
         text: 'Starting calmly right after Fajr helped me finish my top priorities before Dhuhr with peace of mind.',
-        moods: ['peaceful', 'grateful'],
+        moods: ['مطمئن', 'ممتن'],
         phase: 'fajr',
       ),
       _SampleReflection(
         title: 'Focus between prayers',
         text: 'Natural windows from one Adhan to the next keep distractions away and protect my attention.',
-        moods: ['focused'],
+        moods: ['هادئ'],
         phase: 'dhuhr',
       ),
       _SampleReflection(
         title: 'Evening gratitude',
         text: 'Small consistent steps every day bring lasting barakah and calm progress.',
-        moods: ['grateful'],
+        moods: ['ممتن'],
         phase: 'maghrib',
       ),
     ],
@@ -366,19 +366,19 @@ final _locales = <_SampleLocaleData>[
       _SampleReflection(
         title: 'Keberkahan memulai dari Subuh',
         text: 'Memulai hari dengan tenang setelah Subuh membuat tugas terpenting selesai sebelum Dzuhur.',
-        moods: ['peaceful', 'grateful'],
+        moods: ['مطمئن', 'ممتن'],
         phase: 'fajr',
       ),
       _SampleReflection(
         title: 'Fokus di antara waktu sholat',
         text: 'Membagi hari mengikuti jeda adzan menjaga pikiran tetap tenang dan terarah.',
-        moods: ['focused'],
+        moods: ['هادئ'],
         phase: 'dhuhr',
       ),
       _SampleReflection(
         title: 'Syukur di waktu senja',
         text: 'Langkah kecil yang istiqomah jauh lebih baik daripada terburu-buru lalu berhenti.',
-        moods: ['grateful'],
+        moods: ['ممتن'],
         phase: 'maghrib',
       ),
     ],
@@ -458,19 +458,19 @@ final _locales = <_SampleLocaleData>[
       _SampleReflection(
         title: 'Sabah namazı bereketi',
         text: 'Güne sabah namazından sonra huzurla başlayınca en önemli işlerimi öğleden önce bitirdim.',
-        moods: ['peaceful', 'grateful'],
+        moods: ['مطمئن', 'ممتن'],
         phase: 'fajr',
       ),
       _SampleReflection(
         title: 'Namaz vakitleri arasında odak',
         text: 'Günü ezanlar arasındaki doğal aralıklara bölmek dikkat dağınıklığını azalttı.',
-        moods: ['focused'],
+        moods: ['هادئ'],
         phase: 'dhuhr',
       ),
       _SampleReflection(
         title: 'Akşam şükrü',
         text: 'Her gün atılan küçük ama istikrarlı adımlar gerçek bereketi getiriyor.',
-        moods: ['grateful'],
+        moods: ['ممتن'],
         phase: 'maghrib',
       ),
     ],
@@ -550,19 +550,19 @@ final _locales = <_SampleLocaleData>[
       _SampleReflection(
         title: 'La sérénité dès le Fajr',
         text: 'Commencer calmement après le Fajr m’a permis de terminer l’essentiel avant le Dhuhr.',
-        moods: ['peaceful', 'grateful'],
+        moods: ['مطمئن', 'ممتن'],
         phase: 'fajr',
       ),
       _SampleReflection(
         title: 'Concentration entre prières',
         text: 'Découper la journée d’un Adhan à l’autre protège mon attention avec douceur.',
-        moods: ['focused'],
+        moods: ['هادئ'],
         phase: 'dhuhr',
       ),
       _SampleReflection(
         title: 'Gratitude du soir',
         text: 'De petits pas réguliers valent bien plus qu’un effort intense mais éphémère.',
-        moods: ['grateful'],
+        moods: ['ممتن'],
         phase: 'maghrib',
       ),
     ],
@@ -642,19 +642,19 @@ final _locales = <_SampleLocaleData>[
       _SampleReflection(
         title: 'فجر سے دن کی برکت',
         text: 'فجر کے بعد پرسکون آغاز کی بدولت ظہر سے پہلے ہی اہم ترین کام مکمل ہو گئے۔',
-        moods: ['peaceful', 'grateful'],
+        moods: ['مطمئن', 'ممتن'],
         phase: 'fajr',
       ),
       _SampleReflection(
         title: 'نمازوں کے درمیان یکسوئی',
         text: 'دن کو اذان سے اذان تک تقسیم کرنے سے ذہنی سکون اور توجہ میں اضافہ ہوا۔',
-        moods: ['focused'],
+        moods: ['هادئ'],
         phase: 'dhuhr',
       ),
       _SampleReflection(
         title: 'شام کا شکر',
         text: 'مسلسل چھوٹے قدم بڑی کامیابی اور برکت کا سبب بنتے ہیں۔',
-        moods: ['grateful'],
+        moods: ['ممتن'],
         phase: 'maghrib',
       ),
     ],
@@ -825,10 +825,20 @@ Future<void> _seedHive(_SampleLocaleData data) async {
     }
   }
 
-  // Seed reflections
+  // Seed reflections with localized prayer names & canonical Arabic mood keys
+  final l10n = await AppLocalizations.delegate.load(Locale(data.code));
+  String localizePhase(String? phase) => switch (phase) {
+        'fajr' => l10n.prayerFajr,
+        'dhuhr' => l10n.prayerDhuhr,
+        'asr' => l10n.prayerAsr,
+        'maghrib' => l10n.prayerMaghrib,
+        'isha' => l10n.prayerIsha,
+        _ => phase ?? '',
+      };
   for (int i = 0; i < data.reflections.length; i++) {
     final r = data.reflections[i];
     final id = 'ref_${data.code}_$i';
+    final localizedPhase = r.phase == null ? null : localizePhase(r.phase);
     final entry = ReflectionEntry(
       id: id,
       title: r.title,
@@ -836,7 +846,7 @@ Future<void> _seedHive(_SampleLocaleData data) async {
       createdAt: now.subtract(Duration(days: i, hours: i * 3 + 1)),
       isPinned: i == 0,
       moods: r.moods,
-      prayerPhaseName: r.phase,
+      prayerPhaseName: localizedPhase,
     );
     await refs.put(id, ReflectionEntryModel.fromEntity(entry).toJson());
   }
@@ -900,16 +910,48 @@ void main() {
     }
   });
 
-  for (final data in _locales) {
-    testWidgets('capture 6 store screenshots for ${data.code}', (tester) async {
-      tester.view.physicalSize = const Size(390 * 3, 844 * 3);
-      tester.view.devicePixelRatio = 3.0;
+  const tabletVariant = String.fromEnvironment('TABLET_VARIANT', defaultValue: 'phone');
+  const onlyLocale = String.fromEnvironment('ONLY_LOCALE', defaultValue: '');
+
+  final targetLocales = onlyLocale.isEmpty
+      ? _locales
+      : _locales.where((l) => l.code == onlyLocale).toList();
+
+  for (final data in targetLocales) {
+    testWidgets('capture 6 $tabletVariant screenshots for ${data.code}', (tester) async {
+      final Size logicalSize;
+      final double dpr;
+      final String outDir;
+      final String prefix;
+      switch (tabletVariant) {
+        case 'tablet7':
+          logicalSize = const Size(600, 960);
+          dpr = 2.0;
+          outDir = 'google play/store-listing/raw/tablet7-${data.code}';
+          prefix = 'tablet7';
+          break;
+        case 'tablet10':
+          logicalSize = const Size(1280, 800);
+          dpr = 1.5;
+          outDir = 'google play/store-listing/raw/tablet10-${data.code}';
+          prefix = 'tablet10';
+          break;
+        default:
+          logicalSize = const Size(390, 844);
+          dpr = 3.0;
+          outDir = 'google play/store-listing/raw/${data.code}';
+          prefix = 'phone';
+          break;
+      }
+
+      tester.view.physicalSize =
+          Size(logicalSize.width * dpr, logicalSize.height * dpr);
+      tester.view.devicePixelRatio = dpr;
       addTearDown(tester.view.reset);
 
       await tester.runAsync(() => _seedHive(data));
       final l10n = await AppLocalizations.delegate.load(Locale(data.code));
       final boundaryKey = GlobalKey();
-      final outDir = 'google play/store-listing/raw/${data.code}';
 
       await tester.pumpWidget(
         RepaintBoundary(
@@ -951,29 +993,29 @@ void main() {
       await tester.pump(const Duration(milliseconds: 600));
 
       // 01: Home (Today & Prayers)
-      await _capture(tester, boundaryKey, '$outDir/phone-01.png');
+      await _capture(tester, boundaryKey, '$outDir/$prefix-01.png');
 
       // 02: Projects
-      await tester.tap(find.text(l10n.navProjects));
-      await _capture(tester, boundaryKey, '$outDir/phone-02.png');
+      await tester.tap(find.text(l10n.navProjects).last);
+      await _capture(tester, boundaryKey, '$outDir/$prefix-02.png');
 
       // 03: Focus
-      await tester.tap(find.text(l10n.navFocus));
-      await _capture(tester, boundaryKey, '$outDir/phone-03.png');
+      await tester.tap(find.text(l10n.navFocus).last);
+      await _capture(tester, boundaryKey, '$outDir/$prefix-03.png');
 
       // 04: Reflections
-      await tester.tap(find.text(l10n.navReflections));
-      await _capture(tester, boundaryKey, '$outDir/phone-04.png');
+      await tester.tap(find.text(l10n.navReflections).last);
+      await _capture(tester, boundaryKey, '$outDir/$prefix-04.png');
 
       // 06: Settings
-      await tester.tap(find.text(l10n.navSettings));
-      await _capture(tester, boundaryKey, '$outDir/phone-06.png');
+      await tester.tap(find.text(l10n.navSettings).last);
+      await _capture(tester, boundaryKey, '$outDir/$prefix-06.png');
 
       // 05: Stats (opened from Home app bar)
-      await tester.tap(find.text(l10n.navToday));
+      await tester.tap(find.text(l10n.navToday).last);
       await tester.pump(const Duration(milliseconds: 350));
       await tester.tap(find.byIcon(Icons.insights_rounded));
-      await _capture(tester, boundaryKey, '$outDir/phone-05.png', settleMs: 750);
+      await _capture(tester, boundaryKey, '$outDir/$prefix-05.png', settleMs: 750);
 
       expect(tester.takeException(), isNull);
     });

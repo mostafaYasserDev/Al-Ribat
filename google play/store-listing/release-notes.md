@@ -1,5 +1,21 @@
 # ملاحظات الإصدار — Release notes
 
+## v2.3.1 (versionCode 6) — Android
+
+### العربية (أقل من 500 حرف)
+- إصلاح تعليق إضافة الأنشطة وتحديث الإشعارات على أندرويد (حل مشكلة Deadlock وتسريع الحفظ والإنجاز فورياً).
+- تضمين سجل تأكيد الصلوات اليومي في النسخ الاحتياطي والاستعادة دون فقدان أي بيانات.
+- إصلاح دقة الإحصائيات والملخصات اليومية وودجت الشاشة الرئيسية والحفاظ على ويدجت التركيز الحي.
+- واجهة متجاوبة جديدة ومريحة للتابلت (7" و 10") بتخطيط عمودين مستقلين وشريط سفلي عائم.
+- إصلاح تداخل العناصر على الشاشات الصغيرة والتمرير في الإعدادات وبقية التبويبات.
+
+### English (under 500 chars)
+- Fixed activity creation hanging on Android (NotificationService deadlock & decoupled UI saves).
+- Included daily prayer check-in history in backup & restore.
+- Improved weekly stats, daily summaries, and home-screen widgets (keeps live Focus Orb active).
+- New responsive tablet layout (7" & 10") with split-pane Home and floating dock.
+- Fixed compact-screen date pill overflow and bottom scrolling clearance across Settings and tabs.
+
 ## v2.3.0 (versionCode 5) — Android
 
 ### العربية (أقل من 500 حرف)

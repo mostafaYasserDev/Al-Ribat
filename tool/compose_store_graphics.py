@@ -504,57 +504,178 @@ h1 {{
 </html>"""
 
 
+def build_tablet_html(lang: str, idx: int, raw_png: Path, variant: str) -> str:
+    meta = COPY[lang]
+    theme = THEMES[idx]
+    badge, title, sub = meta["screens"][idx]
+    is_rtl = meta["dir"] == "rtl"
+    fam, feats, lh_h1, lh_sub = _font_rules(lang)
+    is_landscape = variant == "tablet10"
+    w, h = (1920, 1200) if is_landscape else (1200, 1920)
+    frame_w = 1520 if is_landscape else 930
+    title_size = ("56px" if is_rtl else "50px") if is_landscape else ("66px" if is_rtl else "58px")
+    sub_size = "24px" if is_landscape else "28px"
+
+    return f"""<!DOCTYPE html>
+<html lang="{lang}" dir="{meta['dir']}">
+<head>
+<meta charset="utf-8" />
+<style>
+{FONT_CSS}
+* {{ box-sizing: border-box; margin: 0; padding: 0; }}
+html, body {{
+  width: {w}px;
+  height: {h}px;
+  overflow: hidden;
+  font-family: {fam};
+  font-feature-settings: {feats};
+  background: radial-gradient(1200px 800px at 50% 0%, {theme['c1']} 0%, {theme['c2']} 58%, #FFFFFF 100%);
+  color: #111D18;
+}}
+.canvas {{
+  width: {w}px;
+  height: {h}px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: {"50px" if is_landscape else "84px"};
+}}
+.badge {{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: {theme['pill_bg']};
+  color: {theme['accent']};
+  font-size: {"20px" if is_landscape else "23px"};
+  font-weight: 800;
+  margin-bottom: 14px;
+}}
+.dot {{
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: {theme['accent']};
+}}
+h1 {{
+  font-size: {title_size};
+  font-weight: 900;
+  font-feature-settings: {feats};
+  line-height: {lh_h1};
+  text-align: center;
+  margin-bottom: 8px;
+  padding: 0 60px;
+}}
+.sub {{
+  font-size: {sub_size};
+  font-weight: 500;
+  line-height: {lh_sub};
+  color: rgba(17, 29, 24, 0.66);
+  text-align: center;
+  margin-bottom: {"28px" if is_landscape else "44px"};
+  padding: 0 64px;
+}}
+.tablet-frame {{
+  width: {frame_w}px;
+  padding: {"14px" if is_landscape else "16px"};
+  border-radius: {"36px" if is_landscape else "42px"};
+  background: linear-gradient(160deg, #1E2C27 0%, #0E1613 100%);
+  box-shadow: 0 36px 80px rgba(15, 29, 24, 0.24), 0 8px 20px rgba(15, 29, 24, 0.12), inset 0 0 0 1px rgba(255,255,255,0.16);
+}}
+.tablet-frame img {{
+  width: 100%;
+  display: block;
+  border-radius: {"24px" if is_landscape else "28px"};
+}}
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="badge"><span class="dot"></span>{badge}</div>
+    <h1>{title}</h1>
+    <p class="sub">{sub}</p>
+    <div class="tablet-frame">
+      <img src="file://{raw_png}" alt="" />
+    </div>
+  </div>
+</body>
+</html>"""
+
+
 def main() -> None:
     if not RAW_DIR.exists():
         raise SystemExit(f"ERROR: Raw screenshots not found at {RAW_DIR}. Run flutter test tool/store_screenshots_test.dart first.")
 
+    only_tablet = os.environ.get("ONLY_TABLET", "").strip()
+
     with tempfile.TemporaryDirectory(prefix="ribat_store_") as td:
         tmp = Path(td)
         for lang in COPY:
-            lang_raw = RAW_DIR / lang
-            if not lang_raw.exists():
-                print(f"SKIP {lang} (missing {lang_raw})")
-                continue
+            if not only_tablet:
+                lang_raw = RAW_DIR / lang
+                if not lang_raw.exists():
+                    print(f"SKIP {lang} (missing {lang_raw})")
+                    continue
 
-            out_shots = LISTING_DIR / f"screenshots-{lang}"
-            out_gfx = LISTING_DIR / f"graphics-{lang}"
-            site_lang = SITE_SHOTS_DIR / lang
-            out_shots.mkdir(parents=True, exist_ok=True)
-            out_gfx.mkdir(parents=True, exist_ok=True)
-            site_lang.mkdir(parents=True, exist_ok=True)
+                out_shots = LISTING_DIR / f"screenshots-{lang}"
+                out_gfx = LISTING_DIR / f"graphics-{lang}"
+                site_lang = SITE_SHOTS_DIR / lang
+                out_shots.mkdir(parents=True, exist_ok=True)
+                out_gfx.mkdir(parents=True, exist_ok=True)
+                site_lang.mkdir(parents=True, exist_ok=True)
 
-            print(f"Composing locale: {lang}...")
-            for i in range(6):
-                num = f"{i + 1:02d}"
-                raw_png = lang_raw / f"phone-{num}.png"
-                if not raw_png.exists():
-                    raise SystemExit(f"Missing {raw_png}")
-
-                # 1. Website screenshot (390x844 crisp PNG)
-                im = Image.open(raw_png).convert("RGB").resize((390, 844), Image.Resampling.LANCZOS)
-                im.save(site_lang / f"phone-{num}.png", format="PNG", optimize=True)
-
-                # 2. Google Play 1080x1920 store screenshot
-                html = build_phone_html(lang, i, raw_png)
-                render_html_to_png(html, out_shots / f"phone-{num}.png", 1080, 1920, tmp)
-
-            # 3. Google Play 1024x500 Feature Graphic
-            fg_html = build_feature_html(lang, lang_raw / "phone-01.png", lang_raw / "phone-03.png")
-            render_html_to_png(fg_html, out_gfx / "feature-graphic-1024x500.png", 1024, 500, tmp)
-
-            # Keep legacy Arabic paths in sync for backwards compatibility
-            if lang == "ar":
-                legacy_shots = LISTING_DIR / "screenshots"
-                legacy_gfx = LISTING_DIR / "graphics"
-                legacy_shots.mkdir(parents=True, exist_ok=True)
+                print(f"Composing locale: {lang}...")
                 for i in range(6):
                     num = f"{i + 1:02d}"
-                    shutil.copy2(out_shots / f"phone-{num}.png", legacy_shots / f"phone-{num}.png")
-                    shutil.copy2(site_lang / f"phone-{num}.png", ROOT / "site" / "assets" / f"phone-{num}.png")
-                shutil.copy2(out_gfx / "feature-graphic-1024x500.png", legacy_gfx / "feature-graphic-1024x500.png")
-                shutil.copy2(out_gfx / "feature-graphic-1024x500.png", ROOT / "site" / "assets" / "og-ar.png")
+                    raw_png = lang_raw / f"phone-{num}.png"
+                    if not raw_png.exists():
+                        raise SystemExit(f"Missing {raw_png}")
 
-            print(f"  OK {lang}: 6 store shots + feature graphic + 6 website shots")
+                    # 1. Website screenshot (390x844 crisp PNG)
+                    im = Image.open(raw_png).convert("RGB").resize((390, 844), Image.Resampling.LANCZOS)
+                    im.save(site_lang / f"phone-{num}.png", format="PNG", optimize=True)
+
+                    # 2. Google Play 1080x1920 store screenshot
+                    html = build_phone_html(lang, i, raw_png)
+                    render_html_to_png(html, out_shots / f"phone-{num}.png", 1080, 1920, tmp)
+
+                # 3. Google Play 1024x500 Feature Graphic
+                fg_html = build_feature_html(lang, lang_raw / "phone-01.png", lang_raw / "phone-03.png")
+                render_html_to_png(fg_html, out_gfx / "feature-graphic-1024x500.png", 1024, 500, tmp)
+
+                # Keep legacy Arabic paths in sync for backwards compatibility
+                if lang == "ar":
+                    legacy_shots = LISTING_DIR / "screenshots"
+                    legacy_gfx = LISTING_DIR / "graphics"
+                    legacy_shots.mkdir(parents=True, exist_ok=True)
+                    for i in range(6):
+                        num = f"{i + 1:02d}"
+                        shutil.copy2(out_shots / f"phone-{num}.png", legacy_shots / f"phone-{num}.png")
+                        shutil.copy2(site_lang / f"phone-{num}.png", ROOT / "site" / "assets" / f"phone-{num}.png")
+                    shutil.copy2(out_gfx / "feature-graphic-1024x500.png", legacy_gfx / "feature-graphic-1024x500.png")
+                    shutil.copy2(out_gfx / "feature-graphic-1024x500.png", ROOT / "site" / "assets" / "og-ar.png")
+
+                print(f"  OK {lang}: 6 store shots + feature graphic + 6 website shots")
+
+            # Tablet variants (composed whenever raw/tablet7-<lang> or raw/tablet10-<lang> exist)
+            for variant, size in [("tablet7", (1200, 1920)), ("tablet10", (1920, 1200))]:
+                if only_tablet and only_tablet != variant:
+                    continue
+                t_raw = RAW_DIR / f"{variant}-{lang}"
+                if not t_raw.exists():
+                    continue
+                out_t = LISTING_DIR / f"screenshots-{variant}-{lang}"
+                out_t.mkdir(parents=True, exist_ok=True)
+                print(f"Composing {variant} for locale: {lang}...")
+                for i in range(6):
+                    num = f"{i + 1:02d}"
+                    raw_png = t_raw / f"{variant}-{num}.png"
+                    if not raw_png.exists():
+                        continue
+                    html = build_tablet_html(lang, i, raw_png, variant)
+                    render_html_to_png(html, out_t / f"{variant}-{num}.png", size[0], size[1], tmp)
+                print(f"  OK {lang} {variant}: 6 tablet shots ({size[0]}x{size[1]})")
 
     print("ALL DONE!")
 
