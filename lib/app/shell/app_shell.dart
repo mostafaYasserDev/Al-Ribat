@@ -134,28 +134,48 @@ class _AppShellState extends ConsumerState<AppShell>
       onCenterAddTap: onCenterAdd,
     );
 
+    final bgColor = Theme.of(context).scaffoldBackgroundColor;
+
     return Scaffold(
+      extendBody: true,
       body: IndexedStack(
         index: _index,
         children: _screens,
       ),
-      bottomNavigationBar: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          bottomOverlay,
-          if (isTablet)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 4),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 460),
-                  child: dock,
-                ),
-              ),
-            )
-          else
-            dock,
-        ],
+      bottomNavigationBar: IgnorePointer(
+        ignoring: false,
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                bgColor.withValues(alpha: 0.0),
+                bgColor.withValues(alpha: 0.72),
+                bgColor,
+              ],
+              stops: const [0.0, 0.55, 1.0],
+            ),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              bottomOverlay,
+              if (isTablet)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 460),
+                      child: dock,
+                    ),
+                  ),
+                )
+              else
+                dock,
+            ],
+          ),
+        ),
       ),
     );
   }

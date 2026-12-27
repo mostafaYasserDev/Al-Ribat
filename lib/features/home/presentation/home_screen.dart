@@ -6,15 +6,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../../../application/providers.dart';
+import '../../../core/activity_schedule.dart';
 import '../../../core/constants/prayer_phase.dart';
+import '../../../core/ui/design_system.dart';
 import '../../../core/ui/error_view.dart';
 import '../../../core/ui/responsive_layout.dart';
 import '../../../core/ui_feedback.dart';
 import '../../../core/widgets/arabic_date_popover.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/home/domain/day_state.dart';
+import 'package:al_ribat/features/prayer/data/prayer_check_in_store.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
+import 'package:al_ribat/services/home_widget_sync_service.dart';
 import 'package:al_ribat/core/theme/app_typography.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
@@ -263,125 +267,164 @@ class HomeScreenState extends ConsumerState<HomeScreen>
     final currentPrayer =
         _currentPrayerFor(prayers, dayState.currentPrayerPhase);
     final nextPrayer = _nextPrayerFor(schedule, dayState.currentPrayerPhase);
+    final isWideTablet =
+        MediaQuery.sizeOf(context).width >= ResponsiveBreakpoints.splitHome;
+
+    final datePill = HomeDatePill(
+      selectedDate: selectedDate,
+      showHijriDate:
+          ref.watch(settingsProvider).valueOrNull?.showHijriDate ?? true,
+      numeralSystem: ref.watch(settingsProvider).valueOrNull?.numeralSystem ??
+          AppNumeralSystem.western,
+      onPreviousDay: () {
+        ref.read(selectedDateProvider.notifier).state = DateTime(
+          selectedDate.year,
+          selectedDate.month,
+          selectedDate.day - 1,
+        );
+      },
+      onNextDay: () {
+        ref.read(selectedDateProvider.notifier).state = DateTime(
+          selectedDate.year,
+          selectedDate.month,
+          selectedDate.day + 1,
+        );
+      },
+      onReturnToToday: () {
+        ref.read(selectedDateProvider.notifier).state = DateTime.now();
+      },
+      onPickDate: (anchorCtx) {
+        showArabicDatePopover(
+          anchorCtx,
+          initialDate: selectedDate,
+          onSelected: (date) {
+            ref.read(selectedDateProvider.notifier).state = date;
+          },
+        );
+      },
+    );
+
+    final actionPill = _HomeUnifiedActionPill(
+      aiLabel: AppLocalizations.of(context).homeHeaderAiLabel,
+      aiTooltip: AppLocalizations.of(context).settingsAiTitle,
+      statsLabel: AppLocalizations.of(context).statsTitle,
+      onOpenAi: (aiBtnCtx) {
+        HapticFeedback.lightImpact();
+        AiChatScreen.open(
+          context,
+          sourceContext: aiBtnCtx,
+          sourceColor: isDark
+              ? const Color(0xFF1D1B38)
+              : const Color(0xFF5856D6).withValues(alpha: 0.14),
+        );
+      },
+      onOpenStats: (statsBtnCtx) {
+        HapticFeedback.lightImpact();
+        StatsScreen.open(
+          context,
+          sourceContext: statsBtnCtx,
+          sourceColor: isDark
+              ? const Color(0xFF152036)
+              : const Color(0xFF007AFF).withValues(alpha: 0.14),
+        );
+      },
+    );
+
+    final appTitleWidget = GestureDetector(
+      onTap: () {
+        ref.read(selectedDateProvider.notifier).state = DateTime.now();
+      },
+      child: Text(
+        AppTypography.kashidaDisplay(
+          AppLocalizations.of(context).appTitle,
+          fontFamily: ref.watch(settingsProvider).valueOrNull?.fontFamily ??
+              AppFontFamily.thmanyah,
+          locale: Localizations.localeOf(context),
+        ),
+        semanticsLabel: AppLocalizations.of(context).appTitle,
+        style: theme.textTheme.titleLarge?.copyWith(
+          fontWeight: FontWeight.w800,
+        ),
+      ),
+    );
 
     return CustomScrollView(
       physics: const BouncingScrollPhysics(
         parent: AlwaysScrollableScrollPhysics(),
       ),
       slivers: [
-        SliverAppBar(
-          pinned: true,
-          stretch: true,
-          expandedHeight: 90,
-          elevation: 0,
-          scrolledUnderElevation: 0,
-          backgroundColor: theme.scaffoldBackgroundColor,
-          actions: [
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 16),
-              child: _HomeUnifiedActionPill(
-                aiLabel: AppLocalizations.of(context).homeHeaderAiLabel,
-                aiTooltip: AppLocalizations.of(context).settingsAiTitle,
-                statsLabel: AppLocalizations.of(context).statsTitle,
-                onOpenAi: (aiBtnCtx) {
-                  HapticFeedback.lightImpact();
-                  AiChatScreen.open(
-                    context,
-                    sourceContext: aiBtnCtx,
-                    sourceColor: isDark
-                        ? const Color(0xFF1D1B38)
-                        : const Color(0xFF5856D6).withValues(alpha: 0.14),
-                  );
-                },
-                onOpenStats: (statsBtnCtx) {
-                  HapticFeedback.lightImpact();
-                  StatsScreen.open(
-                    context,
-                    sourceContext: statsBtnCtx,
-                    sourceColor: isDark
-                        ? const Color(0xFF152036)
-                        : const Color(0xFF007AFF).withValues(alpha: 0.14),
-                  );
-                },
-              ),
-            ),
-          ],
-          flexibleSpace: FlexibleSpaceBar(
-            titlePadding: const EdgeInsetsDirectional.only(
-              start: 20,
-              bottom: 14,
-              end: 184,
-            ),
-            centerTitle: false,
-            title: GestureDetector(
-              onTap: () {
-                ref.read(selectedDateProvider.notifier).state = DateTime.now();
-              },
-              child: Text(
-                AppTypography.kashidaDisplay(
-                  AppLocalizations.of(context).appTitle,
-                  fontFamily:
-                      ref.watch(settingsProvider).valueOrNull?.fontFamily ??
-                          AppFontFamily.thmanyah,
-                  locale: Localizations.localeOf(context),
-                ),
-                semanticsLabel: AppLocalizations.of(context).appTitle,
-                style: theme.textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w800,
+        if (isWideTablet)
+          SliverAppBar(
+            pinned: true,
+            toolbarHeight: 72,
+            elevation: 0,
+            scrolledUnderElevation: 0,
+            backgroundColor: theme.scaffoldBackgroundColor,
+            automaticallyImplyLeading: false,
+            titleSpacing: 0,
+            title: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1040),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Row(
+                    children: [
+                      appTitleWidget,
+                      const Spacer(),
+                      datePill,
+                      const Spacer(),
+                      actionPill,
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-          bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(0.6),
-            child: Container(
-              height: 0.6,
-              color: theme.colorScheme.onSurface
-                  .withValues(alpha: isDark ? 0.08 : 0.06),
+            bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(0.6),
+              child: Container(
+                height: 0.6,
+                color: theme.colorScheme.onSurface
+                    .withValues(alpha: isDark ? 0.08 : 0.06),
+              ),
+            ),
+          )
+        else
+          SliverAppBar(
+            pinned: true,
+            stretch: true,
+            expandedHeight: 90,
+            elevation: 0,
+            scrolledUnderElevation: 0,
+            backgroundColor: theme.scaffoldBackgroundColor,
+            actions: [
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: 16),
+                child: actionPill,
+              ),
+            ],
+            flexibleSpace: FlexibleSpaceBar(
+              titlePadding: const EdgeInsetsDirectional.only(
+                start: 20,
+                bottom: 14,
+                end: 184,
+              ),
+              centerTitle: false,
+              title: appTitleWidget,
+            ),
+            bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(0.6),
+              child: Container(
+                height: 0.6,
+                color: theme.colorScheme.onSurface
+                    .withValues(alpha: isDark ? 0.08 : 0.06),
+              ),
             ),
           ),
-        ),
         SliverToBoxAdapter(
           child: LayoutBuilder(
             builder: (context, constraints) {
               final isSplit =
                   constraints.maxWidth >= ResponsiveBreakpoints.splitHome;
-              final datePill = HomeDatePill(
-                selectedDate: selectedDate,
-                showHijriDate:
-                    ref.watch(settingsProvider).valueOrNull?.showHijriDate ??
-                        true,
-                numeralSystem:
-                    ref.watch(settingsProvider).valueOrNull?.numeralSystem ??
-                        AppNumeralSystem.western,
-                onPreviousDay: () {
-                  ref.read(selectedDateProvider.notifier).state = DateTime(
-                    selectedDate.year,
-                    selectedDate.month,
-                    selectedDate.day - 1,
-                  );
-                },
-                onNextDay: () {
-                  ref.read(selectedDateProvider.notifier).state = DateTime(
-                    selectedDate.year,
-                    selectedDate.month,
-                    selectedDate.day + 1,
-                  );
-                },
-                onReturnToToday: () {
-                  ref.read(selectedDateProvider.notifier).state =
-                      DateTime.now();
-                },
-                onPickDate: (anchorCtx) {
-                  showArabicDatePopover(
-                    anchorCtx,
-                    initialDate: selectedDate,
-                    onSelected: (date) {
-                      ref.read(selectedDateProvider.notifier).state = date;
-                    },
-                  );
-                },
-              );
               final showQuote = ref
                       .watch(settingsProvider)
                       .valueOrNull
@@ -453,45 +496,52 @@ class HomeScreenState extends ConsumerState<HomeScreen>
               );
 
               if (isSplit) {
+                final dueToday = activities
+                    .where((a) => activityVisibleOnDate(a, selectedDate))
+                    .toList();
+                final doneCount =
+                    dueToday.where((a) => a.isDoneOn(todayStr)).length;
+                final prayedCount =
+                    PrayerCheckInStore.prayedCountOn(selectedDate);
+                final focusMin =
+                    HomeWidgetSyncService.readTodayFocusMinutes(selectedDate);
+
                 return Center(
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1080),
+                    constraints: const BoxConstraints(maxWidth: 1040),
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(24, 16, 24, 96),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                      padding: const EdgeInsets.fromLTRB(24, 20, 24, 132),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Center(child: datePill),
-                          if (showQuote) quoteWidget,
-                          const SizedBox(height: 18),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                flex: 5,
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    prayerHero,
-                                    const SizedBox(height: 16),
-                                    brainDumpBar,
-                                  ],
+                          SizedBox(
+                            width: 390,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                prayerHero,
+                                if (showQuote) quoteWidget,
+                                const SizedBox(height: 16),
+                                brainDumpBar,
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 24),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                _TabletDailySummaryStrip(
+                                  prayedCount: prayedCount,
+                                  doneTasks: doneCount,
+                                  totalTasks: dueToday.length,
+                                  focusMinutes: focusMin,
                                 ),
-                              ),
-                              const SizedBox(width: 24),
-                              Expanded(
-                                flex: 6,
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    phaseSection,
-                                    independentSection,
-                                  ],
-                                ),
-                              ),
-                            ],
+                                const SizedBox(height: 18),
+                                phaseSection,
+                                independentSection,
+                              ],
+                            ),
                           ),
                         ],
                       ),
@@ -501,12 +551,12 @@ class HomeScreenState extends ConsumerState<HomeScreen>
               }
 
               final maxContentWidth =
-                  constraints.maxWidth > 720 ? 720.0 : constraints.maxWidth;
+                  constraints.maxWidth > 580 ? 580.0 : constraints.maxWidth;
               return Center(
                 child: SizedBox(
                   width: maxContentWidth,
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 132),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -525,6 +575,119 @@ class HomeScreenState extends ConsumerState<HomeScreen>
                 ),
               );
             },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _TabletDailySummaryStrip extends StatelessWidget {
+  const _TabletDailySummaryStrip({
+    required this.prayedCount,
+    required this.doneTasks,
+    required this.totalTasks,
+    required this.focusMinutes,
+  });
+
+  final int prayedCount;
+  final int doneTasks;
+  final int totalTasks;
+  final int focusMinutes;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final divider =
+        theme.colorScheme.onSurface.withValues(alpha: isDark ? 0.09 : 0.07);
+
+    return InsetGroupedCard(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+      child: Row(
+        children: [
+          Expanded(
+            child: _SummaryMetricCell(
+              icon: Icons.mosque_rounded,
+              color: const Color(0xFF0F9D76),
+              value: '$prayedCount/5',
+              label: l10n.widgetRingsPrayers,
+            ),
+          ),
+          Container(width: 0.8, height: 34, color: divider),
+          Expanded(
+            child: _SummaryMetricCell(
+              icon: Icons.check_circle_rounded,
+              color: const Color(0xFF007AFF),
+              value: '$doneTasks/$totalTasks',
+              label: l10n.widgetRingsTasks,
+            ),
+          ),
+          Container(width: 0.8, height: 34, color: divider),
+          Expanded(
+            child: _SummaryMetricCell(
+              icon: Icons.timer_rounded,
+              color: const Color(0xFFFF9500),
+              value: '$focusMinutes ${l10n.widgetRingsMinShort}',
+              label: l10n.widgetRingsFocus,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SummaryMetricCell extends StatelessWidget {
+  const _SummaryMetricCell({
+    required this.icon,
+    required this.color,
+    required this.value,
+    required this.label,
+  });
+
+  final IconData icon;
+  final Color color;
+  final String value;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        SquircleIconBadge(
+          icon: icon,
+          color: color,
+          size: 34,
+          iconSize: 18,
+        ),
+        const SizedBox(width: 10),
+        Flexible(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                value,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  fontSize: 11,
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.58),
+                ),
+              ),
+            ],
           ),
         ),
       ],
