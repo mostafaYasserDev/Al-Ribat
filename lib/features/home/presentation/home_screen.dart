@@ -455,36 +455,43 @@ class HomeScreenState extends ConsumerState<HomeScreen>
               if (isSplit) {
                 return Center(
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1180),
+                    constraints: const BoxConstraints(maxWidth: 1080),
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(24, 16, 24, 96),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Expanded(
-                            flex: 5,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                datePill,
-                                quoteWidget,
-                                const SizedBox(height: 12),
-                                prayerHero,
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 24),
-                          Expanded(
-                            flex: 6,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                phaseSection,
-                                independentSection,
-                                const SizedBox(height: 16),
-                                brainDumpBar,
-                              ],
-                            ),
+                          Center(child: datePill),
+                          if (showQuote) quoteWidget,
+                          const SizedBox(height: 18),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                flex: 5,
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    prayerHero,
+                                    const SizedBox(height: 16),
+                                    brainDumpBar,
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 24),
+                              Expanded(
+                                flex: 6,
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    phaseSection,
+                                    independentSection,
+                                  ],
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),

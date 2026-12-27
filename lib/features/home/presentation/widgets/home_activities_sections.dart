@@ -209,6 +209,7 @@ class HomePhaseActivitiesSection extends StatelessWidget {
         (isDark ? const Color(0xFF111B2E) : Colors.white);
 
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.symmetric(vertical: 22, horizontal: 16),
       decoration: BoxDecoration(
         color: cardColor,
