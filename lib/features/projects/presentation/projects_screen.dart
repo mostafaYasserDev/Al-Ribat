@@ -281,7 +281,7 @@ class _ProjectsScreenState extends ConsumerState<ProjectsScreen> {
                   ),
                   data: (projects) {
                     return SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(16, 14, 16, 96),
+                      padding: const EdgeInsets.fromLTRB(16, 14, 16, 132),
                       sliver: SliverList(
                         delegate: SliverChildListDelegate([
                           ProjectsGridView(

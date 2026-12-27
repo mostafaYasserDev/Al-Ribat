@@ -246,7 +246,7 @@ class _ReflectionHistoryScreenState
           ),
         ),
         SliverPadding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 132),
           sliver: SliverList(
             delegate: SliverChildListDelegate([
               _buildSearchBar(theme, isDark, filtered.length),

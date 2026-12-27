@@ -6,19 +6,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../../../application/providers.dart';
-import '../../../core/activity_schedule.dart';
 import '../../../core/constants/prayer_phase.dart';
-import '../../../core/ui/design_system.dart';
 import '../../../core/ui/error_view.dart';
 import '../../../core/ui/responsive_layout.dart';
 import '../../../core/ui_feedback.dart';
 import '../../../core/widgets/arabic_date_popover.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/home/domain/day_state.dart';
-import 'package:al_ribat/features/prayer/data/prayer_check_in_store.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
-import 'package:al_ribat/services/home_widget_sync_service.dart';
 import 'package:al_ribat/core/theme/app_typography.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
@@ -348,208 +344,191 @@ class HomeScreenState extends ConsumerState<HomeScreen>
       ),
     );
 
-    return CustomScrollView(
-      physics: const BouncingScrollPhysics(
-        parent: AlwaysScrollableScrollPhysics(),
+    final showQuote =
+        ref.watch(settingsProvider).valueOrNull?.showHomeQuoteBanner == true;
+    final quoteWidget = showQuote
+        ? Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: _HomeQuoteBanner(
+              quote: MotivationQuotes.resolveForSettings(
+                ref.watch(settingsProvider).valueOrNull!,
+                seed: todayStr,
+              ),
+            ),
+          )
+        : const SizedBox.shrink();
+    final prayerHero = HomePrayerHeroCard(
+      schedule: schedule,
+      currentPrayer: currentPrayer,
+      nextPrayer: nextPrayer,
+      currentPhase: dayState.currentPrayerPhase,
+      selectedPhase: activePhase,
+      activities: activities,
+      selectedDate: selectedDate,
+      todayStr: todayStr,
+      onSelectPhase: (phase) {
+        setState(() => _selectedPhase = phase);
+      },
+    );
+    final phaseSection = HomePhaseActivitiesSection(
+      ref: ref,
+      activities: activities,
+      selectedDate: selectedDate,
+      todayStr: todayStr,
+      selectedPhase: activePhase,
+      onAddForPhase: (phase) => _showAddActivitySheet(initialPhase: phase),
+    );
+    final independentSection = HomeIndependentActivitiesSection(
+      ref: ref,
+      activities: activities,
+      selectedDate: selectedDate,
+      todayStr: todayStr,
+      onAddIndependent: () => _showAddActivitySheet(isIndependent: true),
+    );
+    final brainDumpBar = Builder(
+      builder: (barCtx) => _HomeBrainDumpBar(
+        pendingCount: ref.watch(brainDumpProvider).length,
+        onTapCapture: () {
+          HapticFeedback.lightImpact();
+          BrainDumpSheet.open(
+            context,
+            initialTab: 0,
+            sourceContext: barCtx,
+            sourceColor: const Color(0xFF5856D6),
+          );
+        },
+        onTapInbox: () {
+          HapticFeedback.lightImpact();
+          BrainDumpSheet.open(
+            context,
+            initialTab: 1,
+            sourceContext: barCtx,
+            sourceColor: const Color(0xFF5856D6),
+          );
+        },
       ),
-      slivers: [
-        if (isWideTablet)
-          SliverAppBar(
-            pinned: true,
-            toolbarHeight: 72,
-            elevation: 0,
-            scrolledUnderElevation: 0,
-            backgroundColor: theme.scaffoldBackgroundColor,
-            automaticallyImplyLeading: false,
-            titleSpacing: 0,
-            title: Center(
+    );
+
+    final dividerColor =
+        theme.colorScheme.onSurface.withValues(alpha: isDark ? 0.08 : 0.06);
+
+    if (isWideTablet) {
+      return Column(
+        children: [
+          // Unified single top bar aligned with the split panes below
+          Container(
+            color: theme.scaffoldBackgroundColor,
+            child: SafeArea(
+              bottom: false,
+              child: SizedBox(
+                height: 72,
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1040),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: Row(
+                        children: [
+                          appTitleWidget,
+                          const Spacer(),
+                          datePill,
+                          const Spacer(),
+                          actionPill,
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Container(height: 0.6, color: dividerColor),
+          // True independent Split-Pane: pinned prayer pane + scrollable tasks pane
+          Expanded(
+            child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 1040),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
                   child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      appTitleWidget,
-                      const Spacer(),
-                      datePill,
-                      const Spacer(),
-                      actionPill,
+                      SizedBox(
+                        width: 390,
+                        child: SingleChildScrollView(
+                          physics: const BouncingScrollPhysics(),
+                          padding: const EdgeInsets.fromLTRB(0, 20, 0, 128),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              prayerHero,
+                              if (showQuote) quoteWidget,
+                              const SizedBox(height: 16),
+                              brainDumpBar,
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 24),
+                      Container(width: 0.6, color: dividerColor),
+                      const SizedBox(width: 24),
+                      Expanded(
+                        child: ListView(
+                          physics: const BouncingScrollPhysics(
+                            parent: AlwaysScrollableScrollPhysics(),
+                          ),
+                          padding: const EdgeInsets.fromLTRB(0, 20, 0, 132),
+                          children: [
+                            phaseSection,
+                            independentSection,
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 ),
               ),
             ),
-            bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(0.6),
-              child: Container(
-                height: 0.6,
-                color: theme.colorScheme.onSurface
-                    .withValues(alpha: isDark ? 0.08 : 0.06),
-              ),
-            ),
-          )
-        else
-          SliverAppBar(
-            pinned: true,
-            stretch: true,
-            expandedHeight: 90,
-            elevation: 0,
-            scrolledUnderElevation: 0,
-            backgroundColor: theme.scaffoldBackgroundColor,
-            actions: [
-              Padding(
-                padding: const EdgeInsetsDirectional.only(end: 16),
-                child: actionPill,
-              ),
-            ],
-            flexibleSpace: FlexibleSpaceBar(
-              titlePadding: const EdgeInsetsDirectional.only(
-                start: 20,
-                bottom: 14,
-                end: 184,
-              ),
-              centerTitle: false,
-              title: appTitleWidget,
-            ),
-            bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(0.6),
-              child: Container(
-                height: 0.6,
-                color: theme.colorScheme.onSurface
-                    .withValues(alpha: isDark ? 0.08 : 0.06),
-              ),
-            ),
           ),
+        ],
+      );
+    }
+
+    return CustomScrollView(
+      physics: const BouncingScrollPhysics(
+        parent: AlwaysScrollableScrollPhysics(),
+      ),
+      slivers: [
+        SliverAppBar(
+          pinned: true,
+          stretch: true,
+          expandedHeight: 90,
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          backgroundColor: theme.scaffoldBackgroundColor,
+          actions: [
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 16),
+              child: actionPill,
+            ),
+          ],
+          flexibleSpace: FlexibleSpaceBar(
+            titlePadding: const EdgeInsetsDirectional.only(
+              start: 20,
+              bottom: 14,
+              end: 184,
+            ),
+            centerTitle: false,
+            title: appTitleWidget,
+          ),
+          bottom: PreferredSize(
+            preferredSize: const Size.fromHeight(0.6),
+            child: Container(height: 0.6, color: dividerColor),
+          ),
+        ),
         SliverToBoxAdapter(
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final isSplit =
-                  constraints.maxWidth >= ResponsiveBreakpoints.splitHome;
-              final showQuote = ref
-                      .watch(settingsProvider)
-                      .valueOrNull
-                      ?.showHomeQuoteBanner ==
-                  true;
-              final quoteWidget = showQuote
-                  ? Padding(
-                      padding: const EdgeInsets.only(top: 10),
-                      child: _HomeQuoteBanner(
-                        quote: MotivationQuotes.resolveForSettings(
-                          ref.watch(settingsProvider).valueOrNull!,
-                          seed: todayStr,
-                        ),
-                      ),
-                    )
-                  : const SizedBox.shrink();
-              final prayerHero = HomePrayerHeroCard(
-                schedule: schedule,
-                currentPrayer: currentPrayer,
-                nextPrayer: nextPrayer,
-                currentPhase: dayState.currentPrayerPhase,
-                selectedPhase: activePhase,
-                activities: activities,
-                selectedDate: selectedDate,
-                todayStr: todayStr,
-                onSelectPhase: (phase) {
-                  setState(() => _selectedPhase = phase);
-                },
-              );
-              final phaseSection = HomePhaseActivitiesSection(
-                ref: ref,
-                activities: activities,
-                selectedDate: selectedDate,
-                todayStr: todayStr,
-                selectedPhase: activePhase,
-                onAddForPhase: (phase) =>
-                    _showAddActivitySheet(initialPhase: phase),
-              );
-              final independentSection = HomeIndependentActivitiesSection(
-                ref: ref,
-                activities: activities,
-                selectedDate: selectedDate,
-                todayStr: todayStr,
-                onAddIndependent: () =>
-                    _showAddActivitySheet(isIndependent: true),
-              );
-              final brainDumpBar = Builder(
-                builder: (barCtx) => _HomeBrainDumpBar(
-                  pendingCount: ref.watch(brainDumpProvider).length,
-                  onTapCapture: () {
-                    HapticFeedback.lightImpact();
-                    BrainDumpSheet.open(
-                      context,
-                      initialTab: 0,
-                      sourceContext: barCtx,
-                      sourceColor: const Color(0xFF5856D6),
-                    );
-                  },
-                  onTapInbox: () {
-                    HapticFeedback.lightImpact();
-                    BrainDumpSheet.open(
-                      context,
-                      initialTab: 1,
-                      sourceContext: barCtx,
-                      sourceColor: const Color(0xFF5856D6),
-                    );
-                  },
-                ),
-              );
-
-              if (isSplit) {
-                final dueToday = activities
-                    .where((a) => activityVisibleOnDate(a, selectedDate))
-                    .toList();
-                final doneCount =
-                    dueToday.where((a) => a.isDoneOn(todayStr)).length;
-                final prayedCount =
-                    PrayerCheckInStore.prayedCountOn(selectedDate);
-                final focusMin =
-                    HomeWidgetSyncService.readTodayFocusMinutes(selectedDate);
-
-                return Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1040),
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(24, 20, 24, 132),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SizedBox(
-                            width: 390,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                prayerHero,
-                                if (showQuote) quoteWidget,
-                                const SizedBox(height: 16),
-                                brainDumpBar,
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 24),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                _TabletDailySummaryStrip(
-                                  prayedCount: prayedCount,
-                                  doneTasks: doneCount,
-                                  totalTasks: dueToday.length,
-                                  focusMinutes: focusMin,
-                                ),
-                                const SizedBox(height: 18),
-                                phaseSection,
-                                independentSection,
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                );
-              }
-
               final maxContentWidth =
                   constraints.maxWidth > 580 ? 580.0 : constraints.maxWidth;
               return Center(
@@ -575,119 +554,6 @@ class HomeScreenState extends ConsumerState<HomeScreen>
                 ),
               );
             },
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _TabletDailySummaryStrip extends StatelessWidget {
-  const _TabletDailySummaryStrip({
-    required this.prayedCount,
-    required this.doneTasks,
-    required this.totalTasks,
-    required this.focusMinutes,
-  });
-
-  final int prayedCount;
-  final int doneTasks;
-  final int totalTasks;
-  final int focusMinutes;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final divider =
-        theme.colorScheme.onSurface.withValues(alpha: isDark ? 0.09 : 0.07);
-
-    return InsetGroupedCard(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-      child: Row(
-        children: [
-          Expanded(
-            child: _SummaryMetricCell(
-              icon: Icons.mosque_rounded,
-              color: const Color(0xFF0F9D76),
-              value: '$prayedCount/5',
-              label: l10n.widgetRingsPrayers,
-            ),
-          ),
-          Container(width: 0.8, height: 34, color: divider),
-          Expanded(
-            child: _SummaryMetricCell(
-              icon: Icons.check_circle_rounded,
-              color: const Color(0xFF007AFF),
-              value: '$doneTasks/$totalTasks',
-              label: l10n.widgetRingsTasks,
-            ),
-          ),
-          Container(width: 0.8, height: 34, color: divider),
-          Expanded(
-            child: _SummaryMetricCell(
-              icon: Icons.timer_rounded,
-              color: const Color(0xFFFF9500),
-              value: '$focusMinutes ${l10n.widgetRingsMinShort}',
-              label: l10n.widgetRingsFocus,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SummaryMetricCell extends StatelessWidget {
-  const _SummaryMetricCell({
-    required this.icon,
-    required this.color,
-    required this.value,
-    required this.label,
-  });
-
-  final IconData icon;
-  final Color color;
-  final String value;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        SquircleIconBadge(
-          icon: icon,
-          color: color,
-          size: 34,
-          iconSize: 18,
-        ),
-        const SizedBox(width: 10),
-        Flexible(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                value,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  fontSize: 11,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.58),
-                ),
-              ),
-            ],
           ),
         ),
       ],
