@@ -665,7 +665,12 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
                           selected: _repetition,
                           onChanged: (rep) {
                             HapticFeedback.selectionClick();
-                            setState(() => _repetition = rep);
+                            setState(() {
+                              if (_repetition != rep) {
+                                _repetition = rep;
+                                _repeatDays.clear();
+                              }
+                            });
                           },
                         ),
                         AnimatedSize(

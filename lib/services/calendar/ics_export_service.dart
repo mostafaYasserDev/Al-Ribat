@@ -8,6 +8,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../core/activity_schedule.dart';
 import '../../core/constants/prayer_phase.dart';
+import '../../core/security/app_security.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
@@ -265,16 +266,22 @@ abstract final class IcsExportService {
       final dir = await getTemporaryDirectory();
       final path = '${dir.path}/$fileName';
       await File(path).writeAsString(ics, flush: true);
-      await Share.shareXFiles([XFile(path)],
-          subject: ActiveL10n.current.icsShareSubject);
+      await AppSecurity.runExternalFlow(
+        () => Share.shareXFiles(
+          [XFile(path)],
+          subject: ActiveL10n.current.icsShareSubject,
+        ),
+      );
       return true;
     }
 
-    final dest = await FilePicker.platform.saveFile(
-      dialogTitle: ActiveL10n.current.icsSaveTitle,
-      fileName: fileName,
-      type: FileType.custom,
-      allowedExtensions: const ['ics'],
+    final dest = await AppSecurity.runExternalFlow(
+      () => FilePicker.platform.saveFile(
+        dialogTitle: ActiveL10n.current.icsSaveTitle,
+        fileName: fileName,
+        type: FileType.custom,
+        allowedExtensions: const ['ics'],
+      ),
     );
     if (dest == null) return false;
     final outPath = dest.toLowerCase().endsWith('.ics') ? dest : '$dest.ics';

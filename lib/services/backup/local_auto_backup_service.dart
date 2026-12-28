@@ -3,6 +3,7 @@ import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'dart:io';
 
 import 'package:al_ribat/core/errors/error_reporter.dart';
+import 'package:al_ribat/core/security/app_security.dart';
 import 'package:al_ribat/features/settings/data/app_settings_model.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:file_picker/file_picker.dart';
@@ -279,17 +280,21 @@ abstract final class LocalAutoBackupService {
   static Future<bool> shareAutoBackupFile() async {
     final path = await writeNow();
     if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
-      await Share.shareXFiles([XFile(path)], subject: fileName);
+      await AppSecurity.runExternalFlow(
+        () => Share.shareXFiles([XFile(path)], subject: fileName),
+      );
       return true;
     }
 
     final parentDir = File(path).parent.path;
-    final dest = await FilePicker.platform.saveFile(
-      dialogTitle: ActiveL10n.current.autoBackupSaveDialog,
-      fileName: fileName,
-      initialDirectory: await Directory(parentDir).exists() ? parentDir : null,
-      type: FileType.custom,
-      allowedExtensions: const ['json'],
+    final dest = await AppSecurity.runExternalFlow(
+      () => FilePicker.platform.saveFile(
+        dialogTitle: ActiveL10n.current.autoBackupSaveDialog,
+        fileName: fileName,
+        initialDirectory: Directory(parentDir).existsSync() ? parentDir : null,
+        type: FileType.custom,
+        allowedExtensions: const ['json'],
+      ),
     );
     if (dest == null) return false;
     final outPath = dest.toLowerCase().endsWith('.json') ? dest : '$dest.json';

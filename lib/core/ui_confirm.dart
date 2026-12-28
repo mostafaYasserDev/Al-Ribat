@@ -5,7 +5,7 @@ import 'package:al_ribat/l10n/app_localizations.dart';
 
 Future<T?> _showAppleDialog<T>(
   BuildContext context, {
-  required Widget child,
+  required WidgetBuilder builder,
 }) {
   return showGeneralDialog<T>(
     context: context,
@@ -13,7 +13,7 @@ Future<T?> _showAppleDialog<T>(
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
     barrierColor: Colors.black.withValues(alpha: 0.42),
     transitionDuration: const Duration(milliseconds: 220),
-    pageBuilder: (_, __, ___) => child,
+    pageBuilder: (dialogContext, __, ___) => builder(dialogContext),
     transitionBuilder: (_, animation, __, dialogChild) {
       final curved = CurvedAnimation(
         parent: animation,
@@ -48,7 +48,7 @@ Future<bool> confirmDestructiveAction(
 
   final result = await _showAppleDialog<bool>(
     context,
-    child: Directionality(
+    builder: (dialogContext) => Directionality(
       textDirection: TextDirection.rtl,
       child: Center(
         child: Padding(
@@ -86,7 +86,8 @@ Future<bool> confirmDestructiveAction(
                       children: [
                         Expanded(
                           child: TextButton(
-                            onPressed: () => Navigator.pop(context, false),
+                            onPressed: () =>
+                                Navigator.pop(dialogContext, false),
                             child: Text(effectiveCancel),
                           ),
                         ),
@@ -94,7 +95,7 @@ Future<bool> confirmDestructiveAction(
                         Expanded(
                           flex: 2,
                           child: FilledButton(
-                            onPressed: () => Navigator.pop(context, true),
+                            onPressed: () => Navigator.pop(dialogContext, true),
                             style: FilledButton.styleFrom(
                               backgroundColor: const Color(0xFFFF3B30)
                                   .withValues(alpha: 0.14),
@@ -142,7 +143,7 @@ Future<ActivityDeleteOption?> showActivityDeleteOptions(
 
   return _showAppleDialog<ActivityDeleteOption>(
     context,
-    child: Directionality(
+    builder: (dialogContext) => Directionality(
       textDirection: TextDirection.rtl,
       child: Center(
         child: Padding(
@@ -206,7 +207,7 @@ Future<ActivityDeleteOption?> showActivityDeleteOptions(
                             onTap: () {
                               HapticFeedback.selectionClick();
                               Navigator.pop(
-                                context,
+                                dialogContext,
                                 ActivityDeleteOption.skipToday,
                               );
                             },
@@ -227,7 +228,7 @@ Future<ActivityDeleteOption?> showActivityDeleteOptions(
                             onTap: () {
                               HapticFeedback.selectionClick();
                               Navigator.pop(
-                                context,
+                                dialogContext,
                                 ActivityDeleteOption.endFuture,
                               );
                             },
@@ -249,7 +250,7 @@ Future<ActivityDeleteOption?> showActivityDeleteOptions(
                             onTap: () {
                               HapticFeedback.mediumImpact();
                               Navigator.pop(
-                                context,
+                                dialogContext,
                                 ActivityDeleteOption.deleteCompletely,
                               );
                             },

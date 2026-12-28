@@ -239,7 +239,7 @@ class ActivityActionTile extends StatelessWidget {
       activity: activity,
       dateStr: dateStr,
       onAdd: (val) async {
-        onAddProgress(activity, dateStr, val);
+        await onAddProgress(activity, dateStr, val);
         if (context.mounted) {
           appSnack(
             context,

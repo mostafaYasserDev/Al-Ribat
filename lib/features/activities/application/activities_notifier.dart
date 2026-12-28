@@ -194,9 +194,11 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
         skippedDates: newSkippedDates,
       ),
     );
-    ref.invalidate(streakProvider);
     if (!isDone) {
       await updateStreakIfNeeded(ref, date);
+    }
+    ref.invalidate(streakProvider);
+    if (!isDone) {
       final streak = await ref.read(streakProvider.future).catchError((_) => 0);
       unawaited(
         ReviewPromptService.recordPositiveCompletion(streakDays: streak),
@@ -282,11 +284,10 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
         skippedDates: newSkippedDates,
       ),
     );
-    ref.invalidate(streakProvider);
-
     if (effectiveProgress >= goal && goal > 0) {
       await updateStreakIfNeeded(ref, date);
     }
+    ref.invalidate(streakProvider);
   }
 
   /// إعادة تسمية مشروع لجميع أنشطته

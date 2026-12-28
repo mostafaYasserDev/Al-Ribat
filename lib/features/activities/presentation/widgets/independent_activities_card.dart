@@ -16,6 +16,7 @@ class IndependentActivitiesCard extends StatelessWidget {
     required this.onAddProgressActivity,
     required this.onReorder,
     required this.dateStr,
+    this.onRestoreActivity,
   });
 
   final List<ActivityItem> activities;
@@ -23,6 +24,7 @@ class IndependentActivitiesCard extends StatelessWidget {
   final Future<void> Function(ActivityItem, String date) onSkipActivity;
   final Future<void> Function(ActivityItem) onDeleteActivity;
   final Future<void> Function(ActivityItem) onEditActivity;
+  final Future<void> Function(ActivityItem)? onRestoreActivity;
   final Future<void> Function(ActivityItem, String, double)
       onAddProgressActivity;
   final void Function(ActivityItem movedActivity, int newIndex) onReorder;
@@ -117,6 +119,7 @@ class IndependentActivitiesCard extends StatelessWidget {
                       onToggleDone: onToggleActivity,
                       onToggleSkip: onSkipActivity,
                       onDelete: onDeleteActivity,
+                      onRestore: onRestoreActivity,
                       onUpdate: onEditActivity,
                       onAddProgress: onAddProgressActivity,
                     );

@@ -115,15 +115,12 @@ class PrayerRepositoryImpl implements PrayerRepository {
         return isMobile ? cached : await _desktopIpFallback(box, cached);
       }
 
-      // If we have lastKnown position, use it immediately and refresh in background
+      // If we have lastKnown position, return it immediately and let the
+      // background GPS refresh compare against the previously cached coords
+      // (without overwriting the cache before comparison).
       if (isMobile) {
         final lastKnown = await Geolocator.getLastKnownPosition();
         if (lastKnown != null) {
-          _saveCachedPrayerCoordinates(
-            box,
-            lastKnown.latitude,
-            lastKnown.longitude,
-          );
           unawaited(_fetchAndCacheCurrentPosition(box));
           return Coordinates(lastKnown.latitude, lastKnown.longitude);
         }
@@ -151,13 +148,44 @@ class PrayerRepositoryImpl implements PrayerRepository {
     Box<String>? box,
     Coordinates? cached,
   ) async {
-    if (cached != null) return cached;
+    const ipTsKey = 'cached_gps_ip_ts';
+    const ipTtl = Duration(hours: 24);
+    if (cached != null && box != null) {
+      final rawTs = box.get(ipTsKey);
+      final ts = rawTs != null ? DateTime.tryParse(rawTs) : null;
+      if (ts != null && DateTime.now().difference(ts) < ipTtl) {
+        return cached;
+      }
+      // Return cached immediately and refresh stale desktop IP location in background.
+      unawaited(() async {
+        try {
+          final ipLoc =
+              await LocationSearchService.detectApproximateLocationByIp();
+          if (ipLoc != null) {
+            _saveCachedPrayerCoordinates(box, ipLoc.latitude, ipLoc.longitude);
+            box.put(ipTsKey, DateTime.now().toIso8601String());
+            final changed = (cached.latitude - ipLoc.latitude).abs() > 0.02 ||
+                (cached.longitude - ipLoc.longitude).abs() > 0.02;
+            if (changed) {
+              gpsRefreshedController.add((
+                lat: ipLoc.latitude,
+                lng: ipLoc.longitude,
+              ));
+            }
+          }
+        } catch (e, st) {
+          reportError('PrayerRepository.desktopIpRefresh', e, st);
+        }
+      }());
+      return cached;
+    }
     final ipLoc = await LocationSearchService.detectApproximateLocationByIp();
     if (ipLoc != null) {
       _saveCachedPrayerCoordinates(box, ipLoc.latitude, ipLoc.longitude);
+      box?.put(ipTsKey, DateTime.now().toIso8601String());
       return Coordinates(ipLoc.latitude, ipLoc.longitude);
     }
-    return null;
+    return cached;
   }
 
   Future<void> _fetchAndCacheCurrentPosition(Box<String>? box) async {

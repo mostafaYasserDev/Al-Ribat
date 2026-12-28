@@ -10,6 +10,14 @@ abstract final class LocationPrayerDefaults {
   }) {
     final label = (locationLabel ?? '').toLowerCase().trim();
     if (label.isNotEmpty) {
+      // Check Oman before Levant so "سلطنة عمان" / "عُمان" is not matched by
+      // Jordan's "عمان" (Amman) keyword.
+      if (_matchesAny(label, _omanKeywords)) {
+        return (
+          method: PrayerCalculationMethod.dubai,
+          madhab: AsrMadhab.shafi,
+        );
+      }
       // Check country-level Levant/Egypt/Gulf/SouthAsia keywords before city substrings.
       if (_matchesAny(label, _levantKeywords)) {
         return (
@@ -133,6 +141,21 @@ abstract final class LocationPrayerDefaults {
     }
     return false;
   }
+
+  static const _omanKeywords = [
+    'سلطنة عمان',
+    'سلطنة عُمان',
+    'عُمان',
+    'oman',
+    'مسقط',
+    'muscat',
+    'صلالة',
+    'salalah',
+    'صحار',
+    'sohar',
+    'نزوى',
+    'nizwa',
+  ];
 
   static const _levantKeywords = [
     'فلسطين',
