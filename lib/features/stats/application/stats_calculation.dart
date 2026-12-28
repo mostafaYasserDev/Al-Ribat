@@ -1,7 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
-import 'package:al_ribat/core/activity_schedule.dart';
 import 'package:al_ribat/core/constants/prayer_phase.dart';
 import 'package:al_ribat/core/date_ranges.dart';
 import 'package:al_ribat/features/activities/application/activities_notifier.dart';
@@ -40,7 +38,9 @@ StatsSnapshot buildStatsSnapshot(Ref ref) {
 
   for (final act in activities) {
     int actSkips = 0;
+    final seenDates = <String>{};
     for (final history in act.history) {
+      if (!seenDates.add(history.date)) continue;
       final historyDate = DateTime.tryParse(history.date);
       if (historyDate == null) continue;
       final normalizedHistory = DateTime(
@@ -89,37 +89,13 @@ StatsSnapshot buildStatsSnapshot(Ref ref) {
     }
 
     // Accurate weekly commitment: compare due days from Saturday..today vs done
-    if (act.repetition == ActivityRepetition.open) {
-      final todayStr = DateFormat('yyyy-MM-dd').format(today);
-      final doneThisWeek = act.historyDates.any((ds) {
-        final parsed = DateTime.tryParse(ds);
-        if (parsed == null) return false;
-        final norm = DateTime(parsed.year, parsed.month, parsed.day);
-        return !norm.isBefore(weekStart) && !norm.isAfter(today);
-      });
-      if (doneThisWeek) {
-        totalDueThisWeek++;
-        totalDoneThisWeek++;
-      } else if (activityVisibleOnDate(act, today) &&
-          !act.isSkippedOn(todayStr)) {
-        totalDueThisWeek++;
-        if (act.historyDates.isNotEmpty) {
-          totalDoneThisWeek++;
-        }
-      }
-    } else {
-      for (var d = weekStart;
-          !d.isAfter(today);
-          d = DateTime(d.year, d.month, d.day + 1)) {
-        if (!activityVisibleOnDate(act, d)) continue;
-        final dateStr = DateFormat('yyyy-MM-dd').format(d);
-        if (act.isSkippedOn(dateStr)) continue;
-        totalDueThisWeek++;
-        if (act.isDoneOn(dateStr)) {
-          totalDoneThisWeek++;
-        }
-      }
-    }
+    final commitment = computeWeeklyDueAndDone(
+      act,
+      weekStart: weekStart,
+      today: today,
+    );
+    totalDueThisWeek += commitment.due;
+    totalDoneThisWeek += commitment.done;
 
     if (actSkips > 0) {
       skipsByActivity[act.title] = (skipsByActivity[act.title] ?? 0) + actSkips;

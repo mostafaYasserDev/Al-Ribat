@@ -20,7 +20,8 @@ class ConsistencyGridWidgetProvider : HomeWidgetProvider() {
         widgetData: SharedPreferences
     ) {
         val accent = RibatWidgetArt.accentColor(context, widgetData)
-        val titleText = widgetData.getString("labelGridTitle", "إيقاع 28 يوماً") ?: "إيقاع 28 يوماً"
+        val fallbackTitle = context.getString(R.string.w_grid_title)
+        val titleText = widgetData.getString("labelGridTitle", fallbackTitle) ?: fallbackTitle
         val subText = widgetData.getString("labelGridSubtitle", "") ?: ""
         val percent = widgetData.getInt("consistencyPercent", 0)
         val raw = widgetData.getString("gridLevelsJson", null)

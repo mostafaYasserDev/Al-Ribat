@@ -19,11 +19,14 @@ class ReflectionWidgetProvider : HomeWidgetProvider() {
         widgetData: SharedPreferences
     ) {
         val accent = RibatWidgetArt.accentColor(context, widgetData)
-        val motto = widgetData.getString("labelReflectionMotto", "« فذلكم الرباط »") ?: "« فذلكم الرباط »"
-        val title = widgetData.getString("labelReflectionTitle", "تأمل اليوم") ?: "تأمل اليوم"
+        val fallbackMotto = context.getString(R.string.w_reflection_motto)
+        val fallbackTitle = context.getString(R.string.w_reflection_title)
+        val motto = widgetData.getString("labelReflectionMotto", fallbackMotto) ?: fallbackMotto
+        val title = widgetData.getString("labelReflectionTitle", fallbackTitle) ?: fallbackTitle
         val body = widgetData.getString("reflectionText", "") ?: ""
         val date = widgetData.getString("reflectionDate", "") ?: ""
-        val writeLbl = widgetData.getString("labelReflectionWrite", "دوّن خاطرة") ?: "دوّن خاطرة"
+        val fallbackWrite = context.getString(R.string.w_reflection_write)
+        val writeLbl = widgetData.getString("labelReflectionWrite", fallbackWrite) ?: fallbackWrite
 
         for (appWidgetId in appWidgetIds) {
             val views = RemoteViews(context.packageName, R.layout.widget_reflection).apply {

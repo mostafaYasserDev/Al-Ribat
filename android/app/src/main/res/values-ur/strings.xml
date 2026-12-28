@@ -11,4 +11,25 @@
     <string name="widget_consistency_grid">تسلسل کا جدول — الرباط</string>
     <string name="widget_reflection">آج کا تدبر — الرباط</string>
     <string name="widget_project_spotlight">منصوبے پر توجہ — الرباط</string>
+    <string name="w_day_map_title">آج کا نقشہ</string>
+    <string name="w_grid_title">28 دن کا تسلسل</string>
+    <string name="w_rings_min_short">م</string>
+    <string name="w_rings_prayers">نمازیں</string>
+    <string name="w_rings_tasks">کام</string>
+    <string name="w_rings_focus">توجہ</string>
+    <string name="w_project_empty_title">پہلا منصوبہ شروع کریں</string>
+    <string name="w_project_continue">جاری رکھیں</string>
+    <string name="w_prayers_title">آج کی نمازیں</string>
+    <string name="w_hero_priority">اب کی ترجیح</string>
+    <string name="w_hero_start_focus">توجہ شروع کریں</string>
+    <string name="w_hero_done">مکمل ✓</string>
+    <string name="w_reflection_motto">« یہی رباط ہے »</string>
+    <string name="w_reflection_title">آج کا تدبر</string>
+    <string name="w_reflection_write">خیال لکھیں</string>
+    <string name="w_focus_title">توجہ</string>
+    <string name="w_focus_start_25">25 منٹ شروع کریں</string>
+    <string name="w_focus_running">نشست جاری ہے</string>
+    <string name="w_focus_paused">موقوف</string>
+    <string name="w_tasks_title">آج کے کام</string>
+    <string name="w_tasks_empty">آج کے لیے کوئی کام نہیں</string>
 </resources>

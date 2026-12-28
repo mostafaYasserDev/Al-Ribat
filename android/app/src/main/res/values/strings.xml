@@ -11,4 +11,25 @@
     <string name="widget_consistency_grid">شبكة الاستمرارية — الرباط</string>
     <string name="widget_reflection">تأمل اليوم — الرباط</string>
     <string name="widget_project_spotlight">تركيز مشروع — الرباط</string>
+    <string name="w_day_map_title">خريطة اليوم</string>
+    <string name="w_grid_title">إيقاع 28 يوماً</string>
+    <string name="w_rings_min_short">د</string>
+    <string name="w_rings_prayers">الصلوات</string>
+    <string name="w_rings_tasks">المهام</string>
+    <string name="w_rings_focus">التركيز</string>
+    <string name="w_project_empty_title">ابدأ أول مشروع</string>
+    <string name="w_project_continue">متابعة</string>
+    <string name="w_prayers_title">صلوات اليوم</string>
+    <string name="w_hero_priority">الأولوية الآن</string>
+    <string name="w_hero_start_focus">ابدأ التركيز</string>
+    <string name="w_hero_done">تمت ✓</string>
+    <string name="w_reflection_motto">« فذلكم الرباط »</string>
+    <string name="w_reflection_title">تأمل اليوم</string>
+    <string name="w_reflection_write">دوّن خاطرة</string>
+    <string name="w_focus_title">تركيز</string>
+    <string name="w_focus_start_25">ابدأ 25 د</string>
+    <string name="w_focus_running">جلسة جارية</string>
+    <string name="w_focus_paused">متوقفة مؤقتاً</string>
+    <string name="w_tasks_title">مهام اليوم</string>
+    <string name="w_tasks_empty">لا توجد مهام لليوم</string>
 </resources>

@@ -43,7 +43,8 @@ class PrayerStripWidgetProvider : HomeWidgetProvider() {
     ) {
         val accent = RibatWidgetArt.accentColor(context, widgetData)
         val muted = RibatWidgetArt.mutedColor(context)
-        val titleText = widgetData.getString("labelPrayersTitle", "صلوات اليوم") ?: "صلوات اليوم"
+        val fallbackTitle = context.getString(R.string.w_prayers_title)
+        val titleText = widgetData.getString("labelPrayersTitle", fallbackTitle) ?: fallbackTitle
         val subText = widgetData.getString("labelPrayersSubtitle", "") ?: ""
         val dayKey = widgetData.getString("dayKey", "") ?: ""
         val raw = widgetData.getString("prayersJson", null)

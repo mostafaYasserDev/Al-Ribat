@@ -1,6 +1,3 @@
-import 'package:intl/intl.dart';
-
-import 'package:al_ribat/core/activity_schedule.dart';
 import 'package:al_ribat/core/date_ranges.dart';
 import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
@@ -86,7 +83,9 @@ ProjectStatsSnapshot buildProjectStats(
     byGroup.putIfAbsent(group, () => 0);
 
     int skips = 0;
+    final seenDates = <String>{};
     for (final h in act.history) {
+      if (!seenDates.add(h.date)) continue;
       final d = DateTime.tryParse(h.date);
       if (d == null) continue;
       final norm = DateTime(d.year, d.month, d.day);
@@ -113,35 +112,13 @@ ProjectStatsSnapshot buildProjectStats(
       }
     }
 
-    if (act.repetition == ActivityRepetition.open) {
-      final todayStr = DateFormat('yyyy-MM-dd').format(today);
-      final doneThisWeek = act.historyDates.any((ds) {
-        final parsed = DateTime.tryParse(ds);
-        if (parsed == null) return false;
-        final norm = DateTime(parsed.year, parsed.month, parsed.day);
-        return !norm.isBefore(weekStart) && !norm.isAfter(today);
-      });
-      if (doneThisWeek) {
-        totalDueThisWeek++;
-        totalDoneThisWeek++;
-      } else if (activityVisibleOnDate(act, today) &&
-          !act.isSkippedOn(todayStr)) {
-        totalDueThisWeek++;
-        if (act.historyDates.isNotEmpty) {
-          totalDoneThisWeek++;
-        }
-      }
-    } else {
-      for (var d = weekStart;
-          !d.isAfter(today);
-          d = DateTime(d.year, d.month, d.day + 1)) {
-        if (!activityVisibleOnDate(act, d)) continue;
-        final dateStr = DateFormat('yyyy-MM-dd').format(d);
-        if (act.isSkippedOn(dateStr)) continue;
-        totalDueThisWeek++;
-        if (act.isDoneOn(dateStr)) totalDoneThisWeek++;
-      }
-    }
+    final commitment = computeWeeklyDueAndDone(
+      act,
+      weekStart: weekStart,
+      today: today,
+    );
+    totalDueThisWeek += commitment.due;
+    totalDoneThisWeek += commitment.done;
 
     if (skips > 0) {
       skipsByTask[act.title] = (skipsByTask[act.title] ?? 0) + skips;
@@ -184,9 +161,13 @@ ActivityStatsSnapshot buildActivityStats(
   double weeklyProgress = 0;
   final weeklyDailyCounts = List<int>.filled(7, 0);
 
+  final seenDates = <String>{};
   for (final h in activity.history) {
-    final isCompleted = !h.isSkipped && activity.historyDates.contains(h.date);
-    if (h.isSkipped) {
+    final isFirstForDate = seenDates.add(h.date);
+    final isCompleted = isFirstForDate &&
+        !h.isSkipped &&
+        activity.historyDates.contains(h.date);
+    if (isFirstForDate && h.isSkipped) {
       totalSkipped++;
     } else if (isCompleted) {
       totalDone++;
@@ -212,35 +193,13 @@ ActivityStatsSnapshot buildActivityStats(
     }
   }
 
-  if (activity.repetition == ActivityRepetition.open) {
-    final todayStr = DateFormat('yyyy-MM-dd').format(today);
-    final doneThisWeek = activity.historyDates.any((ds) {
-      final parsed = DateTime.tryParse(ds);
-      if (parsed == null) return false;
-      final norm = DateTime(parsed.year, parsed.month, parsed.day);
-      return !norm.isBefore(weekStart) && !norm.isAfter(today);
-    });
-    if (doneThisWeek) {
-      totalDueThisWeek++;
-      totalDoneThisWeek++;
-    } else if (activityVisibleOnDate(activity, today) &&
-        !activity.isSkippedOn(todayStr)) {
-      totalDueThisWeek++;
-      if (activity.historyDates.isNotEmpty) {
-        totalDoneThisWeek++;
-      }
-    }
-  } else {
-    for (var d = weekStart;
-        !d.isAfter(today);
-        d = DateTime(d.year, d.month, d.day + 1)) {
-      if (!activityVisibleOnDate(activity, d)) continue;
-      final dateStr = DateFormat('yyyy-MM-dd').format(d);
-      if (activity.isSkippedOn(dateStr)) continue;
-      totalDueThisWeek++;
-      if (activity.isDoneOn(dateStr)) totalDoneThisWeek++;
-    }
-  }
+  final commitment = computeWeeklyDueAndDone(
+    activity,
+    weekStart: weekStart,
+    today: today,
+  );
+  totalDueThisWeek = commitment.due;
+  totalDoneThisWeek = commitment.done;
 
   final rate = totalDueThisWeek == 0
       ? 0.0

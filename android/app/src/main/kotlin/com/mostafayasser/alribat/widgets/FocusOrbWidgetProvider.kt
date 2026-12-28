@@ -31,10 +31,14 @@ class FocusOrbWidgetProvider : HomeWidgetProvider() {
         val remainingSec = readIntSafe(widgetData, "focusRemainingSec", 0)
         val progress = readFloatSafe(widgetData, "focusProgress", 0f)
 
-        val focusLabel = widgetData.getString("labelFocusTitle", "تركيز") ?: "تركيز"
-        val start25 = widgetData.getString("labelFocusStart25", "ابدأ 25 د") ?: "ابدأ 25 د"
-        val runningLabel = widgetData.getString("labelFocusRunning", "جلسة جارية") ?: "جلسة جارية"
-        val pausedLabel = widgetData.getString("labelFocusPaused", "متوقفة مؤقتاً") ?: "متوقفة مؤقتاً"
+        val fallbackFocus = context.getString(R.string.w_focus_title)
+        val fallbackStart25 = context.getString(R.string.w_focus_start_25)
+        val fallbackRunning = context.getString(R.string.w_focus_running)
+        val fallbackPaused = context.getString(R.string.w_focus_paused)
+        val focusLabel = widgetData.getString("labelFocusTitle", fallbackFocus) ?: fallbackFocus
+        val start25 = widgetData.getString("labelFocusStart25", fallbackStart25) ?: fallbackStart25
+        val runningLabel = widgetData.getString("labelFocusRunning", fallbackRunning) ?: fallbackRunning
+        val pausedLabel = widgetData.getString("labelFocusPaused", fallbackPaused) ?: fallbackPaused
 
         val nowMs = System.currentTimeMillis()
         val remainingMs = if (isPaused) (remainingSec * 1000L) else (endEpochMs - nowMs).coerceAtLeast(0L)

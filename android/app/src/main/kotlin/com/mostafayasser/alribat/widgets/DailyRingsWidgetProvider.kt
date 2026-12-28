@@ -25,7 +25,8 @@ class DailyRingsWidgetProvider : HomeWidgetProvider() {
         val doneTasks = widgetData.getInt("completedHabits", 0)
         val totalTasks = widgetData.getInt("totalHabits", 0)
         val focusMin = widgetData.getInt("focusMinutesToday", 0)
-        val minShort = widgetData.getString("labelRingsMinShort", "د") ?: "د"
+        val fallbackMinShort = context.getString(R.string.w_rings_min_short)
+        val minShort = widgetData.getString("labelRingsMinShort", fallbackMinShort) ?: fallbackMinShort
 
         val pProg = prayed.toFloat() / totalPrayers.toFloat()
         val tProg = if (totalTasks > 0) doneTasks.toFloat() / totalTasks.toFloat() else 0f
@@ -43,9 +44,12 @@ class DailyRingsWidgetProvider : HomeWidgetProvider() {
             sizeDp = 88f
         )
 
-        val lblPrayers = widgetData.getString("labelRingsPrayers", "الصلوات") ?: "الصلوات"
-        val lblTasks = widgetData.getString("labelRingsTasks", "المهام") ?: "المهام"
-        val lblFocus = widgetData.getString("labelRingsFocus", "التركيز") ?: "التركيز"
+        val fallbackPrayers = context.getString(R.string.w_rings_prayers)
+        val fallbackTasks = context.getString(R.string.w_rings_tasks)
+        val fallbackFocus = context.getString(R.string.w_rings_focus)
+        val lblPrayers = widgetData.getString("labelRingsPrayers", fallbackPrayers) ?: fallbackPrayers
+        val lblTasks = widgetData.getString("labelRingsTasks", fallbackTasks) ?: fallbackTasks
+        val lblFocus = widgetData.getString("labelRingsFocus", fallbackFocus) ?: fallbackFocus
 
         for (appWidgetId in appWidgetIds) {
             val views = RemoteViews(context.packageName, R.layout.widget_daily_rings).apply {

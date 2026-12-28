@@ -25,7 +25,8 @@ class ProjectSpotlightWidgetProvider : HomeWidgetProvider() {
         val projName = if (hasProject) {
             widgetData.getString("projectName", "") ?: ""
         } else {
-            widgetData.getString("labelProjectEmptyTitle", "ابدأ أول مشروع") ?: "ابدأ أول مشروع"
+            val fallbackEmpty = context.getString(R.string.w_project_empty_title)
+            widgetData.getString("labelProjectEmptyTitle", fallbackEmpty) ?: fallbackEmpty
         }
         val nextTask = if (hasProject) {
             widgetData.getString("projectNextTask", "") ?: ""
@@ -35,7 +36,8 @@ class ProjectSpotlightWidgetProvider : HomeWidgetProvider() {
         val done = widgetData.getInt("projectDone", 0)
         val total = widgetData.getInt("projectTotal", 0)
         val percent = if (hasProject) widgetData.getInt("projectPercent", 0) else 0
-        val contLabel = widgetData.getString("labelProjectContinue", "متابعة") ?: "متابعة"
+        val fallbackCont = context.getString(R.string.w_project_continue)
+        val contLabel = widgetData.getString("labelProjectContinue", fallbackCont) ?: fallbackCont
 
         val nameBmp = RibatWidgetArt.renderTextBitmap(
             context = context,

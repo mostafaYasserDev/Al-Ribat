@@ -11,4 +11,25 @@
     <string name="widget_consistency_grid">Grille de régularité — Al-Ribat</string>
     <string name="widget_reflection">Réflexion du jour — Al-Ribat</string>
     <string name="widget_project_spotlight">Focus projet — Al-Ribat</string>
+    <string name="w_day_map_title">Carte du jour</string>
+    <string name="w_grid_title">Rythme de 28 jours</string>
+    <string name="w_rings_min_short">min</string>
+    <string name="w_rings_prayers">Prières</string>
+    <string name="w_rings_tasks">Tâches</string>
+    <string name="w_rings_focus">Focus</string>
+    <string name="w_project_empty_title">Lancez votre premier projet</string>
+    <string name="w_project_continue">Continuer</string>
+    <string name="w_prayers_title">Prières du jour</string>
+    <string name="w_hero_priority">Priorité actuelle</string>
+    <string name="w_hero_start_focus">Démarrer le focus</string>
+    <string name="w_hero_done">Fait ✓</string>
+    <string name="w_reflection_motto">« Tel est le Ribat »</string>
+    <string name="w_reflection_title">Réflexion du jour</string>
+    <string name="w_reflection_write">Écrire une note</string>
+    <string name="w_focus_title">Focus</string>
+    <string name="w_focus_start_25">Lancer 25 min</string>
+    <string name="w_focus_running">Session en cours</string>
+    <string name="w_focus_paused">En pause</string>
+    <string name="w_tasks_title">Tâches du jour</string>
+    <string name="w_tasks_empty">Aucune tâche aujourd’hui</string>
 </resources>

@@ -11,4 +11,25 @@
     <string name="widget_consistency_grid">Kisi Konsistensi — Al-Ribat</string>
     <string name="widget_reflection">Refleksi Hari Ini — Al-Ribat</string>
     <string name="widget_project_spotlight">Fokus Proyek — Al-Ribat</string>
+    <string name="w_day_map_title">Peta Hari</string>
+    <string name="w_grid_title">Ritme 28 Hari</string>
+    <string name="w_rings_min_short">mnt</string>
+    <string name="w_rings_prayers">Salat</string>
+    <string name="w_rings_tasks">Tugas</string>
+    <string name="w_rings_focus">Fokus</string>
+    <string name="w_project_empty_title">Mulai proyek pertama</string>
+    <string name="w_project_continue">Lanjutkan</string>
+    <string name="w_prayers_title">Salat Hari Ini</string>
+    <string name="w_hero_priority">Prioritas Saat Ini</string>
+    <string name="w_hero_start_focus">Mulai Fokus</string>
+    <string name="w_hero_done">Selesai ✓</string>
+    <string name="w_reflection_motto">« Itulah Ribat »</string>
+    <string name="w_reflection_title">Refleksi Hari Ini</string>
+    <string name="w_reflection_write">Tulis catatan</string>
+    <string name="w_focus_title">Fokus</string>
+    <string name="w_focus_start_25">Mulai 25 mnt</string>
+    <string name="w_focus_running">Sesi berjalan</string>
+    <string name="w_focus_paused">Dijeda</string>
+    <string name="w_tasks_title">Tugas Hari Ini</string>
+    <string name="w_tasks_empty">Tidak ada tugas hari ini</string>
 </resources>

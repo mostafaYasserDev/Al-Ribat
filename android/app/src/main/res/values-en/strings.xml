@@ -11,4 +11,25 @@
     <string name="widget_consistency_grid">Consistency Grid — Al-Ribat</string>
     <string name="widget_reflection">Daily Reflection — Al-Ribat</string>
     <string name="widget_project_spotlight">Project Focus — Al-Ribat</string>
+    <string name="w_day_map_title">Day Map</string>
+    <string name="w_grid_title">28-Day Rhythm</string>
+    <string name="w_rings_min_short">m</string>
+    <string name="w_rings_prayers">Prayers</string>
+    <string name="w_rings_tasks">Tasks</string>
+    <string name="w_rings_focus">Focus</string>
+    <string name="w_project_empty_title">Start your first project</string>
+    <string name="w_project_continue">Continue</string>
+    <string name="w_prayers_title">Today Prayers</string>
+    <string name="w_hero_priority">Priority Now</string>
+    <string name="w_hero_start_focus">Start Focus</string>
+    <string name="w_hero_done">Done ✓</string>
+    <string name="w_reflection_motto">“That is the Ribat”</string>
+    <string name="w_reflection_title">Daily Reflection</string>
+    <string name="w_reflection_write">Write a thought</string>
+    <string name="w_focus_title">Focus</string>
+    <string name="w_focus_start_25">Start 25m</string>
+    <string name="w_focus_running">Session running</string>
+    <string name="w_focus_paused">Paused</string>
+    <string name="w_tasks_title">Today Tasks</string>
+    <string name="w_tasks_empty">No tasks for today</string>
 </resources>

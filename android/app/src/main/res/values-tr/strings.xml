@@ -11,4 +11,25 @@
     <string name="widget_consistency_grid">İstikrar Tablosu — Al-Ribat</string>
     <string name="widget_reflection">Günün Tefekkürü — Al-Ribat</string>
     <string name="widget_project_spotlight">Proje Odağı — Al-Ribat</string>
+    <string name="w_day_map_title">Gün Haritası</string>
+    <string name="w_grid_title">28 Günlük Ritim</string>
+    <string name="w_rings_min_short">dk</string>
+    <string name="w_rings_prayers">Namazlar</string>
+    <string name="w_rings_tasks">Görevler</string>
+    <string name="w_rings_focus">Odak</string>
+    <string name="w_project_empty_title">İlk projenizi başlatın</string>
+    <string name="w_project_continue">Devam et</string>
+    <string name="w_prayers_title">Günün Namazları</string>
+    <string name="w_hero_priority">Şimdiki Öncelik</string>
+    <string name="w_hero_start_focus">Odağı Başlat</string>
+    <string name="w_hero_done">Tamam ✓</string>
+    <string name="w_reflection_motto">« İşte bu Ribat’tır »</string>
+    <string name="w_reflection_title">Günün Tefekkürü</string>
+    <string name="w_reflection_write">Not yaz</string>
+    <string name="w_focus_title">Odak</string>
+    <string name="w_focus_start_25">25 dk başlat</string>
+    <string name="w_focus_running">Oturum sürüyor</string>
+    <string name="w_focus_paused">Duraklatıldı</string>
+    <string name="w_tasks_title">Bugünün Görevleri</string>
+    <string name="w_tasks_empty">Bugün için görev yok</string>
 </resources>

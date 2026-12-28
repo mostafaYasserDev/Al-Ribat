@@ -26,12 +26,15 @@ class ActivePhaseHeroWidgetProvider : HomeWidgetProvider() {
         val baseColor = RibatWidgetArt.basePhaseColor(widgetData)
         val deepColor = RibatWidgetArt.deepPhaseColor(widgetData)
         val phaseTitle = widgetData.getString("activePhaseTitle", "") ?: ""
-        val kicker = widgetData.getString("labelHeroPriority", "الأولوية الآن") ?: "الأولوية الآن"
+        val fallbackKicker = context.getString(R.string.w_hero_priority)
+        val kicker = widgetData.getString("labelHeroPriority", fallbackKicker) ?: fallbackKicker
         val taskId = widgetData.getString("heroTaskId", "") ?: ""
         val taskTitle = widgetData.getString("heroTaskTitle", "") ?: ""
         val dayKey = widgetData.getString("dayKey", "") ?: ""
-        val btnFocus = widgetData.getString("labelHeroStartFocus", "ابدأ التركيز") ?: "ابدأ التركيز"
-        val btnDone = widgetData.getString("labelHeroDone", "تمت ✓") ?: "تمت ✓"
+        val fallbackBtnFocus = context.getString(R.string.w_hero_start_focus)
+        val fallbackBtnDone = context.getString(R.string.w_hero_done)
+        val btnFocus = widgetData.getString("labelHeroStartFocus", fallbackBtnFocus) ?: fallbackBtnFocus
+        val btnDone = widgetData.getString("labelHeroDone", fallbackBtnDone) ?: fallbackBtnDone
         val nextEpochMs = widgetData.getLong("nextPrayerEpochMs", 0L)
         val remainingMs = (nextEpochMs - System.currentTimeMillis()).coerceAtLeast(0L)
 

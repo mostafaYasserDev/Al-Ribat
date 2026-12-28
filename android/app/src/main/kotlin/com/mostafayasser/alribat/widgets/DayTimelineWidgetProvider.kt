@@ -64,7 +64,8 @@ class DayTimelineWidgetProvider : HomeWidgetProvider() {
         val accent = RibatWidgetArt.accentColor(context, widgetData)
         val muted = RibatWidgetArt.mutedColor(context)
         val lineColor = RibatWidgetArt.trackColor(context)
-        val titleText = widgetData.getString("labelDayMapTitle", "خريطة اليوم") ?: "خريطة اليوم"
+        val fallbackTitle = context.getString(R.string.w_day_map_title)
+        val titleText = widgetData.getString("labelDayMapTitle", fallbackTitle) ?: fallbackTitle
         val dateText = widgetData.getString("dateDisplay", "") ?: ""
         val dayKey = widgetData.getString("dayKey", "") ?: ""
         val nextEpochMs = widgetData.getLong("nextPrayerEpochMs", 0L)

@@ -36,8 +36,10 @@ class HabitsWidgetProvider : HomeWidgetProvider() {
         val totalHabits = widgetData.getInt("totalHabits", 0)
         val completedHabits = widgetData.getInt("completedHabits", 0)
         val dayKey = widgetData.getString("dayKey", "") ?: ""
-        val titleText = widgetData.getString("labelTasksTitle", "مهام اليوم") ?: "مهام اليوم"
-        val emptyText = widgetData.getString("labelTasksEmpty", "لا توجد مهام لليوم") ?: "لا توجد مهام لليوم"
+        val fallbackTitle = context.getString(R.string.w_tasks_title)
+        val fallbackEmpty = context.getString(R.string.w_tasks_empty)
+        val titleText = widgetData.getString("labelTasksTitle", fallbackTitle) ?: fallbackTitle
+        val emptyText = widgetData.getString("labelTasksEmpty", fallbackEmpty) ?: fallbackEmpty
 
         val raw = widgetData.getString("tasksJson", null)
         val arr = try {
