@@ -188,7 +188,19 @@ class PrayerRepositoryImpl implements PrayerRepository {
     return cached;
   }
 
+  static bool _gpsFetchInFlight = false;
+  static DateTime? _lastGpsFetchAttempt;
+  static const Duration _gpsFetchMinInterval = Duration(minutes: 5);
+
   Future<void> _fetchAndCacheCurrentPosition(Box<String>? box) async {
+    if (_gpsFetchInFlight) return;
+    final lastAttempt = _lastGpsFetchAttempt;
+    if (lastAttempt != null &&
+        DateTime.now().difference(lastAttempt) < _gpsFetchMinInterval) {
+      return;
+    }
+    _gpsFetchInFlight = true;
+    _lastGpsFetchAttempt = DateTime.now();
     try {
       final prev = _getCachedPrayerCoordinates(box);
       final position = await Geolocator.getCurrentPosition(
@@ -206,6 +218,8 @@ class PrayerRepositoryImpl implements PrayerRepository {
       }
     } catch (e, st) {
       reportError('PrayerRepository', e, st);
+    } finally {
+      _gpsFetchInFlight = false;
     }
   }
 

@@ -54,6 +54,7 @@ class ReflectionEntry {
     List<String>? moods,
     bool clearMood = false,
     String? prayerPhaseName,
+    bool clearPrayerPhaseName = false,
     String? linkedContextTitle,
     bool clearLinkedContext = false,
     List<ReflectionEditRecord>? editHistory,
@@ -77,7 +78,9 @@ class ReflectionEntry {
       isPinned: isPinned ?? this.isPinned,
       colorKey: clearColor ? null : (colorKey ?? this.colorKey),
       moods: resolvedMoods,
-      prayerPhaseName: prayerPhaseName ?? this.prayerPhaseName,
+      prayerPhaseName: clearPrayerPhaseName
+          ? null
+          : (prayerPhaseName ?? this.prayerPhaseName),
       linkedContextTitle: clearLinkedContext
           ? null
           : (linkedContextTitle ?? this.linkedContextTitle),

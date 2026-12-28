@@ -76,11 +76,12 @@ class HomeWidgetSyncService {
     try {
       var applied = 0;
 
-      // 1. Merge any instant prayer confirmations/unchecks recorded from widgets
+      // 1. Merge any instant prayer confirmations/unchecks recorded from widgets.
+      // Only remove entries from the native queue AFTER they are committed.
       final rawPrayers =
           await HomeWidget.getWidgetData<String>('nativePendingPrayers');
       if (rawPrayers != null && rawPrayers.isNotEmpty) {
-        await HomeWidget.saveWidgetData<String>('nativePendingPrayers', '');
+        final failedPrayers = <String>[];
         try {
           final decoded = jsonDecode(rawPrayers);
           if (decoded is List) {
@@ -92,25 +93,34 @@ class HomeWidgetSyncService {
               final parsedDate = DateTime.tryParse(parts[0]);
               if (parsedDate == null) continue;
               final prayed = parts.length >= 3 ? parts[2] == '1' : true;
-              await PrayerCheckInStore.setPrayed(phase, parsedDate, prayed);
-              applied++;
+              try {
+                await PrayerCheckInStore.setPrayed(phase, parsedDate, prayed);
+                applied++;
+              } catch (e, st) {
+                failedPrayers.add(item);
+                reportError('HomeWidgetSyncService.savePendingPrayer', e, st);
+              }
             }
           }
         } catch (e, st) {
           reportError('HomeWidgetSyncService.decodePendingPrayers', e, st);
         }
+        await HomeWidget.saveWidgetData<String>(
+          'nativePendingPrayers',
+          failedPrayers.isEmpty ? '' : jsonEncode(failedPrayers),
+        );
       }
 
-      // 2. Merge any instant task check-offs recorded from the Today Tasks widget
+      // 2. Merge any instant task check-offs recorded from the Today Tasks widget.
+      // Only clear queues AFTER Hive commits succeed; preserve any failed entries.
       final rawTasks =
           await HomeWidget.getWidgetData<String>('nativePendingTasks');
-      final pending = <String>[];
+      final nativePending = <String>[];
       if (rawTasks != null && rawTasks.isNotEmpty) {
-        await HomeWidget.saveWidgetData<String>('nativePendingTasks', '');
         try {
           final decoded = jsonDecode(rawTasks);
           if (decoded is List) {
-            pending.addAll(decoded.whereType<String>());
+            nativePending.addAll(decoded.whereType<String>());
           }
         } catch (e, st) {
           reportError('HomeWidgetSyncService.decodePendingTasks', e, st);
@@ -119,18 +129,27 @@ class HomeWidgetSyncService {
 
       final sp = await SharedPreferences.getInstance();
       await sp.reload();
-      final legacyPending = sp.getStringList(_bgTaskTogglesKey);
-      if (legacyPending != null && legacyPending.isNotEmpty) {
-        pending.addAll(legacyPending);
-        await sp.remove(_bgTaskTogglesKey);
-      }
+      final legacyPending = sp.getStringList(_bgTaskTogglesKey) ?? const [];
+      final pending = <String>[...nativePending, ...legacyPending];
 
-      if (pending.isEmpty) return applied;
+      if (pending.isEmpty) {
+        if (rawTasks != null && rawTasks.isNotEmpty) {
+          await HomeWidget.saveWidgetData<String>('nativePendingTasks', '');
+        }
+        if (legacyPending.isNotEmpty) {
+          await sp.remove(_bgTaskTogglesKey);
+        }
+        return applied;
+      }
 
       final activities = await activityRepo.loadAll();
       final byId = {for (final a in activities) a.id: a};
+      final failedNative = <String>[];
+      final failedLegacy = <String>[];
 
-      for (final entry in pending) {
+      for (var i = 0; i < pending.length; i++) {
+        final entry = pending[i];
+        final isNative = i < nativePending.length;
         final parts = entry.split('|');
         if (parts.length != 3) continue;
         final dayKey = parts[0];
@@ -165,9 +184,32 @@ class HomeWidgetSyncService {
           skippedDates: updatedSkips,
           history: updatedHistory,
         );
-        await activityRepo.save(updated);
-        byId[taskId] = updated;
-        applied++;
+        try {
+          await activityRepo.save(updated);
+          byId[taskId] = updated;
+          applied++;
+        } catch (e, st) {
+          if (isNative) {
+            failedNative.add(entry);
+          } else {
+            failedLegacy.add(entry);
+          }
+          reportError('HomeWidgetSyncService.savePendingTask', e, st);
+        }
+      }
+
+      if (rawTasks != null && rawTasks.isNotEmpty) {
+        await HomeWidget.saveWidgetData<String>(
+          'nativePendingTasks',
+          failedNative.isEmpty ? '' : jsonEncode(failedNative),
+        );
+      }
+      if (legacyPending.isNotEmpty) {
+        if (failedLegacy.isEmpty) {
+          await sp.remove(_bgTaskTogglesKey);
+        } else {
+          await sp.setStringList(_bgTaskTogglesKey, failedLegacy);
+        }
       }
 
       return applied;

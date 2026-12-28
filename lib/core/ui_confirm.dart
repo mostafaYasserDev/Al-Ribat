@@ -49,7 +49,7 @@ Future<bool> confirmDestructiveAction(
   final result = await _showAppleDialog<bool>(
     context,
     builder: (dialogContext) => Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -144,7 +144,7 @@ Future<ActivityDeleteOption?> showActivityDeleteOptions(
   return _showAppleDialog<ActivityDeleteOption>(
     context,
     builder: (dialogContext) => Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Center(
         child: Padding(
           padding: const EdgeInsets.all(22),
@@ -260,7 +260,7 @@ Future<ActivityDeleteOption?> showActivityDeleteOptions(
                     ),
                     const SizedBox(height: 8),
                     TextButton(
-                      onPressed: () => Navigator.pop(context),
+                      onPressed: () => Navigator.pop(dialogContext),
                       child: Text(AppLocalizations.of(context).actionCancel),
                     ),
                   ],

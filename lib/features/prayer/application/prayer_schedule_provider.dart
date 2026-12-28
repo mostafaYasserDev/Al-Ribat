@@ -107,8 +107,17 @@ final todayPrayerScheduleProvider = FutureProvider<PrayerSchedule>((ref) async {
     if (disposed) return;
     final currentSettings = ref.read(settingsProvider).valueOrNull;
     var updatedSettings = false;
-    if (currentSettings != null &&
+    // Auto-infer prayerMethod and asrMadhab on the initial GPS lock only.
+    // Once inferred (or customized manually by the user), subsequent GPS
+    // refreshes update coordinates without silently overwriting user choices.
+    final alreadyInferred = Hive.isBoxOpen('meta_box') &&
+        Hive.box<String>('meta_box').get('auto_method_inferred_v1') == '1';
+    if (!alreadyInferred &&
+        currentSettings != null &&
         currentSettings.prayerLocationMode == PrayerLocationMode.automatic) {
+      if (Hive.isBoxOpen('meta_box')) {
+        Hive.box<String>('meta_box').put('auto_method_inferred_v1', '1');
+      }
       final smart = LocationPrayerDefaults.infer(
         latitude: pos.lat,
         longitude: pos.lng,

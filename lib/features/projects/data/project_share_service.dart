@@ -176,8 +176,7 @@ class ProjectShareService {
     final installDateStr = formatDateKey(effectiveDate);
 
     final existingNames = ProjectGroupsService.getAllProjectNames().toSet();
-    final existingActivities =
-        ref.read(activitiesProvider).valueOrNull ?? const <ActivityItem>[];
+    final existingActivities = await ref.read(activitiesProvider.future);
     for (final act in existingActivities) {
       final p = act.projectName?.trim();
       if (p != null && p.isNotEmpty) existingNames.add(p);
@@ -262,6 +261,7 @@ class ProjectShareService {
 
     final notifier = ref.read(activitiesProvider.notifier);
     final addedTaskIds = <String>[];
+    final itemsToAdd = <ActivityItem>[];
     var skippedDuplicates = 0;
 
     for (var i = 0; i < package.tasks.length; i++) {
@@ -273,14 +273,19 @@ class ProjectShareService {
       }
 
       final id = _generateActivityId();
-      final item = entry.toActivityItem(
-        id: id,
-        projectName: finalProjectName,
-        now: now,
-        installDateStr: installDateStr,
+      itemsToAdd.add(
+        entry.toActivityItem(
+          id: id,
+          projectName: finalProjectName,
+          now: now,
+          installDateStr: installDateStr,
+        ),
       );
-      await notifier.addActivity(item);
       addedTaskIds.add(id);
+    }
+
+    if (itemsToAdd.isNotEmpty) {
+      await notifier.addMultipleActivities(itemsToAdd);
     }
 
     ref.read(projectsMetadataRevisionProvider.notifier).state++;
@@ -300,8 +305,8 @@ class ProjectShareService {
     required ProjectShareInstallResult result,
   }) async {
     final notifier = ref.read(activitiesProvider.notifier);
-    for (final id in result.addedTaskIds) {
-      await notifier.deleteActivity(id);
+    if (result.addedTaskIds.isNotEmpty) {
+      await notifier.deleteMultipleActivities(result.addedTaskIds);
     }
     if (result.createdNewProject) {
       await ProjectGroupsService.deleteProjectMeta(result.projectName);

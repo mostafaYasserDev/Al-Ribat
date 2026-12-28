@@ -128,17 +128,28 @@ Future<bool> _exportBackupInteractive() async {
   final name = 'al_ribat_backup_${DateTime.now().millisecondsSinceEpoch}.json';
 
   if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
+    File? tempFile;
     try {
       final dir = await getTemporaryDirectory();
       final path = '${dir.path}/$name';
-      final file = File(path);
-      await file.writeAsString(json, flush: true);
+      tempFile = File(path);
+      await tempFile.writeAsString(json, flush: true);
       final res = await AppSecurity.runExternalFlow(
         () => Share.shareXFiles([XFile(path)], subject: name),
       );
       return res.status != ShareResultStatus.dismissed;
     } catch (e, st) {
       reportError('BackupExportService', e, st);
+    } finally {
+      if (tempFile != null) {
+        try {
+          if (await tempFile.exists()) {
+            await tempFile.delete();
+          }
+        } catch (e, st) {
+          reportError('BackupExportService.deleteTempExport', e, st);
+        }
+      }
     }
   }
 
@@ -190,9 +201,33 @@ Future<String?> _pickBackupJson() async {
   return raw;
 }
 
+int _utf8ByteLength(String s, {int? stopAfter}) {
+  var bytes = 0;
+  for (var i = 0; i < s.length; i++) {
+    final unit = s.codeUnitAt(i);
+    if (unit < 0x80) {
+      bytes += 1;
+    } else if (unit < 0x800) {
+      bytes += 2;
+    } else if (unit >= 0xD800 &&
+        unit <= 0xDBFF &&
+        i + 1 < s.length &&
+        s.codeUnitAt(i + 1) >= 0xDC00 &&
+        s.codeUnitAt(i + 1) <= 0xDFFF) {
+      bytes += 4;
+      i++;
+    } else {
+      bytes += 3;
+    }
+    if (stopAfter != null && bytes > stopAfter) return bytes;
+  }
+  return bytes;
+}
+
 BackupSummary _inspectBackupJson(String raw) {
   if (raw.length > BackupExportService.maxBackupBytes ||
-      utf8.encode(raw).length > BackupExportService.maxBackupBytes) {
+      _utf8ByteLength(raw, stopAfter: BackupExportService.maxBackupBytes) >
+          BackupExportService.maxBackupBytes) {
     throw FormatException(ActiveL10n.current.backupInvalidSchema);
   }
   final decoded = jsonDecode(raw);
@@ -252,7 +287,8 @@ Future<void> _restoreBackupFromJson(
   BackupRestoreMode mode = BackupRestoreMode.replace,
 }) async {
   if (raw.length > BackupExportService.maxBackupBytes ||
-      utf8.encode(raw).length > BackupExportService.maxBackupBytes) {
+      _utf8ByteLength(raw, stopAfter: BackupExportService.maxBackupBytes) >
+          BackupExportService.maxBackupBytes) {
     throw FormatException(ActiveL10n.current.backupInvalidSchema);
   }
   final decoded = jsonDecode(raw);
@@ -592,14 +628,23 @@ Future<void> _restoreBackupFromMap(
       }
     } catch (e, st) {
       reportError('BackupExportService.restoreRollback', e, st);
-      await activitiesBox.clear();
-      if (prevActivities.isNotEmpty) await activitiesBox.putAll(prevActivities);
-      await reflBox.clear();
-      if (prevRefl.isNotEmpty) await reflBox.putAll(prevRefl);
-      await workBox.clear();
-      if (prevWork.isNotEmpty) await workBox.putAll(prevWork);
-      await meta.clear();
-      if (prevMeta.isNotEmpty) await meta.putAll(prevMeta);
+      Future<void> restoreBox(
+        Box<String> box,
+        Map<dynamic, String> snapshot,
+        String label,
+      ) async {
+        try {
+          await box.clear();
+          if (snapshot.isNotEmpty) await box.putAll(snapshot);
+        } catch (rbErr, rbSt) {
+          reportError('BackupExportService.rollback.$label', rbErr, rbSt);
+        }
+      }
+
+      await restoreBox(activitiesBox, prevActivities, 'activities');
+      await restoreBox(reflBox, prevRefl, 'reflections');
+      await restoreBox(workBox, prevWork, 'workSessions');
+      await restoreBox(meta, prevMeta, 'meta');
       rethrow;
     }
 
@@ -737,9 +782,12 @@ Map<String, String> _parseBackupV1Habits(Map<String, dynamic> decoded) {
 Map<String, String> _indexByEntityId(List<String> items) {
   final out = <String, String>{};
   for (final jsonStr in items) {
-    final map = jsonDecode(jsonStr) as Map<String, dynamic>;
-    final id = map['id']?.toString();
-    if (id == null || id.isEmpty) {
+    final decoded = jsonDecode(jsonStr);
+    if (decoded is! Map<String, dynamic>) {
+      throw const FormatException('Backup item must be a JSON object.');
+    }
+    final id = decoded['id'];
+    if (id is! String || id.isEmpty) {
       throw const FormatException('Backup item is missing required field: id.');
     }
     out[id] = jsonStr;

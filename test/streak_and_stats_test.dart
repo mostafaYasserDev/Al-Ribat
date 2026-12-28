@@ -36,7 +36,8 @@ void main() {
     );
   }
 
-  test('streakProvider resets a streak broken more than a day ago', () async {
+  test('streakProvider reports 0 for broken streak without mutating Hive',
+      () async {
     final box = metaBox!;
     await box.put('streak_count', '7');
     await box.put('streak_last_date', dayOffset(-3));
@@ -44,7 +45,8 @@ void main() {
     addTearDown(container.dispose);
 
     expect(await container.read(streakProvider.future), 0);
-    expect(box.get('streak_count'), '0');
+    // Read-only provider must not destructively overwrite Hive on read/clock glitch.
+    expect(box.get('streak_count'), '7');
   });
 
   test('streakProvider keeps a streak from yesterday', () async {

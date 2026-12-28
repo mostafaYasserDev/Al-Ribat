@@ -239,7 +239,23 @@ class FocusCountdownTaskHandler extends TaskHandler {
   }
 
   @override
-  Future<void> onDestroy(DateTime timestamp, bool isTimeout) async {}
+  Future<void> onDestroy(DateTime timestamp, bool isTimeout) async {
+    if (!isTimeout) return;
+    try {
+      final sp = await SharedPreferences.getInstance();
+      await sp.reload();
+      final endMs = sp.getInt(FocusForegroundPrefs.endMs);
+      if (endMs != null) {
+        final remain =
+            ((endMs - timestamp.millisecondsSinceEpoch) / 1000).ceil();
+        if (remain > 0) {
+          await sp.setInt(FocusForegroundPrefs.pausedRemainSec, remain);
+          await sp.setBool(FocusForegroundPrefs.paused, true);
+          await sp.remove(FocusForegroundPrefs.endMs);
+        }
+      }
+    } catch (_) {}
+  }
 
   Future<void> _handleButton(String id) async {
     while (_busy) {
@@ -266,8 +282,10 @@ class FocusCountdownTaskHandler extends TaskHandler {
         _isPaused = true;
         _pausedRemainSec = remain;
         _endMs = null;
-        await sp.setBool(FocusForegroundPrefs.paused, true);
+        // Write remaining seconds BEFORE setting paused=true so readers never
+        // observe paused=true with pausedRemainSec=0.
         await sp.setInt(FocusForegroundPrefs.pausedRemainSec, remain);
+        await sp.setBool(FocusForegroundPrefs.paused, true);
         await sp.remove(FocusForegroundPrefs.endMs);
       }
       FlutterForegroundTask.sendDataToMain(
@@ -350,6 +368,8 @@ class FocusCountdownTaskHandler extends TaskHandler {
     }
   }
 
+  bool _pausedNotificationRendered = false;
+
   Future<void> _handleTick() async {
     if (_busy) return;
     _busy = true;
@@ -363,23 +383,29 @@ class FocusCountdownTaskHandler extends TaskHandler {
         final rem = _pausedRemainSec;
         if (rem <= 0) {
           _isPaused = false;
+          _pausedNotificationRendered = false;
           await sp.setBool(FocusForegroundPrefs.paused, false);
           await FlutterForegroundTask.stopService();
           return;
         }
-        final timeStr = _formatTimer(rem);
-        final bar = _formatProgressBar(rem, _plannedMin * 60);
-        await FlutterForegroundTask.updateService(
-          notificationTitle: '⏸ $timeStr · ${ActiveL10n.current.fgPausedText}',
-          notificationText: bar.isEmpty ? _title : '$_title\n$bar',
-          notificationButtons: _kFocusPausedNotificationButtons,
-        );
-        FlutterForegroundTask.sendDataToMain(<String, dynamic>{
-          'type': 'focus_paused_tick',
-          'remainSec': rem,
-        });
+        // Only update notification once when entering pause to avoid waking
+        // the CPU and redrawing every second while paused.
+        if (!_pausedNotificationRendered) {
+          final plannedSec =
+              sp.getInt(FocusForegroundPrefs.plannedSec) ?? (_plannedMin * 60);
+          final timeStr = _formatTimer(rem);
+          final bar = _formatProgressBar(rem, plannedSec);
+          await FlutterForegroundTask.updateService(
+            notificationTitle:
+                '⏸ $timeStr · ${ActiveL10n.current.fgPausedText}',
+            notificationText: bar.isEmpty ? _title : '$_title\n$bar',
+            notificationButtons: _kFocusPausedNotificationButtons,
+          );
+          _pausedNotificationRendered = true;
+        }
         return;
       }
+      _pausedNotificationRendered = false;
 
       final end = _endMs;
       if (end == null) {

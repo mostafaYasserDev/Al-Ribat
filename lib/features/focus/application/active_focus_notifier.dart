@@ -187,44 +187,52 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
   }
 
   Future<void> _handleSavePartialFromForeground(Map data) async {
-    final current = state;
-    final title = data['title'] as String? ??
-        (current?.title ?? ActiveL10n.current.fgDefaultTitle);
-    final plannedRaw = data['plannedMin'];
-    final planned =
-        plannedRaw is int ? plannedRaw : (current?.plannedMinutes ?? 25);
-    final startedRaw = data['startedMs'];
-    final startedMs = startedRaw is int
-        ? startedRaw
-        : (current?.startedAt.millisecondsSinceEpoch ??
-            DateTime.now().millisecondsSinceEpoch);
-    final bgElapsedRaw = data['elapsedSec'];
-    final elapsedSec = current != null
-        ? _currentElapsedSeconds()
-        : (bgElapsedRaw is int ? bgElapsedRaw : null);
-    final linkedActId =
-        current?.linkedActivityId ?? data['linkedActivityId'] as String?;
-    final linkedActTitle =
-        current?.linkedActivityTitle ?? data['linkedActivityTitle'] as String?;
-    final modeName = current?.mode.name ?? data['mode'] as String?;
+    if (_isCompleting || _disposed) return;
+    _isCompleting = true;
+    try {
+      final current = state;
+      final title = data['title'] as String? ??
+          (current?.title ?? ActiveL10n.current.fgDefaultTitle);
+      final plannedRaw = data['plannedMin'];
+      final planned =
+          plannedRaw is int ? plannedRaw : (current?.plannedMinutes ?? 25);
+      final startedRaw = data['startedMs'];
+      final startedMs = startedRaw is int
+          ? startedRaw
+          : (current?.startedAt.millisecondsSinceEpoch ??
+              DateTime.now().millisecondsSinceEpoch);
+      final bgElapsedRaw = data['elapsedSec'];
+      final elapsedSec = current != null
+          ? _currentElapsedSeconds()
+          : (bgElapsedRaw is int ? bgElapsedRaw : null);
+      final linkedActId =
+          current?.linkedActivityId ?? data['linkedActivityId'] as String?;
+      final linkedActTitle = current?.linkedActivityTitle ??
+          data['linkedActivityTitle'] as String?;
+      final modeName = current?.mode.name ?? data['mode'] as String?;
 
-    _ticker?.cancel();
-    _targetEndAt = null;
-    _segmentStartedAt = null;
-    _accumulatedElapsedSec = 0;
-    state = null;
+      _ticker?.cancel();
+      _targetEndAt = null;
+      _segmentStartedAt = null;
+      _accumulatedElapsedSec = 0;
+      state = null;
+      unawaited(HomeWidgetSyncService.syncFocusState(null));
 
-    final session = await _saveSessionRecord(
-      title: title,
-      plannedMinutes: planned,
-      startedAt: DateTime.fromMillisecondsSinceEpoch(startedMs),
-      elapsedSeconds: elapsedSec,
-      completed: false,
-      linkedActivityId: linkedActId,
-      linkedActivityTitle: linkedActTitle,
-      mode: modeName,
-    );
-    ref.read(lastCompletedSessionProvider.notifier).state = session;
+      final session = await _saveSessionRecord(
+        title: title,
+        plannedMinutes: planned,
+        startedAt: DateTime.fromMillisecondsSinceEpoch(startedMs),
+        elapsedSeconds: elapsedSec,
+        completed: false,
+        linkedActivityId: linkedActId,
+        linkedActivityTitle: linkedActTitle,
+        mode: modeName,
+      );
+      if (_disposed) return;
+      ref.read(lastCompletedSessionProvider.notifier).state = session;
+    } finally {
+      _isCompleting = false;
+    }
   }
 
   int _currentElapsedSeconds([DateTime? now]) {
@@ -309,6 +317,9 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
     if (diffSeconds < 15) {
       diffSeconds = 15;
     }
+    if (diffSeconds > 720 * 60) {
+      diffSeconds = 720 * 60;
+    }
     final plannedMin = (diffSeconds / 60).ceil().clamp(1, 720);
 
     await startSession(
@@ -347,6 +358,10 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
   }) async {
     _ticker?.cancel();
     _isCompleting = false;
+    if (FocusForegroundService.isAndroidForegroundSupported) {
+      await FocusForegroundService.cancelCompletely();
+    }
+    if (_disposed) return;
     final now = DateTime.now();
     _accumulatedElapsedSec = 0;
     _segmentStartedAt = now;
@@ -368,6 +383,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
     );
 
     _startInternalTicker();
+    unawaited(HomeWidgetSyncService.syncFocusState(state));
   }
 
   void _startInternalTicker() {
@@ -476,6 +492,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
   }
 
   Future<void> cancelSession() async {
+    if (_isCompleting) return;
     _ticker?.cancel();
     _targetEndAt = null;
     _segmentStartedAt = null;
@@ -483,6 +500,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
     if (FocusForegroundService.isAndroidForegroundSupported) {
       await FocusForegroundService.cancelCompletely();
     }
+    if (_disposed) return;
     state = null;
     unawaited(HomeWidgetSyncService.syncFocusState(null));
   }
@@ -731,13 +749,13 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
       _targetEndAt = null;
       _segmentStartedAt = null;
       _accumulatedElapsedSec = 0;
+      state = null;
+      unawaited(HomeWidgetSyncService.syncFocusState(null));
       if (FocusForegroundService.isAndroidForegroundSupported) {
         await FocusForegroundService.clearAllSessionPrefs();
         await FocusForegroundService.consumePendingCompletion();
         await FlutterForegroundTask.stopService();
       }
-
-      state = null;
 
       final session = await _saveSessionRecord(
         title: title,
@@ -750,6 +768,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
         mode: modeName,
       );
 
+      if (_disposed) return;
       ref.read(lastCompletedSessionProvider.notifier).state = session;
 
       final quote = MotivationQuotes.randomLine();

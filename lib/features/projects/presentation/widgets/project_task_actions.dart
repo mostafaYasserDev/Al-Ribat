@@ -54,12 +54,14 @@ class ProjectTaskActions {
       activity: act,
       dateStr: d,
       onToggleDone: () async {
+        final rootCtx = Navigator.of(anchorContext).context;
         Navigator.pop(anchorContext);
-        await toggleDone(anchorContext, ref, act);
+        await toggleDone(rootCtx, ref, act);
       },
       onEdit: () {
+        final rootCtx = Navigator.of(anchorContext).context;
         Navigator.pop(anchorContext);
-        editActivity(anchorContext, ref, act);
+        editActivity(rootCtx, ref, act);
       },
       onDelete: () async {
         final rootCtx = Navigator.of(anchorContext).context;
@@ -105,19 +107,20 @@ class ProjectTaskActions {
         }
       },
       onAddProgress: () {
+        final rootCtx = Navigator.of(anchorContext).context;
         Navigator.pop(anchorContext);
         ActivityAddProgressSheet.show(
-          anchorContext,
+          rootCtx,
           activity: act,
           dateStr: d,
           onAdd: (val) async {
             await ref
                 .read(activitiesProvider.notifier)
                 .addProgress(act, d, val);
-            if (anchorContext.mounted) {
+            if (rootCtx.mounted) {
               appSnack(
-                anchorContext,
-                AppLocalizations.of(anchorContext).projTaskAddedProgressSnack(
+                rootCtx,
+                AppLocalizations.of(rootCtx).projTaskAddedProgressSnack(
                   '$val',
                   act.goalUnit ?? '',
                   act.title,

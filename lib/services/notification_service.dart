@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
 import 'package:al_ribat/core/errors/error_reporter.dart';
@@ -22,8 +24,22 @@ import 'notification_sound_platform.dart';
 Future<void> ribatNotificationBackgroundCallback(
   NotificationResponse response,
 ) async {
+  WidgetsFlutterBinding.ensureInitialized();
   final actionId = response.actionId;
   final payload = response.payload ?? '';
+  if (actionId == null || payload.isEmpty) return;
+
+  final plugin = FlutterLocalNotificationsPlugin();
+  const android = AndroidInitializationSettings('@mipmap/ic_launcher');
+  const darwin = DarwinInitializationSettings(
+    requestAlertPermission: false,
+    requestBadgePermission: false,
+    requestSoundPermission: false,
+  );
+  await plugin.initialize(
+    const InitializationSettings(android: android, iOS: darwin, macOS: darwin),
+  );
+
   if (actionId == NotificationActions.prayerDone &&
       payload.startsWith('prayer|')) {
     final parts = payload.split('|');
@@ -33,10 +49,92 @@ Future<void> ribatNotificationBackgroundCallback(
       final followUpId = int.tryParse(parts[3]);
       await PrayerCheckInStore.recordBackgroundCheckIn(phaseName, dayKey);
       if (followUpId != null) {
-        final plugin = FlutterLocalNotificationsPlugin();
         await plugin.cancel(followUpId);
       }
     }
+    return;
+  }
+
+  if ((actionId == NotificationActions.prayerSnooze15 &&
+          payload.startsWith('prayer|')) ||
+      (actionId == NotificationActions.taskSnooze30 &&
+          payload.startsWith('task|'))) {
+    try {
+      tz_data.initializeTimeZones();
+    } catch (_) {}
+    final isPrayer = actionId == NotificationActions.prayerSnooze15;
+    final minutes = isPrayer ? 15 : 30;
+    final parts = payload.split('|');
+    final key = parts.length >= 2 ? parts[1] : payload;
+    final snoozeId = isPrayer
+        ? 970 + (PrayerPhase.fromName(key)?.index ?? 0)
+        : 9800 + (key.hashCode.abs() % 100);
+    final when = tz.TZDateTime.now(tz.local).add(Duration(minutes: minutes));
+    final channelId = isPrayer
+        ? buildNotificationChannelId(
+            NotificationCategory.prayer,
+            NotificationSoundOption.calm,
+          )
+        : buildNotificationChannelId(
+            NotificationCategory.task,
+            NotificationSoundOption.calm,
+          );
+    final l10n = ActiveL10n.current;
+    final title = isPrayer
+        ? _prayerFollowUpTitle(
+            PrayerPhase.fromName(key) ?? PrayerPhase.fajr,
+            when,
+          )
+        : l10n.notifTasksSectionHeader;
+    final body =
+        isPrayer ? l10n.notifPrayerCheckBody : l10n.notifTaskBodyDefault;
+    final details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        channelId,
+        isPrayer ? l10n.notifPrePrayerChannel : l10n.notifTasksSectionHeader,
+        importance: Importance.high,
+        priority: Priority.high,
+        actions: isPrayer
+            ? [
+                AndroidNotificationAction(
+                  NotificationActions.prayerDone,
+                  l10n.notifActionPrayed,
+                  showsUserInterface: false,
+                  cancelNotification: true,
+                ),
+                AndroidNotificationAction(
+                  NotificationActions.prayerSnooze15,
+                  l10n.notifActionSnooze15,
+                  showsUserInterface: false,
+                  cancelNotification: true,
+                ),
+              ]
+            : [
+                AndroidNotificationAction(
+                  NotificationActions.taskSnooze30,
+                  l10n.notifActionSnooze30,
+                  showsUserInterface: false,
+                  cancelNotification: true,
+                ),
+              ],
+      ),
+      iOS: const DarwinNotificationDetails(
+        presentAlert: true,
+        presentBadge: true,
+        presentSound: true,
+      ),
+    );
+    await plugin.zonedSchedule(
+      snoozeId,
+      title,
+      body,
+      when,
+      details,
+      payload: payload,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime,
+    );
   }
 }
 
@@ -79,6 +177,7 @@ class NotificationService {
   final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();
   late final Future<void> _ready;
+  Future<void> _prayerScheduleQueue = Future<void>.value();
   Future<void> _activityScheduleQueue = Future<void>.value();
   AppSettings? _lastSettings;
   List<PrayerTime> _lastPrayerWindowRefs = const [];
@@ -166,13 +265,17 @@ class NotificationService {
       ...prayers,
       if (tomorrowFajr != null) tomorrowFajr,
     ];
-    return _schedulePrayerNotifications(
-      this,
-      prayers,
-      settings,
-      tomorrowFajr: tomorrowFajr,
-      additionalPrayers: additionalPrayers,
+    final next = _prayerScheduleQueue.then(
+      (_) => _schedulePrayerNotifications(
+        this,
+        prayers,
+        settings,
+        tomorrowFajr: tomorrowFajr,
+        additionalPrayers: additionalPrayers,
+      ),
     );
+    _prayerScheduleQueue = next.catchError((_) {});
+    return next;
   }
 
   Future<void> scheduleActivityNotifications(
@@ -557,6 +660,51 @@ Future<void> _handleForegroundNotificationResponse(
           payload: payload,
         );
       }
+    }
+  } else if (actionId == NotificationActions.taskSnooze30 &&
+      payload.startsWith('task|')) {
+    final taskId = payload.substring('task|'.length);
+    if (taskId.isNotEmpty) {
+      final settings = service._lastSettings ?? AppSettings.defaults;
+      final channelId = buildNotificationChannelId(
+        NotificationCategory.task,
+        settings.taskSound,
+        customVersion: settings.customTaskSound?.channelVersion ?? 1,
+      );
+      final when = tz.TZDateTime.now(tz.local).add(
+        const Duration(minutes: 30),
+      );
+      final l10n = ActiveL10n.current;
+      final snoozeId = 9800 + (taskId.hashCode.abs() % 100);
+      await _zonedScheduleWithFallback(
+        service: service,
+        id: snoozeId,
+        title: l10n.notifTasksSectionHeader,
+        body: l10n.notifTaskBodyDefault,
+        when: when,
+        details: NotificationDetails(
+          android: AndroidNotificationDetails(
+            channelId,
+            l10n.notifTasksSectionHeader,
+            importance: Importance.high,
+            priority: Priority.high,
+            actions: [
+              AndroidNotificationAction(
+                NotificationActions.taskSnooze30,
+                l10n.notifActionSnooze30,
+                showsUserInterface: false,
+                cancelNotification: true,
+              ),
+            ],
+          ),
+          iOS: const DarwinNotificationDetails(
+            presentAlert: true,
+            presentBadge: true,
+            presentSound: true,
+          ),
+        ),
+        payload: payload,
+      );
     }
   }
 
@@ -944,6 +1092,10 @@ Future<void> _scheduleDailySummaries(
           body: l10n.notifMorningBody(pendingTasksCount, nextLabel),
           when: tz.TZDateTime.from(morningWhen, tz.local),
           details: detailsMorning,
+          matchDateTimeComponents:
+              settings.morningSummaryMode == SummaryTimingMode.fixedTime
+                  ? DateTimeComponents.time
+                  : null,
           payload: 'summary|morning',
         );
       } catch (e, st) {
@@ -998,6 +1150,10 @@ Future<void> _scheduleDailySummaries(
           ),
           when: tz.TZDateTime.from(eveningWhen, tz.local),
           details: detailsEvening,
+          matchDateTimeComponents:
+              settings.eveningSummaryMode == SummaryTimingMode.fixedTime
+                  ? DateTimeComponents.time
+                  : null,
           payload: 'summary|evening',
         );
       } catch (e, st) {

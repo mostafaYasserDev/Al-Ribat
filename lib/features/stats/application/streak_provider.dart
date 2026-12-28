@@ -23,8 +23,7 @@ final streakProvider = FutureProvider<int>((ref) async {
     return streak;
   }
 
-  // Streak broken: reset to 0
-  await box.put('streak_count', '0');
+  // Read-only provider: report 0 without mutating Hive on a read/clock glitch.
   return 0;
 });
 

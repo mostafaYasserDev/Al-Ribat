@@ -277,7 +277,7 @@ class ProjectSharePackage {
             t.repeatDays,
             t.repetition,
           ),
-          type: t.type,
+          type: t.linkedPrayer == null ? ActivityType.independent : t.type,
           linkedPrayer: t.linkedPrayer,
           isMeasurable: t.isMeasurable && validGoal != null,
           targetGoal: validGoal,
@@ -927,7 +927,7 @@ class ProjectShareCodec {
         .replaceAll(_unsafeFileNameChars, '_')
         .replaceAll(RegExp(r'_+'), '_')
         .trim();
-    final clipped = base.length > 40 ? base.substring(0, 40) : base;
+    final clipped = _safeTruncate(base, 40);
     final safe = clipped.isEmpty ? 'project' : clipped;
     return '$safe.${ProjectSharePackage.fileExtension}';
   }

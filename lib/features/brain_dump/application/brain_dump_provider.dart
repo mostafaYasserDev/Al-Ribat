@@ -5,6 +5,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:intl/intl.dart';
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import '../domain/brain_dump_item.dart';
 
@@ -15,18 +16,24 @@ final brainDumpProvider =
 
 class BrainDumpNotifier extends Notifier<List<BrainDumpItem>> {
   static const _storageKey = 'brain_dump_v1';
+  static const _corruptBackupKey = 'brain_dump_v1_corrupt_backup';
 
   @override
   List<BrainDumpItem> build() {
     if (!Hive.isBoxOpen('meta_box')) return const [];
-    final raw = Hive.box<String>('meta_box').get(_storageKey);
+    final box = Hive.box<String>('meta_box');
+    final raw = box.get(_storageKey);
     if (raw == null || raw.isEmpty) return const [];
     try {
       final list = jsonDecode(raw) as List;
       return list
           .map((e) => BrainDumpItem.fromJson(e as Map<String, dynamic>))
           .toList();
-    } catch (_) {
+    } catch (e, st) {
+      reportError('BrainDumpNotifier.build', e, st);
+      if (box.get(_corruptBackupKey) == null) {
+        box.put(_corruptBackupKey, raw);
+      }
       return const [];
     }
   }
@@ -93,6 +100,7 @@ class BrainDumpNotifier extends Notifier<List<BrainDumpItem>> {
 
     final activitiesNotifier = ref.read(activitiesProvider.notifier);
 
+    final toAdd = <ActivityItem>[];
     var seq = 0;
     for (final s in suggestions) {
       final title = s.title.trim();
@@ -108,19 +116,25 @@ class BrainDumpNotifier extends Notifier<List<BrainDumpItem>> {
           ? DateTime(tomorrow.year, tomorrow.month, tomorrow.day)
           : now;
 
-      final act = ActivityItem(
-        id: '${DateTime.now().microsecondsSinceEpoch}_$seq',
-        title: title,
-        repetition: s.repetition,
-        targetDate: targetDate,
-        repeatDays: repeatDays,
-        type:
-            s.linkedPrayer != null ? s.activityType : ActivityType.independent,
-        linkedPrayer: s.linkedPrayer,
-        projectName: s.projectName,
-        createdAt: startDate,
+      toAdd.add(
+        ActivityItem(
+          id: '${DateTime.now().microsecondsSinceEpoch}_$seq',
+          title: title,
+          repetition: s.repetition,
+          targetDate: targetDate,
+          repeatDays: repeatDays,
+          type: s.linkedPrayer != null
+              ? s.activityType
+              : ActivityType.independent,
+          linkedPrayer: s.linkedPrayer,
+          projectName: s.projectName,
+          createdAt: startDate,
+        ),
       );
-      await activitiesNotifier.addActivity(act);
+    }
+
+    if (toAdd.isNotEmpty) {
+      await activitiesNotifier.addMultipleActivities(toAdd);
     }
 
     if (removeDumpId != null) {
