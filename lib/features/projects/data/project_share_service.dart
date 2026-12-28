@@ -13,6 +13,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import '../domain/project_share_package.dart';
+import 'project_share_codec.dart';
 import 'project_metadata_service.dart';
 
 class ProjectShareInstallResult {

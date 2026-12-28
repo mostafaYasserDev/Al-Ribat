@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import '../domain/project_share_package.dart';
+import 'project_share_codec.dart';
 import '../presentation/widgets/import_project_sheet.dart';
 
 /// Listens for `.ribat` files opened from outside the app (Telegram, WhatsApp,

@@ -9,7 +9,7 @@ import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/activities/presentation/widgets/add_activity_sheet.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
-import '../data/project_metadata_service.dart';
+import '../application/project_metadata_facade.dart';
 import '../domain/project_aggregate.dart';
 import 'project_aggregate_ui.dart';
 import 'widgets/anchored_popover.dart';

@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/features/focus/application/focus_time_labels.dart';
 import 'package:al_ribat/features/focus/focus.dart';
 
 class _FakeWorkSessionRepo implements WorkSessionRepository {
@@ -92,20 +93,20 @@ void main() {
 
     test('formatDurationReadable formats minutes and hours cleanly in Arabic',
         () {
-      expect(FocusTimeFormatter.formatDurationReadable(0), '0د');
-      expect(FocusTimeFormatter.formatDurationReadable(25), '25د');
-      expect(FocusTimeFormatter.formatDurationReadable(60), '1س');
-      expect(FocusTimeFormatter.formatDurationReadable(90), '1س 30د');
-      expect(FocusTimeFormatter.formatDurationReadable(649), '10س 49د');
-      expect(FocusTimeFormatter.formatDurationReadable(-5), '0د');
+      expect(FocusTimeLabels.formatDurationReadable(0), '0د');
+      expect(FocusTimeLabels.formatDurationReadable(25), '25د');
+      expect(FocusTimeLabels.formatDurationReadable(60), '1س');
+      expect(FocusTimeLabels.formatDurationReadable(90), '1س 30د');
+      expect(FocusTimeLabels.formatDurationReadable(649), '10س 49د');
+      expect(FocusTimeLabels.formatDurationReadable(-5), '0د');
     });
 
     test('formatSecondsReadable preserves seconds for short sessions', () {
-      expect(FocusTimeFormatter.formatSecondsReadable(0), '0ث');
-      expect(FocusTimeFormatter.formatSecondsReadable(45), '45ث');
-      expect(FocusTimeFormatter.formatSecondsReadable(95), '1د 35ث');
-      expect(FocusTimeFormatter.formatSecondsReadable(25 * 60), '25د');
-      expect(FocusTimeFormatter.formatSecondsReadable(90 * 60), '1س 30د');
+      expect(FocusTimeLabels.formatSecondsReadable(0), '0ث');
+      expect(FocusTimeLabels.formatSecondsReadable(45), '45ث');
+      expect(FocusTimeLabels.formatSecondsReadable(95), '1د 35ث');
+      expect(FocusTimeLabels.formatSecondsReadable(25 * 60), '25د');
+      expect(FocusTimeLabels.formatSecondsReadable(90 * 60), '1س 30د');
     });
 
     test('roundToNearestMinute rounds at 30-second threshold', () {

@@ -4,7 +4,7 @@ import 'package:intl/intl.dart' hide TextDirection;
 
 import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../domain/active_focus_state.dart';
-import '../../domain/focus_time_formatter.dart';
+import '../../application/focus_time_labels.dart';
 
 /// Instant Apple-style sliding segmented control for switching focus modes.
 class FocusModeSelector extends StatelessWidget {
@@ -58,8 +58,8 @@ class FocusModeSelector extends StatelessWidget {
             remainingPrayerMinutes != null) {
           final formatted =
               DateFormat('hh:mm a', localeCode).format(nextPrayerTime!);
-          final readable = FocusTimeFormatter.formatDurationReadable(
-              remainingPrayerMinutes!);
+          final readable =
+              FocusTimeLabels.formatDurationReadable(remainingPrayerMinutes!);
           return l10n.focusModeUntilDesc(nextPrayerName!, formatted, readable);
         }
         return l10n.focusModeUntilFallback;

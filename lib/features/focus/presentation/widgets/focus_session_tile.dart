@@ -5,7 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 
 import '../../domain/active_focus_state.dart';
-import '../../domain/focus_time_formatter.dart';
+import '../../application/focus_time_labels.dart';
 import '../../domain/work_session_item.dart';
 
 class FocusSessionTile extends StatelessWidget {
@@ -38,9 +38,9 @@ class FocusSessionTile extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final actualSec = session.endedAt.difference(session.startedAt).inSeconds;
-    final actualText = FocusTimeFormatter.formatSecondsReadable(actualSec);
+    final actualText = FocusTimeLabels.formatSecondsReadable(actualSec);
     final plannedText =
-        FocusTimeFormatter.formatDurationReadable(session.plannedMinutes);
+        FocusTimeLabels.formatDurationReadable(session.plannedMinutes);
 
     final l10n = AppLocalizations.of(context);
     final durationInfo = session.plannedMinutes > 0

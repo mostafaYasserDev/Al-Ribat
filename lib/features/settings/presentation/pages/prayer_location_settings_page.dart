@@ -11,8 +11,7 @@ import '../../../../core/errors/error_reporter.dart';
 import '../../../../core/ui_feedback.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
-import '../../../prayer/data/location_search_service.dart';
-import '../../../prayer/data/prayer_repository_impl.dart';
+import '../../../prayer/application/location_search_facade.dart';
 import '../../../prayer/domain/location_prayer_defaults.dart';
 import '../../../prayer/presentation/widgets/manual_location_dialog.dart';
 import '../widgets/settings_ui_components.dart';
@@ -138,7 +137,7 @@ class _PrayerLocationSettingsPageState
       return;
     }
 
-    final cachedGps = PrayerRepositoryImpl.cachedGpsCoordinates();
+    final cachedGps = cachedGpsCoordinates();
     final updated = settings.copyWith(prayerLocationMode: mode);
     if (cachedGps != null) {
       final smart = LocationPrayerDefaults.infer(
@@ -162,7 +161,7 @@ class _PrayerLocationSettingsPageState
     ref.invalidate(todayPrayerScheduleProvider);
     ref.invalidate(prayerScheduleProvider);
     final schedule = await ref.read(prayerScheduleProvider.future);
-    final cachedGps = PrayerRepositoryImpl.cachedGpsCoordinates();
+    final cachedGps = cachedGpsCoordinates();
     if (!mounted) return;
     if (cachedGps != null) {
       appSnack(
@@ -438,7 +437,7 @@ class _PrayerLocationSettingsPageState
     AppLocalizations l10n,
     AppSettings settings,
   ) {
-    final cachedGps = PrayerRepositoryImpl.cachedGpsCoordinates();
+    final cachedGps = cachedGpsCoordinates();
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: Column(

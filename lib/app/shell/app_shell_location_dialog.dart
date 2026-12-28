@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:hive_flutter/hive_flutter.dart' show Box;
 
 import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/errors/error_reporter.dart';
@@ -19,7 +19,7 @@ import 'package:al_ribat/features/settings/presentation/widgets/settings_ui_comp
 import 'package:al_ribat/services/app_permissions.dart';
 
 Future<void> showLocationModeDialog(BuildContext context, WidgetRef ref) async {
-  final box = Hive.box<String>('meta_box');
+  final box = ref.read(metaBoxProvider);
   if (box.get('location_pref_v1') == '1') return;
 
   await showGeneralDialog<void>(

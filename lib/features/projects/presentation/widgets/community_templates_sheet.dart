@@ -7,7 +7,7 @@ import 'package:al_ribat/core/theme/app_icons.dart';
 import 'package:al_ribat/core/ui/design_system.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
-import '../../data/cloud_project_share_service.dart';
+import '../../application/project_metadata_facade.dart';
 import 'import_project_sheet.dart';
 import 'project_templates_sheet.dart';
 

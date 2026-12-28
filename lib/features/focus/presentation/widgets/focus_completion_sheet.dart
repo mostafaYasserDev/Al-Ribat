@@ -11,7 +11,7 @@ import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../application/active_focus_notifier.dart';
-import '../../domain/focus_time_formatter.dart';
+import '../../application/focus_time_labels.dart';
 import '../../domain/work_session_item.dart';
 import 'focus_linked_task_card.dart';
 
@@ -127,7 +127,7 @@ class _FocusCompletionSheetState extends ConsumerState<FocusCompletionSheet> {
     final l10n = AppLocalizations.of(context);
     final s = widget.session;
     final actualSec = s.endedAt.difference(s.startedAt).inSeconds;
-    final durationLabel = FocusTimeFormatter.formatSecondsReadable(actualSec);
+    final durationLabel = FocusTimeLabels.formatSecondsReadable(actualSec);
     final disableAnimations = MediaQuery.disableAnimationsOf(context);
     final accent = isDark ? _celebrationLight : _celebrationColor;
 

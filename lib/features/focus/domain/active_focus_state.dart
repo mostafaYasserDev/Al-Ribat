@@ -1,23 +1,8 @@
-import 'package:al_ribat/core/l10n/active_l10n.dart';
-
 enum FocusSessionMode {
   untilPrayer,
   pomodoro,
   customTimer,
-  openStopwatch;
-
-  String get arabicLabel {
-    switch (this) {
-      case FocusSessionMode.untilPrayer:
-        return ActiveL10n.current.focusModeRibat;
-      case FocusSessionMode.pomodoro:
-        return ActiveL10n.current.focusModePomodoro;
-      case FocusSessionMode.customTimer:
-        return ActiveL10n.current.focusModeCustom;
-      case FocusSessionMode.openStopwatch:
-        return ActiveL10n.current.focusModeOpen;
-    }
-  }
+  openStopwatch,
 }
 
 class ActiveFocusState {

@@ -11,7 +11,7 @@ import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/settings/presentation/widgets/settings_action_sheet.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
-import '../data/project_metadata_service.dart';
+import '../application/project_metadata_facade.dart';
 import 'project_details_screen.dart';
 import 'widgets/general_tasks_bottom_card.dart';
 import 'widgets/new_project_dialog.dart';

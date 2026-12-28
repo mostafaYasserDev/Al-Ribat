@@ -13,7 +13,7 @@ import 'package:al_ribat/core/theme/app_moods.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
-import '../../projects/data/project_metadata_service.dart';
+import '../../projects/application/project_metadata_facade.dart';
 import '../../settings/presentation/widgets/settings_action_sheet.dart';
 import '../domain/reflection_entry.dart';
 import 'widgets/apple_morph_route.dart';

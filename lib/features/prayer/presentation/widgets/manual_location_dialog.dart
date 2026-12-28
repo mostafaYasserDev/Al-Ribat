@@ -8,7 +8,7 @@ import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/prayer/domain/location_prayer_defaults.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
-import '../../data/location_search_service.dart';
+import '../../application/location_search_facade.dart';
 
 /// Polished Apple/Telegram bottom-sheet city picker with search on top,
 /// concise locale-aware popular cities, instant local filtering, and automatic

@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../settings/presentation/widgets/settings_ui_components.dart';
 import '../../application/ai_providers.dart';
-import '../../data/model_download_manager.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import 'ai_model_download_sheet.dart';
 

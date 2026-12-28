@@ -7,6 +7,7 @@ import 'package:intl/intl.dart' hide TextDirection;
 import 'package:al_ribat/features/projects/presentation/widgets/anchored_popover.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../domain/active_focus_state.dart';
+import '../../application/focus_time_labels.dart';
 import '../../domain/focus_time_formatter.dart';
 import 'animated_timer_digits.dart';
 
@@ -506,7 +507,7 @@ class FocusTimerCard extends StatelessWidget {
         final formattedAdhan =
             DateFormat('hh:mm a', localeCode).format(nextPrayerTime!);
         final readable =
-            FocusTimeFormatter.formatDurationReadable(remainingPrayerMinutes!);
+            FocusTimeLabels.formatDurationReadable(remainingPrayerMinutes!);
         return l10n.focusSubAdhanDuration(readable, formattedAdhan);
       }
       return l10n.focusModeUntilFallback;

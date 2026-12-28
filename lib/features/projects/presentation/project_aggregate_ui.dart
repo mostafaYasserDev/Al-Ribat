@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:al_ribat/core/theme/app_icons.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
-import '../data/project_metadata_service.dart';
+import '../application/project_metadata_facade.dart';
 import '../domain/project_aggregate.dart';
 import '../domain/project_models.dart';
 

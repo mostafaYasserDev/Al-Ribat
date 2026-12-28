@@ -7,6 +7,7 @@ import 'package:al_ribat/features/ai_assistant/application/ai_prompt_builder.dar
 import 'package:al_ribat/features/ai_assistant/domain/ai_context_snapshot.dart';
 import 'package:al_ribat/features/ai_assistant/domain/ai_user_style_profile.dart';
 import 'package:al_ribat/features/brain_dump/application/brain_dump_provider.dart';
+import 'package:al_ribat/features/projects/data/project_share_codec.dart';
 import 'package:al_ribat/features/projects/domain/project_share_package.dart';
 import 'package:al_ribat/features/reflections/domain/reflection_entry.dart';
 import 'package:al_ribat/services/backup_export_service.dart';

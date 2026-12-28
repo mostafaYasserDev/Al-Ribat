@@ -16,6 +16,8 @@ import '../data/local_context_builder.dart';
 import '../data/local_llm_client.dart';
 import '../data/local_reflection_summarizer.dart';
 import '../data/model_download_manager.dart';
+export '../data/model_download_manager.dart'
+    show ModelDownloadProgress, ModelDownloadStatus;
 import '../domain/ai_chat_session.dart';
 import '../domain/ai_context_snapshot.dart';
 import '../domain/ai_local_model_spec.dart';

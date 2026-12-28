@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 
 import '../domain/project_share_package.dart';
+import 'project_share_codec.dart';
 import 'project_metadata_service.dart';
 
 enum CloudShareErrorCode {

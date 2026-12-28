@@ -5,7 +5,7 @@ import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/ui/error_view.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
-import '../../domain/focus_time_formatter.dart';
+import '../../application/focus_time_labels.dart';
 import 'focus_session_tile.dart';
 
 class FocusHistorySheet extends ConsumerWidget {
@@ -99,7 +99,7 @@ class FocusHistorySheet extends ConsumerWidget {
                               ),
                               child: Text(
                                 AppLocalizations.of(context).focusHistoryToday(
-                                  FocusTimeFormatter.formatSecondsReadable(
+                                  FocusTimeLabels.formatSecondsReadable(
                                     todaySeconds,
                                   ),
                                 ),

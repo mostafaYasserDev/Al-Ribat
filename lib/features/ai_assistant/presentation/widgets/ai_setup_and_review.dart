@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../settings/presentation/widgets/settings_ui_components.dart';
+import '../../application/ai_local_model_l10n.dart';
 import '../../application/ai_providers.dart';
 import '../../domain/ai_context_snapshot.dart';
 import '../../domain/ai_local_model_spec.dart';

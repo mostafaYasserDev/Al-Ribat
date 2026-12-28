@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_moods.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../projects/data/project_metadata_service.dart';
+import '../../../projects/application/project_metadata_facade.dart';
 import '../../../settings/presentation/widgets/settings_action_sheet.dart';
 import '../../../settings/presentation/widgets/settings_ui_components.dart';
 

@@ -10,9 +10,7 @@ import 'package:al_ribat/core/ui/design_system.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
-import '../../data/cloud_project_share_service.dart';
-import '../../data/project_metadata_service.dart';
-import '../../data/project_share_service.dart';
+import '../../application/project_metadata_facade.dart';
 import '../../domain/project_share_package.dart';
 
 class ImportProjectSheet extends ConsumerStatefulWidget {

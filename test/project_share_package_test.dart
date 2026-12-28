@@ -5,6 +5,7 @@ import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
 import 'package:al_ribat/features/projects/data/cloud_project_share_service.dart';
 import 'package:al_ribat/features/projects/domain/project_models.dart';
+import 'package:al_ribat/features/projects/data/project_share_codec.dart';
 import 'package:al_ribat/features/projects/domain/project_share_package.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -7,7 +7,7 @@ import 'package:al_ribat/core/theme/app_design_tokens.dart';
 import 'package:al_ribat/core/ui/design_system.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
-import 'package:al_ribat/features/projects/data/project_metadata_service.dart';
+import 'package:al_ribat/features/projects/application/project_metadata_facade.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 
 /// Bottom sheet allowing users to select multiple existing tasks and assign

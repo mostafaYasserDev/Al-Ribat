@@ -13,7 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('catalog contains a single strong GGUF model (Qwen 3 4B Q5)', () {
-    final c = LocalModelSpec.catalog;
+    const c = LocalModelSpec.catalog;
     expect(c.length, 1);
     expect(c.first.id, 'qwen3-4b-2507-q5');
     expect(c.first.downloadUrl.endsWith('.gguf'), isTrue);

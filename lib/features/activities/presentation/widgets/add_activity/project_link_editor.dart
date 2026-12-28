@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
-import 'package:al_ribat/features/projects/data/project_metadata_service.dart';
+import 'package:al_ribat/features/projects/application/project_metadata_facade.dart';
 import 'package:al_ribat/features/projects/domain/project_aggregate.dart';
 import 'package:al_ribat/features/projects/presentation/project_aggregate_ui.dart';
 import 'package:al_ribat/features/projects/presentation/widgets/anchored_popover.dart';

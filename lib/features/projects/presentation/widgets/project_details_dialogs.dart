@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
-import '../../data/project_metadata_service.dart';
+import '../../application/project_metadata_facade.dart';
 
 class ProjectDetailsDialogs {
   static Future<T?> _showApplePopup<T>(

@@ -6,19 +6,15 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 import 'package:intl/intl.dart' show DateFormat;
-import 'package:path_provider/path_provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../application/providers.dart';
 import '../../../../core/app_startup.dart';
-import '../../../../core/security/app_security.dart';
 import '../../../../core/ui_confirm.dart';
 import '../../../../core/ui_feedback.dart';
 import 'package:al_ribat/features/ai_assistant/application/ai_providers.dart';
 import 'package:al_ribat/features/brain_dump/application/brain_dump_provider.dart';
-import 'package:al_ribat/features/focus/application/active_focus_notifier.dart';
+import 'package:al_ribat/features/settings/application/app_reset_service.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../../../services/backup/local_auto_backup_service.dart';
@@ -26,7 +22,6 @@ import '../../../../services/backup_export_service.dart';
 import '../../../../services/calendar/google_calendar_sync_service.dart';
 import '../../../../services/calendar/ics_export_service.dart';
 import '../../../../services/cloud_sync_service.dart';
-import '../../../../services/focus_foreground_service.dart';
 import '../../../../services/google/google_drive_backup_service.dart';
 import '../widgets/settings_action_sheet.dart';
 import '../widgets/settings_ui_components.dart';
@@ -493,54 +488,8 @@ class _SyncBackupSettingsPageState
     if (!confirmed || !mounted) return;
 
     await _run(() async {
-      await ref.read(activeFocusProvider.notifier).cancelSession();
-      if (FocusForegroundService.isAndroidForegroundSupported) {
-        await FocusForegroundService.cancelCompletely();
-      }
-      await Hive.box<String>('activities_box').clear();
-      await Hive.box<String>('reflections_box').clear();
-      await Hive.box<String>('work_sessions_box').clear();
-
-      final meta = Hive.box<String>('meta_box');
-      if (isFactory) {
-        await meta.clear();
-        if (Hive.isBoxOpen('ai_secrets_box')) {
-          await Hive.box<String>('ai_secrets_box').clear();
-        }
-        try {
-          await ref.read(localLlmClientProvider).dispose();
-          final baseDir = await getApplicationSupportDirectory();
-          final modelsDir = Directory('${baseDir.path}/ai_models');
-          if (await modelsDir.exists()) {
-            await modelsDir.delete(recursive: true);
-          }
-        } catch (_) {}
-        await AppSecurity.removePin();
-        final sp = await SharedPreferences.getInstance();
-        await sp.clear();
-        await ref
-            .read(settingsProvider.notifier)
-            .updateSettings(AppSettings.defaults);
-      } else {
-        final keysToDelete = meta.keys.whereType<String>().where((k) {
-          return k == 'brain_dump_v1' ||
-              k == 'prayer_checkins_v1' ||
-              k == 'streak_count' ||
-              k == 'streak_last_date' ||
-              k.startsWith('proj_groups_meta_') ||
-              k.startsWith('proj_info_') ||
-              k.startsWith('ai_chat_') ||
-              k == 'ai_active_session_id_v1' ||
-              k == 'ai_user_style_profile_v1' ||
-              k == 'ai_dismissed_alerts_v1' ||
-              k == GoogleCalendarSyncService.syncMapKey ||
-              k == GoogleCalendarSyncService.calendarIdKey ||
-              k == GoogleCalendarSyncService.lastSyncAtKey ||
-              k == GoogleCalendarSyncService.autoSyncEnabledKey;
-        }).toList();
-        await meta.deleteAll(keysToDelete);
-        if (mounted) setState(() => _gcalAutoSync = false);
-      }
+      await ref.read(appResetServiceProvider).reset(isFactory: isFactory);
+      if (!isFactory && mounted) setState(() => _gcalAutoSync = false);
       _invalidateAll();
     }, isFactory ? l10n.syncResetFactoryDone : l10n.syncResetDataDone);
   }
