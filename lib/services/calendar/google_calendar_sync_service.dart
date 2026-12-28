@@ -80,13 +80,19 @@ abstract final class GoogleCalendarSyncService {
 
     // Look for an existing Al-Ribat calendar before creating a new one
     // (match by language-independent marker first, then summary).
-    final listResp = await GoogleAccountService.authorizedRequest(
-      method: 'GET',
-      uri:
-          Uri.https('www.googleapis.com', '/calendar/v3/users/me/calendarList'),
-      scopes: const [_scope],
-    );
-    if (listResp.statusCode >= 200 && listResp.statusCode < 300) {
+    String? pageToken;
+    for (var page = 0; page < 10; page++) {
+      final listUri = Uri.https(
+        'www.googleapis.com',
+        '/calendar/v3/users/me/calendarList',
+        pageToken == null ? null : {'pageToken': pageToken},
+      );
+      final listResp = await GoogleAccountService.authorizedRequest(
+        method: 'GET',
+        uri: listUri,
+        scopes: const [_scope],
+      );
+      if (listResp.statusCode < 200 || listResp.statusCode >= 300) break;
       final decoded = jsonDecode(listResp.body);
       final items = decoded is Map ? decoded['items'] : null;
       if (items is List) {
@@ -104,6 +110,8 @@ abstract final class GoogleCalendarSyncService {
           }
         }
       }
+      pageToken = decoded is Map ? decoded['nextPageToken']?.toString() : null;
+      if (pageToken == null || pageToken.isEmpty) break;
     }
 
     final createResp = await GoogleAccountService.authorizedRequest(

@@ -56,6 +56,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
   final _scrollController = ScrollController();
   final _menuKey = GlobalKey();
   bool _sentInitialPrompt = false;
+  bool _reflectionReviewDeclined = false;
 
   @override
   void initState() {
@@ -133,7 +134,8 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
     final alreadyApproved = ref.read(aiReflectionSummaryApprovedProvider);
     if (!perms.allowReflections &&
         perms.allowReflectionSummary &&
-        !alreadyApproved) {
+        !alreadyApproved &&
+        !_reflectionReviewDeclined) {
       final summary =
           ref.read(aiChatProvider.notifier).previewReflectionSummary();
       if (summary.count > 0 && mounted) {
@@ -142,6 +144,9 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
         if (!mounted) return;
         ref.read(aiReflectionSummaryApprovedProvider.notifier).state =
             approved == true;
+        if (approved != true) {
+          _reflectionReviewDeclined = true;
+        }
       }
     }
 

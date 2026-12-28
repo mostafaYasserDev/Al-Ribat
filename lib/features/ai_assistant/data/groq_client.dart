@@ -70,7 +70,7 @@ class GroqClient {
       };
 
       req.add(utf8.encode(jsonEncode(payload)));
-      final res = await req.close();
+      final res = await req.close().timeout(const Duration(seconds: 30));
 
       if (res.statusCode == 401 || res.statusCode == 403) {
         throw ValidationFailure(
@@ -93,8 +93,10 @@ class GroqClient {
         );
       }
 
-      await for (final line
-          in res.transform(utf8.decoder).transform(const LineSplitter())) {
+      await for (final line in res
+          .transform(utf8.decoder)
+          .transform(const LineSplitter())
+          .timeout(const Duration(seconds: 45))) {
         final trimmed = line.trim();
         if (trimmed.isEmpty || !trimmed.startsWith('data:')) continue;
         final data = trimmed.substring(5).trim();
@@ -130,7 +132,7 @@ class GroqClient {
       throw AppFailure.from(e);
     } finally {
       if (shouldClose) {
-        client.close();
+        client.close(force: true);
       }
     }
   }

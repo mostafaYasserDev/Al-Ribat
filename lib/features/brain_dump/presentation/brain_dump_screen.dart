@@ -207,33 +207,42 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
   }
 
   Future<void> _approveSingle(int index) async {
+    if (_applying) return;
     final list = _suggestions;
     if (list == null || index < 0 || index >= list.length) return;
     final item = list[index];
     final isLast = list.length == 1;
-    await ref.read(brainDumpProvider.notifier).applySuggestions(
-      [item],
-      removeDumpId: isLast ? _activeDumpId : null,
-    );
-    if (isLast && _bulkInboxMode) {
-      await ref.read(brainDumpProvider.notifier).clearAllDumps();
-    }
-    if (isLast && _activeDumpId == null && !_bulkInboxMode) {
-      _ctrl.clear();
-    }
-    if (!mounted) return;
-    setState(() {
-      _suggestions!.removeAt(index);
-      if (_suggestions!.isEmpty) {
-        _suggestions = null;
-        _activeDumpId = null;
-        _bulkInboxMode = false;
+    setState(() => _applying = true);
+    try {
+      await ref.read(brainDumpProvider.notifier).applySuggestions(
+        [item],
+        removeDumpId: isLast ? _activeDumpId : null,
+      );
+      if (isLast && _bulkInboxMode) {
+        await ref.read(brainDumpProvider.notifier).clearAllDumps();
       }
-    });
-    appSnack(
-      context,
-      AppLocalizations.of(context).brainDumpApprovedSingle(item.title),
-    );
+      if (isLast && _activeDumpId == null && !_bulkInboxMode) {
+        _ctrl.clear();
+      }
+      if (!mounted) return;
+      setState(() {
+        final cur = _suggestions;
+        if (cur != null && index >= 0 && index < cur.length) {
+          cur.removeAt(index);
+          if (cur.isEmpty) {
+            _suggestions = null;
+            _activeDumpId = null;
+            _bulkInboxMode = false;
+          }
+        }
+      });
+      appSnack(
+        context,
+        AppLocalizations.of(context).brainDumpApprovedSingle(item.title),
+      );
+    } finally {
+      if (mounted) setState(() => _applying = false);
+    }
   }
 
   Future<void> _createProject(String name) async {

@@ -270,14 +270,14 @@ $rawText
 
     final stream = switch (config.type) {
       AiProviderType.groqCloud => groqClient.streamChat(
-          apiKey: config.groqApiKey!,
+          apiKey: config.groqApiKey ?? '',
           model: config.groqModel,
           systemPrompt:
               'أنت مساعد تنظيم عربي دقيق. تُرجع مصفوفة JSON صالحة فقط.',
           history: [userMsg],
         ),
       AiProviderType.localLlm => localClient.streamChat(
-          modelPath: config.localModelPath!,
+          modelPath: config.localModelPath ?? '',
           systemPrompt:
               'أنت مساعد تنظيم عربي دقيق. تُرجع مصفوفة JSON صالحة فقط.',
           history: [userMsg],

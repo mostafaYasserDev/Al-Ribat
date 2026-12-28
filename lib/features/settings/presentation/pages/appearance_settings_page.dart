@@ -190,10 +190,16 @@ class _AppearanceSettingsPageState
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Text(
-                                settings.fontFamily == AppFontFamily.custom
-                                    ? (settings.customFontName ??
-                                        l10n.fontCustom)
-                                    : settings.fontFamily.arabicLabel,
+                                switch (settings.fontFamily) {
+                                  AppFontFamily.thmanyah => l10n.fontThmanyah,
+                                  AppFontFamily.tajawal => l10n.fontTajawal,
+                                  AppFontFamily.cairo => l10n.fontCairo,
+                                  AppFontFamily.ibmPlexSansArabic =>
+                                    l10n.fontIbmPlex,
+                                  AppFontFamily.rubik => l10n.fontRubik,
+                                  AppFontFamily.custom =>
+                                    settings.customFontName ?? l10n.fontCustom,
+                                },
                                 style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,

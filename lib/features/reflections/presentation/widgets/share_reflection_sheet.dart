@@ -81,11 +81,18 @@ class _ShareReflectionSheetState extends ConsumerState<ShareReflectionSheet> {
         throw StateError('Missing render boundary');
       }
       final image = await boundary.toImage(pixelRatio: 3.0);
-      final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
-      if (byteData == null) {
-        throw StateError('Failed to encode PNG');
-      }
-      final bytes = byteData.buffer.asUint8List();
+      final bytes = await () async {
+        try {
+          final byteData =
+              await image.toByteData(format: ui.ImageByteFormat.png);
+          if (byteData == null) {
+            throw StateError('Failed to encode PNG');
+          }
+          return byteData.buffer.asUint8List();
+        } finally {
+          image.dispose();
+        }
+      }();
       final tempDir = await getTemporaryDirectory();
       final file = File(
         '${tempDir.path}/ribat_reflection_${DateTime.now().millisecondsSinceEpoch}.png',
@@ -108,7 +115,9 @@ class _ShareReflectionSheetState extends ConsumerState<ShareReflectionSheet> {
     try {
       await Share.share(text);
     } catch (_) {
-      await _copyText(fontFamily);
+      if (mounted) {
+        await _copyText(fontFamily);
+      }
     }
   }
 

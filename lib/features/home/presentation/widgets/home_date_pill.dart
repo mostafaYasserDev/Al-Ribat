@@ -107,7 +107,9 @@ class HomeDatePill extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   _NavArrowButton(
-                    icon: Icons.chevron_right_rounded,
+                    icon: Directionality.of(context) == TextDirection.rtl
+                        ? Icons.chevron_right_rounded
+                        : Icons.chevron_left_rounded,
                     tooltip: l10n.homePreviousDay,
                     onTap: () {
                       HapticFeedback.selectionClick();
@@ -204,7 +206,9 @@ class HomeDatePill extends StatelessWidget {
                     ),
                   ),
                   _NavArrowButton(
-                    icon: Icons.chevron_left_rounded,
+                    icon: Directionality.of(context) == TextDirection.rtl
+                        ? Icons.chevron_left_rounded
+                        : Icons.chevron_right_rounded,
                     tooltip: l10n.homeNextDay,
                     onTap: () {
                       HapticFeedback.selectionClick();

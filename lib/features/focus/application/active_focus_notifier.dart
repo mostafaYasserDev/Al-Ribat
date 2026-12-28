@@ -306,10 +306,10 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
   }) async {
     final now = DateTime.now();
     var diffSeconds = nextPrayerTime.difference(now).inSeconds;
-    if (diffSeconds <= 60) {
-      diffSeconds = 300; // 5 min fallback
+    if (diffSeconds < 15) {
+      diffSeconds = 15;
     }
-    final plannedMin = (diffSeconds / 60).ceil();
+    final plannedMin = (diffSeconds / 60).ceil().clamp(1, 720);
 
     await startSession(
       title: title.isEmpty ? ActiveL10n.current.focusModeRibat : title,

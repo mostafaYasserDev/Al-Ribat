@@ -119,11 +119,6 @@ class _NotificationSoundPickerSheetState
         NotificationSoundOption.custom,
         customVersion: nextVersion,
       );
-      final oldChannelId = buildNotificationChannelId(
-        widget.category,
-        _selected,
-        customVersion: _custom?.channelVersion ?? 1,
-      );
       final savedUri =
           await NotificationSoundPlatform.importCustomSoundAndCreateChannel(
         sourcePath: file.path!,
@@ -131,7 +126,8 @@ class _NotificationSoundPickerSheetState
         displayName: file.name,
         channelId: newChannelId,
         channelName: widget.channelName,
-        oldChannelId: oldChannelId,
+        // Never delete the currently active channel until the user actually saves.
+        oldChannelId: null,
         importance: widget.category == NotificationCategory.task ? 3 : 4,
       );
       if (!mounted) return;

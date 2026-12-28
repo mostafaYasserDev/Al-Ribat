@@ -18,10 +18,8 @@ sealed class AppFailure implements Exception {
     final l10n = ActiveL10n.current;
     final text = error.toString().toLowerCase();
 
-    if (text.contains('location') ||
-        text.contains('geolocat') ||
-        text.contains('موقع') ||
-        text.contains('geocode')) {
+    if (RegExp(r'\blocation\b|\bgeolocat|\bgeocode').hasMatch(text) ||
+        text.contains('موقع')) {
       return LocationFailure(debugMessage: error.toString());
     }
     if (text.contains('permission') ||
@@ -48,7 +46,7 @@ sealed class AppFailure implements Exception {
     }
     if (text.contains('firebase') ||
         text.contains('firestore') ||
-        text.contains('sync') ||
+        RegExp(r'\bsync\b|\bsyncing\b|\bsynchroniz').hasMatch(text) ||
         text.contains('مزامنة') ||
         text.contains('sign_in') ||
         text.contains('تسجيل الدخول')) {

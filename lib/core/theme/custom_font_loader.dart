@@ -57,6 +57,18 @@ abstract final class CustomFontLoader {
     await File(targetPath).writeAsBytes(bytes, flush: true);
     await _registerBytes(bytes, targetPath);
 
+    // Clean up older imported font files so storage doesn't grow unbounded.
+    try {
+      await for (final entity in fontsDir.list()) {
+        if (entity is File && entity.path != targetPath) {
+          final name = entity.uri.pathSegments.last;
+          if (name.startsWith('custom_')) {
+            await entity.delete();
+          }
+        }
+      }
+    } catch (_) {}
+
     return (path: targetPath, displayName: displayName);
   }
 
