@@ -290,7 +290,7 @@ $rawText
     }
 
     final cleaned = buffer.toString().replaceAll(_thinkTagPattern, '');
-    return _parseAiJson(cleaned, knownProjects);
+    return _parseAiJson(cleaned, knownProjects, rawText: rawText);
   }
 
   static Future<List<TriageSuggestion>> analyzeWithAi({
@@ -312,8 +312,9 @@ $rawText
 
   static List<TriageSuggestion> _parseAiJson(
     String raw,
-    List<String> knownProjects,
-  ) {
+    List<String> knownProjects, {
+    String rawText = '',
+  }) {
     final start = raw.indexOf('[');
     final end = raw.lastIndexOf(']');
     if (start == -1 || end <= start) return const [];
@@ -323,30 +324,34 @@ $rawText
     final out = <TriageSuggestion>[];
     for (final item in decoded) {
       if (item is! Map) continue;
-      final title = (item['title'] as String? ?? '').trim();
+      final title = (item['title']?.toString() ?? '').trim();
       if (title.isEmpty) continue;
-      final prayerStr = (item['prayer'] as String? ?? '').toLowerCase();
+      final prayerStr = (item['prayer']?.toString() ?? '').toLowerCase();
       final prayer = PrayerPhase.values
           .where((p) => p.name.toLowerCase() == prayerStr)
           .firstOrNull;
-      final repStr = (item['repetition'] as String? ?? 'once').toLowerCase();
+      final repStr = (item['repetition']?.toString() ?? 'once').toLowerCase();
       final rep = switch (repStr) {
         'daily' => ActivityRepetition.daily,
         'weekly' => ActivityRepetition.weekly,
         'open' => ActivityRepetition.open,
         _ => ActivityRepetition.once,
       };
-      final typeStr = (item['activityType'] as String? ?? '').toLowerCase();
+      final typeStr = (item['activityType']?.toString() ?? '').toLowerCase();
       final actType = prayer == null
           ? ActivityType.independent
           : (typeStr == 'beforeprayer'
               ? ActivityType.beforePrayer
               : ActivityType.afterPrayer);
+      final weekdaysSource = rawText.isNotEmpty ? '$title $rawText' : title;
       final weekdays = rep == ActivityRepetition.weekly
-          ? _extractWeekdays(title.toLowerCase())
+          ? _extractWeekdays(weekdaysSource.toLowerCase())
           : const <int>[];
-      final isTomorrow = item['isTomorrow'] as bool? ?? false;
-      final projRaw = (item['project'] as String? ?? '').trim();
+      final rawTomorrow = item['isTomorrow'];
+      final isTomorrow = rawTomorrow is bool
+          ? rawTomorrow
+          : rawTomorrow?.toString().toLowerCase() == 'true';
+      final projRaw = (item['project']?.toString() ?? '').trim();
       final matchedProj = knownProjects
           .where((p) => p.toLowerCase() == projRaw.toLowerCase())
           .firstOrNull;

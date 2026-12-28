@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/core/errors/app_failure.dart';
 import 'package:al_ribat/core/theme/app_design_tokens.dart';
 import 'package:al_ribat/core/theme/app_icons.dart';
 import 'package:al_ribat/core/ui/design_system.dart';
@@ -160,7 +161,10 @@ class _ImportProjectSheetState extends ConsumerState<ImportProjectSheet> {
     });
     try {
       final raw = _codeCtrl.text;
-      final shortCode = ProjectShareCodec.extractShortCode(raw);
+      final trimmed = raw.trimLeft();
+      final looksLikeJson = trimmed.startsWith('{');
+      final shortCode =
+          looksLikeJson ? null : ProjectShareCodec.extractShortCode(raw);
       if (shortCode != null && !raw.contains(ProjectSharePackage.codePrefix)) {
         final cloud =
             await CloudProjectShareService.fetchByShortCode(shortCode);
@@ -265,6 +269,10 @@ class _ImportProjectSheetState extends ConsumerState<ImportProjectSheet> {
           }
         },
       );
+    } catch (e) {
+      if (mounted) {
+        appSnack(context, AppFailure.from(e).userMessage);
+      }
     } finally {
       if (mounted) setState(() => _installing = false);
     }

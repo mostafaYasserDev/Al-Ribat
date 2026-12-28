@@ -529,12 +529,7 @@ class _LivePrayerCountdownState extends State<_LivePrayerCountdown> {
 
   Duration _computeRemaining() {
     final diff = widget.targetTime.difference(DateTime.now());
-    if (diff.isNegative) {
-      return widget.fallbackRemaining.isNegative
-          ? Duration.zero
-          : widget.fallbackRemaining;
-    }
-    return diff;
+    return diff.isNegative ? Duration.zero : diff;
   }
 
   @override

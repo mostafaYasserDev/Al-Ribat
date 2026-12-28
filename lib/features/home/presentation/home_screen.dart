@@ -83,6 +83,7 @@ class HomeScreenState extends ConsumerState<HomeScreen>
           ref.read(selectedDateProvider.notifier).state = today;
         }
         _lastTickDay = today;
+        _selectedPhase = null;
         ref.invalidate(todayPrayerScheduleProvider);
         ref.invalidate(prayerScheduleProvider);
       }

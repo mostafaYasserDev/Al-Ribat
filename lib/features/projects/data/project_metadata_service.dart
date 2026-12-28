@@ -59,17 +59,20 @@ class ProjectGroupsService {
   ) async {
     final box = _getBox();
     if (box == null) return;
-    final current = getGroups(projectName);
-    final idx = current.indexWhere((g) => g.name == groupName);
+    final cleanProject = projectName.trim();
+    final cleanGroup = groupName.trim();
+    if (cleanProject.isEmpty || cleanGroup.isEmpty) return;
+    final current = getGroups(cleanProject);
+    final idx = current.indexWhere((g) => g.name.trim() == cleanGroup);
     final updated = List<ProjectGroupInfo>.from(current);
     if (idx >= 0) {
       updated[idx] =
-          ProjectGroupInfo(name: groupName, description: description);
+          ProjectGroupInfo(name: cleanGroup, description: description);
     } else {
-      updated.add(ProjectGroupInfo(name: groupName, description: description));
+      updated.add(ProjectGroupInfo(name: cleanGroup, description: description));
     }
     await box.put(
-      '$_prefix$projectName',
+      '$_prefix$cleanProject',
       jsonEncode(updated.map((e) => e.toJson()).toList()),
     );
   }

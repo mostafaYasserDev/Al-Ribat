@@ -231,7 +231,8 @@ class ProjectSharePackage {
     }
 
     final sharedTasks = <SharedTaskEntry>[];
-    for (final t in tasks.take(maxTasks)) {
+    for (final t in tasks) {
+      if (sharedTasks.length >= maxTasks) break;
       final rawGroup = t.groupName?.trim();
       final isGeneral = rawGroup == null || rawGroup.isEmpty;
       if (isGeneral && !includeGeneralTasks) continue;
@@ -851,6 +852,17 @@ class ProjectShareCodec {
     return package;
   }
 
+  static String _safeTruncate(String s, int maxLength) {
+    if (s.length <= maxLength) return s;
+    var end = maxLength;
+    // Do not split a UTF-16 surrogate pair (e.g., emoji).
+    final codeUnit = s.codeUnitAt(end - 1);
+    if (codeUnit >= 0xD800 && codeUnit <= 0xDBFF) {
+      end -= 1;
+    }
+    return s.substring(0, end);
+  }
+
   static String? sanitizeSingleLine(String? input, int maxLength) {
     if (input == null) return null;
     final cleaned = input
@@ -861,9 +873,7 @@ class ProjectShareCodec {
         .replaceAll(_whitespaceRun, ' ')
         .trim();
     if (cleaned.isEmpty) return null;
-    return cleaned.length > maxLength
-        ? cleaned.substring(0, maxLength)
-        : cleaned;
+    return _safeTruncate(cleaned, maxLength);
   }
 
   static String? sanitizeMultiLine(String? input, int maxLength) {
@@ -874,9 +884,7 @@ class ProjectShareCodec {
         .replaceAll('\r', '\n')
         .trim();
     if (cleaned.isEmpty) return null;
-    return cleaned.length > maxLength
-        ? cleaned.substring(0, maxLength)
-        : cleaned;
+    return _safeTruncate(cleaned, maxLength);
   }
 
   static String? sanitizeColorHex(String? hex) {

@@ -227,8 +227,11 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
       if (!mounted) return;
       setState(() {
         final cur = _suggestions;
-        if (cur != null && index >= 0 && index < cur.length) {
-          cur.removeAt(index);
+        if (cur != null) {
+          final removed = cur.remove(item);
+          if (!removed && index >= 0 && index < cur.length) {
+            cur.removeAt(index);
+          }
           if (cur.isEmpty) {
             _suggestions = null;
             _activeDumpId = null;
@@ -248,8 +251,10 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
   Future<void> _createProject(String name) async {
     final clean = name.trim();
     if (clean.isEmpty) return;
-    await ProjectGroupsService.saveProjectInfo(clean);
-    ref.read(projectsMetadataRevisionProvider.notifier).state++;
+    if (ProjectGroupsService.getProjectInfo(clean) == null) {
+      await ProjectGroupsService.saveProjectInfo(clean);
+      ref.read(projectsMetadataRevisionProvider.notifier).state++;
+    }
     if (mounted) setState(() {});
   }
 
@@ -706,20 +711,26 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
             item: inbox[i],
             relativeTime: _relativeTime(context, inbox[i].createdAt),
             onApprove: () async {
+              if (_applying) return;
               final item = inbox[i];
               final cleanTitle = item.rawText.trim();
               if (cleanTitle.isEmpty) return;
-              final suggestion = TriageSuggestion(title: cleanTitle);
-              await ref.read(brainDumpProvider.notifier).applySuggestions(
-                [suggestion],
-                removeDumpId: item.id,
-              );
-              HapticFeedback.mediumImpact();
-              if (!context.mounted) return;
-              appSnack(
-                context,
-                l10n.brainDumpApprovedSingle(suggestion.title),
-              );
+              setState(() => _applying = true);
+              try {
+                final suggestion = TriageSuggestion(title: cleanTitle);
+                await ref.read(brainDumpProvider.notifier).applySuggestions(
+                  [suggestion],
+                  removeDumpId: item.id,
+                );
+                HapticFeedback.mediumImpact();
+                if (!context.mounted) return;
+                appSnack(
+                  context,
+                  l10n.brainDumpApprovedSingle(suggestion.title),
+                );
+              } finally {
+                if (mounted) setState(() => _applying = false);
+              }
             },
             onTriage: () => _runSmartTriage(
               inbox[i].rawText,
@@ -730,14 +741,14 @@ class _BrainDumpScreenState extends ConsumerState<BrainDumpScreen> {
                 .updateDump(inbox[i].id, newText),
             onDelete: () async {
               final removed = inbox[i];
-              await ref.read(brainDumpProvider.notifier).removeDump(removed.id);
+              final notifier = ref.read(brainDumpProvider.notifier);
+              await notifier.removeDump(removed.id);
               if (!context.mounted) return;
               appSnack(
                 context,
                 l10n.brainDumpInboxDeleted,
                 actionLabel: l10n.actionUndo,
-                onAction: () =>
-                    ref.read(brainDumpProvider.notifier).restoreDump(removed),
+                onAction: () => notifier.restoreDump(removed),
               );
             },
           ),
