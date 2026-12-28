@@ -565,6 +565,7 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
     );
 
     final withUser = [...currentList, userMsg];
+    final originSessionId = ref.read(aiActiveSessionIdProvider);
     state = AsyncData([...withUser, placeholder]);
     _cancelRequested = false;
     ref.read(aiIsStreamingProvider.notifier).state = true;
@@ -612,6 +613,11 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
         proposedActions: parsed.actions,
       );
       final saved = [...withUser, finalMsg];
+      if (originSessionId != null &&
+          ref.read(aiActiveSessionIdProvider) != originSessionId) {
+        // Session was deleted or switched while streaming; do not pollute it.
+        return;
+      }
       state = AsyncData(saved);
       await _persistMessages(saved);
       if (!_cancelRequested && !finalMsg.isError) {
@@ -622,6 +628,10 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
         ));
       }
     } catch (e) {
+      if (originSessionId != null &&
+          ref.read(aiActiveSessionIdProvider) != originSessionId) {
+        return;
+      }
       final failure = AppFailure.from(e);
       final errMsg = placeholder.copyWith(
         content: failure.userMessage,

@@ -36,6 +36,7 @@ abstract class _AppLockWrapperAuthBase extends ConsumerState<AppLockWrapper>
   bool _isPrivacyShieldActive = false;
   DateTime? _lastPausedTime;
   bool _isAuthenticating = false;
+  bool _isVerifyingPin = false;
 }
 
 class _AppLockWrapperState extends _AppLockWrapperAuthBase
@@ -230,30 +231,35 @@ mixin _AppLockWrapperAuth on _AppLockWrapperAuthBase {
   }
 
   Future<void> _verifyPin() async {
-    if (_cooldownSeconds > 0) return;
-    if (AppSecurity.verifyPin(_pinInput)) {
-      await AppSecurity.resetFailedAttempts();
-      HapticFeedback.mediumImpact();
-      if (!mounted) return;
-      setState(() {
-        _isLocked = false;
-        _pinInput = '';
-        _errorText = null;
-      });
-      _lastPausedTime = null;
-    } else {
-      HapticFeedback.heavyImpact();
-      _shakeController.forward(from: 0);
-      final lockoutSec = await AppSecurity.recordFailedAttempt();
-      if (!mounted) return;
-      if (lockoutSec > 0) {
-        _startCooldown(lockoutSec);
-      } else {
+    if (_cooldownSeconds > 0 || _isVerifyingPin) return;
+    _isVerifyingPin = true;
+    try {
+      if (AppSecurity.verifyPin(_pinInput)) {
+        await AppSecurity.resetFailedAttempts();
+        HapticFeedback.mediumImpact();
+        if (!mounted) return;
         setState(() {
+          _isLocked = false;
           _pinInput = '';
-          _errorText = AppLocalizations.of(context).appLockWrongPin;
+          _errorText = null;
         });
+        _lastPausedTime = null;
+      } else {
+        HapticFeedback.heavyImpact();
+        _shakeController.forward(from: 0);
+        final lockoutSec = await AppSecurity.recordFailedAttempt();
+        if (!mounted) return;
+        if (lockoutSec > 0) {
+          _startCooldown(lockoutSec);
+        } else {
+          setState(() {
+            _pinInput = '';
+            _errorText = AppLocalizations.of(context).appLockWrongPin;
+          });
+        }
       }
+    } finally {
+      _isVerifyingPin = false;
     }
   }
 

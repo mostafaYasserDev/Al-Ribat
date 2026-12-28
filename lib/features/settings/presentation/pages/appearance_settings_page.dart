@@ -89,7 +89,8 @@ class _AppearanceSettingsPageState
       actionLabel: l10n.actionUndo,
       onAction: () {
         if (prevPath == null) return;
-        CustomFontLoader.ensureLoaded(prevPath).then((_) {
+        CustomFontLoader.ensureLoaded(prevPath).then((ok) {
+          if (!mounted || !ok) return;
           _update(
             current.copyWith(
               fontFamily: wasActive ? AppFontFamily.custom : current.fontFamily,

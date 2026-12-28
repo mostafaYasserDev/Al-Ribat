@@ -212,7 +212,12 @@ class AiToolExecutor {
     final list = ref.read(activitiesProvider).valueOrNull ?? const [];
     final q = title.trim().toLowerCase();
     final exact = list.where((a) => a.title.trim().toLowerCase() == q).toList();
-    if (exact.isNotEmpty) return exact.first;
+    if (exact.length == 1) return exact.first;
+    if (exact.length > 1) {
+      throw ValidationFailure(
+        ActiveL10n.current.aiToolAmbiguousActivity(title.trim()),
+      );
+    }
 
     if (allowFuzzy) {
       final fuzzy =

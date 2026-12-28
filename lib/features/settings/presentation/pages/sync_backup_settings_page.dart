@@ -110,6 +110,9 @@ class _SyncBackupSettingsPageState
     ref.invalidate(aiSessionsProvider);
     ref.invalidate(aiActiveSessionIdProvider);
     ref.invalidate(aiChatProvider);
+    ref.invalidate(aiUserStyleProvider);
+    ref.invalidate(downloadedModelsProvider);
+    ref.invalidate(aiReflectionSummaryApprovedProvider);
   }
 
   Future<BackupRestoreMode?> _askRestoreMode({
@@ -512,6 +515,7 @@ class _SyncBackupSettingsPageState
       } else {
         final keysToDelete = meta.keys.whereType<String>().where((k) {
           return k == 'brain_dump_v1' ||
+              k == 'prayer_checkins_v1' ||
               k == 'streak_count' ||
               k == 'streak_last_date' ||
               k.startsWith('proj_groups_meta_') ||
