@@ -18,10 +18,17 @@ class FocusSessionTile extends StatelessWidget {
   final WorkSessionItem session;
   final VoidCallback? onDelete;
 
-  String? _modeLabel(String? mode) {
+  String? _modeLabel(AppLocalizations l10n, String? mode) {
     if (mode == null) return null;
     for (final m in FocusSessionMode.values) {
-      if (m.name == mode) return m.arabicLabel;
+      if (m.name == mode) {
+        return switch (m) {
+          FocusSessionMode.customTimer => l10n.focusModeCustom,
+          FocusSessionMode.pomodoro => l10n.focusModePomodoro,
+          FocusSessionMode.untilPrayer => l10n.focusModeRibat,
+          FocusSessionMode.openStopwatch => l10n.focusModeOpen,
+        };
+      }
     }
     return null;
   }
@@ -39,7 +46,7 @@ class FocusSessionTile extends StatelessWidget {
     final durationInfo = session.plannedMinutes > 0
         ? l10n.focusTileActualPlanned(actualText, plannedText)
         : l10n.focusTileDuration(actualText);
-    final modeText = _modeLabel(session.sessionMode);
+    final modeText = _modeLabel(l10n, session.sessionMode);
     final badgeColor =
         session.completed ? const Color(0xFF34C759) : const Color(0xFFFF9500);
 
@@ -76,7 +83,7 @@ class FocusSessionTile extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${DateFormat('EEEE d MMM · hh:mm a', 'ar').format(session.startedAt)}\n$durationInfo',
+                  '${DateFormat('EEEE d MMM · hh:mm a', Localizations.localeOf(context).languageCode).format(session.startedAt)}\n$durationInfo',
                   style: theme.textTheme.bodySmall?.copyWith(
                     fontSize: 12,
                     height: 1.4,

@@ -93,7 +93,8 @@ class _BulkAssignTasksSheetState extends ConsumerState<BulkAssignTasksSheet> {
 
     setState(() => _saving = true);
     try {
-      if (_creatingNewProject) {
+      if (_creatingNewProject &&
+          ProjectGroupsService.getProjectInfo(targetProject) == null) {
         await ProjectGroupsService.saveProjectInfo(targetProject);
       }
       await ref.read(activitiesProvider.notifier).bulkAssignProject(

@@ -95,8 +95,14 @@ class _FocusCompletionSheetState extends ConsumerState<FocusCompletionSheet> {
 
       final text = _reflectionController.text.trim();
       if (text.isNotEmpty || _selectedMood != null) {
-        final prayerName =
-            ref.read(dayStateProvider).currentPrayerPhase.arabicName;
+        final phase = ref.read(dayStateProvider).currentPrayerPhase;
+        final prayerName = switch (phase) {
+          PrayerPhase.fajr => l10n.prayerFajr,
+          PrayerPhase.dhuhr => l10n.prayerDhuhr,
+          PrayerPhase.asr => l10n.prayerAsr,
+          PrayerPhase.maghrib => l10n.prayerMaghrib,
+          PrayerPhase.isha => l10n.prayerIsha,
+        };
         await ref.read(reflectionsProvider.notifier).add(
               text.isEmpty ? l10n.focusCompleteAutoNote : text,
               mood: _selectedMood,
