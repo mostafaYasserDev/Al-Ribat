@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">الرباط</string>
+    <string name="widget_day_timeline">خريطة اليوم — الرباط</string>
+    <string name="widget_next_prayer">الصلاة القادمة — الرباط</string>
+    <string name="widget_prayer_strip">صلوات اليوم — الرباط</string>
+    <string name="widget_today_tasks">مهام اليوم — الرباط</string>
+    <string name="widget_focus_orb">كرة التركيز — الرباط</string>
+    <string name="widget_daily_rings">حلقات التوازن — الرباط</string>
+    <string name="widget_active_phase">الفترة النشطة — الرباط</string>
+    <string name="widget_consistency_grid">شبكة الاستمرارية — الرباط</string>
+    <string name="widget_reflection">تأمل اليوم — الرباط</string>
+    <string name="widget_project_spotlight">تركيز مشروع — الرباط</string>
 </resources>

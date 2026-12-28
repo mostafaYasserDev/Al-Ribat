@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Al-Ribat</string>
+    <string name="widget_day_timeline">Gün Haritası — Al-Ribat</string>
+    <string name="widget_next_prayer">Sıradaki Namaz — Al-Ribat</string>
+    <string name="widget_prayer_strip">Günün Namazları — Al-Ribat</string>
+    <string name="widget_today_tasks">Bugünün Görevleri — Al-Ribat</string>
+    <string name="widget_focus_orb">Odak Küresi — Al-Ribat</string>
+    <string name="widget_daily_rings">Denge Halkaları — Al-Ribat</string>
+    <string name="widget_active_phase">Aktif Vakit — Al-Ribat</string>
+    <string name="widget_consistency_grid">İstikrar Tablosu — Al-Ribat</string>
+    <string name="widget_reflection">Günün Tefekkürü — Al-Ribat</string>
+    <string name="widget_project_spotlight">Proje Odağı — Al-Ribat</string>
 </resources>

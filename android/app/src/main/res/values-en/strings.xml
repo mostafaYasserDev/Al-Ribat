@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Al-Ribat</string>
+    <string name="widget_day_timeline">Day Map — Al-Ribat</string>
+    <string name="widget_next_prayer">Next Prayer — Al-Ribat</string>
+    <string name="widget_prayer_strip">Today Prayers — Al-Ribat</string>
+    <string name="widget_today_tasks">Today Tasks — Al-Ribat</string>
+    <string name="widget_focus_orb">Focus Orb — Al-Ribat</string>
+    <string name="widget_daily_rings">Balance Rings — Al-Ribat</string>
+    <string name="widget_active_phase">Active Phase — Al-Ribat</string>
+    <string name="widget_consistency_grid">Consistency Grid — Al-Ribat</string>
+    <string name="widget_reflection">Daily Reflection — Al-Ribat</string>
+    <string name="widget_project_spotlight">Project Focus — Al-Ribat</string>
 </resources>

@@ -8,6 +8,8 @@ import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/core/providers/repository_providers.dart';
 import 'package:al_ribat/features/activities/application/activities_notifier.dart';
 import 'package:al_ribat/features/activities/domain/activity_repository.dart';
+import 'package:al_ribat/features/focus/application/active_focus_notifier.dart';
+import 'package:al_ribat/features/focus/domain/active_focus_state.dart';
 import 'package:al_ribat/features/prayer/data/prayer_check_in_store.dart';
 import 'package:al_ribat/features/prayer/data/prayer_repository_impl.dart';
 import 'package:al_ribat/features/prayer/domain/location_prayer_defaults.dart';
@@ -22,6 +24,7 @@ Future<void> _syncNotificationsAfterSchedule(
   ActivityRepository activityRepo,
   PrayerSchedule schedule,
   AppSettings settings, {
+  ActiveFocusState? activeFocus,
   void Function()? onActivitiesMerged,
 }) async {
   try {
@@ -71,6 +74,7 @@ Future<void> _syncNotificationsAfterSchedule(
       activities: activities,
       schedule: schedule,
       settings: settings,
+      activeFocus: activeFocus,
     );
   } catch (e, st) {
     reportError('scheduleActivityNotifications', e, st);
@@ -171,6 +175,7 @@ final todayPrayerScheduleProvider = FutureProvider<PrayerSchedule>((ref) async {
       activityRepo,
       schedule,
       settings,
+      activeFocus: ref.read(activeFocusProvider),
       onActivitiesMerged: () {
         if (!disposed) ref.invalidate(activitiesProvider);
       },

@@ -113,7 +113,7 @@
         <receiver
             android:name=".widgets.DayTimelineWidgetProvider"
             android:exported="true"
-            android:label="خريطة اليوم — الرباط">
+            android:label="@string/widget_day_timeline">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -124,7 +124,7 @@
         <receiver
             android:name=".widgets.NextPrayerWidgetProvider"
             android:exported="true"
-            android:label="الصلاة القادمة — الرباط">
+            android:label="@string/widget_next_prayer">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -135,7 +135,7 @@
         <receiver
             android:name=".widgets.PrayerStripWidgetProvider"
             android:exported="true"
-            android:label="صلوات اليوم — الرباط">
+            android:label="@string/widget_prayer_strip">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -146,7 +146,7 @@
         <receiver
             android:name=".HabitsWidgetProvider"
             android:exported="true"
-            android:label="مهام اليوم — الرباط">
+            android:label="@string/widget_today_tasks">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -159,7 +159,7 @@
         <receiver
             android:name=".widgets.FocusOrbWidgetProvider"
             android:exported="true"
-            android:label="كرة التركيز — الرباط">
+            android:label="@string/widget_focus_orb">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -170,7 +170,7 @@
         <receiver
             android:name=".widgets.DailyRingsWidgetProvider"
             android:exported="true"
-            android:label="حلقات التوازن — الرباط">
+            android:label="@string/widget_daily_rings">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -181,7 +181,7 @@
         <receiver
             android:name=".widgets.ActivePhaseHeroWidgetProvider"
             android:exported="true"
-            android:label="الفترة النشطة — الرباط">
+            android:label="@string/widget_active_phase">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -192,7 +192,7 @@
         <receiver
             android:name=".widgets.ConsistencyGridWidgetProvider"
             android:exported="true"
-            android:label="شبكة الاستمرارية — الرباط">
+            android:label="@string/widget_consistency_grid">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -203,7 +203,7 @@
         <receiver
             android:name=".widgets.ReflectionWidgetProvider"
             android:exported="true"
-            android:label="تأمل اليوم — الرباط">
+            android:label="@string/widget_reflection">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -214,7 +214,7 @@
         <receiver
             android:name=".widgets.ProjectSpotlightWidgetProvider"
             android:exported="true"
-            android:label="تركيز مشروع — الرباط">
+            android:label="@string/widget_project_spotlight">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

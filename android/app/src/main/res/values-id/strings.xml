@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Al-Ribat</string>
+    <string name="widget_day_timeline">Peta Hari — Al-Ribat</string>
+    <string name="widget_next_prayer">Salat Berikutnya — Al-Ribat</string>
+    <string name="widget_prayer_strip">Salat Hari Ini — Al-Ribat</string>
+    <string name="widget_today_tasks">Tugas Hari Ini — Al-Ribat</string>
+    <string name="widget_focus_orb">Bola Fokus — Al-Ribat</string>
+    <string name="widget_daily_rings">Cincin Keseimbangan — Al-Ribat</string>
+    <string name="widget_active_phase">Fase Aktif — Al-Ribat</string>
+    <string name="widget_consistency_grid">Kisi Konsistensi — Al-Ribat</string>
+    <string name="widget_reflection">Refleksi Hari Ini — Al-Ribat</string>
+    <string name="widget_project_spotlight">Fokus Proyek — Al-Ribat</string>
 </resources>
