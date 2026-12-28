@@ -670,34 +670,42 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
 
   Future<bool> savePartial() async {
     final current = state;
-    if (current == null) return false;
-
-    _ticker?.cancel();
-    if (FocusForegroundService.isAndroidForegroundSupported) {
-      await FocusForegroundService.cancelCompletely();
-    }
-
-    // If user stops during a Pomodoro break, don't log the break as work.
-    if (current.isBreak) {
+    if (_isCompleting || current == null) return false;
+    _isCompleting = true;
+    try {
+      final elapsed = _currentElapsedSeconds();
+      _ticker?.cancel();
+      _targetEndAt = null;
+      _segmentStartedAt = null;
+      _accumulatedElapsedSec = 0;
       state = null;
+      unawaited(HomeWidgetSyncService.syncFocusState(null));
+
+      if (FocusForegroundService.isAndroidForegroundSupported) {
+        await FocusForegroundService.cancelCompletely();
+      }
+
+      // If user stops during a Pomodoro break, don't log the break as work.
+      if (current.isBreak) {
+        return true;
+      }
+
+      final session = await _saveSessionRecord(
+        title: current.title,
+        plannedMinutes: current.plannedMinutes,
+        startedAt: current.startedAt,
+        elapsedSeconds: elapsed,
+        completed: false,
+        linkedActivityId: current.linkedActivityId,
+        linkedActivityTitle: current.linkedActivityTitle,
+        mode: current.mode.name,
+      );
+
+      ref.read(lastCompletedSessionProvider.notifier).state = session;
       return true;
+    } finally {
+      _isCompleting = false;
     }
-
-    final elapsed = _currentElapsedSeconds();
-    final session = await _saveSessionRecord(
-      title: current.title,
-      plannedMinutes: current.plannedMinutes,
-      startedAt: current.startedAt,
-      elapsedSeconds: elapsed,
-      completed: false,
-      linkedActivityId: current.linkedActivityId,
-      linkedActivityTitle: current.linkedActivityTitle,
-      mode: current.mode.name,
-    );
-
-    state = null;
-    ref.read(lastCompletedSessionProvider.notifier).state = session;
-    return true;
   }
 
   Future<void> _completeSession(

@@ -378,6 +378,17 @@ void main() {
     final dir = Directory('${tempDir.path}/ai_models')..createSync();
     final file = File('${dir.path}/${spec.fileName}')
       ..writeAsStringSync('gguf');
+    // Corrupt/truncated files must not be treated as ready-to-load models.
+    expect(await manager.getDownloadedModelPath(spec), isNull);
+
+    // Valid GGUF magic header + expected minimum size (sparse file: 0 real disk usage).
+    final raf = file.openSync(mode: FileMode.write);
+    try {
+      raf.writeFromSync([0x47, 0x47, 0x55, 0x46]); // 'GGUF'
+      raf.truncateSync((spec.sizeMb * 0.85 * 1024 * 1024).round());
+    } finally {
+      raf.closeSync();
+    }
     expect(await manager.getDownloadedModelPath(spec), file.path);
 
     await manager.deleteModel(spec);

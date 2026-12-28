@@ -60,6 +60,23 @@
                 <data android:mimeType="application/octet-stream" />
                 <data android:pathPattern=".*\\.ribat" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.ribat" />
+            </intent-filter>
+            <!-- Deep link handler for Al-Ribat home widgets (`ribat://app/...`) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="ribat" android:host="app" />
+            </intent-filter>
         </activity>
 
         <service

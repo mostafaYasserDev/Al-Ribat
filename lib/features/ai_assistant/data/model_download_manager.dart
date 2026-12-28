@@ -82,7 +82,7 @@ class ModelDownloadManager {
   Future<String?> getDownloadedModelPath(LocalModelSpec spec) async {
     final dir = await _modelsDir();
     final file = File('${dir.path}/${spec.fileName}');
-    if (await file.exists() && await file.length() > 0) {
+    if (await isValidGgufFile(file, spec)) {
       return file.path;
     }
     return null;

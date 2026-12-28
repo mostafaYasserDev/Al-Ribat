@@ -11,8 +11,9 @@ class ReflectionEditRecordModel extends ReflectionEditRecord {
 
   factory ReflectionEditRecordModel.fromJson(Map<String, dynamic> json) {
     return ReflectionEditRecordModel(
-      editedAt: DateTime.parse(json['editedAt'] as String),
-      oldText: json['oldText'] as String,
+      editedAt: DateTime.tryParse(json['editedAt']?.toString() ?? '') ??
+          DateTime.now(),
+      oldText: json['oldText']?.toString() ?? '',
       oldMood: json['oldMood'] as String?,
     );
   }
@@ -63,10 +64,11 @@ class ReflectionEntryModel extends ReflectionEntry {
         .where((e) => e.trim().isNotEmpty)
         .toList();
     return ReflectionEntryModel(
-      id: json['id'] as String,
+      id: json['id']?.toString() ?? '',
       title: json['title'] as String?,
-      text: json['text'] as String,
-      createdAt: DateTime.parse(json['createdAt'] as String),
+      text: json['text']?.toString() ?? '',
+      createdAt: DateTime.tryParse(json['createdAt']?.toString() ?? '') ??
+          DateTime.now(),
       isPinned: json['isPinned'] as bool? ?? false,
       colorKey: json['colorKey'] as String?,
       mood: json['mood'] as String?,
@@ -74,8 +76,8 @@ class ReflectionEntryModel extends ReflectionEntry {
       prayerPhaseName: json['prayerPhaseName'] as String?,
       linkedContextTitle: json['linkedContextTitle'] as String?,
       editHistory: (json['editHistory'] as List<dynamic>?)
-              ?.map((e) =>
-                  ReflectionEditRecordModel.fromJson(e as Map<String, dynamic>))
+              ?.whereType<Map<String, dynamic>>()
+              .map(ReflectionEditRecordModel.fromJson)
               .toList() ??
           const [],
     );

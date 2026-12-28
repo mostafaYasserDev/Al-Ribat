@@ -406,6 +406,7 @@ class StatsActivitySection extends ConsumerWidget {
               height: 38,
               child: TextField(
                 controller: searchController,
+                onChanged: (_) => onSearchChanged(),
                 textInputAction: TextInputAction.search,
                 decoration: InputDecoration(
                   hintText: l10n.statsSearchActivityHint,

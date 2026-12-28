@@ -76,7 +76,7 @@ class NextPrayerWidgetProvider : HomeWidgetProvider() {
 
                 // Live native countdown Chronometer (zero battery overhead!)
                 val base = SystemClock.elapsedRealtime() + remainingMs
-                setChronometer(R.id.chrono_countdown, base, null, remainingMs > 0L)
+                setChronometer(R.id.chrono_countdown, base, if (remainingMs > 0L) null else "00:00", remainingMs > 0L)
                 setChronometerCountDown(R.id.chrono_countdown, true)
                 setTextColor(
                     R.id.chrono_countdown,

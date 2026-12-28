@@ -136,7 +136,7 @@ Future<bool> _exportBackupInteractive() async {
       final res = await AppSecurity.runExternalFlow(
         () => Share.shareXFiles([XFile(path)], subject: name),
       );
-      return res.status == ShareResultStatus.success;
+      return res.status != ShareResultStatus.dismissed;
     } catch (e, st) {
       reportError('BackupExportService', e, st);
     }
@@ -157,10 +157,6 @@ Future<bool> _exportBackupInteractive() async {
     return true;
   } catch (e, st) {
     reportError('BackupExportService', e, st);
-    if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
-      await Share.share(json, subject: name);
-      return true;
-    }
     rethrow;
   }
 }
@@ -349,14 +345,53 @@ Future<void> _restoreBackupFromMap(
         }
       }
 
-      if (parsed.activities.isNotEmpty) {
-        await activitiesBox.putAll(parsed.activities);
-      }
-      if (parsed.reflections.isNotEmpty) {
-        await reflBox.putAll(parsed.reflections);
-      }
-      if (parsed.workSessions.isNotEmpty) {
-        await workBox.putAll(parsed.workSessions);
+      if (mode == BackupRestoreMode.replace) {
+        if (parsed.activities.isNotEmpty) {
+          await activitiesBox.putAll(parsed.activities);
+        }
+        if (parsed.reflections.isNotEmpty) {
+          await reflBox.putAll(parsed.reflections);
+        }
+        if (parsed.workSessions.isNotEmpty) {
+          await workBox.putAll(parsed.workSessions);
+        }
+      } else {
+        // True merge mode: never overwrite newer local completion history.
+        if (parsed.activities.isNotEmpty) {
+          final mergedActivities = <String, String>{};
+          for (final entry in parsed.activities.entries) {
+            final existingRaw = activitiesBox.get(entry.key);
+            if (existingRaw == null) {
+              mergedActivities[entry.key] = entry.value;
+            } else {
+              mergedActivities[entry.key] =
+                  _mergeActivityJson(existingRaw, entry.value);
+            }
+          }
+          await activitiesBox.putAll(mergedActivities);
+        }
+        if (parsed.reflections.isNotEmpty) {
+          final mergedReflections = <String, String>{};
+          for (final entry in parsed.reflections.entries) {
+            if (!reflBox.containsKey(entry.key)) {
+              mergedReflections[entry.key] = entry.value;
+            }
+          }
+          if (mergedReflections.isNotEmpty) {
+            await reflBox.putAll(mergedReflections);
+          }
+        }
+        if (parsed.workSessions.isNotEmpty) {
+          final mergedSessions = <String, String>{};
+          for (final entry in parsed.workSessions.entries) {
+            if (!workBox.containsKey(entry.key)) {
+              mergedSessions[entry.key] = entry.value;
+            }
+          }
+          if (mergedSessions.isNotEmpty) {
+            await workBox.putAll(mergedSessions);
+          }
+        }
       }
 
       if (projectMeta.isNotEmpty) {
@@ -514,9 +549,8 @@ Future<void> _restoreBackupFromMap(
         } else {
           await meta.delete('ai_active_session_id_v1');
         }
-        if (parsedAiSessions != null) {
-          await AiConversationHiveRepo(meta).saveSessions(parsedAiSessions);
-        }
+        await AiConversationHiveRepo(meta)
+            .saveSessions(parsedAiSessions ?? const []);
       } else {
         // Merge mode: preserve existing settings if present; keep highest streak.
         if (meta.get('settings') == null && sanitizedSettingsRaw != null) {
@@ -711,6 +745,59 @@ Map<String, String> _indexByEntityId(List<String> items) {
     out[id] = jsonStr;
   }
   return out;
+}
+
+/// Losslessly merges two serialized `ActivityItem` JSON records, preserving
+/// the union of completion/skip history instead of overwriting newer records.
+String _mergeActivityJson(String existingRaw, String incomingRaw) {
+  try {
+    final existing = jsonDecode(existingRaw) as Map<String, dynamic>;
+    final incoming = jsonDecode(incomingRaw) as Map<String, dynamic>;
+
+    final doneDates = <String>{
+      ...?((existing['historyDates'] as List<dynamic>?)?.whereType<String>()),
+      ...?((incoming['historyDates'] as List<dynamic>?)?.whereType<String>()),
+    };
+    final skippedDates = <String>{
+      ...?((existing['skippedDates'] as List<dynamic>?)?.whereType<String>()),
+      ...?((incoming['skippedDates'] as List<dynamic>?)?.whereType<String>()),
+    }..removeAll(doneDates);
+
+    final byDate = <String, Map<String, dynamic>>{};
+    for (final rawList in [existing['history'], incoming['history']]) {
+      if (rawList is! List) continue;
+      for (final item in rawList) {
+        if (item is! Map) continue;
+        final rec = Map<String, dynamic>.from(item);
+        final date = rec['date']?.toString();
+        if (date == null || date.isEmpty) continue;
+        final prev = byDate[date];
+        if (prev == null) {
+          byDate[date] = rec;
+        } else {
+          final prevSkipped = prev['isSkipped'] == true;
+          final recSkipped = rec['isSkipped'] == true;
+          final prevProg = (prev['progress'] as num?)?.toDouble() ?? 0.0;
+          final recProg = (rec['progress'] as num?)?.toDouble() ?? 0.0;
+          if ((prevSkipped && !recSkipped) || recProg > prevProg) {
+            byDate[date] = rec;
+          }
+        }
+      }
+    }
+
+    final merged = Map<String, dynamic>.from(existing)
+      ..['historyDates'] = (doneDates.toList()..sort())
+      ..['skippedDates'] = (skippedDates.toList()..sort())
+      ..['history'] = (byDate.values.toList()
+        ..sort(
+          (a, b) => (a['date']?.toString() ?? '')
+              .compareTo(b['date']?.toString() ?? ''),
+        ));
+    return jsonEncode(merged);
+  } catch (_) {
+    return existingRaw;
+  }
 }
 
 List<String> _asBackupStringList(Object? source, {required String key}) {

@@ -31,12 +31,16 @@ class WorkSessionItemModel extends WorkSessionItem {
 
   factory WorkSessionItemModel.fromJson(String source) {
     final json = jsonDecode(source) as Map<String, dynamic>;
+    final startedAt = DateTime.tryParse(json['startedAt']?.toString() ?? '') ??
+        DateTime.now();
+    final endedAt =
+        DateTime.tryParse(json['endedAt']?.toString() ?? '') ?? startedAt;
     return WorkSessionItemModel(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      plannedMinutes: json['plannedMinutes'] as int,
-      startedAt: DateTime.parse(json['startedAt'] as String),
-      endedAt: DateTime.parse(json['endedAt'] as String),
+      id: json['id']?.toString() ?? '',
+      name: json['name']?.toString() ?? '',
+      plannedMinutes: (json['plannedMinutes'] as num?)?.toInt() ?? 0,
+      startedAt: startedAt,
+      endedAt: endedAt,
       completed: json['completed'] as bool? ?? true,
       linkedActivityTitle: json['linkedActivityTitle'] as String?,
       sessionMode: json['sessionMode'] as String?,

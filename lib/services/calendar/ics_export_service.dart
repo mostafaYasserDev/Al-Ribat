@@ -141,7 +141,12 @@ abstract final class IcsExportService {
     for (var offset = 0; offset < safeDays; offset++) {
       final d = DateTime(baseDate.year, baseDate.month, baseDate.day + offset);
       final dayKey = _dateKey(d);
-      final dayPrayers = offset == 1 ? [schedule.tomorrowFajr] : schedule.today;
+      final dayPrayers = offset == 1
+          ? [
+              schedule.tomorrowFajr,
+              ...schedule.today.where((p) => p.phase != PrayerPhase.fajr),
+            ]
+          : schedule.today;
       for (final act in activities) {
         if (!activityVisibleOnDate(act, d) || act.isSkippedOn(dayKey)) {
           continue;
@@ -192,15 +197,22 @@ abstract final class IcsExportService {
     if (act.linkedPrayer != null) {
       for (final p in prayers) {
         if (p.phase == act.linkedPrayer) {
+          final prayerOnDate = DateTime(
+            date.year,
+            date.month,
+            date.day,
+            p.time.hour,
+            p.time.minute,
+          );
           if (act.type == ActivityType.beforePrayer) {
-            return p.time
+            return prayerOnDate
                 .subtract(Duration(minutes: settings.focusLeadMinutes));
           }
           if (act.type == ActivityType.afterPrayer) {
-            return p.time
+            return prayerOnDate
                 .add(Duration(minutes: settings.prayerSlotDurationMinutes));
           }
-          return p.time;
+          return prayerOnDate;
         }
       }
     }

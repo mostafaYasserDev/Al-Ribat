@@ -6,6 +6,7 @@ import 'package:al_ribat/core/theme/prayer_phase_theme.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import 'package:al_ribat/features/home/presentation/widgets/home_prayer_hero_card.dart';
+import 'package:al_ribat/features/prayer/domain/prayer_phase.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_schedule.dart';
 import 'package:al_ribat/features/prayer/domain/prayer_time.dart';
 import 'package:al_ribat/features/activities/presentation/widgets/activity_action_tile.dart';
@@ -53,12 +54,16 @@ class PrayerCard extends StatelessWidget {
     final start = prayer.time;
     DateTime end;
     if (prayerSchedule != null) {
-      final list = prayerSchedule!.today;
-      final idx = list.indexWhere((p) => p.phase == prayer.phase);
-      if (idx >= 0 && idx < list.length - 1) {
-        end = list[idx + 1].time;
+      if (prayer.phase == PrayerPhase.fajr) {
+        end = prayerSchedule!.todaySunrise;
       } else {
-        end = prayerSchedule!.tomorrowFajr.time;
+        final list = prayerSchedule!.today;
+        final idx = list.indexWhere((p) => p.phase == prayer.phase);
+        if (idx >= 0 && idx < list.length - 1) {
+          end = list[idx + 1].time;
+        } else {
+          end = prayerSchedule!.tomorrowFajr.time;
+        }
       }
     } else {
       end = start.add(const Duration(hours: 3));

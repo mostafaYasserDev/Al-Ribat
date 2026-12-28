@@ -53,10 +53,14 @@ class _ActivityAddProgressSheetState extends State<ActivityAddProgressSheet> {
 
   Future<void> _submit() async {
     final val = double.tryParse(_ctrl.text.trim()) ?? 0.0;
-    if (val <= 0) return;
+    if (val <= 0 || _loading) return;
     setState(() => _loading = true);
-    await widget.onAdd(val);
-    if (mounted) Navigator.pop(context);
+    try {
+      await widget.onAdd(val);
+      if (mounted) Navigator.pop(context);
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
   }
 
   @override

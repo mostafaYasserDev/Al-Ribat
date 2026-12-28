@@ -77,9 +77,12 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
   Future<void> updateActivity(ActivityItem activity) async {
     await _repository.save(activity);
     final existing = await _ensureExisting();
-    state = AsyncData(
-      existing.map((e) => e.id == activity.id ? activity : e).toList(),
-    );
+    final hasItem = existing.any((e) => e.id == activity.id);
+    final next = hasItem
+        ? existing.map((e) => e.id == activity.id ? activity : e).toList()
+        : ([...existing, activity]
+          ..sort((a, b) => a.orderIndex.compareTo(b.orderIndex)));
+    state = AsyncData(next);
     _scheduleSync();
   }
 

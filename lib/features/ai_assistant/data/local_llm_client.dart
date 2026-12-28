@@ -269,8 +269,21 @@ class LocalLlmClient {
   Future<void> dispose() async {
     _idleTimer?.cancel();
     _idleTimer = null;
-    await _engine?.dispose();
+    final engine = _engine;
     _engine = null;
     _loadedModelPath = null;
+    if (engine != null) {
+      try {
+        engine.cancelGeneration();
+      } catch (_) {}
+      final pending = _pendingTitle;
+      if (pending != null) {
+        await pending.timeout(
+          const Duration(seconds: 2),
+          onTimeout: () {},
+        );
+      }
+      await engine.dispose();
+    }
   }
 }

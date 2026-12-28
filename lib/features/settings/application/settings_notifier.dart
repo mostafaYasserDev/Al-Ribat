@@ -18,14 +18,21 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
 
   Future<void> updateSettings(AppSettings settings) async {
     final prev = state.valueOrNull;
-    state = await AsyncValue.guard(() async {
+    try {
       await ref.read(settingsRepositoryProvider).saveSettings(settings);
-      return settings;
-    });
-    if (prev == null ||
-        prev.autoLocalBackupEnabled != settings.autoLocalBackupEnabled ||
-        prev.autoLocalBackupPath != settings.autoLocalBackupPath) {
-      unawaited(LocalAutoBackupService.applySettings(settings));
+      state = AsyncData(settings);
+      if (prev == null ||
+          prev.autoLocalBackupEnabled != settings.autoLocalBackupEnabled ||
+          prev.autoLocalBackupPath != settings.autoLocalBackupPath) {
+        unawaited(LocalAutoBackupService.applySettings(settings));
+      }
+    } catch (e, st) {
+      // Preserve the last known valid settings in memory so a single disk
+      // write error never drops the entire app back to AppSettings.defaults.
+      if (prev == null) {
+        state = AsyncError(e, st);
+      }
+      rethrow;
     }
   }
 }

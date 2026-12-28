@@ -194,6 +194,13 @@ class ProjectGroupsService {
       await box.delete('$_infoPrefix$cleanOld');
       if (oldName != cleanOld) await box.delete('$_infoPrefix$oldName');
     }
+    final oldShareMeta = box.get('$_shareMetaPrefix$cleanOld') ??
+        box.get('$_shareMetaPrefix$oldName');
+    if (oldShareMeta != null) {
+      await box.put('$_shareMetaPrefix$cleanNew', oldShareMeta);
+      await box.delete('$_shareMetaPrefix$cleanOld');
+      if (oldName != cleanOld) await box.delete('$_shareMetaPrefix$oldName');
+    }
   }
 
   static Future<void> deleteGroup(String projectName, String groupName) async {

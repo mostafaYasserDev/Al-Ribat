@@ -9,11 +9,15 @@ void Function(String message)? errorLogSink;
 /// لا تُعرض هذه التفاصيل للمستخدم أبداً؛ الواجهة تستخدم [AppFailure.userMessage].
 void reportError(String context, Object error, [StackTrace? stack]) {
   final line = '[$context] $error';
-  debugPrint(line);
+  if (kDebugMode) {
+    debugPrint(line);
+  }
   errorLogSink?.call(line);
   if (stack != null) {
     final stackText = stack.toString();
-    debugPrint(stackText);
+    if (kDebugMode) {
+      debugPrint(stackText);
+    }
     errorLogSink?.call(stackText);
   }
 }

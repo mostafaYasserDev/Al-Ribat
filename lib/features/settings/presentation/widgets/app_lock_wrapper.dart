@@ -67,8 +67,9 @@ class _AppLockWrapperState extends _AppLockWrapperAuthBase
         state == AppLifecycleState.hidden ||
         state == AppLifecycleState.paused) {
       if (!_isAuthenticating && !AppSecurity.isInExternalFlow) {
-        if (state == AppLifecycleState.paused) {
-          _lastPausedTime = DateTime.now();
+        if (state == AppLifecycleState.paused ||
+            state == AppLifecycleState.hidden) {
+          _lastPausedTime ??= DateTime.now();
         }
         if (hasPin && !_isPrivacyShieldActive) {
           setState(() => _isPrivacyShieldActive = true);
@@ -112,6 +113,7 @@ class _AppLockWrapperState extends _AppLockWrapperAuthBase
           }
         }
       }
+      _lastPausedTime = null;
     }
   }
 

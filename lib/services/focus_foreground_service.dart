@@ -709,8 +709,10 @@ Future<void> _pauseFromApp({int? remainSec}) async {
       : (remainSec ?? 0);
   final remain = (remainSec != null && remainSec > 0) ? remainSec : computed;
   if (remain > 0) {
-    await sp.setBool(FocusForegroundPrefs.paused, true);
+    // Write remaining seconds BEFORE setting paused=true to prevent the
+    // background isolate from observing paused=true with pausedRemainSec=0.
     await sp.setInt(FocusForegroundPrefs.pausedRemainSec, remain);
+    await sp.setBool(FocusForegroundPrefs.paused, true);
     await sp.remove(FocusForegroundPrefs.endMs);
   }
   await ensureForegroundTaskPluginInitialized();
@@ -724,11 +726,13 @@ Future<bool> _resumePaused({int? remainSec}) async {
   final stored = sp.getInt(FocusForegroundPrefs.pausedRemainSec);
   final sec = (remainSec != null && remainSec > 0) ? remainSec : stored;
   if (sec == null || sec <= 0) return false;
-  await sp.setBool(FocusForegroundPrefs.paused, false);
-  await sp.remove(FocusForegroundPrefs.pausedRemainSec);
+  // Write endMs BEFORE clearing paused=false so the background isolate always
+  // observes a valid end timestamp.
   final endMs =
       DateTime.now().add(Duration(seconds: sec)).millisecondsSinceEpoch;
   await sp.setInt(FocusForegroundPrefs.endMs, endMs);
+  await sp.setBool(FocusForegroundPrefs.paused, false);
+  await sp.remove(FocusForegroundPrefs.pausedRemainSec);
   await ensureForegroundTaskPluginInitialized();
   await _requestNotificationIfNeeded();
   if (await FlutterForegroundTask.isRunningService) {

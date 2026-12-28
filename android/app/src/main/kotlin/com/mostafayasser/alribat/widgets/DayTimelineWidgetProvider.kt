@@ -128,7 +128,7 @@ class DayTimelineWidgetProvider : HomeWidgetProvider() {
                 setTextViewText(R.id.tv_daymap_date, dateText)
 
                 val base = SystemClock.elapsedRealtime() + remainingMs
-                setChronometer(R.id.chrono_daymap, base, null, remainingMs > 0L)
+                setChronometer(R.id.chrono_daymap, base, if (remainingMs > 0L) null else "00:00", remainingMs > 0L)
                 setChronometerCountDown(R.id.chrono_daymap, true)
                 setTextColor(R.id.chrono_daymap, accent)
 

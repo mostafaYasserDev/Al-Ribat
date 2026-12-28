@@ -50,6 +50,20 @@ class HomeWidgetSyncService {
     'ProjectSpotlightWidgetProvider',
   ];
 
+  static String _qualifiedAndroidName(String provider) {
+    if (provider == 'HabitsWidgetProvider') {
+      return 'com.mostafayasser.alribat.$provider';
+    }
+    return 'com.mostafayasser.alribat.widgets.$provider';
+  }
+
+  static Future<void> _updateAndroidWidget(String provider) {
+    return HomeWidget.updateWidget(
+      name: provider,
+      qualifiedAndroidName: _qualifiedAndroidName(provider),
+    );
+  }
+
   static bool get _isSupported =>
       !kIsWeb && (Platform.isAndroid || Platform.isIOS);
 
@@ -62,24 +76,29 @@ class HomeWidgetSyncService {
     try {
       var applied = 0;
 
-      // 1. Merge any instant prayer confirmations recorded from the Prayer Strip / Day Map widgets
+      // 1. Merge any instant prayer confirmations/unchecks recorded from widgets
       final rawPrayers =
           await HomeWidget.getWidgetData<String>('nativePendingPrayers');
       if (rawPrayers != null && rawPrayers.isNotEmpty) {
-        final decoded = jsonDecode(rawPrayers);
-        if (decoded is List) {
-          for (final item in decoded.whereType<String>()) {
-            final parts = item.split('|');
-            if (parts.length != 2) continue;
-            final phase = PrayerPhase.fromName(parts[1]);
-            if (phase == null) continue;
-            final parsedDate = DateTime.tryParse(parts[0]);
-            if (parsedDate == null) continue;
-            await PrayerCheckInStore.markPrayed(phase, parsedDate);
-            applied++;
-          }
-        }
         await HomeWidget.saveWidgetData<String>('nativePendingPrayers', '');
+        try {
+          final decoded = jsonDecode(rawPrayers);
+          if (decoded is List) {
+            for (final item in decoded.whereType<String>()) {
+              final parts = item.split('|');
+              if (parts.length < 2) continue;
+              final phase = PrayerPhase.fromName(parts[1]);
+              if (phase == null) continue;
+              final parsedDate = DateTime.tryParse(parts[0]);
+              if (parsedDate == null) continue;
+              final prayed = parts.length >= 3 ? parts[2] == '1' : true;
+              await PrayerCheckInStore.setPrayed(phase, parsedDate, prayed);
+              applied++;
+            }
+          }
+        } catch (e, st) {
+          reportError('HomeWidgetSyncService.decodePendingPrayers', e, st);
+        }
       }
 
       // 2. Merge any instant task check-offs recorded from the Today Tasks widget
@@ -87,11 +106,15 @@ class HomeWidgetSyncService {
           await HomeWidget.getWidgetData<String>('nativePendingTasks');
       final pending = <String>[];
       if (rawTasks != null && rawTasks.isNotEmpty) {
-        final decoded = jsonDecode(rawTasks);
-        if (decoded is List) {
-          pending.addAll(decoded.whereType<String>());
-        }
         await HomeWidget.saveWidgetData<String>('nativePendingTasks', '');
+        try {
+          final decoded = jsonDecode(rawTasks);
+          if (decoded is List) {
+            pending.addAll(decoded.whereType<String>());
+          }
+        } catch (e, st) {
+          reportError('HomeWidgetSyncService.decodePendingTasks', e, st);
+        }
       }
 
       final sp = await SharedPreferences.getInstance();
@@ -160,8 +183,8 @@ class HomeWidgetSyncService {
     try {
       await _saveFocusPayload(focus);
       if (Platform.isAndroid) {
-        await HomeWidget.updateWidget(name: 'FocusOrbWidgetProvider');
-        await HomeWidget.updateWidget(name: 'DailyRingsWidgetProvider');
+        await _updateAndroidWidget('FocusOrbWidgetProvider');
+        await _updateAndroidWidget('DailyRingsWidgetProvider');
       }
     } catch (e, st) {
       reportError('HomeWidgetSyncService.syncFocusState', e, st);
@@ -542,7 +565,7 @@ class HomeWidgetSyncService {
 
       if (Platform.isAndroid) {
         for (final provider in allProviders) {
-          await HomeWidget.updateWidget(name: provider);
+          await _updateAndroidWidget(provider);
         }
       } else if (Platform.isIOS) {
         await HomeWidget.updateWidget(iOSName: 'HabitsWidget');

@@ -27,9 +27,9 @@ class FocusOrbWidgetProvider : HomeWidgetProvider() {
         val isActive = widgetData.getBoolean("focusActive", false)
         val isPaused = widgetData.getBoolean("focusPaused", false)
         val title = widgetData.getString("focusTitle", "") ?: ""
-        val endEpochMs = widgetData.getLong("focusEndEpochMs", 0L)
-        val remainingSec = widgetData.getInt("focusRemainingSec", 0)
-        val progress = widgetData.getFloat("focusProgress", 0f)
+        val endEpochMs = readLongSafe(widgetData, "focusEndEpochMs", 0L)
+        val remainingSec = readIntSafe(widgetData, "focusRemainingSec", 0)
+        val progress = readFloatSafe(widgetData, "focusProgress", 0f)
 
         val focusLabel = widgetData.getString("labelFocusTitle", "تركيز") ?: "تركيز"
         val start25 = widgetData.getString("labelFocusStart25", "ابدأ 25 د") ?: "ابدأ 25 د"
@@ -65,7 +65,8 @@ class FocusOrbWidgetProvider : HomeWidgetProvider() {
                     setTextColor(R.id.tv_focus_label, accent)
                     setViewVisibility(R.id.chrono_focus_orb, View.VISIBLE)
                     val base = SystemClock.elapsedRealtime() + remainingMs
-                    setChronometer(R.id.chrono_focus_orb, base, null, !isPaused && remainingMs > 0L)
+                    val running = !isPaused && remainingMs > 0L
+                    setChronometer(R.id.chrono_focus_orb, base, if (remainingMs > 0L) null else "00:00", running)
                     setChronometerCountDown(R.id.chrono_focus_orb, true)
                     setTextViewText(R.id.tv_focus_bottom, title.ifBlank { focusLabel })
                 } else {
@@ -85,6 +86,45 @@ class FocusOrbWidgetProvider : HomeWidgetProvider() {
                 )
             }
             appWidgetManager.updateAppWidget(appWidgetId, views)
+        }
+    }
+
+    private fun readLongSafe(prefs: SharedPreferences, key: String, default: Long): Long {
+        val raw = prefs.all[key] ?: return default
+        return when (raw) {
+            is Long -> raw
+            is Int -> raw.toLong()
+            is Double -> raw.toLong()
+            is Float -> raw.toLong()
+            is String -> raw.toLongOrNull() ?: default
+            else -> default
+        }
+    }
+
+    private fun readIntSafe(prefs: SharedPreferences, key: String, default: Int): Int {
+        val raw = prefs.all[key] ?: return default
+        return when (raw) {
+            is Int -> raw
+            is Long -> raw.toInt()
+            is Double -> raw.toInt()
+            is Float -> raw.toInt()
+            is String -> raw.toIntOrNull() ?: default
+            else -> default
+        }
+    }
+
+    private fun readFloatSafe(prefs: SharedPreferences, key: String, default: Float): Float {
+        val raw = prefs.all[key] ?: return default
+        return when (raw) {
+            is Float -> raw
+            is Double -> raw.toFloat()
+            // `home_widget` stores Dart `double` values as raw IEEE-754 Long bits in SharedPreferences.
+            is Long -> java.lang.Double.longBitsToDouble(raw).toFloat().let {
+                if (it.isFinite()) it else default
+            }
+            is Int -> raw.toFloat()
+            is String -> raw.toFloatOrNull() ?: default
+            else -> default
         }
     }
 }

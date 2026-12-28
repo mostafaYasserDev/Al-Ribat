@@ -6,6 +6,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:al_ribat/core/activity_schedule.dart';
 import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/core/providers/repository_providers.dart';
+import 'package:al_ribat/features/activities/application/activities_notifier.dart';
 import 'package:al_ribat/features/activities/domain/activity_repository.dart';
 import 'package:al_ribat/features/prayer/data/prayer_check_in_store.dart';
 import 'package:al_ribat/features/prayer/data/prayer_repository_impl.dart';
@@ -20,8 +21,9 @@ Future<void> _syncNotificationsAfterSchedule(
   NotificationService notifier,
   ActivityRepository activityRepo,
   PrayerSchedule schedule,
-  AppSettings settings,
-) async {
+  AppSettings settings, {
+  void Function()? onActivitiesMerged,
+}) async {
   try {
     await PrayerCheckInStore.mergeBackgroundPending();
   } catch (e, st) {
@@ -37,7 +39,11 @@ Future<void> _syncNotificationsAfterSchedule(
     reportError('schedulePrayerNotifications', e, st);
   }
   try {
-    await HomeWidgetSyncService.mergePendingTaskToggles(activityRepo);
+    final mergedCount =
+        await HomeWidgetSyncService.mergePendingTaskToggles(activityRepo);
+    if (mergedCount > 0) {
+      onActivitiesMerged?.call();
+    }
   } catch (e, st) {
     reportError('HomeWidgetSyncService.mergePendingTaskToggles', e, st);
   }
@@ -165,6 +171,9 @@ final todayPrayerScheduleProvider = FutureProvider<PrayerSchedule>((ref) async {
       activityRepo,
       schedule,
       settings,
+      onActivitiesMerged: () {
+        if (!disposed) ref.invalidate(activitiesProvider);
+      },
     ),
   );
   return schedule;

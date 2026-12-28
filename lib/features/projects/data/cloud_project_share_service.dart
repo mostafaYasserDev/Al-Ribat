@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -120,7 +121,7 @@ class CloudProjectShareService {
     final safeCategory =
         allowedCategories.contains(category) ? category : 'faithAndKnowledge';
 
-    if (payload.length > ProjectSharePackage.maxRawJsonBytes) {
+    if (utf8.encode(payload).length > ProjectSharePackage.maxRawJsonBytes) {
       throw const ShareValidationException(
         ShareValidationErrorCode.payloadTooLarge,
       );

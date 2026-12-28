@@ -24,7 +24,8 @@ class ProjectTaskActions {
     final wasDone = task.isSingleCompletion
         ? task.historyDates.isNotEmpty
         : task.isDoneOn(d);
-    await ref.read(activitiesProvider.notifier).toggleDone(task, d);
+    final notifier = ref.read(activitiesProvider.notifier);
+    await notifier.toggleDone(task, d);
     if (!context.mounted) return;
     final l10n = AppLocalizations.of(context);
     if (!wasDone) {
@@ -32,8 +33,7 @@ class ProjectTaskActions {
         context,
         l10n.projTaskDoneSnack(task.title),
         actionLabel: l10n.actionUndo,
-        onAction: () =>
-            ref.read(activitiesProvider.notifier).toggleDone(task, d),
+        onAction: () => notifier.toggleDone(task, d),
       );
     } else {
       appSnack(context, l10n.projTaskUndoDoneSnack(task.title));
@@ -63,47 +63,43 @@ class ProjectTaskActions {
       },
       onDelete: () async {
         final rootCtx = Navigator.of(anchorContext).context;
+        final notifier = ref.read(activitiesProvider.notifier);
         Navigator.pop(anchorContext);
         final choice = await showActivityDeleteOptions(rootCtx, act.title);
         if (choice == ActivityDeleteOption.deleteCompletely) {
-          await ref.read(activitiesProvider.notifier).deleteActivity(act.id);
+          await notifier.deleteActivity(act.id);
           if (rootCtx.mounted) {
             final l10n = AppLocalizations.of(rootCtx);
             appSnack(
               rootCtx,
               l10n.projTaskDeletedTitleSnack(act.title),
               actionLabel: l10n.actionUndo,
-              onAction: () =>
-                  ref.read(activitiesProvider.notifier).restoreActivity(act),
+              onAction: () => notifier.restoreActivity(act),
             );
           }
         } else if (choice == ActivityDeleteOption.skipToday) {
-          await ref.read(activitiesProvider.notifier).toggleSkip(act, d);
+          await notifier.toggleSkip(act, d);
           if (rootCtx.mounted) {
             final l10n = AppLocalizations.of(rootCtx);
             appSnack(
               rootCtx,
               l10n.projTaskSkippedTitleSnack(act.title),
               actionLabel: l10n.actionUndo,
-              onAction: () =>
-                  ref.read(activitiesProvider.notifier).toggleSkip(act, d),
+              onAction: () => notifier.toggleSkip(act, d),
             );
           }
         } else if (choice == ActivityDeleteOption.endFuture) {
           final yesterday = DateTime(now.year, now.month, now.day - 1);
           final endStr =
               "${yesterday.year}-${yesterday.month.toString().padLeft(2, '0')}-${yesterday.day.toString().padLeft(2, '0')}";
-          await ref
-              .read(activitiesProvider.notifier)
-              .updateActivity(act.copyWith(endDate: endStr));
+          await notifier.updateActivity(act.copyWith(endDate: endStr));
           if (rootCtx.mounted) {
             final l10n = AppLocalizations.of(rootCtx);
             appSnack(
               rootCtx,
               l10n.projTaskEndedTitleSnack(act.title),
               actionLabel: l10n.actionUndo,
-              onAction: () =>
-                  ref.read(activitiesProvider.notifier).updateActivity(act),
+              onAction: () => notifier.updateActivity(act),
             );
           }
         }

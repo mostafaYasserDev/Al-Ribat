@@ -71,7 +71,8 @@ class ActivityItemModel extends ActivityItem {
         orElse: () => ActivityRepetition.daily,
       ),
       repeatDays: (map['repeatDays'] as List<dynamic>?)
-              ?.map((e) => e as int)
+              ?.whereType<num>()
+              .map((e) => e.toInt())
               .toList() ??
           const [],
       targetDate: map['targetDate'] as String?,
@@ -87,25 +88,27 @@ class ActivityItemModel extends ActivityItem {
             )
           : null,
       notificationsEnabled: map['notificationsEnabled'] as bool? ?? false,
-      reminderHour: map['reminderHour'] as int?,
-      reminderMinute: map['reminderMinute'] as int?,
+      reminderHour: (map['reminderHour'] as num?)?.toInt(),
+      reminderMinute: (map['reminderMinute'] as num?)?.toInt(),
       isMeasurable: map['isMeasurable'] as bool? ?? false,
       targetGoal: (map['targetGoal'] as num?)?.toDouble(),
       goalUnit: map['goalUnit'] as String?,
-      createdAt: DateTime.parse(map['createdAt'] as String),
+      createdAt: DateTime.tryParse(map['createdAt']?.toString() ?? '') ??
+          DateTime.now(),
       history: (map['history'] as List<dynamic>?)
-              ?.map((e) => ActivityRecord.fromJson(e as Map<String, dynamic>))
+              ?.whereType<Map<String, dynamic>>()
+              .map(ActivityRecord.fromJson)
               .toList() ??
           const [],
       historyDates: (map['historyDates'] as List<dynamic>?)
-              ?.map((e) => e as String)
+              ?.whereType<String>()
               .toSet() ??
           const {},
       skippedDates: (map['skippedDates'] as List<dynamic>?)
-              ?.map((e) => e as String)
+              ?.whereType<String>()
               .toSet() ??
           const {},
-      orderIndex: map['orderIndex'] as int? ?? 0,
+      orderIndex: (map['orderIndex'] as num?)?.toInt() ?? 0,
       colorHex: map['colorHex'] as String?,
       iconName: map['iconName'] as String?,
       projectName: map['projectName'] as String?,

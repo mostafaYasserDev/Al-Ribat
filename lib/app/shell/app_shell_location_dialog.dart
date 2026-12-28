@@ -294,76 +294,76 @@ class _OnboardingLocationCardState extends State<_OnboardingLocationCard> {
         widget.ref.read(settingsProvider).valueOrNull ?? AppSettings.defaults;
     final isMobile = !kIsWeb && (Platform.isAndroid || Platform.isIOS);
 
-    if (isMobile) {
-      try {
-        final enabled = await Geolocator.isLocationServiceEnabled();
-        if (!enabled) {
-          if (mounted) {
-            setState(() {
-              _busy = false;
-              _errorMessage = l10n.welcomeGpsDisabled;
-            });
+    try {
+      if (isMobile) {
+        try {
+          final enabled = await Geolocator.isLocationServiceEnabled();
+          if (!enabled) {
+            if (mounted) {
+              setState(() {
+                _errorMessage = l10n.welcomeGpsDisabled;
+              });
+            }
+            return;
           }
+        } catch (e, st) {
+          reportError('AppShellLocationDialog.isLocationServiceEnabled', e, st);
+        }
+      }
+
+      LocationPermission permission;
+      try {
+        permission = await Geolocator.checkPermission();
+        if (permission == LocationPermission.denied) {
+          permission = await Geolocator.requestPermission();
+        }
+      } catch (e) {
+        reportError('AppShell location permission', e);
+        if (!isMobile) {
+          await widget.ref.read(settingsProvider.notifier).updateSettings(
+                cur.copyWith(prayerLocationMode: PrayerLocationMode.automatic),
+              );
+          await widget.box.put('location_pref_v1', '1');
+          if (ctx.mounted) Navigator.pop(ctx);
           return;
         }
-      } catch (e, st) {
-        reportError('AppShellLocationDialog.isLocationServiceEnabled', e, st);
-      }
-    }
-
-    LocationPermission permission;
-    try {
-      permission = await Geolocator.checkPermission();
-      if (permission == LocationPermission.denied) {
-        permission = await Geolocator.requestPermission();
-      }
-    } catch (e) {
-      reportError('AppShell location permission', e);
-      if (!isMobile) {
-        await widget.ref.read(settingsProvider.notifier).updateSettings(
-              cur.copyWith(prayerLocationMode: PrayerLocationMode.automatic),
-            );
-        await widget.box.put('location_pref_v1', '1');
-        if (ctx.mounted) Navigator.pop(ctx);
+        if (mounted) {
+          setState(() {
+            _errorMessage = l10n.welcomeGpsUnavailable;
+          });
+        }
         return;
       }
-      if (mounted) {
-        setState(() {
-          _busy = false;
-          _errorMessage = l10n.welcomeGpsUnavailable;
-        });
-      }
-      return;
-    }
 
-    if (isMobile &&
-        (permission == LocationPermission.denied ||
-            permission == LocationPermission.deniedForever)) {
-      if (mounted) {
-        setState(() {
-          _busy = false;
-          _errorMessage = l10n.welcomeGpsPermission;
-        });
+      if (isMobile &&
+          (permission == LocationPermission.denied ||
+              permission == LocationPermission.deniedForever)) {
+        if (mounted) {
+          setState(() {
+            _errorMessage = l10n.welcomeGpsPermission;
+          });
+        }
+        return;
       }
-      return;
-    }
 
-    if (_enableNotifications) {
-      try {
-        await AppPermissions.requestNotificationIfNeeded();
-      } catch (e, st) {
-        reportError('AppShellLocationDialog.notifPermission', e, st);
+      if (_enableNotifications) {
+        try {
+          await AppPermissions.requestNotificationIfNeeded();
+        } catch (e, st) {
+          reportError('AppShellLocationDialog.notifPermission', e, st);
+        }
       }
+      await widget.ref.read(settingsProvider.notifier).updateSettings(
+            cur.copyWith(
+              prayerLocationMode: PrayerLocationMode.automatic,
+              notificationsEnabled: _enableNotifications,
+            ),
+          );
+      await widget.box.put('location_pref_v1', '1');
+      if (ctx.mounted) Navigator.pop(ctx);
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
-    await widget.ref.read(settingsProvider.notifier).updateSettings(
-          cur.copyWith(
-            prayerLocationMode: PrayerLocationMode.automatic,
-            notificationsEnabled:
-                _enableNotifications ? true : cur.notificationsEnabled,
-          ),
-        );
-    await widget.box.put('location_pref_v1', '1');
-    if (ctx.mounted) Navigator.pop(ctx);
   }
 
   Future<void> _handleManual(BuildContext ctx) async {
@@ -393,8 +393,7 @@ class _OnboardingLocationCardState extends State<_OnboardingLocationCard> {
             manualLocationLabel: picked.$2,
             prayerMethod: smart.method,
             asrMadhab: smart.madhab,
-            notificationsEnabled:
-                _enableNotifications ? true : cur.notificationsEnabled,
+            notificationsEnabled: _enableNotifications,
           ),
         );
     await widget.box.put('location_pref_v1', '1');

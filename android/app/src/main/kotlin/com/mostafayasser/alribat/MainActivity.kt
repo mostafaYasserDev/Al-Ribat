@@ -172,15 +172,24 @@ class MainActivity : FlutterFragmentActivity() {
             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
             .setUsage(AudioAttributes.USAGE_NOTIFICATION)
             .build()
-        previewPlayer = MediaPlayer().apply {
-            setAudioAttributes(attrs)
-            setDataSource(this@MainActivity, uri)
-            setOnCompletionListener { mp ->
-                mp.release()
-                if (previewPlayer === mp) previewPlayer = null
+        val player = MediaPlayer()
+        try {
+            player.apply {
+                setAudioAttributes(attrs)
+                setDataSource(this@MainActivity, uri)
+                setOnCompletionListener { mp ->
+                    mp.release()
+                    if (previewPlayer === mp) previewPlayer = null
+                }
+                prepare()
+                start()
             }
-            prepare()
-            start()
+            previewPlayer = player
+        } catch (e: Exception) {
+            try {
+                player.release()
+            } catch (_: Exception) {}
+            throw e
         }
     }
 
@@ -218,13 +227,20 @@ class MainActivity : FlutterFragmentActivity() {
             val collection = MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
             val itemUri = contentResolver.insert(collection, values)
                 ?: throw IllegalStateException("Failed to create MediaStore audio entry")
-            contentResolver.openOutputStream(itemUri)?.use { out ->
-                srcFile.inputStream().use { input -> input.copyTo(out) }
-            } ?: throw IllegalStateException("Failed to open MediaStore output stream")
-            values.clear()
-            values.put(MediaStore.Audio.Media.IS_PENDING, 0)
-            contentResolver.update(itemUri, values, null, null)
-            return itemUri
+            try {
+                contentResolver.openOutputStream(itemUri)?.use { out ->
+                    srcFile.inputStream().use { input -> input.copyTo(out) }
+                } ?: throw IllegalStateException("Failed to open MediaStore output stream")
+                values.clear()
+                values.put(MediaStore.Audio.Media.IS_PENDING, 0)
+                contentResolver.update(itemUri, values, null, null)
+                return itemUri
+            } catch (e: Exception) {
+                try {
+                    contentResolver.delete(itemUri, null, null)
+                } catch (_: Exception) {}
+                throw e
+            }
         } else {
             val dir = File(filesDir, "notification_sounds").apply { mkdirs() }
             val dest = File(dir, safeName)

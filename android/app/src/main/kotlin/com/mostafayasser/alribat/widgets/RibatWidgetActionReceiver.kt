@@ -8,24 +8,28 @@ import android.content.Intent
 import com.mostafayasser.alribat.HabitsWidgetProvider
 import es.antonborri.home_widget.HomeWidgetPlugin
 import org.json.JSONArray
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 /**
  * Handles instant (<10ms) optimistic widget interactions on the home screen
  * without launching a heavy Flutter isolate on every tap.
  *
- * Writes pending confirmations to `FlutterSharedPreferences` so the app
- * seamlessly merges them into Hive when opened or refreshed:
- * - `flutter.ribat_bg_prayer_checkins_v1` (consumed by `PrayerCheckInStore`)
- * - `flutter.ribat_bg_task_toggles_v1` (consumed by `HomeWidgetSyncService`)
+ * Writes pending confirmations to `SharedPreferences` so the app
+ * seamlessly merges them into Hive when opened or refreshed.
  */
 class RibatWidgetActionReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         val widgetPrefs = HomeWidgetPlugin.getData(context)
-        val dayKey = intent.getStringExtra(RibatWidgetIntents.EXTRA_DAY_KEY)
-            ?: widgetPrefs.getString("dayKey", "")
-            ?: ""
-        if (dayKey.isBlank()) return
+        val liveDayKey = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        val storedDayKey = widgetPrefs.getString("dayKey", "") ?: ""
+        val dayKey = if (storedDayKey == liveDayKey) {
+            intent.getStringExtra(RibatWidgetIntents.EXTRA_DAY_KEY)?.takeIf { it == liveDayKey } ?: liveDayKey
+        } else {
+            liveDayKey
+        }
 
         when (intent.action) {
             RibatWidgetIntents.ACTION_TOGGLE_PRAYER -> {
@@ -33,12 +37,15 @@ class RibatWidgetActionReceiver : BroadcastReceiver() {
                 togglePrayerOptimistically(context, widgetPrefs, phase, dayKey)
                 refreshProvider(context, PrayerStripWidgetProvider::class.java)
                 refreshProvider(context, DayTimelineWidgetProvider::class.java)
+                refreshProvider(context, DailyRingsWidgetProvider::class.java)
             }
             RibatWidgetIntents.ACTION_TOGGLE_TASK -> {
                 val taskId = intent.getStringExtra(RibatWidgetIntents.EXTRA_TASK_ID) ?: return
                 toggleTaskOptimistically(context, widgetPrefs, taskId, dayKey)
                 refreshProvider(context, HabitsWidgetProvider::class.java)
                 refreshProvider(context, DayTimelineWidgetProvider::class.java)
+                refreshProvider(context, ActivePhaseHeroWidgetProvider::class.java)
+                refreshProvider(context, DailyRingsWidgetProvider::class.java)
             }
         }
     }
@@ -71,9 +78,11 @@ class RibatWidgetActionReceiver : BroadcastReceiver() {
             .putInt("prayedCount", prayedCount)
             .apply()
 
-        if (becamePrayed) {
-            appendNativeQueue(widgetPrefs, "nativePendingPrayers", "$dayKey|$phase")
-        }
+        appendNativeQueue(
+            widgetPrefs,
+            "nativePendingPrayers",
+            "$dayKey|$phase|${if (becamePrayed) "1" else "0"}"
+        )
     }
 
     private fun toggleTaskOptimistically(
@@ -90,13 +99,25 @@ class RibatWidgetActionReceiver : BroadcastReceiver() {
         }
         var delta = 0
         var wantDone = false
+        var found = false
         for (i in 0 until arr.length()) {
             val obj = arr.optJSONObject(i) ?: continue
             if (obj.optString("id") == taskId) {
+                found = true
                 wantDone = !obj.optBoolean("isDone", false)
                 obj.put("isDone", wantDone)
                 delta = if (wantDone) 1 else -1
                 break
+            }
+        }
+        if (!found) {
+            // If triggered from ActivePhaseHero for a task outside the top 6, treat as marking done.
+            val heroId = widgetPrefs.getString("heroTaskId", "") ?: ""
+            if (heroId == taskId) {
+                wantDone = true
+                delta = 1
+            } else {
+                return
             }
         }
         val prevDone = widgetPrefs.getInt("completedHabits", 0)

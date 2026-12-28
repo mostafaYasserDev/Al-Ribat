@@ -467,6 +467,7 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
       await _updateActionStatus(messageId, actionId, ToolActionStatus.executed);
     } catch (e, st) {
       reportError('AiChatNotifier.executeProposedAction', e, st);
+      rethrow;
     }
   }
 

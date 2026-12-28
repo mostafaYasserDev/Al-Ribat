@@ -19,9 +19,11 @@ class MeasurableGoalEditor extends StatelessWidget {
   static const _defaultUnits = ['صفحة', 'دقيقة', 'مرة'];
 
   void _step(int delta) {
-    final current = int.tryParse(targetController.text.trim()) ?? 0;
-    final next = (current + delta).clamp(1, 9999);
-    targetController.text = next.toString();
+    final current = double.tryParse(targetController.text.trim()) ?? 0.0;
+    final next = (current + delta).clamp(0.5, 9999.0);
+    final isWhole = (next - next.roundToDouble()).abs() < 1e-6;
+    targetController.text =
+        isWhole ? next.round().toString() : next.toStringAsFixed(1);
     HapticFeedback.selectionClick();
     onChanged();
   }

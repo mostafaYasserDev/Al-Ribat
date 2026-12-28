@@ -63,7 +63,7 @@ class ActivePhaseHeroWidgetProvider : HomeWidgetProvider() {
                 setTextViewText(R.id.btn_hero_done, btnDone)
 
                 val base = SystemClock.elapsedRealtime() + remainingMs
-                setChronometer(R.id.chrono_hero, base, null, remainingMs > 0L)
+                setChronometer(R.id.chrono_hero, base, if (remainingMs > 0L) null else "00:00", remainingMs > 0L)
                 setChronometerCountDown(R.id.chrono_hero, true)
 
                 setOnClickPendingIntent(

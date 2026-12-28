@@ -227,6 +227,9 @@ class _ImportProjectSheetState extends ConsumerState<ImportProjectSheet> {
       }
 
       if (!mounted) return;
+      final activitiesNotifier = ref.read(activitiesProvider.notifier);
+      final metaRevisionNotifier =
+          ref.read(projectsMetadataRevisionProvider.notifier);
       final nav = Navigator.of(context);
       final messengerContext = nav.context;
       nav.pop();
@@ -247,10 +250,16 @@ class _ImportProjectSheetState extends ConsumerState<ImportProjectSheet> {
         msg,
         actionLabel: l10n.actionUndo,
         onAction: () async {
-          await ProjectShareService.rollbackInstall(
-            ref: ref,
-            result: result,
-          );
+          for (final id in result.addedTaskIds) {
+            await activitiesNotifier.deleteActivity(id);
+          }
+          for (final g in result.addedGroupNames) {
+            await ProjectGroupsService.deleteGroup(result.projectName, g);
+          }
+          if (result.createdNewProject) {
+            await ProjectGroupsService.deleteProjectMeta(result.projectName);
+          }
+          metaRevisionNotifier.state++;
           if (messengerContext.mounted) {
             appSnack(messengerContext, l10n.projImportUndone);
           }

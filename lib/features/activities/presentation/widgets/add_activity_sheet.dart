@@ -248,11 +248,15 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
         targetDate: onceTargetDate,
         endDate: widget.initialActivity?.endDate,
         repeatDays: switch (_repetition) {
-          ActivityRepetition.weekly => _repeatDays.isNotEmpty
-              ? _repeatDays.toList()
-              : [selectedDate.weekday],
-          ActivityRepetition.monthly =>
-            _repeatDays.isNotEmpty ? _repeatDays.toList() : [selectedDate.day],
+          ActivityRepetition.weekly => () {
+              final valid = _repeatDays.where((d) => d >= 1 && d <= 7).toList();
+              return valid.isNotEmpty ? valid : [selectedDate.weekday];
+            }(),
+          ActivityRepetition.monthly => () {
+              final valid =
+                  _repeatDays.where((d) => d >= 1 && d <= 31).toList();
+              return valid.isNotEmpty ? valid : [selectedDate.day];
+            }(),
           _ => const [],
         },
         type: _type,
@@ -276,7 +280,7 @@ class _AddActivitySheetState extends ConsumerState<AddActivitySheet> {
         isMeasurable: _isMeasurable,
         targetGoal: _isMeasurable
             ? ((double.tryParse(_targetGoalController.text.trim()) ?? 0) > 0
-                ? double.parse(_targetGoalController.text.trim())
+                ? double.tryParse(_targetGoalController.text.trim()) ?? 1.0
                 : 1.0)
             : null,
         goalUnit: _isMeasurable ? _goalUnitController.text.trim() : null,
