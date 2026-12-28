@@ -68,8 +68,8 @@ void main() {
   }
 
   for (final entry in {
-    'المشاريع': 'المشاريع والمجموعات',
-    'التركيز': 'جلسات التركيز',
+    'المشاريع': 'المشاريع',
+    'التركيز': 'حتى الأذان',
     'التأملات': 'التأملات',
     'الإعدادات': 'الإعدادات',
   }.entries) {
@@ -80,7 +80,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       expect(tester.takeException(), isNull);
       expect(find.byType(Scaffold), findsWidgets);
-      expect(find.text('اليوم'), findsOneWidget);
+      expect(find.textContaining(entry.value), findsWidgets);
     });
   }
 

@@ -115,18 +115,13 @@ class _ReflectionHistoryScreenState
     lightSuccessHaptic();
     if (!mounted) return;
     final l10n = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    messenger.clearSnackBars();
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(l10n.reflectionEditorDeleted),
-        action: SnackBarAction(
-          label: l10n.actionUndo,
-          onPressed: () {
-            ref.read(reflectionsProvider.notifier).restore(entry);
-          },
-        ),
-      ),
+    appSnack(
+      context,
+      l10n.reflectionEditorDeleted,
+      actionLabel: l10n.actionUndo,
+      onAction: () {
+        ref.read(reflectionsProvider.notifier).restore(entry);
+      },
     );
   }
 

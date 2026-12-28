@@ -8,6 +8,7 @@ import '../application/ai_providers.dart';
 import '../domain/ai_local_model_spec.dart';
 import '../domain/ai_provider_config.dart';
 import '../domain/ai_user_style_profile.dart';
+import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import 'widgets/ai_model_download_sheet.dart';
 
@@ -905,9 +906,7 @@ class _AiStyleMemoryCard extends ConsumerWidget {
                   child: TextButton.icon(
                     onPressed: () {
                       ref.read(aiUserStyleProvider.notifier).reset();
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(l10n.aiMemoryResetSnack)),
-                      );
+                      appSnack(context, l10n.aiMemoryResetSnack);
                     },
                     icon: const Icon(Icons.delete_sweep_outlined, size: 17),
                     label: Text(l10n.aiMemoryResetBtn),

@@ -28,8 +28,7 @@ class AppShell extends ConsumerStatefulWidget {
   ConsumerState<AppShell> createState() => _AppShellState();
 }
 
-class _AppShellState extends ConsumerState<AppShell>
-    with WidgetsBindingObserver {
+class _AppShellState extends ConsumerState<AppShell> {
   int _index = 2;
   final GlobalKey<HomeScreenState> _homeKey = GlobalKey<HomeScreenState>();
   StreamSubscription<NotificationTapEvent>? _notifSub;
@@ -51,7 +50,6 @@ class _AppShellState extends ConsumerState<AppShell>
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addObserver(this);
     _notifSub = NotificationService.actionStreamController.stream.listen(
       _handleNotificationTap,
     );
@@ -89,7 +87,6 @@ class _AppShellState extends ConsumerState<AppShell>
   void dispose() {
     _notifSub?.cancel();
     IncomingProjectFileService.detach();
-    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
@@ -178,39 +175,36 @@ class _AppShellState extends ConsumerState<AppShell>
         index: _index,
         children: _screens,
       ),
-      bottomNavigationBar: IgnorePointer(
-        ignoring: false,
-        child: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                bgColor.withValues(alpha: 0.0),
-                bgColor.withValues(alpha: 0.72),
-                bgColor,
-              ],
-              stops: const [0.0, 0.55, 1.0],
-            ),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              bottomOverlay,
-              if (isTablet)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 460),
-                      child: dock,
-                    ),
-                  ),
-                )
-              else
-                dock,
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              bgColor.withValues(alpha: 0.0),
+              bgColor.withValues(alpha: 0.72),
+              bgColor,
             ],
+            stops: const [0.0, 0.55, 1.0],
           ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            bottomOverlay,
+            if (isTablet)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 460),
+                    child: dock,
+                  ),
+                ),
+              )
+            else
+              dock,
+          ],
         ),
       ),
     );

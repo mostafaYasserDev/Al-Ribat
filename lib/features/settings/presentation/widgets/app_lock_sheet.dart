@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../application/providers.dart';
 import '../../../../core/security/app_security.dart';
+import '../../../../core/ui_feedback.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import 'settings_ui_components.dart';
@@ -179,14 +180,14 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
 
     setState(() => _saving = true);
     if (!mounted) return;
-    final messenger = ScaffoldMessenger.maybeOf(context);
+    final rootCtx = Navigator.of(context).context;
     await AppSecurity.setPin(newPin);
     HapticFeedback.mediumImpact();
     if (!mounted) return;
     Navigator.pop(context, true);
-    messenger?.showSnackBar(
-      SnackBar(content: Text(l10n.lockPinSaved)),
-    );
+    if (rootCtx.mounted) {
+      appSnack(rootCtx, l10n.lockPinSaved);
+    }
   }
 
   Future<void> _removePin() async {
@@ -210,14 +211,14 @@ class _AppLockDialogState extends ConsumerState<_AppLockDialog>
     await AppSecurity.resetFailedAttempts();
     setState(() => _saving = true);
     if (!mounted) return;
-    final messenger = ScaffoldMessenger.maybeOf(context);
+    final rootCtx = Navigator.of(context).context;
     await AppSecurity.removePin();
     HapticFeedback.mediumImpact();
     if (!mounted) return;
     Navigator.pop(context, true);
-    messenger?.showSnackBar(
-      SnackBar(content: Text(l10n.lockPinRemoved)),
-    );
+    if (rootCtx.mounted) {
+      appSnack(rootCtx, l10n.lockPinRemoved);
+    }
   }
 
   @override

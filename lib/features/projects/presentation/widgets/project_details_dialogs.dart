@@ -443,7 +443,7 @@ class _DeleteProjectDialogBodyState extends State<_DeleteProjectDialogBody> {
     if (_deleting) return;
     final l10n = AppLocalizations.of(context);
     setState(() => _deleting = true);
-    final messenger = ScaffoldMessenger.maybeOf(context);
+    final rootCtx = Navigator.of(context).context;
     try {
       await widget.ref.read(activitiesProvider.notifier).deleteProject(
             widget.projectName,
@@ -452,15 +452,14 @@ class _DeleteProjectDialogBodyState extends State<_DeleteProjectDialogBody> {
       HapticFeedback.mediumImpact();
       if (!mounted) return;
       Navigator.pop<bool>(context, true);
-      messenger?.showSnackBar(
-        SnackBar(
-          content: Text(
-            deleteActivities
-                ? l10n.projectDeleteWithTasksDone
-                : l10n.projectDeleteKeepTasksDone,
-          ),
-        ),
-      );
+      if (rootCtx.mounted) {
+        appSnack(
+          rootCtx,
+          deleteActivities
+              ? l10n.projectDeleteWithTasksDone
+              : l10n.projectDeleteKeepTasksDone,
+        );
+      }
     } catch (e) {
       if (mounted) appError(context, e);
     } finally {
