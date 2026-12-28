@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../../../../application/providers.dart';
+import '../../../../core/errors/app_failure.dart';
 import '../../../../core/errors/error_reporter.dart';
 import '../../../../core/ui_feedback.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
@@ -77,8 +78,14 @@ class _NotificationsTimingSettingsPageState
   }
 
   Future<void> _updateSettings(AppSettings updated) async {
-    await ref.read(settingsProvider.notifier).updateSettings(updated);
-    await ref.read(notificationServiceProvider).syncChannels(updated);
+    try {
+      await ref.read(settingsProvider.notifier).updateSettings(updated);
+      await ref.read(notificationServiceProvider).syncChannels(updated);
+    } catch (e) {
+      if (mounted) {
+        appSnack(context, AppFailure.from(e).userMessage);
+      }
+    }
   }
 
   Future<void> _onNotificationsToggled(

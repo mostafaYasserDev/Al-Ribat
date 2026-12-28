@@ -25,11 +25,17 @@ class RibatWidgetActionReceiver : BroadcastReceiver() {
         val widgetPrefs = HomeWidgetPlugin.getData(context)
         val liveDayKey = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
         val storedDayKey = widgetPrefs.getString("dayKey", "") ?: ""
-        val dayKey = if (storedDayKey == liveDayKey) {
-            intent.getStringExtra(RibatWidgetIntents.EXTRA_DAY_KEY)?.takeIf { it == liveDayKey } ?: liveDayKey
-        } else {
-            liveDayKey
+        if (storedDayKey != liveDayKey) {
+            // Do not flip yesterday's stale prayer/task flags under today's date.
+            // Refresh widgets to show current state and let the app re-sync when opened.
+            refreshProvider(context, PrayerStripWidgetProvider::class.java)
+            refreshProvider(context, HabitsWidgetProvider::class.java)
+            refreshProvider(context, DayTimelineWidgetProvider::class.java)
+            refreshProvider(context, ActivePhaseHeroWidgetProvider::class.java)
+            refreshProvider(context, DailyRingsWidgetProvider::class.java)
+            return
         }
+        val dayKey = liveDayKey
 
         when (intent.action) {
             RibatWidgetIntents.ACTION_TOGGLE_PRAYER -> {
@@ -110,12 +116,14 @@ class RibatWidgetActionReceiver : BroadcastReceiver() {
                 break
             }
         }
+        var clearedHero = false
         if (!found) {
-            // If triggered from ActivePhaseHero for a task outside the top 6, treat as marking done.
+            // If triggered from ActivePhaseHero for a task outside the top 6, treat as marking done once.
             val heroId = widgetPrefs.getString("heroTaskId", "") ?: ""
             if (heroId == taskId) {
                 wantDone = true
                 delta = 1
+                clearedHero = true
             } else {
                 return
             }
@@ -124,10 +132,13 @@ class RibatWidgetActionReceiver : BroadcastReceiver() {
         val total = widgetPrefs.getInt("totalHabits", 0)
         val newDone = (prevDone + delta).coerceIn(0, total.coerceAtLeast(0))
 
-        widgetPrefs.edit()
+        val editor = widgetPrefs.edit()
             .putString("tasksJson", arr.toString())
             .putInt("completedHabits", newDone)
-            .apply()
+        if (clearedHero) {
+            editor.remove("heroTaskId").remove("heroTaskTitle")
+        }
+        editor.apply()
 
         appendNativeQueue(
             widgetPrefs,

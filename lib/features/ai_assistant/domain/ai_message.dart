@@ -44,23 +44,28 @@ class AiMessage {
       };
 
   factory AiMessage.fromJson(Map<String, dynamic> json) {
-    final roleName = json['role'] as String?;
+    final roleName = json['role']?.toString();
     final role = AiRole.values.where((e) => e.name == roleName).firstOrNull ??
         AiRole.assistant;
-    final rawActions = json['proposedActions'] as List<dynamic>? ?? const [];
-    final actions = rawActions
-        .whereType<Map<String, dynamic>>()
-        .map(ProposedToolAction.fromJson)
-        .whereType<ProposedToolAction>()
-        .toList();
+    final rawActions = json['proposedActions'];
+    final actions = rawActions is List
+        ? rawActions
+            .whereType<Map<String, dynamic>>()
+            .map(ProposedToolAction.fromJson)
+            .whereType<ProposedToolAction>()
+            .toList()
+        : const <ProposedToolAction>[];
 
+    final rawId = json['id']?.toString();
     return AiMessage(
-      id: json['id'] as String,
+      id: (rawId != null && rawId.isNotEmpty)
+          ? rawId
+          : 'msg_${DateTime.now().microsecondsSinceEpoch}',
       role: role,
-      content: json['content'] as String? ?? '',
-      createdAt: DateTime.tryParse(json['createdAt'] as String? ?? '') ??
+      content: json['content']?.toString() ?? '',
+      createdAt: DateTime.tryParse(json['createdAt']?.toString() ?? '') ??
           DateTime.now(),
-      isError: json['isError'] as bool? ?? false,
+      isError: json['isError'] is bool ? json['isError'] as bool : false,
       proposedActions: actions,
     );
   }

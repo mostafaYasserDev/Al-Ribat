@@ -76,7 +76,8 @@ class _AppShellState extends ConsumerState<AppShell>
       targetTab = 3;
     } else if (action == NotificationActions.summaryOpenHome ||
         payload.startsWith('prayer') ||
-        payload.startsWith('activity')) {
+        payload.startsWith('activity') ||
+        payload.startsWith('task|')) {
       targetTab = 2;
     }
     if (targetTab != null && targetTab != _index) {

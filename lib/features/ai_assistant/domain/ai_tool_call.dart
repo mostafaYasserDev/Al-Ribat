@@ -5,64 +5,69 @@ sealed class AiToolCall {
 
   Map<String, dynamic> toJson();
 
+  static String? _str(Object? v) => v?.toString();
+  static String _trimStr(Object? v, [String fallback = '']) =>
+      (v?.toString() ?? fallback).trim();
+
   static AiToolCall? fromJson(Map<String, dynamic> json) {
-    final action = json['action'] as String?;
+    final action = _str(json['action']);
     return switch (action) {
       'add_activity' => AddActivityToolCall(
-          title: (json['title'] as String? ?? '').trim(),
-          repetition: json['repetition'] as String? ?? 'daily',
-          projectName: (json['projectName'] as String?)?.trim(),
-          linkedPrayer: (json['linkedPrayer'] as String?)?.trim(),
-          type: json['type'] as String? ?? 'independent',
+          title: _trimStr(json['title']),
+          repetition: _str(json['repetition']) ?? 'daily',
+          projectName: _str(json['projectName'])?.trim(),
+          linkedPrayer: _str(json['linkedPrayer'])?.trim(),
+          type: _str(json['type']) ?? 'independent',
         ),
       'edit_activity' => EditActivityToolCall(
-          targetTitle: (json['targetTitle'] as String? ?? '').trim(),
-          newTitle: (json['newTitle'] as String?)?.trim(),
-          newRepetition: (json['newRepetition'] as String?)?.trim(),
-          newType: (json['newType'] as String?)?.trim(),
-          newLinkedPrayer: (json['newLinkedPrayer'] as String?)?.trim(),
+          targetTitle: _trimStr(json['targetTitle']),
+          newTitle: _str(json['newTitle'])?.trim(),
+          newRepetition: _str(json['newRepetition'])?.trim(),
+          newType: _str(json['newType'])?.trim(),
+          newLinkedPrayer: _str(json['newLinkedPrayer'])?.trim(),
         ),
       'delete_activity' => DeleteActivityToolCall(
-          targetTitle: (json['targetTitle'] as String? ?? '').trim(),
+          targetTitle: _trimStr(json['targetTitle']),
         ),
       'create_project' => CreateProjectToolCall(
-          name: (json['name'] as String? ?? '').trim(),
-          description: (json['description'] as String?)?.trim(),
-          tasks: (json['tasks'] as List<dynamic>?)
-                  ?.map((e) => e.toString().trim())
+          name: _trimStr(json['name']),
+          description: _str(json['description'])?.trim(),
+          tasks: (json['tasks'] is List)
+              ? (json['tasks'] as List<dynamic>)
+                  .map((e) => e.toString().trim())
                   .where((e) => e.isNotEmpty)
-                  .toList() ??
-              const [],
+                  .toList()
+              : const [],
         ),
       'complete_activity' => CompleteActivityToolCall(
-          targetTitle: (json['targetTitle'] as String? ?? '').trim(),
+          targetTitle: _trimStr(json['targetTitle']),
         ),
       'start_focus_session' => StartFocusSessionToolCall(
-          title: (json['title'] as String? ?? '').trim(),
-          durationMinutes: (json['durationMinutes'] is int)
-              ? (json['durationMinutes'] as int).clamp(1, 240)
+          title: _trimStr(json['title']),
+          durationMinutes: (json['durationMinutes'] is num)
+              ? (json['durationMinutes'] as num).toInt().clamp(1, 240)
               : 25,
         ),
       'add_reflection' => AddReflectionToolCall(
-          text: (json['text'] as String? ?? '').trim(),
-          title: (json['title'] as String?)?.trim(),
-          mood: (json['mood'] as String?)?.trim(),
+          text: _trimStr(json['text']),
+          title: _str(json['title'])?.trim(),
+          mood: _str(json['mood'])?.trim(),
         ),
       'toggle_project_home_visibility' => ToggleProjectHomeVisibilityToolCall(
-          projectName: (json['projectName'] as String? ?? '').trim(),
+          projectName: _trimStr(json['projectName']),
           visible: json['visible'] is bool ? json['visible'] as bool : true,
         ),
       'update_theme_mode' => UpdateThemeModeToolCall(
-          mode: switch ((json['mode'] as String? ?? '').trim().toLowerCase()) {
+          mode: switch (_trimStr(json['mode']).toLowerCase()) {
             'dark' => 'dark',
             'light' => 'light',
             _ => 'system',
           },
         ),
       'update_user_style' => UpdateUserStyleToolCall(
-          tone: (json['tone'] as String?)?.trim().toLowerCase(),
-          verbosity: (json['verbosity'] as String?)?.trim().toLowerCase(),
-          preferenceNote: (json['preferenceNote'] as String?)?.trim(),
+          tone: _str(json['tone'])?.trim().toLowerCase(),
+          verbosity: _str(json['verbosity'])?.trim().toLowerCase(),
+          preferenceNote: _str(json['preferenceNote'])?.trim(),
         ),
       _ => null,
     };
@@ -282,13 +287,13 @@ class ProposedToolAction {
     if (callMap is! Map<String, dynamic>) return null;
     final call = AiToolCall.fromJson(callMap);
     if (call == null) return null;
-    final statusName = json['status'] as String?;
+    final statusName = json['status']?.toString();
     final status = ToolActionStatus.values
             .where((e) => e.name == statusName)
             .firstOrNull ??
         ToolActionStatus.pending;
     return ProposedToolAction(
-      id: json['id'] as String? ?? 'act_0',
+      id: json['id']?.toString() ?? 'act_0',
       call: call,
       status: status,
     );

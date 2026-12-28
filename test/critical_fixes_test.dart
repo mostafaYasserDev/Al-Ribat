@@ -331,6 +331,8 @@ void main() {
 
     expect(loaded.length, 1);
     expect(loaded.first.id, 's1');
+    // Legacy key is deleted only after the async v2 migration save finishes.
+    await Future<void>.delayed(const Duration(milliseconds: 20));
     expect(meta.get('ai_chat_sessions_v1'), isNull);
     expect(meta.get('ai_chat_session_index_v2'), isNotNull);
     expect(meta.get('ai_chat_session_v2_s1'), isNotNull);

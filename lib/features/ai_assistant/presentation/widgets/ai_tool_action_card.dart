@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:al_ribat/core/errors/app_failure.dart';
 import 'package:al_ribat/core/theme/app_design_tokens.dart';
 import 'package:al_ribat/core/ui/design_system.dart';
+import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
 import '../../application/ai_providers.dart';
 import '../../domain/ai_tool_call.dart';
@@ -292,10 +294,16 @@ class AiToolActionCard extends ConsumerWidget {
                       height: 40,
                       onTap: () async {
                         HapticFeedback.lightImpact();
-                        await ref
-                            .read(aiChatProvider.notifier)
-                            .executeProposedAction(messageId, action.id);
-                        onActionExecuted?.call(call);
+                        try {
+                          await ref
+                              .read(aiChatProvider.notifier)
+                              .executeProposedAction(messageId, action.id);
+                          onActionExecuted?.call(call);
+                        } catch (e) {
+                          if (context.mounted) {
+                            appSnack(context, AppFailure.from(e).userMessage);
+                          }
+                        }
                       },
                     ),
                     const SizedBox(height: 8),
@@ -402,9 +410,17 @@ class AiToolBatchBar extends ConsumerWidget {
         color: accent,
         filled: true,
         height: 40,
-        onTap: () {
+        onTap: () async {
           HapticFeedback.mediumImpact();
-          ref.read(aiChatProvider.notifier).executeAllPendingActions(messageId);
+          try {
+            await ref
+                .read(aiChatProvider.notifier)
+                .executeAllPendingActions(messageId);
+          } catch (e) {
+            if (context.mounted) {
+              appSnack(context, AppFailure.from(e).userMessage);
+            }
+          }
         },
       ),
     );

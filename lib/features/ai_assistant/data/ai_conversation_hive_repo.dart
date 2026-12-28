@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:al_ribat/core/errors/error_reporter.dart';
@@ -68,8 +69,14 @@ class AiConversationHiveRepo {
               .toList()
             ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
           if (list.isNotEmpty) {
-            saveSessions(list);
-            _box.delete(_legacySessionsKey);
+            unawaited(
+              saveSessions(list).then((_) {
+                return _box.delete(_legacySessionsKey);
+              }).catchError((Object e, StackTrace st) {
+                reportError(
+                    'AiConversationHiveRepo.migrateLegacySessions', e, st);
+              }),
+            );
             return list;
           }
         }
@@ -114,7 +121,24 @@ class AiConversationHiveRepo {
     final newIdSet = newIds.toSet();
 
     for (final removedId in oldIndex.difference(newIdSet)) {
-      await _box.delete('$_sessionPrefix$removedId');
+      // Only delete sessions whose raw data is absent or was intentionally
+      // removed; preserve unreadable entries to avoid silent data loss.
+      final existingRaw = _box.get('$_sessionPrefix$removedId');
+      if (existingRaw == null || existingRaw.isEmpty) {
+        await _box.delete('$_sessionPrefix$removedId');
+      } else {
+        var parseable = false;
+        try {
+          final decoded = jsonDecode(existingRaw);
+          if (decoded is Map<String, dynamic>) {
+            AiChatSession.fromJson(decoded);
+            parseable = true;
+          }
+        } catch (_) {}
+        if (parseable) {
+          await _box.delete('$_sessionPrefix$removedId');
+        }
+      }
     }
 
     final updates = <String, String>{

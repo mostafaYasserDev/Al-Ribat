@@ -113,6 +113,7 @@ final aiModelDownloadProvider =
 
 class AiModelDownloadNotifier extends Notifier<AiModelDownloadState> {
   StreamSubscription<ModelDownloadProgress>? _sub;
+  Future<void>? _activeStreamClosing;
   bool _cancelled = false;
   bool _paused = false;
   bool _disposed = false;
@@ -128,11 +129,18 @@ class AiModelDownloadNotifier extends Notifier<AiModelDownloadState> {
     return const AiModelDownloadState();
   }
 
-  void startDownload(LocalModelSpec spec) {
+  Future<void> startDownload(LocalModelSpec spec) async {
     if (state.isDownloading) return;
+    // Wait for any previous paused/cancelled stream to fully close its IOSink
+    // before opening the same .part file for append/write.
+    if (_activeStreamClosing != null) {
+      await _activeStreamClosing;
+    }
+    if (_disposed || state.isDownloading) return;
     _cancelled = false;
     _paused = false;
-    _sub?.cancel();
+    await _sub?.cancel();
+    _sub = null;
 
     state = AiModelDownloadState(
       activeSpec: spec,
@@ -216,6 +224,15 @@ class AiModelDownloadNotifier extends Notifier<AiModelDownloadState> {
   Future<void> pauseDownload() async {
     if (!state.isDownloading) return;
     _paused = true;
+    final prevSub = _sub;
+    _sub = null;
+    if (prevSub != null) {
+      _activeStreamClosing = prevSub.cancel().whenComplete(() {
+        _activeStreamClosing = null;
+      });
+      await _activeStreamClosing;
+    }
+    if (_disposed) return;
     final spec = state.activeSpec;
     final p = state.progress;
     if (spec != null) {

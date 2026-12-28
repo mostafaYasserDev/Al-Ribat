@@ -78,6 +78,17 @@ Future<void> openAiSecretsBox(
   }
 
   if (keyBytes == null) {
+    // If the encrypted box already exists on disk, never silently generate a
+    // new key (which would fail to decrypt and trigger box deletion).
+    final boxExists = await Hive.boxExists('ai_secrets_box');
+    if (boxExists) {
+      reportError(
+        'openAiSecretsBox.missingKeyForExistingBox',
+        StateError('Secure key missing/invalid while ai_secrets_box exists'),
+        StackTrace.current,
+      );
+      return;
+    }
     keyBytes = Hive.generateSecureKey();
     final encoded = base64UrlEncode(keyBytes);
     try {

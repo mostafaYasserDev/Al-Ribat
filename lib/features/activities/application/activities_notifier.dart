@@ -152,17 +152,37 @@ class ActivitiesNotifier extends AsyncNotifier<List<ActivityItem>> {
 
     if (isDone) {
       if (isOnce) {
-        newHistory.clear();
-        newHistoryDates.clear();
+        if (current.targetGoal != null && newHistory.length > 1) {
+          // Preserve prior partial-progress records; only remove the completion
+          // record for this date (or the latest completion date).
+          final removeDate =
+              newHistoryDates.contains(date) ? date : newHistoryDates.last;
+          newHistory.removeWhere((r) => r.date == removeDate);
+          newHistoryDates.remove(removeDate);
+        } else {
+          newHistory.clear();
+          newHistoryDates.clear();
+        }
       } else {
         newHistory.removeWhere((r) => r.date == date);
         newHistoryDates.remove(date);
       }
     } else {
       newHistory.removeWhere((r) => r.date == date);
-      newHistory.add(
-        ActivityRecord(date: date, progress: current.targetGoal ?? 1.0),
-      );
+      var recordProgress = current.targetGoal ?? 1.0;
+      if (isOnce && current.targetGoal != null) {
+        final priorProgress = newHistory
+            .where((r) => !r.isSkipped)
+            .fold<double>(0.0, (sum, r) => sum + r.progress);
+        recordProgress = (current.targetGoal! - priorProgress)
+            .clamp(0.0, current.targetGoal!)
+            .toDouble();
+      }
+      if (recordProgress > 0 || !isOnce || current.targetGoal == null) {
+        newHistory.add(
+          ActivityRecord(date: date, progress: recordProgress),
+        );
+      }
       newHistoryDates.add(date);
       newSkippedDates.remove(date);
     }

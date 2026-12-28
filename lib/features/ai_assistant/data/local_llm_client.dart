@@ -124,7 +124,13 @@ class LocalLlmClient {
             ),
       ];
 
-      final stream = _engine!
+      final engine = _engine;
+      if (engine == null) {
+        throw ValidationFailure(
+          ActiveL10n.current.aiErrLocalModelMissing,
+        );
+      }
+      final stream = engine
           .create(
             messages,
             enableThinking: false,
@@ -222,9 +228,14 @@ class LocalLlmClient {
         }
         _idleTimer?.cancel();
         await _ensureLoaded(modelPath);
+        final engine = _engine;
+        if (engine == null) {
+          completer.complete(null);
+          return;
+        }
         String clip(String s, int n) => s.length > n ? s.substring(0, n) : s;
         final buf = StringBuffer();
-        final stream = _engine!.create(
+        final stream = engine.create(
           [
             LlamaChatMessage.fromText(
               role: LlamaChatRole.system,
@@ -270,8 +281,6 @@ class LocalLlmClient {
     _idleTimer?.cancel();
     _idleTimer = null;
     final engine = _engine;
-    _engine = null;
-    _loadedModelPath = null;
     if (engine != null) {
       try {
         engine.cancelGeneration();
@@ -283,7 +292,14 @@ class LocalLlmClient {
           onTimeout: () {},
         );
       }
+      if (identical(_engine, engine)) {
+        _engine = null;
+        _loadedModelPath = null;
+      }
       await engine.dispose();
+    } else {
+      _engine = null;
+      _loadedModelPath = null;
     }
   }
 }
