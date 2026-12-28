@@ -9,9 +9,11 @@ class AppSecurity {
   static const String _legacySalt = 'al_ribat_secure_pin_salt_2026';
   static const String _failedAttemptsKey = 'app_pin_failed_attempts';
   static const String _lockoutUntilKey = 'app_pin_lockout_until_ms';
+  static const String _lockoutCountKey = 'app_pin_lockout_count';
   static const int _iterations = 10000;
   static const int maxAttemptsBeforeLockout = 5;
   static const int lockoutDurationSeconds = 30;
+  static const List<int> _lockoutLadderSeconds = [30, 60, 120, 300, 900];
 
   static int _externalFlowDepth = 0;
   static DateTime? _externalFlowStartedAt;
@@ -187,11 +189,15 @@ class AppSecurity {
     final box = Hive.box<String>('meta_box');
     final next = getFailedAttempts() + 1;
     if (next >= maxAttemptsBeforeLockout) {
+      final prevLockouts = int.tryParse(box.get(_lockoutCountKey) ?? '') ?? 0;
+      final durationSec = _lockoutLadderSeconds[
+          prevLockouts.clamp(0, _lockoutLadderSeconds.length - 1)];
       final untilMs =
-          DateTime.now().millisecondsSinceEpoch + lockoutDurationSeconds * 1000;
+          DateTime.now().millisecondsSinceEpoch + durationSec * 1000;
       await box.put(_failedAttemptsKey, '0');
+      await box.put(_lockoutCountKey, (prevLockouts + 1).toString());
       await box.put(_lockoutUntilKey, untilMs.toString());
-      return lockoutDurationSeconds;
+      return durationSec;
     }
     await box.put(_failedAttemptsKey, next.toString());
     return 0;
@@ -202,5 +208,6 @@ class AppSecurity {
     final box = Hive.box<String>('meta_box');
     await box.delete(_failedAttemptsKey);
     await box.delete(_lockoutUntilKey);
+    await box.delete(_lockoutCountKey);
   }
 }

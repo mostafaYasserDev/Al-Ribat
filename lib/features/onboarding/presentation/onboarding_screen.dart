@@ -10,8 +10,11 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/core/errors/app_failure.dart';
+import 'package:al_ribat/core/errors/error_reporter.dart';
 import 'package:al_ribat/core/theme/app_design_tokens.dart';
 import 'package:al_ribat/core/theme/app_typography.dart';
+import 'package:al_ribat/core/ui_feedback.dart';
 import 'package:al_ribat/features/prayer/domain/location_prayer_defaults.dart';
 import 'package:al_ribat/features/prayer/presentation/widgets/manual_location_dialog.dart';
 import 'package:al_ribat/features/settings/domain/app_settings.dart';
@@ -133,15 +136,20 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
   Future<void> _enableLocation() async {
     HapticFeedback.lightImpact();
     var ok = false;
+    var permanentlyDenied = false;
+    var serviceDisabled = false;
     try {
       final isMobile = !kIsWeb && (Platform.isAndroid || Platform.isIOS);
       if (isMobile) {
         final serviceEnabled = await Geolocator.isLocationServiceEnabled();
-        if (serviceEnabled) {
+        if (!serviceEnabled) {
+          serviceDisabled = true;
+        } else {
           var perm = await Geolocator.checkPermission();
           if (perm == LocationPermission.denied) {
             perm = await Geolocator.requestPermission();
           }
+          permanentlyDenied = perm == LocationPermission.deniedForever;
           ok = perm == LocationPermission.always ||
               perm == LocationPermission.whileInUse;
         }
@@ -158,8 +166,39 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
         ref.invalidate(todayPrayerScheduleProvider);
         ref.invalidate(prayerScheduleProvider);
       }
-    } catch (_) {}
-    if (mounted && ok) setState(() => _locationDone = true);
+    } catch (e, st) {
+      reportError('OnboardingScreen.enableLocation', e, st);
+      if (mounted) {
+        appSnack(context, AppFailure.from(e).userMessage, isError: true);
+      }
+      return;
+    }
+    if (!mounted) return;
+    if (ok) {
+      setState(() => _locationDone = true);
+    } else if (serviceDisabled) {
+      appSnack(
+        context,
+        AppLocalizations.of(context).locGpsDisabled,
+        isError: true,
+        actionLabel: AppLocalizations.of(context).navSettings,
+        onAction: Geolocator.openLocationSettings,
+      );
+    } else if (permanentlyDenied) {
+      appSnack(
+        context,
+        AppLocalizations.of(context).locPermissionDeniedForever,
+        isError: true,
+        actionLabel: AppLocalizations.of(context).navSettings,
+        onAction: openAppSettings,
+      );
+    } else {
+      appSnack(
+        context,
+        AppLocalizations.of(context).locPermissionDenied,
+        isError: true,
+      );
+    }
   }
 
   Future<void> _pickManualLocation() async {
@@ -190,11 +229,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
   Future<void> _enableNotifications() async {
     HapticFeedback.lightImpact();
     var granted = false;
+    var permanentlyDenied = false;
     try {
       await AppPermissions.requestNotificationIfNeeded();
       if (!kIsWeb &&
           (Platform.isAndroid || Platform.isIOS || Platform.isMacOS)) {
-        granted = await Permission.notification.isGranted;
+        final status = await Permission.notification.status;
+        granted = status.isGranted;
+        permanentlyDenied = status.isPermanentlyDenied;
       } else {
         granted = true;
       }
@@ -205,8 +247,31 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
               settings.copyWith(notificationsEnabled: true),
             );
       }
-    } catch (_) {}
-    if (mounted && granted) setState(() => _notifDone = true);
+    } catch (e, st) {
+      reportError('OnboardingScreen.enableNotifications', e, st);
+      if (mounted) {
+        appSnack(context, AppFailure.from(e).userMessage, isError: true);
+      }
+      return;
+    }
+    if (!mounted) return;
+    if (granted) {
+      setState(() => _notifDone = true);
+    } else if (permanentlyDenied) {
+      appSnack(
+        context,
+        AppLocalizations.of(context).notifPermissionNeeded,
+        isError: true,
+        actionLabel: AppLocalizations.of(context).navSettings,
+        onAction: openAppSettings,
+      );
+    } else {
+      appSnack(
+        context,
+        AppLocalizations.of(context).notifPermissionNeeded,
+        isError: true,
+      );
+    }
   }
 
   @override
@@ -332,56 +397,58 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                                   onTapNotif: _enableNotifications,
                                 ),
                             };
-                            return Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 26),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Transform.translate(
-                                    offset: Offset(delta * 36, 0),
-                                    child: Transform.scale(
-                                      scale: 0.92 + (0.08 * visibility),
-                                      child: Opacity(
-                                        opacity: visibility,
-                                        child: visual,
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 36),
-                                  Transform.translate(
-                                    offset: Offset(delta * 18, 0),
-                                    child: Opacity(
-                                      opacity: visibility,
-                                      child: Text(
-                                        pageTitles[idx],
-                                        textAlign: TextAlign.center,
-                                        semanticsLabel: idx == 0
-                                            ? l10n.onboardingS1Title
-                                            : null,
-                                        style: theme.textTheme.headlineSmall
-                                            ?.copyWith(
-                                          fontWeight: FontWeight.w800,
-                                          letterSpacing: -0.2,
+                            return Center(
+                              child: SingleChildScrollView(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 26),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Transform.translate(
+                                      offset: Offset(delta * 36, 0),
+                                      child: Transform.scale(
+                                        scale: 0.92 + (0.08 * visibility),
+                                        child: Opacity(
+                                          opacity: visibility,
+                                          child: visual,
                                         ),
                                       ),
                                     ),
-                                  ),
-                                  const SizedBox(height: 12),
-                                  Opacity(
-                                    opacity: visibility,
-                                    child: Text(
-                                      pageBodies[idx],
-                                      textAlign: TextAlign.center,
-                                      style:
-                                          theme.textTheme.bodyMedium?.copyWith(
-                                        height: 1.55,
-                                        color: colorScheme.onSurface
-                                            .withValues(alpha: 0.68),
+                                    const SizedBox(height: 36),
+                                    Transform.translate(
+                                      offset: Offset(delta * 18, 0),
+                                      child: Opacity(
+                                        opacity: visibility,
+                                        child: Text(
+                                          pageTitles[idx],
+                                          textAlign: TextAlign.center,
+                                          semanticsLabel: idx == 0
+                                              ? l10n.onboardingS1Title
+                                              : null,
+                                          style: theme.textTheme.headlineSmall
+                                              ?.copyWith(
+                                            fontWeight: FontWeight.w800,
+                                            letterSpacing: -0.2,
+                                          ),
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                ],
+                                    const SizedBox(height: 12),
+                                    Opacity(
+                                      opacity: visibility,
+                                      child: Text(
+                                        pageBodies[idx],
+                                        textAlign: TextAlign.center,
+                                        style: theme.textTheme.bodyMedium
+                                            ?.copyWith(
+                                          height: 1.55,
+                                          color: colorScheme.onSurface
+                                              .withValues(alpha: 0.68),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             );
                           },

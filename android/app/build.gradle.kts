@@ -57,7 +57,10 @@ android {
             signingConfig = when {
                 keystorePropertiesFile.exists() -> signingConfigs.getByName("release")
                 allowDebugFallback -> signingConfigs.getByName("debug")
-                else -> signingConfigs.getByName("release")
+                else -> error(
+                    "Missing android/key.properties for release signing. " +
+                        "Provide key.properties or pass -PallowDebugReleaseSigning=true."
+                )
             }
             // Phones only: ARM64 + legacy ARM32. Keeps emulator-only x86/x86_64
             // native libs (pulled in by some plugins) out of the store bundle.

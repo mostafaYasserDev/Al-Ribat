@@ -27,11 +27,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>يحتاج تطبيق الرباط لتحديد موقعك لحساب مواقيت الصلاة الدقيقة.</string>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>يحتاج تطبيق الرباط لتحديد موقعك لحساب مواقيت الصلاة الدقيقة.</string>
+	<string>Al-Ribat uses your location while using the app to calculate accurate prayer times.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>يستخدم تطبيق الرباط بصمة الوجه لحماية خصوصية بياناتك وتأمين قفل التطبيق.</string>
+	<string>Al-Ribat uses Face ID to protect your privacy and unlock the app.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

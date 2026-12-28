@@ -255,14 +255,25 @@ class AiModelDownloadNotifier extends Notifier<AiModelDownloadState> {
   Future<void> cancelDownload() async {
     _cancelled = true;
     final spec = state.activeSpec;
-    await _sub?.cancel();
+    final prevSub = _sub;
+    _sub = null;
+    if (prevSub != null) {
+      _activeStreamClosing = prevSub.cancel().whenComplete(() {
+        _activeStreamClosing = null;
+      });
+    }
+    if (_activeStreamClosing != null) {
+      await _activeStreamClosing;
+    }
     if (spec != null) {
       await ref.read(modelDownloadManagerProvider).deleteModel(spec);
     }
     await ref
         .read(notificationServiceProvider)
         .cancelModelDownloadNotification();
-    state = const AiModelDownloadState();
+    if (!_disposed) {
+      state = const AiModelDownloadState();
+    }
   }
 
   void clearStatus() {
@@ -569,6 +580,8 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
     state = AsyncData([...withUser, placeholder]);
     _cancelRequested = false;
     ref.read(aiIsStreamingProvider.notifier).state = true;
+    List<AiMessage>? pendingTitleMessages;
+    String? pendingTitleSessionId;
 
     try {
       final isLocal = config.type == AiProviderType.localLlm;
@@ -592,9 +605,20 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
 
       await for (final token in tokenStream) {
         if (_cancelRequested) break;
+        if (originSessionId != null &&
+            ref.read(aiActiveSessionIdProvider) != originSessionId) {
+          // Session was switched or deleted mid-stream; stop updating UI state.
+          break;
+        }
         buffer.write(token);
         final updated = placeholder.copyWith(content: buffer.toString());
         state = AsyncData([...withUser, updated]);
+      }
+
+      if (originSessionId != null &&
+          ref.read(aiActiveSessionIdProvider) != originSessionId) {
+        // Session was deleted or switched while streaming; do not pollute it.
+        return;
       }
 
       final parsed = _toolParser.parse(
@@ -613,19 +637,11 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
         proposedActions: parsed.actions,
       );
       final saved = [...withUser, finalMsg];
-      if (originSessionId != null &&
-          ref.read(aiActiveSessionIdProvider) != originSessionId) {
-        // Session was deleted or switched while streaming; do not pollute it.
-        return;
-      }
       state = AsyncData(saved);
       await _persistMessages(saved);
       if (!_cancelRequested && !finalMsg.isError) {
-        unawaited(_maybeGenerateSmartTitle(
-          config: config,
-          messages: saved,
-          sessionId: ref.read(aiActiveSessionIdProvider),
-        ));
+        pendingTitleMessages = saved;
+        pendingTitleSessionId = ref.read(aiActiveSessionIdProvider);
       }
     } catch (e) {
       if (originSessionId != null &&
@@ -643,6 +659,14 @@ class AiChatNotifier extends AsyncNotifier<List<AiMessage>> {
     } finally {
       _cancelRequested = false;
       ref.read(aiIsStreamingProvider.notifier).state = false;
+    }
+
+    if (pendingTitleMessages != null) {
+      unawaited(_maybeGenerateSmartTitle(
+        config: config,
+        messages: pendingTitleMessages,
+        sessionId: pendingTitleSessionId,
+      ));
     }
   }
 

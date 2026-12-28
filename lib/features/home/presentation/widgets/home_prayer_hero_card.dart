@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
-import '../../../../core/arabic_duration.dart';
 import '../../../../core/theme/prayer_phase_theme.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/features/focus/domain/focus_time_formatter.dart';
@@ -26,19 +25,6 @@ String localizedPrayerName(AppLocalizations l10n, PrayerPhase phase) =>
       PrayerPhase.maghrib => l10n.prayerMaghrib,
       PrayerPhase.isha => l10n.prayerIsha,
     };
-
-String formatLocalizedDuration(Duration d, String languageCode) {
-  final isRtlScript = languageCode == 'ar' || languageCode == 'ur';
-  if (isRtlScript) {
-    return ArabicTimeFormatter.formatRemaining(d);
-  }
-  final totalMinutes = d.inMinutes.abs();
-  final hours = totalMinutes ~/ 60;
-  final minutes = totalMinutes.remainder(60);
-  if (hours > 0 && minutes > 0) return '${hours}h ${minutes}m';
-  if (hours > 0) return '${hours}h';
-  return '${minutes}m';
-}
 
 /// Distinct icon & signature color for each prayer phase.
 ({IconData icon, Color color}) prayerPhaseVisual(PrayerPhase phase) {
@@ -436,6 +422,8 @@ class _SlidingPrayerDock extends StatelessWidget {
                                 AppLocalizations.of(context),
                                 prayer.phase,
                               ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: isSelected || isNow
@@ -776,7 +764,7 @@ class _CleanProgressBar extends StatefulWidget {
 class _CleanProgressBarState extends State<_CleanProgressBar>
     with SingleTickerProviderStateMixin {
   static Future<ui.FragmentProgram>? _programFuture;
-  ui.FragmentProgram? _program;
+  ui.FragmentShader? _shader;
   AnimationController? _pulse;
 
   @override
@@ -795,7 +783,7 @@ class _CleanProgressBarState extends State<_CleanProgressBar>
       );
       final loaded = await _programFuture!;
       if (mounted) {
-        setState(() => _program = loaded);
+        setState(() => _shader = loaded.fragmentShader());
       }
     } catch (_) {
       // Fallback CustomPainter handles gracefully if shader fails to load.
@@ -826,6 +814,7 @@ class _CleanProgressBarState extends State<_CleanProgressBar>
   @override
   void dispose() {
     _pulse?.dispose();
+    _shader?.dispose();
     super.dispose();
   }
 
@@ -846,7 +835,8 @@ class _CleanProgressBarState extends State<_CleanProgressBar>
         duration: const Duration(milliseconds: 650),
         curve: Curves.easeOutCubic,
         builder: (_, val, __) {
-          final useShader = _program != null;
+          final shader = _shader;
+          final useShader = shader != null;
           Widget paintWith(double phase) {
             return SizedBox(
               height: 26,
@@ -854,7 +844,7 @@ class _CleanProgressBarState extends State<_CleanProgressBar>
               child: CustomPaint(
                 painter: useShader
                     ? _ShaderPulsePainter(
-                        program: _program!,
+                        shader: shader,
                         progress: val,
                         phase: phase,
                         isRtl: isRtl,
@@ -887,7 +877,7 @@ class _CleanProgressBarState extends State<_CleanProgressBar>
 
 class _ShaderPulsePainter extends CustomPainter {
   const _ShaderPulsePainter({
-    required this.program,
+    required this.shader,
     required this.progress,
     required this.phase,
     required this.isRtl,
@@ -896,7 +886,7 @@ class _ShaderPulsePainter extends CustomPainter {
     required this.peakColor,
   });
 
-  final ui.FragmentProgram program;
+  final ui.FragmentShader shader;
   final double progress;
   final double phase;
   final bool isRtl;
@@ -906,7 +896,6 @@ class _ShaderPulsePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final shader = program.fragmentShader();
     shader.setFloat(0, size.width);
     shader.setFloat(1, size.height);
     shader.setFloat(2, progress);

@@ -271,13 +271,13 @@ class HomeScreenState extends ConsumerState<HomeScreen>
     final nextPrayer = _nextPrayerFor(schedule, dayState.currentPrayerPhase);
     final isWideTablet =
         MediaQuery.sizeOf(context).width >= ResponsiveBreakpoints.splitHome;
+    final settings =
+        ref.watch(settingsProvider).valueOrNull ?? AppSettings.defaults;
 
     final datePill = HomeDatePill(
       selectedDate: selectedDate,
-      showHijriDate:
-          ref.watch(settingsProvider).valueOrNull?.showHijriDate ?? true,
-      numeralSystem: ref.watch(settingsProvider).valueOrNull?.numeralSystem ??
-          AppNumeralSystem.western,
+      showHijriDate: settings.showHijriDate,
+      numeralSystem: settings.numeralSystem,
       onPreviousDay: () {
         ref.read(selectedDateProvider.notifier).state = DateTime(
           selectedDate.year,
@@ -339,8 +339,7 @@ class HomeScreenState extends ConsumerState<HomeScreen>
       child: Text(
         AppTypography.kashidaDisplay(
           AppLocalizations.of(context).appTitle,
-          fontFamily: ref.watch(settingsProvider).valueOrNull?.fontFamily ??
-              AppFontFamily.thmanyah,
+          fontFamily: settings.fontFamily,
           locale: Localizations.localeOf(context),
         ),
         semanticsLabel: AppLocalizations.of(context).appTitle,
@@ -350,14 +349,13 @@ class HomeScreenState extends ConsumerState<HomeScreen>
       ),
     );
 
-    final showQuote =
-        ref.watch(settingsProvider).valueOrNull?.showHomeQuoteBanner == true;
+    final showQuote = settings.showHomeQuoteBanner;
     final quoteWidget = showQuote
         ? Padding(
             padding: const EdgeInsets.only(top: 10),
             child: _HomeQuoteBanner(
               quote: MotivationQuotes.resolveForSettings(
-                ref.watch(settingsProvider).valueOrNull!,
+                settings,
                 seed: todayStr,
               ),
             ),
@@ -1187,6 +1185,8 @@ class _HomeBrainDumpBar extends StatelessWidget {
                         ),
                         child: Text(
                           '${AppLocalizations.of(context).brainDumpInbox} ($pendingCount)',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w800,
@@ -1211,6 +1211,8 @@ class _HomeBrainDumpBar extends StatelessWidget {
                       ),
                       child: Text(
                         AppLocalizations.of(context).brainDumpAction,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 11.5,
                           fontWeight: FontWeight.w800,

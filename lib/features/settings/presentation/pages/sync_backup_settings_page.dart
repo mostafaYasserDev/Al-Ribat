@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:intl/intl.dart' show DateFormat;
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../application/providers.dart';
@@ -506,6 +507,14 @@ class _SyncBackupSettingsPageState
         if (Hive.isBoxOpen('ai_secrets_box')) {
           await Hive.box<String>('ai_secrets_box').clear();
         }
+        try {
+          await ref.read(localLlmClientProvider).dispose();
+          final baseDir = await getApplicationSupportDirectory();
+          final modelsDir = Directory('${baseDir.path}/ai_models');
+          if (await modelsDir.exists()) {
+            await modelsDir.delete(recursive: true);
+          }
+        } catch (_) {}
         await AppSecurity.removePin();
         final sp = await SharedPreferences.getInstance();
         await sp.clear();

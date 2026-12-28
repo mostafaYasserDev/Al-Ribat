@@ -172,7 +172,9 @@ class ModelDownloadManager {
       var lastEmit = DateTime.now();
       var lastBytes = received;
 
-      await for (final chunk in activeRes) {
+      await for (final chunk in activeRes.timeout(
+        const Duration(seconds: 45),
+      )) {
         if (isCancelled?.call() == true) {
           await activeSink.close();
           sink = null;

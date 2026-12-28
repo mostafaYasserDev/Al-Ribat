@@ -43,9 +43,12 @@ class AiSettingsHiveRepo {
           } else if (config.groqApiKey != null &&
               config.groqApiKey!.isNotEmpty) {
             // Migrate plaintext key from meta_box into encrypted ai_secrets_box.
-            secrets.put(_apiKeySecretKey, config.groqApiKey!);
-            final scrubbed = config.toJson()..remove('groqApiKey');
-            _box.put(_configKey, jsonEncode(scrubbed));
+            secrets.put(_apiKeySecretKey, config.groqApiKey!).then((_) {
+              final scrubbed = config.toJson()..remove('groqApiKey');
+              return _box.put(_configKey, jsonEncode(scrubbed));
+            }).catchError((Object e, StackTrace st) {
+              reportError('AiSettingsHiveRepo.migrateKey', e, st);
+            });
           }
         }
         return config;

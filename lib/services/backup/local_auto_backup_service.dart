@@ -172,7 +172,10 @@ abstract final class LocalAutoBackupService {
                 k == 'google_calendar_sync_map' ||
                 k == 'google_calendar_id' ||
                 k == 'google_calendar_last_sync_at' ||
-                k == 'ai_dismissed_alerts_v1') {
+                k == 'ai_dismissed_alerts_v1' ||
+                k == 'app_pin_failed_attempts' ||
+                k == 'app_pin_lockout_until_ms' ||
+                k == 'app_pin_lockout_count') {
               return;
             }
           }

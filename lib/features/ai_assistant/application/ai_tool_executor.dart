@@ -219,7 +219,7 @@ class AiToolExecutor {
       );
     }
 
-    if (allowFuzzy) {
+    if (allowFuzzy && q.length >= 3) {
       final fuzzy =
           list.where((a) => a.title.trim().toLowerCase().contains(q)).toList();
       if (fuzzy.length == 1) return fuzzy.first;
