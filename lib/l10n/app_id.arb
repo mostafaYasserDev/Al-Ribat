@@ -1768,5 +1768,7 @@
   "supportFeedbackSub": "Masukan Anda membantu pembaruan berikutnya",
   "supportSuggestMethodTitle": "Usulkan metode dukungan lain",
   "supportSuggestMethodSub": "Beri tahu kami metode yang paling mudah untuk Anda",
-  "supportClosingNote": "Terima kasih telah menggunakan Al-Ribat — semua dukungan sepenuhnya sukarela dan tidak mengunci atau membuka fitur apa pun."
+  "supportClosingNote": "Terima kasih telah menggunakan Al-Ribat — semua dukungan sepenuhnya sukarela dan tidak mengunci atau membuka fitur apa pun.",
+  "numeralsWestern": "123 Barat",
+  "numeralsArabicIndic": "١٢٣ Arab Timur"
 }

@@ -496,6 +496,18 @@ abstract class AppLocalizations {
   /// **'كبير'**
   String get scaleLarge;
 
+  /// No description provided for @numeralsWestern.
+  ///
+  /// In ar, this message translates to:
+  /// **'123 غربية'**
+  String get numeralsWestern;
+
+  /// No description provided for @numeralsArabicIndic.
+  ///
+  /// In ar, this message translates to:
+  /// **'١٢٣ مشرقية'**
+  String get numeralsArabicIndic;
+
   /// No description provided for @settingsSectionPersonalization.
   ///
   /// In ar, this message translates to:

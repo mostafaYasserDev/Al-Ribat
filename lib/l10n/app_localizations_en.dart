@@ -211,6 +211,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scaleLarge => 'Large';
 
   @override
+  String get numeralsWestern => '123 Western';
+
+  @override
+  String get numeralsArabicIndic => '١٢٣ Eastern Arabic';
+
+  @override
   String get settingsSectionPersonalization => 'Personalization';
 
   @override

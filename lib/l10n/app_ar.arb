@@ -86,6 +86,8 @@
   "scaleNormal": "عادي",
   "scaleComfortable": "مريح",
   "scaleLarge": "كبير",
+  "numeralsWestern": "123 غربية",
+  "numeralsArabicIndic": "١٢٣ مشرقية",
   "settingsSectionPersonalization": "التخصيص والمظهر",
   "settingsSectionPrayer": "الصلاة والتنبيهات",
   "settingsHubPersonalizationSub": "اللغة، الخط، العبارات، وظهور المشاريع",

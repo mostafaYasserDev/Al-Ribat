@@ -77,7 +77,7 @@ class PersonalizationHubPage extends ConsumerWidget {
                     iconColor: const Color(0xFF5E5CE6),
                     title: l10n.settingsAppearanceTitle,
                     subtitle:
-                        '${settings.fontFamily == AppFontFamily.custom ? (settings.customFontName ?? l10n.fontCustom) : settings.fontFamily.arabicLabel} • ${settings.numeralSystem.arabicLabel}',
+                        '${_localizedFontLabel(l10n, settings)} • ${_localizedNumeralLabel(l10n, settings.numeralSystem)}',
                     onTap: () =>
                         _pushPage(context, const AppearanceSettingsPage()),
                   ),
@@ -115,5 +115,26 @@ class PersonalizationHubPage extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  String _localizedFontLabel(AppLocalizations l10n, AppSettings settings) {
+    return switch (settings.fontFamily) {
+      AppFontFamily.thmanyah => l10n.fontThmanyah,
+      AppFontFamily.tajawal => l10n.fontTajawal,
+      AppFontFamily.cairo => l10n.fontCairo,
+      AppFontFamily.ibmPlexSansArabic => l10n.fontIbmPlex,
+      AppFontFamily.rubik => l10n.fontRubik,
+      AppFontFamily.custom => settings.customFontName ?? l10n.fontCustom,
+    };
+  }
+
+  String _localizedNumeralLabel(
+    AppLocalizations l10n,
+    AppNumeralSystem system,
+  ) {
+    return switch (system) {
+      AppNumeralSystem.western => l10n.numeralsWestern,
+      AppNumeralSystem.arabicIndic => l10n.numeralsArabicIndic,
+    };
   }
 }

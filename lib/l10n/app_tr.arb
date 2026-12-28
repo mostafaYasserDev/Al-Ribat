@@ -1768,5 +1768,7 @@
   "supportFeedbackSub": "Fikirleriniz gelecek güncellemeleri şekillendirir",
   "supportSuggestMethodTitle": "Başka bir destek yöntemi öner",
   "supportSuggestMethodSub": "Size en kolay ödeme yöntemini bize bildirin",
-  "supportClosingNote": "Al-Ribat'ı kullandığınız için teşekkürler — tüm destek tamamen isteğe bağlıdır ve hiçbir özelliği kilitlemez veya açmaz."
+  "supportClosingNote": "Al-Ribat'ı kullandığınız için teşekkürler — tüm destek tamamen isteğe bağlıdır ve hiçbir özelliği kilitlemez veya açmaz.",
+  "numeralsWestern": "123 Batı",
+  "numeralsArabicIndic": "١٢٣ Doğu Arap"
 }

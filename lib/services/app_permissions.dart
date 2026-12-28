@@ -6,7 +6,7 @@ import 'package:permission_handler/permission_handler.dart';
 /// Android 13+ notifications and exact-alarm capability where applicable.
 class AppPermissions {
   static Future<void> requestNotificationIfNeeded() async {
-    if (!Platform.isAndroid) return;
+    if (!Platform.isAndroid && !Platform.isIOS && !Platform.isMacOS) return;
     final status = await Permission.notification.status;
     if (status.isGranted) return;
     await Permission.notification.request();

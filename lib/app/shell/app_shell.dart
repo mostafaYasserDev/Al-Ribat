@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,6 +17,7 @@ import 'package:al_ribat/features/home/presentation/home_screen.dart';
 import 'package:al_ribat/features/projects/projects.dart';
 import 'package:al_ribat/features/settings/presentation/settings_screen.dart';
 import 'package:al_ribat/l10n/app_localizations.dart';
+import 'package:al_ribat/services/notification_service.dart';
 
 import 'app_shell_location_dialog.dart';
 
@@ -29,6 +32,7 @@ class _AppShellState extends ConsumerState<AppShell>
     with WidgetsBindingObserver {
   int _index = 2;
   final GlobalKey<HomeScreenState> _homeKey = GlobalKey<HomeScreenState>();
+  StreamSubscription<NotificationTapEvent>? _notifSub;
 
   late final List<Widget> _screens = [
     const ProjectsScreen(),
@@ -48,16 +52,41 @@ class _AppShellState extends ConsumerState<AppShell>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _notifSub = NotificationService.actionStreamController.stream.listen(
+      _handleNotificationTap,
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await _maybeAskLocationMode();
       if (mounted) {
         IncomingProjectFileService.attach(() => context);
       }
+      await _maybeAskLocationMode();
     });
+  }
+
+  void _handleNotificationTap(NotificationTapEvent event) {
+    if (!mounted) return;
+    final action = event.actionId;
+    final payload = event.payload ?? '';
+    int? targetTab;
+    if (action == NotificationActions.focusStartBreak ||
+        action == NotificationActions.focusOpenReflection) {
+      targetTab = action == NotificationActions.focusStartBreak ? 1 : 3;
+    } else if (action == NotificationActions.summaryOpenReflection ||
+        payload.startsWith('reflection')) {
+      targetTab = 3;
+    } else if (action == NotificationActions.summaryOpenHome ||
+        payload.startsWith('prayer') ||
+        payload.startsWith('activity')) {
+      targetTab = 2;
+    }
+    if (targetTab != null && targetTab != _index) {
+      setState(() => _index = targetTab!);
+    }
   }
 
   @override
   void dispose() {
+    _notifSub?.cancel();
     IncomingProjectFileService.detach();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();

@@ -1768,5 +1768,7 @@
   "supportFeedbackSub": "Vos idées façonnent les prochaines mises à jour",
   "supportSuggestMethodTitle": "Proposer un autre moyen de soutien",
   "supportSuggestMethodSub": "Indiquez le moyen de paiement le plus pratique",
-  "supportClosingNote": "Merci d'utiliser Al-Ribat — tout soutien est entièrement facultatif et ne bloque ni ne débloque aucune fonctionnalité."
+  "supportClosingNote": "Merci d'utiliser Al-Ribat — tout soutien est entièrement facultatif et ne bloque ni ne débloque aucune fonctionnalité.",
+  "numeralsWestern": "123 Occidentaux",
+  "numeralsArabicIndic": "١٢٣ Arabes orientaux"
 }

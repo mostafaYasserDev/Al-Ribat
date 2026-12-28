@@ -211,6 +211,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get scaleLarge => 'بڑا';
 
   @override
+  String get numeralsWestern => '123 مغربی';
+
+  @override
+  String get numeralsArabicIndic => '١٢٣ مشرقی عربی';
+
+  @override
   String get settingsSectionPersonalization => 'ظاہری شکل اور زبان';
 
   @override

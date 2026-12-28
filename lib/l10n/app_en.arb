@@ -1768,5 +1768,7 @@
   "supportFeedbackSub": "Your thoughts help shape future updates",
   "supportSuggestMethodTitle": "Suggest another support method",
   "supportSuggestMethodSub": "Let us know the payment method easiest for you",
-  "supportClosingNote": "Thank you for using Al-Ribat — all support is completely optional and never unlocks or restricts any feature."
+  "supportClosingNote": "Thank you for using Al-Ribat — all support is completely optional and never unlocks or restricts any feature.",
+  "numeralsWestern": "123 Western",
+  "numeralsArabicIndic": "١٢٣ Eastern Arabic"
 }

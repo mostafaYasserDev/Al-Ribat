@@ -1,9 +1,13 @@
+import 'dart:io';
 import 'dart:ui' show lerpDouble;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import 'package:al_ribat/application/providers.dart';
 import 'package:al_ribat/core/theme/app_design_tokens.dart';
@@ -128,16 +132,34 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
 
   Future<void> _enableLocation() async {
     HapticFeedback.lightImpact();
+    var ok = false;
     try {
-      final settings =
-          ref.read(settingsProvider).valueOrNull ?? AppSettings.defaults;
-      await ref.read(settingsProvider.notifier).updateSettings(
-            settings.copyWith(prayerLocationMode: PrayerLocationMode.automatic),
-          );
-      ref.invalidate(todayPrayerScheduleProvider);
-      ref.invalidate(prayerScheduleProvider);
+      final isMobile = !kIsWeb && (Platform.isAndroid || Platform.isIOS);
+      if (isMobile) {
+        final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+        if (serviceEnabled) {
+          var perm = await Geolocator.checkPermission();
+          if (perm == LocationPermission.denied) {
+            perm = await Geolocator.requestPermission();
+          }
+          ok = perm == LocationPermission.always ||
+              perm == LocationPermission.whileInUse;
+        }
+      } else {
+        ok = true;
+      }
+      if (ok) {
+        final settings =
+            ref.read(settingsProvider).valueOrNull ?? AppSettings.defaults;
+        await ref.read(settingsProvider.notifier).updateSettings(
+              settings.copyWith(
+                  prayerLocationMode: PrayerLocationMode.automatic),
+            );
+        ref.invalidate(todayPrayerScheduleProvider);
+        ref.invalidate(prayerScheduleProvider);
+      }
     } catch (_) {}
-    if (mounted) setState(() => _locationDone = true);
+    if (mounted && ok) setState(() => _locationDone = true);
   }
 
   Future<void> _pickManualLocation() async {
@@ -167,15 +189,24 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
 
   Future<void> _enableNotifications() async {
     HapticFeedback.lightImpact();
+    var granted = false;
     try {
       await AppPermissions.requestNotificationIfNeeded();
-      final settings =
-          ref.read(settingsProvider).valueOrNull ?? AppSettings.defaults;
-      await ref.read(settingsProvider.notifier).updateSettings(
-            settings.copyWith(notificationsEnabled: true),
-          );
+      if (!kIsWeb &&
+          (Platform.isAndroid || Platform.isIOS || Platform.isMacOS)) {
+        granted = await Permission.notification.isGranted;
+      } else {
+        granted = true;
+      }
+      if (granted) {
+        final settings =
+            ref.read(settingsProvider).valueOrNull ?? AppSettings.defaults;
+        await ref.read(settingsProvider.notifier).updateSettings(
+              settings.copyWith(notificationsEnabled: true),
+            );
+      }
     } catch (_) {}
-    if (mounted) setState(() => _notifDone = true);
+    if (mounted && granted) setState(() => _notifDone = true);
   }
 
   @override

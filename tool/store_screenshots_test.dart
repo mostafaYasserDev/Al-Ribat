@@ -838,7 +838,7 @@ Future<void> _seedHive(_SampleLocaleData data) async {
   for (int i = 0; i < data.reflections.length; i++) {
     final r = data.reflections[i];
     final id = 'ref_${data.code}_$i';
-    final localizedPhase = r.phase == null ? null : localizePhase(r.phase);
+    final localizedPhase = localizePhase(r.phase);
     final entry = ReflectionEntry(
       id: id,
       title: r.title,

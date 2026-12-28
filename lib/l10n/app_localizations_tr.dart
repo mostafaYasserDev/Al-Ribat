@@ -212,6 +212,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get scaleLarge => 'Büyük';
 
   @override
+  String get numeralsWestern => '123 Batı';
+
+  @override
+  String get numeralsArabicIndic => '١٢٣ Doğu Arap';
+
+  @override
   String get settingsSectionPersonalization => 'Kişiselleştirme';
 
   @override

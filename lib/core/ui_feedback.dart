@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'errors/app_failure.dart';
 import 'ui/celebration_dialog.dart';
+import '../l10n/app_localizations.dart';
 
 /// رسالة تنبيه عائمة متكيفة مع ثيم التطبيق بأسلوب Telegram × Apple.
 void appSnack(
@@ -16,7 +17,8 @@ void appSnack(
 }) {
   final messenger = ScaffoldMessenger.maybeOf(context);
   if (messenger == null) return;
-  final isUndo = actionLabel == 'تراجع';
+  final l10n = AppLocalizations.of(context);
+  final isUndo = actionLabel == 'تراجع' || actionLabel == l10n.actionUndo;
   final useCountdown = showCountdown ?? isUndo;
   final effectiveDuration = duration ??
       (useCountdown ? const Duration(seconds: 3) : const Duration(seconds: 4));
@@ -37,7 +39,7 @@ void appSnack(
       padding: EdgeInsets.zero,
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
       content: Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: Directionality.of(context),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
           decoration: BoxDecoration(
