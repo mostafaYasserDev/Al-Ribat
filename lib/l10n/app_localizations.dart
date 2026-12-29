@@ -10733,6 +10733,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'جزاك الله خيراً على استخدامك للرباط — كل دعم اختياري بالكامل ولا يقفل أو يفتح أي ميزة داخل التطبيق.'**
   String get supportClosingNote;
+
+  /// No description provided for @reflectionShareMotto.
+  ///
+  /// In ar, this message translates to:
+  /// **'من صلاةٍ إلى صلاة'**
+  String get reflectionShareMotto;
+
+  /// No description provided for @aboutShareAppTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'شارك الرباط مع صديق'**
+  String get aboutShareAppTitle;
+
+  /// No description provided for @aboutShareAppSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدالّ على الخير كفاعله'**
+  String get aboutShareAppSub;
+
+  /// No description provided for @aboutShareAppMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرباط — من صلاةٍ إلى صلاة.\nنظام هادئ لترتيب يومك وعاداتك ومهامك حول الصلوات الخمس.\n{url}'**
+  String aboutShareAppMessage(String url);
+
+  /// No description provided for @projectShareInviteMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'{projectName} — قالب جاهز للاستيراد على تطبيق الرباط.\n{url}'**
+  String projectShareInviteMessage(String projectName, String url);
 }
 
 class _AppLocalizationsDelegate

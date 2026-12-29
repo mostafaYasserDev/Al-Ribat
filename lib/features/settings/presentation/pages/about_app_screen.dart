@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:al_ribat/application/providers.dart';
@@ -178,6 +179,17 @@ class AboutAppScreen extends ConsumerWidget {
                   SettingsSectionHeader(title: l10n.aboutSupportHeader),
                   SettingsGroupCard(
                     children: [
+                      SettingsNavTile(
+                        icon: Icons.ios_share_rounded,
+                        iconColor: const Color(0xFF1F7A52),
+                        title: l10n.aboutShareAppTitle,
+                        subtitle: l10n.aboutShareAppSub,
+                        onTap: () => Share.share(
+                          l10n.aboutShareAppMessage(
+                            SupportLinks.playStoreUrlWithSource('app_share'),
+                          ),
+                        ),
+                      ),
                       SettingsNavTile(
                         icon: Icons.auto_awesome_rounded,
                         iconColor: const Color(0xFF1F6F4A),

@@ -5981,4 +5981,23 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get supportClosingNote =>
       'Thank you for using Al-Ribat — all support is completely optional and never unlocks or restricts any feature.';
+
+  @override
+  String get reflectionShareMotto => 'From prayer to prayer';
+
+  @override
+  String get aboutShareAppTitle => 'Share Al-Ribat with a friend';
+
+  @override
+  String get aboutShareAppSub => 'Guiding someone to good carries its reward';
+
+  @override
+  String aboutShareAppMessage(String url) {
+    return 'Al-Ribat — from prayer to prayer.\nA calm rhythm for your day, habits, and tasks around the five prayers.\n$url';
+  }
+
+  @override
+  String projectShareInviteMessage(String projectName, String url) {
+    return '$projectName — a ready template to import into Al-Ribat.\n$url';
+  }
 }

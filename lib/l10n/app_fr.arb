@@ -1770,5 +1770,10 @@
   "supportSuggestMethodSub": "Indiquez le moyen de paiement le plus pratique",
   "supportClosingNote": "Merci d'utiliser Al-Ribat — tout soutien est entièrement facultatif et ne bloque ni ne débloque aucune fonctionnalité.",
   "numeralsWestern": "123 Occidentaux",
-  "numeralsArabicIndic": "١٢٣ Arabes orientaux"
+  "numeralsArabicIndic": "١٢٣ Arabes orientaux",
+  "reflectionShareMotto": "D'une prière à l'autre",
+  "aboutShareAppTitle": "Partager Al-Ribat avec un proche",
+  "aboutShareAppSub": "Celui qui guide vers le bien a la même récompense",
+  "aboutShareAppMessage": "Al-Ribat — d'une prière à l'autre.\nUn rythme apaisant pour ta journée, tes habitudes et tes tâches autour des cinq prières.\n{url}",
+  "projectShareInviteMessage": "{projectName} — un modèle prêt à importer dans Al-Ribat.\n{url}"
 }

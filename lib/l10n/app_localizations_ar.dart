@@ -5920,4 +5920,23 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get supportClosingNote =>
       'جزاك الله خيراً على استخدامك للرباط — كل دعم اختياري بالكامل ولا يقفل أو يفتح أي ميزة داخل التطبيق.';
+
+  @override
+  String get reflectionShareMotto => 'من صلاةٍ إلى صلاة';
+
+  @override
+  String get aboutShareAppTitle => 'شارك الرباط مع صديق';
+
+  @override
+  String get aboutShareAppSub => 'الدالّ على الخير كفاعله';
+
+  @override
+  String aboutShareAppMessage(String url) {
+    return 'الرباط — من صلاةٍ إلى صلاة.\nنظام هادئ لترتيب يومك وعاداتك ومهامك حول الصلوات الخمس.\n$url';
+  }
+
+  @override
+  String projectShareInviteMessage(String projectName, String url) {
+    return '$projectName — قالب جاهز للاستيراد على تطبيق الرباط.\n$url';
+  }
 }

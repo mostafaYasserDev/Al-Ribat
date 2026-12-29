@@ -17,4 +17,11 @@ abstract final class SupportLinks {
       'https://mostafayasser.online/client/suggest-donation/';
   static const String feedbackUrl = 'https://mostafayasser.online/feedback/';
   static const String websiteUrl = 'https://al-ribat.pages.dev';
+  static const String playStoreUrl =
+      'https://play.google.com/store/apps/details?id=com.mostafayasser.alribat.app';
+
+  /// Returns a Google Play link tagged with an Install Referrer `utm_source`
+  /// so organic shares and templates can be attributed in Play Console.
+  static String playStoreUrlWithSource(String utmSource) =>
+      '$playStoreUrl&referrer=utm_source%3D${Uri.encodeQueryComponent(utmSource)}';
 }

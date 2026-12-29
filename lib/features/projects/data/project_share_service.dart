@@ -11,7 +11,9 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import 'package:al_ribat/application/providers.dart';
+import 'package:al_ribat/core/l10n/active_l10n.dart';
 import 'package:al_ribat/features/activities/domain/activity_item.dart';
+import 'package:al_ribat/features/settings/domain/support_links.dart';
 import '../domain/project_share_package.dart';
 import 'project_share_codec.dart';
 import 'project_metadata_service.dart';
@@ -83,10 +85,14 @@ class ProjectShareService {
     final file = File('${dir.path}/${safeBase}_qr.png');
     await file.writeAsBytes(byteData.buffer.asUint8List(), flush: true);
 
+    final inviteText = ActiveL10n.current.projectShareInviteMessage(
+      projectName,
+      SupportLinks.playStoreUrlWithSource('ribat_template'),
+    );
     await Share.shareXFiles(
       [XFile(file.path, mimeType: 'image/png')],
       subject: projectName,
-      text: projectName,
+      text: inviteText,
     );
   }
 
@@ -98,10 +104,14 @@ class ProjectShareService {
     final file = File('${dir.path}/$safeName');
     await file.writeAsString(package.toJsonString(pretty: true), flush: true);
 
+    final inviteText = ActiveL10n.current.projectShareInviteMessage(
+      package.projectName,
+      SupportLinks.playStoreUrlWithSource('ribat_template'),
+    );
     await Share.shareXFiles(
       [XFile(file.path, mimeType: ProjectSharePackage.mimeType)],
       subject: package.projectName,
-      text: package.projectName,
+      text: inviteText,
     );
   }
 

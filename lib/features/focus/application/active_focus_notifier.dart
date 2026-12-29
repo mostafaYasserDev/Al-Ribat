@@ -12,6 +12,7 @@ import 'package:al_ribat/features/activities/domain/activity_item.dart';
 import 'package:al_ribat/services/focus_foreground_service.dart';
 import 'package:al_ribat/services/home_widget_sync_service.dart';
 import 'package:al_ribat/services/motivation_quotes.dart';
+import 'package:al_ribat/services/review_prompt_service.dart';
 import '../domain/active_focus_state.dart';
 import '../domain/work_session_item.dart';
 
@@ -770,6 +771,7 @@ class ActiveFocusNotifier extends Notifier<ActiveFocusState?> {
 
       if (_disposed) return;
       ref.read(lastCompletedSessionProvider.notifier).state = session;
+      unawaited(ReviewPromptService.recordFocusCompletion());
 
       final quote = MotivationQuotes.randomLine();
       try {

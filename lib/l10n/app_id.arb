@@ -1770,5 +1770,10 @@
   "supportSuggestMethodSub": "Beri tahu kami metode yang paling mudah untuk Anda",
   "supportClosingNote": "Terima kasih telah menggunakan Al-Ribat — semua dukungan sepenuhnya sukarela dan tidak mengunci atau membuka fitur apa pun.",
   "numeralsWestern": "123 Barat",
-  "numeralsArabicIndic": "١٢٣ Arab Timur"
+  "numeralsArabicIndic": "١٢٣ Arab Timur",
+  "reflectionShareMotto": "Dari satu sholat ke sholat berikutnya",
+  "aboutShareAppTitle": "Bagikan Al-Ribat ke teman",
+  "aboutShareAppSub": "Menunjukkan kebaikan berpahala seperti melakukannya",
+  "aboutShareAppMessage": "Al-Ribat — dari satu sholat ke sholat berikutnya.\nRitme tenang untuk hari, kebiasaan, dan tugasmu di antara lima waktu sholat.\n{url}",
+  "projectShareInviteMessage": "{projectName} — templat siap impor di aplikasi Al-Ribat.\n{url}"
 }

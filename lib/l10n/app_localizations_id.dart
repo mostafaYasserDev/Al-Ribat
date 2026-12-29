@@ -6005,4 +6005,24 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get supportClosingNote =>
       'Terima kasih telah menggunakan Al-Ribat — semua dukungan sepenuhnya sukarela dan tidak mengunci atau membuka fitur apa pun.';
+
+  @override
+  String get reflectionShareMotto => 'Dari satu sholat ke sholat berikutnya';
+
+  @override
+  String get aboutShareAppTitle => 'Bagikan Al-Ribat ke teman';
+
+  @override
+  String get aboutShareAppSub =>
+      'Menunjukkan kebaikan berpahala seperti melakukannya';
+
+  @override
+  String aboutShareAppMessage(String url) {
+    return 'Al-Ribat — dari satu sholat ke sholat berikutnya.\nRitme tenang untuk hari, kebiasaan, dan tugasmu di antara lima waktu sholat.\n$url';
+  }
+
+  @override
+  String projectShareInviteMessage(String projectName, String url) {
+    return '$projectName — templat siap impor di aplikasi Al-Ribat.\n$url';
+  }
 }

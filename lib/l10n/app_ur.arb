@@ -1770,5 +1770,10 @@
   "supportSuggestMethodSub": "اپنا آسان ترین ادائیگی کا طریقہ بتائیں",
   "supportClosingNote": "الرباط استعمال کرنے کا شکریہ — ہر تعاون مکمل طور پر اختیاری ہے اور کسی بھی فیچر کو مقفل یا غیر مقفل نہیں کرتا۔",
   "numeralsWestern": "123 مغربی",
-  "numeralsArabicIndic": "١٢٣ مشرقی عربی"
+  "numeralsArabicIndic": "١٢٣ مشرقی عربی",
+  "reflectionShareMotto": "ایک نماز سے دوسری نماز تک",
+  "aboutShareAppTitle": "الرباط کو کسی دوست سے شیئر کریں",
+  "aboutShareAppSub": "نیکی کی راہ دکھانے والا اسے کرنے والے کی طرح ہے",
+  "aboutShareAppMessage": "الرباط — ایک نماز سے دوسری نماز تک۔\nپانچ نمازوں کے گرد آپ کے دن، عادات اور کاموں کے لیے ایک پرسکون نظام۔\n{url}",
+  "projectShareInviteMessage": "{projectName} — الرباط ایپ میں شامل کرنے کے لیے تیار ٹیمپلیٹ۔\n{url}"
 }

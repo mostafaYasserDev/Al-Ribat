@@ -5990,4 +5990,23 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get supportClosingNote =>
       'Al-Ribat\'ı kullandığınız için teşekkürler — tüm destek tamamen isteğe bağlıdır ve hiçbir özelliği kilitlemez veya açmaz.';
+
+  @override
+  String get reflectionShareMotto => 'Bir namazdan diğerine';
+
+  @override
+  String get aboutShareAppTitle => 'Al-Ribat\'ı bir arkadaşınla paylaş';
+
+  @override
+  String get aboutShareAppSub => 'Hayra vesile olan onu yapan gibidir';
+
+  @override
+  String aboutShareAppMessage(String url) {
+    return 'Al-Ribat — bir namazdan diğerine.\nGünün, alışkanlıkların ve görevlerin için beş vakit etrafında sakin bir düzen.\n$url';
+  }
+
+  @override
+  String projectShareInviteMessage(String projectName, String url) {
+    return '$projectName — Al-Ribat\'a içe aktarılmaya hazır şablon.\n$url';
+  }
 }

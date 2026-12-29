@@ -5,10 +5,10 @@ void main() {
   group('ReviewPromptService.isEligible', () {
     final now = DateTime(2026, 12, 26, 12);
 
-    test('returns false before reaching either milestone', () {
+    test('returns false before reaching any milestone', () {
       expect(
         ReviewPromptService.isEligible(
-          completedCount: 4,
+          completedCount: 2,
           streakDays: 6,
           lastPromptMs: null,
           now: now,
@@ -17,13 +17,27 @@ void main() {
       );
     });
 
-    test('returns true at 5 completed tasks when never prompted', () {
+    test('returns true at 3 completed tasks when never prompted', () {
       expect(
         ReviewPromptService.isEligible(
-          completedCount: 5,
+          completedCount: 3,
           streakDays: 0,
           lastPromptMs: null,
           now: now,
+        ),
+        isTrue,
+      );
+    });
+
+    test('returns true after a completed focus session when never prompted',
+        () {
+      expect(
+        ReviewPromptService.isEligible(
+          completedCount: 0,
+          streakDays: 0,
+          lastPromptMs: null,
+          now: now,
+          completedFocusSession: true,
         ),
         isTrue,
       );

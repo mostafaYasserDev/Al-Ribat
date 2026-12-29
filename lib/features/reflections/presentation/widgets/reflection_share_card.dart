@@ -135,13 +135,12 @@ class ReflectionShareCard extends StatelessWidget {
     }
 
     if (showBrand) {
-      parts.add(
-        AppTypography.kashidaDisplay(
-          l10n.appTitle,
-          fontFamily: fontFamily,
-          locale: locale,
-        ),
+      final brandName = AppTypography.kashidaDisplay(
+        l10n.appTitle,
+        fontFamily: fontFamily,
+        locale: locale,
       );
+      parts.add('$brandName — ${l10n.reflectionShareMotto}');
     }
 
     return parts.join('\n\n').trim();
@@ -320,6 +319,21 @@ class ReflectionShareCard extends StatelessWidget {
                 ],
               ],
             ),
+            if (showBrand) ...[
+              const SizedBox(height: 8),
+              Text(
+                l10n.reflectionShareMotto,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.previewStyleFor(
+                  fontFamily,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w600,
+                  color: p.mutedColor.withValues(alpha: 0.76),
+                ),
+              ),
+            ],
           ],
         ],
       ),

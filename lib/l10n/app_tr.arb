@@ -1770,5 +1770,10 @@
   "supportSuggestMethodSub": "Size en kolay ödeme yöntemini bize bildirin",
   "supportClosingNote": "Al-Ribat'ı kullandığınız için teşekkürler — tüm destek tamamen isteğe bağlıdır ve hiçbir özelliği kilitlemez veya açmaz.",
   "numeralsWestern": "123 Batı",
-  "numeralsArabicIndic": "١٢٣ Doğu Arap"
+  "numeralsArabicIndic": "١٢٣ Doğu Arap",
+  "reflectionShareMotto": "Bir namazdan diğerine",
+  "aboutShareAppTitle": "Al-Ribat'ı bir arkadaşınla paylaş",
+  "aboutShareAppSub": "Hayra vesile olan onu yapan gibidir",
+  "aboutShareAppMessage": "Al-Ribat — bir namazdan diğerine.\nGünün, alışkanlıkların ve görevlerin için beş vakit etrafında sakin bir düzen.\n{url}",
+  "projectShareInviteMessage": "{projectName} — Al-Ribat'a içe aktarılmaya hazır şablon.\n{url}"
 }

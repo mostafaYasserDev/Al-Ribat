@@ -5972,4 +5972,24 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get supportClosingNote =>
       'الرباط استعمال کرنے کا شکریہ — ہر تعاون مکمل طور پر اختیاری ہے اور کسی بھی فیچر کو مقفل یا غیر مقفل نہیں کرتا۔';
+
+  @override
+  String get reflectionShareMotto => 'ایک نماز سے دوسری نماز تک';
+
+  @override
+  String get aboutShareAppTitle => 'الرباط کو کسی دوست سے شیئر کریں';
+
+  @override
+  String get aboutShareAppSub =>
+      'نیکی کی راہ دکھانے والا اسے کرنے والے کی طرح ہے';
+
+  @override
+  String aboutShareAppMessage(String url) {
+    return 'الرباط — ایک نماز سے دوسری نماز تک۔\nپانچ نمازوں کے گرد آپ کے دن، عادات اور کاموں کے لیے ایک پرسکون نظام۔\n$url';
+  }
+
+  @override
+  String projectShareInviteMessage(String projectName, String url) {
+    return '$projectName — الرباط ایپ میں شامل کرنے کے لیے تیار ٹیمپلیٹ۔\n$url';
+  }
 }
